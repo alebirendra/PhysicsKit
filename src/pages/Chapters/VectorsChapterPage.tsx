@@ -45,13 +45,15 @@ export function VectorsChapterPage({
   const topics = getTopicsForChapter(chapter.id);
   const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
   const labName =
-    chapter.id === 'circular-motion'
-      ? 'Circular Motion Lab'
-      : chapter.id === 'kinematics-2d'
-        ? '2D Kinematics Lab'
-        : chapter.id === 'kinematics'
-          ? '1D Kinematics Lab'
-          : 'Vector Lab';
+    chapter.id === 'dynamics'
+      ? "Newton's Laws Lab"
+      : chapter.id === 'circular-motion'
+        ? 'Circular Motion Lab'
+        : chapter.id === 'kinematics-2d'
+          ? '2D Kinematics Lab'
+          : chapter.id === 'kinematics'
+            ? '1D Kinematics Lab'
+            : 'Vector Lab';
   const defaultSimId: SimulationId = chapter.simulationIds[0] ?? 'representation';
 
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(initialTopicId ?? null);

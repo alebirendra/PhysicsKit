@@ -76,3 +76,33 @@ test('searching "coriolis", "rutherford", and "4.5.2" finds Chapter 4 circular m
     'should match topic by section number 4.5.2',
   );
 });
+
+test('searching "mass calibration", "post in equilibrium", "galileo", and "5.4" finds Chapter 5 Newtons Laws topics and simulations', () => {
+  const massResults = searchPhysicsContent('mass calibration');
+  assert.ok(
+    massResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'mass-calibration'),
+    'should find Section 5.1.1 Mass Calibration topic',
+  );
+  assert.ok(
+    massResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'newton-force-mass'),
+    'should find newton-force-mass simulation',
+  );
+
+  const postResults = searchPhysicsContent('post in equilibrium');
+  assert.ok(
+    postResults.some((r) => r.params?.topicId === 'example-post-equilibrium'),
+    'should find Example 5.1 Post in Equilibrium',
+  );
+
+  const galileoResults = searchPhysicsContent('galileo');
+  assert.ok(
+    galileoResults.some((r) => r.params?.topicId === 'newtons-first-law-inertial-frames'),
+    'should find Section 5.2 Newtons First Law & Galileo topic',
+  );
+
+  const secResults = searchPhysicsContent('5.4');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'newtons-third-law-pairs'),
+    'should match Section 5.4 Newtons Third Law topic',
+  );
+});

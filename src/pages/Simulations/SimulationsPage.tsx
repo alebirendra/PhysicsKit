@@ -5,6 +5,7 @@ import { VectorLab } from '../../simulations/vector/VectorLab';
 import { KinematicsLab } from '../../simulations/kinematics/KinematicsLab';
 import { Kinematics2DLab } from '../../simulations/kinematics2d/Kinematics2DLab';
 import { CircularMotionLab } from '../../simulations/circular/CircularMotionLab';
+import { NewtonsLawsLab } from '../../simulations/newtonsLaws/NewtonsLawsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -18,22 +19,26 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'circular-motion'
-      ? 'circular-motion'
-      : simConfig?.chapterId === 'kinematics-2d'
-        ? 'kinematics-2d'
-        : simConfig?.chapterId === 'kinematics'
-          ? 'kinematics'
-          : 'vectors';
+    simConfig?.chapterId === 'dynamics'
+      ? 'dynamics'
+      : simConfig?.chapterId === 'circular-motion'
+        ? 'circular-motion'
+        : simConfig?.chapterId === 'kinematics-2d'
+          ? 'kinematics-2d'
+          : simConfig?.chapterId === 'kinematics'
+            ? 'kinematics'
+            : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'circular-motion'
-      ? 'Interactive Circular Motion Lab'
-      : activeChapterId === 'kinematics-2d'
-        ? 'Interactive 2D Kinematics Lab'
-        : activeChapterId === 'kinematics'
-          ? 'Interactive 1D Kinematics Lab'
-          : 'Interactive Vector Lab';
+    activeChapterId === 'dynamics'
+      ? "Interactive Newton's Laws Lab"
+      : activeChapterId === 'circular-motion'
+        ? 'Interactive Circular Motion Lab'
+        : activeChapterId === 'kinematics-2d'
+          ? 'Interactive 2D Kinematics Lab'
+          : activeChapterId === 'kinematics'
+            ? 'Interactive 1D Kinematics Lab'
+            : 'Interactive Vector Lab';
 
   const handleNavigateTopicTitle = (topicTitle: string) => {
     const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
@@ -92,6 +97,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 4 · Circular Motion
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('newton-force-mass')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'dynamics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 5 · Newton&apos;s Laws
+            </button>
           </div>
 
           <button
@@ -119,7 +133,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'circular-motion' ? (
+      {activeChapterId === 'dynamics' ? (
+        <NewtonsLawsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'circular-motion' ? (
         <CircularMotionLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

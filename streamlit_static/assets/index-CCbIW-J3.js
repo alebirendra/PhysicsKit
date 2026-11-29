@@ -15786,7 +15786,7 @@ var CIRCULAR_MOTION_TOPICS = [
 		order: 8,
 		sectionNumber: "4.5.1",
 		title: "Angular Velocity Vector & Right-Handed System",
-		shortDescription: "Represent planar rotation in 3D via the axial angular velocity vector ω⃗ along ±k̂ using the right-hand rule and v⃗ = ω⃗ × r⃗.",
+		shortDescription: "Represent planar rotation in 3D via the axial angular velocity vector $\\vec{\\omega}$ along $\\pm\\hat{k}$ using the right-hand rule and $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$.",
 		conceptIntro: "To extend circular motion seamlessly into 3D rigid-body mechanics, we promote angular velocity from a scalar $\\omega$ to an axial vector $\\vec{\\omega}$ pointing along the axis of rotation. In a standard right-handed $(x, y, z)$ coordinate system, curling the fingers of your right hand along the direction of rotation makes your thumb point along $\\vec{\\omega}$.",
 		physicalInterpretation: "If a particle orbits counterclockwise in the $xy$-plane, $\\vec{\\omega} = +\\omega\\hat{k}$ points out of the page along $+z$; if clockwise, $\\vec{\\omega} = -\\omega\\hat{k}$ points along $-z$. Taking the cross product $\\vec{\\omega} \\times \\vec{r}$ automatically yields a vector perpendicular to both the rotation axis and $\\vec{r}$—whose magnitude is $\\omega r\\sin 90^\\circ = r\\omega$ and whose direction is exact tangential velocity $\\vec{v}$!",
 		mathematicalFormulation: {
@@ -15813,11 +15813,11 @@ var CIRCULAR_MOTION_TOPICS = [
 			description: "With $\\vec{r}$ in the $xy$-plane and $\\vec{\\omega}$ perpendicular along $\\pm z$, the right-hand rule guarantees $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ lies tangent to the orbit.",
 			diagram: {
 				kind: "angular-velocity-rhr",
-				caption: "Right-hand rule: counterclockwise rotation in the xy-plane places ω⃗ along +z and v⃗ = ω⃗ × r⃗ tangent to the circle."
+				caption: "Right-hand rule: counterclockwise rotation in the xy-plane places ω along +z and v = ω × r tangent to the circle."
 			}
 		},
 		workedExample: {
-			title: "Computing 3D Velocity via ω⃗ × r⃗",
+			title: "Computing 3D Velocity via ω × r",
 			problem: "A rotor spins clockwise in the $xy$-plane at $6.0\\text{ rad/s}$ so $\\vec{\\omega} = -6.0\\hat{k}\\text{ rad/s}$. Find $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ for a point located at $\\vec{r} = (0.30\\hat{i} + 0.40\\hat{j})\\text{ m}$.",
 			given: ["\\vec{\\omega} = -6.0\\hat{k}\\text{ rad/s}", "\\vec{r} = (0.30\\hat{i} + 0.40\\hat{j})\\text{ m}"],
 			steps: [{
@@ -15855,7 +15855,7 @@ var CIRCULAR_MOTION_TOPICS = [
 		order: 9,
 		sectionNumber: "Example 4.2",
 		title: "Angular Velocity Vector & Spinning Axis",
-		shortDescription: "Analyze Earth’s rotation or a tilted spinning wheel to distinguish linear speed v = ω r sin φ from constant axial angular velocity ω⃗.",
+		shortDescription: "Analyze Earth’s rotation or a tilted spinning wheel to distinguish linear speed $v = \\omega r \\sin\\phi$ from constant axial angular velocity $\\vec{\\omega}$.",
 		conceptIntro: "Every point on a rigid rotating body shares the exact same angular velocity vector $\\vec{\\omega}$, yet points at different perpendicular distances $r_\\perp = r\\sin\\phi$ from the rotation axis move at vastly different linear speeds.",
 		physicalInterpretation: "Consider a particle on a spinning sphere or tilted shaft at angle $\\phi$ from $\\vec{\\omega}$. The cross product $|\\vec{v}| = |\\vec{\\omega} \\times \\vec{r}| = \\omega r \\sin\\phi$ cleanly projects $\\vec{r}$ onto the plane perpendicular to the axis—showing why a city on Earth’s equator ($\\phi = 90^\\circ$) moves much faster linearly than one at latitude $45^\\circ$ ($\\phi = 45^\\circ$), even though both complete one rotation in $24\\text{ h}$.",
 		mathematicalFormulation: {
@@ -15874,7 +15874,7 @@ var CIRCULAR_MOTION_TOPICS = [
 			description: "When $\\vec{r}$ makes angle $\\phi$ with $\\vec{\\omega}$, the particle traces a horizontal circle of radius $r_\\perp = r\\sin\\phi$ around the axis.",
 			diagram: {
 				kind: "example-angular-velocity",
-				caption: "Example 4.2: Linear speed depends on perpendicular axis distance r⊥ = r sin φ while ω⃗ stays identical everywhere."
+				caption: "Example 4.2: Linear speed depends on perpendicular axis distance r⊥ = r sin φ while ω stays identical everywhere."
 			}
 		},
 		workedExample: {
@@ -15921,7 +15921,7 @@ var CIRCULAR_MOTION_TOPICS = [
 		order: 10,
 		sectionNumber: "4.5.2",
 		title: "Angular Acceleration Vector",
-		shortDescription: "Define α⃗ = dω⃗/dt and differentiate v⃗ = ω⃗ × r⃗ in 3D to recover tangential acceleration α⃗ × r⃗ and centripetal acceleration ω⃗ × (ω⃗ × r⃗).",
+		shortDescription: "Define $\\vec{\\alpha} = d\\vec{\\omega}/dt$ and differentiate $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ in 3D to recover tangential $\\vec{\\alpha} \\times \\vec{r}$ and centripetal $\\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$.",
 		conceptIntro: "When rotation speeds up, slows down, or changes axis orientation, the angular velocity vector $\\vec{\\omega}(t)$ changes in time. Its derivative is the angular acceleration vector $\\vec{\\alpha} = d\\vec{\\omega}/dt$.",
 		physicalInterpretation: "For rotation around a fixed $z$-axis, $\\vec{\\alpha} = \\alpha_z\\hat{k}$ is parallel to $\\vec{\\omega}$ when spinning up and antiparallel to $\\vec{\\omega}$ when braking. Differentiating $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ produces two distinct vector terms: $\\vec{\\alpha} \\times \\vec{r}$ (tangential acceleration) plus $\\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$ (centripetal acceleration directed radially inward).",
 		mathematicalFormulation: {
@@ -15940,7 +15940,7 @@ var CIRCULAR_MOTION_TOPICS = [
 			description: "In 3D, $\\vec{\\alpha}$ aligns along $+z$ (speeding up) or $-z$ (slowing down); crossing $\\vec{\\alpha}$ with $\\vec{r}$ creates $\\vec{a}_t$ while $\\vec{\\omega} \\times \\vec{v}$ points radially inward.",
 			diagram: {
 				kind: "angular-accel-vector",
-				caption: "3D decomposition: α⃗ × r⃗ produces tangential acceleration and ω⃗ × (ω⃗ × r⃗) points inward."
+				caption: "3D decomposition: α × r produces tangential acceleration and ω × (ω × r) points inward."
 			}
 		},
 		workedExample: {
@@ -16069,9 +16069,9 @@ var CIRCULAR_MOTION_TOPICS = [
 		order: 12,
 		sectionNumber: "4.6",
 		title: "Non-Circular Central Planar Motion & Coriolis Term",
-		shortDescription: "Allow radius r(t) to vary in time and differentiate r⃗ = r r̂ twice to obtain polar velocity and acceleration—revealing the Coriolis term 2 ṙ θ̇ θ̂.",
+		shortDescription: "Allow radius $r(t)$ to vary in time and differentiate $\\vec{r} = r\\hat{r}$ twice to obtain polar velocity and acceleration—revealing the Coriolis term $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$.",
 		conceptIntro: "What happens when a particle moves along a curved planar path whose radius $r(t)$ is no longer constant—like a planet on an ellipse, a bead sliding outward along a rotating rod, or an object spiraling away from a center? Now both $r(t)$ and $\\hat{r}(t)$ vary with time.",
-		physicalInterpretation: "Differentiating $\\vec{r} = r\\hat{r}$ gives velocity $\\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}$. Differentiating once more produces four terms: $\\ddot{r}\\hat{r}$ (radial curvature), $-r\\dot{\\theta}^2\\hat{r}$ (centripetal), $r\\ddot{\\theta}\\hat{\\theta}$ (Euler angular acceleration), and the remarkable **Coriolis term** $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$. Half of $2\\dot{r}\\dot{\\theta}$ comes from changing the tangential speed $r\\dot{\\theta}$ as $r$ grows ($\\dot{r}\\dot{\\theta}$), and the other half comes from rotating the outward radial velocity $\\dot{r}\\hat{r}$ into the $\\hat{\\theta}$ direction!",
+		physicalInterpretation: "Differentiating $\\vec{r} = r\\hat{r}$ gives velocity $\\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}$. Differentiating once more produces four terms: $\\ddot{r}\\hat{r}$ (radial curvature), $-r\\dot{\\theta}^2\\hat{r}$ (centripetal), $r\\ddot{\\theta}\\hat{\\theta}$ (Euler angular acceleration), and the Coriolis term $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$. Half of $2\\dot{r}\\dot{\\theta}$ comes from changing the tangential speed $r\\dot{\\theta}$ as $r$ grows ($\\dot{r}\\dot{\\theta}$), and the other half comes from rotating the outward radial velocity $\\dot{r}\\hat{r}$ into the $\\hat{\\theta}$ direction!",
 		mathematicalFormulation: {
 			summary: "Full polar kinematics in a plane follows directly from applying the product rule twice to $\\vec{r}(t) = r(t)\\hat{r}(\\theta(t))$.",
 			equations: [
@@ -16404,6 +16404,743 @@ var CIRCULAR_MOTION_EXERCISES = [
 		explanation: "With $\\ddot{\\theta} = 0$, the entire transverse acceleration is the Coriolis term $a_\\theta = 2\\dot{r}\\dot{\\theta} = 2(2.0)(3.0) = +12.0\\text{ m/s}^2$."
 	}
 ];
+// src/content/subjects/classicalMechanics/newtonsLaws/topics.ts
+var NEWTONS_LAWS_TOPICS = [
+	{
+		id: "force-standard-body",
+		chapterId: "dynamics",
+		order: 1,
+		sectionNumber: "5.1",
+		title: "Force, Quantity of Matter & Standard Body",
+		shortDescription: "Define force operationally from the acceleration it produces on a standard 1 kg body: F = m_s a_s.",
+		conceptIntro: "Kinematics describes how objects move—position, velocity, and acceleration—without asking why motion changes. Dynamics introduces the concept of force as an interaction that changes an object’s state of motion. Rather than leaving \"force\" vague, Newtonian mechanics builds an exact operational definition using a chosen standard reference body.",
+		physicalInterpretation: "Suppose we select a standard body of unit mass $m_s = 1.00\\text{ kg}$ (historically a platinum-iridium cylinder, now linked to fundamental constants) placed on a horizontal frictionless track. Stretching a spring by a fixed displacement $\\Delta x$ pulls this standard body with a reproducible acceleration $\\vec{a}_s$. We define a $1\\text{ N}$ force as the pull that accelerates a $1\\text{ kg}$ standard mass at $1\\text{ m/s}^2$.",
+		mathematicalFormulation: {
+			summary: "Using the calibrated standard mass $m_s$, the magnitude and direction of any force applied to it are read straight from its resulting acceleration vector $\\vec{a}_s$.",
+			equations: [{
+				label: "Operational Force Definition",
+				latex: "\\vec{F} = m_s\\,\\vec{a}_s",
+				context: "Force is proportional to and collinear with the acceleration it induces on the standard mass $m_s$."
+			}, {
+				label: "SI Unit of Force (Newton)",
+				latex: "1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2",
+				context: "One newton accelerates a $1.0\\text{ kg}$ standard body at $1.0\\text{ m/s}^2$."
+			}]
+		},
+		visualExplanation: {
+			description: "Stretching a calibrated spring by fixed extensions $\\Delta x$, $2\\Delta x$, and $3\\Delta x$ pulls the standard $1\\text{ kg}$ body with proportionately scaled accelerations $\\vec{a}_s$, $2\\vec{a}_s$, and $3\\vec{a}_s$.",
+			diagram: {
+				kind: "newton-standard-body",
+				caption: "Operational force calibration: pulling a 1 kg standard body on a frictionless surface."
+			}
+		},
+		workedExample: {
+			title: "Calibrating a Spring Pull on the Standard Body",
+			problem: "A horizontal spring stretched by $4.0\\text{ cm}$ pulls a standard $m_s = 1.00\\text{ kg}$ block across a frictionless air track, giving it a steady acceleration $a_s = 3.20\\text{ m/s}^2$ east. Find the applied force vector.",
+			given: ["m_s = 1.00\\text{ kg}", "a_s = 3.20\\text{ m/s}^2\\text{ (east)}"],
+			steps: [{
+				explanation: "Apply the operational definition $F = m_s a_s$.",
+				math: "F = (1.00\\text{ kg})(3.20\\text{ m/s}^2) = 3.20\\text{ N}"
+			}, {
+				explanation: "Assign the direction of the force to match the acceleration vector $\\vec{a}_s$.",
+				math: "\\vec{F} = 3.20\\text{ N east}"
+			}],
+			answer: "$\\vec{F} = 3.20\\text{ N}$ directed east."
+		},
+		simulationId: "newton-force-mass",
+		checkYourUnderstanding: {
+			prompt: "If a calibrated spring pulls a $1.0\\text{ kg}$ standard body with acceleration $4.5\\text{ m/s}^2$, what force magnitude does that same extension exert?",
+			options: [
+				"$0.22\\text{ N}$",
+				"$4.5\\text{ N}$",
+				"$5.5\\text{ N}$",
+				"$9.8\\text{ N}$"
+			],
+			correctIndex: 1,
+			explanation: "By $F = m_s a_s = (1.0\\text{ kg})(4.5\\text{ m/s}^2) = 4.5\\text{ N}$."
+		},
+		keywords: [
+			"5.1",
+			"force",
+			"standard body",
+			"quantity of matter",
+			"newton",
+			"F = m_s a_s"
+		]
+	},
+	{
+		id: "vector-superposition-forces",
+		chapterId: "dynamics",
+		order: 2,
+		sectionNumber: "5.1a",
+		title: "Accelerations and Forces Add as Vectors",
+		shortDescription: "Experimentally verify force superposition: simultaneous pulls produce a net acceleration equal to the vector sum of individual accelerations.",
+		conceptIntro: "When two calibrated springs pull on a standard body simultaneously at an angle, does the body accelerate along one force, average them, or follow a vector sum? Experiments show that forces and the accelerations they cause obey exact vector superposition.",
+		physicalInterpretation: "If force $\\vec{F}_1$ acting alone produces acceleration $\\vec{a}_1$ and force $\\vec{F}_2$ acting alone produces $\\vec{a}_2$, then applying $\\vec{F}_1$ and $\\vec{F}_2$ together produces net acceleration $\\vec{a}_{\\text{net}} = \\vec{a}_1 + \\vec{a}_2$. Equivalently, the two pulls act identically to a single resultant force $\\vec{F}_{\\text{net}} = \\vec{F}_1 + \\vec{F}_2$ computed via Cartesian components or tip-to-tail geometry.",
+		mathematicalFormulation: {
+			summary: "Superposition allows any collection of external forces acting on a particle to be summed component-by-component into one equivalent net force.",
+			equations: [{
+				label: "Vector Superposition of Forces",
+				latex: "\\vec{F}_{\\text{net}} = \\sum_{i=1}^{N} \\vec{F}_i = \\left(\\sum F_{ix}\\right)\\hat{i} + \\left(\\sum F_{iy}\\right)\\hat{j}",
+				context: "Each axis sums algebraically as independent scalar components."
+			}, {
+				label: "Superposition of Accelerations",
+				latex: "\\vec{a}_{\\text{net}} = \\vec{a}_1 + \\vec{a}_2 + \\dots = \\frac{\\vec{F}_{\\text{net}}}{m}",
+				context: "Simultaneous interactions superimpose linearly without distorting one another."
+			}]
+		},
+		visualExplanation: {
+			description: "Pulls $\\vec{F}_1$ and $\\vec{F}_2$ form two adjacent sides of a parallelogram whose diagonal is the net force $\\vec{F}_{\\text{net}}$, aligned strictly with $\\vec{a}_{\\text{net}}$.",
+			diagram: {
+				kind: "newton-force-superposition",
+				caption: "Vector addition of forces F₁ and F₂ produces net acceleration a_net = (F₁ + F₂)/m."
+			}
+		},
+		workedExample: {
+			title: "Two Perpendicular Ropes Pulling a Sled",
+			problem: "Two ropes pull horizontally on a $4.0\\text{ kg}$ sled on frictionless ice: $\\vec{F}_1 = 12\\text{ N}$ east ($0^\\circ$) and $\\vec{F}_2 = 16\\text{ N}$ north ($90^\\circ$). Find the net force magnitude, direction, and resulting acceleration.",
+			given: [
+				"m = 4.0\\text{ kg}",
+				"\\vec{F}_1 = (12, 0)\\text{ N}",
+				"\\vec{F}_2 = (0, 16)\\text{ N}"
+			],
+			steps: [
+				{
+					explanation: "Sum $x$ and $y$ components to obtain $\\vec{F}_{\\text{net}}$.",
+					math: "\\vec{F}_{\\text{net}} = 12\\hat{i} + 16\\hat{j}\\text{ N}"
+				},
+				{
+					explanation: "Compute magnitude and angle of $\\vec{F}_{\\text{net}}$.",
+					math: "|\\vec{F}_{\\text{net}}| = \\sqrt{12^2 + 16^2} = 20\\text{ N}, \\quad \\theta = \\arctan\\!\\left(\\frac{16}{12}\\right) = 53.1^\\circ\\text{ N of E}"
+				},
+				{
+					explanation: "Divide by mass $m = 4.0\\text{ kg}$ to get $\\vec{a}_{\\text{net}}$.",
+					math: "|\\vec{a}_{\\text{net}}| = \\frac{20\\text{ N}}{4.0\\text{ kg}} = 5.0\\text{ m/s}^2\\text{ at }53.1^\\circ"
+				}
+			],
+			answer: "$\\vec{F}_{\\text{net}} = 20\\text{ N}$ at $53.1^\\circ$, producing $a = 5.0\\text{ m/s}^2$ in the same direction."
+		},
+		simulationId: "newton-force-mass",
+		checkYourUnderstanding: {
+			prompt: "Two $10\\text{ N}$ forces act on a body at $+60^\\circ$ and $-60^\\circ$ relative to the $+x$ axis. What is the magnitude of the resultant force?",
+			options: [
+				"$0\\text{ N}$",
+				"$10\\text{ N}$",
+				"$17.3\\text{ N}$",
+				"$20\\text{ N}$"
+			],
+			correctIndex: 1,
+			explanation: "The $y$-components $\\pm 10\\sin 60^\\circ$ cancel, leaving $F_x = 10\\cos 60^\\circ + 10\\cos 60^\\circ = 5 + 5 = 10\\text{ N}$."
+		},
+		keywords: [
+			"superposition",
+			"vector addition of forces",
+			"net force",
+			"resultant force"
+		]
+	},
+	{
+		id: "example-post-equilibrium",
+		chapterId: "dynamics",
+		order: 3,
+		sectionNumber: "Example 5.1",
+		title: "Post in Equilibrium",
+		shortDescription: "Resolve horizontal tension pulls on a stationary post to compute the balancing force required for static equilibrium (ΣF = 0).",
+		conceptIntro: "When an object remains stationary ($\\vec{a} = \\vec{0}$), every individual force acting on it may be large—yet their vector sum vanishes completely. A classic engineering problem is a vertical post anchored in the ground while pulled sideways by multiple taut cables.",
+		physicalInterpretation: "Because the post neither translates nor tips ($∑\\vec{F} = \\vec{0}$), the ground exerts a horizontal shear reaction force $\\vec{F}_g$ (or a third guy-wire pulls back) equal in magnitude and opposite in direction to the vector sum of the cable tensions: $\\vec{F}_g = -(\\vec{T}_1 + \\vec{T}_2)$. Geometrically, the three force arrows close into a closed triangle.",
+		mathematicalFormulation: {
+			summary: "Static equilibrium enforces simultaneous force balance along both independent coordinate axes.",
+			equations: [{
+				label: "Equilibrium Condition",
+				latex: "\\sum \\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_g = \\vec{0}",
+				context: "Zero acceleration requires all horizontal and vertical components to sum to zero."
+			}, {
+				label: "Balancing Ground / Cable Reaction",
+				latex: "F_{gx} = -(F_{1x} + F_{2x}), \\quad F_{gy} = -(F_{1y} + F_{2y})",
+				context: "Gives the exact components of the balancing force $\\vec{F}_g = -\\vec{F}_{\\text{applied}}$."
+			}]
+		},
+		visualExplanation: {
+			description: "Top-down view of a post pulled by cables $\\vec{F}_1$ and $\\vec{F}_2$, balanced into static equilibrium by ground/anchor force $\\vec{F}_g = -(\\vec{F}_1 + \\vec{F}_2)$.",
+			diagram: {
+				kind: "newton-post-equilibrium",
+				caption: "Example 5.1: Closed force balance on a stationary post pulled by three horizontal forces."
+			}
+		},
+		workedExample: {
+			title: "Example 5.1 — Balancing Two Ropes on a Fence Post",
+			problem: "Two horizontal ropes pull on a vertical post fixed in the ground: $\\vec{F}_1 = 80\\text{ N}$ due east ($0^\\circ$) and $\\vec{F}_2 = 60\\text{ N}$ at $60^\\circ$ north of east. Find the magnitude and direction of the horizontal force $\\vec{F}_g$ exerted by the ground to keep the post in equilibrium.",
+			given: ["\\vec{F}_1 = (80, 0)\\text{ N}", "\\vec{F}_2 = (60\\cos 60^\\circ, 60\\sin 60^\\circ)\\text{ N}"],
+			steps: [
+				{
+					explanation: "Compute the Cartesian components of $\\vec{F}_1$ and $\\vec{F}_2$.",
+					math: "F_{1x} = 80\\text{ N},\\; F_{1y} = 0; \\quad F_{2x} = 30.0\\text{ N},\\; F_{2y} = 51.96\\text{ N}"
+				},
+				{
+					explanation: "Enforce $\\sum F_x = 0$ and $\\sum F_y = 0$ to solve for $\\vec{F}_g$.",
+					math: "F_{gx} = -(80 + 30) = -110.0\\text{ N}, \\quad F_{gy} = -51.96\\text{ N}"
+				},
+				{
+					explanation: "Compute magnitude and standard polar direction of $\\vec{F}_g$.",
+					math: "|\\vec{F}_g| = \\sqrt{(-110.0)^2 + (-51.96)^2} = 121.7\\text{ N}, \\quad \\theta_g = -154.7^\\circ\\text{ (or }25.3^\\circ\\text{ S of W)}"
+				}
+			],
+			answer: "$|\\vec{F}_g| = 121.7\\text{ N}$ directed $25.3^\\circ$ south of west (closing $\\sum \\vec{F} = \\vec{0}$)."
+		},
+		simulationId: "newton-force-mass",
+		checkYourUnderstanding: {
+			prompt: "A post in static equilibrium is pulled by $\\vec{F}_1 = 30\\hat{i}\\text{ N}$ and $\\vec{F}_2 = 40\\hat{j}\\text{ N}$. What balancing force $\\vec{F}_3$ must act on the post?",
+			options: [
+				"$50\\text{ N}$ at $+53.1^\\circ$",
+				"$-30\\hat{i} - 40\\hat{j}\\text{ N}$ (magnitude $50\\text{ N}$ at $-126.9^\\circ$)",
+				"$70\\text{ N}$ along $-\\hat{i}$",
+				"$0\\text{ N}$"
+			],
+			correctIndex: 1,
+			explanation: "Equilibrium requires $\\vec{F}_3 = -(\\vec{F}_1 + \\vec{F}_2) = -30\\hat{i} - 40\\hat{j}\\text{ N}$, with magnitude $\\sqrt{30^2 + 40^2} = 50\\text{ N}$."
+		},
+		keywords: [
+			"example 5.1",
+			"post in equilibrium",
+			"static equilibrium",
+			"equilibrant",
+			"force balance"
+		]
+	},
+	{
+		id: "mass-calibration",
+		chapterId: "dynamics",
+		order: 4,
+		sectionNumber: "5.1.1",
+		title: "Mass Calibration",
+		shortDescription: "Compare accelerations under an identical force to calibrate inertial mass m_in = m_s (a_s / a_in) independently of gravity.",
+		conceptIntro: "How do we measure the inertial mass of an unknown object without relying on a spring scale or planetary gravity? By applying the exact same calibrated force to both our standard body $m_s$ and the unknown body $m_{\\text{in}}$, and comparing how sluggishly each responds.",
+		physicalInterpretation: "Inertial mass measures an object’s intrinsic resistance to changes in velocity. If the same stretched spring accelerates a $1\\text{ kg}$ standard puck at $6\\text{ m/s}^2$ and accelerates an unknown metal block at only $2\\text{ m/s}^2$ (one-third as fast), then the unknown block has three times the inertia: $m_{\\text{in}} = 3\\text{ kg}$. Furthermore, inertial masses are strictly additive ($m_{A+B} = m_A + m_B$).",
+		mathematicalFormulation: {
+			summary: "Equating the calibrated force $F_s = m_s a_s$ applied to both bodies defines inertial mass purely from kinematics.",
+			equations: [{
+				label: "Inertial Mass Calibration Formula",
+				latex: "m_{\\text{in}} = m_s \\frac{a_s}{a_{\\text{in}}}",
+				context: "Smaller observed acceleration under the same force implies proportionally larger inertial mass."
+			}, {
+				label: "Additivity of Mass",
+				latex: "m_{1+2} = m_1 + m_2 \\implies a_{1+2} = \\frac{F}{m_1 + m_2}",
+				context: "Joining two calibrated bodies produces the arithmetic sum of their inertial masses."
+			}]
+		},
+		visualExplanation: {
+			description: "Identical springs apply equal force $F$ to the standard $1\\text{ kg}$ cart and an unknown cart; the ratio of track accelerations reveals $m_{\\text{in}} = m_s (a_s / a_{\\text{in}})$.",
+			diagram: {
+				kind: "newton-mass-calibration",
+				caption: "Equal force F accelerates the 1 kg standard body more rapidly than a heavier unknown mass."
+			}
+		},
+		workedExample: {
+			title: "Calibrating an Unknown Spacecraft Sample Mass",
+			problem: "In microgravity, a spring thruster applies a fixed force that accelerates a $1.00\\text{ kg}$ reference block at $a_s = 6.40\\text{ m/s}^2$. When attached to a rock sample, the same thruster produces $a_{\\text{in}} = 1.60\\text{ m/s}^2$. What is the rock’s inertial mass?",
+			given: [
+				"m_s = 1.00\\text{ kg}",
+				"a_s = 6.40\\text{ m/s}^2",
+				"a_{\\text{in}} = 1.60\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Use the inverse acceleration ratio $m_{\\text{in}} = m_s (a_s / a_{\\text{in}})$.",
+				math: "m_{\\text{in}} = (1.00\\text{ kg}) \\frac{6.40\\text{ m/s}^2}{1.60\\text{ m/s}^2} = 4.00\\text{ kg}"
+			}, {
+				explanation: "Verify that both experience the same calibrated force $F = 6.40\\text{ N}$.",
+				math: "F = m_{\\text{in}} a_{\\text{in}} = (4.00)(1.60) = 6.40\\text{ N}"
+			}],
+			answer: "$m_{\\text{in}} = 4.00\\text{ kg}$."
+		},
+		simulationId: "newton-force-mass",
+		checkYourUnderstanding: {
+			prompt: "A constant force accelerates a $1.0\\text{ kg}$ standard mass at $9.0\\text{ m/s}^2$ and an unknown crate at $1.5\\text{ m/s}^2$. What is the crate’s inertial mass?",
+			options: [
+				"$0.17\\text{ kg}$",
+				"$6.0\\text{ kg}$",
+				"$7.5\\text{ kg}$",
+				"$13.5\\text{ kg}$"
+			],
+			correctIndex: 1,
+			explanation: "$m_{\\text{in}} = m_s (a_s / a_{\\text{in}}) = 1.0 \\times (9.0 / 1.5) = 6.0\\text{ kg}$."
+		},
+		keywords: [
+			"5.1.1",
+			"mass calibration",
+			"inertial mass",
+			"standard body",
+			"additivity"
+		]
+	},
+	{
+		id: "newtons-first-law-inertial-frames",
+		chapterId: "dynamics",
+		order: 5,
+		sectionNumber: "5.2",
+		title: "Newton's First Law, Inertial Frames & Galileo",
+		shortDescription: "Analyze force-free motion (F_net = 0 -> v = const), Galilean invariance across constant-velocity frames, and fictitious forces in accelerating frames.",
+		conceptIntro: "Newton’s First Law (originally discovered by Galileo) states that an isolated body with zero net external force maintains constant velocity—either staying at rest or gliding straight at constant speed. Just as importantly, this law defines the special class of reference frames in which Newton’s laws hold without artificial extra forces: inertial frames.",
+		physicalInterpretation: "Galileo argued via his ship thought experiment that no mechanical experiment inside a smoothly sailing cabin (constant velocity $\\vec{V}_0$) can distinguish motion from rest because $\\vec{a}' = \\vec{a}$. However, inside a braking or accelerating train ($\\vec{A}_{\\text{frame}} \\neq \\vec{0}$), a frictionless puck appears to lurch backward by $\\vec{a}' = -\\vec{A}_{\\text{frame}}$ even though zero real horizontal force touches it—proving the accelerating train is non-inertial.",
+		mathematicalFormulation: {
+			summary: "Galilean relativity leaves acceleration invariant between inertial frames moving at constant relative velocity $\\vec{V}_0$, whereas frame acceleration $\\vec{A}_{\\text{frame}}$ introduces an apparent fictitious term.",
+			equations: [{
+				label: "Newton's First Law (Law of Inertia)",
+				latex: "\\vec{F}_{\\text{net}} = \\vec{0} \\iff \\vec{a} = \\frac{d\\vec{v}}{dt} = \\vec{0} \\;(\\text{in inertial frames})",
+				context: "Rest and straight-line constant velocity are physically equivalent states."
+			}, {
+				label: "Galilean Transformation (Inertial vs. Accelerating Frame)",
+				latex: "\\vec{v}' = \\vec{v} - \\vec{V}_0, \\quad \\vec{a}' = \\vec{a} - \\vec{A}_{\\text{frame}}",
+				context: "When $\\vec{A}_{\\text{frame}} = \\vec{0}$, $\\vec{a}' = \\vec{a}$; when $\\vec{A}_{\\text{frame}} \\neq \\vec{0}$, an apparent pseudo-force $-m\\vec{A}_{\\text{frame}}$ appears."
+			}]
+		},
+		visualExplanation: {
+			description: "A frictionless puck stays at constant horizontal velocity in the ground frame while an accelerating train frame sees an apparent backward deflection $-m\\vec{A}_{\\text{frame}}$.",
+			diagram: {
+				kind: "newton-inertial-frames",
+				caption: "Inertial constant-velocity cabin (Galileo) vs. non-inertial accelerating train frame."
+			}
+		},
+		workedExample: {
+			title: "Coffee Cup on a Frictionless Dash in an Accelerating Train",
+			problem: "A passenger sits in a train accelerating forward at $A_{\\text{frame}} = +2.5\\text{ m/s}^2$ relative to the ground, watching a $0.40\\text{ kg}$ hockey puck glide on a frictionless table. Find the puck’s acceleration and apparent force in (a) the ground frame and (b) the train’s frame.",
+			given: [
+				"m = 0.40\\text{ kg}",
+				"A_{\\text{frame}} = +2.5\\text{ m/s}^2",
+				"F_{\\text{real,horiz}} = 0"
+			],
+			steps: [{
+				explanation: "In the ground inertial frame, no horizontal force acts on the puck.",
+				math: "a_{\\text{ground}} = 0\\text{ m/s}^2, \\quad F_{\\text{real}} = 0\\text{ N}"
+			}, {
+				explanation: "Transform into the accelerating train frame via $a' = a_{\\text{ground}} - A_{\\text{frame}}$.",
+				math: "a' = 0 - 2.5 = -2.5\\text{ m/s}^2 \\implies F_{\\text{fictitious}} = m a' = (0.40)(-2.5) = -1.0\\text{ N}"
+			}],
+			answer: "Ground frame: $a = 0$ (obeys First Law). Train frame: $a' = -2.5\\text{ m/s}^2$, requiring a $-1.0\\text{ N}$ fictitious force."
+		},
+		simulationId: "newton-inertial-frames",
+		checkYourUnderstanding: {
+			prompt: "Inside a windowless train moving in a straight line at constant velocity $120\\text{ km/h}$, you drop a ball straight down from your hand. Where does it land relative to your feet?",
+			options: [
+				"Far behind your feet because the train moves forward",
+				"Ahead of your feet",
+				"Directly at your feet, identical to standing still on the platform",
+				"It floats without falling"
+			],
+			correctIndex: 2,
+			explanation: "A constant-velocity straight-line train is an inertial frame; by Galilean invariance, the dropped ball keeps horizontal speed $120\\text{ km/h}$ and falls straight to your feet."
+		},
+		keywords: [
+			"5.2",
+			"newtons first law",
+			"inertia",
+			"inertial frame",
+			"galileo",
+			"relative motion",
+			"fictitious force"
+		]
+	},
+	{
+		id: "momentum-impulse-second-law",
+		chapterId: "dynamics",
+		order: 6,
+		sectionNumber: "5.3",
+		title: "Momentum, Impulse & Newton's Second Law",
+		shortDescription: "Connect linear momentum p = mv and impulse I = FΔt = Δp to the general dynamical law F = dp/dt and constant-mass F = ma.",
+		conceptIntro: "Newton originally formulated his Second Law not merely as $\\vec{F} = m\\vec{a}$, but in terms of the \"quantity of motion\"—what we now call linear momentum $\\vec{p} = m\\vec{v}$. Expressing dynamics as $\\vec{F} = d\\vec{p}/dt$ remains valid even when mass changes (like a rocket burning propellant) or speeds approach relativity.",
+		physicalInterpretation: "A force acting over a time interval $\\Delta t$ delivers an impulse $\\vec{I} = \\int \\vec{F}(t)\\,dt$ equal to the shaded area under the $F(t)$ curve. By integrating $\\vec{F} = d\\vec{p}/dt$, that impulse equals the exact vector change in momentum $\\Delta \\vec{p} = \\vec{p}_f - \\vec{p}_i$. When mass $m$ is constant, differentiating $\\vec{p} = m\\vec{v}$ immediately gives $\\vec{F}_{\\text{net}} = m\\vec{a}$.",
+		mathematicalFormulation: {
+			summary: "Impulse links force-over-time directly to momentum transfer $\\Delta \\vec{p}$.",
+			equations: [{
+				label: "Momentum & Newton’s Second Law",
+				latex: "\\vec{p} = m\\vec{v}, \\quad \\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} \\xrightarrow{m=\\text{const}} m\\vec{a}",
+				context: "Rate of change of linear momentum equals net external force."
+			}, {
+				label: "Impulse–Momentum Theorem",
+				latex: "\\vec{I} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\vec{F}_{\\text{avg}}\\,\\Delta t = \\Delta \\vec{p} = m\\vec{v}_2 - m\\vec{v}_1",
+				context: "Area under the force–time graph gives total momentum delivered."
+			}]
+		},
+		visualExplanation: {
+			description: "A time-varying force pulse $F(t)$ encloses impulse area $I = \\Delta p$, shifting the cart’s momentum bar from $p_i = m v_i$ to $p_f = p_i + I$.",
+			diagram: {
+				kind: "newton-impulse-momentum",
+				caption: "Shaded area under F(t) equals delivered impulse I = Δp = mΔv."
+			}
+		},
+		workedExample: {
+			title: "Triangular Force Pulse on a Hockey Puck",
+			problem: "A $0.25\\text{ kg}$ hockey puck glides initially at $v_0 = +4.0\\text{ m/s}$. A stick strikes it in the same direction with a triangular force pulse rising linearly from $0$ to $F_{\\text{peak}} = 30\\text{ N}$ and back to $0$ over $\\Delta t = 0.20\\text{ s}$. Find the impulse $I$, average force $F_{\\text{avg}}$, and final speed $v_f$.",
+			given: [
+				"m = 0.25\\text{ kg}",
+				"v_0 = 4.0\\text{ m/s}",
+				"F_{\\text{peak}} = 30\\text{ N}",
+				"\\Delta t = 0.20\\text{ s}"
+			],
+			steps: [
+				{
+					explanation: "Compute impulse as the triangular area under $F(t)$.",
+					math: "I = \\tfrac{1}{2} F_{\\text{peak}} \\Delta t = \\tfrac{1}{2}(30\\text{ N})(0.20\\text{ s}) = 3.0\\text{ N}\\cdot\\text{s}"
+				},
+				{
+					explanation: "Find average force $F_{\\text{avg}} = I / \\Delta t$ and final momentum $p_f = m v_0 + I$.",
+					math: "F_{\\text{avg}} = \\frac{3.0}{0.20} = 15.0\\text{ N}, \\quad p_f = (0.25)(4.0) + 3.0 = 4.0\\text{ kg}\\cdot\\text{m/s}"
+				},
+				{
+					explanation: "Divide final momentum by mass to obtain $v_f$.",
+					math: "v_f = \\frac{4.0}{0.25} = 16.0\\text{ m/s}"
+				}
+			],
+			answer: "$I = 3.0\\text{ N}\\cdot\\text{s}$, $F_{\\text{avg}} = 15.0\\text{ N}$, and $v_f = 16.0\\text{ m/s}$."
+		},
+		simulationId: "newton-impulse-constraints",
+		checkYourUnderstanding: {
+			prompt: "A $2.0\\text{ kg}$ ball moving right at $+5.0\\text{ m/s}$ bounces straight back left at $-5.0\\text{ m/s}$ after hitting a wall for $0.10\\text{ s}$. What is the magnitude of the average force on the ball?",
+			options: [
+				"$0\\text{ N}$",
+				"$100\\text{ N}$",
+				"$200\\text{ N}$",
+				"$20\\text{ N}$"
+			],
+			correctIndex: 2,
+			explanation: "$\\Delta p = m(v_f - v_0) = 2.0(-5.0 - 5.0) = -20\\text{ kg}\\cdot\\text{m/s}$, so $|F_{\\text{avg}}| = |\\Delta p|/\\Delta t = 20 / 0.10 = 200\\text{ N}$."
+		},
+		keywords: [
+			"5.3",
+			"momentum",
+			"impulse",
+			"F = dp/dt",
+			"F = ma",
+			"I = F dt"
+		]
+	},
+	{
+		id: "equations-of-motion-constraints",
+		chapterId: "dynamics",
+		order: 7,
+		sectionNumber: "5.3a",
+		title: "Equation of Motion, Force Laws & Constraint Forces",
+		shortDescription: "Contrast explicit force laws with geometric constraint forces on a horizontal table, frictionless incline, and gas molecule wall collisions.",
+		conceptIntro: "Writing Newton’s Second Law $\\vec{F}_{\\text{net}} = m\\vec{a}$ turns physics into a differential equation of motion—but only once we know the forces! Forces divide into two classes: explicit physical force laws (like gravity $mg$ or springs $-kx$) and self-adjusting constraint forces (like table normal force $N$, ramp normal force, or container wall forces).",
+		physicalInterpretation: "A constraint force has no fixed formula of its own; instead, a rigid table or incline supplies whatever perpendicular normal force $N$ is required to prevent interpenetration ($a_\\perp = 0$), giving $N = mg$ on a flat table and $N = mg\\cos\\theta$ on a slope of angle $\\theta$. Similarly, rigid container walls confine gas molecules by exerting repeated impulsive constraints $\\Delta p_x = 2mv_x$ on each bounce, creating macroscopic gas pressure $P = F/A$.",
+		mathematicalFormulation: {
+			summary: "Apply $F_\\perp = m a_\\perp = 0$ to solve constraint forces and impulse-rate averaging for microscopic gas pressure.",
+			equations: [{
+				label: "Table & Incline Normal Constraint",
+				latex: "N_{\\text{table}} = mg, \\quad N_{\\text{incline}} = mg\\cos\\theta, \\quad a_\\parallel = g\\sin\\theta",
+				context: "Normal force adapts dynamically to hold perpendicular acceleration at zero."
+			}, {
+				label: "Gas Wall Constraint Impulse & Pressure",
+				latex: "\\Delta p_x = 2 m v_x, \\quad \\bar{F}_{\\text{wall}} = N_{\\text{mol}} \\frac{m v_x^2}{L}, \\quad P = \\frac{\\bar{F}_{\\text{wall}}}{A}",
+				context: "Repeated elastic normal impulses from bouncing molecules sustain steady pressure on the wall."
+			}]
+		},
+		visualExplanation: {
+			description: "Side-by-side comparison of three constraint geometries: vertical support $N = mg$ on a table, tilted support $N = mg\\cos\\theta$ on an incline, and gas molecule reflections creating wall pressure.",
+			diagram: {
+				kind: "newton-constraint-forces",
+				caption: "Constraint forces adjust to preserve geometry: flat table, tilted incline, and reflecting gas molecules."
+			}
+		},
+		workedExample: {
+			title: "Normal Constraint on an Incline & Gas Molecule Wall Force",
+			problem: "(a) A $5.0\\text{ kg}$ crate slides down a frictionless $30^\\circ$ ramp ($g = 9.8\\text{ m/s}^2$). Find the constraint normal force $N$ and down-slope acceleration $a_\\parallel$. (b) If a molecule of mass $m = 5.0 \\times 10^{-26}\\text{ kg}$ strikes a wall perpendicularly at $400\\text{ m/s}$ and rebounds at $400\\text{ m/s}$, find the impulse delivered to the wall.",
+			given: [
+				"m_{\\text{crate}} = 5.0\\text{ kg}",
+				"\\theta = 30^\\circ",
+				"m_{\\text{mol}} = 5.0\\times 10^{-26}\\text{ kg}",
+				"v_x = 400\\text{ m/s}"
+			],
+			steps: [{
+				explanation: "Enforce zero perpendicular acceleration ($N - mg\\cos\\theta = 0$) and solve along the ramp.",
+				math: "N = (5.0)(9.8)\\cos 30^\\circ = 42.4\\text{ N}, \\quad a_\\parallel = g\\sin 30^\\circ = 4.90\\text{ m/s}^2"
+			}, {
+				explanation: "Compute momentum change of the rebounding gas molecule; wall receives equal opposite impulse.",
+				math: "I_{\\text{wall}} = |\\Delta p_x| = 2 m_{\\text{mol}} v_x = 2(5.0\\times 10^{-26})(400) = 4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}"
+			}],
+			answer: "(a) $N = 42.4\\text{ N}$, $a_\\parallel = 4.90\\text{ m/s}^2$; (b) $I_{\\text{wall}} = 4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}$."
+		},
+		simulationId: "newton-impulse-constraints",
+		checkYourUnderstanding: {
+			prompt: "As you tilt a frictionless ramp steeper from $\\theta = 0^\\circ$ toward $\\theta = 90^\\circ$, how does the normal constraint force $N = mg\\cos\\theta$ behave?",
+			options: [
+				"It stays equal to $mg$",
+				"It decreases smoothly from $mg$ down to $0$",
+				"It increases above $mg$",
+				"It reverses direction to point into the ramp"
+			],
+			correctIndex: 1,
+			explanation: "Because $\\cos\\theta$ drops from $1$ at $0^\\circ$ to $0$ at $90^\\circ$, the ramp supports less of the block’s weight until the block is in free fall."
+		},
+		keywords: [
+			"equation of motion",
+			"force laws",
+			"constraint forces",
+			"normal force",
+			"table",
+			"incline",
+			"gas molecules"
+		]
+	},
+	{
+		id: "newtons-third-law-pairs",
+		chapterId: "dynamics",
+		order: 8,
+		sectionNumber: "5.4",
+		title: "Newton's Third Law & Interaction Pairs",
+		shortDescription: "Master mutual action–reaction pairs F₁,₂ = −F₂,₁ acting on distinct bodies, unequal accelerations when masses differ, and momentum balance.",
+		conceptIntro: "Forces never exist in isolation; every force is one half of a mutual interaction between two distinct objects. Newton’s Third Law states that whenever body $2$ exerts a force $\\vec{F}_{1,2}$ on body $1$, body $1$ simultaneously exerts an equal-and-opposite force $\\vec{F}_{2,1} = -\\vec{F}_{1,2}$ on body $2$.",
+		physicalInterpretation: "Two crucial rules prevent the classic Third Law misconceptions. First, $\\vec{F}_{1,2}$ and $\\vec{F}_{2,1}$ NEVER cancel each other because they act on DIFFERENT bodies. Second, equal force magnitude does NOT mean equal acceleration: when a light skater pushes a heavy crate, $|\\vec{F}_{1,2}| = |\\vec{F}_{2,1}|$ is exact, yet the light skater recoils with far larger acceleration ($a_1 = F/m_1 > a_2 = F/m_2$). Note also that $N$ and $mg$ on a book resting on a table act on the SAME book—they balance by equilibrium, not by the Third Law!",
+		mathematicalFormulation: {
+			summary: "Mutual interaction pairs are strictly equal in magnitude, opposite in direction, collinear, and act on opposite partners.",
+			equations: [{
+				label: "Newton's Third Law",
+				latex: "\\vec{F}_{1,2} = -\\vec{F}_{2,1}",
+				context: "Force on body 1 by body 2 equals negative force on body 2 by body 1."
+			}, {
+				label: "Consequence for Accelerations & Momentum",
+				latex: "m_1 \\vec{a}_1 = -m_2 \\vec{a}_2 \\implies \\Delta \\vec{p}_1 + \\Delta \\vec{p}_2 = \\vec{0}",
+				context: "Equal interaction impulses produce opposite momentum changes, conserving isolated pair momentum."
+			}]
+		},
+		visualExplanation: {
+			description: "A light skater ($m_1$) and heavy crate ($m_2$) push off each other with identical interaction force magnitudes $|\\vec{F}_{1,2}| = |\\vec{F}_{2,1}|$, resulting in $a_1 / a_2 = m_2 / m_1$.",
+			diagram: {
+				kind: "newton-third-law-pairs",
+				caption: "Interaction pair F₁,₂ = −F₂,₁ acts on two separate objects, giving larger acceleration to smaller mass."
+			}
+		},
+		workedExample: {
+			title: "Two Ice Skaters Pushing Off Each Other",
+			problem: "Skater 1 ($m_1 = 50\\text{ kg}$) and Skater 2 ($m_2 = 100\\text{ kg}$) face each other on frictionless ice and push off with a mutual horizontal force of magnitude $200\\text{ N}$ for $0.30\\text{ s}$. Find each skater’s force, acceleration, and recoil speed.",
+			given: [
+				"m_1 = 50\\text{ kg}",
+				"m_2 = 100\\text{ kg}",
+				"|F_{1,2}| = |F_{2,1}| = 200\\text{ N}",
+				"\\Delta t = 0.30\\text{ s}"
+			],
+			steps: [
+				{
+					explanation: "Assign Third Law pair forces in opposite directions ($F_{1,2}$ left, $F_{2,1}$ right).",
+					math: "F_{1,2} = -200\\text{ N}, \\quad F_{2,1} = +200\\text{ N}"
+				},
+				{
+					explanation: "Apply $\\vec{F} = m\\vec{a}$ separately to each skater.",
+					math: "a_1 = \\frac{-200}{50} = -4.0\\text{ m/s}^2, \\quad a_2 = \\frac{+200}{100} = +2.0\\text{ m/s}^2"
+				},
+				{
+					explanation: "Compute recoil velocities after $\\Delta t = 0.30\\text{ s}$ and check momentum sum.",
+					math: "v_1 = -1.20\\text{ m/s},\\; v_2 = +0.60\\text{ m/s}; \\quad p_1 + p_2 = -60 + 60 = 0"
+				}
+			],
+			answer: "Both experience $200\\text{ N}$; Skater 1 accelerates at $-4.0\\text{ m/s}^2$ ($v_1 = -1.20\\text{ m/s}$) while Skater 2 accelerates at $+2.0\\text{ m/s}^2$ ($v_2 = +0.60\\text{ m/s}$)."
+		},
+		simulationId: "newton-third-law",
+		checkYourUnderstanding: {
+			prompt: "A heavy truck collides head-on with a small compact car. How does the magnitude of the force the truck exerts on the car compare to the force the car exerts on the truck?",
+			options: [
+				"The truck exerts a much larger force on the car",
+				"The car exerts a larger force because it decelerates more",
+				"The two forces are strictly equal in magnitude at every instant",
+				"Neither exerts a force during elastic contact"
+			],
+			correctIndex: 2,
+			explanation: "By Newton’s Third Law ($\\vec{F}_{\\text{car,truck}} = -\\vec{F}_{\\text{truck,car}}$), the forces are identical in magnitude; the car suffers greater acceleration only because its mass is smaller."
+		},
+		keywords: [
+			"5.4",
+			"newtons third law",
+			"interaction pairs",
+			"action reaction",
+			"F12 = -F21"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/newtonsLaws/exercises.ts
+var NEWTONS_LAWS_EXERCISES = [
+	{
+		id: "nl-q1",
+		chapterId: "dynamics",
+		topicId: "force-standard-body",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A stretched spring pulls a $1.00\\text{ kg}$ standard body across a frictionless track with acceleration $a_s = 5.4\\text{ m/s}^2$. What force magnitude is exerted?",
+		numericAnswer: 5.4,
+		numericTolerance: .05,
+		unit: "N",
+		explanation: "By the operational definition $F = m_s a_s = (1.00\\text{ kg})(5.4\\text{ m/s}^2) = 5.4\\text{ N}$."
+	},
+	{
+		id: "nl-q2",
+		chapterId: "dynamics",
+		topicId: "mass-calibration",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "An identical spring extension accelerates a $1.00\\text{ kg}$ standard body at $a_s = 8.0\\text{ m/s}^2$ and an unknown block at $a_{\\text{in}} = 2.0\\text{ m/s}^2$. Calculate the inertial mass $m_{\\text{in}}$ of the unknown block.",
+		numericAnswer: 4,
+		numericTolerance: .05,
+		unit: "kg",
+		explanation: "Using $m_{\\text{in}} = m_s (a_s / a_{\\text{in}}) = 1.00 \\times (8.0 / 2.0) = 4.0\\text{ kg}$."
+	},
+	{
+		id: "nl-q3",
+		chapterId: "dynamics",
+		topicId: "vector-superposition-forces",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "Two horizontal forces pull on a $2.0\\text{ kg}$ block on frictionless ice: $\\vec{F}_1 = (6.0\\hat{i} + 2.0\\hat{j})\\text{ N}$ and $\\vec{F}_2 = (-2.0\\hat{i} + 1.0\\hat{j})\\text{ N}$. What is the magnitude of the block’s acceleration?",
+		options: [
+			"$1.5\\text{ m/s}^2$",
+			"$2.5\\text{ m/s}^2$",
+			"$5.0\\text{ m/s}^2$",
+			"$7.0\\text{ m/s}^2$"
+		],
+		correctOptionIndex: 1,
+		explanation: "$\\vec{F}_{\\text{net}} = (4.0\\hat{i} + 3.0\\hat{j})\\text{ N}$ has magnitude $\\sqrt{4^2 + 3^2} = 5.0\\text{ N}$, so $a = 5.0 / 2.0 = 2.5\\text{ m/s}^2$."
+	},
+	{
+		id: "nl-q4",
+		chapterId: "dynamics",
+		topicId: "example-post-equilibrium",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the Example 5.1 post equilibrium diagram, two cables pull with $\\vec{F}_1 = 60\\hat{i}\\text{ N}$ and $\\vec{F}_2 = 80\\hat{j}\\text{ N}$. What magnitude must the third balancing ground force $\\vec{F}_g$ supply so $\\sum \\vec{F} = \\vec{0}$?",
+		diagram: {
+			kind: "newton-post-equilibrium",
+			title: "Example 5.1 post in horizontal equilibrium"
+		},
+		options: [
+			"$20\\text{ N}$",
+			"$100\\text{ N}$",
+			"$140\\text{ N}$",
+			"$70\\text{ N}$"
+		],
+		correctOptionIndex: 1,
+		explanation: "Equilibrium requires $\\vec{F}_g = -(\\vec{F}_1 + \\vec{F}_2) = -60\\hat{i} - 80\\hat{j}\\text{ N}$, whose magnitude is $\\sqrt{60^2 + 80^2} = 100\\text{ N}$."
+	},
+	{
+		id: "nl-q5",
+		chapterId: "dynamics",
+		topicId: "newtons-first-law-inertial-frames",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "A puck sits motionless on a frictionless table inside a train. As the train accelerates forward at $+2.0\\text{ m/s}^2$, the puck appears to accelerate backward at $-2.0\\text{ m/s}^2$ inside the cabin. Why?",
+		options: [
+			"Gravity suddenly tilts backward inside trains",
+			"Air drag pushes the puck forward",
+			"The accelerating train is a non-inertial frame, while the puck obeys inertia in the ground frame",
+			"Newton’s Third Law reverses inside moving trains"
+		],
+		correctOptionIndex: 2,
+		explanation: "Because no real horizontal force acts on the puck, its velocity stays constant in the ground inertial frame; the accelerating train overtakes it, creating an apparent pseudo-acceleration $-\\vec{A}_{\\text{frame}}$."
+	},
+	{
+		id: "nl-q6",
+		chapterId: "dynamics",
+		topicId: "newtons-first-law-inertial-frames",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: Any reference frame moving at a constant velocity vector $\\vec{V}_0$ relative to an inertial frame is also a valid inertial frame in which $\\vec{F}_{\\text{net}} = m\\vec{a}$ holds without fictitious forces.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True. Since $\\vec{V}_0$ is constant, $\\vec{A}_{\\text{frame}} = d\\vec{V}_0/dt = \\vec{0}$, so $\\vec{a}' = \\vec{a}$ identically (Galilean invariance)."
+	},
+	{
+		id: "nl-q7",
+		chapterId: "dynamics",
+		topicId: "momentum-impulse-second-law",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A force $F(t)$ acts for $\\Delta t = 0.40\\text{ s}$ with an average value of $F_{\\text{avg}} = 25\\text{ N}$ on a $2.0\\text{ kg}$ cart initially at rest. What speed does the cart reach?",
+		numericAnswer: 5,
+		numericTolerance: .05,
+		unit: "m/s",
+		explanation: "Impulse is $I = F_{\\text{avg}} \\Delta t = (25)(0.40) = 10.0\\text{ N}\\cdot\\text{s} = \\Delta p$, so $v_f = 10.0 / 2.0 = 5.0\\text{ m/s}$."
+	},
+	{
+		id: "nl-q8",
+		chapterId: "dynamics",
+		topicId: "momentum-impulse-second-law",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A particle’s momentum varies with time as $p(t) = 3.0 t^2 + 4.0 t$ (in $\\text{kg}\\cdot\\text{m/s}$). Using $F = dp/dt$, calculate the instantaneous net force at $t = 2.0\\text{ s}$.",
+		numericAnswer: 16,
+		numericTolerance: .05,
+		unit: "N",
+		explanation: "Differentiating gives $F(t) = dp/dt = 6.0 t + 4.0$. At $t = 2.0\\text{ s}$, $F(2.0) = 6.0(2.0) + 4.0 = 16\\text{ N}$."
+	},
+	{
+		id: "nl-q9",
+		chapterId: "dynamics",
+		topicId: "equations-of-motion-constraints",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A $10\\text{ kg}$ block rests on the frictionless $37^\\circ$ incline shown ($\\cos 37^\\circ \\approx 0.80$, $g = 10\\text{ m/s}^2$). What is the normal constraint force $N$ exerted by the ramp?",
+		diagram: {
+			kind: "newton-incline-constraint",
+			title: "Block on frictionless 37 degree incline"
+		},
+		options: [
+			"$60\\text{ N}$",
+			"$80\\text{ N}$",
+			"$100\\text{ N}$",
+			"$125\\text{ N}$"
+		],
+		correctOptionIndex: 1,
+		explanation: "Perpendicular equilibrium gives $N = mg\\cos 37^\\circ = (10)(10)(0.80) = 80\\text{ N}$."
+	},
+	{
+		id: "nl-q10",
+		chapterId: "dynamics",
+		topicId: "equations-of-motion-constraints",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "In a gas box of length $L$, $N_{\\text{mol}}$ molecules of mass $m$ bounce elastically perpendicular to a wall of area $A$ with speed $v_x$. How does each collision contribute to wall pressure?",
+		options: [
+			"Each bounce imparts $\\Delta p_x = m v_x$ at rate $v_x / L$",
+			"Each bounce imparts $\\Delta p_x = 2 m v_x$ at rate $v_x / (2L)$, giving $F_{\\text{avg}} = N_{\\text{mol}} m v_x^2 / L$",
+			"Wall pressure does not depend on molecular speed $v_x$",
+			"Elastic collisions transfer zero impulse to the wall"
+		],
+		correctOptionIndex: 1,
+		explanation: "Reversing velocity from $+v_x$ to $-v_x$ changes momentum by $2 m v_x$, occurring every round-trip time $2L/v_x$, so $\\bar{F} = N_{\\text{mol}}(2mv_x)(v_x/2L) = N_{\\text{mol}}mv_x^2/L$."
+	},
+	{
+		id: "nl-q11",
+		chapterId: "dynamics",
+		topicId: "newtons-third-law-pairs",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the Third Law push diagram, a $40\\text{ kg}$ child pushes a $80\\text{ kg}$ crate on frictionless ice. While pushing, if the child experiences force $120\\text{ N}$ leftward, what are the force on the crate and its acceleration?",
+		diagram: {
+			kind: "newton-third-law-push",
+			title: "Skater and crate Third Law interaction pair"
+		},
+		options: [
+			"$60\\text{ N}$ rightward; $a = 0.75\\text{ m/s}^2$",
+			"$120\\text{ N}$ rightward; $a = 1.50\\text{ m/s}^2$",
+			"$240\\text{ N}$ rightward; $a = 3.00\\text{ m/s}^2$",
+			"$120\\text{ N}$ leftward; $a = 1.50\\text{ m/s}^2$"
+		],
+		correctOptionIndex: 1,
+		explanation: "By $\\vec{F}_{\\text{crate,child}} = -\\vec{F}_{\\text{child,crate}}$, the crate receives $120\\text{ N}$ rightward, giving $a_{\\text{crate}} = 120 / 80 = 1.50\\text{ m/s}^2$."
+	},
+	{
+		id: "nl-q12",
+		chapterId: "dynamics",
+		topicId: "newtons-third-law-pairs",
+		difficulty: "Hard",
+		type: "conceptual",
+		prompt: "A book sits at rest on a table: Earth pulls down with weight $m\\vec{g}$ and the table pushes up with normal force $\\vec{N}$. Why are $\\vec{N}$ and $m\\vec{g}$ NOT a Newton’s Third Law action–reaction pair?",
+		options: [
+			"Because $\\vec{N}$ and $m\\vec{g}$ are not always equal in magnitude",
+			"Because Third Law forces must be gravitational in origin",
+			"Because both $\\vec{N}$ and $m\\vec{g}$ act on the SAME object (the book), whereas Third Law pairs act on two different interacting bodies",
+			"Because the book is not moving"
+		],
+		correctOptionIndex: 2,
+		explanation: "The Third Law partner to Earth’s gravity on the book is the book’s gravitational pull UPWARD on Earth; the partner to the table’s upward normal on the book is the book pushing DOWNWARD on the table."
+	}
+];
 // src/content/registry.ts
 var SUBJECTS = [
 	{
@@ -16430,6 +17167,7 @@ var SUBJECTS = [
 			"kinematics-lab-suite",
 			"kinematics2d-lab-suite",
 			"circular-lab-suite",
+			"newtons-laws-lab-suite",
 			"cm-problem-bank"
 		],
 		accentColor: "#2563EB"
@@ -16534,6 +17272,16 @@ var LEARNING_RESOURCES = [
 		status: "available"
 	},
 	{
+		id: "newtons-laws-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Newton's Laws, Impulse & Constraints Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive labs covering operational mass calibration, Example 5.1 post equilibrium, Galilean inertial vs. accelerating train frames, impulse-momentum, constraint forces (table, incline, gas wall pressure), and Third Law interaction pairs.",
+		chapterIds: ["dynamics"],
+		status: "available"
+	},
+	{
 		id: "cm-problem-bank",
 		subjectId: "classical-mechanics",
 		title: "Applied Mechanics Problem Companion",
@@ -16544,7 +17292,8 @@ var LEARNING_RESOURCES = [
 			"vectors",
 			"kinematics",
 			"kinematics-2d",
-			"circular-motion"
+			"circular-motion",
+			"dynamics"
 		],
 		status: "available"
 	}
@@ -16793,11 +17542,11 @@ var CHAPTERS = [
 		estimatedMinutes: 125,
 		status: "available",
 		learningObjectives: [
-			"Classify central conic orbits (circular, elliptical, parabolic, and hyperbolic Rutherford scattering) governed by F_r = m a_r.",
-			"Use rotating polar unit vectors r̂ and θ̂ and their derivatives to derive v = Rω θ̂ and a = −Rω² r̂ + Rα θ̂.",
-			"Prove circular speed v = Rω and centripetal acceleration |a_r| = v²/R geometrically using isosceles position and velocity triangles.",
-			"Apply 3D right-handed angular velocity ω⃗ and angular acceleration α⃗ via v⃗ = ω⃗ × r⃗ and integrate α(t) → ω(t) → θ(t).",
-			"Derive full polar acceleration on non-circular and spiral trajectories, identifying the transverse Coriolis term 2 ṙ θ̇ θ̂."
+			"Classify central conic orbits (circular, elliptical, parabolic, and hyperbolic Rutherford scattering) governed by $F_r = m a_r$.",
+			"Use rotating polar unit vectors $\\hat{r}$ and $\\hat{\\theta}$ and their derivatives to derive $\\vec{v} = R\\omega\\hat{\\theta}$ and $\\vec{a} = -R\\omega^2\\hat{r} + R\\alpha\\hat{\\theta}$.",
+			"Prove circular speed $v = R\\omega$ and centripetal acceleration $|a_r| = v^2/R$ geometrically using isosceles position and velocity triangles.",
+			"Apply 3D right-handed angular velocity $\\vec{\\omega}$ and angular acceleration $\\vec{\\alpha}$ via $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ and integrate $\\alpha(t) \\to \\omega(t) \\to \\theta(t)$.",
+			"Derive full polar acceleration on non-circular and spiral trajectories, identifying the transverse Coriolis term $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$."
 		],
 		keyEquations: [
 			{
@@ -16864,15 +17613,76 @@ var CHAPTERS = [
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
 		number: 5,
-		title: "Dynamics",
-		summary: "Newton’s Laws of Motion, free-body diagrams, friction, and tension systems.",
-		estimatedMinutes: 120,
-		status: "coming-soon",
-		learningObjectives: [],
-		keyEquations: [],
-		topicIds: [],
-		simulationIds: [],
-		modules: []
+		title: "Newton's Laws of Motion",
+		summary: "Build dynamics from operational force F = m_s a_s and mass calibration to vector force equilibrium, Galilean inertial frames, impulse-momentum F = dp/dt, constraint forces, and Newton’s Third Law pairs.",
+		estimatedMinutes: 130,
+		status: "available",
+		learningObjectives: [
+			"Define force operationally via the acceleration of a standard 1 kg body (F = m_s a_s) and calibrate unknown inertial masses m_in = m_s (a_s / a_in).",
+			"Apply vector superposition of forces and solve static equilibrium conditions (ΣF = 0), including Example 5.1 on a tethered post.",
+			"Distinguish Galilean inertial reference frames from accelerating non-inertial frames where apparent fictitious forces emerge.",
+			"Connect linear momentum p = mv and impulse I = ∫F(t)dt = Δp to Newton’s Second Law F = dp/dt and F = ma.",
+			"Analyze constraint forces (table, incline, gas wall collisions) and Newton’s Third Law interaction pairs F₁,₂ = −F₂,₁."
+		],
+		keyEquations: [
+			{
+				label: "Operational Force & Mass Calibration",
+				latex: "\\vec{F} = m_s\\,\\vec{a}_s, \\quad m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}}",
+				meaning: "Defines force from a standard body and calibrates inertial mass via acceleration ratios."
+			},
+			{
+				label: "Vector Superposition & Equilibrium",
+				latex: "\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i, \\quad \\sum \\vec{F} = \\vec{0}\\;(\\text{equilibrium})",
+				meaning: "Forces add as vectors; static equilibrium requires zero net force along every axis."
+			},
+			{
+				label: "Galilean Frame Transformation",
+				latex: "\\vec{v}' = \\vec{v} - \\vec{V}_0, \\quad \\vec{a}' = \\vec{a} - \\vec{A}_{\\text{frame}}",
+				meaning: "Leaves acceleration invariant across constant-velocity inertial frames."
+			},
+			{
+				label: "Newton's Second Law & Impulse",
+				latex: "\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} = m\\vec{a}, \\quad \\vec{I} = \\int \\vec{F}\\,dt = \\Delta\\vec{p}",
+				meaning: "Links net force directly to momentum rate of change and impulse area."
+			},
+			{
+				label: "Incline & Gas Wall Constraints",
+				latex: "N_{\\text{incline}} = mg\\cos\\theta, \\quad \\Delta p_x = 2mv_x",
+				meaning: "Self-adjusting normal constraints enforce surface and container boundaries."
+			},
+			{
+				label: "Newton's Third Law Pair",
+				latex: "\\vec{F}_{1,2} = -\\vec{F}_{2,1}",
+				meaning: "Mutual interaction forces act on two distinct bodies with equal magnitude and opposite direction."
+			}
+		],
+		topicIds: NEWTONS_LAWS_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"newton-force-mass",
+			"newton-inertial-frames",
+			"newton-impulse-constraints",
+			"newton-third-law"
+		],
+		modules: [
+			...NEWTONS_LAWS_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-newton-lab",
+				kind: "simulation",
+				title: "Interactive Newton's Laws Lab",
+				refId: "newton-force-mass"
+			},
+			{
+				id: "mod-newton-practice",
+				kind: "exercise-set",
+				title: "Newton's Laws Practice & Quiz Set",
+				refId: "dynamics"
+			}
+		]
 	},
 	{
 		id: "work-energy",
@@ -17415,9 +18225,9 @@ var SIMULATIONS = [
 		chapterId: "circular-motion",
 		title: "3D Angular Velocity & Right-Hand Rule",
 		shortTitle: "3D Angular & RHR",
-		summary: "Orbit a 3D frame to inspect axial vectors ω⃗ and α⃗ along ±k̂, cross-product velocity v⃗ = ω⃗ × r⃗, and linear speed v = ω r sin φ across latitudes.",
+		summary: "Orbit a 3D frame to inspect axial vectors ω and α along ±k̂, cross-product velocity v = ω × r, and linear speed v = ω r sin φ across latitudes.",
 		dimension: "3D",
-		learningObjectives: ["Verify the right-hand rule linking counterclockwise (+k̂) and clockwise (−k̂) rotation to ω⃗.", "Adjust polar latitude angle φ to confirm that linear speed depends on perpendicular radius r_⊥ = r sin φ."],
+		learningObjectives: ["Verify the right-hand rule linking counterclockwise (+k̂) and clockwise (−k̂) rotation to axial vector ω.", "Adjust polar latitude angle φ to confirm that linear speed depends on perpendicular radius r_⊥ = r sin φ."],
 		relatedTopics: [
 			"Angular Velocity Vector & Right-Handed System",
 			"Angular Velocity Vector & Spinning Axis",
@@ -17461,19 +18271,114 @@ var SIMULATIONS = [
 			correctIndex: 1,
 			explanation: "With θ̈ = 0, rθ̈ vanishes and only the Coriolis coupling term 2ṙθ̇ remains along θ̂."
 		}
+	},
+	{
+		id: "newton-force-mass",
+		chapterId: "dynamics",
+		title: "Standard Force, Mass Calibration & Post Equilibrium",
+		shortTitle: "Force & Mass Calibration",
+		summary: "Compare accelerations of a 1 kg standard body and unknown test mass under equal spring force, or explore Example 5.1 vector balance on a stationary post.",
+		dimension: "2D",
+		learningObjectives: ["Measure inertial mass m_in = m_s (a_s / a_in) from acceleration ratios under an identical force.", "Close the vector force polygon ΣF = F₁ + F₂ + F_g = 0 for a post in static equilibrium."],
+		relatedTopics: [
+			"Force, Quantity of Matter & Standard Body",
+			"Accelerations and Forces Add as Vectors",
+			"Post in Equilibrium",
+			"Mass Calibration"
+		],
+		keyEquationLatex: "\\begin{aligned} m_{\\text{in}} &= m_s \\frac{a_s}{a_{\\text{in}}} \\\\ \\sum \\vec{F} &= \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_g = \\vec{0} \\end{aligned}",
+		quickCheck: {
+			prompt: "A calibrated spring accelerates a 1.0 kg standard body at 6.0 m/s² and an unknown block at 2.0 m/s². What is the block’s inertial mass?",
+			options: [
+				"0.33 kg",
+				"2.0 kg",
+				"3.0 kg",
+				"12.0 kg"
+			],
+			correctIndex: 2,
+			explanation: "Using $m_{\\text{in}} = m_s (a_s / a_{\\text{in}}) = 1.0 \\times (6.0 / 2.0) = 3.0\\text{ kg}$."
+		}
+	},
+	{
+		id: "newton-inertial-frames",
+		chapterId: "dynamics",
+		title: "Galilean Inertial vs. Accelerating Train Frames",
+		shortTitle: "Inertial Frames",
+		summary: "Observe a frictionless puck simultaneously from the ground inertial frame S and a train cabin S′ as frame acceleration A_frame shifts from 0 (Galileo) to non-zero.",
+		dimension: "2D",
+		learningObjectives: ["Verify Galilean invariance: when A_frame = 0, no horizontal deflection or pseudo-force appears inside the train.", "See how non-zero train acceleration creates an apparent pseudo-force −m A_frame in S′."],
+		relatedTopics: ["Newton's First Law, Inertial Frames & Galileo"],
+		keyEquationLatex: "\\begin{aligned} \\vec{v}' &= \\vec{v} - \\vec{V}_{\\text{train}} \\\\ \\vec{a}' &= \\vec{a} - \\vec{A}_{\\text{frame}} \\end{aligned}",
+		quickCheck: {
+			prompt: "When a train travels straight at constant velocity (A_frame = 0), how does a puck on a frictionless table behave inside the cabin?",
+			options: [
+				"It accelerates backward at −V₀/t",
+				"It stays completely at rest or glides at constant velocity, identical to the ground frame",
+				"It experiences a forward fictitious force",
+				"It floats upward"
+			],
+			correctIndex: 1,
+			explanation: "Any constant-velocity straight-line frame is an inertial frame, so Newton’s First Law holds identically."
+		}
+	},
+	{
+		id: "newton-impulse-constraints",
+		chapterId: "dynamics",
+		title: "Impulse-Momentum & Constraint Forces Lab",
+		shortTitle: "Impulse & Constraints",
+		summary: "Switch between live F(t) force-pulse areas I = ∫F dt = Δp and self-adjusting constraint forces on a table, tilted incline, or gas container wall.",
+		dimension: "2D",
+		learningObjectives: ["Connect shaded area under rectangle, triangle, or half-sine F(t) pulses directly to Δp.", "Contrast N = mg cos θ on an incline with elastic wall reflections Δp_x = 2mv_x creating gas pressure."],
+		relatedTopics: ["Momentum, Impulse & Newton's Second Law", "Equation of Motion, Force Laws & Constraint Forces"],
+		keyEquationLatex: "\\begin{aligned} \\vec{I} &= \\int \\vec{F}(t)\\,dt = \\Delta\\vec{p} \\\\ N_{\\text{incline}} &= mg\\cos\\theta \\end{aligned}",
+		quickCheck: {
+			prompt: "On a frictionless 30° incline, what supplies the perpendicular constraint force keeping a block from sinking into the ramp?",
+			options: [
+				"A fixed constant force equal to mg",
+				"A normal force N = mg cos 30° perpendicular to the ramp surface",
+				"A downward force mg sin 30°",
+				"Static friction"
+			],
+			correctIndex: 1,
+			explanation: "The ramp automatically exerts N = mg cos θ perpendicular to its surface so perpendicular acceleration remains zero."
+		}
+	},
+	{
+		id: "newton-third-law",
+		chapterId: "dynamics",
+		title: "Newton's Third Law & Interaction Pairs",
+		shortTitle: "Third Law Pairs",
+		summary: "Push two bodies of adjustable mass m₁ and m₂ apart on frictionless ice to compare equal-magnitude opposite forces F₁,₂ = −F₂,₁ against distinct accelerations and zero-sum momentum.",
+		dimension: "1D",
+		learningObjectives: ["Verify that |F₁,₂| = |F₂,₁| stays strictly equal even when m₁ and m₂ differ greatly.", "Observe how the lighter mass acquires proportionally greater acceleration while Δp₁ + Δp₂ = 0."],
+		relatedTopics: ["Newton's Third Law & Interaction Pairs"],
+		keyEquationLatex: "\\begin{aligned} \\vec{F}_{1,2} &= -\\vec{F}_{2,1} \\\\ m_1\\vec{a}_1 + m_2\\vec{a}_2 &= \\vec{0} \\end{aligned}",
+		quickCheck: {
+			prompt: "A 50 kg skater pushes a 150 kg crate across frictionless ice with 240 N. Compared to the force on the crate, the force on the skater is:",
+			options: [
+				"Three times larger in magnitude",
+				"One-third as large in magnitude",
+				"Strictly equal in magnitude (240 N) in the opposite direction",
+				"Zero because the crate is heavier"
+			],
+			correctIndex: 2,
+			explanation: "By Newton’s Third Law, interaction forces are always equal in magnitude (240 N) and opposite; only the resulting accelerations differ."
+		}
 	}
 ];
 var TOPICS = [
 	...VECTORS_TOPICS,
 	...KINEMATICS_TOPICS,
 	...KINEMATICS_2D_TOPICS,
-	...CIRCULAR_MOTION_TOPICS
+	...CIRCULAR_MOTION_TOPICS,
+	...NEWTONS_LAWS_TOPICS
 ];
 var PRACTICE_QUESTIONS = [
 	...VECTORS_EXERCISES,
 	...KINEMATICS_EXERCISES,
 	...KINEMATICS_2D_EXERCISES,
-	...CIRCULAR_MOTION_EXERCISES
+	...CIRCULAR_MOTION_EXERCISES,
+	...NEWTONS_LAWS_EXERCISES
 ];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
@@ -17807,6 +18712,18 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 4 · Circular Motion"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "dynamics" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 5 · Newton's Laws"
+							})]
 						})
 					]
 				})
@@ -18026,6 +18943,12 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "dynamics" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 5 · Newton's Laws"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -18051,11 +18974,12 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const kinematicsChapter = CHAPTERS.find((c) => c.id === "kinematics");
 	const kinematics2dChapter = CHAPTERS.find((c) => c.id === "kinematics-2d");
 	const circularChapter = CHAPTERS.find((c) => c.id === "circular-motion");
+	const dynamicsChapter = CHAPTERS.find((c) => c.id === "dynamics");
 	const featuredSims = SIMULATIONS.filter((s) => [
 		"representation",
-		"kinematics-velocity",
 		"kinematics2d-projectile",
-		"circular-central-coriolis"
+		"circular-central-coriolis",
+		"newton-force-mass"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
@@ -18066,6 +18990,8 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const kin2dProgressPct = kinematics2dChapter ? Math.round(kinematics2dDone / Math.max(1, kinematics2dChapter.topicIds.length) * 100) : 0;
 	const circularDone = circularChapter ? circularChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const circProgressPct = circularChapter ? Math.round(circularDone / Math.max(1, circularChapter.topicIds.length) * 100) : 0;
+	const dynamicsDone = dynamicsChapter ? dynamicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const dynProgressPct = dynamicsChapter ? Math.round(dynamicsDone / Math.max(1, dynamicsChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -18088,7 +19014,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D Kinematics, 2D Kinematics, and Circular Motion."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, and Newton's Laws of Motion."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -18152,9 +19078,9 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onNavigate("chapter", { chapterId: "circular-motion" }),
+								onClick: () => onNavigate("chapter", { chapterId: "dynamics" }),
 								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 4: Circular Motion" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 5: Newton's Laws" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-4 h-4 text-blue-600",
 									"aria-hidden": "true"
 								})]
@@ -18185,6 +19111,12 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						{
 							ch: circularChapter,
 							pct: circProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: dynamicsChapter,
+							pct: dynProgressPct,
 							unit: "sections",
 							featured: true
 						}
@@ -18261,7 +19193,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -45244,6 +46176,795 @@ var CIRCULAR_MOTION_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"polar-noncircular-coriolis",
 	"example-spiral-motion"
 ]);
+var NEWTON_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"newton-standard-body",
+	"newton-force-superposition",
+	"newton-post-equilibrium",
+	"newton-mass-calibration",
+	"newton-inertial-frames",
+	"newton-impulse-momentum",
+	"newton-constraint-forces",
+	"newton-third-law-pairs"
+]);
+function NewtonTopicSvgContent({ kind, w, h }) {
+	if (kind === "newton-standard-body") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "24",
+			y1: "146",
+			x2: w - 24,
+			y2: "146",
+			stroke: "#64748B",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "76",
+			y: "102",
+			width: "56",
+			height: "44",
+			rx: "5",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "104",
+			y: "128",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m_s = 1 kg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 132 124 L 146 116 L 154 132 L 162 116 L 170 132 L 178 124 L 194 124",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 194,
+			y1: 124,
+			x2: 276,
+			y2: 124,
+			color: "#DC2626",
+			strokeWidth: 2.8,
+			id: "nsb-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 76,
+			y1: 72,
+			x2: 172,
+			y2: 72,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "nsb-a"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "235",
+			y: "114",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "F = m_s a_s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "124",
+			y: "62",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "a_s (observed)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "170",
+			fontSize: "10",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "Frictionless calibration track"
+		})
+	] });
+	if (kind === "newton-force-superposition") {
+		const ox = 86;
+		const oy = 148;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: `${ox},${oy} 226,${oy} 276,72 136,72`,
+				fill: "#EFF6FF",
+				stroke: "#93C5FD",
+				strokeWidth: "1.2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: ox,
+				cy: oy,
+				r: "6",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: ox,
+				y1: oy,
+				x2: 224,
+				y2: oy,
+				color: "#2563EB",
+				strokeWidth: 2.6,
+				id: "nfs-f1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: ox,
+				y1: oy,
+				x2: 136,
+				y2: 74,
+				color: "#059669",
+				strokeWidth: 2.6,
+				id: "nfs-f2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: ox,
+				y1: oy,
+				x2: 274,
+				y2: 74,
+				color: "#DC2626",
+				strokeWidth: 3,
+				id: "nfs-net"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "164",
+				y: 166,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "F₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "98",
+				y: "100",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "F₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: "68",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "F_net = F₁ + F₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "206",
+				y: "42",
+				fontSize: "10",
+				fontWeight: "600",
+				fill: "#334155",
+				children: "a_net = a₁ + a₂"
+			})
+		] });
+	}
+	if (kind === "newton-post-equilibrium") {
+		const cx = 180;
+		const cy = 108;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r: "10",
+				fill: "#E2E8F0",
+				stroke: "#334155",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: cx,
+				y1: cy,
+				x2: 278,
+				y2: cy,
+				color: "#2563EB",
+				strokeWidth: 2.6,
+				id: "npe-f1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: cx,
+				y1: cy,
+				x2: 218,
+				y2: 40,
+				color: "#059669",
+				strokeWidth: 2.6,
+				id: "npe-f2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: cx,
+				y1: cy,
+				x2: 58,
+				y2: 170,
+				color: "#DC2626",
+				strokeWidth: 2.8,
+				id: "npe-fg"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 278,
+				y: 124,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "F₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 226,
+				y: 38,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "F₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 46,
+				y: 184,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "F_g = −(F₁ + F₂)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "26",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: "Post equilibrium: ΣF = 0 (top view)"
+			})
+		] });
+	}
+	if (kind === "newton-mass-calibration") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "78",
+			x2: w - 28,
+			y2: "78",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "158",
+			x2: w - 28,
+			y2: "158",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "44",
+			width: "38",
+			height: "34",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "83",
+			y: "65",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m_s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 102,
+			y1: 61,
+			x2: 220,
+			y2: 61,
+			color: "#2563EB",
+			strokeWidth: 2.6,
+			id: "nmc-as"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "65",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "a_s (large)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "52",
+			y: "114",
+			width: "62",
+			height: "44",
+			rx: "4",
+			fill: "#FEF3C7",
+			stroke: "#D97706",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "83",
+			y: "140",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#92400E",
+			textAnchor: "middle",
+			children: "m_in = 3m_s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 114,
+			y1: 136,
+			x2: 154,
+			y2: 136,
+			color: "#D97706",
+			strokeWidth: 2.6,
+			id: "nmc-ain"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "162",
+			y: "140",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "a_in = a_s / 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "188",
+			fontSize: "10",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Equal force F  ⇒  m_in = m_s (a_s / a_in)"
+		})
+	] });
+	if (kind === "newton-inertial-frames") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "28",
+			width: "144",
+			height: "148",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "98",
+			y: "46",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Inertial (A_frame = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "98",
+			cy: "108",
+			r: "7",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 98,
+			y1: 108,
+			x2: 146,
+			y2: 108,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "nif-in"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "98",
+			y: "146",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "F_net = 0 ⇒ v = const"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "188",
+			y: "28",
+			width: "146",
+			height: "148",
+			rx: "8",
+			fill: "#FFF7ED",
+			stroke: "#FDBA74",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "261",
+			y: "46",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#C2410C",
+			textAnchor: "middle",
+			children: "Accelerating Train"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 222,
+			y1: 66,
+			x2: 298,
+			y2: 66,
+			color: "#D97706",
+			strokeWidth: 2.2,
+			id: "nif-tr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "61",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#D97706",
+			textAnchor: "middle",
+			children: "A_frame →"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "272",
+			cy: "116",
+			r: "7",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 272,
+			y1: 116,
+			x2: 212,
+			y2: 116,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "nif-ps"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "261",
+			y: "146",
+			fontSize: "10",
+			fill: "#9A3412",
+			textAnchor: "middle",
+			children: "Apparent −m A_frame"
+		})
+	] });
+	if (kind === "newton-impulse-momentum") {
+		const gx0 = 56;
+		const gy0 = 152;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: gy0,
+				x2: w - 36,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: "30",
+				x2: gx0,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 92 ${gy0} Q 180 20 268 ${gy0} Z`,
+				fill: "#DBEAFE",
+				fillOpacity: "0.88",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "92",
+				y1: "86",
+				x2: "268",
+				y2: "86",
+				stroke: "#DC2626",
+				strokeWidth: "1.8",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 32,
+				y: "42",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F(t)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w - 30,
+				y: 156,
+				fontSize: "11",
+				fill: "#475569",
+				children: "t"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "122",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				textAnchor: "middle",
+				children: "Area I = ∫F dt = Δp"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "276",
+				y: "84",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "F_avg"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "92",
+				y: 168,
+				fontSize: "10",
+				fill: "#64748B",
+				textAnchor: "middle",
+				children: "t₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "268",
+				y: 168,
+				fontSize: "10",
+				fill: "#64748B",
+				textAnchor: "middle",
+				children: "t₂"
+			})
+		] });
+	}
+	if (kind === "newton-constraint-forces") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "20",
+			y1: "156",
+			x2: "112",
+			y2: "156",
+			stroke: "#334155",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "46",
+			y: "124",
+			width: "40",
+			height: "32",
+			rx: "3",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 66,
+			y1: 124,
+			x2: 66,
+			y2: 82,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "ncf-n1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 66,
+			y1: 144,
+			x2: 66,
+			y2: 184,
+			color: "#0F172A",
+			strokeWidth: 2.2,
+			id: "ncf-mg1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "74",
+			y: "84",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N = mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "66",
+			y: "24",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Table"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "130,156 226,156 226,96",
+			fill: "#F1F5F9",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "164",
+			y: "106",
+			width: "28",
+			height: "20",
+			rx: "2",
+			fill: "#FEF3C7",
+			stroke: "#D97706",
+			strokeWidth: "1.6",
+			transform: "rotate(-32 178 116)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 176,
+			y1: 116,
+			x2: 154,
+			y2: 80,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "ncf-n2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 176,
+			y1: 116,
+			x2: 176,
+			y2: 152,
+			color: "#0F172A",
+			strokeWidth: 2,
+			id: "ncf-mg2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "72",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N = mg cos θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "24",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Incline"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "248",
+			y: "64",
+			width: "84",
+			height: "92",
+			fill: "#EFF6FF",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "298",
+			cy: "96",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 298,
+			y1: 96,
+			x2: 326,
+			y2: 96,
+			color: "#DC2626",
+			strokeWidth: 2,
+			id: "ncf-g1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "286",
+			cy: "130",
+			r: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 328,
+			y1: 130,
+			x2: 296,
+			y2: 130,
+			color: "#2563EB",
+			strokeWidth: 2,
+			id: "ncf-g2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "290",
+			y: "24",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Gas Wall"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "290",
+			y: "176",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Δp_x = 2mv_x"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "24",
+			y1: "146",
+			x2: w - 24,
+			y2: "146",
+			stroke: "#94A3B8",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "78",
+			y: "102",
+			width: "44",
+			height: "44",
+			rx: "5",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "100",
+			y: "128",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "220",
+			y: "88",
+			width: "66",
+			height: "58",
+			rx: "5",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "253",
+			y: "121",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 78,
+			y1: 124,
+			x2: 26,
+			y2: 124,
+			color: "#2563EB",
+			strokeWidth: 2.8,
+			id: "ntl-f12"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 286,
+			y1: 124,
+			x2: 338,
+			y2: 124,
+			color: "#DC2626",
+			strokeWidth: 2.8,
+			id: "ntl-f21"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "52",
+			y: "112",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "F₁,₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "312",
+			y: "112",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "F₂,₁ = −F₁,₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "46",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "|F₁,₂| = |F₂,₁|  while  a₁ / a₂ = m₂ / m₁"
+		})
+	] });
+}
 function CircularMotionTopicSvgContent({ kind, w, h }) {
 	const cx = 175;
 	const cy = 108;
@@ -45745,7 +47466,7 @@ function CircularMotionTopicSvgContent({ kind, w, h }) {
 				fontSize: "11",
 				fontWeight: "700",
 				fill: "#7C3AED",
-				children: "ω⃗ (+k̂)"
+				children: "ω (+k̂)"
 			}),
 			isAccel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
 				x: 197,
@@ -45753,7 +47474,7 @@ function CircularMotionTopicSvgContent({ kind, w, h }) {
 				fontSize: "10",
 				fontWeight: "700",
 				fill: "#D97706",
-				children: "α⃗"
+				children: "α"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
 				x: 211,
@@ -45761,7 +47482,7 @@ function CircularMotionTopicSvgContent({ kind, w, h }) {
 				fontSize: "10",
 				fontWeight: "700",
 				fill: "#2563EB",
-				children: "r⃗"
+				children: "r"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
 				x: 273,
@@ -45769,7 +47490,7 @@ function CircularMotionTopicSvgContent({ kind, w, h }) {
 				fontSize: "10",
 				fontWeight: "700",
 				fill: "#059669",
-				children: "v⃗ = ω⃗ × r⃗"
+				children: "v = ω × r"
 			})
 		] });
 	}
@@ -48031,6 +49752,7 @@ function TopicDiagramSvg({ spec }) {
 	const isKinematics = KINEMATICS_DIAGRAM_KINDS.has(spec.kind);
 	const isKinematics2D = KINEMATICS_2D_DIAGRAM_KINDS.has(spec.kind);
 	const isCircularMotion = CIRCULAR_MOTION_DIAGRAM_KINDS.has(spec.kind);
+	const isNewton = NEWTON_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -48066,6 +49788,10 @@ function TopicDiagramSvg({ spec }) {
 					w,
 					h
 				}) : isCircularMotion ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isNewton ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NewtonTopicSvgContent, {
 					kind: spec.kind,
 					w,
 					h
@@ -49413,6 +51139,209 @@ function PracticeDiagramSvg({ diagram }) {
 							fill: "#D97706",
 							children: "2ṙθ̇ θ̂ = ?"
 						})
+					] }),
+					diagram.kind === "newton-post-equilibrium" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "160",
+							cy: "108",
+							r: "9",
+							fill: "#E2E8F0",
+							stroke: "#334155",
+							strokeWidth: "2.2"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 160,
+							y1: 108,
+							x2: 244,
+							y2: 108,
+							color: "#2563EB",
+							strokeWidth: 2.5,
+							id: "pq-npe-1"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 160,
+							y1: 108,
+							x2: 160,
+							y2: 34,
+							color: "#059669",
+							strokeWidth: 2.5,
+							id: "pq-npe-2"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 160,
+							y1: 108,
+							x2: 82,
+							y2: 164,
+							color: "#DC2626",
+							strokeWidth: 2.6,
+							id: "pq-npe-g"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "216",
+							y: "124",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#2563EB",
+							children: "F₁ = 60 î N"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "168",
+							y: "44",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#059669",
+							children: "F₂ = 80 ĵ N"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "58",
+							y: "176",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#DC2626",
+							children: "F_g = ?"
+						})
+					] }),
+					diagram.kind === "newton-incline-constraint" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+							points: "48,162 274,162 274,56",
+							fill: "#F1F5F9",
+							stroke: "#94A3B8",
+							strokeWidth: "1.6"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "162",
+							y: "76",
+							width: "38",
+							height: "24",
+							rx: "3",
+							fill: "#DBEAFE",
+							stroke: "#2563EB",
+							strokeWidth: "1.6",
+							transform: "rotate(-25 181 88)"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 181,
+							y1: 88,
+							x2: 156,
+							y2: 38,
+							color: "#059669",
+							strokeWidth: 2.4,
+							id: "pq-nic-n"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 181,
+							y1: 88,
+							x2: 181,
+							y2: 152,
+							color: "#0F172A",
+							strokeWidth: 2.4,
+							id: "pq-nic-mg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "148",
+							y: "34",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#059669",
+							children: "N = ?"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "190",
+							y: "142",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#0F172A",
+							children: "mg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "86",
+							y: "154",
+							fontSize: "10",
+							fill: "#334155",
+							children: "37°"
+						})
+					] }),
+					diagram.kind === "newton-third-law-push" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "20",
+							y1: "142",
+							x2: "300",
+							y2: "142",
+							stroke: "#94A3B8",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "92",
+							y: "102",
+							width: "36",
+							height: "40",
+							rx: "4",
+							fill: "#DBEAFE",
+							stroke: "#2563EB",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "110",
+							y: "126",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#1E40AF",
+							textAnchor: "middle",
+							children: "40 kg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "164",
+							y: "88",
+							width: "58",
+							height: "54",
+							rx: "4",
+							fill: "#FEE2E2",
+							stroke: "#DC2626",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "193",
+							y: "118",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#991B1B",
+							textAnchor: "middle",
+							children: "80 kg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 92,
+							y1: 122,
+							x2: 42,
+							y2: 122,
+							color: "#2563EB",
+							strokeWidth: 2.5,
+							id: "pq-ntl-1"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 222,
+							y1: 122,
+							x2: 272,
+							y2: 122,
+							color: "#DC2626",
+							strokeWidth: 2.5,
+							id: "pq-ntl-2"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "34",
+							y: "110",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#2563EB",
+							children: "120 N"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "234",
+							y: "110",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#DC2626",
+							children: "F = ?"
+						})
 					] })
 				]
 			})
@@ -49528,7 +51457,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const chapter = getChapterById(chapterId) ?? getChapterById("vectors");
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
-	const labName = chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -49966,7 +51895,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 								className: "space-y-1.5 text-xs text-slate-600 list-disc pl-4",
-								children: chapter.learningObjectives.map((obj, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: obj }, i))
+								children: chapter.learningObjectives.map((obj, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathText, { text: obj }) }, i))
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "pt-2",
@@ -87461,7 +89390,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$3 = {
+var DEFAULT_DISPLAY$4 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -87471,7 +89400,7 @@ var DEFAULT_DISPLAY$3 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -87530,7 +89459,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$3);
+		setDisplayOptions(DEFAULT_DISPLAY$4);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -89950,7 +91879,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY$2 = {
+var DEFAULT_DISPLAY$3 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -89961,7 +91890,7 @@ var DEFAULT_DISPLAY$2 = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -89999,7 +91928,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$2);
+		setDisplayOptions(DEFAULT_DISPLAY$3);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -90759,7 +92688,7 @@ function drawVectorArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = f
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$1(ctx, x, y, text, color, align = "left") {
+function drawBadge$2(ctx, x, y, text, color, align = "left") {
 	ctx.save();
 	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -90933,8 +92862,8 @@ function Kinematics2DCanvas(props) {
 				drawVectorArrow(ctx, pNow.x, pNow.y, parTip.x, parTip.y, "#D97706", 2, true);
 				drawVectorArrow(ctx, pNow.x, pNow.y, perpTip.x, perpTip.y, "#4F46E5", 2, true);
 				if (showLabels) {
-					drawBadge$1(ctx, parTip.x + 8, parTip.y - 8, "a∥", "#B45309");
-					drawBadge$1(ctx, perpTip.x + 8, perpTip.y + 8, "a⊥", "#4F46E5");
+					drawBadge$2(ctx, parTip.x + 8, parTip.y - 8, "a∥", "#B45309");
+					drawBadge$2(ctx, perpTip.x + 8, perpTip.y + 8, "a⊥", "#4F46E5");
 				}
 			}
 			ctx.fillStyle = "#0F172A";
@@ -90945,11 +92874,11 @@ function Kinematics2DCanvas(props) {
 			ctx.lineWidth = 2;
 			ctx.stroke();
 			if (showLabels) {
-				drawBadge$1(ctx, p1.x - 6, p1.y - 12, `t₁=${formatNum(t1, 1)}s`, "#475569", "right");
-				drawBadge$1(ctx, p2.x + 6, p2.y - 12, `t₂=${formatNum(t2, 1)}s`, "#475569", "left");
-				if (showResultant) drawBadge$1(ctx, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 12, "Δr", "#6D28D9", "center");
-				drawBadge$1(ctx, vTip.x + 8, vTip.y, "v(t)", "#047857");
-				drawBadge$1(ctx, aTip.x + 8, aTip.y, "a", "#B91C1C");
+				drawBadge$2(ctx, p1.x - 6, p1.y - 12, `t₁=${formatNum(t1, 1)}s`, "#475569", "right");
+				drawBadge$2(ctx, p2.x + 6, p2.y - 12, `t₂=${formatNum(t2, 1)}s`, "#475569", "left");
+				if (showResultant) drawBadge$2(ctx, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 12, "Δr", "#6D28D9", "center");
+				drawBadge$2(ctx, vTip.x + 8, vTip.y, "v(t)", "#047857");
+				drawBadge$2(ctx, aTip.x + 8, aTip.y, "a", "#B91C1C");
 			}
 		} else if (mode === "projectile") {
 			const summary = projectileFlightSummary(launchSpeed, launchAngleDeg, launchHeight, gravity);
@@ -91057,8 +92986,8 @@ function Kinematics2DCanvas(props) {
 			ctx.arc(landPx.x, landPx.y, 4, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge$1(ctx, apexPx.x, Math.max(18, apexPx.y - 24), `H = ${formatNum(summary.maxHeight, 1)} m`, "#1D4ED8", "center");
-				drawBadge$1(ctx, landPx.x, groundY + 18, `R = ${formatNum(summary.horizontalRange, 1)} m`, "#0F172A", "center");
+				drawBadge$2(ctx, apexPx.x, Math.max(18, apexPx.y - 24), `H = ${formatNum(summary.maxHeight, 1)} m`, "#1D4ED8", "center");
+				drawBadge$2(ctx, landPx.x, groundY + 18, `R = ${formatNum(summary.horizontalRange, 1)} m`, "#0F172A", "center");
 			}
 			const clampedT = Math.min(tNow, summary.timeOfFlight);
 			const cur = projectileStateAtTime(launchSpeed, launchAngleDeg, launchHeight, gravity, clampedT);
@@ -91091,10 +93020,10 @@ function Kinematics2DCanvas(props) {
 			ctx.stroke();
 			if (showLabels) {
 				if (showComponents) {
-					drawBadge$1(ctx, vxEnd.x + 6, vxEnd.y, `vx=${formatNum(cur.vx, 1)}`, "#047857");
-					if (Math.abs(cur.vy) > .3) drawBadge$1(ctx, vyEnd.x - 8, vyEnd.y, `vy=${formatNum(cur.vy, 1)}`, "#B45309", "right");
+					drawBadge$2(ctx, vxEnd.x + 6, vxEnd.y, `vx=${formatNum(cur.vx, 1)}`, "#047857");
+					if (Math.abs(cur.vy) > .3) drawBadge$2(ctx, vyEnd.x - 8, vyEnd.y, `vy=${formatNum(cur.vy, 1)}`, "#B45309", "right");
 				}
-				drawBadge$1(ctx, curPx.x, curPx.y + 44, "g", "#B91C1C", "center");
+				drawBadge$2(ctx, curPx.x, curPx.y + 44, "g", "#B91C1C", "center");
 			}
 		} else if (mode === "circular") {
 			const cx = w / 2;
@@ -91213,13 +93142,13 @@ function Kinematics2DCanvas(props) {
 			if (showLabels) {
 				const rMidX = cx + st.x * meterToPx * .45;
 				const rMidY = cy - st.y * meterToPx * .45;
-				drawBadge$1(ctx, rMidX + 12, rMidY + 12, `R=${formatNum(radius, 1)}m`, "#475569", "left");
-				drawBadge$1(ctx, vTip.x + 6, vTip.y, `v=${formatNum(st.speed, 1)}`, "#047857");
+				drawBadge$2(ctx, rMidX + 12, rMidY + 12, `R=${formatNum(radius, 1)}m`, "#475569", "left");
+				drawBadge$2(ctx, vTip.x + 6, vTip.y, `v=${formatNum(st.speed, 1)}`, "#047857");
 				if (showComponents) {
-					drawBadge$1(ctx, acTip.x - 8, acTip.y - 12, `ac=${formatNum(st.ac, 1)}`, "#B91C1C", "right");
-					if (Math.abs(st.at) > .05) drawBadge$1(ctx, atTip.x + 6, atTip.y - 10, `at=${formatNum(st.at, 1)}`, "#B45309");
+					drawBadge$2(ctx, acTip.x - 8, acTip.y - 12, `ac=${formatNum(st.ac, 1)}`, "#B91C1C", "right");
+					if (Math.abs(st.at) > .05) drawBadge$2(ctx, atTip.x + 6, atTip.y - 10, `at=${formatNum(st.at, 1)}`, "#B45309");
 				}
-				if (showResultant && Math.abs(st.at) > .05) drawBadge$1(ctx, aNetTip.x, aNetTip.y - 12, `|a|=${formatNum(st.aTotal, 1)}`, "#4F46E5", "center");
+				if (showResultant && Math.abs(st.at) > .05) drawBadge$2(ctx, aNetTip.x, aNetTip.y - 12, `|a|=${formatNum(st.aTotal, 1)}`, "#4F46E5", "center");
 			}
 		} else {
 			const summary = riverCrossingSummary(riverWidth, boatSpeed, upstreamAngleDeg, currentSpeed);
@@ -91271,7 +93200,7 @@ function Kinematics2DCanvas(props) {
 			ctx.fillStyle = "#0F172A";
 			ctx.fillRect(startX - 10, 70, 20, 6);
 			if (showAxisLabels) {
-				drawBadge$1(ctx, startX, 54, "Target Dock (0 drift)", "#334155", "center");
+				drawBadge$2(ctx, startX, 54, "Target Dock (0 drift)", "#334155", "center");
 				ctx.fillStyle = "#475569";
 				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
 				ctx.fillText(`River Width W = ${formatNum(riverWidth, 0)} m`, 18, 94);
@@ -91326,11 +93255,11 @@ function Kinematics2DCanvas(props) {
 			ctx.restore();
 			if (showLabels) {
 				if (showComponents) {
-					drawBadge$1(ctx, (bx + bwTip.x) / 2 - 10, (by + bwTip.y) / 2, "v_BW", "#1D4ED8", "right");
-					drawBadge$1(ctx, (bwTip.x + wgTip.x) / 2, bwTip.y - 12, "v_WG", "#047857", "center");
+					drawBadge$2(ctx, (bx + bwTip.x) / 2 - 10, (by + bwTip.y) / 2, "v_BW", "#1D4ED8", "right");
+					drawBadge$2(ctx, (bwTip.x + wgTip.x) / 2, bwTip.y - 12, "v_WG", "#047857", "center");
 				}
-				if (showResultant) drawBadge$1(ctx, bgTip.x + 8, bgTip.y, `v_BG=${formatNum(summary.groundSpeed, 1)}`, "#B91C1C");
-				if (Number.isFinite(summary.downstreamDrift)) drawBadge$1(ctx, Math.max(60, Math.min(w - 70, landX)), 70, `Drift: ${formatNum(summary.downstreamDrift, 1)} m`, "#B91C1C", "center");
+				if (showResultant) drawBadge$2(ctx, bgTip.x + 8, bgTip.y, `v_BG=${formatNum(summary.groundSpeed, 1)}`, "#B91C1C");
+				if (Number.isFinite(summary.downstreamDrift)) drawBadge$2(ctx, Math.max(60, Math.min(w - 70, landX)), 70, `Drift: ${formatNum(summary.downstreamDrift, 1)} m`, "#B91C1C", "center");
 			}
 		}
 		ctx.restore();
@@ -91380,7 +93309,7 @@ function Kinematics2DCanvas(props) {
 	});
 }
 // src/simulations/kinematics2d/Kinematics2DLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$2 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -91391,7 +93320,7 @@ var DEFAULT_DISPLAY$1 = {
 function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
 	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -91445,7 +93374,7 @@ function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$1);
+		setDisplayOptions(DEFAULT_DISPLAY$2);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "kinematics2d-vectors") {
@@ -92326,7 +94255,7 @@ function conicOrbitRadius(eccentricity, semiLatusRectum, thetaRad) {
 	return semiLatusRectum / denom;
 }
 // src/simulations/circular/CircularMotionCanvas.tsx
-function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$1(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -92352,7 +94281,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) 
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge(ctx, x, y, text, color, align = "left") {
+function drawBadge$1(ctx, x, y, text, color, align = "left") {
 	ctx.save();
 	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -92374,7 +94303,7 @@ function drawBadge(ctx, x, y, text, color, align = "left") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawCartesianGrid(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels) {
+function drawCartesianGrid$1(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels) {
 	if (showGrid) {
 		const stepPx = Math.max(24, pxPerUnit);
 		ctx.strokeStyle = "#F1F5F9";
@@ -92412,10 +94341,7 @@ function drawCartesianGrid(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabel
 function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha0, gamma, tMax, alphaZ, latitudeAngleDeg, centralSubMode, spiralType, r0, radialRate, eccentricity, showGrid, showAxisLabels, showLabels, showComponents, showResultant, zoom, ariaLabel }) {
 	const containerRef = (0, import_react.useRef)(null);
 	const canvasRef = (0, import_react.useRef)(null);
-	const [size, setSize] = (0, import_react.useState)({
-		width: 720,
-		height: 470
-	});
+	const [containerWidth, setContainerWidth] = (0, import_react.useState)(720);
 	const [orbitYawDeg, setOrbitYawDeg] = (0, import_react.useState)(-34);
 	const [orbitPitchDeg, setOrbitPitchDeg] = (0, import_react.useState)(28);
 	const dragRef = (0, import_react.useRef)({
@@ -92423,16 +94349,17 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 		x: 0,
 		y: 0
 	});
+	const size = {
+		width: containerWidth,
+		height: mode === "polar-vectors" ? containerWidth < 600 ? 550 : 475 : mode === "accel-integral" ? containerWidth < 600 ? 590 : 475 : containerWidth < 640 ? 420 : 475
+	};
 	(0, import_react.useEffect)(() => {
 		const el = containerRef.current;
 		if (!el) return;
 		const ro = new ResizeObserver((entries) => {
 			for (const entry of entries) {
 				const w = Math.max(320, Math.round(entry.contentRect.width));
-				setSize({
-					width: w,
-					height: w < 640 ? 390 : 475
-				});
+				setContainerWidth(w);
 			}
 		});
 		ro.observe(el);
@@ -92453,11 +94380,13 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillRect(0, 0, w, h);
 		if (mode === "polar-vectors") {
-			const splitX = w >= 640 ? w * .6 : w;
-			const ox = splitX * .48;
-			const oy = h * .54;
-			const pxPerM = Math.min(splitX, h) * .068 * zoom;
-			drawCartesianGrid(ctx, splitX, h, ox, oy, pxPerM, showGrid, showAxisLabels);
+			const sideBySide = w >= 600;
+			const plotW = sideBySide ? w * .56 : w;
+			const plotH = sideBySide ? h : 280;
+			const ox = plotW * .5;
+			const oy = plotH * .53;
+			const pxPerM = Math.min(plotW, plotH) * .082 * zoom;
+			drawCartesianGrid$1(ctx, plotW, plotH, ox, oy, pxPerM, showGrid, showAxisLabels);
 			const theta1 = omega * tNow;
 			const theta2 = omega * (tNow + deltaT);
 			const rPx = radius * pxPerM;
@@ -92472,20 +94401,27 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const p1y = oy - rPx * Math.sin(theta1);
 			const p2x = ox + rPx * Math.cos(theta2);
 			const p2y = oy - rPx * Math.sin(theta2);
-			drawArrow(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
+			drawArrow$1(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
 			if (showResultant) {
-				drawArrow(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
-				drawArrow(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
-				if (showLabels) drawBadge(ctx, (p1x + p2x) / 2 + 8, (p1y + p2y) / 2 - 12, "Δr chord", "#DC2626");
+				drawArrow$1(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
+				drawArrow$1(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
+				if (showLabels) {
+					const midX = (p1x + p2x) / 2;
+					const midY = (p1y + p2y) / 2;
+					const inDx = ox - midX;
+					const inDy = oy - midY;
+					const inLen = Math.max(1e-4, Math.hypot(inDx, inDy));
+					drawBadge$1(ctx, midX + inDx / inLen * 20, midY + inDy / inLen * 20, "Δr chord", "#DC2626", "center");
+				}
 			}
 			const { rHat, thetaHat } = polarUnitVectors(theta1);
-			const basisLen = 46;
+			const basisLen = sideBySide ? 44 : 38;
 			if (showComponents) {
-				drawArrow(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
-				drawArrow(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
+				drawArrow$1(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
+				drawArrow$1(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
 				if (showLabels) {
-					drawBadge(ctx, p1x + rHat.x * 60, p1y - rHat.y * 60, "r̂", "#0284C7", "center");
-					drawBadge(ctx, p1x + thetaHat.x * 62, p1y - thetaHat.y * 62, "θ̂", "#059669", "center");
+					drawBadge$1(ctx, p1x + rHat.x * (basisLen + 14), p1y - rHat.y * (basisLen + 14), "r̂", "#0284C7", "center");
+					drawBadge$1(ctx, p1x + thetaHat.x * (basisLen + 15), p1y - thetaHat.y * (basisLen + 15), "θ̂", "#059669", "center");
 				}
 			}
 			ctx.fillStyle = "#0F172A";
@@ -92496,58 +94432,124 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			ctx.beginPath();
 			ctx.arc(p2x, p2y, 4, 0, Math.PI * 2);
 			ctx.fill();
-			if (showLabels) drawBadge(ctx, (ox + p1x) / 2 - 10, (oy + p1y) / 2 + 10, `r(t) = ${formatNum(radius, 1)} m`, "#1D4ED8", "center");
-			if (w >= 640) {
-				const panelX = splitX + 12;
-				const panelW = w - panelX - 16;
+			if (showLabels) {
+				const midRx = (ox + p1x) / 2;
+				const midRy = (oy + p1y) / 2;
+				drawBadge$1(ctx, midRx + thetaHat.x * -16, midRy - thetaHat.y * -16, `r = ${formatNum(radius, 1)} m`, "#1D4ED8", "center");
+			}
+			const b1 = polarUnitVectors(theta1).thetaHat;
+			const b2 = polarUnitVectors(theta2).thetaHat;
+			const sign = omega >= 0 ? 1 : -1;
+			if (sideBySide) {
+				const panelX = plotW + 10;
+				const panelW = w - panelX - 14;
 				ctx.fillStyle = "#F8FAFC";
 				ctx.strokeStyle = "#E2E8F0";
 				ctx.lineWidth = 1;
 				ctx.beginPath();
-				ctx.roundRect(panelX, 16, panelW, h - 32, 10);
+				ctx.roundRect(panelX, 14, panelW, h - 28, 10);
 				ctx.fill();
 				ctx.stroke();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
-				ctx.fillText("Velocity Vector Triangle (Sec 4.4.1)", panelX + 14, 38);
+				ctx.fillText("Velocity Vector Triangle (Sec 4.4.1)", panelX + 14, 36);
 				ctx.fillStyle = "#64748B";
 				ctx.font = "500 11px ui-sans-serif, system-ui, sans-serif";
-				ctx.fillText("Tail-to-tail v(t) and v(t + Δt)", panelX + 14, 56);
+				ctx.fillText("Tail-to-tail v(t) and v(t + Δt)", panelX + 14, 54);
 				const vx0 = panelX + panelW * .5;
-				const vy0 = h * .45;
-				const b1 = polarUnitVectors(theta1).thetaHat;
-				const b2 = polarUnitVectors(theta2).thetaHat;
-				const sign = omega >= 0 ? 1 : -1;
-				const vLen = Math.min(panelW * .34, 78);
+				const vy0 = h * .44;
+				const vLen = Math.min(panelW * .34, 74);
 				const v1x = vx0 + sign * b1.x * vLen;
 				const v1y = vy0 - sign * b1.y * vLen;
 				const v2x = vx0 + sign * b2.x * vLen;
 				const v2y = vy0 - sign * b2.y * vLen;
-				drawArrow(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
-				drawArrow(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
-				drawArrow(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
-				drawBadge(ctx, v1x + 8, v1y, "v₁", "#059669");
-				drawBadge(ctx, v2x + 8, v2y, "v₂", "#0284C7");
-				drawBadge(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 14, "Δv → −r̂", "#DC2626", "center");
+				drawArrow$1(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$1(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$1(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawBadge$1(ctx, v1x + sign * b1.x * 12, v1y - sign * b1.y * 12, "v₁", "#059669", "center");
+				drawBadge$1(ctx, v2x + sign * b2.x * 12, v2y - sign * b2.y * 12, "v₂", "#0284C7", "center");
+				drawBadge$1(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv → −r̂", "#DC2626", "center");
 				const ux0 = panelX + panelW * .5;
-				const uy0 = h * .78;
+				const uy0 = h * .77;
 				ctx.strokeStyle = "#CBD5E1";
 				ctx.lineWidth = 1.2;
 				ctx.beginPath();
-				ctx.arc(ux0, uy0, 36, 0, Math.PI * 2);
+				ctx.arc(ux0, uy0, 34, 0, Math.PI * 2);
 				ctx.stroke();
-				drawArrow(ctx, ux0, uy0, ux0 + rHat.x * 36, uy0 - rHat.y * 36, "#0284C7", 2.2);
-				drawArrow(ctx, ux0, uy0, ux0 + thetaHat.x * 36, uy0 - thetaHat.y * 36, "#059669", 2.2);
-				drawBadge(ctx, panelX + 14, h - 32, "dr̂/dt = ω θ̂   ·   dθ̂/dt = −ω r̂", "#334155");
+				drawArrow$1(ctx, ux0, uy0, ux0 + rHat.x * 34, uy0 - rHat.y * 34, "#0284C7", 2.2);
+				drawArrow$1(ctx, ux0, uy0, ux0 + thetaHat.x * 34, uy0 - thetaHat.y * 34, "#059669", 2.2);
+				drawBadge$1(ctx, panelX + panelW * .5, h - 28, "dr̂/dt = ω θ̂   ·   dθ̂/dt = −ω r̂", "#334155", "center");
+			} else {
+				const topY = plotH + 8;
+				const panelH = h - topY - 12;
+				const gap = 10;
+				const cardW = (w - 24 - gap) / 2;
+				const leftX = 12;
+				const rightX = leftX + cardW + gap;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(leftX, topY, cardW, panelH, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Velocity Triangle (Sec 4.4.1)", 24, topY + 20);
+				ctx.fillStyle = "#64748B";
+				ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Δv = v₂ − v₁ points inward (−r̂)", 24, topY + 35);
+				const vx0 = leftX + cardW * .5;
+				const vy0 = topY + panelH * .58;
+				const vLen = Math.min(cardW * .32, 62);
+				const v1x = vx0 + sign * b1.x * vLen;
+				const v1y = vy0 - sign * b1.y * vLen;
+				const v2x = vx0 + sign * b2.x * vLen;
+				const v2y = vy0 - sign * b2.y * vLen;
+				drawArrow$1(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$1(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$1(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawBadge$1(ctx, v1x + sign * b1.x * 13, v1y - sign * b1.y * 13, "v₁", "#059669", "center");
+				drawBadge$1(ctx, v2x + sign * b2.x * 13, v2y - sign * b2.y * 13, "v₂", "#0284C7", "center");
+				drawBadge$1(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv", "#DC2626", "center");
+				drawBadge$1(ctx, leftX + cardW * .5, topY + panelH - 18, "|Δv| ≈ v Δθ", "#DC2626", "center");
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(rightX, topY, cardW, panelH, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Polar Unit Circle (Sec 4.2)", rightX + 12, topY + 20);
+				ctx.fillStyle = "#64748B";
+				ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Rotating basis derivatives", rightX + 12, topY + 35);
+				const ux0 = rightX + cardW * .5;
+				const uy0 = topY + panelH * .56;
+				const uRad = Math.min(cardW * .28, 46);
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.arc(ux0, uy0, uRad, 0, Math.PI * 2);
+				ctx.stroke();
+				drawArrow$1(ctx, ux0, uy0, ux0 + rHat.x * uRad, uy0 - rHat.y * uRad, "#0284C7", 2.4);
+				drawArrow$1(ctx, ux0, uy0, ux0 + thetaHat.x * uRad, uy0 - thetaHat.y * uRad, "#059669", 2.4);
+				drawBadge$1(ctx, ux0 + rHat.x * (uRad + 14), uy0 - rHat.y * (uRad + 14), "r̂", "#0284C7", "center");
+				drawBadge$1(ctx, ux0 + thetaHat.x * (uRad + 14), uy0 - thetaHat.y * (uRad + 14), "θ̂", "#059669", "center");
+				drawBadge$1(ctx, rightX + cardW * .5, topY + panelH - 18, "dr̂/dt = ωθ̂ · dθ̂/dt = −ωr̂", "#334155", "center");
 			}
 			return;
 		}
 		if (mode === "accel-integral") {
-			const splitX = w >= 680 ? w * .45 : w;
-			const ox = splitX * .5;
-			const oy = h * .52;
-			const rPx = Math.min(splitX, h) * .31 * zoom;
-			drawCartesianGrid(ctx, splitX, h, ox, oy, rPx / Math.max(1, radius), showGrid, showAxisLabels);
+			const sideBySide = w >= 600;
+			const plotW = sideBySide ? w * .45 : w;
+			const plotH = sideBySide ? h : 250;
+			const ox = plotW * .5;
+			const oy = plotH * .52;
+			const rPx = Math.min(plotW, plotH) * .32 * zoom;
+			drawCartesianGrid$1(ctx, plotW, plotH, ox, oy, rPx / Math.max(1, radius), showGrid, showAxisLabels);
 			const kin = angularKinematicsAtTime(0, omega0, alpha0, gamma, tNow);
 			const comp = circularComponents(radius, kin.theta, kin.omega, kin.alpha);
 			ctx.strokeStyle = "#94A3B8";
@@ -92565,111 +94567,121 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			ctx.moveTo(ox, oy);
 			ctx.lineTo(px, py);
 			ctx.stroke();
-			const velScale = 6.5;
-			const accScale = 3.2;
-			drawArrow(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
+			const velScale = sideBySide ? 6.5 : 4.2;
+			const accScale = sideBySide ? 3.2 : 2.1;
+			drawArrow$1(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
 			if (showComponents) {
-				drawArrow(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
-				drawArrow(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
+				drawArrow$1(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
+				drawArrow$1(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
 			}
-			if (showResultant) drawArrow(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
+			if (showResultant) drawArrow$1(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
-			ctx.arc(px, py, 6, 0, Math.PI * 2);
+			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge(ctx, px + comp.vVec.x * velScale + 8, py - comp.vVec.y * velScale, "v", "#059669");
-				if (showComponents) {
-					drawBadge(ctx, px + comp.aRadialVec.x * accScale - 6, py - comp.aRadialVec.y * accScale + 12, "a_r", "#DC2626", "center");
-					if (Math.abs(comp.aTangentialScalar) > .15) drawBadge(ctx, px + comp.aTangentialVec.x * accScale + 8, py - comp.aTangentialVec.y * accScale - 8, "a_θ", "#D97706");
+				const vTipX = px + comp.vVec.x * velScale;
+				const vTipY = py - comp.vVec.y * velScale;
+				const vMag = Math.max(1e-4, Math.hypot(comp.vVec.x, comp.vVec.y));
+				drawBadge$1(ctx, vTipX + comp.vVec.x / vMag * 14, vTipY - comp.vVec.y / vMag * 14, "v", "#059669", "center");
+				const hasTangential = Math.abs(comp.aTangentialScalar) > .15;
+				if (showComponents && hasTangential) {
+					drawBadge$1(ctx, px + comp.aRadialVec.x * accScale - 6, py - comp.aRadialVec.y * accScale + 14, "a_r", "#DC2626", "center");
+					drawBadge$1(ctx, px + comp.aTangentialVec.x * accScale + 10, py - comp.aTangentialVec.y * accScale - 8, "a_θ", "#D97706");
+					if (showResultant) drawBadge$1(ctx, px + comp.aNetVec.x * accScale + 12, py - comp.aNetVec.y * accScale + 10, "a", "#4F46E5");
+				} else if (showResultant) drawBadge$1(ctx, px + comp.aNetVec.x * accScale + 12, py - comp.aNetVec.y * accScale + 6, showComponents ? "a = a_r" : "a", "#4F46E5");
+				else if (showComponents) drawBadge$1(ctx, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale + 14, "a_r", "#DC2626", "center");
+			}
+			const gx0 = sideBySide ? plotW + 18 : 14;
+			const gw = w - gx0 - 14;
+			const gTop = sideBySide ? 14 : plotH + 10;
+			const gAvailH = h - gTop - 12;
+			const gapY = 8;
+			const panelH = (gAvailH - 16) / 3;
+			[
+				{
+					title: "α(t) [rad/s²]  (Area = Δω)",
+					color: "#DC2626",
+					fill: "rgba(220, 38, 38, 0.14)",
+					fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).alpha
+				},
+				{
+					title: "ω(t) [rad/s]  (Area = Δθ)",
+					color: "#059669",
+					fill: "rgba(5, 150, 105, 0.14)",
+					fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).omega
+				},
+				{
+					title: "θ(t) [rad]",
+					color: "#2563EB",
+					fill: "rgba(37, 99, 235, 0.12)",
+					fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).theta
 				}
-				if (showResultant) drawBadge(ctx, px + comp.aNetVec.x * accScale + 10, py - comp.aNetVec.y * accScale + 8, "a", "#4F46E5");
-			}
-			if (w >= 680) {
-				const gx0 = splitX + 42;
-				const gw = w - gx0 - 20;
-				const panels = [
-					{
-						title: "α(t) [rad/s²]  (Area = Δω)",
-						color: "#DC2626",
-						fill: "rgba(220, 38, 38, 0.14)",
-						fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).alpha
-					},
-					{
-						title: "ω(t) [rad/s]  (Area = Δθ)",
-						color: "#059669",
-						fill: "rgba(5, 150, 105, 0.14)",
-						fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).omega
-					},
-					{
-						title: "θ(t) [rad]",
-						color: "#2563EB",
-						fill: "rgba(37, 99, 235, 0.12)",
-						fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).theta
-					}
-				];
-				const panelH = (h - 48) / 3;
-				panels.forEach((p, idx) => {
-					const top = 14 + idx * (panelH + 10);
-					ctx.fillStyle = "#F8FAFC";
-					ctx.strokeStyle = "#E2E8F0";
-					ctx.lineWidth = 1;
-					ctx.beginPath();
-					ctx.roundRect(gx0, top, gw, panelH, 8);
-					ctx.fill();
-					ctx.stroke();
-					const samples = 60;
-					let yMin = 0;
-					let yMax = 0;
-					for (let i = 0; i <= samples; i++) {
-						const val = p.fn(i / samples * tMax);
-						yMin = Math.min(yMin, val);
-						yMax = Math.max(yMax, val);
-					}
-					const span = Math.max(2, yMax - yMin);
-					yMin -= span * .15;
-					yMax += span * .15;
-					const toPy = (val) => top + panelH - 14 - (val - yMin) / (yMax - yMin) * (panelH - 32);
-					const toPx = (t) => gx0 + 12 + t / tMax * (gw - 24);
-					const zeroY = toPy(0);
-					ctx.strokeStyle = "#CBD5E1";
-					ctx.lineWidth = 1;
-					ctx.beginPath();
-					ctx.moveTo(gx0 + 10, zeroY);
-					ctx.lineTo(gx0 + gw - 10, zeroY);
-					ctx.stroke();
-					ctx.fillStyle = p.fill;
-					ctx.beginPath();
-					ctx.moveTo(toPx(0), zeroY);
-					const nNow = Math.max(2, Math.round(tNow / tMax * samples));
-					for (let i = 0; i <= nNow; i++) {
-						const ti = i / nNow * tNow;
-						ctx.lineTo(toPx(ti), toPy(p.fn(ti)));
-					}
-					ctx.lineTo(toPx(tNow), zeroY);
-					ctx.closePath();
-					ctx.fill();
-					ctx.strokeStyle = p.color;
-					ctx.lineWidth = 2.2;
-					ctx.beginPath();
-					for (let i = 0; i <= samples; i++) {
-						const ti = i / samples * tMax;
-						const cx = toPx(ti);
-						const cy = toPy(p.fn(ti));
-						if (i === 0) ctx.moveTo(cx, cy);
-						else ctx.lineTo(cx, cy);
-					}
-					ctx.stroke();
-					const curVal = p.fn(tNow);
-					ctx.fillStyle = p.color;
-					ctx.beginPath();
-					ctx.arc(toPx(tNow), toPy(curVal), 4, 0, Math.PI * 2);
-					ctx.fill();
-					ctx.fillStyle = "#334155";
-					ctx.font = "600 10px ui-sans-serif, system-ui, sans-serif";
-					ctx.fillText(p.title, gx0 + 10, top + 14);
-				});
-			}
+			].forEach((p, idx) => {
+				const top = gTop + idx * (panelH + gapY);
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(gx0, top, gw, panelH, 8);
+				ctx.fill();
+				ctx.stroke();
+				const samples = 60;
+				let yMin = 0;
+				let yMax = 0;
+				for (let i = 0; i <= samples; i++) {
+					const val = p.fn(i / samples * tMax);
+					yMin = Math.min(yMin, val);
+					yMax = Math.max(yMax, val);
+				}
+				const span = Math.max(2, yMax - yMin);
+				yMin -= span * .15;
+				yMax += span * .15;
+				const toPy = (val) => top + panelH - 10 - (val - yMin) / (yMax - yMin) * (panelH - 30);
+				const toPx = (t) => gx0 + 12 + t / tMax * (gw - 24);
+				const zeroY = toPy(0);
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.moveTo(gx0 + 10, zeroY);
+				ctx.lineTo(gx0 + gw - 10, zeroY);
+				ctx.stroke();
+				ctx.fillStyle = p.fill;
+				ctx.beginPath();
+				ctx.moveTo(toPx(0), zeroY);
+				const nNow = Math.max(2, Math.round(tNow / tMax * samples));
+				for (let i = 0; i <= nNow; i++) {
+					const ti = i / nNow * tNow;
+					ctx.lineTo(toPx(ti), toPy(p.fn(ti)));
+				}
+				ctx.lineTo(toPx(tNow), zeroY);
+				ctx.closePath();
+				ctx.fill();
+				ctx.strokeStyle = p.color;
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				for (let i = 0; i <= samples; i++) {
+					const ti = i / samples * tMax;
+					const cx = toPx(ti);
+					const cy = toPy(p.fn(ti));
+					if (i === 0) ctx.moveTo(cx, cy);
+					else ctx.lineTo(cx, cy);
+				}
+				ctx.stroke();
+				const curVal = p.fn(tNow);
+				ctx.fillStyle = p.color;
+				ctx.beginPath();
+				ctx.arc(toPx(tNow), toPy(curVal), 4, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#334155";
+				ctx.font = "600 10px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "left";
+				ctx.fillText(p.title, gx0 + 10, top + 14);
+				ctx.fillStyle = p.color;
+				ctx.textAlign = "right";
+				ctx.fillText(formatNum(curVal, 2), gx0 + gw - 10, top + 14);
+				ctx.textAlign = "left";
+			});
 			return;
 		}
 		if (mode === "angular-3d") {
@@ -92725,9 +94737,9 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			ctx.lineTo(axZTop.x, axZTop.y);
 			ctx.stroke();
 			if (showAxisLabels) {
-				drawBadge(ctx, axX.x + 8, axX.y, "+x", "#64748B");
-				drawBadge(ctx, axY.x + 8, axY.y, "+y", "#64748B");
-				drawBadge(ctx, axZTop.x + 10, axZTop.y, "+z (k̂)", "#334155");
+				drawBadge$1(ctx, axX.x + 8, axX.y, "+x", "#64748B");
+				drawBadge$1(ctx, axY.x + 8, axY.y, "+y", "#64748B");
+				drawBadge$1(ctx, axZTop.x + 10, axZTop.y, "+z (k̂)", "#334155");
 			}
 			const theta = omega * tNow;
 			const r3 = {
@@ -92738,7 +94750,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const base3d = rightHandCircular3D(rPerp, theta, omega, alphaZ);
 			const rPt = project(r3.x, r3.y, r3.z);
 			const centerRingPt = project(0, 0, zRing);
-			drawArrow(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
+			drawArrow$1(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
 			if (Math.abs(zRing) > .05) {
 				ctx.strokeStyle = "#93C5FD";
 				ctx.lineWidth = 1.4;
@@ -92750,41 +94762,57 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.setLineDash([]);
 			}
 			const omegaTip = project(0, 0, Math.max(-3.2, Math.min(4, omega * .9)));
-			drawArrow(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
+			drawArrow$1(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
 			if (Math.abs(alphaZ) > .05) {
 				const aBase = project(.28, 0, 0);
 				const aTip = project(.28, 0, Math.max(-3, Math.min(3.8, alphaZ * .8)));
-				drawArrow(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
-				if (showLabels) drawBadge(ctx, aTip.x + 10, aTip.y, "α⃗", "#D97706");
+				drawArrow$1(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
+				if (showLabels) drawBadge$1(ctx, aTip.x + 10, aTip.y, "α", "#D97706");
 			}
 			const vScale = .36;
 			const vTip = project(r3.x + base3d.v3.x * vScale, r3.y + base3d.v3.y * vScale, r3.z);
-			drawArrow(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
+			drawArrow$1(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
 			if (showComponents) {
 				const acScale = .16;
 				const acTip = project(r3.x + base3d.aCentripetal3.x * acScale, r3.y + base3d.aCentripetal3.y * acScale, r3.z);
-				drawArrow(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
-				if (showLabels) drawBadge(ctx, acTip.x - 10, acTip.y + 10, "ω⃗×v⃗", "#DC2626", "center");
+				drawArrow$1(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
+				if (showLabels) drawBadge$1(ctx, acTip.x - 14, acTip.y - 12, "ω × v", "#DC2626", "center");
 			}
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(rPt.x, rPt.y, 5.5, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge(ctx, omegaTip.x - 12, omegaTip.y, "ω⃗ (RHR)", "#7C3AED", "right");
-				drawBadge(ctx, vTip.x + 8, vTip.y, "v⃗ = ω⃗×r⃗", "#059669");
-				drawBadge(ctx, (o.x + rPt.x) / 2, (o.y + rPt.y) / 2 + 12, "r⃗", "#2563EB", "center");
+				drawBadge$1(ctx, omegaTip.x - 12, omegaTip.y, "ω (RHR)", "#7C3AED", "right");
+				drawBadge$1(ctx, vTip.x + 8, vTip.y, "v = ω × r", "#059669");
+				drawBadge$1(ctx, (o.x + rPt.x) / 2 + 6, (o.y + rPt.y) / 2 + 16, "r", "#2563EB", "center");
 			}
-			drawBadge(ctx, 18, 22, "Drag canvas to orbit 3D view", "#64748B");
+			drawBadge$1(ctx, 18, 22, "Drag canvas to orbit 3D view", "#64748B");
 			return;
 		}
 		const ox = w * .5;
 		const oy = h * .52;
-		const pxPerM = Math.min(w, h) * .055 * zoom;
-		drawCartesianGrid(ctx, w, h, ox, oy, pxPerM, showGrid, showAxisLabels);
+		const pxPerM = Math.min(w, h) * .048 * zoom;
+		drawCartesianGrid$1(ctx, w, h, ox, oy, pxPerM, showGrid, showAxisLabels);
 		if (centralSubMode === "spiral") {
-			ctx.strokeStyle = "#93C5FD";
-			ctx.lineWidth = 2;
+			ctx.save();
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1.6;
+			ctx.setLineDash([4, 4]);
+			ctx.beginPath();
+			const previewSteps = 180;
+			const previewEnd = Math.max(4, tNow);
+			for (let i = 0; i <= previewSteps; i++) {
+				const st = spiralStateAtTime(spiralType, r0, radialRate, omega, i / previewSteps * previewEnd);
+				const sx = ox + st.rVec.x * pxPerM;
+				const sy = oy - st.rVec.y * pxPerM;
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			}
+			ctx.stroke();
+			ctx.restore();
+			ctx.strokeStyle = "#3B82F6";
+			ctx.lineWidth = 2.4;
 			ctx.beginPath();
 			const steps = 160;
 			const tSpan = Math.max(.1, tNow);
@@ -92799,26 +94827,40 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const cur = spiralStateAtTime(spiralType, r0, radialRate, omega, tNow);
 			const px = ox + cur.rVec.x * pxPerM;
 			const py = oy - cur.rVec.y * pxPerM;
-			drawArrow(ctx, ox, oy, px, py, "#2563EB", 2.2);
+			drawArrow$1(ctx, ox, oy, px, py, "#2563EB", 2.2);
 			const { rHat, thetaHat } = polarUnitVectors(cur.theta);
-			const vScale = 14;
-			const aScale = 4.2;
+			const vScale = 13;
+			const aScale = 4;
 			if (showComponents) {
-				drawArrow(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
-				drawArrow(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
+				drawArrow$1(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
+				drawArrow$1(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
 			}
-			drawArrow(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
-			drawArrow(ctx, px, py, px + cur.aCentripetalVec.x * aScale, py - cur.aCentripetalVec.y * aScale, "#DC2626", 2.3);
-			drawArrow(ctx, px, py, px + cur.aCoriolisVec.x * aScale, py - cur.aCoriolisVec.y * aScale, "#D97706", 2.8);
-			if (showResultant) drawArrow(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
+			drawArrow$1(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
+			const acTipX = px + cur.aCentripetalVec.x * aScale;
+			const acTipY = py - cur.aCentripetalVec.y * aScale;
+			const corTipX = px + cur.aCoriolisVec.x * aScale;
+			const corTipY = py - cur.aCoriolisVec.y * aScale;
+			drawArrow$1(ctx, px, py, acTipX, acTipY, "#DC2626", 2.3);
+			drawArrow$1(ctx, px, py, corTipX, corTipY, "#D97706", 2.8);
+			if (showResultant) drawArrow$1(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge(ctx, px + cur.vVec.x * vScale + 8, py - cur.vVec.y * vScale, "v", "#059669");
-				drawBadge(ctx, px + cur.aCoriolisVec.x * aScale + 8, py - cur.aCoriolisVec.y * aScale - 8, "2 ṙ θ̇ θ̂ (Coriolis)", "#D97706");
-				drawBadge(ctx, px + cur.aCentripetalVec.x * aScale - 8, py - cur.aCentripetalVec.y * aScale + 12, "−r θ̇² r̂", "#DC2626", "center");
+				const vTipX = px + cur.vVec.x * vScale;
+				const vTipY = py - cur.vVec.y * vScale;
+				const vMag = Math.max(1e-4, Math.hypot(cur.vVec.x, cur.vVec.y));
+				drawBadge$1(ctx, vTipX + cur.vVec.x / vMag * 14, vTipY - cur.vVec.y / vMag * 14, "v", "#059669", "center");
+				const corDx = corTipX - px;
+				const corDy = corTipY - py;
+				const corLen = Math.max(1e-4, Math.hypot(corDx, corDy));
+				const corAlign = corDx >= 0 ? "left" : "right";
+				drawBadge$1(ctx, corTipX + corDx / corLen * 10, corTipY + corDy / corLen * 10, "2 ṙ θ̇ θ̂ (Coriolis)", "#D97706", corAlign);
+				const perpSign = corDx * -rHat.y - corDy * rHat.x >= 0 ? -1 : 1;
+				const nx = -rHat.y * perpSign;
+				const ny = -rHat.x * perpSign;
+				drawBadge$1(ctx, acTipX + nx * 16 - rHat.x * 8, acTipY + ny * 16 + rHat.y * 8, "−r θ̇² r̂", "#DC2626", "center");
 			}
 		} else {
 			const p = 3.2;
@@ -92857,14 +94899,14 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const len = Math.max(20, Math.min(64, 90 / Math.max(.8, curR * curR)));
 			const ux = xP / Math.max(1e-4, Math.hypot(xP, yP));
 			const uy = yP / Math.max(1e-4, Math.hypot(xP, yP));
-			drawArrow(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
+			drawArrow$1(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge(ctx, 18, 24, `Orbit Type: ${orbitKind} (e = ${formatNum(eccentricity, 2)})`, "#1E293B");
-				drawBadge(ctx, sx + dir * ux * len + 8, sy - dir * uy * len, eccentricity > 1 ? "F_r > 0 (repulsive)" : "F_r < 0 (attractive)", "#DC2626");
+				drawBadge$1(ctx, 18, 24, `Orbit Type: ${orbitKind} (e = ${formatNum(eccentricity, 2)})`, "#1E293B");
+				drawBadge$1(ctx, sx + dir * ux * len + 8, sy - dir * uy * len, eccentricity > 1 ? "F_r > 0 (repulsive)" : "F_r < 0 (attractive)", "#DC2626");
 			}
 		}
 	}, [
@@ -92935,7 +94977,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 	});
 }
 // src/simulations/circular/CircularMotionLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$1 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -92946,7 +94988,7 @@ var DEFAULT_DISPLAY = {
 function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
 	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -92968,7 +95010,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 	(0, import_react.useEffect)(() => {
 		setIsPlaying(false);
 		if (simConfig.id === "circular-accel-integral") setTNow(2);
-		else if (simConfig.id === "circular-central-coriolis") setTNow(1.6);
+		else if (simConfig.id === "circular-central-coriolis") setTNow(2.2);
 		else setTNow(.6);
 	}, [simConfig.id]);
 	(0, import_react.useEffect)(() => {
@@ -92992,7 +95034,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY);
+		setDisplayOptions(DEFAULT_DISPLAY$1);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "circular-polar-vectors") {
@@ -93015,11 +95057,11 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		} else {
 			setCentralSubMode("spiral");
 			setSpiralType("exponential");
-			setR0(1.2);
+			setR0(.8);
 			setRadialRate(.45);
 			setOmega(2.2);
 			setEccentricity(1.55);
-			setTNow(1.6);
+			setTNow(2.2);
 		}
 	};
 	const renderByMode = () => {
@@ -93387,7 +95429,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
 							id: "cm3-rad",
-							label: "Radial Distance |r⃗|",
+							label: "Radial Distance |r|",
 							value: radius,
 							min: 1.5,
 							max: 4.5,
@@ -93728,25 +95770,28 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 	};
 	const rendered = renderByMode();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
-		sims: sims4,
-		activeSimId: simConfig.id,
-		onSelectSim: onChangeSimId,
-		isPlaying,
-		onTogglePlay: () => setIsPlaying((p) => !p),
-		onStep: () => setTNow((t) => t + .1 > activeTMax ? 0 : Number((t + .1).toFixed(2))),
+		config: simConfig,
+		allSimulations: sims4,
+		onSelectSimulation: onChangeSimId,
 		onReset: handleReset,
-		speed,
-		onChangeSpeed: setSpeed,
 		displayOptions,
 		onChangeDisplayOptions: setDisplayOptions,
-		leftControls: rendered.leftControls,
-		presets: rendered.presets,
-		keyEquationLatex: simConfig.keyEquationLatex,
-		rightCalculations: rendered.rightCalculations,
-		relatedTopics: simConfig.relatedTopics,
-		onNavigateTopic: onNavigateTopicTitle,
-		quickCheck: rendered.quickCheckConfig,
-		canvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionCanvas, {
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsZoom: true,
+		supportsResultantToggle: true,
+		supportsComponentsToggle: true,
+		leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-4",
+			children: [rendered.leftControls, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "pt-2 border-t border-slate-100",
+				children: rendered.presets
+			})]
+		}),
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionCanvas, {
 			mode: rendered.mode,
 			tNow,
 			radius,
@@ -93769,16 +95814,2076 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 			showComponents: displayOptions.showComponents,
 			showResultant: displayOptions.showResultant,
 			zoom: displayOptions.zoom,
-			ariaLabel: `${simConfig.title} interactive circular motion simulation`
+			ariaLabel: simConfig.title
+		}),
+		rightCalculations: rendered.rightCalculations,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/newtonsLawsMath.ts
+/**
+* Operational inertial mass calibration (Section 5.1.1):
+* Equal applied force yields m_in = m_s * (a_s / a_in).
+*/
+function calibrateInertialMass(mStdKg, aStdMs2, aUnknownMs2) {
+	if (Math.abs(aUnknownMs2) < 1e-9) return Infinity;
+	return mStdKg * (aStdMs2 / aUnknownMs2);
+}
+/**
+* Vector addition of forces (Newton's superposition & Example 5.1 equilibrium).
+* Returns both net applied force and the equilibrant force F_eq = -F_net.
+*/
+function netForceAndEquilibrium(forcesPolar) {
+	const vectors = forcesPolar.map((f) => fromPolar(f.magnitude, f.angleDeg));
+	const netVec = vectors.reduce((acc, v) => addVectors2D(acc, v), {
+		x: 0,
+		y: 0
+	});
+	const netPolar = toPolar(netVec);
+	const equilibrantVec = {
+		x: -netVec.x,
+		y: -netVec.y
+	};
+	const eqPolar = toPolar(equilibrantVec);
+	return {
+		vectors,
+		netVec,
+		netMag: netPolar.magnitude,
+		netAngleDeg: netPolar.angleDeg,
+		equilibrantVec,
+		equilibrantMag: eqPolar.magnitude,
+		equilibrantAngleDeg: eqPolar.angleDeg
+	};
+}
+/**
+* Galilean frame transformation (Section 5.2):
+* Comparing an inertial frame (a_frame = 0) and a potentially accelerating frame.
+*/
+function galileanFrameTransform(vObj, aObj, frameVel, frameAccel, mass) {
+	return {
+		vPrime: vObj - frameVel,
+		aPrime: aObj - frameAccel,
+		apparentPseudoForce: Math.abs(frameAccel) < 1e-12 ? 0 : -mass * frameAccel,
+		isInertial: Math.abs(frameAccel) < 1e-6
+	};
+}
+/**
+* Impulse-Momentum calculation for time-varying pulses on [0, duration] (Section 5.3):
+* I = ∫ F(t) dt = Δp = m (v_f - v_0).
+*/
+function impulseMomentumStep(mass, v0, fPeak, duration, pulseShape, tNow) {
+	const T = Math.max(.05, duration);
+	const t = Math.max(0, tNow);
+	const u = Math.min(1, t / T);
+	let forceAtT = 0;
+	let impulseTotal = 0;
+	let impulseAtT = 0;
+	if (pulseShape === "rectangle") {
+		forceAtT = t <= T ? fPeak : 0;
+		impulseTotal = fPeak * T;
+		impulseAtT = fPeak * T * u;
+	} else if (pulseShape === "triangle") {
+		impulseTotal = .5 * fPeak * T;
+		if (t > T) {
+			forceAtT = 0;
+			impulseAtT = impulseTotal;
+		} else if (u <= .5) {
+			forceAtT = fPeak * (2 * u);
+			impulseAtT = fPeak * T * (u * u);
+		} else {
+			forceAtT = fPeak * (2 * (1 - u));
+			impulseAtT = impulseTotal - fPeak * T * ((1 - u) * (1 - u));
+		}
+	} else {
+		impulseTotal = 2 / Math.PI * fPeak * T;
+		if (t > T) {
+			forceAtT = 0;
+			impulseAtT = impulseTotal;
+		} else {
+			forceAtT = fPeak * Math.sin(Math.PI * u);
+			impulseAtT = fPeak * T / Math.PI * (1 - Math.cos(Math.PI * u));
+		}
+	}
+	const p0 = mass * v0;
+	const pFinal = p0 + impulseTotal;
+	const pAtT = p0 + impulseAtT;
+	const vFinal = pFinal / mass;
+	const vAtT = pAtT / mass;
+	return {
+		impulseTotal,
+		impulseAtT,
+		forceAtT,
+		fAvg: impulseTotal / T,
+		p0,
+		pFinal,
+		pAtT,
+		vFinal,
+		vAtT
+	};
+}
+/**
+* Constraint forces on a horizontal table (inclineDeg = 0) or tilted incline (Section 5.3).
+* Normal force adjusts dynamically to enforce no penetration into the surface (N >= 0).
+*/
+function constraintForceAnalysis(mass, inclineDeg, appliedUpForce = 0, g = 9.8) {
+	const rad = inclineDeg * Math.PI / 180;
+	const weight = mass * g;
+	const rawNormal = weight * Math.cos(rad) - appliedUpForce * Math.cos(rad);
+	const liftOff = rawNormal < 0;
+	return {
+		weight,
+		normalMag: Math.max(0, rawNormal),
+		parallelForce: weight * Math.sin(rad),
+		parallelAccel: liftOff ? g * Math.sin(rad) : g * Math.sin(rad),
+		liftOff
+	};
+}
+/**
+* Kinetic wall pressure from elastic gas molecules reflecting off a wall (Section 5.3):
+* Each normal reflection flips momentum by Δp_x = 2 m v_x at rate v_x / (2 L).
+*/
+function gasWallPressure(nMolecules, moleculeMass, speedX, wallArea, boxLength) {
+	const safeL = Math.max(.05, boxLength);
+	const safeA = Math.max(.01, wallArea);
+	const impulsePerBounce = 2 * moleculeMass * speedX;
+	const collisionFreqPerMolecule = speedX / (2 * safeL);
+	const totalAvgForce = nMolecules * impulsePerBounce * collisionFreqPerMolecule;
+	return {
+		impulsePerBounce,
+		collisionFreqPerMolecule,
+		totalAvgForce,
+		pressure: totalAvgForce / safeA
+	};
+}
+/**
+* Newton's Third Law interaction pair (Section 5.4):
+* F_{1,2} = -F_{2,1}, yielding opposite impulses and Δp_1 + Δp_2 = 0.
+*/
+function thirdLawPair(m1, m2, forceOn1By2, duration = 1) {
+	const f12 = forceOn1By2;
+	const f21 = -forceOn1By2;
+	const a1 = f12 / Math.max(.05, m1);
+	const a2 = f21 / Math.max(.05, m2);
+	const deltaP1 = f12 * duration;
+	const deltaP2 = f21 * duration;
+	return {
+		f12,
+		f21,
+		a1,
+		a2,
+		deltaP1,
+		deltaP2,
+		netDeltaP: deltaP1 + deltaP2
+	};
+}
+// src/simulations/newtonsLaws/NewtonsLawsCanvas.tsx
+function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const headLen = Math.min(10, Math.max(6, len * .24));
+	const angle = Math.atan2(dy, dx);
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.lineCap = "round";
+	if (dashed) ctx.setLineDash([5, 4]);
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2 - headLen * .65 * Math.cos(angle), y2 - headLen * .65 * Math.sin(angle));
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+	ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function drawBadge(ctx, x, y, text, color, align = "left") {
+	ctx.save();
+	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+	ctx.textAlign = align;
+	ctx.textBaseline = "middle";
+	const metrics = ctx.measureText(text);
+	const padX = 5;
+	const bw = metrics.width + 10;
+	const bh = 18;
+	const bx = align === "center" ? x - bw / 2 : align === "right" ? x - bw + padX : x - padX;
+	const by = y - bh / 2;
+	ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+	ctx.strokeStyle = "rgba(203, 213, 225, 0.95)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.roundRect(bx, by, bw, bh, 4);
+	ctx.fill();
+	ctx.stroke();
+	ctx.fillStyle = color;
+	ctx.fillText(text, x, y);
+	ctx.restore();
+}
+function drawSpring(ctx, x1, y, x2, coils = 7, amp = 6, color = "#475569") {
+	const len = x2 - x1;
+	if (len < 10) return;
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.lineWidth = 1.8;
+	ctx.beginPath();
+	ctx.moveTo(x1, y);
+	const lead = 8;
+	const body = Math.max(8, len - 16);
+	ctx.lineTo(x1 + lead, y);
+	for (let i = 1; i <= coils * 2 - 1; i++) {
+		const px = x1 + lead + body * i / (coils * 2);
+		const py = y + (i % 2 === 1 ? -amp : amp);
+		ctx.lineTo(px, py);
+	}
+	ctx.lineTo(x2 - lead, y);
+	ctx.lineTo(x2, y);
+	ctx.stroke();
+	ctx.restore();
+}
+function drawCartesianGrid(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels, xLabel = "x", yLabel = "y") {
+	if (showGrid) {
+		const stepPx = Math.max(24, pxPerUnit);
+		ctx.strokeStyle = "#F1F5F9";
+		ctx.lineWidth = 1;
+		for (let x = ox % stepPx; x < w; x += stepPx) {
+			ctx.beginPath();
+			ctx.moveTo(x, 0);
+			ctx.lineTo(x, h);
+			ctx.stroke();
+		}
+		for (let y = oy % stepPx; y < h; y += stepPx) {
+			ctx.beginPath();
+			ctx.moveTo(0, y);
+			ctx.lineTo(w, y);
+			ctx.stroke();
+		}
+	}
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.3;
+	ctx.beginPath();
+	ctx.moveTo(12, oy);
+	ctx.lineTo(w - 12, oy);
+	ctx.moveTo(ox, 12);
+	ctx.lineTo(ox, h - 12);
+	ctx.stroke();
+	if (showAxisLabels) {
+		ctx.fillStyle = "#64748B";
+		ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+		ctx.textAlign = "right";
+		ctx.fillText(xLabel, w - 16, oy - 7);
+		ctx.textAlign = "left";
+		ctx.fillText(yLabel, ox + 7, 22);
+	}
+}
+function NewtonsLawsCanvas(props) {
+	const { mode, tNow, forceMassSubMode, stdMassKg, appliedForceN, unknownMassKg, f1Mag, f1AngleDeg, f2Mag, f2AngleDeg, equilibriumEnabled, puckMassKg, trainV0, trainAccel, impulseSubMode, pulseShape, pulsePeakN, pulseDurationS, cartMassKg, cartV0, constraintGeometry, inclineDeg, appliedUpForceN, gasMoleculeCount, gasSpeedX, gasBoxLengthM, mass1Kg, mass2Kg, pushForceN, showGrid, showAxisLabels, showLabels, showComponents, showResultant, zoom, ariaLabel } = props;
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [containerWidth, setContainerWidth] = (0, import_react.useState)(520);
+	const canvasHeight = mode === "newton-force-mass" ? forceMassSubMode === "equilibrium" && containerWidth < 600 ? 495 : 470 : mode === "newton-inertial-frames" ? 490 : mode === "newton-impulse-constraints" ? 500 : 460;
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(320, Math.round(entry.contentRect.width));
+				setContainerWidth(w);
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		canvas.width = containerWidth * dpr;
+		canvas.height = canvasHeight * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const w = containerWidth;
+		const h = canvasHeight;
+		ctx.clearRect(0, 0, w, h);
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, w, h);
+		if (mode === "newton-force-mass") {
+			if (forceMassSubMode === "calibration") {
+				const aStd = appliedForceN / Math.max(.1, stdMassKg);
+				const aUnk = appliedForceN / Math.max(.1, unknownMassKg);
+				if (showGrid) {
+					ctx.strokeStyle = "#F1F5F9";
+					ctx.lineWidth = 1;
+					for (let gx = 40; gx < w; gx += 40) {
+						ctx.beginPath();
+						ctx.moveTo(gx, 0);
+						ctx.lineTo(gx, h - 105);
+						ctx.stroke();
+					}
+				}
+				const startX = 72;
+				const pxPerM = Math.max(160, w - 165) / Math.max(12, .5 * Math.max(aStd, aUnk) * 4.84) * zoom;
+				const drawTrack = (trackY, label, massVal, accelVal, color, badgeBg) => {
+					ctx.strokeStyle = "#CBD5E1";
+					ctx.lineWidth = 3;
+					ctx.beginPath();
+					ctx.moveTo(32, trackY + 22);
+					ctx.lineTo(w - 28, trackY + 22);
+					ctx.stroke();
+					if (showAxisLabels) {
+						ctx.fillStyle = "#64748B";
+						ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+						ctx.textAlign = "left";
+						ctx.fillText(label, 34, trackY - 38);
+					}
+					for (const ts of [
+						.5,
+						1,
+						1.5,
+						2
+					]) if (ts <= tNow) {
+						const gx = Math.min(w - 86, startX + .5 * accelVal * ts * ts * pxPerM);
+						ctx.fillStyle = badgeBg;
+						ctx.beginPath();
+						ctx.arc(gx, trackY, 3.5, 0, Math.PI * 2);
+						ctx.fill();
+					}
+					const xM = .5 * accelVal * tNow * tNow;
+					const rawBx = startX + xM * pxPerM;
+					const bx = Math.min(w - 110, rawBx);
+					const blockW = Math.max(36, Math.min(62, 34 + Math.cbrt(massVal) * 11));
+					const blockH = 38;
+					ctx.fillStyle = color;
+					ctx.beginPath();
+					ctx.roundRect(bx - blockW / 2, trackY - blockH / 2, blockW, blockH, 6);
+					ctx.fill();
+					ctx.fillStyle = "#FFFFFF";
+					ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+					ctx.textAlign = "center";
+					ctx.textBaseline = "middle";
+					ctx.fillText(`${formatNum(massVal, 2)} kg`, bx, trackY);
+					const springEnd = Math.min(w - 30, bx + blockW / 2 + 44);
+					drawSpring(ctx, bx + blockW / 2, trackY - 4, springEnd, 6, 4.5, "#475569");
+					const forceArrowLen = Math.max(24, Math.min(72, appliedForceN * 5));
+					drawArrow(ctx, springEnd, trackY - 4, Math.min(w - 14, springEnd + forceArrowLen), trackY - 4, "#DC2626", 2.6);
+					if (showComponents) {
+						const aLen = Math.max(16, Math.min(82, accelVal * 8.5));
+						drawArrow(ctx, bx, trackY + 38, Math.min(w - 18, bx + aLen), trackY + 38, color, 2.2);
+					}
+					if (showLabels) {
+						drawBadge(ctx, Math.min(w - 64, springEnd + 6), trackY - 22, `F = ${formatNum(appliedForceN, 1)} N`, "#DC2626");
+						drawBadge(ctx, bx, trackY + 56, `a = ${formatNum(accelVal, 2)} m/s²`, color, "center");
+					}
+				};
+				drawTrack(105, "Track 1: Standard Reference Body (m_s)", stdMassKg, aStd, "#2563EB", "rgba(37,99,235,0.28)");
+				drawTrack(245, "Track 2: Unknown Test Body (m_in)", unknownMassKg, aUnk, "#059669", "rgba(5,150,105,0.28)");
+				const panelY = 345;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(20, panelY, w - 40, h - panelY - 14, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "left";
+				ctx.fillText(`Calibration Ratio at t = ${formatNum(tNow, 2)} s:  m_in = m_s (a_s / a_in) = ${formatNum(stdMassKg * (aStd / Math.max(1e-6, aUnk)), 2)} kg`, 34, 369);
+				const maxBarW = Math.max(96, w - 224);
+				const maxA = Math.max(aStd, aUnk, 1);
+				const drawBar = (y, name, val, col) => {
+					ctx.fillStyle = "#475569";
+					ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+					ctx.textAlign = "left";
+					ctx.fillText(name, 34, y + 6);
+					ctx.fillStyle = "#E2E8F0";
+					ctx.beginPath();
+					ctx.roundRect(100, y - 2, maxBarW, 13, 4);
+					ctx.fill();
+					ctx.fillStyle = col;
+					ctx.beginPath();
+					ctx.roundRect(100, y - 2, Math.max(4, val / maxA * maxBarW), 13, 4);
+					ctx.fill();
+					ctx.fillStyle = "#0F172A";
+					ctx.font = "600 11px ui-monospace, SFMono-Regular, monospace";
+					ctx.fillText(`${formatNum(val, 2)} m/s²`, 100 + maxBarW + 8, y + 6);
+				};
+				drawBar(397, "a_s (std)", aStd, "#2563EB");
+				drawBar(423, "a_in (unk)", aUnk, "#059669");
+				return;
+			}
+			const sideBySide = w >= 600;
+			const plotW = sideBySide ? w * .57 : w;
+			const plotH = sideBySide ? h : 258;
+			const ox = plotW * .5;
+			const oy = plotH * .52;
+			const eqData = netForceAndEquilibrium([{
+				magnitude: f1Mag,
+				angleDeg: f1AngleDeg
+			}, {
+				magnitude: f2Mag,
+				angleDeg: f2AngleDeg
+			}]);
+			const f1 = eqData.vectors[0];
+			const f2 = eqData.vectors[1];
+			const fNet = eqData.netVec;
+			const fEq = eqData.equilibrantVec;
+			const maxF = Math.max(f1Mag, f2Mag, eqData.netMag, 40);
+			const pxPerN = Math.min(plotW, plotH) * .34 * zoom / maxF;
+			drawCartesianGrid(ctx, plotW, plotH, ox, oy, Math.max(24, maxF * .25 * pxPerN), showGrid, showAxisLabels, "East (+x)", "North (+y)");
+			const toScreen = (vx, vy) => ({
+				x: ox + vx * pxPerN,
+				y: oy - vy * pxPerN
+			});
+			const p1 = toScreen(f1.x, f1.y);
+			const p2 = toScreen(f2.x, f2.y);
+			const pSum = toScreen(fNet.x, fNet.y);
+			const pEq = toScreen(fEq.x, fEq.y);
+			if (showResultant) {
+				ctx.save();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.2;
+				ctx.setLineDash([4, 4]);
+				ctx.beginPath();
+				ctx.moveTo(p1.x, p1.y);
+				ctx.lineTo(pSum.x, pSum.y);
+				ctx.moveTo(p2.x, p2.y);
+				ctx.lineTo(pSum.x, pSum.y);
+				ctx.stroke();
+				ctx.restore();
+			}
+			if (showComponents) {
+				ctx.save();
+				ctx.strokeStyle = "#10B981";
+				ctx.lineWidth = 1.2;
+				ctx.setLineDash([3, 3]);
+				ctx.beginPath();
+				ctx.moveTo(p2.x, oy);
+				ctx.lineTo(p2.x, p2.y);
+				ctx.lineTo(ox, p2.y);
+				ctx.stroke();
+				ctx.restore();
+			}
+			drawArrow(ctx, ox, oy, p1.x, p1.y, "#2563EB", 2.8);
+			drawArrow(ctx, ox, oy, p2.x, p2.y, "#059669", 2.8);
+			if (showResultant) drawArrow(ctx, ox, oy, pSum.x, pSum.y, "#F59E0B", 2.2, true);
+			if (equilibriumEnabled) {
+				drawArrow(ctx, ox, oy, pEq.x, pEq.y, "#DC2626", 3);
+				ctx.save();
+				ctx.strokeStyle = "rgba(220, 38, 38, 0.35)";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.arc(ox, oy, 15, 0, Math.PI * 2);
+				ctx.stroke();
+				ctx.restore();
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(ox, oy, 7, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = "#FFFFFF";
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			if (showLabels) {
+				drawBadge(ctx, p1.x + (f1.x >= 0 ? 6 : -6), p1.y - 10, `F₁ (${formatNum(f1Mag, 0)} N)`, "#2563EB", f1.x >= 0 ? "left" : "right");
+				drawBadge(ctx, p2.x + (f2.x >= 0 ? 6 : -6), p2.y - 10, `F₂ (${formatNum(f2Mag, 0)} N)`, "#059669", f2.x >= 0 ? "left" : "right");
+				if (showResultant) drawBadge(ctx, pSum.x, pSum.y + 14, `F₁+F₂ (${formatNum(eqData.netMag, 1)} N)`, "#D97706", "center");
+				if (equilibriumEnabled) drawBadge(ctx, pEq.x + (fEq.x >= 0 ? 6 : -6), pEq.y + 12, `F_g (${formatNum(eqData.equilibrantMag, 1)} N)`, "#DC2626", fEq.x >= 0 ? "left" : "right");
+			}
+			const polyX = sideBySide ? plotW + 8 : 12;
+			const polyY = sideBySide ? 12 : plotH + 6;
+			const polyW = sideBySide ? w - plotW - 20 : w - 24;
+			const polyH = sideBySide ? h - 24 : h - plotH - 18;
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.roundRect(polyX, polyY, polyW, polyH, 10);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			ctx.textAlign = "left";
+			ctx.fillText(equilibriumEnabled ? "Closed Force Polygon (ΣF = 0)" : "Open Resultant (Unbalanced)", polyX + 12, polyY + 20);
+			const pts = [
+				{
+					x: 0,
+					y: 0
+				},
+				{
+					x: f1.x,
+					y: f1.y
+				},
+				{
+					x: fNet.x,
+					y: fNet.y
+				}
+			];
+			const minX = Math.min(...pts.map((p) => p.x));
+			const maxX = Math.max(...pts.map((p) => p.x));
+			const minY = Math.min(...pts.map((p) => p.y));
+			const maxY = Math.max(...pts.map((p) => p.y));
+			const spanX = Math.max(20, maxX - minX);
+			const spanY = Math.max(20, maxY - minY);
+			const subScale = Math.min((polyW - 76) / spanX, (polyH - 78) / spanY);
+			const midX = (minX + maxX) / 2;
+			const midY = (minY + maxY) / 2;
+			const centerSubX = polyX + polyW * .5;
+			const centerSubY = polyY + 30 + (polyH - 42) * .5;
+			const subPt = (vx, vy) => ({
+				x: centerSubX + (vx - midX) * subScale,
+				y: centerSubY - (vy - midY) * subScale
+			});
+			const s0 = subPt(0, 0);
+			const s1 = subPt(f1.x, f1.y);
+			const s2 = subPt(fNet.x, fNet.y);
+			drawArrow(ctx, s0.x, s0.y, s1.x, s1.y, "#2563EB", 2.4);
+			drawArrow(ctx, s1.x, s1.y, s2.x, s2.y, "#059669", 2.4);
+			if (equilibriumEnabled) drawArrow(ctx, s2.x, s2.y, s0.x, s0.y, "#DC2626", 2.6);
+			else drawArrow(ctx, s0.x, s0.y, s2.x, s2.y, "#D97706", 2.6, true);
+			if (showLabels) {
+				drawBadge(ctx, (s0.x + s1.x) / 2, (s0.y + s1.y) / 2 - 10, "F₁", "#2563EB", "center");
+				drawBadge(ctx, (s1.x + s2.x) / 2 + 8, (s1.y + s2.y) / 2, "F₂", "#059669", "left");
+				drawBadge(ctx, (s0.x + s2.x) / 2 - 8, (s0.y + s2.y) / 2 + 12, equilibriumEnabled ? "F_g closes loop" : "F_net ≠ 0", equilibriumEnabled ? "#DC2626" : "#D97706", "center");
+			}
+			return;
+		}
+		if (mode === "newton-inertial-frames") {
+			const gal = galileanFrameTransform(trainV0, 0, trainV0 + trainAccel * tNow, trainAccel, puckMassKg);
+			const topH = h * .49;
+			const botY = topH + 8;
+			const botH = h - botY;
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.roundRect(10, 8, w - 20, topH - 12, 10);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			ctx.textAlign = "left";
+			ctx.fillText("Ground Inertial Frame S (Observing from Platform)", 22, 27);
+			const groundY = topH - 36;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.moveTo(24, groundY);
+			ctx.lineTo(w - 24, groundY);
+			ctx.stroke();
+			for (let gx = 40; gx < w - 30; gx += 45) {
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.moveTo(gx, groundY);
+				ctx.lineTo(gx, groundY + 7);
+				ctx.stroke();
+			}
+			const pxPerM = Math.max(7, Math.min(18, (w - 180) / 24)) * zoom;
+			const baseLeftX = 56;
+			const puckX_m = trainV0 * tNow;
+			const trainX_m = trainV0 * tNow + .5 * trainAccel * tNow * tNow;
+			const minM = Math.min(puckX_m, trainX_m, 0);
+			const maxM = Math.max(puckX_m, trainX_m);
+			const fitScale = (maxM - minM) * pxPerM > w - 220 ? (w - 220) / Math.max(1, maxM - minM) : pxPerM;
+			const trainLeftPx = baseLeftX + (trainX_m - minM) * fitScale;
+			const trainW = 148;
+			const trainH = 74;
+			const trainTopY = groundY - trainH - 10;
+			ctx.fillStyle = "rgba(226, 232, 240, 0.45)";
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(trainLeftPx, trainTopY, trainW, trainH, 8);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#334155";
+			ctx.beginPath();
+			ctx.arc(trainLeftPx + 26, groundY - 5, 6, 0, Math.PI * 2);
+			ctx.arc(trainLeftPx + trainW - 26, groundY - 5, 6, 0, Math.PI * 2);
+			ctx.fill();
+			const puckCenterPx = 130 + (puckX_m - minM) * fitScale;
+			const clampedPuckPx = Math.max(24, Math.min(w - 24, puckCenterPx));
+			const puckY = groundY - 24;
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.roundRect(clampedPuckPx - 12, puckY - 12, 24, 16, 4);
+			ctx.fill();
+			drawArrow(ctx, clampedPuckPx, puckY - 18, clampedPuckPx + Math.min(48, trainV0 * 6), puckY - 18, "#2563EB", 2.2);
+			if (showLabels) drawBadge(ctx, clampedPuckPx, puckY - 34, `v = ${formatNum(trainV0, 1)} m/s, a = 0`, "#2563EB", "center");
+			ctx.fillStyle = gal.isInertial ? "#F0FDF4" : "#FEF2F2";
+			ctx.strokeStyle = gal.isInertial ? "#BBF7D0" : "#FECACA";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.roundRect(10, botY, w - 20, botH - 10, 10);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			ctx.textAlign = "left";
+			ctx.fillText("Train Frame S' (Cabin View)", 22, botY + 22);
+			const cabinX = w * .5 - Math.min(180, (w - 80) * .44);
+			const cabinW = Math.min(360, (w - 80) * .88);
+			const cabinFloorY = botY + botH - 42;
+			const cabinCenterX = cabinX + cabinW * .5;
+			ctx.fillStyle = "#FFFFFF";
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(cabinX, botY + 38, cabinW, cabinFloorY - (botY + 38), 8);
+			ctx.fill();
+			ctx.stroke();
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.setLineDash([4, 4]);
+			ctx.beginPath();
+			ctx.moveTo(cabinCenterX, botY + 46);
+			ctx.lineTo(cabinCenterX, cabinFloorY - 4);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			const relXM = -.5 * trainAccel * tNow * tNow;
+			const relScale = cabinW * .42 / 10;
+			const puckPrimeX = Math.max(cabinX + 20, Math.min(cabinX + cabinW - 20, cabinCenterX + relXM * relScale));
+			const puckPrimeY = cabinFloorY - 12;
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.roundRect(puckPrimeX - 14, puckPrimeY - 10, 28, 18, 4);
+			ctx.fill();
+			if (!gal.isInertial) {
+				const pseudoDir = gal.apparentPseudoForce >= 0 ? 1 : -1;
+				const arrowLen = Math.max(22, Math.min(64, Math.abs(gal.apparentPseudoForce) * 5.5));
+				drawArrow(ctx, puckPrimeX, puckPrimeY - 2, puckPrimeX + pseudoDir * arrowLen, puckPrimeY - 2, "#DC2626", 2.6, true);
+				if (showLabels) drawBadge(ctx, puckPrimeX + pseudoDir * (arrowLen * .5), puckPrimeY - 22, `F_pseudo = ${formatNum(gal.apparentPseudoForce, 2)} N`, "#DC2626", "center");
+			} else if (showLabels) drawBadge(ctx, cabinCenterX, puckPrimeY - 26, "Inertial Frame (A_frame = 0): Puck stays at x' = 0", "#059669", "center");
+			if (showLabels) drawBadge(ctx, w - 24, botY + 22, gal.isInertial ? "Inertial · Galileo Ship" : `Non-Inertial (a' = ${formatNum(gal.aPrime, 2)} m/s²)`, gal.isInertial ? "#059669" : "#DC2626", "right");
+			return;
+		}
+		if (mode === "newton-impulse-constraints") {
+			if (impulseSubMode === "impulse") {
+				const res = impulseMomentumStep(cartMassKg, cartV0, pulsePeakN, pulseDurationS, pulseShape, tNow);
+				const topH = h * .52;
+				const gx = 52;
+				const gy = 28;
+				const gw = w - 76;
+				const gh = topH - 58;
+				const tPlotMax = Math.max(1.2, pulseDurationS * 1.45);
+				const fMax = Math.max(10, Math.abs(pulsePeakN) * 1.15);
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(gx, gy, gw, gh, 6);
+				ctx.fill();
+				ctx.stroke();
+				const zeroY = gy + gh * .86;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.moveTo(gx, zeroY);
+				ctx.lineTo(gx + gw, zeroY);
+				ctx.stroke();
+				const toGx = (t) => gx + t / tPlotMax * gw;
+				const toGy = (f) => zeroY - f / fMax * (gh * .78);
+				const tFillEnd = Math.min(tNow, tPlotMax);
+				ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
+				ctx.beginPath();
+				ctx.moveTo(toGx(0), zeroY);
+				const fillSteps = 60;
+				for (let i = 0; i <= fillSteps; i++) {
+					const tt = tFillEnd * i / fillSteps;
+					const stepVal = impulseMomentumStep(cartMassKg, cartV0, pulsePeakN, pulseDurationS, pulseShape, tt);
+					ctx.lineTo(toGx(tt), toGy(stepVal.forceAtT));
+				}
+				ctx.lineTo(toGx(tFillEnd), zeroY);
+				ctx.closePath();
+				ctx.fill();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				const curveSteps = 90;
+				for (let i = 0; i <= curveSteps; i++) {
+					const tt = tPlotMax * i / curveSteps;
+					const stepVal = impulseMomentumStep(cartMassKg, cartV0, pulsePeakN, pulseDurationS, pulseShape, tt);
+					const sx = toGx(tt);
+					const sy = toGy(stepVal.forceAtT);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				}
+				ctx.stroke();
+				const curX = toGx(tFillEnd);
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 1.6;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.moveTo(curX, 32);
+				ctx.lineTo(curX, zeroY);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				if (showAxisLabels) {
+					ctx.fillStyle = "#475569";
+					ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+					ctx.textAlign = "left";
+					ctx.fillText("F(t) Force Pulse & Impulse Area I = ∫F(t)dt", gx, 16);
+					ctx.textAlign = "right";
+					ctx.fillText("t (s)", gx + gw, zeroY + 14);
+				}
+				if (showLabels) drawBadge(ctx, gx + gw - 8, 46, `I(t) = ${formatNum(res.impulseAtT, 2)} N·s`, "#2563EB", "right");
+				const trackY = topH + 58;
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.moveTo(28, trackY + 20);
+				ctx.lineTo(w - 28, trackY + 20);
+				ctx.stroke();
+				const cartX = 56 + Math.min(1, tNow / Math.max(1.2, pulseDurationS * 1.45)) * (w - 136);
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.roundRect(cartX - 24, trackY - 16, 48, 32, 6);
+				ctx.fill();
+				ctx.fillStyle = "#FFFFFF";
+				ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "center";
+				ctx.textBaseline = "middle";
+				ctx.fillText(`${formatNum(cartMassKg, 1)} kg`, cartX, trackY);
+				const vLen = Math.max(16, Math.min(72, Math.abs(res.vAtT) * 5));
+				drawArrow(ctx, cartX + 26, trackY, cartX + 26 + Math.sign(res.vAtT || 1) * vLen, trackY, "#059669", 2.5);
+				if (showLabels) drawBadge(ctx, cartX, trackY - 30, `v(t) = ${formatNum(res.vAtT, 2)} m/s`, "#059669", "center");
+				const barY = h - 78;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(24, barY - 16, w - 48, 76, 8);
+				ctx.fill();
+				ctx.stroke();
+				const maxP = Math.max(Math.abs(res.p0), Math.abs(res.pFinal), 10);
+				const barW = Math.max(100, w - 210);
+				const drawPBar = (y, label, val, col) => {
+					ctx.fillStyle = "#475569";
+					ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+					ctx.textAlign = "left";
+					ctx.fillText(label, 38, y + 6);
+					ctx.fillStyle = "#E2E8F0";
+					ctx.beginPath();
+					ctx.roundRect(116, y - 1, barW, 12, 4);
+					ctx.fill();
+					ctx.fillStyle = col;
+					ctx.beginPath();
+					ctx.roundRect(116, y - 1, Math.max(4, Math.abs(val) / maxP * barW), 12, 4);
+					ctx.fill();
+					ctx.fillStyle = "#0F172A";
+					ctx.font = "600 11px ui-monospace, SFMono-Regular, monospace";
+					ctx.fillText(`${formatNum(val, 2)} kg·m/s`, 116 + barW + 8, y + 6);
+				};
+				drawPBar(barY + 6, "p₀ = m v₀", res.p0, "#64748B");
+				drawPBar(barY + 34, "p(t) = p₀+I", res.pAtT, "#2563EB");
+				return;
+			}
+			if (constraintGeometry === "gas") {
+				const gas = gasWallPressure(gasMoleculeCount, 5e-26, gasSpeedX, .04, gasBoxLengthM);
+				const boxX = 36;
+				const boxY = 42;
+				const maxBoxW = w - 92;
+				const boxW = Math.max(140, gasBoxLengthM / 2 * maxBoxW);
+				const boxH = h - 160;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#475569";
+				ctx.lineWidth = 2.5;
+				ctx.beginPath();
+				ctx.roundRect(boxX, boxY, boxW, boxH, 6);
+				ctx.fill();
+				ctx.stroke();
+				const rightWallX = boxX + boxW;
+				ctx.fillStyle = "#DC2626";
+				ctx.fillRect(rightWallX - 5, boxY, 8, boxH);
+				let activeBounces = 0;
+				const speedNorm = gasSpeedX / 250;
+				for (let i = 0; i < gasMoleculeCount; i++) {
+					const phaseX = ((i * .37 + tNow * speedNorm * (.8 + i % 5 * .08)) % 2 + 2) % 2;
+					const uX = phaseX <= 1 ? phaseX : 2 - phaseX;
+					const phaseY = ((i * .61 + tNow * speedNorm * .65 * (.7 + i % 3 * .14)) % 2 + 2) % 2;
+					const uY = phaseY <= 1 ? phaseY : 2 - phaseY;
+					const mx = 48 + uX * (boxW - 24);
+					const my = 56 + uY * (boxH - 28);
+					const nearRightWall = uX > .92;
+					if (nearRightWall) activeBounces++;
+					ctx.fillStyle = nearRightWall ? "#DC2626" : "#2563EB";
+					ctx.beginPath();
+					ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
+					ctx.fill();
+					if (nearRightWall) {
+						ctx.strokeStyle = "rgba(220, 38, 38, 0.45)";
+						ctx.lineWidth = 1.6;
+						ctx.beginPath();
+						ctx.arc(rightWallX - 3, my, 10, Math.PI * .5, Math.PI * 1.5);
+						ctx.stroke();
+					}
+				}
+				drawArrow(ctx, rightWallX - 4, boxY + boxH * .5, rightWallX - 52, boxY + boxH * .5, "#059669", 2.8);
+				drawArrow(ctx, rightWallX + 4, boxY + boxH * .5, rightWallX + 36, boxY + boxH * .5, "#DC2626", 2.6);
+				if (showLabels) {
+					drawBadge(ctx, 44, 26, `Gas Chamber L = ${formatNum(gasBoxLengthM, 2)} m · N = ${gasMoleculeCount}`, "#0F172A");
+					drawBadge(ctx, rightWallX - 10, boxY + boxH * .5 - 24, "Wall Constraint N(t)", "#059669", "right");
+				}
+				const infoY = boxY + boxH + 18;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(24, infoY, w - 48, h - infoY - 14, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "left";
+				ctx.fillText(`Elastic Bounce Impulse: Δp_x = 2 m v_x = ${(gas.impulsePerBounce * 1e23).toFixed(2)}×10⁻²³ N·s   (Active hits: ${activeBounces})`, 38, infoY + 24);
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText(`Mean Wall Constraint Force F_avg = ${(gas.totalAvgForce * 0x56bc75e2d63100000).toFixed(2)}×10⁻²⁰ N   ·   Pressure P = F/A`, 38, infoY + 48);
+				return;
+			}
+			const thetaDeg = constraintGeometry === "table" ? 0 : inclineDeg;
+			const thetaRad = thetaDeg * Math.PI / 180;
+			const cData = constraintForceAnalysis(cartMassKg, thetaDeg, appliedUpForceN);
+			if (showGrid) drawCartesianGrid(ctx, w, h, w * .5, h * .78, 36 * zoom, true, false);
+			const baseLeftX = 54;
+			const baseRightX = w - 54;
+			const baseY = h - 78;
+			const rampLen = baseRightX - baseLeftX;
+			const maxRise = Math.min(h - 165, rampLen * Math.tan(thetaRad));
+			const actualRun = thetaDeg > 0 ? Math.min(rampLen, maxRise / Math.tan(thetaRad)) : rampLen;
+			const topLeftX = baseRightX - actualRun;
+			const topLeftY = baseY - (thetaDeg > 0 ? actualRun * Math.tan(thetaRad) : 0);
+			ctx.fillStyle = "#E2E8F0";
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			if (thetaDeg > 0) {
+				ctx.moveTo(topLeftX, topLeftY);
+				ctx.lineTo(baseRightX, baseY);
+				ctx.lineTo(topLeftX, baseY);
+				ctx.closePath();
+				ctx.fill();
+				ctx.stroke();
+			} else {
+				ctx.fillRect(baseLeftX, baseY, rampLen, 18);
+				ctx.strokeRect(baseLeftX, baseY, rampLen, 18);
+			}
+			Math.hypot(baseRightX - topLeftX, baseY - topLeftY);
+			const slideFrac = thetaDeg > 0 ? .35 + tNow * .25 % .42 : .5;
+			const cxSurf = (thetaDeg > 0 ? topLeftX : baseLeftX) + (baseRightX - (thetaDeg > 0 ? topLeftX : baseLeftX)) * slideFrac;
+			const cySurf = (thetaDeg > 0 ? topLeftY : baseY) + (baseY - (thetaDeg > 0 ? topLeftY : baseY)) * slideFrac;
+			const tx = Math.cos(thetaRad);
+			const ty = Math.sin(thetaRad);
+			const nx = Math.sin(thetaRad);
+			const ny = -Math.cos(thetaRad);
+			const liftOffset = cData.liftOff ? 18 : 0;
+			const bx = cxSurf + nx * (20 + liftOffset);
+			const by = cySurf + ny * (20 + liftOffset);
+			ctx.save();
+			ctx.translate(bx, by);
+			ctx.rotate(thetaRad);
+			ctx.fillStyle = "#1E293B";
+			ctx.beginPath();
+			ctx.roundRect(-24, -18, 48, 36, 5);
+			ctx.fill();
+			ctx.fillStyle = "#FFFFFF";
+			ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.textBaseline = "middle";
+			ctx.fillText(`${formatNum(cartMassKg, 1)} kg`, 0, 0);
+			ctx.restore();
+			const fScale = Math.min(110, 92 * zoom) / Math.max(cData.weight, 10);
+			const wLen = cData.weight * fScale;
+			const nLen = cData.normalMag * fScale;
+			drawArrow(ctx, bx, by, bx, by + wLen, "#0F172A", 2.8);
+			if (showLabels) drawBadge(ctx, bx + 8, by + wLen - 6, `mg = ${formatNum(cData.weight, 1)} N`, "#0F172A");
+			if (nLen > 2) {
+				drawArrow(ctx, bx, by, bx + nx * nLen, by + ny * nLen, "#059669", 2.9);
+				if (showLabels) drawBadge(ctx, bx + nx * nLen + 8, by + ny * nLen, `N = ${formatNum(cData.normalMag, 1)} N`, "#059669");
+			} else if (showLabels) drawBadge(ctx, bx + 28, by - 26, "Lift-off! N = 0", "#DC2626");
+			if (appliedUpForceN > .2) {
+				const upLen = appliedUpForceN * fScale;
+				drawArrow(ctx, bx, by, bx + nx * upLen, by + ny * upLen - 4, "#2563EB", 2.2, true);
+				if (showLabels) drawBadge(ctx, bx - 8, by - upLen * .6, `F_up = ${formatNum(appliedUpForceN, 1)} N`, "#2563EB", "right");
+			}
+			if (thetaDeg > 0 && showComponents) {
+				const perpLen = cData.weight * Math.cos(thetaRad) * fScale;
+				const parLen = cData.parallelForce * fScale;
+				drawArrow(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, "#64748B", 1.9, true);
+				drawArrow(ctx, bx, by, bx + tx * parLen, by + ty * parLen, "#DC2626", 2.5);
+				if (showLabels) drawBadge(ctx, bx + tx * parLen + 8, by + ty * parLen + 8, `mg sin θ = ${formatNum(cData.parallelForce, 1)} N`, "#DC2626");
+			}
+			if (showLabels) drawBadge(ctx, 20, 24, thetaDeg === 0 ? "Horizontal Table Constraint (a_y = 0 -> N = mg − F_up)" : `Frictionless Incline θ = ${thetaDeg}° · a_∥ = ${formatNum(cData.parallelAccel, 2)} m/s²`, "#1E293B");
+			return;
+		}
+		const tPush = .6;
+		const isPushing = tNow <= tPush;
+		const activeT = Math.min(tNow, tPush);
+		const pair = thirdLawPair(mass1Kg, mass2Kg, -pushForceN, tPush);
+		const calcPos = (accel, vFinal) => {
+			if (tNow <= tPush) return .5 * accel * tNow * tNow;
+			return .5 * accel * tPush * tPush + vFinal * (tNow - tPush);
+		};
+		const v1Final = pair.a1 * tPush;
+		const v2Final = pair.a2 * tPush;
+		const x1M = calcPos(pair.a1, v1Final);
+		const x2M = calcPos(pair.a2, v2Final);
+		const iceY = h * .52;
+		const centerX = w * .5;
+		const maxOffset = Math.max(Math.abs(x1M), Math.abs(x2M), 1.6);
+		const pxPerM = Math.min(55, w * .36 / maxOffset) * zoom;
+		if (showGrid) drawCartesianGrid(ctx, w, h * .7, centerX, iceY, 36 * zoom, true, false);
+		ctx.strokeStyle = "#94A3B8";
+		ctx.lineWidth = 3;
+		ctx.beginPath();
+		ctx.moveTo(24, iceY + 26);
+		ctx.lineTo(w - 24, iceY + 26);
+		ctx.stroke();
+		const w1 = Math.max(38, Math.min(72, 30 + Math.cbrt(mass1Kg) * 9));
+		const w2 = Math.max(38, Math.min(72, 30 + Math.cbrt(mass2Kg) * 9));
+		const h1 = 44;
+		const h2 = 44;
+		const c1X = Math.max(46, centerX - w1 / 2 - 4 + x1M * pxPerM);
+		const c2X = Math.min(w - 46, centerX + w2 / 2 + 4 + x2M * pxPerM);
+		ctx.fillStyle = "#2563EB";
+		ctx.beginPath();
+		ctx.roundRect(c1X - w1 / 2, iceY - h1 / 2, w1, h1, 6);
+		ctx.fill();
+		ctx.fillStyle = "#FFFFFF";
+		ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		ctx.fillText(`m₁=${formatNum(mass1Kg, 0)}kg`, c1X, iceY);
+		ctx.fillStyle = "#DC2626";
+		ctx.beginPath();
+		ctx.roundRect(c2X - w2 / 2, iceY - h2 / 2, w2, h2, 6);
+		ctx.fill();
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, iceY);
+		const fArrowLen = Math.max(34, Math.min(76, pushForceN * .28));
+		drawArrow(ctx, c1X, iceY - 36, c1X - fArrowLen, iceY - 36, "#2563EB", isPushing ? 3 : 1.6, !isPushing);
+		drawArrow(ctx, c2X, iceY - 36, c2X + fArrowLen, iceY - 36, "#DC2626", isPushing ? 3 : 1.6, !isPushing);
+		if (showLabels) {
+			drawBadge(ctx, c1X - fArrowLen * .5, iceY - 56, `F₁,₂ = −${formatNum(pushForceN, 0)} N`, "#2563EB", "center");
+			drawBadge(ctx, c2X + fArrowLen * .5, iceY - 56, `F₂,₁ = +${formatNum(pushForceN, 0)} N`, "#DC2626", "center");
+		}
+		if (showComponents) {
+			const maxA = Math.max(Math.abs(pair.a1), Math.abs(pair.a2), 1);
+			const a1Len = Math.max(14, Math.abs(pair.a1) / maxA * 62);
+			const a2Len = Math.max(14, Math.abs(pair.a2) / maxA * 62);
+			drawArrow(ctx, c1X, iceY + 42, c1X - a1Len, iceY + 42, "#1D4ED8", 2.2);
+			drawArrow(ctx, c2X, iceY + 42, c2X + a2Len, iceY + 42, "#B91C1C", 2.2);
+			if (showLabels) {
+				drawBadge(ctx, c1X, iceY + 62, `a₁ = ${formatNum(pair.a1, 2)} m/s²`, "#1D4ED8", "center");
+				drawBadge(ctx, c2X, iceY + 62, `a₂ = +${formatNum(pair.a2, 2)} m/s²`, "#B91C1C", "center");
+			}
+		}
+		if (showLabels) drawBadge(ctx, centerX, 24, isPushing ? `Mutual Push Active (t = ${formatNum(activeT, 2)} / ${tPush} s): |F₁,₂| = |F₂,₁|` : `Coasting After Push (t = ${formatNum(tNow, 2)} s): p₁ + p₂ = 0`, "#0F172A", "center");
+		const barBoxY = h - 98;
+		ctx.fillStyle = "#F8FAFC";
+		ctx.strokeStyle = "#E2E8F0";
+		ctx.lineWidth = 1;
+		ctx.beginPath();
+		ctx.roundRect(22, barBoxY, w - 44, 84, 10);
+		ctx.fill();
+		ctx.stroke();
+		const pNow1 = mass1Kg * (isPushing ? pair.a1 * tNow : v1Final);
+		const pNow2 = mass2Kg * (isPushing ? pair.a2 * tNow : v2Final);
+		const maxMom = Math.max(Math.abs(pair.deltaP1), 10);
+		const halfBar = Math.max(60, (w - 140) * .44);
+		ctx.fillStyle = "#0F172A";
+		ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+		ctx.textAlign = "center";
+		ctx.fillText(`Zero-Sum Momentum: p₁ = ${formatNum(pNow1, 1)} kg·m/s   |   p₂ = +${formatNum(pNow2, 1)} kg·m/s   |   Σp = 0`, centerX, barBoxY + 22);
+		const midBarY = barBoxY + 50;
+		ctx.strokeStyle = "#94A3B8";
+		ctx.lineWidth = 1.5;
+		ctx.beginPath();
+		ctx.moveTo(centerX, midBarY - 12);
+		ctx.lineTo(centerX, midBarY + 14);
+		ctx.stroke();
+		const len1 = Math.abs(pNow1) / maxMom * halfBar;
+		const len2 = Math.abs(pNow2) / maxMom * halfBar;
+		ctx.fillStyle = "#2563EB";
+		ctx.beginPath();
+		ctx.roundRect(centerX - len1, midBarY - 6, len1, 14, 3);
+		ctx.fill();
+		ctx.fillStyle = "#DC2626";
+		ctx.beginPath();
+		ctx.roundRect(centerX, midBarY - 6, len2, 14, 3);
+		ctx.fill();
+	}, [
+		mode,
+		containerWidth,
+		canvasHeight,
+		tNow,
+		forceMassSubMode,
+		stdMassKg,
+		appliedForceN,
+		unknownMassKg,
+		f1Mag,
+		f1AngleDeg,
+		f2Mag,
+		f2AngleDeg,
+		equilibriumEnabled,
+		puckMassKg,
+		trainV0,
+		trainAccel,
+		impulseSubMode,
+		pulseShape,
+		pulsePeakN,
+		pulseDurationS,
+		cartMassKg,
+		cartV0,
+		constraintGeometry,
+		inclineDeg,
+		appliedUpForceN,
+		gasMoleculeCount,
+		gasSpeedX,
+		gasBoxLengthM,
+		mass1Kg,
+		mass2Kg,
+		pushForceN,
+		showGrid,
+		showAxisLabels,
+		showLabels,
+		showComponents,
+		showResultant,
+		zoom
+	]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "relative w-full",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			"aria-label": ariaLabel,
+			style: {
+				width: containerWidth,
+				height: canvasHeight
+			},
+			className: "block w-full rounded-lg bg-white"
 		})
+	});
+}
+// src/simulations/newtonsLaws/NewtonsLawsLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims5 = SIMULATIONS.filter((s) => s.chapterId === "dynamics");
+	const simConfig = sims5.find((s) => s.id === activeSimId) ?? getSimulationById("newton-force-mass") ?? sims5[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [tNow, setTNow] = (0, import_react.useState)(1.2);
+	const [forceMassSubMode, setForceMassSubMode] = (0, import_react.useState)("calibration");
+	const [stdMassKg, setStdMassKg] = (0, import_react.useState)(1);
+	const [appliedForceN, setAppliedForceN] = (0, import_react.useState)(6);
+	const [unknownMassKg, setUnknownMassKg] = (0, import_react.useState)(3);
+	const [f1Mag, setF1Mag] = (0, import_react.useState)(80);
+	const [f1AngleDeg, setF1AngleDeg] = (0, import_react.useState)(0);
+	const [f2Mag, setF2Mag] = (0, import_react.useState)(60);
+	const [f2AngleDeg, setF2AngleDeg] = (0, import_react.useState)(60);
+	const [equilibriumEnabled, setEquilibriumEnabled] = (0, import_react.useState)(true);
+	const [puckMassKg, setPuckMassKg] = (0, import_react.useState)(.5);
+	const [trainV0, setTrainV0] = (0, import_react.useState)(4);
+	const [trainAccel, setTrainAccel] = (0, import_react.useState)(2.5);
+	const [impulseSubMode, setImpulseSubMode] = (0, import_react.useState)("impulse");
+	const [pulseShape, setPulseShape] = (0, import_react.useState)("triangle");
+	const [pulsePeakN, setPulsePeakN] = (0, import_react.useState)(30);
+	const [pulseDurationS, setPulseDurationS] = (0, import_react.useState)(.8);
+	const [cartMassKg, setCartMassKg] = (0, import_react.useState)(2);
+	const [cartV0, setCartV0] = (0, import_react.useState)(2);
+	const [constraintGeometry, setConstraintGeometry] = (0, import_react.useState)("incline");
+	const [inclineDeg, setInclineDeg] = (0, import_react.useState)(30);
+	const [appliedUpForceN, setAppliedUpForceN] = (0, import_react.useState)(0);
+	const [gasMoleculeCount, setGasMoleculeCount] = (0, import_react.useState)(18);
+	const [gasSpeedX, setGasSpeedX] = (0, import_react.useState)(400);
+	const [gasBoxLengthM, setGasBoxLengthM] = (0, import_react.useState)(1.2);
+	const [mass1Kg, setMass1Kg] = (0, import_react.useState)(50);
+	const [mass2Kg, setMass2Kg] = (0, import_react.useState)(100);
+	const [pushForceN, setPushForceN] = (0, import_react.useState)(200);
+	const activeTMax = simConfig.id === "newton-force-mass" ? 2.2 : simConfig.id === "newton-inertial-frames" ? 3 : simConfig.id === "newton-impulse-constraints" ? impulseSubMode === "impulse" ? Math.max(1.2, pulseDurationS * 1.45) : 4 : 2;
+	(0, import_react.useEffect)(() => {
+		setIsPlaying(false);
+		if (simConfig.id === "newton-force-mass") setTNow(1.4);
+		else if (simConfig.id === "newton-inertial-frames") setTNow(1.8);
+		else if (simConfig.id === "newton-impulse-constraints") setTNow(.6);
+		else setTNow(.5);
+	}, [simConfig.id]);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			setTNow((prev) => {
+				const next = prev + dt * speed;
+				return next > activeTMax ? 0 : Number(next.toFixed(3));
+			});
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [
+		isPlaying,
+		speed,
+		activeTMax
+	]);
+	const handleReset = () => {
+		setDisplayOptions(DEFAULT_DISPLAY);
+		setIsPlaying(false);
+		setSpeed(1);
+		if (simConfig.id === "newton-force-mass") {
+			setForceMassSubMode("calibration");
+			setStdMassKg(1);
+			setAppliedForceN(6);
+			setUnknownMassKg(3);
+			setF1Mag(80);
+			setF1AngleDeg(0);
+			setF2Mag(60);
+			setF2AngleDeg(60);
+			setEquilibriumEnabled(true);
+			setTNow(1.4);
+		} else if (simConfig.id === "newton-inertial-frames") {
+			setPuckMassKg(.5);
+			setTrainV0(4);
+			setTrainAccel(2.5);
+			setTNow(1.8);
+		} else if (simConfig.id === "newton-impulse-constraints") {
+			setImpulseSubMode("impulse");
+			setPulseShape("triangle");
+			setPulsePeakN(30);
+			setPulseDurationS(.8);
+			setCartMassKg(2);
+			setCartV0(2);
+			setConstraintGeometry("incline");
+			setInclineDeg(30);
+			setAppliedUpForceN(0);
+			setGasMoleculeCount(18);
+			setGasSpeedX(400);
+			setGasBoxLengthM(1.2);
+			setTNow(.6);
+		} else {
+			setMass1Kg(50);
+			setMass2Kg(100);
+			setPushForceN(200);
+			setTNow(.5);
+		}
+	};
+	const renderByMode = () => {
+		if (simConfig.id === "newton-force-mass") {
+			const aStd = appliedForceN / Math.max(.1, stdMassKg);
+			const aUnk = appliedForceN / Math.max(.1, unknownMassKg);
+			const calibratedMass = calibrateInertialMass(stdMassKg, aStd, aUnk);
+			const eq = netForceAndEquilibrium([{
+				magnitude: f1Mag,
+				angleDeg: f1AngleDeg
+			}, {
+				magnitude: f2Mag,
+				angleDeg: f2AngleDeg
+			}]);
+			return {
+				mode: "newton-force-mass",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Force and mass sub-mode",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setForceMassSubMode("calibration"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${forceMassSubMode === "calibration" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Mass Calibration"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setForceMassSubMode("equilibrium"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${forceMassSubMode === "equilibrium" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Ex 5.1 Equilibrium"
+						})]
+					}), forceMassSubMode === "calibration" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-fstd",
+							label: "Spring Force F",
+							value: appliedForceN,
+							min: 1,
+							max: 15,
+							step: .5,
+							unit: "N",
+							onChange: setAppliedForceN
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-mstd",
+							label: "Standard Body m_s",
+							value: stdMassKg,
+							min: .5,
+							max: 3,
+							step: .5,
+							unit: "kg",
+							onChange: setStdMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-munk",
+							label: "Unknown Mass m_in",
+							value: unknownMassKg,
+							min: .5,
+							max: 6,
+							step: .25,
+							unit: "kg",
+							onChange: setUnknownMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-tcal",
+							label: "Elapsed Time t",
+							value: tNow,
+							min: 0,
+							max: activeTMax,
+							step: .05,
+							unit: "s",
+							onChange: (v) => {
+								setIsPlaying(false);
+								setTNow(v);
+							}
+						})
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-f1mag",
+							label: "Cable Force F₁",
+							value: f1Mag,
+							min: 10,
+							max: 120,
+							step: 5,
+							unit: "N",
+							onChange: setF1Mag
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-f1ang",
+							label: "Angle θ₁",
+							value: f1AngleDeg,
+							min: -180,
+							max: 180,
+							step: 5,
+							unit: "°",
+							onChange: setF1AngleDeg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-f2mag",
+							label: "Cable Force F₂",
+							value: f2Mag,
+							min: 10,
+							max: 120,
+							step: 5,
+							unit: "N",
+							onChange: setF2Mag
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-f2ang",
+							label: "Angle θ₂",
+							value: f2AngleDeg,
+							min: -180,
+							max: 180,
+							step: 5,
+							unit: "°",
+							onChange: setF2AngleDeg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "flex items-center gap-2 px-2.5 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-medium text-slate-700",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "checkbox",
+								checked: equilibriumEnabled,
+								onChange: (e) => setEquilibriumEnabled(e.target.checked),
+								className: "accent-red-600"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Apply Anchor Reaction F_g = −(F₁ + F₂)" })]
+						})
+					] })]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-medium text-slate-600",
+						children: "Curriculum Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setForceMassSubMode("calibration");
+								setStdMassKg(1);
+								setAppliedForceN(6);
+								setUnknownMassKg(3);
+								setTNow(1.4);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Equal vs 3x Mass"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setForceMassSubMode("equilibrium");
+								setF1Mag(80);
+								setF1AngleDeg(0);
+								setF2Mag(60);
+								setF2AngleDeg(60);
+								setEquilibriumEnabled(true);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Ex 5.1 Equilibrium Post"
+						})]
+					})]
+				}),
+				rightCalculations: forceMassSubMode === "calibration" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-500 font-medium",
+								children: "Operational Force (Sec 5.1)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F = m_s a_s = ${formatNum(appliedForceN, 2)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a_s = ${formatNum(aStd, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Inertial Calibration (Sec 5.1.1)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a_{\\text{in}} = ${formatNum(aUnk, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}} = ${formatNum(calibratedMass, 2)}\\text{ kg}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-500 font-medium",
+								children: "Applied Vector Sum"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\vec{F}_1+\\vec{F}_2 = (${formatNum(eq.netVec.x, 1)},\\, ${formatNum(eq.netVec.y, 1)})\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `|\\vec{F}_1+\\vec{F}_2| = ${formatNum(eq.netMag, 1)}\\text{ N at }${formatNum(eq.netAngleDeg, 1)}^\\circ`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-red-50/70 border border-red-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-red-900 font-semibold",
+								children: equilibriumEnabled ? "Balancing Anchor Force (ΣF = 0)" : "Unbalanced Net Force"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\vec{F}_g = (${formatNum(eq.equilibrantVec.x, 1)},\\, ${formatNum(eq.equilibrantVec.y, 1)})\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `|\\vec{F}_g| = ${formatNum(eq.equilibrantMag, 1)}\\text{ N at }${formatNum(eq.equilibrantAngleDeg, 1)}^\\circ`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		if (simConfig.id === "newton-inertial-frames") {
+			const vTrainNow = trainV0 + trainAccel * tNow;
+			const gal = galileanFrameTransform(trainV0, 0, vTrainNow, trainAccel, puckMassKg);
+			return {
+				mode: "newton-inertial-frames",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-pmass",
+							label: "Puck Mass m",
+							value: puckMassKg,
+							min: .2,
+							max: 2,
+							step: .1,
+							unit: "kg",
+							onChange: setPuckMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-tv0",
+							label: "Train Initial Speed V₀",
+							value: trainV0,
+							min: 0,
+							max: 8,
+							step: .5,
+							unit: "m/s",
+							onChange: setTrainV0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-tacc",
+							label: "Frame Acceleration A_frame",
+							value: trainAccel,
+							min: -4,
+							max: 4,
+							step: .5,
+							unit: "m/s²",
+							onChange: setTrainAccel
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-tgal",
+							label: "Time t",
+							value: tNow,
+							min: 0,
+							max: activeTMax,
+							step: .05,
+							unit: "s",
+							onChange: (v) => {
+								setIsPlaying(false);
+								setTNow(v);
+							}
+						})
+					]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-medium text-slate-600",
+						children: "Frame Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setTrainV0(4.5);
+								setTrainAccel(0);
+								setTNow(1.8);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Galileo Ship (A_frame = 0)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setTrainV0(5);
+								setTrainAccel(-3);
+								setTNow(1.6);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Braking Train"
+						})]
+					})]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-500 font-medium",
+								children: "Ground Inertial Frame S"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_{\\text{real,horiz}} = 0\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v = ${formatNum(trainV0, 2)}\\text{ m/s}, \\quad a = 0`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: `p-2.5 rounded-lg border space-y-1 ${gal.isInertial ? "bg-emerald-50/70 border-emerald-200" : "bg-red-50/70 border-red-200"}`,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `font-semibold ${gal.isInertial ? "text-emerald-900" : "text-red-900"}`,
+								children: [
+									"Train Frame S' (",
+									gal.isInertial ? "Inertial" : "Non-Inertial",
+									")"
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v' = v - V_{\\text{train}} = ${formatNum(gal.vPrime, 2)}\\text{ m/s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a' = -A_{\\text{frame}} = ${formatNum(gal.aPrime, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_{\\text{pseudo}} = -m A_{\\text{frame}} = ${formatNum(gal.apparentPseudoForce, 2)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		if (simConfig.id === "newton-impulse-constraints") {
+			const imp = impulseMomentumStep(cartMassKg, cartV0, pulsePeakN, pulseDurationS, pulseShape, tNow);
+			const con = constraintForceAnalysis(cartMassKg, constraintGeometry === "table" ? 0 : inclineDeg, appliedUpForceN);
+			const gas = gasWallPressure(gasMoleculeCount, 5e-26, gasSpeedX, .04, gasBoxLengthM);
+			return {
+				mode: "newton-impulse-constraints",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Impulse or constraints sub-mode",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setImpulseSubMode("impulse"),
+							className: `flex-1 py-1.5 px-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${impulseSubMode === "impulse" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Impulse (dp/dt)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setImpulseSubMode("constraints"),
+							className: `flex-1 py-1.5 px-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${impulseSubMode === "constraints" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Constraint Forces"
+						})]
+					}), impulseSubMode === "impulse" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex gap-1.5",
+							children: [
+								"rectangle",
+								"triangle",
+								"half-sine"
+							].map((shape) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setPulseShape(shape),
+								className: `flex-1 py-1 rounded-md border text-[11px] font-medium capitalize ${pulseShape === shape ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-white text-slate-600"}`,
+								children: shape
+							}, shape))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-fpeak",
+							label: "Peak Force F_peak",
+							value: pulsePeakN,
+							min: 5,
+							max: 60,
+							step: 5,
+							unit: "N",
+							onChange: setPulsePeakN
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-dur",
+							label: "Pulse Duration Δt",
+							value: pulseDurationS,
+							min: .2,
+							max: 1.6,
+							step: .1,
+							unit: "s",
+							onChange: setPulseDurationS
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-cmass",
+							label: "Cart Mass m",
+							value: cartMassKg,
+							min: .5,
+							max: 6,
+							step: .5,
+							unit: "kg",
+							onChange: setCartMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-cv0",
+							label: "Initial Speed v₀",
+							value: cartV0,
+							min: 0,
+							max: 8,
+							step: .5,
+							unit: "m/s",
+							onChange: setCartV0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-timp",
+							label: "Clock Time t",
+							value: tNow,
+							min: 0,
+							max: activeTMax,
+							step: .04,
+							unit: "s",
+							onChange: (v) => {
+								setIsPlaying(false);
+								setTNow(v);
+							}
+						})
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex gap-1.5",
+						children: [
+							"table",
+							"incline",
+							"gas"
+						].map((geom) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setConstraintGeometry(geom),
+							className: `flex-1 py-1 rounded-md border text-xs font-medium capitalize ${constraintGeometry === geom ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-white text-slate-600"}`,
+							children: geom
+						}, geom))
+					}), constraintGeometry === "gas" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-nmol",
+							label: "Gas Molecules N",
+							value: gasMoleculeCount,
+							min: 4,
+							max: 36,
+							step: 2,
+							onChange: setGasMoleculeCount
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-gvx",
+							label: "Normal Speed v_x",
+							value: gasSpeedX,
+							min: 150,
+							max: 700,
+							step: 25,
+							unit: "m/s",
+							onChange: setGasSpeedX
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-glen",
+							label: "Box Length L",
+							value: gasBoxLengthM,
+							min: .5,
+							max: 2,
+							step: .1,
+							unit: "m",
+							onChange: setGasBoxLengthM
+						})
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-bmass",
+							label: "Block Mass m",
+							value: cartMassKg,
+							min: 1,
+							max: 10,
+							step: .5,
+							unit: "kg",
+							onChange: setCartMassKg
+						}),
+						constraintGeometry === "incline" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-inc",
+							label: "Ramp Angle θ",
+							value: inclineDeg,
+							min: 5,
+							max: 65,
+							step: 5,
+							unit: "°",
+							onChange: setInclineDeg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-fup",
+							label: "Upward Pull F_up",
+							value: appliedUpForceN,
+							min: 0,
+							max: 100,
+							step: 2,
+							unit: "N",
+							onChange: setAppliedUpForceN
+						})
+					] })] })]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-medium text-slate-600",
+						children: "Curriculum Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setImpulseSubMode("impulse");
+									setPulseShape("triangle");
+									setPulsePeakN(30);
+									setPulseDurationS(.8);
+									setCartMassKg(2);
+									setCartV0(2);
+									setTNow(.8);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Triangle Pulse"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setImpulseSubMode("constraints");
+									setConstraintGeometry("incline");
+									setCartMassKg(5);
+									setInclineDeg(30);
+									setAppliedUpForceN(0);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "30° Incline"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setImpulseSubMode("constraints");
+									setConstraintGeometry("gas");
+									setGasMoleculeCount(24);
+									setGasSpeedX(450);
+									setGasBoxLengthM(1);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Gas Wall Pressure"
+							})
+						]
+					})]
+				}),
+				rightCalculations: impulseSubMode === "impulse" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Impulse Area I = ∫F(t)dt"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `I(t) = ${formatNum(imp.impulseAtT, 2)}\\text{ N}\\cdot\\text{s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `I_{\\text{total}} = ${formatNum(imp.impulseTotal, 2)}\\text{ N}\\cdot\\text{s}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_{\\text{avg}} = ${formatNum(imp.fAvg, 2)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-600 font-medium",
+								children: "Momentum Change Δp = I"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `p_0 = ${formatNum(imp.p0, 2)}\\text{ kg}\\cdot\\text{m/s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `p(t) = ${formatNum(imp.pAtT, 2)}\\text{ kg}\\cdot\\text{m/s}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v(t) = ${formatNum(imp.vAtT, 2)}\\text{ m/s}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				}) : constraintGeometry === "gas" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-600 font-medium",
+								children: "Wall Collision Impulse"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\Delta p_x = 2m v_x = ${(gas.impulsePerBounce * 1e23).toFixed(2)}\\times 10^{-23}\\text{ N}\\cdot\\text{s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `f_{\\text{hit}} = \\frac{v_x}{2L} = ${formatNum(gas.collisionFreqPerMolecule, 1)}\\text{ Hz}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-emerald-900 font-semibold",
+							children: "Time-Averaged Wall Constraint"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `\\bar{F} = N\\frac{m v_x^2}{L} = ${(gas.totalAvgForce * 0x56bc75e2d63100000).toFixed(2)}\\times 10^{-20}\\text{ N}`,
+							displayMode: false
+						})]
+					})]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Constraint Reaction N"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `mg = ${formatNum(con.weight, 1)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `N = ${formatNum(con.normalMag, 1)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-600 font-medium",
+								children: "Down-Slope Equation of Motion"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_\\parallel = mg\\sin\\theta = ${formatNum(con.parallelForce, 1)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a_\\parallel = g\\sin\\theta = ${formatNum(con.parallelAccel, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		const pair = thirdLawPair(mass1Kg, mass2Kg, -pushForceN, .6);
+		return {
+			mode: "newton-third-law",
+			leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "nl-m1",
+						label: "Body 1 Mass m₁",
+						value: mass1Kg,
+						min: 20,
+						max: 160,
+						step: 10,
+						unit: "kg",
+						onChange: setMass1Kg
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "nl-m2",
+						label: "Body 2 Mass m₂",
+						value: mass2Kg,
+						min: 20,
+						max: 160,
+						step: 10,
+						unit: "kg",
+						onChange: setMass2Kg
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "nl-push",
+						label: "Interaction Force |F₁,₂|",
+						value: pushForceN,
+						min: 40,
+						max: 360,
+						step: 20,
+						unit: "N",
+						onChange: setPushForceN
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "nl-t3",
+						label: "Elapsed Time t",
+						value: tNow,
+						min: 0,
+						max: activeTMax,
+						step: .05,
+						unit: "s",
+						onChange: (v) => {
+							setIsPlaying(false);
+							setTNow(v);
+						}
+					})
+				]
+			}),
+			presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-medium text-slate-600",
+					children: "Interaction Presets"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap gap-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => {
+							setMass1Kg(50);
+							setMass2Kg(150);
+							setPushForceN(240);
+							setTNow(.45);
+						},
+						className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+						children: "1:3 Skater Push"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => {
+							setMass1Kg(80);
+							setMass2Kg(80);
+							setPushForceN(200);
+							setTNow(.45);
+						},
+						className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+						children: "Equal Mass Push"
+					})]
+				})]
+			}),
+			rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-2.5 text-xs",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-500 font-medium",
+								children: "Equal & Opposite Forces (Sec 5.4)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_{1,2} = ${formatNum(pair.f12, 0)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_{2,1} = +${formatNum(pair.f21, 0)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Distinct Accelerations (a = F/m)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a_1 = ${formatNum(pair.a1, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a_2 = +${formatNum(pair.a2, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-[11px] text-slate-600 font-mono",
+								children: ["Ratio |a₁/a₂| = m₂/m₁ = ", formatNum(mass2Kg / Math.max(1, mass1Kg), 2)]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Impulse & Momentum Balance"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\Delta p_1 = ${formatNum(pair.deltaP1, 1)}\\text{ N}\\cdot\\text{s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\Delta p_2 = +${formatNum(pair.deltaP2, 1)}\\text{ N}\\cdot\\text{s}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\Delta p_1 + \\Delta p_2 = ${formatNum(pair.netDeltaP, 2)}`,
+								displayMode: false
+							}) })
+						]
+					})
+				]
+			})
+		};
+	};
+	const rendered = renderByMode();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims5,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsZoom: true,
+		supportsResultantToggle: simConfig.id === "newton-force-mass",
+		supportsComponentsToggle: true,
+		leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-4",
+			children: [rendered.leftControls, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "pt-2 border-t border-slate-100",
+				children: rendered.presets
+			})]
+		}),
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NewtonsLawsCanvas, {
+			mode: rendered.mode,
+			tNow,
+			forceMassSubMode,
+			stdMassKg,
+			appliedForceN,
+			unknownMassKg,
+			f1Mag,
+			f1AngleDeg,
+			f2Mag,
+			f2AngleDeg,
+			equilibriumEnabled,
+			puckMassKg,
+			trainV0,
+			trainAccel,
+			impulseSubMode,
+			pulseShape,
+			pulsePeakN,
+			pulseDurationS,
+			cartMassKg,
+			cartV0,
+			constraintGeometry,
+			inclineDeg,
+			appliedUpForceN,
+			gasMoleculeCount,
+			gasSpeedX,
+			gasBoxLengthM,
+			mass1Kg,
+			mass2Kg,
+			pushForceN,
+			showGrid: displayOptions.showGrid,
+			showAxisLabels: displayOptions.showAxisLabels,
+			showLabels: displayOptions.showVectorLabels,
+			showComponents: displayOptions.showComponents,
+			showResultant: displayOptions.showResultant,
+			zoom: displayOptions.zoom,
+			ariaLabel: simConfig.title
+		}),
+		rightCalculations: rendered.rightCalculations,
+		onNavigateTopic: onNavigateTopicTitle
 	});
 }
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const activeChapterId = simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
-	const labHeading = activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
+	const labHeading = activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -93833,6 +97938,12 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 								onClick: () => onChangeSimId("circular-polar-vectors"),
 								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "circular-motion" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
 								children: "Ch. 4 · Circular Motion"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("newton-force-mass"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "dynamics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 5 · Newton's Laws"
 							})
 						]
 					}),
@@ -93860,7 +97971,11 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), activeChapterId === "circular-motion" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionLab, {
+		}), activeChapterId === "dynamics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NewtonsLawsLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "circular-motion" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -93958,7 +98073,8 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "circular-lab-suite") onNavigate("simulations", { simId: "circular-polar-vectors" });
+							if (res.id === "newtons-laws-lab-suite") onNavigate("simulations", { simId: "newton-force-mass" });
+							else if (res.id === "circular-lab-suite") onNavigate("simulations", { simId: "circular-polar-vectors" });
 							else if (res.id === "kinematics2d-lab-suite") onNavigate("simulations", { simId: "kinematics2d-projectile" });
 							else if (res.id === "kinematics-lab-suite") onNavigate("simulations", { simId: "kinematics-motion" });
 							else if (res.type === "Simulation Suite") onNavigate("simulations", { simId: "representation" });
@@ -94132,6 +98248,10 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "circular-motion",
 								label: "Ch. 4 · Circular Motion"
+							},
+							{
+								id: "dynamics",
+								label: "Ch. 5 · Newton's Laws"
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

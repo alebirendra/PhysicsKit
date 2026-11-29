@@ -15,6 +15,8 @@ import { KINEMATICS_2D_TOPICS } from './subjects/classicalMechanics/kinematics2d
 import { KINEMATICS_2D_EXERCISES } from './subjects/classicalMechanics/kinematics2d/exercises';
 import { CIRCULAR_MOTION_TOPICS } from './subjects/classicalMechanics/circularMotion/topics';
 import { CIRCULAR_MOTION_EXERCISES } from './subjects/classicalMechanics/circularMotion/exercises';
+import { NEWTONS_LAWS_TOPICS } from './subjects/classicalMechanics/newtonsLaws/topics';
+import { NEWTONS_LAWS_EXERCISES } from './subjects/classicalMechanics/newtonsLaws/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -42,6 +44,7 @@ export const SUBJECTS: SubjectItem[] = [
       'kinematics-lab-suite',
       'kinematics2d-lab-suite',
       'circular-lab-suite',
+      'newtons-laws-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -149,6 +152,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'newtons-laws-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: "Newton's Laws, Impulse & Constraints Lab",
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs covering operational mass calibration, Example 5.1 post equilibrium, Galilean inertial vs. accelerating train frames, impulse-momentum, constraint forces (table, incline, gas wall pressure), and Third Law interaction pairs.',
+    chapterIds: ['dynamics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -156,7 +170,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics'],
     status: 'available',
   },
 ];
@@ -480,15 +494,77 @@ export const CHAPTERS: ChapterItem[] = [
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 5,
-    title: 'Dynamics',
-    summary: 'Newton’s Laws of Motion, free-body diagrams, friction, and tension systems.',
-    estimatedMinutes: 120,
-    status: 'coming-soon',
-    learningObjectives: [],
-    keyEquations: [],
-    topicIds: [],
-    simulationIds: [],
-    modules: [],
+    title: "Newton's Laws of Motion",
+    summary:
+      'Build dynamics from operational force F = m_s a_s and mass calibration to vector force equilibrium, Galilean inertial frames, impulse-momentum F = dp/dt, constraint forces, and Newton’s Third Law pairs.',
+    estimatedMinutes: 130,
+    status: 'available',
+    learningObjectives: [
+      'Define force operationally via the acceleration of a standard 1 kg body (F = m_s a_s) and calibrate unknown inertial masses m_in = m_s (a_s / a_in).',
+      'Apply vector superposition of forces and solve static equilibrium conditions (ΣF = 0), including Example 5.1 on a tethered post.',
+      'Distinguish Galilean inertial reference frames from accelerating non-inertial frames where apparent fictitious forces emerge.',
+      'Connect linear momentum p = mv and impulse I = ∫F(t)dt = Δp to Newton’s Second Law F = dp/dt and F = ma.',
+      'Analyze constraint forces (table, incline, gas wall collisions) and Newton’s Third Law interaction pairs F₁,₂ = −F₂,₁.',
+    ],
+    keyEquations: [
+      {
+        label: 'Operational Force & Mass Calibration',
+        latex: '\\vec{F} = m_s\\,\\vec{a}_s, \\quad m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}}',
+        meaning: 'Defines force from a standard body and calibrates inertial mass via acceleration ratios.',
+      },
+      {
+        label: 'Vector Superposition & Equilibrium',
+        latex: '\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i, \\quad \\sum \\vec{F} = \\vec{0}\\;(\\text{equilibrium})',
+        meaning: 'Forces add as vectors; static equilibrium requires zero net force along every axis.',
+      },
+      {
+        label: 'Galilean Frame Transformation',
+        latex: '\\vec{v}\' = \\vec{v} - \\vec{V}_0, \\quad \\vec{a}\' = \\vec{a} - \\vec{A}_{\\text{frame}}',
+        meaning: 'Leaves acceleration invariant across constant-velocity inertial frames.',
+      },
+      {
+        label: "Newton's Second Law & Impulse",
+        latex: '\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} = m\\vec{a}, \\quad \\vec{I} = \\int \\vec{F}\\,dt = \\Delta\\vec{p}',
+        meaning: 'Links net force directly to momentum rate of change and impulse area.',
+      },
+      {
+        label: 'Incline & Gas Wall Constraints',
+        latex: 'N_{\\text{incline}} = mg\\cos\\theta, \\quad \\Delta p_x = 2mv_x',
+        meaning: 'Self-adjusting normal constraints enforce surface and container boundaries.',
+      },
+      {
+        label: "Newton's Third Law Pair",
+        latex: '\\vec{F}_{1,2} = -\\vec{F}_{2,1}',
+        meaning: 'Mutual interaction forces act on two distinct bodies with equal magnitude and opposite direction.',
+      },
+    ],
+    topicIds: NEWTONS_LAWS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'newton-force-mass',
+      'newton-inertial-frames',
+      'newton-impulse-constraints',
+      'newton-third-law',
+    ],
+    modules: [
+      ...NEWTONS_LAWS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-newton-lab',
+        kind: 'simulation',
+        title: "Interactive Newton's Laws Lab",
+        refId: 'newton-force-mass',
+      },
+      {
+        id: 'mod-newton-practice',
+        kind: 'exercise-set',
+        title: "Newton's Laws Practice & Quiz Set",
+        refId: 'dynamics',
+      },
+    ],
   },
   {
     id: 'work-energy',
@@ -1114,6 +1190,121 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'With θ̈ = 0, rθ̈ vanishes and only the Coriolis coupling term 2ṙθ̇ remains along θ̂.',
     },
   },
+  {
+    id: 'newton-force-mass',
+    chapterId: 'dynamics',
+    title: 'Standard Force, Mass Calibration & Post Equilibrium',
+    shortTitle: 'Force & Mass Calibration',
+    summary:
+      'Compare accelerations of a 1 kg standard body and unknown test mass under equal spring force, or explore Example 5.1 vector balance on a stationary post.',
+    dimension: '2D',
+    learningObjectives: [
+      'Measure inertial mass m_in = m_s (a_s / a_in) from acceleration ratios under an identical force.',
+      'Close the vector force polygon ΣF = F₁ + F₂ + F_g = 0 for a post in static equilibrium.',
+    ],
+    relatedTopics: [
+      'Force, Quantity of Matter & Standard Body',
+      'Accelerations and Forces Add as Vectors',
+      'Post in Equilibrium',
+      'Mass Calibration',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} m_{\\text{in}} &= m_s \\frac{a_s}{a_{\\text{in}}} \\\\ \\sum \\vec{F} &= \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_g = \\vec{0} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'A calibrated spring accelerates a 1.0 kg standard body at 6.0 m/s² and an unknown block at 2.0 m/s². What is the block’s inertial mass?',
+      options: ['0.33 kg', '2.0 kg', '3.0 kg', '12.0 kg'],
+      correctIndex: 2,
+      explanation: 'Using $m_{\\text{in}} = m_s (a_s / a_{\\text{in}}) = 1.0 \\times (6.0 / 2.0) = 3.0\\text{ kg}$.',
+    },
+  },
+  {
+    id: 'newton-inertial-frames',
+    chapterId: 'dynamics',
+    title: 'Galilean Inertial vs. Accelerating Train Frames',
+    shortTitle: 'Inertial Frames',
+    summary:
+      'Observe a frictionless puck simultaneously from the ground inertial frame S and a train cabin S′ as frame acceleration A_frame shifts from 0 (Galileo) to non-zero.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify Galilean invariance: when A_frame = 0, no horizontal deflection or pseudo-force appears inside the train.',
+      'See how non-zero train acceleration creates an apparent pseudo-force −m A_frame in S′.',
+    ],
+    relatedTopics: ["Newton's First Law, Inertial Frames & Galileo"],
+    keyEquationLatex:
+      '\\begin{aligned} \\vec{v}\' &= \\vec{v} - \\vec{V}_{\\text{train}} \\\\ \\vec{a}\' &= \\vec{a} - \\vec{A}_{\\text{frame}} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'When a train travels straight at constant velocity (A_frame = 0), how does a puck on a frictionless table behave inside the cabin?',
+      options: [
+        'It accelerates backward at −V₀/t',
+        'It stays completely at rest or glides at constant velocity, identical to the ground frame',
+        'It experiences a forward fictitious force',
+        'It floats upward',
+      ],
+      correctIndex: 1,
+      explanation: 'Any constant-velocity straight-line frame is an inertial frame, so Newton’s First Law holds identically.',
+    },
+  },
+  {
+    id: 'newton-impulse-constraints',
+    chapterId: 'dynamics',
+    title: 'Impulse-Momentum & Constraint Forces Lab',
+    shortTitle: 'Impulse & Constraints',
+    summary:
+      'Switch between live F(t) force-pulse areas I = ∫F dt = Δp and self-adjusting constraint forces on a table, tilted incline, or gas container wall.',
+    dimension: '2D',
+    learningObjectives: [
+      'Connect shaded area under rectangle, triangle, or half-sine F(t) pulses directly to Δp.',
+      'Contrast N = mg cos θ on an incline with elastic wall reflections Δp_x = 2mv_x creating gas pressure.',
+    ],
+    relatedTopics: [
+      "Momentum, Impulse & Newton's Second Law",
+      'Equation of Motion, Force Laws & Constraint Forces',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\vec{I} &= \\int \\vec{F}(t)\\,dt = \\Delta\\vec{p} \\\\ N_{\\text{incline}} &= mg\\cos\\theta \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'On a frictionless 30° incline, what supplies the perpendicular constraint force keeping a block from sinking into the ramp?',
+      options: [
+        'A fixed constant force equal to mg',
+        'A normal force N = mg cos 30° perpendicular to the ramp surface',
+        'A downward force mg sin 30°',
+        'Static friction',
+      ],
+      correctIndex: 1,
+      explanation: 'The ramp automatically exerts N = mg cos θ perpendicular to its surface so perpendicular acceleration remains zero.',
+    },
+  },
+  {
+    id: 'newton-third-law',
+    chapterId: 'dynamics',
+    title: "Newton's Third Law & Interaction Pairs",
+    shortTitle: 'Third Law Pairs',
+    summary:
+      'Push two bodies of adjustable mass m₁ and m₂ apart on frictionless ice to compare equal-magnitude opposite forces F₁,₂ = −F₂,₁ against distinct accelerations and zero-sum momentum.',
+    dimension: '1D',
+    learningObjectives: [
+      'Verify that |F₁,₂| = |F₂,₁| stays strictly equal even when m₁ and m₂ differ greatly.',
+      'Observe how the lighter mass acquires proportionally greater acceleration while Δp₁ + Δp₂ = 0.',
+    ],
+    relatedTopics: ["Newton's Third Law & Interaction Pairs"],
+    keyEquationLatex:
+      '\\begin{aligned} \\vec{F}_{1,2} &= -\\vec{F}_{2,1} \\\\ m_1\\vec{a}_1 + m_2\\vec{a}_2 &= \\vec{0} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'A 50 kg skater pushes a 150 kg crate across frictionless ice with 240 N. Compared to the force on the crate, the force on the skater is:',
+      options: [
+        'Three times larger in magnitude',
+        'One-third as large in magnitude',
+        'Strictly equal in magnitude (240 N) in the opposite direction',
+        'Zero because the crate is heavier',
+      ],
+      correctIndex: 2,
+      explanation: 'By Newton’s Third Law, interaction forces are always equal in magnitude (240 N) and opposite; only the resulting accelerations differ.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -1121,12 +1312,14 @@ export const TOPICS: TopicItem[] = [
   ...KINEMATICS_TOPICS,
   ...KINEMATICS_2D_TOPICS,
   ...CIRCULAR_MOTION_TOPICS,
+  ...NEWTONS_LAWS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
   ...KINEMATICS_EXERCISES,
   ...KINEMATICS_2D_EXERCISES,
   ...CIRCULAR_MOTION_EXERCISES,
+  ...NEWTONS_LAWS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

@@ -30,7 +30,11 @@ export type SimulationId =
   | 'circular-polar-vectors'
   | 'circular-accel-integral'
   | 'circular-angular-3d'
-  | 'circular-central-coriolis';
+  | 'circular-central-coriolis'
+  | 'newton-force-mass'
+  | 'newton-inertial-frames'
+  | 'newton-impulse-constraints'
+  | 'newton-third-law';
 
 export interface Vector2D {
   x: number;
@@ -156,7 +160,15 @@ export interface TopicDiagramSpec {
     | 'angular-accel-vector'
     | 'example-angular-integration'
     | 'polar-noncircular-coriolis'
-    | 'example-spiral-motion';
+    | 'example-spiral-motion'
+    | 'newton-standard-body'
+    | 'newton-force-superposition'
+    | 'newton-post-equilibrium'
+    | 'newton-mass-calibration'
+    | 'newton-inertial-frames'
+    | 'newton-impulse-momentum'
+    | 'newton-constraint-forces'
+    | 'newton-third-law-pairs';
   caption: string;
 }
 
@@ -238,7 +250,10 @@ export interface PracticeQuestion {
           | 'kin2d-river-boat'
           | 'circ-polar-basis'
           | 'circ-vel-triangle'
-          | 'circ-spiral-coriolis';
+          | 'circ-spiral-coriolis'
+          | 'newton-post-equilibrium'
+          | 'newton-incline-constraint'
+          | 'newton-third-law-push';
         title: string;
       };
   options?: string[];
