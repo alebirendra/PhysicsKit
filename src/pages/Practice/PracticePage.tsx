@@ -147,12 +147,13 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
       {/* Chapter & Difficulty Filter Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg" role="group" aria-label="Filter by chapter">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg" role="group" aria-label="Filter by chapter">
             {[
               { id: 'all', label: 'All Chapters' },
               { id: 'vectors', label: 'Ch. 1 · Vectors' },
               { id: 'kinematics', label: 'Ch. 2 · 1D Kinematics' },
               { id: 'kinematics-2d', label: 'Ch. 3 · 2D Kinematics' },
+              { id: 'circular-motion', label: 'Ch. 4 · Circular Motion' },
             ].map((ch) => (
               <button
                 key={ch.id}

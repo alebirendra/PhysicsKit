@@ -13,6 +13,8 @@ import { KINEMATICS_TOPICS } from './subjects/classicalMechanics/kinematics/topi
 import { KINEMATICS_EXERCISES } from './subjects/classicalMechanics/kinematics/exercises';
 import { KINEMATICS_2D_TOPICS } from './subjects/classicalMechanics/kinematics2d/topics';
 import { KINEMATICS_2D_EXERCISES } from './subjects/classicalMechanics/kinematics2d/exercises';
+import { CIRCULAR_MOTION_TOPICS } from './subjects/classicalMechanics/circularMotion/topics';
+import { CIRCULAR_MOTION_EXERCISES } from './subjects/classicalMechanics/circularMotion/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -26,6 +28,7 @@ export const SUBJECTS: SubjectItem[] = [
       'vectors',
       'kinematics',
       'kinematics-2d',
+      'circular-motion',
       'dynamics',
       'work-energy',
       'momentum',
@@ -38,6 +41,7 @@ export const SUBJECTS: SubjectItem[] = [
       'vector-lab-suite',
       'kinematics-lab-suite',
       'kinematics2d-lab-suite',
+      'circular-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -97,7 +101,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'dynamics', 'work-energy'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'work-energy'],
     status: 'available',
   },
   {
@@ -134,6 +138,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'circular-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Circular, Polar & Coriolis Motion Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring rotating polar unit vectors, geometric chord limits, angular integral graphs, 3D right-hand rule cross products, spirals, and Rutherford scattering.',
+    chapterIds: ['circular-motion'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -141,7 +156,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion'],
     status: 'available',
   },
 ];
@@ -384,10 +399,87 @@ export const CHAPTERS: ChapterItem[] = [
     ],
   },
   {
-    id: 'dynamics',
+    id: 'circular-motion',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 4,
+    title: 'Circular Motion',
+    summary:
+      'Master central motion, rotating polar unit vectors, geometric velocity and radial acceleration derivations, 3D right-hand angular vectors, angular integration, and Coriolis spiral kinematics.',
+    estimatedMinutes: 125,
+    status: 'available',
+    learningObjectives: [
+      'Classify central conic orbits (circular, elliptical, parabolic, and hyperbolic Rutherford scattering) governed by $F_r = m a_r$.',
+      'Use rotating polar unit vectors $\\hat{r}$ and $\\hat{\\theta}$ and their derivatives to derive $\\vec{v} = R\\omega\\hat{\\theta}$ and $\\vec{a} = -R\\omega^2\\hat{r} + R\\alpha\\hat{\\theta}$.',
+      'Prove circular speed $v = R\\omega$ and centripetal acceleration $|a_r| = v^2/R$ geometrically using isosceles position and velocity triangles.',
+      'Apply 3D right-handed angular velocity $\\vec{\\omega}$ and angular acceleration $\\vec{\\alpha}$ via $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ and integrate $\\alpha(t) \\to \\omega(t) \\to \\theta(t)$.',
+      'Derive full polar acceleration on non-circular and spiral trajectories, identifying the transverse Coriolis term $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$.',
+    ],
+    keyEquations: [
+      {
+        label: 'Polar Basis Derivatives',
+        latex: '\\frac{d\\hat{r}}{dt} = \\dot{\\theta}\\hat{\\theta}, \\quad \\frac{d\\hat{\\theta}}{dt} = -\\dot{\\theta}\\hat{r}',
+        meaning: 'Time rates of change of the rotating polar unit vectors.',
+      },
+      {
+        label: 'Circular Kinematics (Constant R)',
+        latex: '\\vec{v} = R\\omega\\hat{\\theta}, \\quad \\vec{a} = -R\\omega^2\\hat{r} + R\\alpha\\hat{\\theta}',
+        meaning: 'Separates inward radial acceleration from tangential speed-changing acceleration.',
+      },
+      {
+        label: 'Period & Frequency (UCM)',
+        latex: 'T = \\frac{1}{f} = \\frac{2\\pi}{\\omega} = \\frac{2\\pi R}{v}, \\quad |a_r| = 4\\pi^2 f^2 R',
+        meaning: 'Connects rotational cycle time and frequency to orbital speed and centripetal pull.',
+      },
+      {
+        label: '3D Right-Hand Angular Vectors',
+        latex: '\\vec{v} = \\vec{\\omega} \\times \\vec{r}, \\quad \\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})',
+        meaning: 'Expresses circular velocity and acceleration cleanly in 3D right-handed coordinates.',
+      },
+      {
+        label: 'Angular Integration',
+        latex: '\\omega(t) = \\omega_0 + \\int_0^t \\alpha(t\')\\,dt\', \\quad \\theta(t) = \\theta_0 + \\int_0^t \\omega(t\')\\,dt\'',
+        meaning: 'Recovers angular velocity and swept angle for time-varying angular acceleration.',
+      },
+      {
+        label: 'Non-Circular Polar & Coriolis Acceleration',
+        latex: '\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{\\theta}',
+        meaning: 'General planar polar acceleration featuring centripetal −rθ̇² and Coriolis 2ṙθ̇ terms.',
+      },
+    ],
+    topicIds: CIRCULAR_MOTION_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'circular-polar-vectors',
+      'circular-accel-integral',
+      'circular-angular-3d',
+      'circular-central-coriolis',
+    ],
+    modules: [
+      ...CIRCULAR_MOTION_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-circ-lab',
+        kind: 'simulation',
+        title: 'Interactive Circular Motion Lab',
+        refId: 'circular-polar-vectors',
+      },
+      {
+        id: 'mod-circ-practice',
+        kind: 'exercise-set',
+        title: 'Circular Motion Practice & Quiz Set',
+        refId: 'circular-motion',
+      },
+    ],
+  },
+  {
+    id: 'dynamics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 5,
     title: 'Dynamics',
     summary: 'Newton’s Laws of Motion, free-body diagrams, friction, and tension systems.',
     estimatedMinutes: 120,
@@ -402,7 +494,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'work-energy',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 5,
+    number: 6,
     title: 'Work and Energy',
     summary: 'Work via dot products, kinetic & potential energy, and conservation laws.',
     estimatedMinutes: 95,
@@ -417,7 +509,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'momentum',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 6,
+    number: 7,
     title: 'Momentum',
     summary: 'Impulse, elastic and inelastic collisions, and center of mass.',
     estimatedMinutes: 85,
@@ -432,7 +524,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'rotational-motion',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 7,
+    number: 8,
     title: 'Rotational Motion',
     summary: 'Torque via cross products, moment of inertia, and angular momentum.',
     estimatedMinutes: 115,
@@ -447,7 +539,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'gravitation',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 8,
+    number: 9,
     title: 'Gravitation',
     summary: 'Universal gravitation, orbital mechanics, and Kepler’s laws.',
     estimatedMinutes: 90,
@@ -462,7 +554,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'oscillations',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 9,
+    number: 10,
     title: 'Oscillations',
     summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
     estimatedMinutes: 95,
@@ -902,13 +994,139 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Aiming straight across (α = 0°) maximizes the cross-river component v_BW cos α = v_BW, minimizing W / v_BW.',
     },
   },
+  {
+    id: 'circular-polar-vectors',
+    chapterId: 'circular-motion',
+    title: 'Polar Unit Vectors & Geometric Chord Limit',
+    shortTitle: 'Polar Vectors & Chord',
+    summary:
+      'Watch rotating unit vectors r̂ and θ̂ track circular motion while comparing the finite chord Δr and velocity triangle Δv against exact tangent limits.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe how r̂ and θ̂ rotate with the particle so d r̂/dt = ω θ̂ and d θ̂/dt = −ω r̂.',
+      'Shrink chord step Δt to see |Δr|/Δt → Rω and Δv → −r̂ in the velocity triangle.',
+    ],
+    relatedTopics: [
+      'Velocity, Polar Unit Vectors & Angular Velocity',
+      'Geometric Derivation of Velocity: Chord & Tangent Limit',
+      'Geometric Interpretation of Radial Acceleration',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\frac{d\\hat{r}}{dt} &= \\dot{\\theta}\\hat{\\theta} \\\\ |\\Delta\\vec{r}| &= 2R\\sin\\left(\\frac{\\Delta\\theta}{2}\\right) \\end{aligned}',
+    quickCheck: {
+      prompt: 'As the chord time step Δt shrinks toward zero, which direction does the velocity difference Δv = v₂ − v₁ approach?',
+      options: [
+        'Parallel to velocity v₁',
+        'Radially outward (+r̂)',
+        'Radially inward toward the center (−r̂)',
+        'Along the z-axis (+k̂)',
+      ],
+      correctIndex: 2,
+      explanation: 'In uniform circular motion, Δv in the isosceles velocity triangle becomes perpendicular to v, pointing radially inward along −r̂.',
+    },
+  },
+  {
+    id: 'circular-accel-integral',
+    chapterId: 'circular-motion',
+    title: 'Circular Acceleration, Period & Angular Integrals',
+    shortTitle: 'Accel & Integrals',
+    summary:
+      'Explore radial a_r = −Rω² and tangential a_θ = Rα vectors alongside live shaded integral curves α(t) → ω(t) → θ(t) and UCM period/frequency readouts.',
+    dimension: '2D',
+    learningObjectives: [
+      'Connect shaded area under α(t) to Δω and shaded area under ω(t) to swept radians Δθ.',
+      'See how growing ω causes inward radial acceleration −Rω² to dominate tangential acceleration Rα.',
+    ],
+    relatedTopics: [
+      'Tangential and Radial Acceleration',
+      'Circular Motion Kinematics',
+      'Period and Frequency for Uniform Circular Motion',
+      'Integration and Circular Motion Kinematics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} a_r &= -R\\omega^2 \\\\ \\omega(t) &= \\omega_0 + \\int_0^t \\alpha\\,dt\' \\end{aligned}',
+    quickCheck: {
+      prompt: 'When angular acceleration α(t) passes through zero while ω(t) ≠ 0 (as in Example 4.3 at t = 2 s), what is the net acceleration?',
+      options: [
+        'Completely zero',
+        'Purely tangential a_θ',
+        'Purely inward radial a_r = −Rω²',
+        'Equal to γR',
+      ],
+      correctIndex: 2,
+      explanation: 'At the instant α = 0, tangential acceleration a_θ = Rα vanishes, leaving only inward radial acceleration a_r = −Rω².',
+    },
+  },
+  {
+    id: 'circular-angular-3d',
+    chapterId: 'circular-motion',
+    title: '3D Angular Velocity & Right-Hand Rule',
+    shortTitle: '3D Angular & RHR',
+    summary:
+      'Orbit a 3D frame to inspect axial vectors ω and α along ±k̂, cross-product velocity v = ω × r, and linear speed v = ω r sin φ across latitudes.',
+    dimension: '3D',
+    learningObjectives: [
+      'Verify the right-hand rule linking counterclockwise (+k̂) and clockwise (−k̂) rotation to axial vector ω.',
+      'Adjust polar latitude angle φ to confirm that linear speed depends on perpendicular radius r_⊥ = r sin φ.',
+    ],
+    relatedTopics: [
+      'Angular Velocity Vector & Right-Handed System',
+      'Angular Velocity Vector & Spinning Axis',
+      'Angular Acceleration Vector',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\vec{v} &= \\vec{\\omega} \\times \\vec{r} \\\\ \\vec{a} &= \\vec{\\alpha}\\times\\vec{r} + \\vec{\\omega}\\times\\vec{v} \\end{aligned}',
+    quickCheck: {
+      prompt: 'If a point on a spinning globe moves from the equator (φ = 90°) to latitude 60° N (φ = 30° from axis), its linear speed v = ω r sin φ:',
+      options: ['Doubles', 'Halves', 'Becomes zero', 'Stays identical'],
+      correctIndex: 1,
+      explanation: 'Because sin 30° = 0.5 while sin 90° = 1, the perpendicular distance r_⊥ halves and so does linear speed.',
+    },
+  },
+  {
+    id: 'circular-central-coriolis',
+    chapterId: 'circular-motion',
+    title: 'Central Orbits, Rutherford Scattering & Coriolis Spiral',
+    shortTitle: 'Coriolis & Orbits',
+    summary:
+      'Switch between expanding spirals displaying radial ṙ r̂ and Coriolis 2ṙθ̇ θ̂ vectors, and conic central orbits from bound ellipses to hyperbolic Rutherford scattering.',
+    dimension: '2D',
+    learningObjectives: [
+      'Identify the Coriolis acceleration 2ṙθ̇ θ̂ on non-circular linear and exponential spirals.',
+      'Compare bound elliptical orbits (e < 1) with repulsive hyperbolic Rutherford scattering (e > 1).',
+    ],
+    relatedTopics: [
+      'Central Motion, Orbit Types & Rutherford Scattering',
+      'Non-Circular Central Planar Motion & Coriolis Term',
+      'Spiral Motion',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\vec{a}_r &= (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} \\\\ \\vec{a}_\\theta &= (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{\\theta} \\end{aligned}',
+    quickCheck: {
+      prompt: 'On an outward spiral with constant angular speed (θ̈ = 0) and positive ṙ, which term provides the entire transverse acceleration a_θ?',
+      options: [
+        'Centripetal term −rθ̇²',
+        'Coriolis term 2ṙθ̇',
+        'Radial second derivative r̈',
+        'Tangential Euler term rθ̈',
+      ],
+      correctIndex: 1,
+      explanation: 'With θ̈ = 0, rθ̈ vanishes and only the Coriolis coupling term 2ṙθ̇ remains along θ̂.',
+    },
+  },
 ];
 
-export const TOPICS: TopicItem[] = [...VECTORS_TOPICS, ...KINEMATICS_TOPICS, ...KINEMATICS_2D_TOPICS];
+export const TOPICS: TopicItem[] = [
+  ...VECTORS_TOPICS,
+  ...KINEMATICS_TOPICS,
+  ...KINEMATICS_2D_TOPICS,
+  ...CIRCULAR_MOTION_TOPICS,
+];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
   ...KINEMATICS_EXERCISES,
   ...KINEMATICS_2D_EXERCISES,
+  ...CIRCULAR_MOTION_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

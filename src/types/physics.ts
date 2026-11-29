@@ -26,7 +26,11 @@ export type SimulationId =
   | 'kinematics2d-vectors'
   | 'kinematics2d-projectile'
   | 'kinematics2d-circular'
-  | 'kinematics2d-relative';
+  | 'kinematics2d-relative'
+  | 'circular-polar-vectors'
+  | 'circular-accel-integral'
+  | 'circular-angular-3d'
+  | 'circular-central-coriolis';
 
 export interface Vector2D {
   x: number;
@@ -139,7 +143,20 @@ export interface TopicDiagramSpec {
     | 'projectile-range-height'
     | 'circular-uniform'
     | 'circular-nonuniform'
-    | 'relative-velocity-2d';
+    | 'relative-velocity-2d'
+    | 'central-orbits-scattering'
+    | 'polar-unit-vectors'
+    | 'chord-velocity-limit'
+    | 'circular-radial-tangential'
+    | 'example-circular-kinematics'
+    | 'ucm-period-frequency'
+    | 'geom-radial-accel'
+    | 'angular-velocity-rhr'
+    | 'example-angular-velocity'
+    | 'angular-accel-vector'
+    | 'example-angular-integration'
+    | 'polar-noncircular-coriolis'
+    | 'example-spiral-motion';
   caption: string;
 }
 
@@ -218,7 +235,10 @@ export interface PracticeQuestion {
           | 'kinematics-at-step'
           | 'kin2d-projectile-flight'
           | 'kin2d-circular-accel'
-          | 'kin2d-river-boat';
+          | 'kin2d-river-boat'
+          | 'circ-polar-basis'
+          | 'circ-vel-triangle'
+          | 'circ-spiral-coriolis';
         title: string;
       };
   options?: string[];

@@ -86,6 +86,187 @@ const KINEMATICS_2D_DIAGRAM_KINDS = new Set<string>([
   'relative-velocity-2d',
 ]);
 
+const CIRCULAR_MOTION_DIAGRAM_KINDS = new Set<string>([
+  'central-orbits-scattering',
+  'polar-unit-vectors',
+  'chord-velocity-limit',
+  'circular-radial-tangential',
+  'example-circular-kinematics',
+  'ucm-period-frequency',
+  'geom-radial-accel',
+  'angular-velocity-rhr',
+  'example-angular-velocity',
+  'angular-accel-vector',
+  'example-angular-integration',
+  'polar-noncircular-coriolis',
+  'example-spiral-motion',
+]);
+
+function CircularMotionTopicSvgContent({ kind, w, h }: { kind: TopicDiagramSpec['kind']; w: number; h: number }) {
+  const cx = 175;
+  const cy = 108;
+
+  if (kind === 'central-orbits-scattering') {
+    return (
+      <>
+        <circle cx={140} cy={cy} r="6" fill="#DC2626" />
+        <ellipse cx={155} cy={cy} rx="64" ry="44" fill="none" stroke="#2563EB" strokeWidth="2" />
+        <path d="M 38 42 Q 195 104 38 172" fill="none" stroke="#D97706" strokeWidth="2.4" />
+        <SvgArrow x1={182} y1={72} x2={208} y2={58} color="#DC2626" strokeWidth={2.2} id="cm-f-rep" />
+        <text x="148" y="60" fontSize="10" fontWeight="700" fill="#2563EB">Bound Ellipse (e &lt; 1)</text>
+        <text x="210" y="54" fontSize="10" fontWeight="700" fill="#DC2626">F_r = m a_r</text>
+        <text x="28" y="34" fontSize="10" fontWeight="700" fill="#D97706">Rutherford Hyperbola (e &gt; 1)</text>
+      </>
+    );
+  }
+
+  if (kind === 'polar-unit-vectors') {
+    const r = 64;
+    const px = cx + r * Math.cos(Math.PI / 4);
+    const py = cy - r * Math.sin(Math.PI / 4);
+    return (
+      <>
+        <line x1="50" y1={cy} x2={w - 40} y2={cy} stroke="#CBD5E1" strokeWidth="1.2" />
+        <line x1={cx} y1="18" x2={cx} y2={h - 18} stroke="#CBD5E1" strokeWidth="1.2" />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#94A3B8" strokeWidth="1.8" strokeDasharray="4 4" />
+        <line x1={cx} y1={cy} x2={px} y2={py} stroke="#64748B" strokeWidth="1.6" />
+        <circle cx={px} cy={py} r="5" fill="#0F172A" />
+        <SvgArrow x1={px} y1={py} x2={px + 34} y2={py - 34} color="#0284C7" strokeWidth={2.6} id="puv-r" />
+        <SvgArrow x1={px} y1={py} x2={px - 34} y2={py - 34} color="#059669" strokeWidth={2.6} id="puv-th" />
+        <text x={px + 38} y={py - 32} fontSize="11" fontWeight="700" fill="#0284C7">r̂</text>
+        <text x={px - 48} y={py - 34} fontSize="11" fontWeight="700" fill="#059669">θ̂</text>
+        <text x={cx + 22} y={cy - 8} fontSize="10" fill="#475569">θ</text>
+      </>
+    );
+  }
+
+  if (kind === 'chord-velocity-limit') {
+    const r = 74;
+    const p1x = cx + r * Math.cos(0.25);
+    const p1y = cy - r * Math.sin(0.25);
+    const p2x = cx + r * Math.cos(1.05);
+    const p2y = cy - r * Math.sin(1.05);
+    return (
+      <>
+        <path d={`M ${cx + r} ${cy} A ${r} ${r} 0 0 0 ${cx - 10} ${cy - r}`} fill="none" stroke="#94A3B8" strokeWidth="1.8" strokeDasharray="4 4" />
+        <line x1={cx} y1={cy} x2={p1x} y2={p1y} stroke="#2563EB" strokeWidth="2" />
+        <line x1={cx} y1={cy} x2={p2x} y2={p2y} stroke="#2563EB" strokeWidth="2" />
+        <SvgArrow x1={p1x} y1={p1y} x2={p2x} y2={p2y} color="#DC2626" strokeWidth={2.6} id="cvl-dr" />
+        <text x={cx + 26} y={cy - 18} fontSize="10" fontWeight="600" fill="#334155">Δθ</text>
+        <text x={(p1x + p2x) / 2 + 8} y={(p1y + p2y) / 2 - 4} fontSize="10" fontWeight="700" fill="#DC2626">|Δr| = 2R sin(Δθ/2)</text>
+        <text x={cx + 38} y={cy + 14} fontSize="10" fill="#2563EB">R</text>
+      </>
+    );
+  }
+
+  if (kind === 'circular-radial-tangential' || kind === 'example-circular-kinematics') {
+    const r = 64;
+    const px = cx + r * Math.cos(Math.PI / 5);
+    const py = cy - r * Math.sin(Math.PI / 5);
+    return (
+      <>
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#94A3B8" strokeWidth="1.8" strokeDasharray="4 4" />
+        <line x1={cx} y1={cy} x2={px} y2={py} stroke="#CBD5E1" strokeWidth="1.5" />
+        <circle cx={px} cy={py} r="5" fill="#0F172A" />
+        <SvgArrow x1={px} y1={py} x2={px - 46} y2={py + 34} color="#DC2626" strokeWidth={2.5} id="crt-ar" />
+        <SvgArrow x1={px} y1={py} x2={px - 26} y2={py - 36} color="#D97706" strokeWidth={2.5} id="crt-at" />
+        <SvgArrow x1={px} y1={py} x2={px - 72} y2={py - 2} color="#4F46E5" strokeWidth={2.8} id="crt-a" />
+        <text x={px - 66} y={py + 46} fontSize="10" fontWeight="700" fill="#DC2626">a_r = −Rω²</text>
+        <text x={px - 18} y={py - 40} fontSize="10" fontWeight="700" fill="#D97706">a_θ = Rα</text>
+        <text x={px - 96} y={py - 8} fontSize="10" fontWeight="700" fill="#4F46E5">a</text>
+      </>
+    );
+  }
+
+  if (kind === 'ucm-period-frequency') {
+    return (
+      <>
+        <circle cx={cx} cy={cy} r="62" fill="none" stroke="#2563EB" strokeWidth="2.5" />
+        <circle cx={cx} cy={cy} r="3.5" fill="#475569" />
+        <line x1={cx} y1={cy} x2={cx + 62} y2={cy} stroke="#64748B" strokeWidth="1.5" />
+        <circle cx={cx + 62} cy={cy} r="5.5" fill="#059669" />
+        <SvgArrow x1={cx + 62} y1={cy} x2={cx + 62} y2={cy - 48} color="#059669" strokeWidth={2.5} id="upf-v" />
+        <text x={cx + 16} y={cy + 14} fontSize="10" fill="#334155">R</text>
+        <text x={cx + 70} y={cy - 32} fontSize="10" fontWeight="700" fill="#059669">v = 2πR / T</text>
+        <text x="36" y="34" fontSize="10" fontWeight="700" fill="#2563EB">T = 1/f = 2π/ω</text>
+      </>
+    );
+  }
+
+  if (kind === 'geom-radial-accel') {
+    return (
+      <>
+        <text x="34" y="30" fontSize="10" fontWeight="700" fill="#2563EB">Position Triangle</text>
+        <line x1="56" y1="150" x2="128" y2="122" stroke="#2563EB" strokeWidth="2" />
+        <line x1="56" y1="150" x2="112" y2="76" stroke="#2563EB" strokeWidth="2" />
+        <SvgArrow x1={128} y1={122} x2={112} y2={76} color="#0F172A" strokeWidth={2.2} id="gra-dr" />
+        <text x="128" y="102" fontSize="10" fontWeight="700" fill="#0F172A">Δr</text>
+
+        <text x="206" y="30" fontSize="10" fontWeight="700" fill="#059669">Velocity Triangle</text>
+        <SvgArrow x1={226} y1={142} x2={264} y2={72} color="#059669" strokeWidth={2.2} id="gra-v1" />
+        <SvgArrow x1={226} y1={142} x2={210} y2={74} color="#0284C7" strokeWidth={2.2} id="gra-v2" />
+        <SvgArrow x1={264} y1={72} x2={210} y2={74} color="#DC2626" strokeWidth={2.6} id="gra-dv" />
+        <text x="220" y="62" fontSize="10" fontWeight="700" fill="#DC2626">Δv → −r̂</text>
+      </>
+    );
+  }
+
+  if (kind === 'angular-velocity-rhr' || kind === 'example-angular-velocity' || kind === 'angular-accel-vector') {
+    const isAccel = kind === 'angular-accel-vector';
+    return (
+      <>
+        <ellipse cx={cx} cy="134" rx="88" ry="30" fill="#EFF6FF" stroke="#93C5FD" strokeWidth="1.8" />
+        <line x1={cx} y1="172" x2={cx} y2="28" stroke="#94A3B8" strokeWidth="1.5" />
+        <SvgArrow x1={cx} y1={134} x2={cx} y2={42} color="#7C3AED" strokeWidth={3} id="rhr-w" />
+        {isAccel && <SvgArrow x1={cx + 12} y1={134} x2={cx + 12} y2={76} color="#D97706" strokeWidth={2.5} id="rhr-a" />}
+        <SvgArrow x1={cx} y1={134} x2={cx + 68} y2={146} color="#2563EB" strokeWidth={2.4} id="rhr-r" />
+        <SvgArrow x1={cx + 68} y1={146} x2={cx + 96} y2={122} color="#059669" strokeWidth={2.5} id="rhr-v" />
+        <text x={cx + 18} y="54" fontSize="11" fontWeight="700" fill="#7C3AED">ω (+k̂)</text>
+        {isAccel && <text x={cx + 22} y="82" fontSize="10" fontWeight="700" fill="#D97706">α</text>}
+        <text x={cx + 36} y="156" fontSize="10" fontWeight="700" fill="#2563EB">r</text>
+        <text x={cx + 98} y="120" fontSize="10" fontWeight="700" fill="#059669">v = ω × r</text>
+      </>
+    );
+  }
+
+  if (kind === 'example-angular-integration') {
+    return (
+      <>
+        <rect x="34" y="42" width="136" height="128" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+        <polygon points="46,66 132,126 46,126" fill="#FEE2E2" />
+        <line x1="46" y1="66" x2="156" y2="142" stroke="#DC2626" strokeWidth="2.5" />
+        <text x="44" y="58" fontSize="10" fontWeight="700" fill="#DC2626">α(t): Area = Δω</text>
+
+        <rect x="190" y="42" width="136" height="128" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+        <path d="M 202 150 Q 256 76 312 104 L 312 150 Z" fill="#D1FAE5" />
+        <path d="M 202 150 Q 256 76 312 104" fill="none" stroke="#059669" strokeWidth="2.5" />
+        <text x="200" y="58" fontSize="10" fontWeight="700" fill="#059669">ω(t): Area = Δθ</text>
+      </>
+    );
+  }
+
+  // polar-noncircular-coriolis & example-spiral-motion
+  return (
+    <>
+      <circle cx="150" cy="116" r="4" fill="#475569" />
+      <path
+        d="M 158 116 Q 178 96 164 78 Q 140 60 116 84 Q 90 118 128 156 Q 176 184 226 132"
+        fill="none"
+        stroke="#2563EB"
+        strokeWidth="2.4"
+      />
+      <line x1="150" y1="116" x2="226" y2="132" stroke="#94A3B8" strokeWidth="1.5" />
+      <circle cx="226" cy="132" r="5" fill="#0F172A" />
+      <SvgArrow x1={226} y1={132} x2={252} y2={92} color="#059669" strokeWidth={2.5} id="sp-v" />
+      <SvgArrow x1={226} y1={132} x2={242} y2={76} color="#D97706" strokeWidth={2.6} id="sp-cor" />
+      <SvgArrow x1={226} y1={132} x2={174} y2={121} color="#DC2626" strokeWidth={2.4} id="sp-cent" />
+      <text x="256" y="96" fontSize="10" fontWeight="700" fill="#059669">v = ṙ r̂ + rθ̇ θ̂</text>
+      <text x="204" y="68" fontSize="10" fontWeight="700" fill="#D97706">2 ṙ θ̇ θ̂ (Coriolis)</text>
+      <text x="150" y="142" fontSize="10" fontWeight="700" fill="#DC2626">−rθ̇² r̂</text>
+    </>
+  );
+}
+
 function KinematicsTopicSvgContent({ kind, w, h }: { kind: TopicDiagramSpec['kind']; w: number; h: number }) {
   const gx0 = 46;
   const gx1 = w - 24;
@@ -625,6 +806,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const oy = 148;
   const isKinematics = KINEMATICS_DIAGRAM_KINDS.has(spec.kind);
   const isKinematics2D = KINEMATICS_2D_DIAGRAM_KINDS.has(spec.kind);
+  const isCircularMotion = CIRCULAR_MOTION_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -645,6 +827,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <KinematicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isKinematics2D ? (
           <Kinematics2DTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isCircularMotion ? (
+          <CircularMotionTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -892,6 +1076,40 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
               <text x="48" y="102" fontSize="10" fontWeight="700" fill="#2563EB">5 m/s</text>
               <text x="120" y="52" fontSize="10" fontWeight="700" fill="#059669">3 m/s</text>
               <text x="218" y="100" fontSize="10" fill="#334155">W = 100 m</text>
+            </>
+          )}
+          {diagram.kind === 'circ-polar-basis' && (
+            <>
+              <circle cx="150" cy="112" r="56" fill="none" stroke="#94A3B8" strokeWidth="1.8" strokeDasharray="4 4" />
+              <line x1="60" y1="112" x2="260" y2="112" stroke="#CBD5E1" strokeWidth="1.4" />
+              <line x1="150" y1="112" x2="178" y2="63" stroke="#64748B" strokeWidth="1.6" />
+              <circle cx="178" cy="63" r="4.5" fill="#0F172A" />
+              <SvgArrow x1={178} y1={63} x2={200} y2={28} color="#0284C7" strokeWidth={2.5} id="pq-cp-r" />
+              <SvgArrow x1={178} y1={63} x2={140} y2={42} color="#059669" strokeWidth={2.5} id="pq-cp-v" />
+              <text x="166" y="104" fontSize="10" fill="#334155">60°</text>
+              <text x="206" y="34" fontSize="10" fontWeight="700" fill="#0284C7">r̂</text>
+              <text x="108" y="38" fontSize="10" fontWeight="700" fill="#059669">v = Rω θ̂</text>
+            </>
+          )}
+          {diagram.kind === 'circ-vel-triangle' && (
+            <>
+              <SvgArrow x1={130} y1={146} x2={182} y2={62} color="#059669" strokeWidth={2.5} id="pq-vt-1" />
+              <SvgArrow x1={130} y1={146} x2={148} y2={58} color="#0284C7" strokeWidth={2.5} id="pq-vt-2" />
+              <SvgArrow x1={182} y1={62} x2={148} y2={58} color="#DC2626" strokeWidth={2.6} id="pq-vt-dv" />
+              <text x="176" y="114" fontSize="10" fontWeight="700" fill="#059669">v₁ = 10 m/s</text>
+              <text x="72" y="102" fontSize="10" fontWeight="700" fill="#0284C7">v₂ = 10 m/s</text>
+              <text x="148" y="44" fontSize="10" fontWeight="700" fill="#DC2626">Δv (Δθ = 0.2 rad)</text>
+            </>
+          )}
+          {diagram.kind === 'circ-spiral-coriolis' && (
+            <>
+              <circle cx="130" cy="108" r="3.5" fill="#475569" />
+              <path d="M 134 108 Q 160 80 132 58 Q 92 58 94 114 Q 112 162 192 128" fill="none" stroke="#2563EB" strokeWidth="2.4" />
+              <circle cx="192" cy="128" r="5" fill="#0F172A" />
+              <SvgArrow x1={192} y1={128} x2={228} y2={142} color="#0284C7" strokeWidth={2.3} id="pq-sc-r" />
+              <SvgArrow x1={192} y1={128} x2={212} y2={76} color="#D97706" strokeWidth={2.6} id="pq-sc-cor" />
+              <text x="218" y="156" fontSize="10" fontWeight="700" fill="#0284C7">ṙ = 2 m/s</text>
+              <text x="196" y="66" fontSize="10" fontWeight="700" fill="#D97706">2ṙθ̇ θ̂ = ?</text>
             </>
           )}
         </svg>

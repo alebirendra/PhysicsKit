@@ -29,8 +29,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const vectorsChapter = CHAPTERS.find((c) => c.id === 'vectors');
   const kinematicsChapter = CHAPTERS.find((c) => c.id === 'kinematics');
   const kinematics2dChapter = CHAPTERS.find((c) => c.id === 'kinematics-2d');
+  const circularChapter = CHAPTERS.find((c) => c.id === 'circular-motion');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['representation', 'kinematics-velocity', 'kinematics2d-projectile', 'kinematics2d-circular'].includes(s.id),
+    ['representation', 'kinematics-velocity', 'kinematics2d-projectile', 'circular-central-coriolis'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -54,6 +55,12 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const kin2dProgressPct = kinematics2dChapter
     ? Math.round((kinematics2dDone / Math.max(1, kinematics2dChapter.topicIds.length)) * 100)
     : 0;
+  const circularDone = circularChapter
+    ? circularChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const circProgressPct = circularChapter
+    ? Math.round((circularDone / Math.max(1, circularChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -72,7 +79,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D Kinematics, and 2D Kinematics.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D Kinematics, 2D Kinematics, and Circular Motion.
           </p>
 
           {/* Hero Search Bar */}
@@ -130,101 +137,57 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'kinematics' })}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold transition-colors whitespace-nowrap"
-            >
-              <span>Ch. 2: 1D Kinematics</span>
-              <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'kinematics-2d' })}
+              onClick={() => onNavigate('chapter', { chapterId: 'circular-motion' })}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>Ch. 3: 2D Kinematics</span>
+              <span>Ch. 4: Circular Motion</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Active Chapters Card Stack (Classical Mechanics -> Ch. 1, Ch. 2 & Ch. 3) */}
-        <div className="lg:col-span-5 space-y-3">
-          {vectorsChapter && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm space-y-3">
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span>Classical Mechanics · Chapter {vectorsChapter.number}</span>
-                <span className="font-mono tabular-nums">{progressPct}% complete</span>
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-slate-900">{vectorsChapter.title}</h2>
-                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed line-clamp-2">{vectorsChapter.summary}</p>
-              </div>
-              <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs">
-                <span className="font-mono text-slate-600">
-                  {vectorsChapter.topicIds.length} topics · {vectorsChapter.simulationIds.length} labs · {vectorsChapter.estimatedMinutes}m
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('chapter', { chapterId: 'vectors' })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors shrink-0"
+        {/* Active Chapters Card Grid (Classical Mechanics -> Ch. 1 to Ch. 4) */}
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+          {[
+            { ch: vectorsChapter, pct: progressPct, unit: 'topics', featured: false },
+            { ch: kinematicsChapter, pct: kinProgressPct, unit: 'sections', featured: false },
+            { ch: kinematics2dChapter, pct: kin2dProgressPct, unit: 'sections', featured: false },
+            { ch: circularChapter, pct: circProgressPct, unit: 'sections', featured: true },
+          ].map(
+            ({ ch, pct, unit, featured }) =>
+              ch && (
+                <div
+                  key={ch.id}
+                  className={`bg-white rounded-2xl p-3.5 flex flex-col justify-between shadow-sm space-y-2 border ${
+                    featured ? 'border-blue-200' : 'border-slate-200'
+                  }`}
                 >
-                  <span>Explore Chapter</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {kinematicsChapter && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm space-y-3">
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span>Classical Mechanics · Chapter {kinematicsChapter.number}</span>
-                <span className="font-mono tabular-nums">{kinProgressPct}% complete</span>
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-slate-900">{kinematicsChapter.title}</h2>
-                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed line-clamp-2">{kinematicsChapter.summary}</p>
-              </div>
-              <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs">
-                <span className="font-mono text-slate-600">
-                  {kinematicsChapter.topicIds.length} sections · {kinematicsChapter.simulationIds.length} labs · {kinematicsChapter.estimatedMinutes}m
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('chapter', { chapterId: 'kinematics' })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors shrink-0"
-                >
-                  <span>Explore Chapter 2</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {kinematics2dChapter && (
-            <div className="bg-white border border-blue-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm space-y-3">
-              <div className="flex items-center justify-between text-xs text-blue-700 font-medium">
-                <span>Classical Mechanics · Chapter {kinematics2dChapter.number}</span>
-                <span className="font-mono tabular-nums text-slate-600">{kin2dProgressPct}% complete</span>
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-slate-900">{kinematics2dChapter.title}</h2>
-                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed line-clamp-2">{kinematics2dChapter.summary}</p>
-              </div>
-              <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs">
-                <span className="font-mono text-slate-600">
-                  {kinematics2dChapter.topicIds.length} sections · {kinematics2dChapter.simulationIds.length} labs · {kinematics2dChapter.estimatedMinutes}m
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('chapter', { chapterId: 'kinematics-2d' })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shrink-0"
-                >
-                  <span>Explore Chapter 3</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <span className={featured ? 'text-blue-700 font-semibold' : ''}>
+                      Classical Mechanics · Chapter {ch.number}
+                    </span>
+                    <span className="font-mono tabular-nums">{pct}% complete</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <h2 className="text-base font-bold text-slate-900 truncate">{ch.title}</h2>
+                      <div className="text-[11px] font-mono text-slate-500 mt-0.5">
+                        {ch.topicIds.length} {unit} · {ch.simulationIds.length} labs · {ch.estimatedMinutes}m
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('chapter', { chapterId: ch.id })}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-semibold transition-colors shrink-0 ${
+                        featured ? 'bg-blue-600 hover:bg-blue-700' : 'bg-slate-900 hover:bg-slate-800'
+                      }`}
+                    >
+                      <span>{ch.number === 1 ? 'Explore Chapter' : `Explore Ch. ${ch.number}`}</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ),
           )}
         </div>
       </section>
@@ -258,11 +221,13 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'kinematics-2d'
-                      ? '2D Kinematics Lab'
-                      : sim.chapterId === 'kinematics'
-                        ? '1D Kinematics Lab'
-                        : 'Vector Lab'}
+                    {sim.chapterId === 'circular-motion'
+                      ? 'Circular Motion Lab'
+                      : sim.chapterId === 'kinematics-2d'
+                        ? '2D Kinematics Lab'
+                        : sim.chapterId === 'kinematics'
+                          ? '1D Kinematics Lab'
+                          : 'Vector Lab'}
                   </span>
                   <span className="font-mono text-blue-700 font-medium">{sim.dimension}</span>
                 </div>

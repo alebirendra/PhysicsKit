@@ -4,6 +4,7 @@ import type { AppRoute, SimulationId } from '../../types/physics';
 import { VectorLab } from '../../simulations/vector/VectorLab';
 import { KinematicsLab } from '../../simulations/kinematics/KinematicsLab';
 import { Kinematics2DLab } from '../../simulations/kinematics2d/Kinematics2DLab';
+import { CircularMotionLab } from '../../simulations/circular/CircularMotionLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -17,18 +18,22 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'kinematics-2d'
-      ? 'kinematics-2d'
-      : simConfig?.chapterId === 'kinematics'
-        ? 'kinematics'
-        : 'vectors';
+    simConfig?.chapterId === 'circular-motion'
+      ? 'circular-motion'
+      : simConfig?.chapterId === 'kinematics-2d'
+        ? 'kinematics-2d'
+        : simConfig?.chapterId === 'kinematics'
+          ? 'kinematics'
+          : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'kinematics-2d'
-      ? 'Interactive 2D Kinematics Lab'
-      : activeChapterId === 'kinematics'
-        ? 'Interactive 1D Kinematics Lab'
-        : 'Interactive Vector Lab';
+    activeChapterId === 'circular-motion'
+      ? 'Interactive Circular Motion Lab'
+      : activeChapterId === 'kinematics-2d'
+        ? 'Interactive 2D Kinematics Lab'
+        : activeChapterId === 'kinematics'
+          ? 'Interactive 1D Kinematics Lab'
+          : 'Interactive Vector Lab';
 
   const handleNavigateTopicTitle = (topicTitle: string) => {
     const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
@@ -50,7 +55,7 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center p-1 rounded-lg bg-slate-100" role="group" aria-label="Simulation chapter lab">
+          <div className="inline-flex flex-wrap items-center p-1 rounded-lg bg-slate-100" role="group" aria-label="Simulation chapter lab">
             <button
               type="button"
               onClick={() => onChangeSimId('representation')}
@@ -77,6 +82,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
               }`}
             >
               Ch. 3 · 2D Kinematics
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('circular-polar-vectors')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'circular-motion' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 4 · Circular Motion
             </button>
           </div>
 
@@ -105,7 +119,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'kinematics-2d' ? (
+      {activeChapterId === 'circular-motion' ? (
+        <CircularMotionLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'kinematics-2d' ? (
         <Kinematics2DLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

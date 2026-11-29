@@ -52,3 +52,27 @@ test('searching "projectile" and "3.6.1" finds Chapter 3 2D kinematics topics an
     'should match topic by section number 3.6.1',
   );
 });
+
+test('searching "coriolis", "rutherford", and "4.5.2" finds Chapter 4 circular motion topics and simulations', () => {
+  const coriolisResults = searchPhysicsContent('coriolis');
+  assert.ok(
+    coriolisResults.some((r) => r.category === 'Topic' && r.params?.chapterId === 'circular-motion'),
+    'should find Chapter 4 Coriolis topic',
+  );
+  assert.ok(
+    coriolisResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'circular-central-coriolis'),
+    'should find circular-central-coriolis simulation',
+  );
+
+  const rutherfordResults = searchPhysicsContent('rutherford');
+  assert.ok(
+    rutherfordResults.some((r) => r.params?.topicId === 'central-motion-intro'),
+    'should find Section 4.1 Rutherford scattering topic',
+  );
+
+  const secResults = searchPhysicsContent('4.5.2');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'angular-acceleration-vector'),
+    'should match topic by section number 4.5.2',
+  );
+});

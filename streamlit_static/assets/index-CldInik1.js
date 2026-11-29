@@ -14288,6 +14288,2122 @@ var KINEMATICS_EXERCISES = [
 		explanation: "Velocity crosses zero at $t = 3\\text{ s}$. Over $[0,3]$, area is $+\\frac{1}{2}(6)(3) = +9\\text{ m}$; over $[3,6]$, area is $-\\frac{1}{2}(6)(3) = -9\\text{ m}$. Thus $\\Delta x = 9 - 9 = 0\\text{ m}$, while total distance is $d = 9 + 9 = 18\\text{ m}$."
 	}
 ];
+// src/content/subjects/classicalMechanics/kinematics2d/topics.ts
+var KINEMATICS_2D_TOPICS = [
+	{
+		id: "kin2d-intro",
+		chapterId: "kinematics-2d",
+		order: 1,
+		sectionNumber: "3.1",
+		title: "Introduction to Two-Dimensional Motion",
+		shortDescription: "Analyze motion in a plane by decomposing trajectories into two independent one-dimensional motions linked by a shared clock time $t$.",
+		conceptIntro: "Real motion rarely stays confined to a single straight line—thrown baseballs arc across a field, planets sweep out curved orbits, and boats angle across flowing rivers. In two-dimensional kinematics, we describe curved motion in a plane by combining Chapter 1 vector algebra with Chapter 2 calculus along orthogonal $x$ and $y$ axes.",
+		physicalInterpretation: "The central physical principle of 2D kinematics is the independence of perpendicular motions: what happens along the horizontal $x$-axis and what happens along the vertical $y$-axis obey separate 1D kinematic equations coupled only through the common parameter $t$. A marble rolled horizontally off a table and a marble dropped from rest at the exact same height reach the floor simultaneously.",
+		mathematicalFormulation: {
+			summary: "A single 2D vector equation splits cleanly into two parallel scalar 1D equations:",
+			equations: [{
+				label: "Vector Form (Constant Acceleration)",
+				latex: "\\vec{r}(t) = \\vec{r}_0 + \\vec{v}_0 t + \\tfrac{1}{2}\\vec{a}t^2",
+				context: "Compact vector law valid in any dimension."
+			}, {
+				label: "Independent Horizontal & Vertical Equations",
+				latex: "x(t) = x_0 + v_{0x}t + \\tfrac{1}{2}a_x t^2, \\qquad y(t) = y_0 + v_{0y}t + \\tfrac{1}{2}a_y t^2",
+				context: "Each coordinate evolves independently as its own 1D motion sharing the same time $t$."
+			}]
+		},
+		visualExplanation: {
+			description: "A curved path in the $xy$-plane projects simultaneously onto a horizontal shadow $x(t)$ and a vertical shadow $y(t)$.",
+			diagram: {
+				kind: "kin2d-intro",
+				caption: "Curved 2D trajectory decomposed into simultaneous horizontal x(t) and vertical y(t) projections."
+			}
+		},
+		workedExample: {
+			title: "Two Orthogonal Accelerations from Rest",
+			problem: "A robotic puck glides across a frictionless air table starting from the origin at rest. Thrusters apply constant acceleration $a_x = 2.0\\text{ m/s}^2$ and $a_y = 1.5\\text{ m/s}^2$. Find its coordinates $(x, y)$ at $t = 4.0\\text{ s}$.",
+			given: [
+				"x_0 = 0",
+				"y_0 = 0",
+				"v_{0x} = 0",
+				"v_{0y} = 0",
+				"a_x = 2.0\\text{ m/s}^2",
+				"a_y = 1.5\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Evaluate the horizontal $x$-motion independently at $t = 4.0\\text{ s}$:",
+				math: "x(4.0) = \\tfrac{1}{2}(2.0)(4.0)^2 = 16.0\\text{ m}"
+			}, {
+				explanation: "Evaluate the vertical $y$-motion independently at $t = 4.0\\text{ s}$:",
+				math: "y(4.0) = \\tfrac{1}{2}(1.5)(4.0)^2 = 12.0\\text{ m}"
+			}],
+			answer: "$(16.0\\text{ m},\\, 12.0\\text{ m})$, distance $r = \\sqrt{16^2 + 12^2} = 20.0\\text{ m}$ from the origin."
+		},
+		simulationId: "kinematics2d-vectors",
+		checkYourUnderstanding: {
+			prompt: "Ball A is dropped straight down from a cliff while Ball B is launched horizontally at $15\\text{ m/s}$ from the same height. Ignoring air drag, which hits the flat ground below first?",
+			options: [
+				"Ball A hits first because it travels a shorter path",
+				"Ball B hits first because it has greater total speed",
+				"Both hit the ground at the exact same time",
+				"Ball B stays aloft twice as long"
+			],
+			correctIndex: 2,
+			explanation: "Both start with $v_{0y} = 0$ and share the same vertical acceleration $a_y = -g$, so their vertical motions $y(t)$ are identical."
+		},
+		keywords: [
+			"3.1",
+			"two dimensional",
+			"independence of motion",
+			"orthogonal axes",
+			"trajectory"
+		]
+	},
+	{
+		id: "position-2d",
+		chapterId: "kinematics-2d",
+		order: 2,
+		sectionNumber: "3.2.1",
+		title: "Position Vector in Two Dimensions",
+		shortDescription: "Locate an object in a plane at instant $t$ using the origin-anchored vector $\\vec{r}(t) = x(t)\\hat{i} + y(t)\\hat{j}$.",
+		conceptIntro: "In 1D kinematics a single signed number $x(t)$ suffices to specify location. In a 2D plane we must give two coordinates $(x(t), y(t))$ simultaneously, which we package into a single position vector $\\vec{r}(t)$ drawn from the chosen coordinate origin $O$ to the particle.",
+		physicalInterpretation: "As time advances, the tip of $\\vec{r}(t)$ traces out the particle’s geometric trajectory curve in space. Changing where you place the origin shifts $\\vec{r}(t)$ itself, so position vectors are always measured relative to an explicit reference origin.",
+		mathematicalFormulation: {
+			summary: "Express $\\vec{r}(t)$ in unit-vector form or compute its radial distance from the origin:",
+			equations: [{
+				label: "Position Vector",
+				latex: "\\vec{r}(t) = x(t)\\hat{i} + y(t)\\hat{j}",
+				context: "Combines time-varying horizontal coordinate $x(t)$ and vertical coordinate $y(t)$."
+			}, {
+				label: "Distance & Polar Angle from Origin",
+				latex: "r(t) = |\\vec{r}(t)| = \\sqrt{x(t)^2 + y(t)^2}, \\qquad \\theta(t) = \\operatorname{atan2}(y(t), x(t))",
+				context: "Gives the straight-line distance from origin $O$ and directional angle."
+			}]
+		},
+		visualExplanation: {
+			description: "At instant $t$, $\\vec{r}(t)$ points from $(0,0)$ to $(x(t), y(t))$ on the curved trajectory.",
+			diagram: {
+				kind: "position-2d",
+				caption: "Position vector r(t) = x(t)i + y(t)j pointing from origin O to the particle on its path."
+			}
+		},
+		workedExample: {
+			title: "Position Vector at Two Clock Readings",
+			problem: "A drone’s position in meters is $\\vec{r}(t) = (3t)\\hat{i} + (8 - 2t^2)\\hat{j}$. Find $\\vec{r}(2\\text{ s})$ and its straight-line distance from the launchpad origin.",
+			given: [
+				"x(t) = 3t",
+				"y(t) = 8 - 2t^2",
+				"t = 2.0\\text{ s}"
+			],
+			steps: [{
+				explanation: "Substitute $t = 2.0\\text{ s}$ into $x(t)$ and $y(t)$:",
+				math: "x(2) = 3(2) = 6.0\\text{ m}, \\qquad y(2) = 8 - 2(4) = 0\\text{ m}"
+			}, {
+				explanation: "Write $\\vec{r}(2)$ and compute its magnitude:",
+				math: "\\vec{r}(2) = 6.0\\hat{i}\\text{ m}, \\qquad |\\vec{r}(2)| = \\sqrt{6.0^2 + 0^2} = 6.0\\text{ m}"
+			}],
+			answer: "$\\vec{r}(2\\text{ s}) = 6.0\\hat{i}\\text{ m}$, at distance $6.0\\text{ m}$ east of the origin."
+		},
+		simulationId: "kinematics2d-vectors",
+		checkYourUnderstanding: {
+			prompt: "A particle follows $\\vec{r}(t) = (4\\cos t)\\hat{i} + (4\\sin t)\\hat{j}\\text{ m}$. How does the magnitude $|\\vec{r}(t)|$ change with time?",
+			options: [
+				"It grows linearly with $t$",
+				"It oscillates between $0$ and $4\\text{ m}$",
+				"It remains constant at $4\\text{ m}$ for all $t$",
+				"It equals $4\\sqrt{2}\\text{ m}$"
+			],
+			correctIndex: 2,
+			explanation: "$|\\vec{r}(t)| = \\sqrt{16\\cos^2 t + 16\\sin^2 t} = \\sqrt{16} = 4\\text{ m}$ constantly—the particle moves on a circle of radius $4\\text{ m}$."
+		},
+		keywords: [
+			"3.2.1",
+			"position vector",
+			"r(t)",
+			"unit vector",
+			"trajectory"
+		]
+	},
+	{
+		id: "displacement-2d",
+		chapterId: "kinematics-2d",
+		order: 3,
+		sectionNumber: "3.2.2",
+		title: "Displacement Vector in Two Dimensions",
+		shortDescription: "Measure the straight-line change in position $\\Delta\\vec{r} = \\vec{r}(t_2) - \\vec{r}(t_1)$ between two instants.",
+		conceptIntro: "When an object moves along a curve from point $P_1$ at time $t_1$ to point $P_2$ at time $t_2$, its net change in position is the 2D displacement vector $\\Delta\\vec{r} = \\vec{r}_2 - \\vec{r}_1$.",
+		physicalInterpretation: "Geometrically, $\\Delta\\vec{r}$ is the straight chord arrow pointing directly from the earlier point $P_1$ to the later point $P_2$. Just like in 1D, displacement depends only on the endpoints and is invariant under shifting the coordinate origin—yet its magnitude $|\\Delta\\vec{r}|$ is always less than or equal to the curved arc length traveled.",
+		mathematicalFormulation: {
+			summary: "Subtract corresponding $x$ and $y$ coordinates between $t_1$ and $t_2$:",
+			equations: [{
+				label: "2D Displacement Vector",
+				latex: "\\Delta\\vec{r} = \\vec{r}(t_2) - \\vec{r}(t_1) = \\Delta x\\,\\hat{i} + \\Delta y\\,\\hat{j}",
+				context: "Where $\\Delta x = x_2 - x_1$ and $\\Delta y = y_2 - y_1$."
+			}, {
+				label: "Magnitude & Direction",
+				latex: "|\\Delta\\vec{r}| = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2}, \\qquad \\theta_{\\Delta r} = \\operatorname{atan2}(\\Delta y, \\Delta x)",
+				context: "Straight-line chord distance and heading from $P_1$ to $P_2$."
+			}]
+		},
+		visualExplanation: {
+			description: "Position vectors $\\vec{r}_1$ and $\\vec{r}_2$ radiate from the origin, while $\\Delta\\vec{r}$ bridges the chord from $P_1$ to $P_2$.",
+			diagram: {
+				kind: "displacement-2d",
+				caption: "Displacement Δr = r₂ − r₁ connects P₁ to P₂ as a chord across the curved trajectory."
+			}
+		},
+		workedExample: {
+			title: "Chord Displacement Across a Curve",
+			problem: "A surveyor tracks a rover moving from $\\vec{r}_1 = (2.0\\hat{i} + 5.0\\hat{j})\\text{ m}$ at $t_1 = 1\\text{ s}$ to $\\vec{r}_2 = (10.0\\hat{i} - 1.0\\hat{j})\\text{ m}$ at $t_2 = 5\\text{ s}$. Find $\\Delta\\vec{r}$ and $|\\Delta\\vec{r}|$.",
+			given: ["\\vec{r}_1 = (2.0, 5.0)\\text{ m}", "\\vec{r}_2 = (10.0, -1.0)\\text{ m}"],
+			steps: [{
+				explanation: "Subtract initial coordinates from final coordinates:",
+				math: "\\Delta\\vec{r} = (10.0 - 2.0)\\hat{i} + (-1.0 - 5.0)\\hat{j} = 8.0\\hat{i} - 6.0\\hat{j}\\text{ m}"
+			}, {
+				explanation: "Compute the magnitude of $\\Delta\\vec{r}$:",
+				math: "|\\Delta\\vec{r}| = \\sqrt{8.0^2 + (-6.0)^2} = \\sqrt{64 + 36} = 10.0\\text{ m}"
+			}],
+			answer: "$\\Delta\\vec{r} = (8.0\\hat{i} - 6.0\\hat{j})\\text{ m}$, with straight-line magnitude $10.0\\text{ m}$."
+		},
+		simulationId: "kinematics2d-vectors",
+		checkYourUnderstanding: {
+			prompt: "A runner completes exactly one full lap around a $400\\text{ m}$ circular track. What is the magnitude of her displacement $|\\Delta\\vec{r}|$?",
+			options: [
+				"$400\\text{ m}$",
+				"$200\\text{ m}$",
+				"$0\\text{ m}$",
+				"$127.3\\text{ m}$"
+			],
+			correctIndex: 2,
+			explanation: "She returns to her exact starting coordinates ($\\vec{r}_2 = \\vec{r}_1$), so $\\Delta\\vec{r} = \\vec{0}$ even though distance traveled is $400\\text{ m}$."
+		},
+		keywords: [
+			"3.2.2",
+			"displacement vector",
+			"delta r",
+			"chord",
+			"change in position"
+		]
+	},
+	{
+		id: "avg-velocity-2d",
+		chapterId: "kinematics-2d",
+		order: 4,
+		sectionNumber: "3.3.1",
+		title: "Average Velocity Vector",
+		shortDescription: "Compute average velocity $\\vec{v}_{\\text{avg}} = \\Delta\\vec{r}/\\Delta t$, always pointing along the displacement chord.",
+		conceptIntro: "Dividing the 2D displacement vector $\\Delta\\vec{r}$ by the positive scalar time interval $\\Delta t = t_2 - t_1$ produces the average velocity vector $\\vec{v}_{\\text{avg}}$.",
+		physicalInterpretation: "Because $\\Delta t > 0$ is a positive scalar, $\\vec{v}_{\\text{avg}}$ always has the exact same direction as $\\Delta\\vec{r}$—it points straight along the secant chord joining the particle’s start and end points during $[t_1, t_2]$, regardless of how sharply the trajectory curved in between.",
+		mathematicalFormulation: {
+			summary: "Scale $\\Delta\\vec{r}$ by $1/\\Delta t$ component-by-component:",
+			equations: [{
+				label: "Average Velocity Vector",
+				latex: "\\vec{v}_{\\text{avg}} = \\frac{\\Delta\\vec{r}}{\\Delta t} = \\frac{\\Delta x}{\\Delta t}\\hat{i} + \\frac{\\Delta y}{\\Delta t}\\hat{j} = v_{\\text{avg},x}\\hat{i} + v_{\\text{avg},y}\\hat{j}",
+				context: "Each component equals the 1D average velocity along that axis."
+			}]
+		},
+		visualExplanation: {
+			description: "The average velocity vector lies parallel to the secant chord $\\Delta\\vec{r}$ between $\\vec{r}(t_1)$ and $\\vec{r}(t_2)$.",
+			diagram: {
+				kind: "avg-velocity-2d",
+				caption: "Average velocity v_avg shares the direction of the displacement chord Δr across Δt."
+			}
+		},
+		workedExample: {
+			title: "Average Velocity Over a 4-Second Interval",
+			problem: "Using the rover displacement $\\Delta\\vec{r} = (8.0\\hat{i} - 6.0\\hat{j})\\text{ m}$ between $t_1 = 1\\text{ s}$ and $t_2 = 5\\text{ s}$, find $\\vec{v}_{\\text{avg}}$ and its speed.",
+			given: ["\\Delta\\vec{r} = (8.0\\hat{i} - 6.0\\hat{j})\\text{ m}", "\\Delta t = 5 - 1 = 4.0\\text{ s}"],
+			steps: [{
+				explanation: "Divide each displacement component by $\\Delta t = 4.0\\text{ s}$:",
+				math: "\\vec{v}_{\\text{avg}} = \\frac{8.0}{4.0}\\hat{i} + \\frac{-6.0}{4.0}\\hat{j} = (2.0\\hat{i} - 1.5\\hat{j})\\text{ m/s}"
+			}, {
+				explanation: "Find the magnitude of $\\vec{v}_{\\text{avg}}$:",
+				math: "|\\vec{v}_{\\text{avg}}| = \\sqrt{2.0^2 + (-1.5)^2} = 2.5\\text{ m/s}"
+			}],
+			answer: "$\\vec{v}_{\\text{avg}} = (2.0\\hat{i} - 1.5\\hat{j})\\text{ m/s}$ (magnitude $2.5\\text{ m/s}$)."
+		},
+		simulationId: "kinematics2d-vectors",
+		checkYourUnderstanding: {
+			prompt: "How does the direction of $\\vec{v}_{\\text{avg}}$ over $[t_1, t_2]$ compare to the direction of $\\Delta\\vec{r}$ over the same interval?",
+			options: [
+				"It is perpendicular to $\\Delta\\vec{r}$",
+				"It always has the exact same direction as $\\Delta\\vec{r}$",
+				"It is always tangent to the path at $t_1$",
+				"It points toward the origin"
+			],
+			correctIndex: 1,
+			explanation: "Since $\\Delta t > 0$, dividing a vector by a positive scalar scales its length without changing its direction."
+		},
+		keywords: [
+			"3.3.1",
+			"average velocity",
+			"chord",
+			"delta r over delta t"
+		]
+	},
+	{
+		id: "inst-velocity-2d",
+		chapterId: "kinematics-2d",
+		order: 5,
+		sectionNumber: "3.3.2",
+		title: "Instantaneous Velocity Vector",
+		shortDescription: "Take the limit $\\Delta t \\to 0$ to obtain $\\vec{v}(t) = d\\vec{r}/dt$, always tangent to the trajectory in the direction of motion.",
+		conceptIntro: "Shrinking the time interval $\\Delta t$ around instant $t$ pulls the endpoint $P_2$ back along the curve toward $P_1$. The secant chord rotates until it aligns with the geometric tangent to the path, defining the instantaneous velocity vector $\\vec{v}(t)$.",
+		physicalInterpretation: "Two key facts govern $\\vec{v}(t)$: (1) its direction is always strictly tangent to the trajectory and points forward along the motion, and (2) its magnitude $v = |\\vec{v}| = \\sqrt{v_x^2 + v_y^2}$ is the instantaneous speed measured along the curve.",
+		mathematicalFormulation: {
+			summary: "Differentiate each coordinate of $\\vec{r}(t)$ with respect to time:",
+			equations: [{
+				label: "Instantaneous Velocity Derivative",
+				latex: "\\vec{v}(t) = \\lim_{\\Delta t \\to 0}\\frac{\\Delta\\vec{r}}{\\Delta t} = \\frac{d\\vec{r}}{dt} = \\frac{dx}{dt}\\hat{i} + \\frac{dy}{dt}\\hat{j} = v_x\\hat{i} + v_y\\hat{j}",
+				context: "Vector time derivative computed component-by-component."
+			}, {
+				label: "Instantaneous Speed & Path Slope",
+				latex: "v(t) = |\\vec{v}(t)| = \\sqrt{v_x^2 + v_y^2}, \\qquad \\tan\\phi = \\frac{v_y}{v_x} = \\frac{dy}{dx}",
+				context: "Angle $\\phi$ of the velocity arrow matches the geometric tangent slope $dy/dx$ of the curve."
+			}]
+		},
+		visualExplanation: {
+			description: "As $\\Delta t \\to 0$, secant chords converge onto the tangent arrow $\\vec{v}(t)$ at the particle’s position.",
+			diagram: {
+				kind: "inst-velocity-2d",
+				caption: "Instantaneous velocity v(t) = dr/dt is always tangent to the curved path."
+			}
+		},
+		workedExample: {
+			title: "Tangent Velocity from a Parametric Trajectory",
+			problem: "A particle’s position is $\\vec{r}(t) = (4t)\\hat{i} + (6t - t^2)\\hat{j}\\text{ m}$. Find $\\vec{v}(t)$, its speed at $t = 1\\text{ s}$, and its heading angle.",
+			given: [
+				"x(t) = 4t",
+				"y(t) = 6t - t^2",
+				"t = 1.0\\text{ s}"
+			],
+			steps: [
+				{
+					explanation: "Differentiate $x(t)$ and $y(t)$ with respect to $t$:",
+					math: "v_x(t) = 4, \\qquad v_y(t) = 6 - 2t \\implies \\vec{v}(t) = 4\\hat{i} + (6 - 2t)\\hat{j}\\text{ m/s}"
+				},
+				{
+					explanation: "Evaluate at $t = 1.0\\text{ s}$:",
+					math: "\\vec{v}(1) = 4\\hat{i} + 4\\hat{j}\\text{ m/s}, \\qquad v(1) = \\sqrt{4^2 + 4^2} = 4\\sqrt{2} \\approx 5.66\\text{ m/s}"
+				},
+				{
+					explanation: "Find the tangent direction angle:",
+					math: "\\phi = \\operatorname{atan2}(4, 4) = 45^\\circ"
+				}
+			],
+			answer: "$\\vec{v}(1) = (4\\hat{i} + 4\\hat{j})\\text{ m/s}$, speed $5.66\\text{ m/s}$ at $45^\\circ$ above $+x$."
+		},
+		simulationId: "kinematics2d-vectors",
+		checkYourUnderstanding: {
+			prompt: "Can a particle move along a curved path while maintaining a constant velocity vector $\\vec{v}$?",
+			options: [
+				"Yes, if its speed stays constant",
+				"No, because curving changes the direction of $\\vec{v}$ even if speed is constant",
+				"Yes, whenever $v_x$ is constant",
+				"Only if acceleration is tangent to the path"
+			],
+			correctIndex: 1,
+			explanation: "Velocity is a vector with both magnitude and direction. Bending along a curve rotates the tangent direction of $\\vec{v}$, so $\\vec{v}$ cannot be constant."
+		},
+		keywords: [
+			"3.3.2",
+			"instantaneous velocity",
+			"tangent",
+			"speed",
+			"dr/dt"
+		]
+	},
+	{
+		id: "acceleration-2d",
+		chapterId: "kinematics-2d",
+		order: 6,
+		sectionNumber: "3.4.1",
+		title: "Average & Instantaneous Acceleration Vectors",
+		shortDescription: "Decompose $\\vec{a}(t) = d\\vec{v}/dt$ into parallel ($\\vec{a}_\\parallel$) and perpendicular ($\\vec{a}_\\perp$) parts that change speed vs. bend direction.",
+		conceptIntro: "In 1D, acceleration could only speed an object up or slow it down. In 2D, velocity can change in magnitude, in direction, or in both simultaneously. Thus $\\vec{a}_{\\text{avg}} = \\Delta\\vec{v}/\\Delta t$ and $\\vec{a}(t) = d\\vec{v}/dt$ generally point at an angle to $\\vec{v}(t)$, leaning toward the concave (inside) side of the curve.",
+		physicalInterpretation: "Splitting $\\vec{a}$ into a component $\\vec{a}_\\parallel$ tangent to $\\vec{v}$ and a normal component $\\vec{a}_\\perp$ perpendicular to $\\vec{v}$ gives complete geometric clarity: $\\vec{a}_\\parallel$ changes only the object’s speed (increasing it when aligned with $\\vec{v}$, decreasing it when opposite), whereas $\\vec{a}_\\perp$ bends the trajectory without changing speed.",
+		mathematicalFormulation: {
+			summary: "Compute $\\vec{a}(t)$ in Cartesian components or decompose it along and across $\\vec{v}$:",
+			equations: [{
+				label: "Average & Instantaneous Acceleration",
+				latex: "\\vec{a}_{\\text{avg}} = \\frac{\\vec{v}_2 - \\vec{v}_1}{\\Delta t}, \\qquad \\vec{a}(t) = \\frac{d\\vec{v}}{dt} = \\frac{dv_x}{dt}\\hat{i} + \\frac{dv_y}{dt}\\hat{j}",
+				context: "Rate of change of the velocity vector."
+			}, {
+				label: "Parallel & Perpendicular Decomposition",
+				latex: "\\vec{a} = \\vec{a}_\\parallel + \\vec{a}_\\perp, \\qquad a_\\parallel = \\frac{\\vec{a}\\cdot\\vec{v}}{|\\vec{v}|} = \\frac{dv}{dt}, \\qquad a_\\perp = \\sqrt{|\\vec{a}|^2 - a_\\parallel^2} = \\frac{v^2}{R_{\\text{curv}}}",
+				context: "$a_\\parallel$ changes speed $v$; $a_\\perp$ turns the direction of $\\vec{v}$ toward the inside of the turn."
+			}]
+		},
+		visualExplanation: {
+			description: "At any point on a curve, $\\vec{a}$ splits into orthogonal vectors $\\vec{a}_\\parallel$ (along the tangent) and $\\vec{a}_\\perp$ (pointing toward the curve’s concave interior).",
+			diagram: {
+				kind: "acceleration-2d-decomp",
+				caption: "Total acceleration a decomposes into speed-changing a_|| and path-curving a_⊥."
+			}
+		},
+		workedExample: {
+			title: "Speed-Changing vs. Turning Acceleration",
+			problem: "At a certain instant a car has velocity $\\vec{v} = (6.0\\hat{i} + 8.0\\hat{j})\\text{ m/s}$ and acceleration $\\vec{a} = (2.0\\hat{i} - 5.0\\hat{j})\\text{ m/s}^2$. Find $a_\\parallel$ and $a_\\perp$, and determine if the car is speeding up or slowing down.",
+			given: ["\\vec{v} = (6.0, 8.0)\\text{ m/s}", "\\vec{a} = (2.0, -5.0)\\text{ m/s}^2"],
+			steps: [
+				{
+					explanation: "Compute speed $|\\vec{v}|$ and dot product $\\vec{a}\\cdot\\vec{v}$:",
+					math: "|\\vec{v}| = \\sqrt{6^2 + 8^2} = 10.0\\text{ m/s}, \\qquad \\vec{a}\\cdot\\vec{v} = (2)(6) + (-5)(8) = -28\\text{ m}^2/\\text{s}^3"
+				},
+				{
+					explanation: "Find signed parallel acceleration $a_\\parallel = (\\vec{a}\\cdot\\vec{v})/|\\vec{v}|$:",
+					math: "a_\\parallel = \\frac{-28}{10.0} = -2.80\\text{ m/s}^2"
+				},
+				{
+					explanation: "Find perpendicular component $a_\\perp$ from Pythagoras:",
+					math: "|\\vec{a}| = \\sqrt{2^2 + (-5)^2} = \\sqrt{29}, \\qquad a_\\perp = \\sqrt{29 - (-2.8)^2} = \\sqrt{21.16} = 4.60\\text{ m/s}^2"
+				}
+			],
+			answer: "$a_\\parallel = -2.80\\text{ m/s}^2$ (slowing down) and $a_\\perp = 4.60\\text{ m/s}^2$ (curving clockwise)."
+		},
+		simulationId: "kinematics2d-vectors",
+		checkYourUnderstanding: {
+			prompt: "If a particle curves along a path while maintaining constant speed, what must be true about $\\vec{a}$ and $\\vec{v}$?",
+			options: [
+				"$\\vec{a} = \\vec{0}$",
+				"$\\vec{a}$ is parallel to $\\vec{v}$",
+				"$\\vec{a}$ is strictly perpendicular to $\\vec{v}$ ($\\vec{a}\\cdot\\vec{v} = 0$)",
+				"$\\vec{a}$ points outward away from the curve center"
+			],
+			correctIndex: 2,
+			explanation: "Constant speed means $dv/dt = a_\\parallel = 0$, so all of $\\vec{a}$ must lie in $\\vec{a}_\\perp$, perpendicular to $\\vec{v}$ and toward the inside of the turn."
+		},
+		keywords: [
+			"3.4.1",
+			"acceleration vector",
+			"parallel",
+			"perpendicular",
+			"tangential",
+			"normal"
+		]
+	},
+	{
+		id: "projectile-equations",
+		chapterId: "kinematics-2d",
+		order: 7,
+		sectionNumber: "3.5.1",
+		title: "Projectile Motion: Equations & Independence of Axes",
+		shortDescription: "Model ideal free-flight motion under gravity with $a_x = 0$ (constant $v_x$) and $a_y = -g$ (uniform vertical acceleration).",
+		conceptIntro: "An ideal projectile is any object launched into the air and acted upon solely by uniform downward gravity (neglecting air resistance). Choosing $+x$ horizontally and $+y$ vertically upward makes $a_x = 0$ and $a_y = -g \\approx -9.8\\text{ m/s}^2$.",
+		physicalInterpretation: "Because $a_x = 0$, the horizontal velocity component $v_x(t) = v_0\\cos\\theta_0$ never changes throughout the entire flight! Meanwhile, $v_y(t)$ decreases linearly at $9.8\\text{ m/s}$ every second, momentarily reaching $v_y = 0$ at the apex—where the projectile is still moving horizontally with speed $v_0\\cos\\theta_0$.",
+		mathematicalFormulation: {
+			summary: "Resolve initial velocity $\\vec{v}_0$ into components and apply constant-acceleration kinematics separately to $x$ and $y$:",
+			equations: [
+				{
+					label: "Initial Velocity Components",
+					latex: "v_{0x} = v_0\\cos\\theta_0, \\qquad v_{0y} = v_0\\sin\\theta_0",
+					context: "Launch speed $v_0$ at elevation angle $\\theta_0$ above the horizontal."
+				},
+				{
+					label: "Horizontal & Vertical Motion Equations",
+					latex: "x(t) = x_0 + (v_0\\cos\\theta_0)t, \\qquad v_x(t) = v_0\\cos\\theta_0",
+					context: "Zero horizontal acceleration keeps $v_x$ constant."
+				},
+				{
+					label: "Vertical Free-Fall Equations",
+					latex: "y(t) = y_0 + (v_0\\sin\\theta_0)t - \\tfrac{1}{2}gt^2, \\qquad v_y(t) = v_0\\sin\\theta_0 - gt",
+					context: "Uniform downward gravitational acceleration $a_y = -g$."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "At successive equal time steps, horizontal spacing stays uniform ($v_x = \\text{const}$) while $v_y$ shrinks to zero at the apex and turns negative during descent.",
+			diagram: {
+				kind: "projectile-axes",
+				caption: "Horizontal velocity vx remains constant while vertical velocity vy reverses under gravity."
+			}
+		},
+		workedExample: {
+			title: "Velocity at the Peak and 3 Seconds After Launch",
+			problem: "A soccer ball is kicked from ground level ($x_0 = 0, y_0 = 0$) at $v_0 = 25\\text{ m/s}$ and $\\theta_0 = 37^\\circ$ ($\\cos 37^\\circ \\approx 0.80, \\sin 37^\\circ \\approx 0.60$). Using $g = 9.8\\text{ m/s}^2$, find its position and velocity at $t = 2.0\\text{ s}$.",
+			given: [
+				"v_0 = 25\\text{ m/s}",
+				"\\theta_0 = 37^\\circ",
+				"g = 9.8\\text{ m/s}^2",
+				"t = 2.0\\text{ s}"
+			],
+			steps: [
+				{
+					explanation: "Compute initial velocity components:",
+					math: "v_{0x} = 25(0.80) = 20.0\\text{ m/s}, \\qquad v_{0y} = 25(0.60) = 15.0\\text{ m/s}"
+				},
+				{
+					explanation: "Find $(x, y)$ at $t = 2.0\\text{ s}$:",
+					math: "x(2) = 20.0(2.0) = 40.0\\text{ m}, \\qquad y(2) = 15.0(2.0) - 4.9(4.0) = 10.4\\text{ m}"
+				},
+				{
+					explanation: "Find $(v_x, v_y)$ at $t = 2.0\\text{ s}$:",
+					math: "v_x(2) = 20.0\\text{ m/s}, \\qquad v_y(2) = 15.0 - 9.8(2.0) = -4.6\\text{ m/s}"
+				}
+			],
+			answer: "At $t = 2.0\\text{ s}$ the ball is at $(40.0\\text{ m},\\, 10.4\\text{ m})$ descending with $\\vec{v} = (20.0\\hat{i} - 4.6\\hat{j})\\text{ m/s}$."
+		},
+		simulationId: "kinematics2d-projectile",
+		checkYourUnderstanding: {
+			prompt: "At the highest point (apex) of an angled projectile launch ($0^\\circ < \\theta_0 < 90^\\circ$), what are its velocity and acceleration?",
+			options: [
+				"Both velocity and acceleration are zero",
+				"$v_y = 0$, $v_x = v_0\\cos\\theta_0$, and $a_y = -g$",
+				"$v_x = 0$, $v_y = v_0\\sin\\theta_0$, and $a_y = 0$",
+				"Acceleration reverses upward"
+			],
+			correctIndex: 1,
+			explanation: "At the apex only the vertical velocity vanishes ($v_y = 0$). Horizontal speed $v_x = v_0\\cos\\theta_0$ and downward gravity $a_y = -g$ never turn off."
+		},
+		keywords: [
+			"3.5.1",
+			"projectile motion",
+			"gravity",
+			"vx constant",
+			"launch angle"
+		]
+	},
+	{
+		id: "projectile-trajectory",
+		chapterId: "kinematics-2d",
+		order: 8,
+		sectionNumber: "3.5.2",
+		title: "Parabolic Trajectory Equation",
+		shortDescription: "Eliminate time $t$ between $x(t)$ and $y(t)$ to prove that ideal projectile paths form an exact downward parabola $y(x)$.",
+		conceptIntro: "Instead of asking where the projectile is at time $t$, we often want the geometric shape of its flight path $y$ as a direct function of horizontal distance $x$—for instance, to check whether a ball clears a wall at distance $x = D$.",
+		physicalInterpretation: "Because $x = v_{0x} t$ is linear in $t$, solving for $t = x / (v_0\\cos\\theta_0)$ and substituting into $y(t)$ yields a quadratic function of $x$ with a negative $x^2$ coefficient. Every ideal projectile with $v_{0x} \\neq 0$ traces a symmetric downward parabola.",
+		mathematicalFormulation: {
+			summary: "Substitute $t = (x - x_0)/(v_0\\cos\\theta_0)$ into the vertical equation:",
+			equations: [{
+				label: "Trajectory Equation y(x)",
+				latex: "y(x) = y_0 + (\\tan\\theta_0)\\,x - \\frac{g}{2v_0^2\\cos^2\\theta_0}\\,x^2",
+				context: "Starting from $x_0 = 0$; exact quadratic parabola in $x$."
+			}]
+		},
+		visualExplanation: {
+			description: "Eliminating $t$ reveals height $y(x)$ directly above any horizontal position $x$, letting us test obstacle clearance.",
+			diagram: {
+				kind: "projectile-parabola",
+				caption: "Parabolic trajectory y(x) checks height directly at a target distance x."
+			}
+		},
+		workedExample: {
+			title: "Clearing a Stadium Wall",
+			problem: "A baseball leaves a bat at height $y_0 = 1.0\\text{ m}$ with $v_0 = 30\\text{ m/s}$ at $\\theta_0 = 45^\\circ$. Does it clear a $4.0\\text{ m}$ outfield wall located $80\\text{ m}$ away? (Use $g = 9.8\\text{ m/s}^2$.)",
+			given: [
+				"y_0 = 1.0\\text{ m}",
+				"v_0 = 30\\text{ m/s}",
+				"\\theta_0 = 45^\\circ",
+				"x = 80\\text{ m}"
+			],
+			steps: [{
+				explanation: "Insert $\\tan 45^\\circ = 1$ and $\\cos^2 45^\\circ = 0.5$ into the trajectory equation:",
+				math: "y(80) = 1.0 + 80(1) - \\frac{9.8 (80)^2}{2(30)^2 (0.5)}"
+			}, {
+				explanation: "Evaluate the quadratic term:",
+				math: "y(80) = 81.0 - \\frac{62720}{900} \\approx 81.0 - 69.69 = 11.31\\text{ m}"
+			}],
+			answer: "Yes—at $x = 80\\text{ m}$ the ball is at height $y = 11.3\\text{ m}$, easily clearing the $4.0\\text{ m}$ wall by $7.3\\text{ m}$."
+		},
+		simulationId: "kinematics2d-projectile",
+		checkYourUnderstanding: {
+			prompt: "If you double the launch speed $v_0$ while keeping $\\theta_0$ and $y_0 = 0$ fixed, how does the quadratic drop term $\\frac{g x^2}{2v_0^2\\cos^2\\theta_0}$ change at a given $x$?",
+			options: [
+				"It doubles",
+				"It halves",
+				"It becomes one-fourth as large",
+				"It stays the same"
+			],
+			correctIndex: 2,
+			explanation: "Because $v_0^2$ sits in the denominator, doubling $v_0$ divides the downward parabolic curvature term by $2^2 = 4$."
+		},
+		keywords: [
+			"3.5.2",
+			"parabolic trajectory",
+			"y(x)",
+			"eliminate time",
+			"projectile path"
+		]
+	},
+	{
+		id: "projectile-range-height",
+		chapterId: "kinematics-2d",
+		order: 9,
+		sectionNumber: "3.5.3",
+		title: "Time of Flight, Maximum Height & Horizontal Range",
+		shortDescription: "Derive $t_{\\text{flight}}$, apex height $H_{\\max}$, and horizontal range $R = \\frac{v_0^2\\sin(2\\theta_0)}{g}$, including complementary angles.",
+		conceptIntro: "Three landmark values summarize any projectile launch over level ground ($y = y_0$ at landing): how long it stays airborne ($t_{\\text{flight}}$), how high it rises ($H_{\\max}$), and how far horizontally it lands ($R$).",
+		physicalInterpretation: "For level-ground launches, $\\sin(2\\theta_0)$ reaches its maximum of $1$ at $\\theta_0 = 45^\\circ$, maximizing range $R$. Moreover, because $\\sin(2(90^\\circ - \\theta_0)) = \\sin(180^\\circ - 2\\theta_0) = \\sin(2\\theta_0)$, complementary launch angles like $30^\\circ$ and $60^\\circ$ land at the exact same horizontal range $R$, with the steeper angle soaring higher and staying aloft longer.",
+		mathematicalFormulation: {
+			summary: "For level ground ($y_{\\text{land}} = y_0$), set $v_y = 0$ for apex and $y(t) = y_0$ for landing:",
+			equations: [{
+				label: "Time of Flight & Maximum Height (Level Ground)",
+				latex: "t_{\\text{flight}} = \\frac{2v_0\\sin\\theta_0}{g}, \\qquad H_{\\max} = \\frac{v_0^2\\sin^2\\theta_0}{2g}",
+				context: "Total flight time is twice the rise time $t_{\\text{apex}} = v_0\\sin\\theta_0 / g$."
+			}, {
+				label: "Horizontal Range Formula (Level Ground)",
+				latex: "R = v_{0x} t_{\\text{flight}} = \\frac{v_0^2\\sin(2\\theta_0)}{g}",
+				context: "Valid when landing height equals launch height ($y_{\\text{land}} = y_0$). For $y_0 > 0$, solve the quadratic $y_0 + v_{0y}t - \\frac{1}{2}gt^2 = 0$ directly."
+			}]
+		},
+		visualExplanation: {
+			description: "Complementary angles $\\theta_0$ and $90^\\circ - \\theta_0$ share the same range $R$, while $\\theta_0 = 45^\\circ$ maximizes $R$ on level ground.",
+			diagram: {
+				kind: "projectile-range-height",
+				caption: "Complementary launch angles (30° and 60°) reach the same range R; 45° achieves maximum range."
+			}
+		},
+		workedExample: {
+			title: "Range & Peak Height of Complementary Launches",
+			problem: "A water cannon fires at $v_0 = 20\\text{ m/s}$ over level ground ($g = 9.8\\text{ m/s}^2$). Compare the maximum height $H_{\\max}$, flight time, and range $R$ for $\\theta_0 = 30^\\circ$ and $\\theta_0 = 60^\\circ$.",
+			given: [
+				"v_0 = 20\\text{ m/s}",
+				"g = 9.8\\text{ m/s}^2",
+				"\\theta_1 = 30^\\circ",
+				"\\theta_2 = 60^\\circ"
+			],
+			steps: [
+				{
+					explanation: "Compute range $R$ for $\\theta_1 = 30^\\circ$ (since $\\sin 60^\\circ = \\sin 120^\\circ \\approx 0.8660$, both give the same $R$):",
+					math: "R = \\frac{20^2 \\sin(60^\\circ)}{9.8} = \\frac{400(0.8660)}{9.8} \\approx 35.35\\text{ m}"
+				},
+				{
+					explanation: "Compute flight times and peak heights separately:",
+					math: "t_{30} = \\frac{2(20)\\sin 30^\\circ}{9.8} = 2.04\\text{ s}, \\quad H_{30} = \\frac{400(0.25)}{19.6} = 5.10\\text{ m}"
+				},
+				{
+					explanation: "Now evaluate $\\theta_2 = 60^\\circ$:",
+					math: "t_{60} = \\frac{2(20)\\sin 60^\\circ}{9.8} = 3.53\\text{ s}, \\quad H_{60} = \\frac{400(0.75)}{19.6} = 15.31\\text{ m}"
+				}
+			],
+			answer: "Both land at $R = 35.35\\text{ m}$, but $60^\\circ$ rises three times higher ($15.31\\text{ m}$ vs. $5.10\\text{ m}$) and stays airborne $1.73\\times$ longer."
+		},
+		simulationId: "kinematics2d-projectile",
+		checkYourUnderstanding: {
+			prompt: "When launching off a $15\\text{ m}$ high cliff ($y_0 = 15\\text{ m}$) onto flat ground below, is $\\theta_0 = 45^\\circ$ still the angle that maximizes horizontal range?",
+			options: [
+				"Yes, $45^\\circ$ always maximizes range regardless of cliff height",
+				"No, the optimal angle is less than $45^\\circ$ because extra vertical drop adds flight time",
+				"No, the optimal angle is $90^\\circ$",
+				"Yes, as long as $v_0 > 10\\text{ m/s}$"
+			],
+			correctIndex: 1,
+			explanation: "From an elevated cliff, launching slightly flatter ($< 45^\\circ$) gives a larger $v_{0x}$ while still exploiting the cliff drop for flight time."
+		},
+		keywords: [
+			"3.5.3",
+			"range",
+			"max height",
+			"time of flight",
+			"complementary angles",
+			"45 degrees"
+		]
+	},
+	{
+		id: "uniform-circular-motion",
+		chapterId: "kinematics-2d",
+		order: 10,
+		sectionNumber: "3.6.1",
+		title: "Uniform Circular Motion & Centripetal Acceleration",
+		shortDescription: "Even at constant speed $v$, turning around a circle of radius $R$ requires an inward centripetal acceleration $a_c = v^2/R$.",
+		conceptIntro: "An object traveling along a circle of radius $R$ at strictly constant speed $v$ undergoes uniform circular motion. Because the velocity arrow continuously rotates to stay tangent to the circle, its velocity vector is constantly changing—meaning the object is always accelerating!",
+		physicalInterpretation: "Since speed never changes ($a_\\parallel = 0$), the acceleration vector is purely perpendicular to $\\vec{v}$ and points straight inward toward the center of the circle—hence the name centripetal (“center-seeking”) acceleration. Faster speed or tighter radius curves the velocity vector more rapidly, increasing $a_c = v^2/R$.",
+		mathematicalFormulation: {
+			summary: "Link centripetal acceleration $a_c$ to speed $v$, radius $R$, and orbital period $T$:",
+			equations: [{
+				label: "Centripetal Acceleration",
+				latex: "a_c = \\frac{v^2}{R} = \\omega^2 R, \\qquad \\vec{a}_c = -\\frac{v^2}{R}\\hat{r}",
+				context: "Points radially inward toward the circle center at every instant."
+			}, {
+				label: "Orbital Period & Speed",
+				latex: "T = \\frac{2\\pi R}{v}, \\qquad a_c = \\frac{4\\pi^2 R}{T^2}",
+				context: "Period $T$ is the time for one complete $2\\pi R$ revolution."
+			}]
+		},
+		visualExplanation: {
+			description: "Velocity $\\vec{v}$ stays tangent to the circle while centripetal acceleration $\\vec{a}_c$ always points straight toward the center.",
+			diagram: {
+				kind: "circular-uniform",
+				caption: "Uniform circular motion: tangent velocity v perpendicular to inward centripetal acceleration a_c."
+			}
+		},
+		workedExample: {
+			title: "Centripetal Acceleration on a Highway Curve",
+			problem: "A car rounds a flat circular curve of radius $R = 80\\text{ m}$ at a steady speed of $v = 20\\text{ m/s}$. Find its centripetal acceleration $a_c$ and the time $T$ it would take to complete one full loop.",
+			given: ["R = 80\\text{ m}", "v = 20\\text{ m/s}"],
+			steps: [{
+				explanation: "Compute centripetal acceleration $a_c = v^2 / R$:",
+				math: "a_c = \\frac{20^2}{80} = \\frac{400}{80} = 5.0\\text{ m/s}^2"
+			}, {
+				explanation: "Compute full-circle period $T = 2\\pi R / v$:",
+				math: "T = \\frac{2\\pi(80)}{20} = 8\\pi \\approx 25.13\\text{ s}"
+			}],
+			answer: "$a_c = 5.0\\text{ m/s}^2$ directed radially inward; full-circle period $T = 25.1\\text{ s}$."
+		},
+		simulationId: "kinematics2d-circular",
+		checkYourUnderstanding: {
+			prompt: "If a satellite orbits at the same speed $v$ in a circle of half the radius ($R/2$), what happens to its centripetal acceleration $a_c$?",
+			options: [
+				"It halves",
+				"It doubles",
+				"It quadruples",
+				"It stays unchanged"
+			],
+			correctIndex: 1,
+			explanation: "Since $a_c = v^2 / R$, halving $R$ at fixed $v$ doubles the centripetal acceleration."
+		},
+		keywords: [
+			"3.6.1",
+			"uniform circular motion",
+			"centripetal acceleration",
+			"v^2/R",
+			"period"
+		]
+	},
+	{
+		id: "nonuniform-circular-motion",
+		chapterId: "kinematics-2d",
+		order: 11,
+		sectionNumber: "3.6.2",
+		title: "Non-Uniform Circular Motion",
+		shortDescription: "When speed changes along a circular track, total acceleration combines radial $a_c = v^2/R$ and tangential $a_t = dv/dt$ orthogonally.",
+		conceptIntro: "A roller-coaster car speeding up down a vertical loop or a cyclist braking into a circular turn changes both the direction and the magnitude of $\\vec{v}$. This is non-uniform circular motion.",
+		physicalInterpretation: "At every instant, total acceleration $\\vec{a}$ splits into two perpendicular vectors: the radial centripetal vector $\\vec{a}_c$ (size $v^2/R$, inward toward center, responsible for curving) and the tangential vector $\\vec{a}_t$ (size $|dv/dt|$, tangent to the circle, responsible for changing speed). Consequently, $\\vec{a}$ tilts forward of the radius when speeding up and backward when slowing down.",
+		mathematicalFormulation: {
+			summary: "Combine orthogonal radial and tangential accelerations via the Pythagorean theorem:",
+			equations: [{
+				label: "Total Acceleration Vector & Magnitude",
+				latex: "\\vec{a} = \\vec{a}_c + \\vec{a}_t, \\qquad |\\vec{a}| = \\sqrt{a_c^2 + a_t^2} = \\sqrt{\\left(\\frac{v^2}{R}\\right)^2 + \\left(\\frac{dv}{dt}\\right)^2}",
+				context: "Because $\\vec{a}_c \\perp \\vec{a}_t$, their magnitudes add in quadrature."
+			}, {
+				label: "Tilt Angle Inside the Radius",
+				latex: "\\tan\\beta = \\frac{|a_t|}{a_c}",
+				context: "Angle $\\beta$ between the total acceleration vector $\\vec{a}$ and the inward radial line."
+			}]
+		},
+		visualExplanation: {
+			description: "Total acceleration $\\vec{a}$ is the vector diagonal of inward $\\vec{a}_c$ and tangent $\\vec{a}_t$.",
+			diagram: {
+				kind: "circular-nonuniform",
+				caption: "Non-uniform circular motion: a = a_c + a_t tilts ahead of the radius when speeding up."
+			}
+		},
+		workedExample: {
+			title: "Speeding Up Around a Circular Track",
+			problem: "A test car starts on a $R = 50\\text{ m}$ circular skidpad and reaches speed $v = 15\\text{ m/s}$ while accelerating forward tangentially at $a_t = 3.0\\text{ m/s}^2$. Find the magnitude of its net acceleration $|\\vec{a}|$.",
+			given: [
+				"R = 50\\text{ m}",
+				"v = 15\\text{ m/s}",
+				"a_t = 3.0\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Compute the instantaneous centripetal component $a_c = v^2/R$:",
+				math: "a_c = \\frac{15^2}{50} = \\frac{225}{50} = 4.50\\text{ m/s}^2"
+			}, {
+				explanation: "Combine orthogonal components $a_c$ and $a_t$:",
+				math: "|\\vec{a}| = \\sqrt{4.50^2 + 3.0^2} = \\sqrt{20.25 + 9.0} = \\sqrt{29.25} \\approx 5.41\\text{ m/s}^2"
+			}],
+			answer: "Net acceleration magnitude is $5.41\\text{ m/s}^2$, tilted $\\arctan(3.0/4.5) = 33.7^\\circ$ forward of the inward radius."
+		},
+		simulationId: "kinematics2d-circular",
+		checkYourUnderstanding: {
+			prompt: "A car travels around a circular track while pressing the brakes so its speed decreases ($a_t < 0$). Which way does its net acceleration vector $\\vec{a}$ point?",
+			options: [
+				"Strictly outward away from the center",
+				"Strictly backward along the tangent",
+				"Inward toward the circle interior and angled backward opposite $\\vec{v}$",
+				"Inward and angled forward along $\\vec{v}$"
+			],
+			correctIndex: 2,
+			explanation: "Inward $\\vec{a}_c$ pulls it around the curve while backward $\\vec{a}_t$ reduces its speed, so $\\vec{a} = \\vec{a}_c + \\vec{a}_t$ points inward and backward."
+		},
+		keywords: [
+			"3.6.2",
+			"non-uniform circular motion",
+			"tangential acceleration",
+			"radial",
+			"net acceleration"
+		]
+	},
+	{
+		id: "relative-velocity-2d",
+		chapterId: "kinematics-2d",
+		order: 12,
+		sectionNumber: "3.7",
+		title: "Relative Velocity in Two Dimensions",
+		shortDescription: "Transform velocities between moving reference frames using Galilean vector addition $\\vec{v}_{PA} = \\vec{v}_{PB} + \\vec{v}_{BA}$.",
+		conceptIntro: "Velocity always depends on the observer’s reference frame. A boat’s engine pushes it relative to the flowing water ($\\vec{v}_{BW}$), while the river carries the water downstream relative to the riverbank ($\\vec{v}_{WG}$). An observer on shore sees the vector sum of both.",
+		physicalInterpretation: "The inner subscripts chain together cleanly like dominoes: $\\vec{v}_{BG} = \\vec{v}_{BW} + \\vec{v}_{WG}$. Even in 2D, cross-river motion ($y$) depends solely on the boat’s cross-river velocity component $v_{BW,y}$—the current flowing parallel to the banks cannot speed up or slow down how long it takes to cross the river, it only adds downstream drift unless the boat angles upstream to cancel it.",
+		mathematicalFormulation: {
+			summary: "Add frame-transformation velocity vectors component-by-component:",
+			equations: [{
+				label: "Galilean Relative Velocity Addition",
+				latex: "\\vec{v}_{PA} = \\vec{v}_{PB} + \\vec{v}_{BA}, \\qquad \\vec{v}_{AB} = -\\vec{v}_{BA}",
+				context: "Velocity of object $P$ relative to frame $A$ equals velocity of $P$ in frame $B$ plus velocity of frame $B$ relative to $A$."
+			}, {
+				label: "River Crossing Time & Drift",
+				latex: "t_{\\text{cross}} = \\frac{W}{v_{BW}\\cos\\alpha}, \\qquad \\Delta x_{\\text{drift}} = (v_{WG} - v_{BW}\\sin\\alpha)\\,t_{\\text{cross}}",
+				context: "With river width $W$, current $v_{WG}$ along $+x$, and boat aimed upstream by angle $\\alpha$ from straight across."
+			}]
+		},
+		visualExplanation: {
+			description: "A vector triangle links boat-in-water $\\vec{v}_{BW}$, water-on-ground $\\vec{v}_{WG}$, and resultant shore velocity $\\vec{v}_{BG}$.",
+			diagram: {
+				kind: "relative-velocity-2d",
+				caption: "Vector sum v_BG = v_BW + v_WG governs crossing path and downstream drift."
+			}
+		},
+		workedExample: {
+			title: "Zero-Drift River Crossing",
+			problem: "A ferryboat has speed $v_{BW} = 5.0\\text{ m/s}$ in still water and must cross a $120\\text{ m}$ wide river with current $v_{WG} = 3.0\\text{ m/s}$ east. At what upstream angle $\\alpha$ from north should it steer to land directly north, and how long will the crossing take?",
+			given: [
+				"W = 120\\text{ m}",
+				"v_{BW} = 5.0\\text{ m/s}",
+				"v_{WG} = 3.0\\text{ m/s}"
+			],
+			steps: [{
+				explanation: "Set net east-west velocity $v_{BG,x} = 0$ to cancel drift:",
+				math: "3.0 - 5.0\\sin\\alpha = 0 \\implies \\sin\\alpha = \\frac{3.0}{5.0} = 0.60 \\implies \\alpha = 36.87^\\circ\\text{ west of north}"
+			}, {
+				explanation: "Find northward crossing speed $v_{BG,y}$ and crossing time:",
+				math: "v_{BG,y} = 5.0\\cos(36.87^\\circ) = 4.0\\text{ m/s}, \\qquad t_{\\text{cross}} = \\frac{120}{4.0} = 30.0\\text{ s}"
+			}],
+			answer: "Steer $36.9^\\circ$ upstream from straight across; crossing takes $30.0\\text{ s}$ with zero drift."
+		},
+		simulationId: "kinematics2d-relative",
+		checkYourUnderstanding: {
+			prompt: "A boat aims straight across a river ($\\alpha = 0^\\circ$) at $4\\text{ m/s}$ relative to the water. If the river current suddenly doubles from $2\\text{ m/s}$ to $4\\text{ m/s}$, how does the time to cross the river change?",
+			options: [
+				"It doubles",
+				"It halves",
+				"It stays exactly the same because cross-river speed is unchanged",
+				"It increases by $\\sqrt{2}$"
+			],
+			correctIndex: 2,
+			explanation: "Crossing time depends solely on river width $W$ divided by the perpendicular component $v_{BG,y} = v_{BW} = 4\\text{ m/s}$. Faster current increases downstream drift, not crossing time."
+		},
+		keywords: [
+			"3.7",
+			"relative velocity",
+			"river boat",
+			"reference frame",
+			"galilean"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/kinematics2d/exercises.ts
+var KINEMATICS_2D_EXERCISES = [
+	{
+		id: "k2d-q1",
+		chapterId: "kinematics-2d",
+		topicId: "kin2d-intro",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "A marble rolls off a horizontal tabletop at $4.0\\text{ m/s}$ at the exact instant a second marble is dropped straight down from the same height. Neglecting air resistance, which statement is true?",
+		options: [
+			"The dropped marble hits the floor first",
+			"Both marbles hit the floor at the exact same instant",
+			"The rolling marble stays airborne longer because it travels farther",
+			"The rolling marble hits with smaller vertical velocity $v_y$"
+		],
+		correctOptionIndex: 1,
+		explanation: "Horizontal and vertical motions are independent: both marbles start with $v_{0y} = 0$ from the same height under $a_y = -g$, so they share identical vertical fall times."
+	},
+	{
+		id: "k2d-q2",
+		chapterId: "kinematics-2d",
+		topicId: "position-2d",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A particle has position vector $\\vec{r}(t) = (3t)\\hat{i} + (4t)\\hat{j}\\text{ m}$. What is its distance $|\\vec{r}|$ from the origin at $t = 2.0\\text{ s}$?",
+		numericAnswer: 10,
+		numericTolerance: .1,
+		unit: "m",
+		explanation: "At $t = 2.0\\text{ s}$, $\\vec{r}(2) = (6.0\\hat{i} + 8.0\\hat{j})\\text{ m}$, so $|\\vec{r}(2)| = \\sqrt{6^2 + 8^2} = 10.0\\text{ m}$."
+	},
+	{
+		id: "k2d-q3",
+		chapterId: "kinematics-2d",
+		topicId: "displacement-2d",
+		difficulty: "Easy",
+		type: "multiple-choice",
+		prompt: "An unmanned glider moves from $\\vec{r}_1 = (5\\hat{i} - 2\\hat{j})\\text{ m}$ to $\\vec{r}_2 = (1\\hat{i} + 4\\hat{j})\\text{ m}$ in $2.0\\text{ s}$. What is its average velocity vector $\\vec{v}_{\\text{avg}}$?",
+		options: [
+			"$(-2\\hat{i} + 3\\hat{j})\\text{ m/s}$",
+			"$(2\\hat{i} - 3\\hat{j})\\text{ m/s}$",
+			"$(3\\hat{i} + 1\\hat{j})\\text{ m/s}$",
+			"$(-4\\hat{i} + 6\\hat{j})\\text{ m/s}$"
+		],
+		correctOptionIndex: 0,
+		explanation: "$\\Delta\\vec{r} = \\vec{r}_2 - \\vec{r}_1 = (-4\\hat{i} + 6\\hat{j})\\text{ m}$. Dividing by $\\Delta t = 2.0\\text{ s}$ gives $\\vec{v}_{\\text{avg}} = (-2\\hat{i} + 3\\hat{j})\\text{ m/s}$."
+	},
+	{
+		id: "k2d-q4",
+		chapterId: "kinematics-2d",
+		topicId: "inst-velocity-2d",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A drone follows $\\vec{r}(t) = (5t)\\hat{i} + (12t - 3t^2)\\hat{j}\\text{ m}$. What is its instantaneous speed $|\\vec{v}|$ at $t = 2.0\\text{ s}$?",
+		numericAnswer: 5,
+		numericTolerance: .1,
+		unit: "m/s",
+		explanation: "$v_x(t) = 5\\text{ m/s}$ and $v_y(t) = 12 - 6t$. At $t = 2.0\\text{ s}$, $v_y = 0$, so $|\\vec{v}| = \\sqrt{5^2 + 0^2} = 5.0\\text{ m/s}$."
+	},
+	{
+		id: "k2d-q5",
+		chapterId: "kinematics-2d",
+		topicId: "acceleration-2d",
+		difficulty: "Medium",
+		type: "true-false",
+		prompt: "True or False: If a particle’s instantaneous speed $|\\vec{v}|$ is constant along a curved path, its instantaneous acceleration vector $\\vec{a}(t)$ must be perpendicular to $\\vec{v}(t)$.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True. Constant speed implies $a_\\parallel = dv/dt = 0$, leaving only the perpendicular component $\\vec{a}_\\perp$ to bend the direction of motion."
+	},
+	{
+		id: "k2d-q6",
+		chapterId: "kinematics-2d",
+		topicId: "projectile-equations",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "Inspect the projectile trajectory diagram launched at $v_0 = 20\\text{ m/s}$ and $\\theta_0 = 37^\\circ$ ($\\cos 37^\\circ = 0.80, \\sin 37^\\circ = 0.60$). What is the projectile’s speed at the highest point $H_{\\max}$?",
+		diagram: {
+			kind: "kin2d-projectile-flight",
+			title: "Projectile launch at v0 = 20 m/s, angle 37 degrees"
+		},
+		options: [
+			"0 m/s",
+			"12.0 m/s",
+			"16.0 m/s",
+			"20.0 m/s"
+		],
+		correctOptionIndex: 2,
+		explanation: "At the apex $v_y = 0$, so the remaining speed equals the constant horizontal component $v_x = v_0\\cos 37^\\circ = 20(0.80) = 16.0\\text{ m/s}$."
+	},
+	{
+		id: "k2d-q7",
+		chapterId: "kinematics-2d",
+		topicId: "projectile-range-height",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A cannon fires a shell over flat ground at $v_0 = 28\\text{ m/s}$ and $\\theta_0 = 45^\\circ$. Using $g = 9.8\\text{ m/s}^2$, calculate its maximum horizontal range $R$.",
+		numericAnswer: 80,
+		numericTolerance: .5,
+		unit: "m",
+		explanation: "$R = \\frac{v_0^2\\sin(2\\theta_0)}{g} = \\frac{28^2 \\sin(90^\\circ)}{9.8} = \\frac{784}{9.8} = 80.0\\text{ m}$."
+	},
+	{
+		id: "k2d-q8",
+		chapterId: "kinematics-2d",
+		topicId: "projectile-trajectory",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "Two identical balls are launched from ground level at the same speed $v_0$: Ball 1 at $25^\\circ$ and Ball 2 at $65^\\circ$. Neglecting air drag, which statement is true?",
+		options: [
+			"Ball 1 lands farther away than Ball 2",
+			"Ball 2 has a greater horizontal range than Ball 1",
+			"Both balls reach the same horizontal range, while Ball 2 reaches a greater height",
+			"Both balls reach the same maximum height"
+		],
+		correctOptionIndex: 2,
+		explanation: "Because $25^\\circ + 65^\\circ = 90^\\circ$, the launch angles are complementary and give equal range $R$. The steeper $65^\\circ$ launch has larger $v_{0y}$, giving greater height and flight time."
+	},
+	{
+		id: "k2d-q9",
+		chapterId: "kinematics-2d",
+		topicId: "uniform-circular-motion",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A bicycle wheel rotates so a reflector at radius $R = 0.50\\text{ m}$ moves at steady speed $v = 4.0\\text{ m/s}$. What is the magnitude of its centripetal acceleration $a_c$?",
+		numericAnswer: 32,
+		numericTolerance: .2,
+		unit: "m/s²",
+		explanation: "$a_c = \\frac{v^2}{R} = \\frac{4.0^2}{0.50} = \\frac{16}{0.50} = 32.0\\text{ m/s}^2$."
+	},
+	{
+		id: "k2d-q10",
+		chapterId: "kinematics-2d",
+		topicId: "nonuniform-circular-motion",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "A particle moves counterclockwise on a circle of radius $R = 4.0\\text{ m}$. At the instant shown, its speed is $v = 4.0\\text{ m/s}$ and it is speeding up tangentially at $a_t = 3.0\\text{ m/s}^2$. Find the magnitude of its total acceleration $|\\vec{a}|$.",
+		diagram: {
+			kind: "kin2d-circular-accel",
+			title: "Non-uniform circular motion with ac = 4 m/s^2 and at = 3 m/s^2"
+		},
+		options: [
+			"3.0 m/s²",
+			"4.0 m/s²",
+			"5.0 m/s²",
+			"7.0 m/s²"
+		],
+		correctOptionIndex: 2,
+		explanation: "The inward centripetal component is $a_c = v^2/R = 16/4 = 4.0\\text{ m/s}^2$. Since $\\vec{a}_c \\perp \\vec{a}_t$, $|\\vec{a}| = \\sqrt{4.0^2 + 3.0^2} = 5.0\\text{ m/s}^2$."
+	},
+	{
+		id: "k2d-q11",
+		chapterId: "kinematics-2d",
+		topicId: "relative-velocity-2d",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A boat with still-water speed $v_{BW} = 5.0\\text{ m/s}$ aims straight north across a $100\\text{ m}$ wide river whose current flows east at $v_{WG} = 3.0\\text{ m/s}$. How far downstream (east) does the boat drift upon reaching the far bank?",
+		diagram: {
+			kind: "kin2d-river-boat",
+			title: "River crossing with W = 100 m, v_BW = 5 m/s north, v_WG = 3 m/s east"
+		},
+		options: [
+			"20 m",
+			"40 m",
+			"60 m",
+			"100 m"
+		],
+		correctOptionIndex: 2,
+		explanation: "Crossing time is $t = W / v_{BW} = 100 / 5.0 = 20\\text{ s}$. Downstream drift is $\\Delta x = v_{WG} t = 3.0 \\times 20 = 60\\text{ m}$."
+	},
+	{
+		id: "k2d-q12",
+		chapterId: "kinematics-2d",
+		topicId: "acceleration-2d",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "At a given instant a glider has velocity $\\vec{v} = (3.0\\hat{i} + 4.0\\hat{j})\\text{ m/s}$ and acceleration $\\vec{a} = (5.0\\hat{i} + 0\\hat{j})\\text{ m/s}^2$. Find the scalar parallel acceleration component $a_\\parallel = \\frac{\\vec{a}\\cdot\\vec{v}}{|\\vec{v}|}$.",
+		numericAnswer: 3,
+		numericTolerance: .1,
+		unit: "m/s²",
+		explanation: "Speed is $|\\vec{v}| = \\sqrt{3^2 + 4^2} = 5.0\\text{ m/s}$ and $\\vec{a}\\cdot\\vec{v} = 5(3) + 0(4) = 15$, so $a_\\parallel = 15 / 5.0 = 3.0\\text{ m/s}^2$."
+	}
+];
+// src/content/subjects/classicalMechanics/circularMotion/topics.ts
+var CIRCULAR_MOTION_TOPICS = [
+	{
+		id: "central-motion-intro",
+		chapterId: "circular-motion",
+		order: 1,
+		sectionNumber: "4.1",
+		title: "Central Motion, Orbit Types & Rutherford Scattering",
+		shortDescription: "Explore central forces directed toward or away from a fixed center, conic orbit families, Rutherford alpha scattering, and radial dynamics F_r = m a_r.",
+		conceptIntro: "Circular motion is the simplest special case of central motion—motion under an interaction directed strictly along the radial line connecting a moving body to a fixed origin. Planetary orbits, electrons bound to nuclei, charged particles deflected in Rutherford’s gold-foil experiment, and stones whirled on a string all belong to this family.",
+		physicalInterpretation: "When the net force on a particle always points purely along the radial axis ($\\vec{F} = F_r\\hat{r}$), there is zero tangential force ($F_\\theta = 0$). Depending on whether the interaction is attractive or repulsive and how total mechanical energy compares to zero, the trajectory becomes a closed circle ($e = 0$) or ellipse ($0 < e < 1$), a marginal parabola ($e = 1$), or an open hyperbolic scattering path ($e > 1$) such as alpha particles recoiling from a heavy atomic nucleus in Rutherford scattering.",
+		mathematicalFormulation: {
+			summary: "In polar coordinates centered at the force origin, Newton’s second law along the radial direction connects the central force $F_r$ directly to the radial acceleration $a_r$.",
+			equations: [
+				{
+					label: "Radial Equation of Motion",
+					latex: "F_r = m a_r",
+					context: "Relates an attractive ($F_r < 0$) or repulsive ($F_r > 0$) central force to radial acceleration."
+				},
+				{
+					label: "Conic Orbit Equation",
+					latex: "r(\\theta) = \\frac{p}{1 + e\\cos\\theta}",
+					context: "Classifies central orbits by eccentricity $e$: circle ($0$), ellipse ($<1$), parabola ($1$), hyperbola ($>1$)."
+				},
+				{
+					label: "Rutherford Scattering Angle",
+					latex: "\\tan\\left(\\frac{\\Theta}{2}\\right) = \\frac{k q_1 q_2}{2 E_k b}",
+					context: "Repulsive $1/r^2$ Coulomb central force deflects particles of impact parameter $b$ along a hyperbola."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "A single central origin governs bounded closed orbits (circular and elliptical) under attraction as well as open hyperbolic Rutherford trajectories under $1/r^2$ repulsion.",
+			diagram: {
+				kind: "central-orbits-scattering",
+				caption: "Circular/elliptical central orbits vs. hyperbolic Rutherford scattering around a fixed force center."
+			}
+		},
+		workedExample: {
+			title: "Radial Force on an Orbiting Mass & Orbit Classification",
+			problem: "A $0.40\\text{ kg}$ puck glides on a frictionless table in a circle of radius $R = 0.80\\text{ m}$ with radial acceleration $a_r = -12.5\\text{ m/s}^2$. Find the central radial force $F_r$ exerted by the string, and classify an orbit with eccentricity $e = 1.6$.",
+			given: [
+				"m = 0.40\\text{ kg}",
+				"a_r = -12.5\\text{ m/s}^2",
+				"e = 1.6"
+			],
+			steps: [{
+				explanation: "Apply Newton’s second law along the radial axis ($F_r = m a_r$).",
+				math: "F_r = (0.40\\text{ kg})(-12.5\\text{ m/s}^2) = -5.0\\text{ N}"
+			}, {
+				explanation: "Interpret the negative sign and classify the eccentricity $e = 1.6 > 1$.",
+				math: "F_r < 0 \\implies \\text{inward pull}; \\quad e = 1.6 > 1 \\implies \\text{Hyperbolic scattering orbit}"
+			}],
+			answer: "$F_r = -5.0\\text{ N}$ (inward along $-\\hat{r}$); $e = 1.6$ is an open hyperbolic scattering orbit."
+		},
+		simulationId: "circular-central-coriolis",
+		checkYourUnderstanding: {
+			prompt: "In Rutherford scattering of positively charged alpha particles off a gold nucleus, which conic trajectory describes the deflection?",
+			options: [
+				"A closed circle ($e = 0$)",
+				"A bound ellipse ($0 < e < 1$)",
+				"An open hyperbola ($e > 1$) under repulsive $F_r > 0$",
+				"A straight line unaffected by distance"
+			],
+			correctIndex: 2,
+			explanation: "A repulsive central Coulomb force ($F_r > 0$) has positive energy and deflects incoming particles along an open hyperbola ($e > 1$)."
+		},
+		keywords: [
+			"4.1",
+			"central motion",
+			"orbit types",
+			"rutherford scattering",
+			"F_r = m a_r",
+			"hyperbolic",
+			"eccentricity"
+		]
+	},
+	{
+		id: "polar-velocity-angular",
+		chapterId: "circular-motion",
+		order: 2,
+		sectionNumber: "4.2",
+		title: "Velocity, Polar Unit Vectors & Angular Velocity",
+		shortDescription: "Introduce the rotating polar basis (r̂, θ̂), differentiate d r̂/dt and d θ̂/dt, and derive circular velocity v = r θ̇ θ̂ = R ω θ̂.",
+		conceptIntro: "Unlike fixed Cartesian axes $\\hat{i}$ and $\\hat{j}$, polar unit vectors $\\hat{r}(\\theta)$ and $\\hat{\\theta}(\\theta)$ rotate right alongside the particle. Because $\\hat{r}$ always points radially outward and $\\hat{\\theta}$ points counterclockwise tangent to the circle, their time derivatives are nonzero whenever $\\dot{\\theta} \\neq 0$.",
+		physicalInterpretation: "As a particle sweeps through angle $\\theta(t)$ on a circle of constant radius $R$, its position is $\\vec{r}(t) = R\\hat{r}(t)$. The particle’s distance from the center never changes, so all of its velocity arises purely from the rotation of $\\hat{r}(t)$ toward $\\hat{\\theta}(t)$ at angular speed $\\omega = d\\theta/dt = \\dot{\\theta}$.",
+		mathematicalFormulation: {
+			summary: "Differentiating the Cartesian expressions for $\\hat{r}$ and $\\hat{\\theta}$ yields two foundational identities that power all of rotational and polar kinematics.",
+			equations: [
+				{
+					label: "Polar Unit Vectors",
+					latex: "\\hat{r} = \\cos\\theta\\,\\hat{i} + \\sin\\theta\\,\\hat{j}, \\quad \\hat{\\theta} = -\\sin\\theta\\,\\hat{i} + \\cos\\theta\\,\\hat{j}",
+					context: "Orthogonal unit basis rotated by polar angle $\\theta$."
+				},
+				{
+					label: "Time Derivatives of Unit Vectors",
+					latex: "\\frac{d\\hat{r}}{dt} = \\dot{\\theta}\\hat{\\theta}, \\quad \\frac{d\\hat{\\theta}}{dt} = -\\dot{\\theta}\\hat{r}",
+					context: "Each unit vector’s rate of change is perpendicular to itself and proportional to $\\omega = \\dot{\\theta}$."
+				},
+				{
+					label: "Circular Velocity Vector",
+					latex: "\\vec{v} = \\frac{d(r\\hat{r})}{dt} = r\\dot{\\theta}\\hat{\\theta} = R\\omega\\hat{\\theta} \\quad (r = R\\text{ constant})",
+					context: "Velocity points purely tangent to the circle with signed tangential component $v_\\theta = R\\omega$."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "At any angle $\\theta$, $\\hat{r}$ points radially outward and $\\hat{\\theta}$ points $90^\\circ$ counterclockwise. Nudging $\\theta$ forward rotates $\\hat{r}$ directly along $+\\hat{\\theta}$ and swings $\\hat{\\theta}$ inward along $-\\hat{r}$.",
+			diagram: {
+				kind: "polar-unit-vectors",
+				caption: "Polar unit vectors r̂ and θ̂ attached to the moving particle and their infinitesimal rotation rates."
+			}
+		},
+		workedExample: {
+			title: "Computing Polar Unit Vectors and Velocity at θ = 60°",
+			problem: "A bead slides around a circular wire of radius $R = 0.50\\text{ m}$ at constant angular velocity $\\omega = \\dot{\\theta} = 4.0\\text{ rad/s}$. Find $\\hat{r}$, $\\hat{\\theta}$, $d\\hat{r}/dt$, and $\\vec{v}$ at $\\theta = 60^\\circ$.",
+			given: [
+				"R = 0.50\\text{ m}",
+				"\\omega = 4.0\\text{ rad/s}",
+				"\\theta = 60^\\circ"
+			],
+			steps: [{
+				explanation: "Evaluate $\\hat{r}$ and $\\hat{\\theta}$ at $\\theta = 60^\\circ$ ($\\cos 60^\\circ = 0.500$, $\\sin 60^\\circ = 0.866$).",
+				math: "\\hat{r} = 0.500\\hat{i} + 0.866\\hat{j}, \\quad \\hat{\\theta} = -0.866\\hat{i} + 0.500\\hat{j}"
+			}, {
+				explanation: "Use $d\\hat{r}/dt = \\dot{\\theta}\\hat{\\theta}$ and $\\vec{v} = R\\omega\\hat{\\theta}$.",
+				math: "\\frac{d\\hat{r}}{dt} = 4.0\\hat{\\theta}\\text{ s}^{-1}, \\quad \\vec{v} = (0.50)(4.0)\\hat{\\theta} = (-1.73\\hat{i} + 1.00\\hat{j})\\text{ m/s}"
+			}],
+			answer: "$\\vec{v} = 2.0\\hat{\\theta} = (-1.73\\hat{i} + 1.00\\hat{j})\\text{ m/s}$, perpendicular to $\\hat{r}$."
+		},
+		simulationId: "circular-polar-vectors",
+		checkYourUnderstanding: {
+			prompt: "What is the time derivative $d\\hat{\\theta}/dt$ of the tangential polar unit vector?",
+			options: [
+				"$\\dot{\\theta}\\hat{\\theta}$",
+				"$-\\dot{\\theta}\\hat{r}$",
+				"$\\dot{\\theta}\\hat{r}$",
+				"$0$, because $\\hat{\\theta}$ has unit length"
+			],
+			correctIndex: 1,
+			explanation: "Rotating $\\hat{\\theta}$ counterclockwise swings its tip inward toward the origin, giving $d\\hat{\\theta}/dt = -\\dot{\\theta}\\hat{r}$."
+		},
+		keywords: [
+			"4.2",
+			"polar unit vectors",
+			"dr/dt",
+			"dtheta/dt",
+			"angular velocity",
+			"omega",
+			"r theta dot"
+		]
+	},
+	{
+		id: "geometric-velocity-derivation",
+		chapterId: "circular-motion",
+		order: 3,
+		sectionNumber: "4.2.1",
+		title: "Geometric Derivation of Velocity: Chord & Tangent Limit",
+		shortDescription: "Derive v = R ω geometrically from the isosceles displacement chord Δr, the small-angle approximation sin(Δθ/2) ≈ Δθ/2, and the tangent limit.",
+		conceptIntro: "Even without differentiating unit vectors algebraically, circular velocity emerges directly from pure geometry. Over a small time interval $\\Delta t$, a particle on a circle of radius $R$ advances by angle $\\Delta\\theta$, tracing a straight chord $\\Delta\\vec{r} = \\vec{r}(t+\\Delta t) - \\vec{r}(t)$ across an isosceles triangle.",
+		physicalInterpretation: "In the isosceles triangle formed by $\\vec{r}(t)$, $\\vec{r}(t+\\Delta t)$, and chord $\\Delta\\vec{r}$, the base angle is $90^\\circ - \\Delta\\theta/2$ and the chord length is $2R\\sin(\\Delta\\theta/2)$. As $\\Delta t \\to 0$, $\\Delta\\theta \\to 0$: the base angle approaches $90^\\circ$ (making $\\Delta\\vec{r}$ strictly tangent to the circle), and $\\sin(\\Delta\\theta/2) \\approx \\Delta\\theta/2$ turns $|\\Delta\\vec{r}|/\\Delta t$ into $R\\omega$.",
+		mathematicalFormulation: {
+			summary: "Taking the limit of the chord average velocity as $\\Delta t \\to 0$ yields both the magnitude $R\\omega$ and the tangential direction $\\hat{\\theta}$.",
+			equations: [
+				{
+					label: "Exact Chord Length",
+					latex: "|\\Delta\\vec{r}| = 2R\\sin\\left(\\frac{\\Delta\\theta}{2}\\right)",
+					context: "Obtained by bisecting the isosceles triangle with sides $R, R$ and apex angle $\\Delta\\theta$."
+				},
+				{
+					label: "Small-Angle Approximation",
+					latex: "\\sin\\left(\\frac{\\Delta\\theta}{2}\\right) \\approx \\frac{\\Delta\\theta}{2} \\quad (|\\Delta\\theta| \\ll 1\\text{ rad})",
+					context: "Replaces the chord length with the arc length $R\\Delta\\theta$ for infinitesimal angles."
+				},
+				{
+					label: "Tangent Speed Limit",
+					latex: "v = \\lim_{\\Delta t \\to 0} \\frac{|\\Delta\\vec{r}|}{\\Delta t} = \\lim_{\\Delta t \\to 0} R\\frac{\\Delta\\theta}{\\Delta t}\\frac{\\sin(\\Delta\\theta/2)}{\\Delta\\theta/2} = R\\frac{d\\theta}{dt} = R\\omega",
+					context: "Speed equals radius times angular speed, directed along the tangent $\\hat{\\theta}$."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "As $\\Delta\\theta$ shrinks, the secant chord $\\Delta\\vec{r}$ aligns perpendicularly to $\\vec{r}$ (along the tangent $\\hat{\\theta}$) and its length approaches the circular arc $R\\Delta\\theta$.",
+			diagram: {
+				kind: "chord-velocity-limit",
+				caption: "Isosceles position triangle with chord Δr = 2R sin(Δθ/2) converging to the tangent direction as Δθ → 0."
+			}
+		},
+		workedExample: {
+			title: "Comparing Chord Speed to Exact Tangent Speed",
+			problem: "A particle orbits at radius $R = 4.0\\text{ m}$ with $\\omega = 2.0\\text{ rad/s}$. Compute the chord speed $|\\Delta\\vec{r}|/\\Delta t$ for $\\Delta t = 0.50\\text{ s}$ ($\\Delta\\theta = 1.0\\text{ rad}$) and compare it with the instantaneous tangent speed $v = R\\omega$.",
+			given: [
+				"R = 4.0\\text{ m}",
+				"\\omega = 2.0\\text{ rad/s}",
+				"\\Delta t = 0.50\\text{ s}"
+			],
+			steps: [{
+				explanation: "Compute the chord length using $\\Delta\\theta = \\omega\\Delta t = 1.0\\text{ rad}$.",
+				math: "|\\Delta\\vec{r}| = 2(4.0)\\sin(0.50\\text{ rad}) = 8.0(0.4794) = 3.835\\text{ m}"
+			}, {
+				explanation: "Divide by $\\Delta t$ and compare with the exact limit $v = R\\omega$.",
+				math: "v_{\\text{chord}} = \\frac{3.835}{0.50} = 7.67\\text{ m/s}, \\quad v = (4.0)(2.0) = 8.00\\text{ m/s}"
+			}],
+			answer: "Chord speed is $7.67\\text{ m/s}$ ($4.1\\%$ below $8.00\\text{ m/s}$), converging to $8.00\\text{ m/s}$ as $\\Delta t \\to 0$."
+		},
+		simulationId: "circular-polar-vectors",
+		checkYourUnderstanding: {
+			prompt: "Why is the chord speed $|\\Delta\\vec{r}|/\\Delta t$ always slightly less than the arc speed $R\\omega$ for any finite $\\Delta\\theta \\in (0, 2\\pi)$?",
+			options: [
+				"Because $\\sin(\\Delta\\theta/2) < \\Delta\\theta/2$ for all positive $\\Delta\\theta$",
+				"Because radius $R$ shrinks during rotation",
+				"Because $\\cos\\Delta\\theta$ is negative",
+				"Because angular speed decreases over a chord"
+			],
+			correctIndex: 0,
+			explanation: "A straight chord is strictly shorter than the curved circular arc between two points, reflecting $\\sin(x) < x$ for $x > 0$."
+		},
+		keywords: [
+			"4.2.1",
+			"geometric derivation",
+			"chord",
+			"small-angle approximation",
+			"tangent",
+			"limit"
+		]
+	},
+	{
+		id: "tangential-radial-acceleration",
+		chapterId: "circular-motion",
+		order: 4,
+		sectionNumber: "4.3",
+		title: "Tangential and Radial Acceleration",
+		shortDescription: "Differentiate v = R θ̇ θ̂ using the product rule to separate tangential acceleration a_θ = R α from inward radial acceleration a_r = −R ω².",
+		conceptIntro: "In general circular motion at fixed radius $R$, the speed $v = R\\dot{\\theta}$ may change while the direction $\\hat{\\theta}(t)$ continuously rotates. Applying the product rule to $\\vec{v} = R\\dot{\\theta}\\hat{\\theta}$ splits the acceleration vector into two orthogonal parts.",
+		physicalInterpretation: "One term ($R\\ddot{\\theta}\\hat{\\theta} = R\\alpha\\hat{\\theta}$) changes the particle’s speed along the circle—this is tangential acceleration $a_\\theta$. The second term ($-R\\dot{\\theta}^2\\hat{r} = -R\\omega^2\\hat{r}$) bends the velocity vector inward toward the center—this is radial (centripetal) acceleration $a_r$. Notice $a_r$ is always negative (inward along $-\\hat{r}$) whenever $\\omega \\neq 0$, even when speed is constant!",
+		mathematicalFormulation: {
+			summary: "Differentiating $\\vec{v}(t) = R\\dot{\\theta}\\hat{\\theta}$ with $d\\hat{\\theta}/dt = -\\dot{\\theta}\\hat{r}$ gives exact polar acceleration components.",
+			equations: [
+				{
+					label: "Acceleration in Polar Basis",
+					latex: "\\vec{a} = \\frac{d}{dt}(R\\dot{\\theta}\\hat{\\theta}) = R\\ddot{\\theta}\\hat{\\theta} + R\\dot{\\theta}\\frac{d\\hat{\\theta}}{dt} = -R\\dot{\\theta}^2\\hat{r} + R\\ddot{\\theta}\\hat{\\theta}",
+					context: "Product rule naturally generates both radial and tangential components."
+				},
+				{
+					label: "Radial & Tangential Components",
+					latex: "a_r = -R\\omega^2 = -\\frac{v^2}{R}, \\quad a_\\theta = R\\alpha = R\\frac{d\\omega}{dt}",
+					context: "$a_r$ points inward ($-\\hat{r}$); $a_\\theta$ points along $+\\hat{\\theta}$ (speeding up if $\\omega\\alpha > 0$)."
+				},
+				{
+					label: "Total Acceleration Magnitude",
+					latex: "|\\vec{a}| = \\sqrt{a_r^2 + a_\\theta^2} = R\\sqrt{\\omega^4 + \\alpha^2}",
+					context: "Orthogonality of $\\hat{r}$ and $\\hat{\\theta}$ lets us combine components by Pythagoras."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "Inward radial acceleration $\\vec{a}_r$ points along $-\\hat{r}$ while tangential acceleration $\\vec{a}_\\theta$ aligns with or opposes $\\hat{\\theta}$, summing to the tilted total acceleration $\\vec{a}$.",
+			diagram: {
+				kind: "circular-radial-tangential",
+				caption: "Orthogonal polar acceleration decomposition into a_r = −Rω² r̂ and a_θ = Rα θ̂."
+			}
+		},
+		workedExample: {
+			title: "Net Acceleration of a Speeding-Up Turntable Marker",
+			problem: "A point at radius $R = 0.40\\text{ m}$ on a disk has instantaneous angular speed $\\omega = 5.0\\text{ rad/s}$ and angular acceleration $\\alpha = 15\\text{ rad/s}^2$. Calculate $a_r$, $a_\\theta$, and $|\\vec{a}|$.",
+			given: [
+				"R = 0.40\\text{ m}",
+				"\\omega = 5.0\\text{ rad/s}",
+				"\\alpha = 15\\text{ rad/s}^2"
+			],
+			steps: [{
+				explanation: "Compute radial and tangential acceleration components.",
+				math: "a_r = -R\\omega^2 = -(0.40)(5.0)^2 = -10.0\\text{ m/s}^2, \\quad a_\\theta = R\\alpha = (0.40)(15) = +6.0\\text{ m/s}^2"
+			}, {
+				explanation: "Combine orthogonally to get the total acceleration magnitude.",
+				math: "|\\vec{a}| = \\sqrt{(-10.0)^2 + (6.0)^2} = \\sqrt{136} \\approx 11.7\\text{ m/s}^2"
+			}],
+			answer: "$a_r = -10.0\\text{ m/s}^2$, $a_\\theta = 6.0\\text{ m/s}^2$, and $|\\vec{a}| \\approx 11.7\\text{ m/s}^2$."
+		},
+		simulationId: "circular-accel-integral",
+		checkYourUnderstanding: {
+			prompt: "If a particle moves around a circle at constant speed ($\\alpha = 0$), which statement about $\\vec{a}$ is true?",
+			options: [
+				"$a_r = 0$ and $a_\\theta = R\\omega^2$",
+				"$a_\\theta = 0$ and $\\vec{a} = -R\\omega^2\\hat{r}$ points radially inward",
+				"Both $a_r$ and $a_\\theta$ are zero",
+				"$\\vec{a}$ points outward along $+\\hat{r}$"
+			],
+			correctIndex: 1,
+			explanation: "With constant speed, $\\alpha = d\\omega/dt = 0$ so $a_\\theta = 0$, leaving purely inward radial acceleration $a_r = -R\\omega^2$."
+		},
+		keywords: [
+			"4.3",
+			"tangential acceleration",
+			"radial acceleration",
+			"centripetal",
+			"a_r",
+			"a_theta"
+		]
+	},
+	{
+		id: "example-4-1-circular-kinematics",
+		chapterId: "circular-motion",
+		order: 5,
+		sectionNumber: "Example 4.1",
+		title: "Circular Motion Kinematics",
+		shortDescription: "Apply time-dependent angular angle θ(t) = b t² to compute speed, radial acceleration, tangential acceleration, and vector direction at a given instant.",
+		conceptIntro: "In many circular motion problems, the angle $\\theta(t)$ is specified as an explicit function of time rather than a constant angular rate. Differentiating $\\theta(t)$ once gives $\\omega(t)$, and differentiating a second time gives $\\alpha(t)$, letting you determine the complete kinematic state at any instant.",
+		physicalInterpretation: "When $\\theta(t) = b t^2$ with $b > 0$, the particle starts from rest at $t = 0$ and sweeps around the circle with linearly growing angular velocity $\\omega(t) = 2bt$ and constant angular acceleration $\\alpha = 2b$. Because $\\omega^2$ grows as $t^2$, the inward radial acceleration $|a_r| = 4Rb^2 t^2$ rapidly overtakes the constant tangential acceleration $a_\\theta = 2Rb$.",
+		mathematicalFormulation: {
+			summary: "Differentiate $\\theta(t)$ successively to extract $\\omega(t)$ and $\\alpha(t)$, then convert into polar and Cartesian vector components.",
+			equations: [{
+				label: "Angle, Angular Speed & Angular Acceleration",
+				latex: "\\theta(t) = b t^2 \\implies \\omega(t) = \\frac{d\\theta}{dt} = 2bt, \\quad \\alpha(t) = \\frac{d\\omega}{dt} = 2b",
+				context: "Quadratic angle growth corresponds to uniform angular acceleration."
+			}, {
+				label: "Velocity & Acceleration Components",
+				latex: "v_\\theta(t) = 2Rbt, \\quad a_r(t) = -4Rb^2 t^2, \\quad a_\\theta(t) = 2Rb",
+				context: "Radial acceleration grows quadratically with time while tangential acceleration stays constant."
+			}]
+		},
+		visualExplanation: {
+			description: "At early times near rest, acceleration leans nearly along $+\\hat{\\theta}$; as speed builds up, inward $a_r \\propto t^2$ dominates and pulls $\\vec{a}$ toward the center.",
+			diagram: {
+				kind: "example-circular-kinematics",
+				caption: "Example 4.1: Growth of v_θ and a_r over time for θ(t) = bt² with constant a_θ = 2Rb."
+			}
+		},
+		workedExample: {
+			title: "Example 4.1: Particle Following θ(t) = 0.50 t² on a 2.0 m Circle",
+			problem: "A particle moves along a circle of radius $R = 2.0\\text{ m}$ with angular position $\\theta(t) = b t^2$, where $b = 0.50\\text{ rad/s}^2$. At $t = 2.0\\text{ s}$, find (a) its angular position $\\theta$ and speed $v$, and (b) its radial acceleration $a_r$, tangential acceleration $a_\\theta$, and net acceleration magnitude $|\\vec{a}|$.",
+			given: [
+				"R = 2.0\\text{ m}",
+				"b = 0.50\\text{ rad/s}^2",
+				"t = 2.0\\text{ s}"
+			],
+			steps: [
+				{
+					explanation: "Evaluate $\\theta$, $\\omega = 2bt$, and $\\alpha = 2b$ at $t = 2.0\\text{ s}$.",
+					math: "\\theta(2) = 0.50(2)^2 = 2.0\\text{ rad}, \\quad \\omega(2) = 2(0.50)(2) = 2.0\\text{ rad/s}, \\quad \\alpha = 1.0\\text{ rad/s}^2"
+				},
+				{
+					explanation: "Compute speed $v = R\\omega$ and acceleration components $a_r, a_\\theta$.",
+					math: "v = (2.0)(2.0) = 4.0\\text{ m/s}, \\quad a_r = -(2.0)(2.0)^2 = -8.0\\text{ m/s}^2, \\quad a_\\theta = (2.0)(1.0) = 2.0\\text{ m/s}^2"
+				},
+				{
+					explanation: "Find total acceleration magnitude $|\\vec{a}| = \\sqrt{a_r^2 + a_\\theta^2}$.",
+					math: "|\\vec{a}| = \\sqrt{(-8.0)^2 + (2.0)^2} = \\sqrt{68} \\approx 8.25\\text{ m/s}^2"
+				}
+			],
+			answer: "$\\theta = 2.0\\text{ rad}$, $v = 4.0\\text{ m/s}$, $a_r = -8.0\\text{ m/s}^2$, $a_\\theta = 2.0\\text{ m/s}^2$, $|\\vec{a}| \\approx 8.25\\text{ m/s}^2$."
+		},
+		simulationId: "circular-accel-integral",
+		checkYourUnderstanding: {
+			prompt: "For $\\theta(t) = b t^2$ starting from rest, at what time does $|a_r|$ equal $a_\\theta$?",
+			options: [
+				"At $t = 1/\\sqrt{2b}$",
+				"At $t = 2b$",
+				"At $t = 0$",
+				"They are equal at all times"
+			],
+			correctIndex: 0,
+			explanation: "Setting $|a_r| = 4Rb^2 t^2$ equal to $a_\\theta = 2Rb$ cancels $2Rb$ and leaves $2bt^2 = 1 \\implies t = 1/\\sqrt{2b}$."
+		},
+		keywords: [
+			"Example 4.1",
+			"circular motion kinematics",
+			"theta(t)",
+			"radial acceleration",
+			"tangential acceleration"
+		]
+	},
+	{
+		id: "period-frequency-ucm",
+		chapterId: "circular-motion",
+		order: 6,
+		sectionNumber: "4.4",
+		title: "Period and Frequency for Uniform Circular Motion",
+		shortDescription: "Relate orbital period T, rotational frequency f, angular frequency ω = 2πf, linear speed v = 2πR/T, and radial acceleration a_r = −4π²f²R.",
+		conceptIntro: "Uniform circular motion (UCM) repeats identically after every complete revolution of $2\\pi$ radians. Because the motion is periodic, it is naturally parameterized by its period $T$ (seconds per revolution) and frequency $f$ (revolutions per second, or hertz).",
+		physicalInterpretation: "In one period $T$, the particle travels one circumference $2\\pi R$ at constant speed $v$, so $v = 2\\pi R / T = 2\\pi f R$. Expressing radial acceleration in terms of period or frequency reveals why high-RPM centrifuges generate huge centripetal accelerations: $|a_r| = 4\\pi^2 f^2 R$ scales with the square of the rotational frequency.",
+		mathematicalFormulation: {
+			summary: "Translate seamlessly among angular velocity $\\omega$, frequency $f$, period $T$, linear speed $v$, and radial acceleration $a_r$.",
+			equations: [{
+				label: "Period & Frequency",
+				latex: "T = \\frac{1}{f} = \\frac{2\\pi}{\\omega} = \\frac{2\\pi R}{v}, \\quad f = \\frac{\\omega}{2\\pi}",
+				context: "Period $T$ is in seconds (s); frequency $f$ is in cycles/s (Hz)."
+			}, {
+				label: "Speed & Radial Acceleration via T and f",
+				latex: "v = \\frac{2\\pi R}{T} = 2\\pi f R, \\quad a_r = -\\frac{4\\pi^2 R}{T^2} = -4\\pi^2 f^2 R",
+				context: "Halving the orbital period quadruples the inward radial acceleration."
+			}]
+		},
+		visualExplanation: {
+			description: "A full revolution spans $2\\pi$ radians and arc length $2\\pi R$ in time $T = 1/f$, with frequency markers showing cycles completed per second.",
+			diagram: {
+				kind: "ucm-period-frequency",
+				caption: "One complete cycle of radius R covers circumference 2πR in period T = 2π/ω = 1/f."
+			}
+		},
+		workedExample: {
+			title: "Centrifuge Frequency, Speed, and Radial Acceleration",
+			problem: "A laboratory rotor holds a sample at radius $R = 0.12\\text{ m}$ and spins at $3000\\text{ rev/min}$. Find the frequency $f$ in Hz, period $T$, angular speed $\\omega$, linear speed $v$, and radial acceleration magnitude $|a_r|$ in multiples of $g = 9.8\\text{ m/s}^2$.",
+			given: ["R = 0.12\\text{ m}", "\\text{Rate} = 3000\\text{ rev/min}"],
+			steps: [{
+				explanation: "Convert revolutions per minute to Hz, then find $T$ and $\\omega$.",
+				math: "f = \\frac{3000}{60} = 50\\text{ Hz}, \\quad T = \\frac{1}{50} = 0.020\\text{ s}, \\quad \\omega = 2\\pi f = 100\\pi \\approx 314.2\\text{ rad/s}"
+			}, {
+				explanation: "Compute speed $v$ and radial acceleration magnitude $|a_r| = 4\\pi^2 f^2 R$.",
+				math: "v = 2\\pi(50)(0.12) \\approx 37.7\\text{ m/s}, \\quad |a_r| = 4\\pi^2(50)^2(0.12) \\approx 11{,}844\\text{ m/s}^2 \\approx 1209\\,g"
+			}],
+			answer: "$f = 50\\text{ Hz}$, $T = 0.020\\text{ s}$, $\\omega \\approx 314.2\\text{ rad/s}$, $v \\approx 37.7\\text{ m/s}$, $|a_r| \\approx 1209\\,g$."
+		},
+		simulationId: "circular-accel-integral",
+		checkYourUnderstanding: {
+			prompt: "If a satellite orbits in uniform circular motion at the same radius $R$ with twice the frequency ($f_2 = 2 f_1$), how does its radial acceleration change?",
+			options: [
+				"It doubles",
+				"It quadruples ($4\\times$)",
+				"It halves",
+				"It stays unchanged"
+			],
+			correctIndex: 1,
+			explanation: "Since $|a_r| = 4\\pi^2 f^2 R$, doubling $f$ multiplies $|a_r|$ by $2^2 = 4$."
+		},
+		keywords: [
+			"4.4",
+			"period",
+			"frequency",
+			"uniform circular motion",
+			"T = 2pi/omega",
+			"Hz"
+		]
+	},
+	{
+		id: "geometric-radial-acceleration",
+		chapterId: "circular-motion",
+		order: 7,
+		sectionNumber: "4.4.1",
+		title: "Geometric Interpretation of Radial Acceleration",
+		shortDescription: "Construct the similar isosceles velocity triangle Δv = v₂ − v₁ to prove geometrically why |a_r| = v²/R and why Δv points radially inward.",
+		conceptIntro: "In uniform circular motion, the magnitude of velocity $v$ never changes—only its direction rotates. Comparing velocity vectors $\\vec{v}_1$ and $\\vec{v}_2$ placed tail-to-tail builds an isosceles velocity triangle geometrically similar to the position triangle from Section 4.2.1.",
+		physicalInterpretation: "Because $\\vec{v}_1 \\perp \\vec{r}_1$ and $\\vec{v}_2 \\perp \\vec{r}_2$, the angle between $\\vec{v}_1$ and $\\vec{v}_2$ equals the same swept angle $\\Delta\\theta$. As $\\Delta\\theta \\to 0$, the difference vector $\\Delta\\vec{v} = \\vec{v}_2 - \\vec{v}_1$ becomes perpendicular to $\\vec{v}$, aiming directly inward toward the circle’s center—explaining purely by geometry why centripetal acceleration points along $-\\hat{r}$.",
+		mathematicalFormulation: {
+			summary: "Equating the ratio of base-to-side in the similar position and velocity triangles immediately yields $a_c = v^2/R$.",
+			equations: [
+				{
+					label: "Similar Triangles Ratio",
+					latex: "\\frac{|\\Delta\\vec{v}|}{v} = \\frac{|\\Delta\\vec{r}|}{R} \\implies |\\Delta\\vec{v}| = \\frac{v}{R}|\\Delta\\vec{r}|",
+					context: "Both triangles are isosceles with identical vertex angle $\\Delta\\theta$."
+				},
+				{
+					label: "Velocity Chord Length",
+					latex: "|\\Delta\\vec{v}| = 2v\\sin\\left(\\frac{\\Delta\\theta}{2}\\right) \\approx v\\,\\Delta\\theta",
+					context: "For small $\\Delta\\theta$, velocity change equals speed multiplied by turned angle in radians."
+				},
+				{
+					label: "Centripetal Acceleration Limit",
+					latex: "|a_r| = \\lim_{\\Delta t \\to 0} \\frac{|\\Delta\\vec{v}|}{\\Delta t} = \\frac{v}{R}\\lim_{\\Delta t \\to 0}\\frac{|\\Delta\\vec{r}|}{\\Delta t} = \\frac{v^2}{R}",
+					context: "Directed along $-\\hat{r}$ because $\\Delta\\vec{v}$ points $90^\\circ$ inward from $\\vec{v}$ in the limit."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "Side-by-side comparison of the position triangle ($R, R, \\Delta\\vec{r}$) and the tail-to-tail velocity triangle ($v, v, \\Delta\\vec{v}$) rotated by $90^\\circ$.",
+			diagram: {
+				kind: "geom-radial-accel",
+				caption: "Similar isosceles triangles for Δr and Δv = v₂ − v₁ showing Δv aiming radially inward as Δθ → 0."
+			}
+		},
+		workedExample: {
+			title: "Velocity Change Magnitude Over a Small Arc",
+			problem: "A car travels around a circular track of radius $R = 50\\text{ m}$ at constant speed $v = 20\\text{ m/s}$. Over $\\Delta t = 0.50\\text{ s}$, it sweeps an angle $\\Delta\\theta = 0.20\\text{ rad}$. Find $|\\Delta\\vec{v}|$ using the exact velocity chord, estimate $|\\Delta\\vec{v}|/\\Delta t$, and compare with $v^2/R$.",
+			given: [
+				"R = 50\\text{ m}",
+				"v = 20\\text{ m/s}",
+				"\\Delta t = 0.50\\text{ s}",
+				"\\Delta\\theta = 0.20\\text{ rad}"
+			],
+			steps: [{
+				explanation: "Compute $|\\Delta\\vec{v}| = 2v\\sin(\\Delta\\theta/2)$ from the isosceles velocity triangle.",
+				math: "|\\Delta\\vec{v}| = 2(20)\\sin(0.10\\text{ rad}) = 40(0.09983) = 3.993\\text{ m/s}"
+			}, {
+				explanation: "Divide by $\\Delta t$ and compare to the exact centripetal acceleration $v^2/R$.",
+				math: "a_{\\text{avg}} = \\frac{3.993}{0.50} = 7.99\\text{ m/s}^2, \\quad \\frac{v^2}{R} = \\frac{20^2}{50} = 8.00\\text{ m/s}^2"
+			}],
+			answer: "$|\\Delta\\vec{v}| = 3.993\\text{ m/s}$, giving $a_{\\text{avg}} = 7.99\\text{ m/s}^2 \\approx v^2/R = 8.00\\text{ m/s}^2$."
+		},
+		simulationId: "circular-polar-vectors",
+		checkYourUnderstanding: {
+			prompt: "In the velocity triangle $\\vec{v}_1, \\vec{v}_2, \\Delta\\vec{v}$ for counterclockwise UCM, which way does $\\Delta\\vec{v}$ point as $\\Delta t \\to 0$?",
+			options: [
+				"Parallel to $\\vec{v}_1$",
+				"Opposite to $\\vec{v}_1$",
+				"Radially inward toward the center of the circle ($-\\hat{r}$)",
+				"Radially outward ($+\\hat{r}$)"
+			],
+			correctIndex: 2,
+			explanation: "At $\\Delta\\theta \\to 0$, $\\Delta\\vec{v}$ is $90^\\circ$ counterclockwise from $\\vec{v}$, which points directly inward along $-\\hat{r}$."
+		},
+		keywords: [
+			"4.4.1",
+			"geometric interpretation",
+			"radial acceleration",
+			"velocity triangle",
+			"v^2/R"
+		]
+	},
+	{
+		id: "angular-velocity-vector-rhr",
+		chapterId: "circular-motion",
+		order: 8,
+		sectionNumber: "4.5.1",
+		title: "Angular Velocity Vector & Right-Handed System",
+		shortDescription: "Represent planar rotation in 3D via the axial angular velocity vector ω⃗ along ±k̂ using the right-hand rule and v⃗ = ω⃗ × r⃗.",
+		conceptIntro: "To extend circular motion seamlessly into 3D rigid-body mechanics, we promote angular velocity from a scalar $\\omega$ to an axial vector $\\vec{\\omega}$ pointing along the axis of rotation. In a standard right-handed $(x, y, z)$ coordinate system, curling the fingers of your right hand along the direction of rotation makes your thumb point along $\\vec{\\omega}$.",
+		physicalInterpretation: "If a particle orbits counterclockwise in the $xy$-plane, $\\vec{\\omega} = +\\omega\\hat{k}$ points out of the page along $+z$; if clockwise, $\\vec{\\omega} = -\\omega\\hat{k}$ points along $-z$. Taking the cross product $\\vec{\\omega} \\times \\vec{r}$ automatically yields a vector perpendicular to both the rotation axis and $\\vec{r}$—whose magnitude is $\\omega r\\sin 90^\\circ = r\\omega$ and whose direction is exact tangential velocity $\\vec{v}$!",
+		mathematicalFormulation: {
+			summary: "Using the right-handed cyclic basis $\\hat{k} \\times \\hat{r} = \\hat{\\theta}$, the cross product $\\vec{\\omega} \\times \\vec{r}$ reproduces $\\vec{v} = r\\omega\\hat{\\theta}$ in 3D.",
+			equations: [
+				{
+					label: "Angular Velocity Vector",
+					latex: "\\vec{\\omega} = \\omega_z\\hat{k} = \\dot{\\theta}\\hat{k}",
+					context: "Positive $\\omega_z$ for counterclockwise ($+\\hat{k}$), negative for clockwise ($-\\hat{k}$) rotation."
+				},
+				{
+					label: "3D Velocity Cross Product",
+					latex: "\\vec{v} = \\vec{\\omega} \\times \\vec{r} = (\\omega\\hat{k}) \\times (R\\hat{r}) = R\\omega(\\hat{k} \\times \\hat{r}) = R\\omega\\hat{\\theta}",
+					context: "Unifies circular speed and tangent direction in a single 3D vector product."
+				},
+				{
+					label: "Time Derivative of Polar Vectors",
+					latex: "\\frac{d\\hat{r}}{dt} = \\vec{\\omega} \\times \\hat{r}, \\quad \\frac{d\\hat{\\theta}}{dt} = \\vec{\\omega} \\times \\hat{\\theta}",
+					context: "Any fixed-length rotating vector changes at rate $\\vec{\\omega} \\times \\vec{u}$."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "With $\\vec{r}$ in the $xy$-plane and $\\vec{\\omega}$ perpendicular along $\\pm z$, the right-hand rule guarantees $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ lies tangent to the orbit.",
+			diagram: {
+				kind: "angular-velocity-rhr",
+				caption: "Right-hand rule: counterclockwise rotation in the xy-plane places ω⃗ along +z and v⃗ = ω⃗ × r⃗ tangent to the circle."
+			}
+		},
+		workedExample: {
+			title: "Computing 3D Velocity via ω⃗ × r⃗",
+			problem: "A rotor spins clockwise in the $xy$-plane at $6.0\\text{ rad/s}$ so $\\vec{\\omega} = -6.0\\hat{k}\\text{ rad/s}$. Find $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ for a point located at $\\vec{r} = (0.30\\hat{i} + 0.40\\hat{j})\\text{ m}$.",
+			given: ["\\vec{\\omega} = -6.0\\hat{k}\\text{ rad/s}", "\\vec{r} = (0.30\\hat{i} + 0.40\\hat{j})\\text{ m}"],
+			steps: [{
+				explanation: "Expand the cross product using $\\hat{k} \\times \\hat{i} = \\hat{j}$ and $\\hat{k} \\times \\hat{j} = -\\hat{i}$.",
+				math: "\\vec{v} = (-6.0\\hat{k}) \\times (0.30\\hat{i} + 0.40\\hat{j}) = -1.8(\\hat{k} \\times \\hat{i}) - 2.4(\\hat{k} \\times \\hat{j})"
+			}, {
+				explanation: "Simplify and verify $\\vec{v} \\cdot \\vec{r} = 0$.",
+				math: "\\vec{v} = (2.4\\hat{i} - 1.8\\hat{j})\\text{ m/s}, \\quad |\\vec{v}| = \\sqrt{2.4^2 + (-1.8)^2} = 3.0\\text{ m/s}"
+			}],
+			answer: "$\\vec{v} = (2.4\\hat{i} - 1.8\\hat{j})\\text{ m/s}$ with speed $3.0\\text{ m/s}$."
+		},
+		simulationId: "circular-angular-3d",
+		checkYourUnderstanding: {
+			prompt: "If a turntable spins clockwise when viewed from above the $+z$ axis, which direction does $\\vec{\\omega}$ point in a right-handed $(x, y, z)$ system?",
+			options: [
+				"Along $+\\hat{k}$",
+				"Along $-\\hat{k}$",
+				"Along $+\\hat{r}$",
+				"Along $-\\hat{\\theta}$"
+			],
+			correctIndex: 1,
+			explanation: "Curling your right-hand fingers clockwise in the $xy$-plane directs your thumb downward along $-\\hat{k}$."
+		},
+		keywords: [
+			"4.5.1",
+			"angular velocity vector",
+			"right-hand rule",
+			"cross product",
+			"omega x r"
+		]
+	},
+	{
+		id: "example-4-2-angular-velocity",
+		chapterId: "circular-motion",
+		order: 9,
+		sectionNumber: "Example 4.2",
+		title: "Angular Velocity Vector & Spinning Axis",
+		shortDescription: "Analyze Earth’s rotation or a tilted spinning wheel to distinguish linear speed v = ω r sin φ from constant axial angular velocity ω⃗.",
+		conceptIntro: "Every point on a rigid rotating body shares the exact same angular velocity vector $\\vec{\\omega}$, yet points at different perpendicular distances $r_\\perp = r\\sin\\phi$ from the rotation axis move at vastly different linear speeds.",
+		physicalInterpretation: "Consider a particle on a spinning sphere or tilted shaft at angle $\\phi$ from $\\vec{\\omega}$. The cross product $|\\vec{v}| = |\\vec{\\omega} \\times \\vec{r}| = \\omega r \\sin\\phi$ cleanly projects $\\vec{r}$ onto the plane perpendicular to the axis—showing why a city on Earth’s equator ($\\phi = 90^\\circ$) moves much faster linearly than one at latitude $45^\\circ$ ($\\phi = 45^\\circ$), even though both complete one rotation in $24\\text{ h}$.",
+		mathematicalFormulation: {
+			summary: "Using $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ directly with an arbitrary angle $\\phi$ between $\\vec{\\omega}$ and $\\vec{r}$ determines both direction and perpendicular radius $r_\\perp$.",
+			equations: [{
+				label: "Speed at Angle φ from Axis",
+				latex: "|\\vec{v}| = |\\vec{\\omega} \\times \\vec{r}| = \\omega (r\\sin\\phi) = \\omega r_\\perp",
+				context: "$r_\\perp = r\\sin\\phi$ is the perpendicular distance from the rotation axis."
+			}, {
+				label: "Earth’s Sidereal Angular Speed",
+				latex: "\\omega_{\\text{Earth}} = \\frac{2\\pi\\text{ rad}}{86{,}164\\text{ s}} \\approx 7.29 \\times 10^{-5}\\text{ rad/s}",
+				context: "Points along Earth’s south-to-north rotational axis ($+z$)."
+			}]
+		},
+		visualExplanation: {
+			description: "When $\\vec{r}$ makes angle $\\phi$ with $\\vec{\\omega}$, the particle traces a horizontal circle of radius $r_\\perp = r\\sin\\phi$ around the axis.",
+			diagram: {
+				kind: "example-angular-velocity",
+				caption: "Example 4.2: Linear speed depends on perpendicular axis distance r⊥ = r sin φ while ω⃗ stays identical everywhere."
+			}
+		},
+		workedExample: {
+			title: "Example 4.2: Linear Speed at Equator vs. 60° Latitude",
+			problem: "Treat Earth as a sphere of radius $R_E = 6.37 \\times 10^6\\text{ m}$ rotating about its polar axis once every $24.0\\text{ h}$ ($86{,}400\\text{ s}$). Find $\\omega$ and compare the linear speed of a point at the equator ($\\phi = 90^\\circ$) and at $60^\\circ\\text{ N}$ latitude ($\\phi = 30^\\circ$ from the axis).",
+			given: [
+				"R_E = 6.37 \\times 10^6\\text{ m}",
+				"T = 86{,}400\\text{ s}",
+				"\\phi_{\\text{eq}} = 90^\\circ",
+				"\\phi_{60} = 30^\\circ"
+			],
+			steps: [{
+				explanation: "Compute angular speed $\\omega = 2\\pi / T$.",
+				math: "\\omega = \\frac{2\\pi}{86{,}400\\text{ s}} = 7.27 \\times 10^{-5}\\text{ rad/s}"
+			}, {
+				explanation: "Evaluate $v = \\omega R_E \\sin\\phi$ at both locations.",
+				math: "v_{\\text{eq}} = (7.27\\times 10^{-5})(6.37\\times 10^6)\\sin 90^\\circ \\approx 463\\text{ m/s}, \\quad v_{60^\\circ} = 463\\sin 30^\\circ \\approx 232\\text{ m/s}"
+			}],
+			answer: "$\\omega = 7.27 \\times 10^{-5}\\text{ rad/s}$; $v_{\\text{eq}} \\approx 463\\text{ m/s}$ and $v_{60^\\circ} \\approx 232\\text{ m/s}$."
+		},
+		simulationId: "circular-angular-3d",
+		checkYourUnderstanding: {
+			prompt: "If a point sits directly on the axis of rotation ($phi = 0^circ$), what is its linear velocity $\vec{v} = \vec{omega} 	imes \vec{r}$?",
+			options: [
+				"Maximum speed $\\omega r$",
+				"Zero ($\\vec{v} = \\vec{0}$)",
+				"Equal to $\\vec{\\omega}$",
+				"Opposite to $\\vec{\\omega}$"
+			],
+			correctIndex: 1,
+			explanation: "Parallel vectors have zero cross product ($\\sin 0^\\circ = 0$), so points on the rotation axis have zero linear speed."
+		},
+		keywords: [
+			"Example 4.2",
+			"angular velocity",
+			"axis of rotation",
+			"latitude",
+			"r sin phi"
+		]
+	},
+	{
+		id: "angular-acceleration-vector",
+		chapterId: "circular-motion",
+		order: 10,
+		sectionNumber: "4.5.2",
+		title: "Angular Acceleration Vector",
+		shortDescription: "Define α⃗ = dω⃗/dt and differentiate v⃗ = ω⃗ × r⃗ in 3D to recover tangential acceleration α⃗ × r⃗ and centripetal acceleration ω⃗ × (ω⃗ × r⃗).",
+		conceptIntro: "When rotation speeds up, slows down, or changes axis orientation, the angular velocity vector $\\vec{\\omega}(t)$ changes in time. Its derivative is the angular acceleration vector $\\vec{\\alpha} = d\\vec{\\omega}/dt$.",
+		physicalInterpretation: "For rotation around a fixed $z$-axis, $\\vec{\\alpha} = \\alpha_z\\hat{k}$ is parallel to $\\vec{\\omega}$ when spinning up and antiparallel to $\\vec{\\omega}$ when braking. Differentiating $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ produces two distinct vector terms: $\\vec{\\alpha} \\times \\vec{r}$ (tangential acceleration) plus $\\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$ (centripetal acceleration directed radially inward).",
+		mathematicalFormulation: {
+			summary: "Applying the product rule to $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ yields the full 3D circular acceleration formula.",
+			equations: [{
+				label: "Angular Acceleration Definition",
+				latex: "\\vec{\\alpha} = \\frac{d\\vec{\\omega}}{dt} = \\frac{d^2\\theta}{dt^2}\\hat{k} \\quad (\\text{fixed axis})",
+				context: "Measures how fast rotational speed changes (rad/s²) and whether rotation speeds up or slows down."
+			}, {
+				label: "3D Acceleration Vector Formula",
+				latex: "\\vec{a} = \\frac{d}{dt}(\\vec{\\omega} \\times \\vec{r}) = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})",
+				context: "First term is tangential acceleration $a_\\theta\\hat{\\theta}$; second term is radial centripetal acceleration $-R\\omega^2\\hat{r}$."
+			}]
+		},
+		visualExplanation: {
+			description: "In 3D, $\\vec{\\alpha}$ aligns along $+z$ (speeding up) or $-z$ (slowing down); crossing $\\vec{\\alpha}$ with $\\vec{r}$ creates $\\vec{a}_t$ while $\\vec{\\omega} \\times \\vec{v}$ points radially inward.",
+			diagram: {
+				kind: "angular-accel-vector",
+				caption: "3D decomposition: α⃗ × r⃗ produces tangential acceleration and ω⃗ × (ω⃗ × r⃗) points inward."
+			}
+		},
+		workedExample: {
+			title: "Braking Flywheel Vector Components",
+			problem: "A flywheel spins counterclockwise at $\\vec{\\omega} = +4.0\\hat{k}\\text{ rad/s}$ and brakes with $\\vec{\\alpha} = -2.0\\hat{k}\\text{ rad/s}^2$. For a rim bolt at $\\vec{r} = 0.50\\hat{i}\\text{ m}$, compute $\\vec{a}_{\\text{tan}} = \\vec{\\alpha} \\times \\vec{r}$ and $\\vec{a}_r = \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$.",
+			given: [
+				"\\vec{\\omega} = 4.0\\hat{k}\\text{ rad/s}",
+				"\\vec{\\alpha} = -2.0\\hat{k}\\text{ rad/s}^2",
+				"\\vec{r} = 0.50\\hat{i}\\text{ m}"
+			],
+			steps: [{
+				explanation: "Compute tangential acceleration $\\vec{\\alpha} \\times \\vec{r}$ and velocity $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$.",
+				math: "\\vec{a}_{\\text{tan}} = (-2.0\\hat{k}) \\times (0.50\\hat{i}) = -1.0\\hat{j}\\text{ m/s}^2, \\quad \\vec{v} = (4.0\\hat{k}) \\times (0.50\\hat{i}) = +2.0\\hat{j}\\text{ m/s}"
+			}, {
+				explanation: "Compute centripetal acceleration $\\vec{\\omega} \\times \\vec{v}$ and sum to $\\vec{a}$.",
+				math: "\\vec{a}_r = (4.0\\hat{k}) \\times (2.0\\hat{j}) = -8.0\\hat{i}\\text{ m/s}^2, \\quad \\vec{a} = (-8.0\\hat{i} - 1.0\\hat{j})\\text{ m/s}^2"
+			}],
+			answer: "$\\vec{a}_{\\text{tan}} = -1.0\\hat{j}\\text{ m/s}^2$ (opposing $\\vec{v}$), $\\vec{a}_r = -8.0\\hat{i}\\text{ m/s}^2$, $\\vec{a} = (-8.0\\hat{i} - 1.0\\hat{j})\\text{ m/s}^2$."
+		},
+		simulationId: "circular-angular-3d",
+		checkYourUnderstanding: {
+			prompt: "When a wheel spins counterclockwise ($\\vec{\\omega} = +\\omega\\hat{k}$) and is slowing down, which direction does $\\vec{\\alpha}$ point?",
+			options: [
+				"$+\\hat{k}$",
+				"$-\\hat{k}$",
+				"$+\\hat{\\theta}$",
+				"$-\\hat{r}$"
+			],
+			correctIndex: 1,
+			explanation: "Slowing down means $\\omega_z > 0$ is decreasing, so $d\\omega_z/dt < 0$ and $\\vec{\\alpha}$ points opposite to $\\vec{\\omega}$ along $-\\hat{k}$."
+		},
+		keywords: [
+			"4.5.2",
+			"angular acceleration",
+			"alpha",
+			"omega x (omega x r)",
+			"3D vector"
+		]
+	},
+	{
+		id: "example-4-3-integration-circular",
+		chapterId: "circular-motion",
+		order: 11,
+		sectionNumber: "Example 4.3",
+		title: "Integration and Circular Motion Kinematics",
+		shortDescription: "Integrate time-varying angular acceleration α(t) to recover ω(t) and angular displacement θ(t), mirroring 1D calculus kinematics in angular variables.",
+		conceptIntro: "Just as integrating $a(t)$ and $v(t)$ in Chapter 2 yielded velocity and position in 1D motion, integrating angular acceleration $\\alpha(t)$ gives $\\omega(t)$, and integrating $\\omega(t)$ gives the swept angle $\\theta(t)$.",
+		physicalInterpretation: "When angular acceleration is non-uniform—such as a motor ramping down torque linearly via $\\alpha(t) = \\alpha_0 + \\gamma t$—constant-acceleration formulas no longer apply. Definite integrals of $\\alpha(t)$ track the exact area accumulated into $\\Delta\\omega$, and integrals of $\\omega(t)$ track the total radians $\\Delta\\theta$ turned.",
+		mathematicalFormulation: {
+			summary: "Apply the Fundamental Theorem of Calculus twice in angular coordinates with initial conditions $\\omega(t_0) = \\omega_0$ and $\\theta(t_0) = \\theta_0$.",
+			equations: [
+				{
+					label: "Angular Velocity from Definite Integral",
+					latex: "\\omega(t) = \\omega_0 + \\int_{0}^{t} \\alpha(t')\\,dt'",
+					context: "Area under the $\\alpha$–$t$ curve yields the net change in angular velocity."
+				},
+				{
+					label: "Angular Position from Definite Integral",
+					latex: "\\theta(t) = \\theta_0 + \\int_{0}^{t} \\omega(t')\\,dt'",
+					context: "Area under the $\\omega$–$t$ curve gives net angular displacement in radians."
+				},
+				{
+					label: "Linear-Ramp Acceleration Solution",
+					latex: "\\alpha(t) = \\alpha_0 + \\gamma t \\implies \\omega(t) = \\omega_0 + \\alpha_0 t + \\tfrac{1}{2}\\gamma t^2, \\quad \\theta(t) = \\theta_0 + \\omega_0 t + \\tfrac{1}{2}\\alpha_0 t^2 + \\tfrac{1}{6}\\gamma t^3",
+					context: "Exact polynomial trajectory for linearly varying angular acceleration."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "Shaded area under $\\alpha(t)$ accumulates $\\Delta\\omega$, while shaded area under $\\omega(t)$ accumulates swept angle $\\Delta\\theta$ on the rotating wheel.",
+			diagram: {
+				kind: "example-angular-integration",
+				caption: "Example 4.3: Integrating α(t) → ω(t) → θ(t) connects angular graph areas to circular motion kinematics."
+			}
+		},
+		workedExample: {
+			title: "Example 4.3: Integrating α(t) = 3.0 − 1.5 t rad/s²",
+			problem: "A flywheel starts from rest ($\\theta_0 = 0, \\omega_0 = 0$) at $t = 0$ with angular acceleration $\\alpha(t) = (3.0 - 1.5t)\\text{ rad/s}^2$. Find (a) $\\omega(t)$ and $\\theta(t)$, and (b) the radial and tangential accelerations of a point at $R = 0.40\\text{ m}$ when $t = 2.0\\text{ s}$.",
+			given: [
+				"\\theta_0 = 0",
+				"\\omega_0 = 0",
+				"\\alpha(t) = 3.0 - 1.5t",
+				"R = 0.40\\text{ m}",
+				"t = 2.0\\text{ s}"
+			],
+			steps: [
+				{
+					explanation: "Integrate $\\alpha(t)$ from $0$ to $t$ to find $\\omega(t)$.",
+					math: "\\omega(t) = \\int_0^t (3.0 - 1.5t')\\,dt' = 3.0t - 0.75t^2 \\implies \\omega(2.0) = 6.0 - 3.0 = 3.0\\text{ rad/s}"
+				},
+				{
+					explanation: "Integrate $\\omega(t)$ from $0$ to $t$ to find $\\theta(t)$.",
+					math: "\\theta(t) = \\int_0^t (3.0t' - 0.75t'^2)\\,dt' = 1.5t^2 - 0.25t^3 \\implies \\theta(2.0) = 6.0 - 2.0 = 4.0\\text{ rad}"
+				},
+				{
+					explanation: "Evaluate $\\alpha(2.0) = 0$ and compute $a_r$ and $a_\\theta$ at $R = 0.40\\text{ m}$.",
+					math: "a_\\theta = R\\alpha(2.0) = 0\\text{ m/s}^2, \\quad a_r = -R\\omega(2.0)^2 = -(0.40)(3.0)^2 = -3.6\\text{ m/s}^2"
+				}
+			],
+			answer: "$\\omega(2) = 3.0\\text{ rad/s}$, $\\theta(2) = 4.0\\text{ rad}$, $a_\\theta = 0$, $a_r = -3.6\\text{ m/s}^2$."
+		},
+		simulationId: "circular-accel-integral",
+		checkYourUnderstanding: {
+			prompt: "What does the definite integral $\\int_{t_1}^{t_2} \\omega(t)\\,dt$ represent?",
+			options: [
+				"Net angular velocity change $\\Delta\\omega$",
+				"Total tangential acceleration",
+				"Net angular displacement $\\Delta\\theta = \\theta(t_2) - \\theta(t_1)$ in radians",
+				"Instantaneous centripetal force"
+			],
+			correctIndex: 2,
+			explanation: "Since $\\omega = d\\theta/dt$, integrating $\\omega(t)$ over $[t_1, t_2]$ returns the net angle swept, $\\Delta\\theta$."
+		},
+		keywords: [
+			"Example 4.3",
+			"integration",
+			"angular kinematics",
+			"alpha(t)",
+			"omega(t)",
+			"theta(t)"
+		]
+	},
+	{
+		id: "noncircular-central-coriolis",
+		chapterId: "circular-motion",
+		order: 12,
+		sectionNumber: "4.6",
+		title: "Non-Circular Central Planar Motion & Coriolis Term",
+		shortDescription: "Allow radius r(t) to vary in time and differentiate r⃗ = r r̂ twice to obtain polar velocity and acceleration—revealing the Coriolis term 2 ṙ θ̇ θ̂.",
+		conceptIntro: "What happens when a particle moves along a curved planar path whose radius $r(t)$ is no longer constant—like a planet on an ellipse, a bead sliding outward along a rotating rod, or an object spiraling away from a center? Now both $r(t)$ and $\\hat{r}(t)$ vary with time.",
+		physicalInterpretation: "Differentiating $\\vec{r} = r\\hat{r}$ gives velocity $\\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}$. Differentiating once more produces four terms: $\\ddot{r}\\hat{r}$ (radial curvature), $-r\\dot{\\theta}^2\\hat{r}$ (centripetal), $r\\ddot{\\theta}\\hat{\\theta}$ (Euler angular acceleration), and the remarkable **Coriolis term** $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$. Half of $2\\dot{r}\\dot{\\theta}$ comes from changing the tangential speed $r\\dot{\\theta}$ as $r$ grows ($\\dot{r}\\dot{\\theta}$), and the other half comes from rotating the outward radial velocity $\\dot{r}\\hat{r}$ into the $\\hat{\\theta}$ direction!",
+		mathematicalFormulation: {
+			summary: "Full polar kinematics in a plane follows directly from applying the product rule twice to $\\vec{r}(t) = r(t)\\hat{r}(\\theta(t))$.",
+			equations: [
+				{
+					label: "General Polar Velocity",
+					latex: "\\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}",
+					context: "Combines radial expansion/contraction speed $\\dot{r}$ with transverse speed $r\\dot{\\theta}$."
+				},
+				{
+					label: "General Polar Acceleration",
+					latex: "\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{\\theta}",
+					context: "Radial acceleration has radial second derivative minus centripetal; transverse acceleration combines Euler + Coriolis."
+				},
+				{
+					label: "Coriolis Acceleration Term",
+					latex: "a_{\\text{Coriolis},\\theta} = 2\\dot{r}\\dot{\\theta}",
+					context: "Nonzero whenever a particle simultaneously moves radially ($\\dot{r} \\neq 0$) and rotates ($\\dot{\\theta} \\neq 0$)."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "A particle moving outward ($\\dot{r} > 0$) on a rotating path experiences both inward centripetal acceleration $-r\\dot{\\theta}^2\\hat{r}$ and transverse Coriolis acceleration $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$.",
+			diagram: {
+				kind: "polar-noncircular-coriolis",
+				caption: "Polar velocity and acceleration components on a non-circular path highlighting the Coriolis term 2 ṙ θ̇ θ̂."
+			}
+		},
+		workedExample: {
+			title: "Sliding Collar on a Rotating Rod",
+			problem: "A collar slides outward along a spinning arm at constant radial speed $\\dot{r} = 1.5\\text{ m/s}$ ($\\ddot{r} = 0$) while the arm rotates at constant $\\dot{\\theta} = 4.0\\text{ rad/s}$ ($\\ddot{\\theta} = 0$). At $r = 0.60\\text{ m}$, find the radial and transverse components of velocity and acceleration.",
+			given: [
+				"r = 0.60\\text{ m}",
+				"\\dot{r} = 1.5\\text{ m/s}",
+				"\\ddot{r} = 0",
+				"\\dot{\\theta} = 4.0\\text{ rad/s}",
+				"\\ddot{\\theta} = 0"
+			],
+			steps: [{
+				explanation: "Compute polar velocity components $v_r = \\dot{r}$ and $v_\\theta = r\\dot{\\theta}$.",
+				math: "v_r = 1.5\\text{ m/s}, \\quad v_\\theta = (0.60)(4.0) = 2.4\\text{ m/s} \\implies |\\vec{v}| = \\sqrt{1.5^2 + 2.4^2} \\approx 2.83\\text{ m/s}"
+			}, {
+				explanation: "Compute radial $a_r = \\ddot{r} - r\\dot{\\theta}^2$ and transverse $a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}$.",
+				math: "a_r = 0 - (0.60)(4.0)^2 = -9.6\\text{ m/s}^2, \\quad a_\\theta = 0 + 2(1.5)(4.0) = +12.0\\text{ m/s}^2"
+			}],
+			answer: "$\\vec{v} = 1.5\\hat{r} + 2.4\\hat{\\theta}\\text{ m/s}$, $\\vec{a} = -9.6\\hat{r} + 12.0\\hat{\\theta}\\text{ m/s}^2$ (entirely due to centripetal and Coriolis terms!)."
+		},
+		simulationId: "circular-central-coriolis",
+		checkYourUnderstanding: {
+			prompt: "For a particle moving at constant angular rate ($\\ddot{\\theta} = 0$) with $\\dot{r} > 0$ and $\\dot{\\theta} > 0$, what causes the transverse acceleration $a_\\theta = 2\\dot{r}\\dot{\\theta}$?",
+			options: [
+				"Only radial acceleration $\\ddot{r}$",
+				"Both the increase in $r\\dot{\\theta}$ and the rotation of $\\dot{r}\\hat{r}$ (Coriolis term)",
+				"Gravitational attraction alone",
+				"Centripetal acceleration $-r\\dot{\\theta}^2$"
+			],
+			correctIndex: 1,
+			explanation: "Even with $\\ddot{\\theta} = 0$, growing $r$ increases $v_\\theta = r\\dot{\\theta}$ while rotating $\\hat{r}$ tilts $\\dot{r}\\hat{r}$ toward $\\hat{\\theta}$, doubling the effect to $2\\dot{r}\\dot{\\theta}$."
+		},
+		keywords: [
+			"4.6",
+			"non-circular",
+			"central planar motion",
+			"coriolis term",
+			"2 rdot thetadot",
+			"polar acceleration"
+		]
+	},
+	{
+		id: "example-4-4-spiral-motion",
+		chapterId: "circular-motion",
+		order: 13,
+		sectionNumber: "Example 4.4",
+		title: "Spiral Motion",
+		shortDescription: "Analyze an outward spiral r(t) = r₀ e^{kt} or linear Archimedes spiral r(t) = r₀ + v_r t with constant ω, evaluating all radial and Coriolis terms.",
+		conceptIntro: "Spiral motion combines steady rotation $\\theta(t) = \\omega t$ with systematic radial growth $r(t)$—making it the canonical concrete illustration of non-circular polar kinematics from Section 4.6.",
+		physicalInterpretation: "In an exponential spiral $r(t) = r_0 e^{kt}$ with constant $\\omega = \\dot{\\theta}$, all radial derivatives scale cleanly with $r(t)$: $\\dot{r} = k r$ and $\\ddot{r} = k^2 r$. That lets us see immediately how the net radial acceleration $(k^2 - \\omega^2)r$ reflects a tug-of-war between outward radial growth ($k^2 r$) and inward centripetal turning ($-\\omega^2 r$), while the transverse acceleration is purely the Coriolis term $2k\\omega r\\hat{\\theta}$.",
+		mathematicalFormulation: {
+			summary: "Substitute $r(t)$ and $\\theta(t) = \\omega t$ into the polar velocity and acceleration formulas.",
+			equations: [
+				{
+					label: "Exponential Spiral Velocity",
+					latex: "r(t) = r_0 e^{kt}, \\; \\theta = \\omega t \\implies \\vec{v}(t) = r(t)\\left(k\\hat{r} + \\omega\\hat{\\theta}\\right)",
+					context: "Velocity maintains a constant angle $\\arctan(\\omega/k)$ relative to $\\hat{r}$ (logarithmic spiral)."
+				},
+				{
+					label: "Exponential Spiral Acceleration",
+					latex: "\\vec{a}(t) = r(t)\\left[(k^2 - \\omega^2)\\hat{r} + 2k\\omega\\hat{\\theta}\\right]",
+					context: "Note $a_r$ can be outward if $k > \\omega$ or inward if $\\omega > k$, while $a_\\theta = 2k\\omega r$ is pure Coriolis."
+				},
+				{
+					label: "Linear (Archimedes) Spiral",
+					latex: "r(t) = r_0 + v_r t \\implies \\vec{a}(t) = -r(t)\\omega^2\\hat{r} + 2v_r\\omega\\hat{\\theta}",
+					context: "Since $\\ddot{r} = 0$ and $\\ddot{\\theta} = 0$, only centripetal and Coriolis terms remain."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "Along an outward spiral, the path cuts successive circles obliquely while $\\vec{v}$ tilts outward from $\\hat{\\theta}$ and the Coriolis term $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$ pushes transversely.",
+			diagram: {
+				kind: "example-spiral-motion",
+				caption: "Example 4.4: Spiral trajectory showing tilted velocity v = ṙ r̂ + rω θ̂ and Coriolis acceleration 2ṙω θ̂."
+			}
+		},
+		workedExample: {
+			title: "Example 4.4: Particle on an Exponential Spiral r(t) = 0.50 e^{0.40 t}",
+			problem: "A particle follows the spiral $r(t) = r_0 e^{kt}$ and $\\theta(t) = \\omega t$, with $r_0 = 0.50\\text{ m}$, $k = 0.40\\text{ s}^{-1}$, and $\\omega = 2.0\\text{ rad/s}$. At $t = 1.0\\text{ s}$ ($e^{0.40} \\approx 1.492$), compute $r$, $v_r$, $v_\\theta$, $a_r$, and the Coriolis acceleration $a_\\theta$.",
+			given: [
+				"r_0 = 0.50\\text{ m}",
+				"k = 0.40\\text{ s}^{-1}",
+				"\\omega = 2.0\\text{ rad/s}",
+				"t = 1.0\\text{ s}"
+			],
+			steps: [{
+				explanation: "Evaluate radius $r(1.0)$ and velocity components $v_r = kr$ and $v_\\theta = r\\omega$.",
+				math: "r = 0.50(1.492) = 0.746\\text{ m}, \\quad v_r = 0.40(0.746) = 0.298\\text{ m/s}, \\quad v_\\theta = 2.0(0.746) = 1.492\\text{ m/s}"
+			}, {
+				explanation: "Compute radial acceleration $(k^2 - \\omega^2)r$ and Coriolis acceleration $2k\\omega r$.",
+				math: "a_r = (0.40^2 - 2.0^2)(0.746) = (-3.84)(0.746) = -2.86\\text{ m/s}^2, \\quad a_\\theta = 2(0.40)(2.0)(0.746) = +1.19\\text{ m/s}^2"
+			}],
+			answer: "At $t = 1.0\\text{ s}$, $r = 0.746\\text{ m}$, $\\vec{v} = 0.298\\hat{r} + 1.492\\hat{\\theta}\\text{ m/s}$, and $\\vec{a} = -2.86\\hat{r} + 1.19\\hat{\\theta}\\text{ m/s}^2$."
+		},
+		simulationId: "circular-central-coriolis",
+		checkYourUnderstanding: {
+			prompt: "For an Archimedes spiral $r(t) = r_0 + v_r t$ with constant $\\dot{\\theta} = \\omega > 0$ and outward speed $v_r > 0$, what is the transverse acceleration $a_\\theta$?",
+			options: [
+				"Zero, because $\\omega$ is constant",
+				"$2 v_r \\omega$ (constant Coriolis acceleration)",
+				"$-r\\omega^2$",
+				"$v_r \\omega^2 t$"
+			],
+			correctIndex: 1,
+			explanation: "Even though $\\ddot{\\theta} = 0$, the Coriolis term $2\\dot{r}\\dot{\\theta} = 2v_r\\omega$ stays nonzero and constant."
+		},
+		keywords: [
+			"Example 4.4",
+			"spiral motion",
+			"exponential spiral",
+			"Archimedes spiral",
+			"coriolis"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/circularMotion/exercises.ts
+var CIRCULAR_MOTION_EXERCISES = [
+	{
+		id: "cm-q1",
+		chapterId: "circular-motion",
+		topicId: "central-motion-intro",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "In central motion under an attractive $1/r^2$ force ($F_r = m a_r < 0$), which eccentricity $e$ corresponds to an open hyperbolic trajectory such as Rutherford scattering?",
+		options: [
+			"$e = 0$",
+			"$e = 0.45$",
+			"$e = 1.0$",
+			"$e > 1$"
+		],
+		correctOptionIndex: 3,
+		explanation: "Conic orbits are circular for $e = 0$, elliptical for $0 < e < 1$, parabolic for $e = 1$, and open hyperbolic scattering trajectories for $e > 1$."
+	},
+	{
+		id: "cm-q2",
+		chapterId: "circular-motion",
+		topicId: "polar-velocity-angular",
+		difficulty: "Easy",
+		type: "multiple-choice",
+		prompt: "A particle moves counterclockwise on a circle with angular speed $\\dot{\\theta} = 3.0\\text{ rad/s}$. Which expression equals $d\\hat{r}/dt$?",
+		options: [
+			"$3.0\\hat{r}\\text{ s}^{-1}$",
+			"$3.0\\hat{\\theta}\\text{ s}^{-1}$",
+			"$-3.0\\hat{r}\\text{ s}^{-1}$",
+			"$-3.0\\hat{\\theta}\\text{ s}^{-1}$"
+		],
+		correctOptionIndex: 1,
+		explanation: "Differentiating $\\hat{r} = \\cos\\theta\\,\\hat{i} + \\sin\\theta\\,\\hat{j}$ with respect to time gives $d\\hat{r}/dt = \\dot{\\theta}\\hat{\\theta} = 3.0\\hat{\\theta}\\text{ s}^{-1}$."
+	},
+	{
+		id: "cm-q3",
+		chapterId: "circular-motion",
+		topicId: "polar-velocity-angular",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the polar basis diagram at $\\theta = 60^\\circ$ for $R = 2.0\\text{ m}$ and $\\omega = 3.0\\text{ rad/s}$, what is the $x$-component $v_x$ of the velocity vector $\\vec{v} = R\\omega\\hat{\\theta}$?",
+		diagram: {
+			kind: "circ-polar-basis",
+			title: "Polar unit vectors at theta = 60 deg"
+		},
+		options: [
+			"$-5.20\\text{ m/s}$",
+			"$+5.20\\text{ m/s}$",
+			"$+3.00\\text{ m/s}$",
+			"$-3.00\\text{ m/s}$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Because $\\hat{\\theta} = -\\sin\\theta\\,\\hat{i} + \\cos\\theta\\,\\hat{j}$, we get $v_x = -R\\omega\\sin 60^\\circ = -6.0(0.866) = -5.20\\text{ m/s}$."
+	},
+	{
+		id: "cm-q4",
+		chapterId: "circular-motion",
+		topicId: "geometric-velocity-derivation",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: Using the small-angle approximation $\\sin(\\Delta\\theta/2) \\approx \\Delta\\theta/2$, the chord displacement $|\\Delta\\vec{r}| = 2R\\sin(\\Delta\\theta/2)$ approaches $R\\Delta\\theta$, giving $\\lim_{\\Delta t \\to 0} |\\Delta\\vec{r}|/\\Delta t = R\\omega$.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True. For $\\Delta\\theta \\ll 1\\text{ rad}$, $\\sin(\\Delta\\theta/2) \\approx \\Delta\\theta/2$, so $|\\Delta\\vec{r}|/\\Delta t \\to R\\,\\Delta\\theta/\\Delta t = R\\omega$ tangent to the circle."
+	},
+	{
+		id: "cm-q5",
+		chapterId: "circular-motion",
+		topicId: "tangential-radial-acceleration",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A point at radius $R = 0.50\\text{ m}$ has angular speed $\\omega = 4.0\\text{ rad/s}$ and angular acceleration $\\alpha = 12\\text{ rad/s}^2$. Calculate the magnitude of its net acceleration $|\\vec{a}| = \\sqrt{a_r^2 + a_\\theta^2}$.",
+		numericAnswer: 10,
+		numericTolerance: .1,
+		unit: "m/s²",
+		explanation: "$a_r = -R\\omega^2 = -0.50(16) = -8.0\\text{ m/s}^2$ and $a_\\theta = R\\alpha = 0.50(12) = 6.0\\text{ m/s}^2$, so $|\\vec{a}| = \\sqrt{(-8.0)^2 + 6.0^2} = 10.0\\text{ m/s}^2$."
+	},
+	{
+		id: "cm-q6",
+		chapterId: "circular-motion",
+		topicId: "period-frequency-ucm",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A rotor of radius $R = 0.25\\text{ m}$ completes $4.0$ revolutions per second ($f = 4.0\\text{ Hz}$). What is its linear speed $v = 2\\pi f R$? (Round to two decimal places.)",
+		numericAnswer: 6.28,
+		numericTolerance: .05,
+		unit: "m/s",
+		explanation: "$v = 2\\pi f R = 2\\pi(4.0)(0.25) = 2\\pi \\approx 6.28\\text{ m/s}$."
+	},
+	{
+		id: "cm-q7",
+		chapterId: "circular-motion",
+		topicId: "geometric-radial-acceleration",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the tail-to-tail velocity triangle shown for uniform circular motion ($v = 10\\text{ m/s}$, $\\Delta\\theta = 0.20\\text{ rad}$ over $\\Delta t = 0.10\\text{ s}$), what is the approximate radial acceleration magnitude $v\\Delta\\theta/\\Delta t$?",
+		diagram: {
+			kind: "circ-vel-triangle",
+			title: "Similar isosceles velocity triangle for radial acceleration"
+		},
+		options: [
+			"$2.0\\text{ m/s}^2$",
+			"$10\\text{ m/s}^2$",
+			"$20\\text{ m/s}^2$",
+			"$100\\text{ m/s}^2$"
+		],
+		correctOptionIndex: 2,
+		explanation: "From $|\\Delta\\vec{v}| \\approx v\\Delta\\theta = 10(0.20) = 2.0\\text{ m/s}$, dividing by $\\Delta t = 0.10\\text{ s}$ gives $|a_r| \\approx 2.0/0.10 = 20\\text{ m/s}^2$ directed radially inward."
+	},
+	{
+		id: "cm-q8",
+		chapterId: "circular-motion",
+		topicId: "angular-velocity-vector-rhr",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "A wheel rotates in the $xy$-plane with $\\vec{\\omega} = 5.0\\hat{k}\\text{ rad/s}$. If a rim marker is instantaneously at $\\vec{r} = -0.40\\hat{j}\\text{ m}$, what is $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$?",
+		options: [
+			"$+2.0\\hat{i}\\text{ m/s}$",
+			"$-2.0\\hat{i}\\text{ m/s}$",
+			"$+2.0\\hat{j}\\text{ m/s}$",
+			"$-2.0\\hat{k}\\text{ m/s}$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Since $\\hat{k} \\times (-\\hat{j}) = +\\hat{i}$, $\\vec{v} = (5.0\\hat{k}) \\times (-0.40\\hat{j}) = +2.0\\hat{i}\\text{ m/s}$."
+	},
+	{
+		id: "cm-q9",
+		chapterId: "circular-motion",
+		topicId: "angular-acceleration-vector",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "In 3D vector form $\\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$, what does the second term $\\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$ represent for planar rotation about the origin?",
+		options: [
+			"The tangential speed-changing acceleration",
+			"The Coriolis acceleration on a spiral",
+			"The inward radial (centripetal) acceleration $-R\\omega^2\\hat{r}$",
+			"A force perpendicular to the $xy$-plane"
+		],
+		correctOptionIndex: 2,
+		explanation: "$\\vec{\\omega} \\times \\vec{r} = \\vec{v}$ is along $\\hat{\\theta}$, and crossing again with $\\vec{\\omega} = \\omega\\hat{k}$ yields $\\omega v(\\hat{k} \\times \\hat{\\theta}) = -R\\omega^2\\hat{r}$."
+	},
+	{
+		id: "cm-q10",
+		chapterId: "circular-motion",
+		topicId: "example-4-3-integration-circular",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A disk starts from rest ($\\omega_0 = 0$) at $t = 0$ with time-varying angular acceleration $\\alpha(t) = 6.0 t\\text{ rad/s}^2$. How many radians $\\theta(2.0)$ has it turned by $t = 2.0\\text{ s}$?",
+		numericAnswer: 8,
+		numericTolerance: .05,
+		unit: "rad",
+		explanation: "Integrating once gives $\\omega(t) = \\int_0^t 6.0t'\\,dt' = 3.0 t^2$. Integrating again gives $\\theta(t) = \\int_0^t 3.0 t'^2\\,dt' = t^3$, so $\\theta(2.0) = 2.0^3 = 8.0\\text{ rad}$."
+	},
+	{
+		id: "cm-q11",
+		chapterId: "circular-motion",
+		topicId: "noncircular-central-coriolis",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "In general planar polar acceleration $\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{\\theta}$, which expression is the Coriolis term?",
+		options: [
+			"$-r\\dot{\\theta}^2\\hat{r}$",
+			"$r\\ddot{\\theta}\\hat{\\theta}$",
+			"$2\\dot{r}\\dot{\\theta}\\hat{\\theta}$",
+			"$\\ddot{r}\\hat{r}$"
+		],
+		correctOptionIndex: 2,
+		explanation: "The transverse coupling term $2\\dot{r}\\dot{\\theta}\\hat{\\theta}$ arises whenever radial motion ($\\dot{r} \\neq 0$) occurs simultaneously with rotation ($\\dot{\\theta} \\neq 0$)."
+	},
+	{
+		id: "cm-q12",
+		chapterId: "circular-motion",
+		topicId: "example-4-4-spiral-motion",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "A bead moves on the outward spiral shown with constant radial speed $\\dot{r} = 2.0\\text{ m/s}$ and constant angular speed $\\dot{\\theta} = 3.0\\text{ rad/s}$. What is its transverse Coriolis acceleration $a_\\theta = 2\\dot{r}\\dot{\\theta}$?",
+		diagram: {
+			kind: "circ-spiral-coriolis",
+			title: "Outward spiral velocity and Coriolis acceleration"
+		},
+		options: [
+			"$6.0\\text{ m/s}^2$",
+			"$12.0\\text{ m/s}^2$",
+			"$-12.0\\text{ m/s}^2$",
+			"$0\\text{ m/s}^2$"
+		],
+		correctOptionIndex: 1,
+		explanation: "With $\\ddot{\\theta} = 0$, the entire transverse acceleration is the Coriolis term $a_\\theta = 2\\dot{r}\\dot{\\theta} = 2(2.0)(3.0) = +12.0\\text{ m/s}^2$."
+	}
+];
 // src/content/registry.ts
 var SUBJECTS = [
 	{
@@ -14299,6 +16415,8 @@ var SUBJECTS = [
 		chapterIds: [
 			"vectors",
 			"kinematics",
+			"kinematics-2d",
+			"circular-motion",
 			"dynamics",
 			"work-energy",
 			"momentum",
@@ -14310,6 +16428,8 @@ var SUBJECTS = [
 			"cm-foundations-text",
 			"vector-lab-suite",
 			"kinematics-lab-suite",
+			"kinematics2d-lab-suite",
+			"circular-lab-suite",
 			"cm-problem-bank"
 		],
 		accentColor: "#2563EB"
@@ -14366,6 +16486,8 @@ var LEARNING_RESOURCES = [
 		chapterIds: [
 			"vectors",
 			"kinematics",
+			"kinematics-2d",
+			"circular-motion",
 			"dynamics",
 			"work-energy"
 		],
@@ -14392,13 +16514,38 @@ var LEARNING_RESOURCES = [
 		status: "available"
 	},
 	{
+		id: "kinematics2d-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "2D Kinematics, Projectile & Circular Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive 2D motion labs covering planar r/v/a decomposition, projectile parabolas, circular acceleration, and river-boat relative velocity.",
+		chapterIds: ["kinematics-2d"],
+		status: "available"
+	},
+	{
+		id: "circular-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Circular, Polar & Coriolis Motion Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive labs exploring rotating polar unit vectors, geometric chord limits, angular integral graphs, 3D right-hand rule cross products, spirals, and Rutherford scattering.",
+		chapterIds: ["circular-motion"],
+		status: "available"
+	},
+	{
 		id: "cm-problem-bank",
 		subjectId: "classical-mechanics",
 		title: "Applied Mechanics Problem Companion",
 		authorOrSource: "PhysicsKit Assessment Bank",
 		type: "Problem Bank",
 		description: "Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.",
-		chapterIds: ["vectors", "kinematics"],
+		chapterIds: [
+			"vectors",
+			"kinematics",
+			"kinematics-2d",
+			"circular-motion"
+		],
 		status: "available"
 	}
 ];
@@ -14561,10 +16708,162 @@ var CHAPTERS = [
 		]
 	},
 	{
-		id: "dynamics",
+		id: "kinematics-2d",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
 		number: 3,
+		title: "Two Dimensional Kinematics",
+		summary: "Extend motion into a plane using position, displacement, tangent velocity, parallel/perpendicular acceleration, parabolic projectile flight, circular motion, and 2D relative velocity.",
+		estimatedMinutes: 115,
+		status: "available",
+		learningObjectives: [
+			"Analyze curved planar motion by separating independent x(t) and y(t) equations sharing clock time t.",
+			"Connect chord displacement Δr and average velocity v_avg to tangent instantaneous velocity v(t) = dr/dt.",
+			"Decompose acceleration into speed-changing a_∥ and trajectory-curving a_⊥ components.",
+			"Derive and apply projectile trajectory y(x), flight time, peak height H_max, and horizontal range R.",
+			"Compute centripetal and tangential acceleration in uniform/non-uniform circular motion and transform velocities across frames."
+		],
+		keyEquations: [
+			{
+				label: "Planar Position & Velocity",
+				latex: "\\vec{r}(t) = x(t)\\hat{i} + y(t)\\hat{j}, \\quad \\vec{v}(t) = \\frac{d\\vec{r}}{dt}",
+				meaning: "Locates a particle in 2D and gives its tangent velocity vector."
+			},
+			{
+				label: "Acceleration Decomposition",
+				latex: "\\vec{a} = \\vec{a}_\\parallel + \\vec{a}_\\perp, \\quad a_\\parallel = \\frac{dv}{dt}, \\; a_\\perp = \\frac{v^2}{R_{\\text{curv}}}",
+				meaning: "Separates speed-changing acceleration from direction-bending acceleration."
+			},
+			{
+				label: "Parabolic Projectile Path",
+				latex: "y(x) = y_0 + (\\tan\\theta_0)x - \\frac{g x^2}{2v_0^2\\cos^2\\theta_0}",
+				meaning: "Exact quadratic trajectory obtained by eliminating time t."
+			},
+			{
+				label: "Level-Ground Range & Peak Height",
+				latex: "R = \\frac{v_0^2\\sin(2\\theta_0)}{g}, \\quad H_{\\max} = \\frac{v_0^2\\sin^2\\theta_0}{2g}",
+				meaning: "Horizontal landing span and apex elevation over flat terrain."
+			},
+			{
+				label: "Circular Motion Acceleration",
+				latex: "a_c = \\frac{v^2}{R}, \\quad |\\vec{a}| = \\sqrt{a_c^2 + a_t^2}",
+				meaning: "Inward centripetal pull combined orthogonally with tangential speed change."
+			},
+			{
+				label: "2D Relative Velocity",
+				latex: "\\vec{v}_{PA} = \\vec{v}_{PB} + \\vec{v}_{BA}",
+				meaning: "Galilean velocity addition across moving 2D reference frames."
+			}
+		],
+		topicIds: KINEMATICS_2D_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"kinematics2d-vectors",
+			"kinematics2d-projectile",
+			"kinematics2d-circular",
+			"kinematics2d-relative"
+		],
+		modules: [
+			...KINEMATICS_2D_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-kin2d-lab",
+				kind: "simulation",
+				title: "Interactive 2D Kinematics Lab",
+				refId: "kinematics2d-projectile"
+			},
+			{
+				id: "mod-kin2d-practice",
+				kind: "exercise-set",
+				title: "2D Kinematics Practice & Quiz Set",
+				refId: "kinematics-2d"
+			}
+		]
+	},
+	{
+		id: "circular-motion",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 4,
+		title: "Circular Motion",
+		summary: "Master central motion, rotating polar unit vectors, geometric velocity and radial acceleration derivations, 3D right-hand angular vectors, angular integration, and Coriolis spiral kinematics.",
+		estimatedMinutes: 125,
+		status: "available",
+		learningObjectives: [
+			"Classify central conic orbits (circular, elliptical, parabolic, and hyperbolic Rutherford scattering) governed by F_r = m a_r.",
+			"Use rotating polar unit vectors r̂ and θ̂ and their derivatives to derive v = Rω θ̂ and a = −Rω² r̂ + Rα θ̂.",
+			"Prove circular speed v = Rω and centripetal acceleration |a_r| = v²/R geometrically using isosceles position and velocity triangles.",
+			"Apply 3D right-handed angular velocity ω⃗ and angular acceleration α⃗ via v⃗ = ω⃗ × r⃗ and integrate α(t) → ω(t) → θ(t).",
+			"Derive full polar acceleration on non-circular and spiral trajectories, identifying the transverse Coriolis term 2 ṙ θ̇ θ̂."
+		],
+		keyEquations: [
+			{
+				label: "Polar Basis Derivatives",
+				latex: "\\frac{d\\hat{r}}{dt} = \\dot{\\theta}\\hat{\\theta}, \\quad \\frac{d\\hat{\\theta}}{dt} = -\\dot{\\theta}\\hat{r}",
+				meaning: "Time rates of change of the rotating polar unit vectors."
+			},
+			{
+				label: "Circular Kinematics (Constant R)",
+				latex: "\\vec{v} = R\\omega\\hat{\\theta}, \\quad \\vec{a} = -R\\omega^2\\hat{r} + R\\alpha\\hat{\\theta}",
+				meaning: "Separates inward radial acceleration from tangential speed-changing acceleration."
+			},
+			{
+				label: "Period & Frequency (UCM)",
+				latex: "T = \\frac{1}{f} = \\frac{2\\pi}{\\omega} = \\frac{2\\pi R}{v}, \\quad |a_r| = 4\\pi^2 f^2 R",
+				meaning: "Connects rotational cycle time and frequency to orbital speed and centripetal pull."
+			},
+			{
+				label: "3D Right-Hand Angular Vectors",
+				latex: "\\vec{v} = \\vec{\\omega} \\times \\vec{r}, \\quad \\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})",
+				meaning: "Expresses circular velocity and acceleration cleanly in 3D right-handed coordinates."
+			},
+			{
+				label: "Angular Integration",
+				latex: "\\omega(t) = \\omega_0 + \\int_0^t \\alpha(t')\\,dt', \\quad \\theta(t) = \\theta_0 + \\int_0^t \\omega(t')\\,dt'",
+				meaning: "Recovers angular velocity and swept angle for time-varying angular acceleration."
+			},
+			{
+				label: "Non-Circular Polar & Coriolis Acceleration",
+				latex: "\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{\\theta}",
+				meaning: "General planar polar acceleration featuring centripetal −rθ̇² and Coriolis 2ṙθ̇ terms."
+			}
+		],
+		topicIds: CIRCULAR_MOTION_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"circular-polar-vectors",
+			"circular-accel-integral",
+			"circular-angular-3d",
+			"circular-central-coriolis"
+		],
+		modules: [
+			...CIRCULAR_MOTION_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-circ-lab",
+				kind: "simulation",
+				title: "Interactive Circular Motion Lab",
+				refId: "circular-polar-vectors"
+			},
+			{
+				id: "mod-circ-practice",
+				kind: "exercise-set",
+				title: "Circular Motion Practice & Quiz Set",
+				refId: "circular-motion"
+			}
+		]
+	},
+	{
+		id: "dynamics",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 5,
 		title: "Dynamics",
 		summary: "Newton’s Laws of Motion, free-body diagrams, friction, and tension systems.",
 		estimatedMinutes: 120,
@@ -14579,7 +16878,7 @@ var CHAPTERS = [
 		id: "work-energy",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 4,
+		number: 6,
 		title: "Work and Energy",
 		summary: "Work via dot products, kinetic & potential energy, and conservation laws.",
 		estimatedMinutes: 95,
@@ -14594,7 +16893,7 @@ var CHAPTERS = [
 		id: "momentum",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 5,
+		number: 7,
 		title: "Momentum",
 		summary: "Impulse, elastic and inelastic collisions, and center of mass.",
 		estimatedMinutes: 85,
@@ -14609,7 +16908,7 @@ var CHAPTERS = [
 		id: "rotational-motion",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 6,
+		number: 8,
 		title: "Rotational Motion",
 		summary: "Torque via cross products, moment of inertia, and angular momentum.",
 		estimatedMinutes: 115,
@@ -14624,7 +16923,7 @@ var CHAPTERS = [
 		id: "gravitation",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 7,
+		number: 9,
 		title: "Gravitation",
 		summary: "Universal gravitation, orbital mechanics, and Kepler’s laws.",
 		estimatedMinutes: 90,
@@ -14639,7 +16938,7 @@ var CHAPTERS = [
 		id: "oscillations",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 8,
+		number: 10,
 		title: "Oscillations",
 		summary: "Simple harmonic motion, pendulums, damping, and resonance.",
 		estimatedMinutes: 95,
@@ -14850,7 +17149,7 @@ var SIMULATIONS = [
 			"Time interval",
 			"Displacement"
 		],
-		keyEquationLatex: "\\Delta x = x(t_2) - x(t_1), \\quad d = \\int_{t_1}^{t_2} |v(t)|\\,dt",
+		keyEquationLatex: "\\begin{aligned} \\Delta x &= x(t_2) - x(t_1) \\\\ d &= \\int_{t_1}^{t_2} |v(t)|\\,dt \\end{aligned}",
 		quickCheck: {
 			prompt: "When does total distance traveled d strictly exceed |Δx|?",
 			options: [
@@ -14872,7 +17171,7 @@ var SIMULATIONS = [
 		dimension: "1D",
 		learningObjectives: ["Relate average velocity Δx/Δt to the secant chord on an x–t graph.", "Watch the secant slope converge to the tangent slope dx/dt as Δt → 0."],
 		relatedTopics: ["Average velocity", "Instantaneous velocity"],
-		keyEquationLatex: "v_{\\text{avg}} = \\frac{x(t_2) - x(t_1)}{t_2 - t_1}, \\quad v(t) = \\frac{dx}{dt}",
+		keyEquationLatex: "\\begin{aligned} v_{\\text{avg}} &= \\frac{x(t_2) - x(t_1)}{t_2 - t_1} \\\\ v(t) &= \\frac{dx}{dt} \\end{aligned}",
 		quickCheck: {
 			prompt: "What happens to the secant line on x(t) as you shrink t₁ and t₂ tightly around instant t?",
 			options: [
@@ -14894,7 +17193,7 @@ var SIMULATIONS = [
 		dimension: "1D",
 		learningObjectives: ["Distinguish average acceleration Δv/Δt from instantaneous slope dv/dt.", "Identify speeding up (v·a > 0) versus slowing down (v·a < 0)."],
 		relatedTopics: ["Average acceleration", "Instantaneous acceleration"],
-		keyEquationLatex: "a_{\\text{avg}} = \\frac{\\Delta v}{\\Delta t}, \\quad a(t) = \\frac{dv}{dt} = \\frac{d^2x}{dt^2}",
+		keyEquationLatex: "\\begin{aligned} a_{\\text{avg}} &= \\frac{\\Delta v}{\\Delta t} \\\\ a(t) &= \\frac{dv}{dt} = \\frac{d^2x}{dt^2} \\end{aligned}",
 		quickCheck: {
 			prompt: "If a particle has v = -6 m/s and a = -2 m/s² at instant t, what is its speed doing?",
 			options: [
@@ -14920,7 +17219,7 @@ var SIMULATIONS = [
 			"Area under the a–t graph",
 			"Area under the v–t graph"
 		],
-		keyEquationLatex: "\\Delta v = a\\Delta t, \\quad \\Delta x = v_1\\Delta t + \\tfrac{1}{2}a(\\Delta t)^2",
+		keyEquationLatex: "\\begin{aligned} \\Delta v &= a\\Delta t \\\\ \\Delta x &= v_1\\Delta t + \\tfrac{1}{2}a(\\Delta t)^2 \\end{aligned}",
 		quickCheck: {
 			prompt: "In the v–t trapezoid decomposition, what does the triangular upper piece ½a(Δt)² represent?",
 			options: [
@@ -14959,10 +17258,223 @@ var SIMULATIONS = [
 			correctIndex: 1,
 			explanation: "Negative velocity lobes subtract in ∫v(t)dt (displacement) but add positively in ∫|v(t)|dt (distance)."
 		}
+	},
+	{
+		id: "kinematics2d-vectors",
+		chapterId: "kinematics-2d",
+		title: "2D Position, Velocity & Acceleration Vectors",
+		shortTitle: "2D Vectors & a∥/a⊥",
+		summary: "Trace a planar trajectory r(t), compare chord displacement Δr against tangent velocity v(t), and decompose a into parallel a∥ and normal a⊥.",
+		dimension: "2D",
+		learningObjectives: ["See how v(t) = dr/dt always points tangent to the curved 2D path.", "Separate acceleration into speed-changing a∥ and direction-turning a⊥."],
+		relatedTopics: [
+			"Introduction to Two-Dimensional Motion",
+			"Position Vector in Two Dimensions",
+			"Displacement Vector in Two Dimensions",
+			"Instantaneous Velocity Vector",
+			"Average & Instantaneous Acceleration Vectors"
+		],
+		keyEquationLatex: "\\begin{aligned} \\vec{v}(t) &= \\frac{d\\vec{r}}{dt} \\\\ \\vec{a} &= \\vec{a}_\\parallel + \\vec{a}_\\perp \\end{aligned}",
+		quickCheck: {
+			prompt: "When a_∥ is negative while a_⊥ is non-zero, what is the moving particle doing?",
+			options: [
+				"Speeding up in a straight line",
+				"Slowing down while curving along its trajectory",
+				"Moving at constant speed around a circle",
+				"Stationary at the origin"
+			],
+			correctIndex: 1,
+			explanation: "Negative a_∥ opposes velocity v so speed drops, while non-zero a_⊥ bends the path."
+		}
+	},
+	{
+		id: "kinematics2d-projectile",
+		chapterId: "kinematics-2d",
+		title: "Projectile Motion & Parabolic Trajectory Lab",
+		shortTitle: "Projectile Motion",
+		summary: "Launch projectiles from ground or elevated cliffs, inspect live vx and vy components, and compare complementary launch angles.",
+		dimension: "2D",
+		learningObjectives: ["Verify that vx stays constant throughout flight while vy changes at −g.", "Observe complementary angles (θ₀ and 90° − θ₀) matching horizontal range R on level ground."],
+		relatedTopics: [
+			"Projectile Motion: Equations & Independence of Axes",
+			"Parabolic Trajectory Equation",
+			"Time of Flight, Maximum Height & Horizontal Range"
+		],
+		keyEquationLatex: "\\begin{aligned} x(t) &= (v_0\\cos\\theta_0)t \\\\ y(t) &= y_0 + v_{0y}t - \\tfrac{1}{2}gt^2 \\end{aligned}",
+		quickCheck: {
+			prompt: "With y₀ = 0, launching at 30° vs. 60° at the same speed v₀ gives:",
+			options: [
+				"Greater range at 30°",
+				"Greater range at 60°",
+				"Identical horizontal range R, with higher H_max at 60°",
+				"Identical flight time"
+			],
+			correctIndex: 2,
+			explanation: "Complementary angles share sin(2θ₀), producing equal range R, while 60° has larger vertical velocity."
+		}
+	},
+	{
+		id: "kinematics2d-circular",
+		chapterId: "kinematics-2d",
+		title: "Uniform & Non-Uniform Circular Motion",
+		shortTitle: "Circular Motion",
+		summary: "Explore radial centripetal acceleration a_c = v²/R and tangential acceleration a_t combining into net acceleration a = a_c + a_t.",
+		dimension: "2D",
+		learningObjectives: ["Visualize inward centripetal acceleration perpendicular to tangent velocity v.", "Add tangential acceleration a_t to see how net acceleration tilts ahead or behind the radius."],
+		relatedTopics: ["Uniform Circular Motion & Centripetal Acceleration", "Non-Uniform Circular Motion"],
+		keyEquationLatex: "\\begin{aligned} a_c &= \\frac{v^2}{R} \\\\ |\\vec{a}| &= \\sqrt{a_c^2 + a_t^2} \\end{aligned}",
+		quickCheck: {
+			prompt: "If a particle moves on a circle at constant speed (a_t = 0) and you double its speed v, centripetal acceleration a_c:",
+			options: [
+				"Doubles",
+				"Quadruples",
+				"Halves",
+				"Stays the same"
+			],
+			correctIndex: 1,
+			explanation: "Because a_c = v²/R depends on the square of speed, doubling v increases a_c by 2² = 4."
+		}
+	},
+	{
+		id: "kinematics2d-relative",
+		chapterId: "kinematics-2d",
+		title: "2D Relative Velocity & River Crossing Lab",
+		shortTitle: "Relative Velocity",
+		summary: "Steer a boat across a flowing river to observe v_BG = v_BW + v_WG, crossing time independence, and exact upstream zero-drift steering.",
+		dimension: "2D",
+		learningObjectives: ["Construct the Galilean velocity addition triangle v_BG = v_BW + v_WG.", "Find the upstream steering angle α* = arcsin(v_WG / v_BW) that eliminates downstream drift."],
+		relatedTopics: ["Relative Velocity in Two Dimensions"],
+		keyEquationLatex: "\\begin{aligned} \\vec{v}_{BG} &= \\vec{v}_{BW} + \\vec{v}_{WG} \\\\ t_{\\text{cross}} &= \\frac{W}{v_{BW}\\cos\\alpha} \\end{aligned}",
+		quickCheck: {
+			prompt: "Which steering angle crosses a river in the shortest possible time?",
+			options: [
+				"Aiming straight across (α = 0°)",
+				"Aiming at the zero-drift angle α*",
+				"Aiming 45° upstream",
+				"Aiming 45° downstream"
+			],
+			correctIndex: 0,
+			explanation: "Aiming straight across (α = 0°) maximizes the cross-river component v_BW cos α = v_BW, minimizing W / v_BW."
+		}
+	},
+	{
+		id: "circular-polar-vectors",
+		chapterId: "circular-motion",
+		title: "Polar Unit Vectors & Geometric Chord Limit",
+		shortTitle: "Polar Vectors & Chord",
+		summary: "Watch rotating unit vectors r̂ and θ̂ track circular motion while comparing the finite chord Δr and velocity triangle Δv against exact tangent limits.",
+		dimension: "2D",
+		learningObjectives: ["Observe how r̂ and θ̂ rotate with the particle so d r̂/dt = ω θ̂ and d θ̂/dt = −ω r̂.", "Shrink chord step Δt to see |Δr|/Δt → Rω and Δv → −r̂ in the velocity triangle."],
+		relatedTopics: [
+			"Velocity, Polar Unit Vectors & Angular Velocity",
+			"Geometric Derivation of Velocity: Chord & Tangent Limit",
+			"Geometric Interpretation of Radial Acceleration"
+		],
+		keyEquationLatex: "\\begin{aligned} \\frac{d\\hat{r}}{dt} &= \\dot{\\theta}\\hat{\\theta} \\\\ |\\Delta\\vec{r}| &= 2R\\sin\\left(\\frac{\\Delta\\theta}{2}\\right) \\end{aligned}",
+		quickCheck: {
+			prompt: "As the chord time step Δt shrinks toward zero, which direction does the velocity difference Δv = v₂ − v₁ approach?",
+			options: [
+				"Parallel to velocity v₁",
+				"Radially outward (+r̂)",
+				"Radially inward toward the center (−r̂)",
+				"Along the z-axis (+k̂)"
+			],
+			correctIndex: 2,
+			explanation: "In uniform circular motion, Δv in the isosceles velocity triangle becomes perpendicular to v, pointing radially inward along −r̂."
+		}
+	},
+	{
+		id: "circular-accel-integral",
+		chapterId: "circular-motion",
+		title: "Circular Acceleration, Period & Angular Integrals",
+		shortTitle: "Accel & Integrals",
+		summary: "Explore radial a_r = −Rω² and tangential a_θ = Rα vectors alongside live shaded integral curves α(t) → ω(t) → θ(t) and UCM period/frequency readouts.",
+		dimension: "2D",
+		learningObjectives: ["Connect shaded area under α(t) to Δω and shaded area under ω(t) to swept radians Δθ.", "See how growing ω causes inward radial acceleration −Rω² to dominate tangential acceleration Rα."],
+		relatedTopics: [
+			"Tangential and Radial Acceleration",
+			"Circular Motion Kinematics",
+			"Period and Frequency for Uniform Circular Motion",
+			"Integration and Circular Motion Kinematics"
+		],
+		keyEquationLatex: "\\begin{aligned} a_r &= -R\\omega^2 \\\\ \\omega(t) &= \\omega_0 + \\int_0^t \\alpha\\,dt' \\end{aligned}",
+		quickCheck: {
+			prompt: "When angular acceleration α(t) passes through zero while ω(t) ≠ 0 (as in Example 4.3 at t = 2 s), what is the net acceleration?",
+			options: [
+				"Completely zero",
+				"Purely tangential a_θ",
+				"Purely inward radial a_r = −Rω²",
+				"Equal to γR"
+			],
+			correctIndex: 2,
+			explanation: "At the instant α = 0, tangential acceleration a_θ = Rα vanishes, leaving only inward radial acceleration a_r = −Rω²."
+		}
+	},
+	{
+		id: "circular-angular-3d",
+		chapterId: "circular-motion",
+		title: "3D Angular Velocity & Right-Hand Rule",
+		shortTitle: "3D Angular & RHR",
+		summary: "Orbit a 3D frame to inspect axial vectors ω⃗ and α⃗ along ±k̂, cross-product velocity v⃗ = ω⃗ × r⃗, and linear speed v = ω r sin φ across latitudes.",
+		dimension: "3D",
+		learningObjectives: ["Verify the right-hand rule linking counterclockwise (+k̂) and clockwise (−k̂) rotation to ω⃗.", "Adjust polar latitude angle φ to confirm that linear speed depends on perpendicular radius r_⊥ = r sin φ."],
+		relatedTopics: [
+			"Angular Velocity Vector & Right-Handed System",
+			"Angular Velocity Vector & Spinning Axis",
+			"Angular Acceleration Vector"
+		],
+		keyEquationLatex: "\\begin{aligned} \\vec{v} &= \\vec{\\omega} \\times \\vec{r} \\\\ \\vec{a} &= \\vec{\\alpha}\\times\\vec{r} + \\vec{\\omega}\\times\\vec{v} \\end{aligned}",
+		quickCheck: {
+			prompt: "If a point on a spinning globe moves from the equator (φ = 90°) to latitude 60° N (φ = 30° from axis), its linear speed v = ω r sin φ:",
+			options: [
+				"Doubles",
+				"Halves",
+				"Becomes zero",
+				"Stays identical"
+			],
+			correctIndex: 1,
+			explanation: "Because sin 30° = 0.5 while sin 90° = 1, the perpendicular distance r_⊥ halves and so does linear speed."
+		}
+	},
+	{
+		id: "circular-central-coriolis",
+		chapterId: "circular-motion",
+		title: "Central Orbits, Rutherford Scattering & Coriolis Spiral",
+		shortTitle: "Coriolis & Orbits",
+		summary: "Switch between expanding spirals displaying radial ṙ r̂ and Coriolis 2ṙθ̇ θ̂ vectors, and conic central orbits from bound ellipses to hyperbolic Rutherford scattering.",
+		dimension: "2D",
+		learningObjectives: ["Identify the Coriolis acceleration 2ṙθ̇ θ̂ on non-circular linear and exponential spirals.", "Compare bound elliptical orbits (e < 1) with repulsive hyperbolic Rutherford scattering (e > 1)."],
+		relatedTopics: [
+			"Central Motion, Orbit Types & Rutherford Scattering",
+			"Non-Circular Central Planar Motion & Coriolis Term",
+			"Spiral Motion"
+		],
+		keyEquationLatex: "\\begin{aligned} \\vec{a}_r &= (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} \\\\ \\vec{a}_\\theta &= (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{\\theta} \\end{aligned}",
+		quickCheck: {
+			prompt: "On an outward spiral with constant angular speed (θ̈ = 0) and positive ṙ, which term provides the entire transverse acceleration a_θ?",
+			options: [
+				"Centripetal term −rθ̇²",
+				"Coriolis term 2ṙθ̇",
+				"Radial second derivative r̈",
+				"Tangential Euler term rθ̈"
+			],
+			correctIndex: 1,
+			explanation: "With θ̈ = 0, rθ̈ vanishes and only the Coriolis coupling term 2ṙθ̇ remains along θ̂."
+		}
 	}
 ];
-var TOPICS = [...VECTORS_TOPICS, ...KINEMATICS_TOPICS];
-var PRACTICE_QUESTIONS = [...VECTORS_EXERCISES, ...KINEMATICS_EXERCISES];
+var TOPICS = [
+	...VECTORS_TOPICS,
+	...KINEMATICS_TOPICS,
+	...KINEMATICS_2D_TOPICS,
+	...CIRCULAR_MOTION_TOPICS
+];
+var PRACTICE_QUESTIONS = [
+	...VECTORS_EXERCISES,
+	...KINEMATICS_EXERCISES,
+	...KINEMATICS_2D_EXERCISES,
+	...CIRCULAR_MOTION_EXERCISES
+];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
 }
@@ -15271,6 +17783,30 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 2 · 1D Kinematics"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "kinematics-2d" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 3 · 2D Kinematics"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "circular-motion" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 4 · Circular Motion"
+							})]
 						})
 					]
 				})
@@ -15478,6 +18014,18 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "kinematics-2d" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 3 · 2D Kinematics"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "circular-motion" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 4 · Circular Motion"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -15501,17 +18049,23 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const heroResults = heroQuery.trim().length > 0 ? searchPhysicsContent(heroQuery, 8) : [];
 	const vectorsChapter = CHAPTERS.find((c) => c.id === "vectors");
 	const kinematicsChapter = CHAPTERS.find((c) => c.id === "kinematics");
+	const kinematics2dChapter = CHAPTERS.find((c) => c.id === "kinematics-2d");
+	const circularChapter = CHAPTERS.find((c) => c.id === "circular-motion");
 	const featuredSims = SIMULATIONS.filter((s) => [
 		"representation",
-		"cross-product",
 		"kinematics-velocity",
-		"kinematics-integrals"
+		"kinematics2d-projectile",
+		"circular-central-coriolis"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const progressPct = vectorsChapter ? Math.round(vectorsDone / Math.max(1, vectorsChapter.topicIds.length) * 100) : 0;
 	const kinematicsDone = kinematicsChapter ? kinematicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const kinProgressPct = kinematicsChapter ? Math.round(kinematicsDone / Math.max(1, kinematicsChapter.topicIds.length) * 100) : 0;
+	const kinematics2dDone = kinematics2dChapter ? kinematics2dChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const kin2dProgressPct = kinematics2dChapter ? Math.round(kinematics2dDone / Math.max(1, kinematics2dChapter.topicIds.length) * 100) : 0;
+	const circularDone = circularChapter ? circularChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const circProgressPct = circularChapter ? Math.round(circularDone / Math.max(1, circularChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -15534,7 +18088,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors and One Dimensional Kinematics."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D Kinematics, 2D Kinematics, and Circular Motion."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -15598,98 +18152,84 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onNavigate("chapter", { chapterId: "kinematics" }),
-								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold transition-colors whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 2: 1D Kinematics" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+								onClick: () => onNavigate("chapter", { chapterId: "circular-motion" }),
+								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 4: Circular Motion" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-4 h-4 text-blue-600",
 									"aria-hidden": "true"
 								})]
 							})]
 						})
 					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "lg:col-span-5 space-y-4",
-					children: [vectorsChapter && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm space-y-4",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Classical Mechanics · Chapter ", vectorsChapter.number] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono tabular-nums",
-									children: [progressPct, "% complete"]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "text-xl font-bold text-slate-900",
-								children: vectorsChapter.title
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2",
-								children: vectorsChapter.summary
-							})] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono text-slate-600",
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5",
+					children: [
+						{
+							ch: vectorsChapter,
+							pct: progressPct,
+							unit: "topics",
+							featured: false
+						},
+						{
+							ch: kinematicsChapter,
+							pct: kinProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: kinematics2dChapter,
+							pct: kin2dProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: circularChapter,
+							pct: circProgressPct,
+							unit: "sections",
+							featured: true
+						}
+					].map(({ ch, pct, unit, featured }) => ch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: `bg-white rounded-2xl p-3.5 flex flex-col justify-between shadow-sm space-y-2 border ${featured ? "border-blue-200" : "border-slate-200"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between text-[11px] text-slate-500",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: featured ? "text-blue-700 font-semibold" : "",
+								children: ["Classical Mechanics · Chapter ", ch.number]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono tabular-nums",
+								children: [pct, "% complete"]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "text-base font-bold text-slate-900 truncate",
+									children: ch.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-[11px] font-mono text-slate-500 mt-0.5",
 									children: [
-										vectorsChapter.topicIds.length,
-										" topics · ",
-										vectorsChapter.simulationIds.length,
+										ch.topicIds.length,
+										" ",
+										unit,
+										" · ",
+										ch.simulationIds.length,
 										" labs · ",
-										vectorsChapter.estimatedMinutes,
+										ch.estimatedMinutes,
 										"m"
 									]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onNavigate("chapter", { chapterId: "vectors" }),
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Explore Chapter" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
-										className: "w-3.5 h-3.5",
-										"aria-hidden": "true"
-									})]
 								})]
-							})
-						]
-					}), kinematicsChapter && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-blue-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm space-y-4",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between text-xs text-blue-700 font-medium",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Classical Mechanics · Chapter ", kinematicsChapter.number] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono tabular-nums text-slate-600",
-									children: [kinProgressPct, "% complete"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: ch.id }),
+								className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-semibold transition-colors shrink-0 ${featured ? "bg-blue-600 hover:bg-blue-700" : "bg-slate-900 hover:bg-slate-800"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: ch.number === 1 ? "Explore Chapter" : `Explore Ch. ${ch.number}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+									className: "w-3.5 h-3.5",
+									"aria-hidden": "true"
 								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "text-xl font-bold text-slate-900",
-								children: kinematicsChapter.title
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2",
-								children: kinematicsChapter.summary
-							})] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono text-slate-600",
-									children: [
-										kinematicsChapter.topicIds.length,
-										" sections · ",
-										kinematicsChapter.simulationIds.length,
-										" labs · ",
-										kinematicsChapter.estimatedMinutes,
-										"m"
-									]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onNavigate("chapter", { chapterId: "kinematics" }),
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Explore Chapter 2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
-										className: "w-3.5 h-3.5",
-										"aria-hidden": "true"
-									})]
-								})]
-							})
-						]
-					})]
+							})]
+						})]
+					}, ch.id))
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
@@ -15721,7 +18261,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -42675,6 +45215,702 @@ var KINEMATICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"definite-integral-accel",
 	"definite-integral-velocity"
 ]);
+var KINEMATICS_2D_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"kin2d-intro",
+	"position-2d",
+	"displacement-2d",
+	"avg-velocity-2d",
+	"inst-velocity-2d",
+	"acceleration-2d-decomp",
+	"projectile-axes",
+	"projectile-parabola",
+	"projectile-range-height",
+	"circular-uniform",
+	"circular-nonuniform",
+	"relative-velocity-2d"
+]);
+var CIRCULAR_MOTION_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"central-orbits-scattering",
+	"polar-unit-vectors",
+	"chord-velocity-limit",
+	"circular-radial-tangential",
+	"example-circular-kinematics",
+	"ucm-period-frequency",
+	"geom-radial-accel",
+	"angular-velocity-rhr",
+	"example-angular-velocity",
+	"angular-accel-vector",
+	"example-angular-integration",
+	"polar-noncircular-coriolis",
+	"example-spiral-motion"
+]);
+function CircularMotionTopicSvgContent({ kind, w, h }) {
+	const cx = 175;
+	const cy = 108;
+	if (kind === "central-orbits-scattering") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: 140,
+			cy,
+			r: "6",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: 155,
+			cy,
+			rx: "64",
+			ry: "44",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 42 Q 195 104 38 172",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 182,
+			y1: 72,
+			x2: 208,
+			y2: 58,
+			color: "#DC2626",
+			strokeWidth: 2.2,
+			id: "cm-f-rep"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "60",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Bound Ellipse (e < 1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "210",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "F_r = m a_r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "28",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "Rutherford Hyperbola (e > 1)"
+		})
+	] });
+	if (kind === "polar-unit-vectors") {
+		const r = 64;
+		const px = cx + r * Math.cos(Math.PI / 4);
+		const py = cy - r * Math.sin(Math.PI / 4);
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "50",
+				y1: cy,
+				x2: w - 40,
+				y2: cy,
+				stroke: "#CBD5E1",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: cx,
+				y1: "18",
+				x2: cx,
+				y2: h - 18,
+				stroke: "#CBD5E1",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r,
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.8",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: cx,
+				y1: cy,
+				x2: px,
+				y2: py,
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: px,
+				cy: py,
+				r: "5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: px + 34,
+				y2: py - 34,
+				color: "#0284C7",
+				strokeWidth: 2.6,
+				id: "puv-r"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: px - 34,
+				y2: py - 34,
+				color: "#059669",
+				strokeWidth: 2.6,
+				id: "puv-th"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: px + 38,
+				y: py - 32,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0284C7",
+				children: "r̂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: px - 48,
+				y: py - 34,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "θ̂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 197,
+				y: 100,
+				fontSize: "10",
+				fill: "#475569",
+				children: "θ"
+			})
+		] });
+	}
+	if (kind === "chord-velocity-limit") {
+		const r = 74;
+		const p1x = cx + r * Math.cos(.25);
+		const p1y = cy - r * Math.sin(.25);
+		const p2x = cx + r * Math.cos(1.05);
+		const p2y = cy - r * Math.sin(1.05);
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 249 ${cy} A ${r} ${r} 0 0 0 165 34`,
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.8",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: cx,
+				y1: cy,
+				x2: p1x,
+				y2: p1y,
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: cx,
+				y1: cy,
+				x2: p2x,
+				y2: p2y,
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: p1x,
+				y1: p1y,
+				x2: p2x,
+				y2: p2y,
+				color: "#DC2626",
+				strokeWidth: 2.6,
+				id: "cvl-dr"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 201,
+				y: 90,
+				fontSize: "10",
+				fontWeight: "600",
+				fill: "#334155",
+				children: "Δθ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: (p1x + p2x) / 2 + 8,
+				y: (p1y + p2y) / 2 - 4,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "|Δr| = 2R sin(Δθ/2)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 213,
+				y: 122,
+				fontSize: "10",
+				fill: "#2563EB",
+				children: "R"
+			})
+		] });
+	}
+	if (kind === "circular-radial-tangential" || kind === "example-circular-kinematics") {
+		const r = 64;
+		const px = cx + r * Math.cos(Math.PI / 5);
+		const py = cy - r * Math.sin(Math.PI / 5);
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r,
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.8",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: cx,
+				y1: cy,
+				x2: px,
+				y2: py,
+				stroke: "#CBD5E1",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: px,
+				cy: py,
+				r: "5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: px - 46,
+				y2: py + 34,
+				color: "#DC2626",
+				strokeWidth: 2.5,
+				id: "crt-ar"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: px - 26,
+				y2: py - 36,
+				color: "#D97706",
+				strokeWidth: 2.5,
+				id: "crt-at"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: px - 72,
+				y2: py - 2,
+				color: "#4F46E5",
+				strokeWidth: 2.8,
+				id: "crt-a"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: px - 66,
+				y: py + 46,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "a_r = −Rω²"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: px - 18,
+				y: py - 40,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#D97706",
+				children: "a_θ = Rα"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: px - 96,
+				y: py - 8,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#4F46E5",
+				children: "a"
+			})
+		] });
+	}
+	if (kind === "ucm-period-frequency") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx,
+			cy,
+			r: "62",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx,
+			cy,
+			r: "3.5",
+			fill: "#475569"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: cx,
+			y1: cy,
+			x2: 237,
+			y2: cy,
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: 237,
+			cy,
+			r: "5.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 237,
+			y1: cy,
+			x2: 237,
+			y2: 60,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "upf-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 191,
+			y: 122,
+			fontSize: "10",
+			fill: "#334155",
+			children: "R"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 245,
+			y: 76,
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v = 2πR / T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "36",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "T = 1/f = 2π/ω"
+		})
+	] });
+	if (kind === "geom-radial-accel") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "34",
+			y: "30",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Position Triangle"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "56",
+			y1: "150",
+			x2: "128",
+			y2: "122",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "56",
+			y1: "150",
+			x2: "112",
+			y2: "76",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 128,
+			y1: 122,
+			x2: 112,
+			y2: 76,
+			color: "#0F172A",
+			strokeWidth: 2.2,
+			id: "gra-dr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "128",
+			y: "102",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Δr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "30",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Velocity Triangle"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 226,
+			y1: 142,
+			x2: 264,
+			y2: 72,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "gra-v1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 226,
+			y1: 142,
+			x2: 210,
+			y2: 74,
+			color: "#0284C7",
+			strokeWidth: 2.2,
+			id: "gra-v2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 264,
+			y1: 72,
+			x2: 210,
+			y2: 74,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "gra-dv"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "220",
+			y: "62",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Δv → −r̂"
+		})
+	] });
+	if (kind === "angular-velocity-rhr" || kind === "example-angular-velocity" || kind === "angular-accel-vector") {
+		const isAccel = kind === "angular-accel-vector";
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx,
+				cy: "134",
+				rx: "88",
+				ry: "30",
+				fill: "#EFF6FF",
+				stroke: "#93C5FD",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: cx,
+				y1: "172",
+				x2: cx,
+				y2: "28",
+				stroke: "#94A3B8",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: cx,
+				y1: 134,
+				x2: cx,
+				y2: 42,
+				color: "#7C3AED",
+				strokeWidth: 3,
+				id: "rhr-w"
+			}),
+			isAccel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: 187,
+				y1: 134,
+				x2: 187,
+				y2: 76,
+				color: "#D97706",
+				strokeWidth: 2.5,
+				id: "rhr-a"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: cx,
+				y1: 134,
+				x2: 243,
+				y2: 146,
+				color: "#2563EB",
+				strokeWidth: 2.4,
+				id: "rhr-r"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: 243,
+				y1: 146,
+				x2: 271,
+				y2: 122,
+				color: "#059669",
+				strokeWidth: 2.5,
+				id: "rhr-v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 193,
+				y: "54",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#7C3AED",
+				children: "ω⃗ (+k̂)"
+			}),
+			isAccel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 197,
+				y: "82",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#D97706",
+				children: "α⃗"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 211,
+				y: "156",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "r⃗"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 273,
+				y: "120",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "v⃗ = ω⃗ × r⃗"
+			})
+		] });
+	}
+	if (kind === "example-angular-integration") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "34",
+			y: "42",
+			width: "136",
+			height: "128",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "46,66 132,126 46,126",
+			fill: "#FEE2E2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "66",
+			x2: "156",
+			y2: "142",
+			stroke: "#DC2626",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "44",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "α(t): Area = Δω"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "190",
+			y: "42",
+			width: "136",
+			height: "128",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 202 150 Q 256 76 312 104 L 312 150 Z",
+			fill: "#D1FAE5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 202 150 Q 256 76 312 104",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "200",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "ω(t): Area = Δθ"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "150",
+			cy: "116",
+			r: "4",
+			fill: "#475569"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 158 116 Q 178 96 164 78 Q 140 60 116 84 Q 90 118 128 156 Q 176 184 226 132",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "150",
+			y1: "116",
+			x2: "226",
+			y2: "132",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "226",
+			cy: "132",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 226,
+			y1: 132,
+			x2: 252,
+			y2: 92,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "sp-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 226,
+			y1: 132,
+			x2: 242,
+			y2: 76,
+			color: "#D97706",
+			strokeWidth: 2.6,
+			id: "sp-cor"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 226,
+			y1: 132,
+			x2: 174,
+			y2: 121,
+			color: "#DC2626",
+			strokeWidth: 2.4,
+			id: "sp-cent"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "96",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v = ṙ r̂ + rθ̇ θ̂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "204",
+			y: "68",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "2 ṙ θ̇ θ̂ (Coriolis)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "142",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "−rθ̇² r̂"
+		})
+	] });
+}
 function KinematicsTopicSvgContent({ kind, w, h }) {
 	const gx0 = 46;
 	const gx1 = w - 24;
@@ -43897,12 +47133,904 @@ function KinematicsTopicSvgContent({ kind, w, h }) {
 		})
 	] });
 }
+function Kinematics2DTopicSvgContent({ kind, w, h }) {
+	const ox = 56;
+	const oy = h - 34;
+	if (kind === "kin2d-intro") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: ox,
+			y1: oy,
+			x2: w - 24,
+			y2: oy,
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: ox,
+			y1: 24,
+			x2: ox,
+			y2: oy,
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w - 20,
+			y: oy + 4,
+			fontSize: "11",
+			fill: "#475569",
+			children: "x"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 40,
+			y: "28",
+			fontSize: "11",
+			fill: "#475569",
+			children: "y"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: `M 72 ${oy - 14} Q 150 40 290 128`,
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "192",
+			cy: "79",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "192",
+			y1: "79",
+			x2: "192",
+			y2: oy,
+			stroke: "#059669",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "192",
+			y1: "79",
+			x2: ox,
+			y2: "79",
+			stroke: "#D97706",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "192",
+			cy: oy,
+			r: "4",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: ox,
+			cy: "79",
+			r: "4",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: oy + 16,
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "x(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 26,
+			y: "83",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "y(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "198",
+			y: "70",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "r(t)"
+		})
+	] });
+	if (kind === "position-2d") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: ox,
+			y1: oy,
+			x2: w - 24,
+			y2: oy,
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: ox,
+			y1: 22,
+			x2: ox,
+			y2: oy,
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: `M 82 ${oy - 16} Q 168 42 296 96`,
+			fill: "none",
+			stroke: "#94A3B8",
+			strokeWidth: "2",
+			strokeDasharray: "5 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "216",
+			y1: "68",
+			x2: "216",
+			y2: oy,
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: ox,
+			y1: "68",
+			x2: "216",
+			y2: "68",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: ox,
+			y1: oy,
+			x2: 212,
+			y2: 71,
+			color: "#2563EB",
+			strokeWidth: 3,
+			id: "p2d-r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "216",
+			cy: "68",
+			r: "5",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "118",
+			y: "114",
+			fontSize: "12",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "r(t) = x(t)î + y(t)ĵ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 44,
+			y: oy + 14,
+			fontSize: "10",
+			fill: "#475569",
+			children: "O"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "200",
+			y: oy + 16,
+			fontSize: "10",
+			fontWeight: "600",
+			fill: "#475569",
+			children: "x(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 28,
+			y: "72",
+			fontSize: "10",
+			fontWeight: "600",
+			fill: "#475569",
+			children: "y(t)"
+		})
+	] });
+	if (kind === "displacement-2d" || kind === "avg-velocity-2d") {
+		const p1 = {
+			x: 132,
+			y: 120
+		};
+		const p2 = {
+			x: 268,
+			y: 66
+		};
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: ox,
+				y1: oy,
+				x2: w - 22,
+				y2: oy,
+				stroke: "#94A3B8",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: ox,
+				y1: 22,
+				x2: ox,
+				y2: oy,
+				stroke: "#94A3B8",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 88 152 Q 178 36 302 88",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "2",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: ox,
+				y1: oy,
+				x2: p1.x,
+				y2: p1.y,
+				color: "#64748B",
+				strokeWidth: 2,
+				id: "d2d-r1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: ox,
+				y1: oy,
+				x2: p2.x,
+				y2: p2.y,
+				color: "#2563EB",
+				strokeWidth: 2,
+				id: "d2d-r2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: p1.x,
+				y1: p1.y,
+				x2: p2.x,
+				y2: p2.y,
+				color: "#DC2626",
+				strokeWidth: 3,
+				id: "d2d-dr"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: p1.x,
+				cy: p1.y,
+				r: "4",
+				fill: "#64748B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: p2.x,
+				cy: p2.y,
+				r: "4",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "86",
+				y: "148",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#64748B",
+				children: "r₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "190",
+				y: "128",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "r₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "168",
+				y: "84",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: kind === "avg-velocity-2d" ? "v_avg ∥ Δr" : "Δr = r₂ − r₁"
+			})
+		] });
+	}
+	if (kind === "inst-velocity-2d") {
+		const px = 178;
+		const py = 74;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: ox,
+				y1: oy,
+				x2: w - 22,
+				y2: oy,
+				stroke: "#94A3B8",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: ox,
+				y1: 22,
+				x2: ox,
+				y2: oy,
+				stroke: "#94A3B8",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 76 158 Q 174 34 302 128",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: px,
+				y1: py,
+				x2: "262",
+				y2: "108",
+				stroke: "#94A3B8",
+				strokeWidth: "1.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: 260,
+				y2: 62,
+				color: "#059669",
+				strokeWidth: 3,
+				id: "iv2d-v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: px,
+				cy: py,
+				r: "5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "234",
+				y: "54",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "v(t) = dr/dt (tangent)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "228",
+				y: "124",
+				fontSize: "10",
+				fill: "#64748B",
+				children: "secants → tangent"
+			})
+		] });
+	}
+	if (kind === "acceleration-2d-decomp") {
+		const px = 176;
+		const py = 68;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 64 152 Q 174 28 296 124",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: px,
+				cy: py,
+				r: "5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: 258,
+				y2: 66,
+				color: "#059669",
+				strokeWidth: 2.5,
+				id: "ad-v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: 228,
+				y2: 67,
+				color: "#D97706",
+				strokeWidth: 2.5,
+				id: "ad-par"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: 176,
+				y2: 138,
+				color: "#4F46E5",
+				strokeWidth: 2.5,
+				id: "ad-perp"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: 228,
+				y2: 138,
+				color: "#DC2626",
+				strokeWidth: 3,
+				id: "ad-a"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "228",
+				y1: "67",
+				x2: "228",
+				y2: "138",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "176",
+				y1: "138",
+				x2: "228",
+				y2: "138",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "262",
+				y: "64",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "210",
+				y: "56",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "a_∥"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "150",
+				y: "124",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#4F46E5",
+				children: "a_⊥"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "234",
+				y: "144",
+				fontSize: "12",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "a = a_∥ + a_⊥"
+			})
+		] });
+	}
+	if (kind === "projectile-axes") {
+		const gy = h - 32;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "28",
+				y1: gy,
+				x2: w - 22,
+				y2: gy,
+				stroke: "#475569",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 48 ${gy} Q 180 18 312 ${gy}`,
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.5",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "108",
+				r: "4",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: 96,
+				y1: 108,
+				x2: 140,
+				y2: 108,
+				color: "#059669",
+				strokeWidth: 2,
+				id: "pa-vx1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: 96,
+				y1: 108,
+				x2: 96,
+				y2: 68,
+				color: "#D97706",
+				strokeWidth: 2,
+				id: "pa-vy1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "180",
+				cy: "64",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: 180,
+				y1: 64,
+				x2: 224,
+				y2: 64,
+				color: "#059669",
+				strokeWidth: 2.5,
+				id: "pa-vx2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "154",
+				y: "48",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Apex: v_y = 0, v_x = const"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "264",
+				cy: "108",
+				r: "4",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: 264,
+				y1: 108,
+				x2: 308,
+				y2: 108,
+				color: "#059669",
+				strokeWidth: 2,
+				id: "pa-vx3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: 264,
+				y1: 108,
+				x2: 264,
+				y2: 148,
+				color: "#DC2626",
+				strokeWidth: 2,
+				id: "pa-vy3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "72",
+				y: "132",
+				fontSize: "10",
+				fill: "#D97706",
+				children: "v_y > 0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "272",
+				y: "146",
+				fontSize: "10",
+				fill: "#DC2626",
+				children: "v_y < 0"
+			})
+		] });
+	}
+	if (kind === "projectile-parabola") {
+		const gy = h - 32;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "28",
+				y1: gy,
+				x2: w - 22,
+				y2: gy,
+				stroke: "#475569",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "22",
+				x2: "48",
+				y2: gy,
+				stroke: "#94A3B8",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 48 ${gy} Q 176 20 306 ${gy}`,
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "234",
+				y: "114",
+				width: "12",
+				height: gy - 114,
+				fill: "#CBD5E1",
+				stroke: "#64748B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "240",
+				cy: "92",
+				r: "4.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "92",
+				x2: "240",
+				y2: "92",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "218",
+				y: "82",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "y(x)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "228",
+				y: gy + 15,
+				fontSize: "10",
+				fill: "#475569",
+				children: "x"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "76",
+				y: "44",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				children: "y(x) = x tanθ₀ − gx²/(2v₀²cos²θ₀)"
+			})
+		] });
+	}
+	if (kind === "projectile-range-height") {
+		const gy = h - 32;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "28",
+				y1: gy,
+				x2: w - 22,
+				y2: gy,
+				stroke: "#475569",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 48 ${gy} Q 158 -24 268 ${gy}`,
+				fill: "none",
+				stroke: "#93C5FD",
+				strokeWidth: "2.2",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 48 ${gy} Q 158 106 268 ${gy}`,
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 48 ${gy} Q 182 32 316 ${gy}`,
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "158",
+				y1: "78",
+				x2: "158",
+				y2: gy,
+				stroke: "#64748B",
+				strokeWidth: "1.2",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "164",
+				y: "96",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "H_max"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "252",
+				y: gy + 16,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "R (30°, 60°)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "296",
+				y: gy - 12,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "R_max (45°)"
+			})
+		] });
+	}
+	if (kind === "circular-uniform" || kind === "circular-nonuniform") {
+		const cx = 178;
+		const cy = 108;
+		const r = 68;
+		const px = cx + r * Math.cos(Math.PI / 5);
+		const py = cy - r * Math.sin(Math.PI / 5);
+		const isNonUniform = kind === "circular-nonuniform";
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r,
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "2",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r: "3.5",
+				fill: "#475569"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: cx,
+				y1: cy,
+				x2: px,
+				y2: py,
+				stroke: "#CBD5E1",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: px,
+				cy: py,
+				r: "5.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: px - 34,
+				y2: py - 46,
+				color: "#059669",
+				strokeWidth: 2.5,
+				id: "cu-v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+				x1: px,
+				y1: py,
+				x2: px - 44,
+				y2: py + 32,
+				color: "#DC2626",
+				strokeWidth: 2.5,
+				id: "cu-ac"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: px - 28,
+				y: py - 48,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: px - 58,
+				y: py + 44,
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "a_c = v²/R"
+			}),
+			isNonUniform && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+					x1: px,
+					y1: py,
+					x2: px - 22,
+					y2: py - 30,
+					color: "#D97706",
+					strokeWidth: 2.5,
+					id: "cu-at"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+					x1: px,
+					y1: py,
+					x2: px - 66,
+					y2: py + 2,
+					color: "#4F46E5",
+					strokeWidth: 3,
+					id: "cu-anet"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: px + 6,
+					y: py - 20,
+					fontSize: "10",
+					fontWeight: "700",
+					fill: "#D97706",
+					children: "a_t"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: px - 102,
+					y: py + 4,
+					fontSize: "11",
+					fontWeight: "700",
+					fill: "#4F46E5",
+					children: "a = a_c + a_t"
+				})
+			] })
+		] });
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "34",
+			y: "42",
+			width: w - 68,
+			height: "122",
+			fill: "#EFF6FF",
+			stroke: "#93C5FD",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "42",
+			x2: w - 34,
+			y2: "42",
+			stroke: "#334155",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "164",
+			x2: w - 34,
+			y2: "164",
+			stroke: "#334155",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 120,
+			y1: 146,
+			x2: 120,
+			y2: 66,
+			color: "#2563EB",
+			strokeWidth: 2.5,
+			id: "rv-bw"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 120,
+			y1: 66,
+			x2: 198,
+			y2: 66,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "rv-wg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 120,
+			y1: 146,
+			x2: 198,
+			y2: 66,
+			color: "#DC2626",
+			strokeWidth: 3,
+			id: "rv-bg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "v_BW"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "58",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v_WG"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "172",
+			y: "118",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "v_BG = v_BW + v_WG"
+		})
+	] });
+}
 function TopicDiagramSvg({ spec }) {
 	const w = 360;
 	const h = 210;
 	const ox = 110;
 	const oy = 148;
 	const isKinematics = KINEMATICS_DIAGRAM_KINDS.has(spec.kind);
+	const isKinematics2D = KINEMATICS_2D_DIAGRAM_KINDS.has(spec.kind);
+	const isCircularMotion = CIRCULAR_MOTION_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -43930,6 +48058,14 @@ function TopicDiagramSvg({ spec }) {
 					rx: "6"
 				}),
 				isKinematics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KinematicsTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isKinematics2D ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Kinematics2DTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isCircularMotion ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionTopicSvgContent, {
 					kind: spec.kind,
 					w,
 					h
@@ -44874,6 +49010,409 @@ function PracticeDiagramSvg({ diagram }) {
 							fill: "#0F172A",
 							children: "a (m/s²)"
 						})
+					] }),
+					diagram.kind === "kin2d-projectile-flight" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "26",
+							y1: "158",
+							x2: "294",
+							y2: "158",
+							stroke: "#64748B",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M 42 158 Q 160 22 278 158",
+							fill: "none",
+							stroke: "#2563EB",
+							strokeWidth: "2.5",
+							strokeDasharray: "5 3"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 42,
+							y1: 158,
+							x2: 98,
+							y2: 116,
+							color: "#059669",
+							strokeWidth: 2.5,
+							id: "pq-proj-v0"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "160",
+							cy: "90",
+							r: "4.5",
+							fill: "#0F172A"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 160,
+							y1: 90,
+							x2: 208,
+							y2: 90,
+							color: "#059669",
+							strokeWidth: 2.5,
+							id: "pq-proj-vx"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "64",
+							y: "114",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#059669",
+							children: "v₀ = 20 m/s"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "66",
+							y: "150",
+							fontSize: "10",
+							fill: "#334155",
+							children: "37°"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "140",
+							y: "76",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#1D4ED8",
+							children: "Apex (v_y = 0)"
+						})
+					] }),
+					diagram.kind === "kin2d-circular-accel" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "160",
+							cy: "96",
+							r: "56",
+							fill: "none",
+							stroke: "#94A3B8",
+							strokeWidth: "2",
+							strokeDasharray: "4 4"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "160",
+							cy: "96",
+							r: "3",
+							fill: "#475569"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "160",
+							y1: "96",
+							x2: "216",
+							y2: "96",
+							stroke: "#CBD5E1",
+							strokeWidth: "1.5"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "216",
+							cy: "96",
+							r: "5",
+							fill: "#2563EB"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 216,
+							y1: 96,
+							x2: 176,
+							y2: 96,
+							color: "#DC2626",
+							strokeWidth: 2.5,
+							id: "pq-circ-ac"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 216,
+							y1: 96,
+							x2: 216,
+							y2: 58,
+							color: "#D97706",
+							strokeWidth: 2.5,
+							id: "pq-circ-at"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 216,
+							y1: 96,
+							x2: 176,
+							y2: 58,
+							color: "#4F46E5",
+							strokeWidth: 3,
+							id: "pq-circ-a"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "166",
+							y: "112",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#DC2626",
+							children: "a_c = 4"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "224",
+							y: "76",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#D97706",
+							children: "a_t = 3"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "148",
+							y: "52",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#4F46E5",
+							children: "|a| = ?"
+						})
+					] }),
+					diagram.kind === "kin2d-river-boat" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "26",
+							y: "42",
+							width: "268",
+							height: "106",
+							fill: "#EFF6FF",
+							stroke: "#93C5FD"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "26",
+							y1: "42",
+							x2: "294",
+							y2: "42",
+							stroke: "#334155",
+							strokeWidth: "2.5"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "26",
+							y1: "148",
+							x2: "294",
+							y2: "148",
+							stroke: "#334155",
+							strokeWidth: "2.5"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 108,
+							y1: 142,
+							x2: 108,
+							y2: 58,
+							color: "#2563EB",
+							strokeWidth: 2.5,
+							id: "pq-rb-bw"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 108,
+							y1: 58,
+							x2: 164,
+							y2: 58,
+							color: "#059669",
+							strokeWidth: 2.5,
+							id: "pq-rb-wg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 108,
+							y1: 142,
+							x2: 164,
+							y2: 58,
+							color: "#DC2626",
+							strokeWidth: 2.5,
+							id: "pq-rb-bg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "48",
+							y: "102",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#2563EB",
+							children: "5 m/s"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "120",
+							y: "52",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#059669",
+							children: "3 m/s"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "218",
+							y: "100",
+							fontSize: "10",
+							fill: "#334155",
+							children: "W = 100 m"
+						})
+					] }),
+					diagram.kind === "circ-polar-basis" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "150",
+							cy: "112",
+							r: "56",
+							fill: "none",
+							stroke: "#94A3B8",
+							strokeWidth: "1.8",
+							strokeDasharray: "4 4"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "60",
+							y1: "112",
+							x2: "260",
+							y2: "112",
+							stroke: "#CBD5E1",
+							strokeWidth: "1.4"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "150",
+							y1: "112",
+							x2: "178",
+							y2: "63",
+							stroke: "#64748B",
+							strokeWidth: "1.6"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "178",
+							cy: "63",
+							r: "4.5",
+							fill: "#0F172A"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 178,
+							y1: 63,
+							x2: 200,
+							y2: 28,
+							color: "#0284C7",
+							strokeWidth: 2.5,
+							id: "pq-cp-r"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 178,
+							y1: 63,
+							x2: 140,
+							y2: 42,
+							color: "#059669",
+							strokeWidth: 2.5,
+							id: "pq-cp-v"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "166",
+							y: "104",
+							fontSize: "10",
+							fill: "#334155",
+							children: "60°"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "206",
+							y: "34",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#0284C7",
+							children: "r̂"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "108",
+							y: "38",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#059669",
+							children: "v = Rω θ̂"
+						})
+					] }),
+					diagram.kind === "circ-vel-triangle" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 130,
+							y1: 146,
+							x2: 182,
+							y2: 62,
+							color: "#059669",
+							strokeWidth: 2.5,
+							id: "pq-vt-1"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 130,
+							y1: 146,
+							x2: 148,
+							y2: 58,
+							color: "#0284C7",
+							strokeWidth: 2.5,
+							id: "pq-vt-2"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 182,
+							y1: 62,
+							x2: 148,
+							y2: 58,
+							color: "#DC2626",
+							strokeWidth: 2.6,
+							id: "pq-vt-dv"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "176",
+							y: "114",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#059669",
+							children: "v₁ = 10 m/s"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "72",
+							y: "102",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#0284C7",
+							children: "v₂ = 10 m/s"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "148",
+							y: "44",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#DC2626",
+							children: "Δv (Δθ = 0.2 rad)"
+						})
+					] }),
+					diagram.kind === "circ-spiral-coriolis" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "130",
+							cy: "108",
+							r: "3.5",
+							fill: "#475569"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M 134 108 Q 160 80 132 58 Q 92 58 94 114 Q 112 162 192 128",
+							fill: "none",
+							stroke: "#2563EB",
+							strokeWidth: "2.4"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "192",
+							cy: "128",
+							r: "5",
+							fill: "#0F172A"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 192,
+							y1: 128,
+							x2: 228,
+							y2: 142,
+							color: "#0284C7",
+							strokeWidth: 2.3,
+							id: "pq-sc-r"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 192,
+							y1: 128,
+							x2: 212,
+							y2: 76,
+							color: "#D97706",
+							strokeWidth: 2.6,
+							id: "pq-sc-cor"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "218",
+							y: "156",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#0284C7",
+							children: "ṙ = 2 m/s"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "196",
+							y: "66",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#D97706",
+							children: "2ṙθ̇ θ̂ = ?"
+						})
 					] })
 				]
 			})
@@ -44989,7 +49528,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const chapter = getChapterById(chapterId) ?? getChapterById("vectors");
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
-	const labName = chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -45692,7 +50231,7 @@ function angleBetween3D(a, b) {
 	const cosTheta = clampNumber(dotProduct3D(a, b) / (magA * magB), -1, 1);
 	return radToDeg$1(Math.acos(cosTheta));
 }
-function displacement2D(initialPos, finalPos) {
+function displacement2D$1(initialPos, finalPos) {
 	const delta = subtractVectors2D(finalPos, initialPos);
 	const polar = toPolar(delta);
 	return {
@@ -82922,7 +87461,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$3 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -82932,7 +87471,7 @@ var DEFAULT_DISPLAY$1 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -82991,7 +87530,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$1);
+		setDisplayOptions(DEFAULT_DISPLAY$3);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -84567,7 +89106,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 				})
 			};
 		}
-		const disp = displacement2D(posR1, posR2);
+		const disp = displacement2D$1(posR1, posR2);
 		return {
 			supportsZoom: true,
 			supportsResultantToggle: true,
@@ -85411,7 +89950,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$2 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -85422,7 +89961,7 @@ var DEFAULT_DISPLAY = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -85460,7 +89999,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY);
+		setDisplayOptions(DEFAULT_DISPLAY$2);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -86012,12 +90551,3234 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		onNavigateTopic: onNavigateTopicTitle
 	});
 }
+// src/services/physics/kinematics2dMath.ts
+function position2D(x0, y0, vx0, vy0, ax, ay, t) {
+	return {
+		x: x0 + vx0 * t + .5 * ax * t * t,
+		y: y0 + vy0 * t + .5 * ay * t * t
+	};
+}
+function velocity2D(vx0, vy0, ax, ay, t) {
+	return {
+		x: vx0 + ax * t,
+		y: vy0 + ay * t
+	};
+}
+function displacement2D(r1, r2) {
+	return {
+		x: r2.x - r1.x,
+		y: r2.y - r1.y
+	};
+}
+function averageVelocity2D(r1, r2, dt) {
+	if (Math.abs(dt) < 1e-9) return {
+		x: 0,
+		y: 0
+	};
+	return {
+		x: (r2.x - r1.x) / dt,
+		y: (r2.y - r1.y) / dt
+	};
+}
+/**
+* Decomposes acceleration a = (ax, ay) into components parallel (a_||)
+* and perpendicular (a_perp) to velocity v = (vx, vy).
+*/
+function decomposeAcceleration2D(vx, vy, ax, ay) {
+	const vMag = Math.hypot(vx, vy);
+	if (vMag < 1e-9) return {
+		aParallelVec: {
+			x: ax,
+			y: ay
+		},
+		aPerpVec: {
+			x: 0,
+			y: 0
+		},
+		aParallelSigned: Math.hypot(ax, ay),
+		aPerpMag: 0,
+		isSpeedingUp: Math.hypot(ax, ay) > 1e-9
+	};
+	const ux = vx / vMag;
+	const uy = vy / vMag;
+	const aParallelSigned = ax * ux + ay * uy;
+	const aParallelVec = {
+		x: aParallelSigned * ux,
+		y: aParallelSigned * uy
+	};
+	const aPerpVec = {
+		x: ax - aParallelVec.x,
+		y: ay - aParallelVec.y
+	};
+	return {
+		aParallelVec,
+		aPerpVec,
+		aParallelSigned,
+		aPerpMag: Math.hypot(aPerpVec.x, aPerpVec.y),
+		isSpeedingUp: aParallelSigned > 1e-6
+	};
+}
+function projectileComponents(v0, angleDeg) {
+	const rad = degToRad$1(angleDeg);
+	return {
+		x: v0 * Math.cos(rad),
+		y: v0 * Math.sin(rad)
+	};
+}
+function projectileStateAtTime(v0, angleDeg, y0, g, t) {
+	const { x: vx0, y: vy0 } = projectileComponents(v0, angleDeg);
+	const x = vx0 * t;
+	const y = y0 + vy0 * t - .5 * g * t * t;
+	const vx = vx0;
+	const vy = vy0 - g * t;
+	return {
+		x,
+		y,
+		vx,
+		vy,
+		speed: Math.hypot(vx, vy),
+		angleDeg: radToDeg$1(Math.atan2(vy, vx))
+	};
+}
+function projectileFlightSummary(v0, angleDeg, y0, g) {
+	const safeG = Math.max(.1, g);
+	const safeY0 = Math.max(0, y0);
+	const { x: vx0, y: vy0 } = projectileComponents(v0, angleDeg);
+	const discriminant = vy0 * vy0 + 2 * safeG * safeY0;
+	const timeOfFlight = (vy0 + Math.sqrt(Math.max(0, discriminant))) / safeG;
+	const timeToApex = vy0 > 0 ? vy0 / safeG : 0;
+	const maxHeight = safeY0 + (vy0 > 0 ? vy0 * vy0 / (2 * safeG) : 0);
+	const horizontalRange = vx0 * timeOfFlight;
+	const vyImpact = vy0 - safeG * timeOfFlight;
+	return {
+		timeOfFlight,
+		timeToApex,
+		maxHeight,
+		horizontalRange,
+		impactSpeed: Math.hypot(vx0, vyImpact)
+	};
+}
+/**
+* Computes instantaneous 2D kinematics on a circle of radius R centered at origin,
+* starting at theta(0) = 0 with initial speed v0 and constant tangential acceleration at.
+* Motion proceeds counterclockwise when speed >= 0.
+*/
+function circularStateAtTime(radius, v0, at, t) {
+	const R = Math.max(.1, radius);
+	const speed = Math.max(0, v0 + at * t);
+	let s = v0 * t + .5 * at * t * t;
+	if (at < 0 && v0 + at * t < 0) {
+		const tStop = -v0 / at;
+		s = v0 * tStop + .5 * at * tStop * tStop;
+	}
+	const thetaRad = s / R;
+	const thetaDeg = (radToDeg$1(thetaRad) % 360 + 360) % 360;
+	const cos = Math.cos(thetaRad);
+	const sin = Math.sin(thetaRad);
+	const x = R * cos;
+	const y = R * sin;
+	const vx = -speed * sin;
+	const vy = speed * cos;
+	const ac = speed * speed / R;
+	const effectiveAt = speed === 0 && at < 0 ? 0 : at;
+	const ax = -ac * cos - effectiveAt * sin;
+	const ay = -ac * sin + effectiveAt * cos;
+	return {
+		thetaRad,
+		thetaDeg,
+		x,
+		y,
+		speed,
+		vx,
+		vy,
+		ac,
+		at: effectiveAt,
+		aTotal: Math.hypot(ac, effectiveAt),
+		ax,
+		ay,
+		period: Math.abs(at) < 1e-9 && speed > 1e-6 ? 2 * Math.PI * R / speed : null
+	};
+}
+/**
+* River-boat 2D relative velocity model:
+* - +x points downstream along the river bank; +y points straight across the river (width W).
+* - upstreamAngleDeg = 0 aims straight across (+y); positive values aim upstream (-x).
+*/
+function riverCrossingSummary(riverWidth, boatSpeedWater, upstreamAngleDeg, currentSpeed) {
+	const rad = degToRad$1(upstreamAngleDeg);
+	const vBW = {
+		x: -boatSpeedWater * Math.sin(rad),
+		y: boatSpeedWater * Math.cos(rad)
+	};
+	const vWG = {
+		x: currentSpeed,
+		y: 0
+	};
+	const vBG = {
+		x: vBW.x + vWG.x,
+		y: vBW.y + vWG.y
+	};
+	const groundSpeed = Math.hypot(vBG.x, vBG.y);
+	const crossingTime = vBG.y > 1e-4 ? riverWidth / vBG.y : Infinity;
+	const downstreamDrift = Number.isFinite(crossingTime) ? vBG.x * crossingTime : Infinity;
+	return {
+		vBW,
+		vWG,
+		vBG,
+		groundSpeed,
+		crossingTime,
+		downstreamDrift,
+		actualPathLength: Number.isFinite(crossingTime) ? Math.hypot(riverWidth, downstreamDrift) : Infinity,
+		upstreamZeroDriftAngleDeg: boatSpeedWater > Math.abs(currentSpeed) ? radToDeg$1(Math.asin(currentSpeed / boatSpeedWater)) : null
+	};
+}
+// src/simulations/kinematics2d/Kinematics2DCanvas.tsx
+function drawVectorArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const headLen = Math.min(10, Math.max(6, len * .25));
+	const angle = Math.atan2(dy, dx);
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.lineCap = "round";
+	if (dashed) ctx.setLineDash([5, 4]);
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2 - headLen * .65 * Math.cos(angle), y2 - headLen * .65 * Math.sin(angle));
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+	ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function drawBadge$1(ctx, x, y, text, color, align = "left") {
+	ctx.save();
+	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+	ctx.textAlign = align;
+	ctx.textBaseline = "middle";
+	const metrics = ctx.measureText(text);
+	const padX = 5;
+	const bw = metrics.width + 10;
+	const bh = 18;
+	const bx = align === "center" ? x - bw / 2 : align === "right" ? x - bw + padX : x - padX;
+	const by = y - bh / 2;
+	ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+	ctx.strokeStyle = "rgba(203, 213, 225, 0.9)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.roundRect(bx, by, bw, bh, 4);
+	ctx.fill();
+	ctx.stroke();
+	ctx.fillStyle = color;
+	ctx.fillText(text, x, y);
+	ctx.restore();
+}
+function Kinematics2DCanvas(props) {
+	const { mode, tNow, vx0, vy0, ax, ay, t1, t2, tMax, launchSpeed, launchAngleDeg, launchHeight, gravity, showComplementary, radius, circSpeed0, tangentialAccel, riverWidth, boatSpeed, upstreamAngleDeg, currentSpeed, showGrid, showAxisLabels, showLabels, showComponents, showResultant, zoom, ariaLabel } = props;
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 640,
+		height: 480
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const updateSize = () => {
+			const rect = el.getBoundingClientRect();
+			const w = Math.max(300, Math.round(rect.width));
+			const h = Math.max(380, Math.min(540, Math.round(w * .75)));
+			setSize({
+				width: w,
+				height: h
+			});
+		};
+		updateSize();
+		const ro = new ResizeObserver(updateSize);
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = window.devicePixelRatio || 1;
+		canvas.width = size.width * dpr;
+		canvas.height = size.height * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		ctx.clearRect(0, 0, size.width, size.height);
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, size.width, size.height);
+		const w = size.width;
+		const h = size.height;
+		if (mode === "vectors-2d") {
+			let minX = -2;
+			let maxX = 12;
+			let minY = -2;
+			let maxY = 12;
+			for (let i = 0; i <= 60; i++) {
+				const t = i / 60 * tMax;
+				const p = position2D(0, 0, vx0, vy0, ax, ay, t);
+				minX = Math.min(minX, p.x);
+				maxX = Math.max(maxX, p.x);
+				minY = Math.min(minY, p.y);
+				maxY = Math.max(maxY, p.y);
+			}
+			const spanX = Math.max(10, maxX - minX);
+			const spanY = Math.max(10, maxY - minY);
+			const scale = Math.min((w - 84) / spanX, (h - 84) / spanY) * zoom;
+			const midX = (minX + maxX) / 2;
+			const midY = (minY + maxY) / 2;
+			const toPx = (wx, wy) => ({
+				x: w / 2 + (wx - midX) * scale,
+				y: h / 2 - (wy - midY) * scale
+			});
+			const origin = toPx(0, 0);
+			if (showGrid) {
+				ctx.strokeStyle = "#F1F5F9";
+				ctx.lineWidth = 1;
+				const stepMeters = spanX > 30 ? 5 : spanX > 15 ? 2 : 1;
+				const startGx = Math.floor((midX - w / (2 * scale)) / stepMeters) * stepMeters;
+				const endGx = Math.ceil((midX + w / (2 * scale)) / stepMeters) * stepMeters;
+				for (let gx = startGx; gx <= endGx; gx += stepMeters) {
+					const px = toPx(gx, 0).x;
+					ctx.beginPath();
+					ctx.moveTo(px, 0);
+					ctx.lineTo(px, h);
+					ctx.stroke();
+				}
+				const startGy = Math.floor((midY - h / (2 * scale)) / stepMeters) * stepMeters;
+				const endGy = Math.ceil((midY + h / (2 * scale)) / stepMeters) * stepMeters;
+				for (let gy = startGy; gy <= endGy; gy += stepMeters) {
+					const py = toPx(0, gy).y;
+					ctx.beginPath();
+					ctx.moveTo(0, py);
+					ctx.lineTo(w, py);
+					ctx.stroke();
+				}
+			}
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1.5;
+			ctx.beginPath();
+			ctx.moveTo(0, origin.y);
+			ctx.lineTo(w, origin.y);
+			ctx.moveTo(origin.x, 0);
+			ctx.lineTo(origin.x, h);
+			ctx.stroke();
+			if (showAxisLabels) {
+				ctx.fillStyle = "#64748B";
+				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("x (m)", w - 38, Math.max(16, Math.min(h - 10, origin.y - 8)));
+				ctx.fillText("y (m)", Math.max(8, Math.min(w - 40, origin.x + 8)), 16);
+			}
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.5;
+			ctx.beginPath();
+			for (let i = 0; i <= 120; i++) {
+				const t = i / 120 * tMax;
+				const p = position2D(0, 0, vx0, vy0, ax, ay, t);
+				const px = toPx(p.x, p.y);
+				if (i === 0) ctx.moveTo(px.x, px.y);
+				else ctx.lineTo(px.x, px.y);
+			}
+			ctx.stroke();
+			const r1 = position2D(0, 0, vx0, vy0, ax, ay, t1);
+			const r2 = position2D(0, 0, vx0, vy0, ax, ay, t2);
+			const p1 = toPx(r1.x, r1.y);
+			const p2 = toPx(r2.x, r2.y);
+			drawVectorArrow(ctx, origin.x, origin.y, p1.x, p1.y, "#94A3B8", 1.8, true);
+			drawVectorArrow(ctx, origin.x, origin.y, p2.x, p2.y, "#64748B", 1.8, true);
+			if (showResultant) drawVectorArrow(ctx, p1.x, p1.y, p2.x, p2.y, "#7C3AED", 2.4, true);
+			ctx.fillStyle = "#64748B";
+			ctx.beginPath();
+			ctx.arc(p1.x, p1.y, 4.5, 0, Math.PI * 2);
+			ctx.arc(p2.x, p2.y, 4.5, 0, Math.PI * 2);
+			ctx.fill();
+			const rNow = position2D(0, 0, vx0, vy0, ax, ay, tNow);
+			const vNow = velocity2D(vx0, vy0, ax, ay, tNow);
+			const pNow = toPx(rNow.x, rNow.y);
+			drawVectorArrow(ctx, origin.x, origin.y, pNow.x, pNow.y, "#2563EB", 2.2);
+			const vecScalePx = 12 * zoom;
+			const vTip = {
+				x: pNow.x + vNow.x * vecScalePx,
+				y: pNow.y - vNow.y * vecScalePx
+			};
+			drawVectorArrow(ctx, pNow.x, pNow.y, vTip.x, vTip.y, "#059669", 2.8);
+			const accelScalePx = 14 * zoom;
+			const aTip = {
+				x: pNow.x + ax * accelScalePx,
+				y: pNow.y - ay * accelScalePx
+			};
+			drawVectorArrow(ctx, pNow.x, pNow.y, aTip.x, aTip.y, "#DC2626", 2.8);
+			if (showComponents) {
+				const decomp = decomposeAcceleration2D(vNow.x, vNow.y, ax, ay);
+				const parTip = {
+					x: pNow.x + decomp.aParallelVec.x * accelScalePx,
+					y: pNow.y - decomp.aParallelVec.y * accelScalePx
+				};
+				const perpTip = {
+					x: pNow.x + decomp.aPerpVec.x * accelScalePx,
+					y: pNow.y - decomp.aPerpVec.y * accelScalePx
+				};
+				drawVectorArrow(ctx, pNow.x, pNow.y, parTip.x, parTip.y, "#D97706", 2, true);
+				drawVectorArrow(ctx, pNow.x, pNow.y, perpTip.x, perpTip.y, "#4F46E5", 2, true);
+				if (showLabels) {
+					drawBadge$1(ctx, parTip.x + 8, parTip.y - 8, "a∥", "#B45309");
+					drawBadge$1(ctx, perpTip.x + 8, perpTip.y + 8, "a⊥", "#4F46E5");
+				}
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(pNow.x, pNow.y, 6, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = "#FFFFFF";
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			if (showLabels) {
+				drawBadge$1(ctx, p1.x - 6, p1.y - 12, `t₁=${formatNum(t1, 1)}s`, "#475569", "right");
+				drawBadge$1(ctx, p2.x + 6, p2.y - 12, `t₂=${formatNum(t2, 1)}s`, "#475569", "left");
+				if (showResultant) drawBadge$1(ctx, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 12, "Δr", "#6D28D9", "center");
+				drawBadge$1(ctx, vTip.x + 8, vTip.y, "v(t)", "#047857");
+				drawBadge$1(ctx, aTip.x + 8, aTip.y, "a", "#B91C1C");
+			}
+		} else if (mode === "projectile") {
+			const summary = projectileFlightSummary(launchSpeed, launchAngleDeg, launchHeight, gravity);
+			const compSummary = projectileFlightSummary(launchSpeed, 90 - launchAngleDeg, launchHeight, gravity);
+			const maxRange = Math.max(10, summary.horizontalRange, showComplementary && launchHeight < .01 ? compSummary.horizontalRange : 0);
+			const maxH = Math.max(6, summary.maxHeight, showComplementary && launchHeight < .01 ? compSummary.maxHeight : 0);
+			const padLeft = 52;
+			const padRight = 36;
+			const padBottom = 46;
+			const padTop = 34;
+			const scale = Math.min((w - padLeft - padRight) / (maxRange * 1.12), (h - padTop - padBottom) / (maxH * 1.18)) * zoom;
+			const originX = padLeft;
+			const groundY = h - padBottom;
+			const toPx = (wx, wy) => ({
+				x: originX + wx * scale,
+				y: groundY - wy * scale
+			});
+			if (showGrid) {
+				ctx.strokeStyle = "#F1F5F9";
+				ctx.lineWidth = 1;
+				const stepM = maxRange > 80 ? 20 : maxRange > 35 ? 10 : 5;
+				for (let gx = 0; gx <= maxRange * 1.25; gx += stepM) {
+					const px = toPx(gx, 0).x;
+					ctx.beginPath();
+					ctx.moveTo(px, 24);
+					ctx.lineTo(px, groundY);
+					ctx.stroke();
+				}
+				for (let gy = 0; gy <= maxH * 1.3; gy += stepM) {
+					const py = toPx(0, gy).y;
+					ctx.beginPath();
+					ctx.moveTo(originX, py);
+					ctx.lineTo(w - 16, py);
+					ctx.stroke();
+				}
+			}
+			ctx.fillStyle = "#F1F5F9";
+			ctx.fillRect(0, groundY, w, h - groundY);
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.moveTo(16, groundY);
+			ctx.lineTo(w - 16, groundY);
+			ctx.stroke();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.5;
+			ctx.beginPath();
+			ctx.moveTo(originX, 24);
+			ctx.lineTo(originX, groundY);
+			ctx.stroke();
+			if (showAxisLabels) {
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("x (m)", w - 42, groundY + 18);
+				ctx.fillText("y (m)", 14, padTop);
+			}
+			if (launchHeight > .05) {
+				const launchPx = toPx(0, launchHeight);
+				ctx.fillStyle = "#E2E8F0";
+				ctx.fillRect(28, launchPx.y, 24, groundY - launchPx.y);
+				ctx.strokeStyle = "#94A3B8";
+				ctx.strokeRect(28, launchPx.y, 24, groundY - launchPx.y);
+			}
+			if (showComplementary && launchHeight < .05 && launchAngleDeg > 5 && launchAngleDeg < 85) {
+				ctx.save();
+				ctx.strokeStyle = "#93C5FD";
+				ctx.lineWidth = 2;
+				ctx.setLineDash([6, 4]);
+				ctx.beginPath();
+				for (let i = 0; i <= 80; i++) {
+					const t = i / 80 * compSummary.timeOfFlight;
+					const st = projectileStateAtTime(launchSpeed, 90 - launchAngleDeg, launchHeight, gravity, t);
+					const px = toPx(st.x, Math.max(0, st.y));
+					if (i === 0) ctx.moveTo(px.x, px.y);
+					else ctx.lineTo(px.x, px.y);
+				}
+				ctx.stroke();
+				ctx.restore();
+			}
+			ctx.save();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.5;
+			ctx.beginPath();
+			for (let i = 0; i <= 100; i++) {
+				const t = i / 100 * summary.timeOfFlight;
+				const st = projectileStateAtTime(launchSpeed, launchAngleDeg, launchHeight, gravity, t);
+				const px = toPx(st.x, Math.max(0, st.y));
+				if (i === 0) ctx.moveTo(px.x, px.y);
+				else ctx.lineTo(px.x, px.y);
+			}
+			ctx.stroke();
+			ctx.restore();
+			const apexPx = toPx(projectileStateAtTime(launchSpeed, launchAngleDeg, launchHeight, gravity, summary.timeToApex).x, summary.maxHeight);
+			const landPx = toPx(summary.horizontalRange, 0);
+			ctx.save();
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.setLineDash([3, 3]);
+			ctx.beginPath();
+			ctx.moveTo(apexPx.x, apexPx.y);
+			ctx.lineTo(apexPx.x, groundY);
+			ctx.stroke();
+			ctx.restore();
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(landPx.x, landPx.y, 4, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) {
+				drawBadge$1(ctx, apexPx.x, Math.max(18, apexPx.y - 24), `H = ${formatNum(summary.maxHeight, 1)} m`, "#1D4ED8", "center");
+				drawBadge$1(ctx, landPx.x, groundY + 18, `R = ${formatNum(summary.horizontalRange, 1)} m`, "#0F172A", "center");
+			}
+			const clampedT = Math.min(tNow, summary.timeOfFlight);
+			const cur = projectileStateAtTime(launchSpeed, launchAngleDeg, launchHeight, gravity, clampedT);
+			const curPx = toPx(cur.x, Math.max(0, cur.y));
+			const vArrowScale = 2.4;
+			const vxEnd = {
+				x: curPx.x + cur.vx * vArrowScale,
+				y: curPx.y
+			};
+			const vyEnd = {
+				x: curPx.x,
+				y: curPx.y - cur.vy * vArrowScale
+			};
+			const vEnd = {
+				x: curPx.x + cur.vx * vArrowScale,
+				y: curPx.y - cur.vy * vArrowScale
+			};
+			if (showComponents) {
+				drawVectorArrow(ctx, curPx.x, curPx.y, vxEnd.x, vxEnd.y, "#059669", 2, true);
+				drawVectorArrow(ctx, curPx.x, curPx.y, vyEnd.x, vyEnd.y, "#D97706", 2, true);
+			}
+			if (showResultant) drawVectorArrow(ctx, curPx.x, curPx.y, vEnd.x, vEnd.y, "#0F172A", 2.8);
+			drawVectorArrow(ctx, curPx.x, curPx.y, curPx.x, curPx.y + 34, "#DC2626", 2.2);
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.arc(curPx.x, curPx.y, 6.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = "#FFFFFF";
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			if (showLabels) {
+				if (showComponents) {
+					drawBadge$1(ctx, vxEnd.x + 6, vxEnd.y, `vx=${formatNum(cur.vx, 1)}`, "#047857");
+					if (Math.abs(cur.vy) > .3) drawBadge$1(ctx, vyEnd.x - 8, vyEnd.y, `vy=${formatNum(cur.vy, 1)}`, "#B45309", "right");
+				}
+				drawBadge$1(ctx, curPx.x, curPx.y + 44, "g", "#B91C1C", "center");
+			}
+		} else if (mode === "circular") {
+			const cx = w / 2;
+			const cy = h / 2;
+			const rPx = Math.min(w, h) * .31 * zoom;
+			const meterToPx = rPx / radius;
+			if (showGrid) {
+				ctx.strokeStyle = "#F1F5F9";
+				ctx.lineWidth = 1;
+				const step = 32;
+				for (let gx = cx % step; gx < w; gx += step) {
+					ctx.beginPath();
+					ctx.moveTo(gx, 0);
+					ctx.lineTo(gx, h);
+					ctx.stroke();
+				}
+				for (let gy = cy % step; gy < h; gy += step) {
+					ctx.beginPath();
+					ctx.moveTo(0, gy);
+					ctx.lineTo(w, gy);
+					ctx.stroke();
+				}
+			}
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(20, cy);
+			ctx.lineTo(w - 20, cy);
+			ctx.moveTo(cx, 20);
+			ctx.lineTo(cx, h - 20);
+			ctx.stroke();
+			if (showAxisLabels) {
+				ctx.fillStyle = "#64748B";
+				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("+x", w - 28, cy - 8);
+				ctx.fillText("+y", cx + 8, 22);
+			}
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 2;
+			ctx.setLineDash([6, 4]);
+			ctx.beginPath();
+			ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			const st = circularStateAtTime(radius, circSpeed0, tangentialAccel, tNow);
+			const px = cx + st.x * meterToPx;
+			const py = cy - st.y * meterToPx;
+			ctx.strokeStyle = "#93C5FD";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(cx, cy, 28, 0, -st.thetaRad, true);
+			ctx.stroke();
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			ctx.moveTo(cx, cy);
+			ctx.lineTo(px, py);
+			ctx.stroke();
+			const vScale = 6.5;
+			const aScale = Math.min(10, 72 / Math.max(4, st.aTotal));
+			const vTip = {
+				x: px + st.vx * vScale,
+				y: py - st.vy * vScale
+			};
+			drawVectorArrow(ctx, px, py, vTip.x, vTip.y, "#059669", 2.8);
+			const cos = Math.cos(st.thetaRad);
+			const sin = Math.sin(st.thetaRad);
+			const acVec = {
+				x: -st.ac * cos,
+				y: -st.ac * sin
+			};
+			const atVec = {
+				x: -st.at * sin,
+				y: st.at * cos
+			};
+			const acTip = {
+				x: px + acVec.x * aScale,
+				y: py - acVec.y * aScale
+			};
+			const atTip = {
+				x: px + atVec.x * aScale,
+				y: py - atVec.y * aScale
+			};
+			const aNetTip = {
+				x: px + st.ax * aScale,
+				y: py - st.ay * aScale
+			};
+			if (showComponents) {
+				drawVectorArrow(ctx, px, py, acTip.x, acTip.y, "#DC2626", 2.4, Math.abs(st.at) > .05);
+				if (Math.abs(st.at) > .05) {
+					drawVectorArrow(ctx, px, py, atTip.x, atTip.y, "#D97706", 2.4, true);
+					ctx.save();
+					ctx.strokeStyle = "#CBD5E1";
+					ctx.setLineDash([3, 3]);
+					ctx.beginPath();
+					ctx.moveTo(acTip.x, acTip.y);
+					ctx.lineTo(aNetTip.x, aNetTip.y);
+					ctx.moveTo(atTip.x, atTip.y);
+					ctx.lineTo(aNetTip.x, aNetTip.y);
+					ctx.stroke();
+					ctx.restore();
+				}
+			}
+			if (showResultant) drawVectorArrow(ctx, px, py, aNetTip.x, aNetTip.y, "#4F46E5", 3);
+			ctx.fillStyle = "#475569";
+			ctx.beginPath();
+			ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.arc(px, py, 7, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = "#FFFFFF";
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			if (showLabels) {
+				const rMidX = cx + st.x * meterToPx * .45;
+				const rMidY = cy - st.y * meterToPx * .45;
+				drawBadge$1(ctx, rMidX + 12, rMidY + 12, `R=${formatNum(radius, 1)}m`, "#475569", "left");
+				drawBadge$1(ctx, vTip.x + 6, vTip.y, `v=${formatNum(st.speed, 1)}`, "#047857");
+				if (showComponents) {
+					drawBadge$1(ctx, acTip.x - 8, acTip.y - 12, `ac=${formatNum(st.ac, 1)}`, "#B91C1C", "right");
+					if (Math.abs(st.at) > .05) drawBadge$1(ctx, atTip.x + 6, atTip.y - 10, `at=${formatNum(st.at, 1)}`, "#B45309");
+				}
+				if (showResultant && Math.abs(st.at) > .05) drawBadge$1(ctx, aNetTip.x, aNetTip.y - 12, `|a|=${formatNum(st.aTotal, 1)}`, "#4F46E5", "center");
+			}
+		} else {
+			const summary = riverCrossingSummary(riverWidth, boatSpeed, upstreamAngleDeg, currentSpeed);
+			const bankTopY = 76;
+			const bankBotY = h - 74;
+			const channelH = bankBotY - bankTopY;
+			const scale = channelH / riverWidth * Math.min(1.2, zoom);
+			const startX = w * .34;
+			const startY = bankBotY;
+			ctx.fillStyle = "#EFF6FF";
+			ctx.fillRect(0, bankTopY, w, channelH);
+			ctx.fillStyle = "#ECFDF5";
+			ctx.fillRect(0, 0, w, bankTopY);
+			ctx.fillRect(0, bankBotY, w, h - bankBotY);
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 2.5;
+			ctx.beginPath();
+			ctx.moveTo(0, bankTopY);
+			ctx.lineTo(w, bankTopY);
+			ctx.moveTo(0, bankBotY);
+			ctx.lineTo(w, bankBotY);
+			ctx.stroke();
+			if (showGrid && Math.abs(currentSpeed) > .05) {
+				ctx.save();
+				ctx.strokeStyle = "#BFDBFE";
+				ctx.lineWidth = 1.8;
+				const offset = tNow * currentSpeed * 18 % 80;
+				for (let row = 1; row <= 3; row++) {
+					const ry = bankTopY + channelH * row / 4;
+					for (let rx = -80 + offset; rx < w + 80; rx += 80) {
+						const dir = currentSpeed >= 0 ? 1 : -1;
+						ctx.beginPath();
+						ctx.moveTo(rx - 8 * dir, ry - 5);
+						ctx.lineTo(rx, ry);
+						ctx.lineTo(rx - 8 * dir, ry + 5);
+						ctx.stroke();
+					}
+				}
+				ctx.restore();
+			}
+			ctx.save();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.setLineDash([5, 4]);
+			ctx.beginPath();
+			ctx.moveTo(startX, bankBotY);
+			ctx.lineTo(startX, bankTopY);
+			ctx.stroke();
+			ctx.restore();
+			ctx.fillStyle = "#0F172A";
+			ctx.fillRect(startX - 10, 70, 20, 6);
+			if (showAxisLabels) {
+				drawBadge$1(ctx, startX, 54, "Target Dock (0 drift)", "#334155", "center");
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText(`River Width W = ${formatNum(riverWidth, 0)} m`, 18, 94);
+				ctx.fillText("Downstream (+x) →", w - 124, 94);
+			}
+			const effectiveTime = Number.isFinite(summary.crossingTime) ? Math.min(tNow % Math.max(.5, summary.crossingTime + 1), summary.crossingTime) : Math.min(tNow, 12);
+			const landX = Number.isFinite(summary.downstreamDrift) ? startX + summary.downstreamDrift * scale : startX + summary.vBG.x * 15 * scale;
+			const landY = Number.isFinite(summary.downstreamDrift) ? bankTopY : startY - summary.vBG.y * 15 * scale;
+			if (showResultant) {
+				ctx.save();
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 2;
+				ctx.setLineDash([4, 4]);
+				ctx.beginPath();
+				ctx.moveTo(startX, startY);
+				ctx.lineTo(landX, landY);
+				ctx.stroke();
+				ctx.restore();
+			}
+			const bx = startX + summary.vBG.x * effectiveTime * scale;
+			const by = startY - summary.vBG.y * effectiveTime * scale;
+			const vPx = 15;
+			const bwTip = {
+				x: bx + summary.vBW.x * vPx,
+				y: by - summary.vBW.y * vPx
+			};
+			const wgTip = {
+				x: bwTip.x + summary.vWG.x * vPx,
+				y: bwTip.y - summary.vWG.y * vPx
+			};
+			const bgTip = {
+				x: bx + summary.vBG.x * vPx,
+				y: by - summary.vBG.y * vPx
+			};
+			if (showComponents) {
+				drawVectorArrow(ctx, bx, by, bwTip.x, bwTip.y, "#2563EB", 2.5);
+				drawVectorArrow(ctx, bwTip.x, bwTip.y, wgTip.x, wgTip.y, "#059669", 2.5);
+			}
+			if (showResultant) drawVectorArrow(ctx, bx, by, bgTip.x, bgTip.y, "#DC2626", 3);
+			const headingCanvasAngle = Math.atan2(-summary.vBW.y, summary.vBW.x);
+			ctx.save();
+			ctx.translate(bx, by);
+			ctx.rotate(headingCanvasAngle);
+			ctx.fillStyle = "#1E293B";
+			ctx.beginPath();
+			ctx.moveTo(14, 0);
+			ctx.lineTo(-9, -7);
+			ctx.lineTo(-6, 0);
+			ctx.lineTo(-9, 7);
+			ctx.closePath();
+			ctx.fill();
+			ctx.restore();
+			if (showLabels) {
+				if (showComponents) {
+					drawBadge$1(ctx, (bx + bwTip.x) / 2 - 10, (by + bwTip.y) / 2, "v_BW", "#1D4ED8", "right");
+					drawBadge$1(ctx, (bwTip.x + wgTip.x) / 2, bwTip.y - 12, "v_WG", "#047857", "center");
+				}
+				if (showResultant) drawBadge$1(ctx, bgTip.x + 8, bgTip.y, `v_BG=${formatNum(summary.groundSpeed, 1)}`, "#B91C1C");
+				if (Number.isFinite(summary.downstreamDrift)) drawBadge$1(ctx, Math.max(60, Math.min(w - 70, landX)), 70, `Drift: ${formatNum(summary.downstreamDrift, 1)} m`, "#B91C1C", "center");
+			}
+		}
+		ctx.restore();
+	}, [
+		mode,
+		size,
+		tNow,
+		vx0,
+		vy0,
+		ax,
+		ay,
+		t1,
+		t2,
+		tMax,
+		launchSpeed,
+		launchAngleDeg,
+		launchHeight,
+		gravity,
+		showComplementary,
+		radius,
+		circSpeed0,
+		tangentialAccel,
+		riverWidth,
+		boatSpeed,
+		upstreamAngleDeg,
+		currentSpeed,
+		showGrid,
+		showAxisLabels,
+		showLabels,
+		showComponents,
+		showResultant,
+		zoom
+	]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			role: "img",
+			"aria-label": ariaLabel,
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "block rounded-lg border border-slate-100 select-none"
+		})
+	});
+}
+// src/simulations/kinematics2d/Kinematics2DLab.tsx
+var DEFAULT_DISPLAY$1 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
+	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [tNow, setTNow] = (0, import_react.useState)(1.8);
+	const [vx0, setVx0] = (0, import_react.useState)(4);
+	const [vy0, setVy0] = (0, import_react.useState)(7);
+	const [ax, setAx] = (0, import_react.useState)(1.2);
+	const [ay, setAy] = (0, import_react.useState)(-2.5);
+	const [t1, setT1] = (0, import_react.useState)(.5);
+	const [t2, setT2] = (0, import_react.useState)(3.5);
+	const tMaxVectors = 5;
+	const [launchSpeed, setLaunchSpeed] = (0, import_react.useState)(25);
+	const [launchAngleDeg, setLaunchAngleDeg] = (0, import_react.useState)(45);
+	const [launchHeight, setLaunchHeight] = (0, import_react.useState)(0);
+	const [gravity, setGravity] = (0, import_react.useState)(9.8);
+	const [showComplementary, setShowComplementary] = (0, import_react.useState)(true);
+	const [radius, setRadius] = (0, import_react.useState)(5);
+	const [circSpeed0, setCircSpeed0] = (0, import_react.useState)(6);
+	const [tangentialAccel, setTangentialAccel] = (0, import_react.useState)(0);
+	const [riverWidth, setRiverWidth] = (0, import_react.useState)(100);
+	const [boatSpeed, setBoatSpeed] = (0, import_react.useState)(5);
+	const [upstreamAngleDeg, setUpstreamAngleDeg] = (0, import_react.useState)(0);
+	const [currentSpeed, setCurrentSpeed] = (0, import_react.useState)(3);
+	const projSummary = projectileFlightSummary(launchSpeed, launchAngleDeg, launchHeight, gravity);
+	const riverSummary = riverCrossingSummary(riverWidth, boatSpeed, upstreamAngleDeg, currentSpeed);
+	const activeTMax = simConfig.id === "kinematics2d-projectile" ? Math.max(.5, projSummary.timeOfFlight) : simConfig.id === "kinematics2d-circular" ? 12 : simConfig.id === "kinematics2d-relative" ? Number.isFinite(riverSummary.crossingTime) ? riverSummary.crossingTime : 25 : tMaxVectors;
+	(0, import_react.useEffect)(() => {
+		setIsPlaying(false);
+		if (simConfig.id === "kinematics2d-projectile") setTNow(Number((projSummary.timeOfFlight * .45).toFixed(2)));
+		else if (simConfig.id === "kinematics2d-relative") setTNow(Number(Math.min(10, activeTMax * .5).toFixed(2)));
+		else if (simConfig.id === "kinematics2d-circular") setTNow(1.2);
+		else setTNow(2);
+	}, [simConfig.id]);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			setTNow((prev) => {
+				const next = prev + dt * speed;
+				return next > activeTMax ? 0 : Number(next.toFixed(3));
+			});
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [
+		isPlaying,
+		speed,
+		activeTMax
+	]);
+	const handleReset = () => {
+		setDisplayOptions(DEFAULT_DISPLAY$1);
+		setIsPlaying(false);
+		setSpeed(1);
+		if (simConfig.id === "kinematics2d-vectors") {
+			setVx0(4);
+			setVy0(7);
+			setAx(1.2);
+			setAy(-2.5);
+			setT1(.5);
+			setT2(3.5);
+			setTNow(2);
+		} else if (simConfig.id === "kinematics2d-projectile") {
+			setLaunchSpeed(25);
+			setLaunchAngleDeg(45);
+			setLaunchHeight(0);
+			setGravity(9.8);
+			setShowComplementary(true);
+			setTNow(1.8);
+		} else if (simConfig.id === "kinematics2d-circular") {
+			setRadius(5);
+			setCircSpeed0(6);
+			setTangentialAccel(0);
+			setTNow(1.2);
+		} else {
+			setRiverWidth(100);
+			setBoatSpeed(5);
+			setUpstreamAngleDeg(0);
+			setCurrentSpeed(3);
+			setTNow(10);
+		}
+	};
+	const renderByMode = () => {
+		if (simConfig.id === "kinematics2d-vectors") {
+			const ta = Math.min(t1, t2);
+			const tb = Math.max(t1, t2);
+			const r1 = position2D(0, 0, vx0, vy0, ax, ay, ta);
+			const r2 = position2D(0, 0, vx0, vy0, ax, ay, tb);
+			const dr = displacement2D(r1, r2);
+			const vAvg = averageVelocity2D(r1, r2, tb - ta);
+			const rNow = position2D(0, 0, vx0, vy0, ax, ay, tNow);
+			const vNow = velocity2D(vx0, vy0, ax, ay, tNow);
+			const vSpeed = Math.hypot(vNow.x, vNow.y);
+			const decomp = decomposeAcceleration2D(vNow.x, vNow.y, ax, ay);
+			return {
+				mode: "vectors-2d",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-vx0",
+							label: "Initial Velocity v₀x",
+							value: vx0,
+							min: -8,
+							max: 10,
+							step: .5,
+							unit: "m/s",
+							accentColor: "#059669",
+							onChange: setVx0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-vy0",
+							label: "Initial Velocity v₀y",
+							value: vy0,
+							min: -8,
+							max: 12,
+							step: .5,
+							unit: "m/s",
+							accentColor: "#059669",
+							onChange: setVy0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-ax",
+							label: "Acceleration a_x",
+							value: ax,
+							min: -4,
+							max: 4,
+							step: .2,
+							unit: "m/s²",
+							accentColor: "#DC2626",
+							onChange: setAx
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-ay",
+							label: "Acceleration a_y",
+							value: ay,
+							min: -6,
+							max: 4,
+							step: .2,
+							unit: "m/s²",
+							accentColor: "#DC2626",
+							onChange: setAy
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "pt-2 border-t border-slate-100 space-y-2.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+									id: "k2d-tnow",
+									label: "Inspect Instant t",
+									value: Math.min(tNow, tMaxVectors),
+									min: 0,
+									max: tMaxVectors,
+									step: .1,
+									unit: "s",
+									accentColor: "#2563EB",
+									onChange: (val) => {
+										setIsPlaying(false);
+										setTNow(val);
+									}
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+									id: "k2d-t1",
+									label: "Interval Start t₁",
+									value: t1,
+									min: 0,
+									max: 4.5,
+									step: .25,
+									unit: "s",
+									accentColor: "#64748B",
+									onChange: (v) => setT1(Math.min(v, t2 - .25))
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+									id: "k2d-t2",
+									label: "Interval End t₂",
+									value: t2,
+									min: .5,
+									max: tMaxVectors,
+									step: .25,
+									unit: "s",
+									accentColor: "#7C3AED",
+									onChange: (v) => setT2(Math.max(v, t1 + .25))
+								})
+							]
+						})
+					]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3 text-xs",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-2.5 rounded-lg bg-blue-50 border border-blue-200",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-blue-700 font-medium",
+										children: "Position |r(t)|"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "font-mono font-bold text-base text-blue-950 tabular-nums mt-0.5",
+										children: [formatNum(Math.hypot(rNow.x, rNow.y), 2), " m"]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-2.5 rounded-lg bg-emerald-50 border border-emerald-200",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-emerald-700 font-medium",
+										children: "Speed |v(t)|"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "font-mono font-bold text-base text-emerald-950 tabular-nums mt-0.5",
+										children: [formatNum(vSpeed, 2), " m/s"]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-2.5 rounded-lg bg-amber-50 border border-amber-200",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-amber-800 font-medium",
+										children: "Parallel a_∥"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "font-mono font-bold text-base text-amber-950 tabular-nums mt-0.5",
+										children: [formatNum(decomp.aParallelSigned, 2), " m/s²"]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-2.5 rounded-lg bg-indigo-50 border border-indigo-200",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-indigo-700 font-medium",
+										children: "Normal a_⊥"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "font-mono font-bold text-base text-indigo-950 tabular-nums mt-0.5",
+										children: [formatNum(decomp.aPerpMag, 2), " m/s²"]
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg border border-slate-200 bg-white space-y-1 overflow-x-auto",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `\\vec{r}(${formatNum(tNow, 1)}) = (${formatNum(rNow.x, 1)}\\hat{i} + ${formatNum(rNow.y, 1)}\\hat{j})\\text{ m}` }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `\\vec{v}(${formatNum(tNow, 1)}) = (${formatNum(vNow.x, 1)}\\hat{i} + ${formatNum(vNow.y, 1)}\\hat{j})\\text{ m/s}` }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `\\Delta\\vec{r} = (${formatNum(dr.x, 1)}\\hat{i} + ${formatNum(dr.y, 1)}\\hat{j})\\text{ m}` }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `|\\vec{v}_{\\text{avg}}| = ${formatNum(Math.hypot(vAvg.x, vAvg.y), 2)}\\text{ m/s}` })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-slate-600 leading-relaxed",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathText, { text: decomp.isSpeedingUp ? "Because $a_\\parallel > 0$, speed is currently **increasing** while $a_\\perp$ curves the path." : "Because $a_\\parallel \\le 0$, speed is **decreasing or stationary** while $a_\\perp$ curves the path." })
+						})
+					]
+				})
+			};
+		}
+		if (simConfig.id === "kinematics2d-projectile") {
+			const clampedT = Math.min(tNow, projSummary.timeOfFlight);
+			const cur = projectileStateAtTime(launchSpeed, launchAngleDeg, launchHeight, gravity, clampedT);
+			return {
+				mode: "projectile",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-v0",
+							label: "Launch Speed v₀",
+							value: launchSpeed,
+							min: 5,
+							max: 45,
+							step: 1,
+							unit: "m/s",
+							accentColor: "#2563EB",
+							onChange: setLaunchSpeed
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-theta",
+							label: "Launch Angle θ₀",
+							value: launchAngleDeg,
+							min: 5,
+							max: 85,
+							step: 1,
+							unit: "°",
+							accentColor: "#059669",
+							onChange: setLaunchAngleDeg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-y0",
+							label: "Launch Height y₀",
+							value: launchHeight,
+							min: 0,
+							max: 30,
+							step: 1,
+							unit: "m",
+							accentColor: "#64748B",
+							onChange: setLaunchHeight
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-g",
+							label: "Gravity g",
+							value: gravity,
+							min: 1.6,
+							max: 20,
+							step: .2,
+							unit: "m/s²",
+							accentColor: "#DC2626",
+							onChange: setGravity
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-proj-t",
+							label: "Flight Time t",
+							value: clampedT,
+							min: 0,
+							max: Number(projSummary.timeOfFlight.toFixed(2)),
+							step: .05,
+							unit: "s",
+							accentColor: "#2563EB",
+							onChange: (val) => {
+								setIsPlaying(false);
+								setTNow(val);
+							}
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "flex items-center gap-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "checkbox",
+								checked: showComplementary,
+								onChange: (e) => setShowComplementary(e.target.checked),
+								className: "accent-blue-600"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"Show complementary angle (",
+								90 - launchAngleDeg,
+								"°) arc when y₀ = 0"
+							] })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap gap-1.5 pt-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setLaunchSpeed(25);
+									setLaunchAngleDeg(45);
+									setLaunchHeight(0);
+									setGravity(9.8);
+								},
+								className: "px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700",
+								children: "Max Range (45°)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setLaunchSpeed(20);
+									setLaunchAngleDeg(30);
+									setLaunchHeight(0);
+									setGravity(9.8);
+									setShowComplementary(true);
+								},
+								className: "px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700",
+								children: "30° vs 60° Pair"
+							})]
+						})
+					]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-2 gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-blue-50 border border-blue-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-blue-700 font-medium",
+									children: "Range R"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-blue-950 tabular-nums mt-0.5",
+									children: [formatNum(projSummary.horizontalRange, 2), " m"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-emerald-50 border border-emerald-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-emerald-700 font-medium",
+									children: "Max Height H"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-emerald-950 tabular-nums mt-0.5",
+									children: [formatNum(projSummary.maxHeight, 2), " m"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-slate-600 font-medium",
+									children: "Flight Time"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-slate-900 tabular-nums mt-0.5",
+									children: [formatNum(projSummary.timeOfFlight, 2), " s"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-amber-50 border border-amber-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-amber-800 font-medium",
+									children: "Speed at t"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-amber-950 tabular-nums mt-0.5",
+									children: [formatNum(cur.speed, 2), " m/s"]
+								})]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg border border-slate-200 bg-white space-y-1 overflow-x-auto",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `x(${formatNum(clampedT, 2)}) = ${formatNum(cur.x, 2)}\\text{ m}` }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `y(${formatNum(clampedT, 2)}) = ${formatNum(Math.max(0, cur.y), 2)}\\text{ m}` }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `v_x = ${formatNum(cur.vx, 2)}\\text{ m/s}` }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `v_y = ${formatNum(cur.vy, 2)}\\text{ m/s}` })
+						]
+					})]
+				})
+			};
+		}
+		if (simConfig.id === "kinematics2d-circular") {
+			const st = circularStateAtTime(radius, circSpeed0, tangentialAccel, tNow);
+			return {
+				mode: "circular",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-circ-r",
+							label: "Orbit Radius R",
+							value: radius,
+							min: 2,
+							max: 15,
+							step: .5,
+							unit: "m",
+							accentColor: "#2563EB",
+							onChange: setRadius
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-circ-v0",
+							label: "Initial Speed v₀",
+							value: circSpeed0,
+							min: 1,
+							max: 20,
+							step: .5,
+							unit: "m/s",
+							accentColor: "#059669",
+							onChange: setCircSpeed0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-circ-at",
+							label: "Tangential Accel a_t",
+							value: tangentialAccel,
+							min: -4,
+							max: 6,
+							step: .5,
+							unit: "m/s²",
+							accentColor: "#D97706",
+							onChange: setTangentialAccel
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "k2d-circ-t",
+							label: "Clock Time t",
+							value: Math.min(tNow, 12),
+							min: 0,
+							max: 12,
+							step: .1,
+							unit: "s",
+							accentColor: "#4F46E5",
+							onChange: (val) => {
+								setIsPlaying(false);
+								setTNow(val);
+							}
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap gap-1.5 pt-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setTangentialAccel(0);
+									setCircSpeed0(6);
+									setRadius(5);
+								},
+								className: "px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700",
+								children: "Uniform (a_t = 0)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setTangentialAccel(2.5);
+									setCircSpeed0(3);
+									setRadius(6);
+									setTNow(1.5);
+								},
+								className: "px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700",
+								children: "Speeding Up"
+							})]
+						})
+					]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-2 gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-emerald-50 border border-emerald-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-emerald-700 font-medium",
+									children: "Speed v(t)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-emerald-950 tabular-nums mt-0.5",
+									children: [formatNum(st.speed, 2), " m/s"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-red-50 border border-red-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-red-700 font-medium",
+									children: "Centripetal a_c"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-red-950 tabular-nums mt-0.5",
+									children: [formatNum(st.ac, 2), " m/s²"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-amber-50 border border-amber-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-amber-800 font-medium",
+									children: "Tangential a_t"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-amber-950 tabular-nums mt-0.5",
+									children: [formatNum(st.at, 2), " m/s²"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-2.5 rounded-lg bg-indigo-50 border border-indigo-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-indigo-700 font-medium",
+									children: "Total |a|"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono font-bold text-base text-indigo-950 tabular-nums mt-0.5",
+									children: [formatNum(st.aTotal, 2), " m/s²"]
+								})]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg border border-slate-200 bg-white space-y-1 overflow-x-auto",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `a_c = \\frac{${formatNum(st.speed, 2)}^2}{${formatNum(radius, 1)}} = ${formatNum(st.ac, 2)}\\text{ m/s}^2` }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `|\\vec{a}| = \\sqrt{a_c^2 + a_t^2} = ${formatNum(st.aTotal, 2)}\\text{ m/s}^2` }),
+							st.period !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `T = \\frac{2\\pi R}{v} = ${formatNum(st.period, 2)}\\text{ s}` })
+						]
+					})]
+				})
+			};
+		}
+		return {
+			mode: "relative",
+			leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "k2d-rel-w",
+						label: "River Width W",
+						value: riverWidth,
+						min: 40,
+						max: 200,
+						step: 10,
+						unit: "m",
+						accentColor: "#475569",
+						onChange: setRiverWidth
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "k2d-rel-vb",
+						label: "Boat Speed v_BW",
+						value: boatSpeed,
+						min: 2,
+						max: 12,
+						step: .5,
+						unit: "m/s",
+						accentColor: "#2563EB",
+						onChange: setBoatSpeed
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "k2d-rel-vw",
+						label: "Current Speed v_WG",
+						value: currentSpeed,
+						min: 0,
+						max: 8,
+						step: .5,
+						unit: "m/s",
+						accentColor: "#059669",
+						onChange: setCurrentSpeed
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "k2d-rel-ang",
+						label: "Upstream Steering α",
+						value: upstreamAngleDeg,
+						min: -45,
+						max: 70,
+						step: 1,
+						unit: "°",
+						accentColor: "#DC2626",
+						onChange: setUpstreamAngleDeg
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5 pt-1",
+						children: [riverSummary.upstreamZeroDriftAngleDeg !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setUpstreamAngleDeg(Number(riverSummary.upstreamZeroDriftAngleDeg.toFixed(1))),
+							className: "px-2.5 py-1 rounded border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs font-medium text-blue-800",
+							children: [
+								"Zero-Drift Angle (",
+								formatNum(riverSummary.upstreamZeroDriftAngleDeg, 1),
+								"°)"
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setUpstreamAngleDeg(0),
+							className: "px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700",
+							children: "Fastest Crossing (0°)"
+						})]
+					})
+				]
+			}),
+			rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3 text-xs",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-red-50 border border-red-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-red-700 font-medium",
+								children: "Ground Speed |v_BG|"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "font-mono font-bold text-base text-red-950 tabular-nums mt-0.5",
+								children: [formatNum(riverSummary.groundSpeed, 2), " m/s"]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-blue-50 border border-blue-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-700 font-medium",
+								children: "Crossing Time"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "font-mono font-bold text-base text-blue-950 tabular-nums mt-0.5",
+								children: Number.isFinite(riverSummary.crossingTime) ? `${formatNum(riverSummary.crossingTime, 2)} s` : "∞"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-600 font-medium",
+								children: "Downstream Drift"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "font-mono font-bold text-base text-slate-900 tabular-nums mt-0.5",
+								children: Number.isFinite(riverSummary.downstreamDrift) ? `${formatNum(riverSummary.downstreamDrift, 1)} m` : "∞"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-emerald-50 border border-emerald-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-700 font-medium",
+								children: "Zero-Drift α*"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "font-mono font-bold text-base text-emerald-950 tabular-nums mt-0.5",
+								children: riverSummary.upstreamZeroDriftAngleDeg !== null ? `${formatNum(riverSummary.upstreamZeroDriftAngleDeg, 1)}°` : "Impossible"
+							})]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg border border-slate-200 bg-white space-y-1 overflow-x-auto",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `\\vec{v}_{BW} = (${formatNum(riverSummary.vBW.x, 2)}\\hat{i} + ${formatNum(riverSummary.vBW.y, 2)}\\hat{j})\\text{ m/s}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: `\\vec{v}_{BG} = (${formatNum(riverSummary.vBG.x, 2)}\\hat{i} + ${formatNum(riverSummary.vBG.y, 2)}\\hat{j})\\text{ m/s}` })]
+				})]
+			})
+		};
+	};
+	const view = renderByMode();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims2D,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsZoom: true,
+		supportsResultantToggle: true,
+		supportsComponentsToggle: true,
+		leftControls: view.leftControls,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Kinematics2DCanvas, {
+			mode: view.mode,
+			tNow,
+			vx0,
+			vy0,
+			ax,
+			ay,
+			t1: Math.min(t1, t2),
+			t2: Math.max(t1, t2),
+			tMax: tMaxVectors,
+			launchSpeed,
+			launchAngleDeg,
+			launchHeight,
+			gravity,
+			showComplementary,
+			radius,
+			circSpeed0,
+			tangentialAccel,
+			riverWidth,
+			boatSpeed,
+			upstreamAngleDeg,
+			currentSpeed,
+			showGrid: displayOptions.showGrid,
+			showAxisLabels: displayOptions.showAxisLabels,
+			showLabels: displayOptions.showVectorLabels,
+			showComponents: displayOptions.showComponents,
+			showResultant: displayOptions.showResultant,
+			zoom: displayOptions.zoom,
+			ariaLabel: simConfig.title
+		}),
+		rightCalculations: view.rightCalculations,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/circularMotionMath.ts
+function polarUnitVectors(thetaRad) {
+	const c = Math.cos(thetaRad);
+	const s = Math.sin(thetaRad);
+	return {
+		rHat: {
+			x: c,
+			y: s
+		},
+		thetaHat: {
+			x: -s,
+			y: c
+		}
+	};
+}
+function chordVelocityApprox(radius, omega, deltaT) {
+	const dt = Math.max(1e-6, Math.abs(deltaT));
+	const deltaTheta = Math.abs(omega) * dt;
+	const chordLength = 2 * radius * Math.sin(deltaTheta / 2);
+	const chordSpeed = chordLength / dt;
+	const tangentSpeed = radius * Math.abs(omega);
+	return {
+		deltaTheta,
+		chordLength,
+		chordSpeed,
+		tangentSpeed,
+		relativeDiffPct: tangentSpeed > 1e-9 ? Math.abs(tangentSpeed - chordSpeed) / tangentSpeed * 100 : 0
+	};
+}
+function ucmPeriodAndFrequency(radius, omega) {
+	const w = Math.abs(omega);
+	return {
+		speed: radius * w,
+		period: w > 1e-9 ? 2 * Math.PI / w : Infinity,
+		frequency: w > 1e-9 ? w / (2 * Math.PI) : 0,
+		radialAccel: -radius * omega * omega
+	};
+}
+/**
+* Integrates alpha(t) = alpha0 + gamma * t cleanly from initial (theta0, omega0).
+*/
+function angularKinematicsAtTime(theta0, omega0, alpha0, gamma, t) {
+	const alpha = alpha0 + gamma * t;
+	const omega = omega0 + alpha0 * t + .5 * gamma * t * t;
+	return {
+		t,
+		theta: theta0 + omega0 * t + .5 * alpha0 * t * t + 1 / 6 * gamma * t * t * t,
+		omega,
+		alpha
+	};
+}
+function circularComponents(radius, theta, omega, alpha) {
+	const { rHat, thetaHat } = polarUnitVectors(theta);
+	const vTheta = radius * omega;
+	const aRadialScalar = -radius * omega * omega;
+	const aTangentialScalar = radius * alpha;
+	const rVec = {
+		x: radius * rHat.x,
+		y: radius * rHat.y
+	};
+	const vVec = {
+		x: vTheta * thetaHat.x,
+		y: vTheta * thetaHat.y
+	};
+	const aRadialVec = {
+		x: aRadialScalar * rHat.x,
+		y: aRadialScalar * rHat.y
+	};
+	const aTangentialVec = {
+		x: aTangentialScalar * thetaHat.x,
+		y: aTangentialScalar * thetaHat.y
+	};
+	return {
+		rVec,
+		vVec,
+		aRadialVec,
+		aTangentialVec,
+		aNetVec: {
+			x: aRadialVec.x + aTangentialVec.x,
+			y: aRadialVec.y + aTangentialVec.y
+		},
+		speed: Math.abs(vTheta),
+		aRadialScalar,
+		aTangentialScalar,
+		aMag: Math.hypot(aRadialScalar, aTangentialScalar)
+	};
+}
+function cross3D(a, b) {
+	return {
+		x: a.y * b.z - a.z * b.y,
+		y: a.z * b.x - a.x * b.z,
+		z: a.x * b.y - a.y * b.x
+	};
+}
+function rightHandCircular3D(radius, theta, omegaZ, alphaZ) {
+	const r3 = {
+		x: radius * Math.cos(theta),
+		y: radius * Math.sin(theta),
+		z: 0
+	};
+	const omega3 = {
+		x: 0,
+		y: 0,
+		z: omegaZ
+	};
+	const alpha3 = {
+		x: 0,
+		y: 0,
+		z: alphaZ
+	};
+	const v3 = cross3D(omega3, r3);
+	const aTangential3 = cross3D(alpha3, r3);
+	const aCentripetal3 = cross3D(omega3, v3);
+	return {
+		r3,
+		omega3,
+		alpha3,
+		v3,
+		aTangential3,
+		aCentripetal3,
+		aNet3: {
+			x: aTangential3.x + aCentripetal3.x,
+			y: aTangential3.y + aCentripetal3.y,
+			z: aTangential3.z + aCentripetal3.z
+		}
+	};
+}
+function centralPolarKinematics(input) {
+	const { r, rDot, rDDot, theta, thetaDot, thetaDDot } = input;
+	const { rHat, thetaHat } = polarUnitVectors(theta);
+	const vRadial = rDot;
+	const vTheta = r * thetaDot;
+	const aRadialSecondDeriv = rDDot;
+	const centripetalTerm = -r * thetaDot * thetaDot;
+	const aRadialTotal = aRadialSecondDeriv + centripetalTerm;
+	const eulerTerm = r * thetaDDot;
+	const coriolisTerm = 2 * rDot * thetaDot;
+	const aThetaTotal = eulerTerm + coriolisTerm;
+	const rVec = {
+		x: r * rHat.x,
+		y: r * rHat.y
+	};
+	const vVec = {
+		x: vRadial * rHat.x + vTheta * thetaHat.x,
+		y: vRadial * rHat.y + vTheta * thetaHat.y
+	};
+	const aVec = {
+		x: aRadialTotal * rHat.x + aThetaTotal * thetaHat.x,
+		y: aRadialTotal * rHat.y + aThetaTotal * thetaHat.y
+	};
+	const aCoriolisVec = {
+		x: coriolisTerm * thetaHat.x,
+		y: coriolisTerm * thetaHat.y
+	};
+	const aCentripetalVec = {
+		x: centripetalTerm * rHat.x,
+		y: centripetalTerm * rHat.y
+	};
+	return {
+		rVec,
+		vVec,
+		vRadial,
+		vTheta,
+		speed: Math.hypot(vRadial, vTheta),
+		aRadialSecondDeriv,
+		centripetalTerm,
+		aRadialTotal,
+		eulerTerm,
+		coriolisTerm,
+		aThetaTotal,
+		aVec,
+		aCoriolisVec,
+		aCentripetalVec,
+		aMag: Math.hypot(aRadialTotal, aThetaTotal)
+	};
+}
+function spiralStateAtTime(spiralType, r0, rate, omega, t) {
+	const theta = omega * t;
+	const r = spiralType === "linear" ? r0 + rate * t : r0 * Math.exp(rate * t);
+	const rDot = spiralType === "linear" ? rate : rate * r;
+	const rDDot = spiralType === "linear" ? 0 : rate * rate * r;
+	return {
+		...centralPolarKinematics({
+			r,
+			rDot,
+			rDDot,
+			theta,
+			thetaDot: omega,
+			thetaDDot: 0
+		}),
+		r,
+		rDot,
+		rDDot,
+		theta
+	};
+}
+function orbitTypeFromEccentricity(e) {
+	if (Math.abs(e) < 1e-4) return "Circular";
+	if (e < .9999) return "Elliptical";
+	if (Math.abs(e - 1) <= 1e-4) return "Parabolic";
+	return "Hyperbolic (Scattering)";
+}
+function conicOrbitRadius(eccentricity, semiLatusRectum, thetaRad) {
+	const denom = 1 + eccentricity * Math.cos(thetaRad);
+	if (denom <= .04) return Infinity;
+	return semiLatusRectum / denom;
+}
+// src/simulations/circular/CircularMotionCanvas.tsx
+function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const headLen = Math.min(10, Math.max(6, len * .24));
+	const angle = Math.atan2(dy, dx);
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.lineCap = "round";
+	if (dashed) ctx.setLineDash([5, 4]);
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2 - headLen * .65 * Math.cos(angle), y2 - headLen * .65 * Math.sin(angle));
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+	ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function drawBadge(ctx, x, y, text, color, align = "left") {
+	ctx.save();
+	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+	ctx.textAlign = align;
+	ctx.textBaseline = "middle";
+	const metrics = ctx.measureText(text);
+	const padX = 5;
+	const bw = metrics.width + 10;
+	const bh = 18;
+	const bx = align === "center" ? x - bw / 2 : align === "right" ? x - bw + padX : x - padX;
+	const by = y - bh / 2;
+	ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+	ctx.strokeStyle = "rgba(203, 213, 225, 0.9)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.roundRect(bx, by, bw, bh, 4);
+	ctx.fill();
+	ctx.stroke();
+	ctx.fillStyle = color;
+	ctx.fillText(text, x, y);
+	ctx.restore();
+}
+function drawCartesianGrid(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels) {
+	if (showGrid) {
+		const stepPx = Math.max(24, pxPerUnit);
+		ctx.strokeStyle = "#F1F5F9";
+		ctx.lineWidth = 1;
+		for (let x = ox % stepPx; x < w; x += stepPx) {
+			ctx.beginPath();
+			ctx.moveTo(x, 0);
+			ctx.lineTo(x, h);
+			ctx.stroke();
+		}
+		for (let y = oy % stepPx; y < h; y += stepPx) {
+			ctx.beginPath();
+			ctx.moveTo(0, y);
+			ctx.lineTo(w, y);
+			ctx.stroke();
+		}
+	}
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.4;
+	ctx.beginPath();
+	ctx.moveTo(16, oy);
+	ctx.lineTo(w - 16, oy);
+	ctx.moveTo(ox, 16);
+	ctx.lineTo(ox, h - 16);
+	ctx.stroke();
+	if (showAxisLabels) {
+		ctx.fillStyle = "#64748B";
+		ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+		ctx.textAlign = "right";
+		ctx.fillText("x (m)", w - 20, oy - 8);
+		ctx.textAlign = "left";
+		ctx.fillText("y (m)", ox + 8, 24);
+	}
+}
+function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha0, gamma, tMax, alphaZ, latitudeAngleDeg, centralSubMode, spiralType, r0, radialRate, eccentricity, showGrid, showAxisLabels, showLabels, showComponents, showResultant, zoom, ariaLabel }) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 720,
+		height: 470
+	});
+	const [orbitYawDeg, setOrbitYawDeg] = (0, import_react.useState)(-34);
+	const [orbitPitchDeg, setOrbitPitchDeg] = (0, import_react.useState)(28);
+	const dragRef = (0, import_react.useRef)({
+		active: false,
+		x: 0,
+		y: 0
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(320, Math.round(entry.contentRect.width));
+				setSize({
+					width: w,
+					height: w < 640 ? 390 : 475
+				});
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		canvas.width = size.width * dpr;
+		canvas.height = size.height * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const w = size.width;
+		const h = size.height;
+		ctx.clearRect(0, 0, w, h);
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, w, h);
+		if (mode === "polar-vectors") {
+			const splitX = w >= 640 ? w * .6 : w;
+			const ox = splitX * .48;
+			const oy = h * .54;
+			const pxPerM = Math.min(splitX, h) * .068 * zoom;
+			drawCartesianGrid(ctx, splitX, h, ox, oy, pxPerM, showGrid, showAxisLabels);
+			const theta1 = omega * tNow;
+			const theta2 = omega * (tNow + deltaT);
+			const rPx = radius * pxPerM;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.6;
+			ctx.setLineDash([5, 4]);
+			ctx.beginPath();
+			ctx.arc(ox, oy, rPx, 0, Math.PI * 2);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			const p1x = ox + rPx * Math.cos(theta1);
+			const p1y = oy - rPx * Math.sin(theta1);
+			const p2x = ox + rPx * Math.cos(theta2);
+			const p2y = oy - rPx * Math.sin(theta2);
+			drawArrow(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
+			if (showResultant) {
+				drawArrow(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
+				drawArrow(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
+				if (showLabels) drawBadge(ctx, (p1x + p2x) / 2 + 8, (p1y + p2y) / 2 - 12, "Δr chord", "#DC2626");
+			}
+			const { rHat, thetaHat } = polarUnitVectors(theta1);
+			const basisLen = 46;
+			if (showComponents) {
+				drawArrow(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
+				drawArrow(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
+				if (showLabels) {
+					drawBadge(ctx, p1x + rHat.x * 60, p1y - rHat.y * 60, "r̂", "#0284C7", "center");
+					drawBadge(ctx, p1x + thetaHat.x * 62, p1y - thetaHat.y * 62, "θ̂", "#059669", "center");
+				}
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(p1x, p1y, 5.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#64748B";
+			ctx.beginPath();
+			ctx.arc(p2x, p2y, 4, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) drawBadge(ctx, (ox + p1x) / 2 - 10, (oy + p1y) / 2 + 10, `r(t) = ${formatNum(radius, 1)} m`, "#1D4ED8", "center");
+			if (w >= 640) {
+				const panelX = splitX + 12;
+				const panelW = w - panelX - 16;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(panelX, 16, panelW, h - 32, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Velocity Vector Triangle (Sec 4.4.1)", panelX + 14, 38);
+				ctx.fillStyle = "#64748B";
+				ctx.font = "500 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Tail-to-tail v(t) and v(t + Δt)", panelX + 14, 56);
+				const vx0 = panelX + panelW * .5;
+				const vy0 = h * .45;
+				const b1 = polarUnitVectors(theta1).thetaHat;
+				const b2 = polarUnitVectors(theta2).thetaHat;
+				const sign = omega >= 0 ? 1 : -1;
+				const vLen = Math.min(panelW * .34, 78);
+				const v1x = vx0 + sign * b1.x * vLen;
+				const v1y = vy0 - sign * b1.y * vLen;
+				const v2x = vx0 + sign * b2.x * vLen;
+				const v2y = vy0 - sign * b2.y * vLen;
+				drawArrow(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawBadge(ctx, v1x + 8, v1y, "v₁", "#059669");
+				drawBadge(ctx, v2x + 8, v2y, "v₂", "#0284C7");
+				drawBadge(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 14, "Δv → −r̂", "#DC2626", "center");
+				const ux0 = panelX + panelW * .5;
+				const uy0 = h * .78;
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.arc(ux0, uy0, 36, 0, Math.PI * 2);
+				ctx.stroke();
+				drawArrow(ctx, ux0, uy0, ux0 + rHat.x * 36, uy0 - rHat.y * 36, "#0284C7", 2.2);
+				drawArrow(ctx, ux0, uy0, ux0 + thetaHat.x * 36, uy0 - thetaHat.y * 36, "#059669", 2.2);
+				drawBadge(ctx, panelX + 14, h - 32, "dr̂/dt = ω θ̂   ·   dθ̂/dt = −ω r̂", "#334155");
+			}
+			return;
+		}
+		if (mode === "accel-integral") {
+			const splitX = w >= 680 ? w * .45 : w;
+			const ox = splitX * .5;
+			const oy = h * .52;
+			const rPx = Math.min(splitX, h) * .31 * zoom;
+			drawCartesianGrid(ctx, splitX, h, ox, oy, rPx / Math.max(1, radius), showGrid, showAxisLabels);
+			const kin = angularKinematicsAtTime(0, omega0, alpha0, gamma, tNow);
+			const comp = circularComponents(radius, kin.theta, kin.omega, kin.alpha);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.6;
+			ctx.setLineDash([5, 4]);
+			ctx.beginPath();
+			ctx.arc(ox, oy, rPx, 0, Math.PI * 2);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			const px = ox + rPx * Math.cos(kin.theta);
+			const py = oy - rPx * Math.sin(kin.theta);
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			ctx.moveTo(ox, oy);
+			ctx.lineTo(px, py);
+			ctx.stroke();
+			const velScale = 6.5;
+			const accScale = 3.2;
+			drawArrow(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
+			if (showComponents) {
+				drawArrow(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
+				drawArrow(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
+			}
+			if (showResultant) drawArrow(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(px, py, 6, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) {
+				drawBadge(ctx, px + comp.vVec.x * velScale + 8, py - comp.vVec.y * velScale, "v", "#059669");
+				if (showComponents) {
+					drawBadge(ctx, px + comp.aRadialVec.x * accScale - 6, py - comp.aRadialVec.y * accScale + 12, "a_r", "#DC2626", "center");
+					if (Math.abs(comp.aTangentialScalar) > .15) drawBadge(ctx, px + comp.aTangentialVec.x * accScale + 8, py - comp.aTangentialVec.y * accScale - 8, "a_θ", "#D97706");
+				}
+				if (showResultant) drawBadge(ctx, px + comp.aNetVec.x * accScale + 10, py - comp.aNetVec.y * accScale + 8, "a", "#4F46E5");
+			}
+			if (w >= 680) {
+				const gx0 = splitX + 42;
+				const gw = w - gx0 - 20;
+				const panels = [
+					{
+						title: "α(t) [rad/s²]  (Area = Δω)",
+						color: "#DC2626",
+						fill: "rgba(220, 38, 38, 0.14)",
+						fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).alpha
+					},
+					{
+						title: "ω(t) [rad/s]  (Area = Δθ)",
+						color: "#059669",
+						fill: "rgba(5, 150, 105, 0.14)",
+						fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).omega
+					},
+					{
+						title: "θ(t) [rad]",
+						color: "#2563EB",
+						fill: "rgba(37, 99, 235, 0.12)",
+						fn: (t) => angularKinematicsAtTime(0, omega0, alpha0, gamma, t).theta
+					}
+				];
+				const panelH = (h - 48) / 3;
+				panels.forEach((p, idx) => {
+					const top = 14 + idx * (panelH + 10);
+					ctx.fillStyle = "#F8FAFC";
+					ctx.strokeStyle = "#E2E8F0";
+					ctx.lineWidth = 1;
+					ctx.beginPath();
+					ctx.roundRect(gx0, top, gw, panelH, 8);
+					ctx.fill();
+					ctx.stroke();
+					const samples = 60;
+					let yMin = 0;
+					let yMax = 0;
+					for (let i = 0; i <= samples; i++) {
+						const val = p.fn(i / samples * tMax);
+						yMin = Math.min(yMin, val);
+						yMax = Math.max(yMax, val);
+					}
+					const span = Math.max(2, yMax - yMin);
+					yMin -= span * .15;
+					yMax += span * .15;
+					const toPy = (val) => top + panelH - 14 - (val - yMin) / (yMax - yMin) * (panelH - 32);
+					const toPx = (t) => gx0 + 12 + t / tMax * (gw - 24);
+					const zeroY = toPy(0);
+					ctx.strokeStyle = "#CBD5E1";
+					ctx.lineWidth = 1;
+					ctx.beginPath();
+					ctx.moveTo(gx0 + 10, zeroY);
+					ctx.lineTo(gx0 + gw - 10, zeroY);
+					ctx.stroke();
+					ctx.fillStyle = p.fill;
+					ctx.beginPath();
+					ctx.moveTo(toPx(0), zeroY);
+					const nNow = Math.max(2, Math.round(tNow / tMax * samples));
+					for (let i = 0; i <= nNow; i++) {
+						const ti = i / nNow * tNow;
+						ctx.lineTo(toPx(ti), toPy(p.fn(ti)));
+					}
+					ctx.lineTo(toPx(tNow), zeroY);
+					ctx.closePath();
+					ctx.fill();
+					ctx.strokeStyle = p.color;
+					ctx.lineWidth = 2.2;
+					ctx.beginPath();
+					for (let i = 0; i <= samples; i++) {
+						const ti = i / samples * tMax;
+						const cx = toPx(ti);
+						const cy = toPy(p.fn(ti));
+						if (i === 0) ctx.moveTo(cx, cy);
+						else ctx.lineTo(cx, cy);
+					}
+					ctx.stroke();
+					const curVal = p.fn(tNow);
+					ctx.fillStyle = p.color;
+					ctx.beginPath();
+					ctx.arc(toPx(tNow), toPy(curVal), 4, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.fillStyle = "#334155";
+					ctx.font = "600 10px ui-sans-serif, system-ui, sans-serif";
+					ctx.fillText(p.title, gx0 + 10, top + 14);
+				});
+			}
+			return;
+		}
+		if (mode === "angular-3d") {
+			const yaw = orbitYawDeg * Math.PI / 180;
+			const pitch = orbitPitchDeg * Math.PI / 180;
+			const project = (vx, vy, vz) => {
+				const x1 = vx * Math.cos(yaw) - vy * Math.sin(yaw);
+				const y2 = (vx * Math.sin(yaw) + vy * Math.cos(yaw)) * Math.sin(pitch) - vz * Math.cos(pitch);
+				const scale = 32 * zoom;
+				return {
+					x: w * .5 + x1 * scale,
+					y: h * .56 + y2 * scale
+				};
+			};
+			const o = project(0, 0, 0);
+			const axX = project(4.8, 0, 0);
+			const axY = project(0, 4.8, 0);
+			const axZTop = project(0, 0, 4.5);
+			const axZBot = project(0, 0, -3.5);
+			const phiRad = latitudeAngleDeg * Math.PI / 180;
+			const rPerp = radius * Math.sin(phiRad);
+			const zRing = radius * Math.cos(phiRad);
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			for (let i = 0; i <= 64; i++) {
+				const a = i / 64 * Math.PI * 2;
+				const p = project(radius * Math.cos(a), radius * Math.sin(a), 0);
+				if (i === 0) ctx.moveTo(p.x, p.y);
+				else ctx.lineTo(p.x, p.y);
+			}
+			ctx.stroke();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.8;
+			ctx.setLineDash([4, 4]);
+			ctx.beginPath();
+			for (let i = 0; i <= 64; i++) {
+				const a = i / 64 * Math.PI * 2;
+				const p = project(rPerp * Math.cos(a), rPerp * Math.sin(a), zRing);
+				if (i === 0) ctx.moveTo(p.x, p.y);
+				else ctx.lineTo(p.x, p.y);
+			}
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1.3;
+			ctx.beginPath();
+			ctx.moveTo(o.x, o.y);
+			ctx.lineTo(axX.x, axX.y);
+			ctx.moveTo(o.x, o.y);
+			ctx.lineTo(axY.x, axY.y);
+			ctx.moveTo(axZBot.x, axZBot.y);
+			ctx.lineTo(axZTop.x, axZTop.y);
+			ctx.stroke();
+			if (showAxisLabels) {
+				drawBadge(ctx, axX.x + 8, axX.y, "+x", "#64748B");
+				drawBadge(ctx, axY.x + 8, axY.y, "+y", "#64748B");
+				drawBadge(ctx, axZTop.x + 10, axZTop.y, "+z (k̂)", "#334155");
+			}
+			const theta = omega * tNow;
+			const r3 = {
+				x: rPerp * Math.cos(theta),
+				y: rPerp * Math.sin(theta),
+				z: zRing
+			};
+			const base3d = rightHandCircular3D(rPerp, theta, omega, alphaZ);
+			const rPt = project(r3.x, r3.y, r3.z);
+			const centerRingPt = project(0, 0, zRing);
+			drawArrow(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
+			if (Math.abs(zRing) > .05) {
+				ctx.strokeStyle = "#93C5FD";
+				ctx.lineWidth = 1.4;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.moveTo(centerRingPt.x, centerRingPt.y);
+				ctx.lineTo(rPt.x, rPt.y);
+				ctx.stroke();
+				ctx.setLineDash([]);
+			}
+			const omegaTip = project(0, 0, Math.max(-3.2, Math.min(4, omega * .9)));
+			drawArrow(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
+			if (Math.abs(alphaZ) > .05) {
+				const aBase = project(.28, 0, 0);
+				const aTip = project(.28, 0, Math.max(-3, Math.min(3.8, alphaZ * .8)));
+				drawArrow(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
+				if (showLabels) drawBadge(ctx, aTip.x + 10, aTip.y, "α⃗", "#D97706");
+			}
+			const vScale = .36;
+			const vTip = project(r3.x + base3d.v3.x * vScale, r3.y + base3d.v3.y * vScale, r3.z);
+			drawArrow(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
+			if (showComponents) {
+				const acScale = .16;
+				const acTip = project(r3.x + base3d.aCentripetal3.x * acScale, r3.y + base3d.aCentripetal3.y * acScale, r3.z);
+				drawArrow(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
+				if (showLabels) drawBadge(ctx, acTip.x - 10, acTip.y + 10, "ω⃗×v⃗", "#DC2626", "center");
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(rPt.x, rPt.y, 5.5, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) {
+				drawBadge(ctx, omegaTip.x - 12, omegaTip.y, "ω⃗ (RHR)", "#7C3AED", "right");
+				drawBadge(ctx, vTip.x + 8, vTip.y, "v⃗ = ω⃗×r⃗", "#059669");
+				drawBadge(ctx, (o.x + rPt.x) / 2, (o.y + rPt.y) / 2 + 12, "r⃗", "#2563EB", "center");
+			}
+			drawBadge(ctx, 18, 22, "Drag canvas to orbit 3D view", "#64748B");
+			return;
+		}
+		const ox = w * .5;
+		const oy = h * .52;
+		const pxPerM = Math.min(w, h) * .055 * zoom;
+		drawCartesianGrid(ctx, w, h, ox, oy, pxPerM, showGrid, showAxisLabels);
+		if (centralSubMode === "spiral") {
+			ctx.strokeStyle = "#93C5FD";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			const steps = 160;
+			const tSpan = Math.max(.1, tNow);
+			for (let i = 0; i <= steps; i++) {
+				const st = spiralStateAtTime(spiralType, r0, radialRate, omega, i / steps * tSpan);
+				const sx = ox + st.rVec.x * pxPerM;
+				const sy = oy - st.rVec.y * pxPerM;
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			}
+			ctx.stroke();
+			const cur = spiralStateAtTime(spiralType, r0, radialRate, omega, tNow);
+			const px = ox + cur.rVec.x * pxPerM;
+			const py = oy - cur.rVec.y * pxPerM;
+			drawArrow(ctx, ox, oy, px, py, "#2563EB", 2.2);
+			const { rHat, thetaHat } = polarUnitVectors(cur.theta);
+			const vScale = 14;
+			const aScale = 4.2;
+			if (showComponents) {
+				drawArrow(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
+				drawArrow(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
+			}
+			drawArrow(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
+			drawArrow(ctx, px, py, px + cur.aCentripetalVec.x * aScale, py - cur.aCentripetalVec.y * aScale, "#DC2626", 2.3);
+			drawArrow(ctx, px, py, px + cur.aCoriolisVec.x * aScale, py - cur.aCoriolisVec.y * aScale, "#D97706", 2.8);
+			if (showResultant) drawArrow(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) {
+				drawBadge(ctx, px + cur.vVec.x * vScale + 8, py - cur.vVec.y * vScale, "v", "#059669");
+				drawBadge(ctx, px + cur.aCoriolisVec.x * aScale + 8, py - cur.aCoriolisVec.y * aScale - 8, "2 ṙ θ̇ θ̂ (Coriolis)", "#D97706");
+				drawBadge(ctx, px + cur.aCentripetalVec.x * aScale - 8, py - cur.aCentripetalVec.y * aScale + 12, "−r θ̇² r̂", "#DC2626", "center");
+			}
+		} else {
+			const p = 3.2;
+			const orbitKind = orbitTypeFromEccentricity(eccentricity);
+			const maxTheta = eccentricity >= 1 ? Math.acos(-1 / eccentricity) - .14 : Math.PI;
+			ctx.strokeStyle = eccentricity >= 1 ? "#D97706" : "#2563EB";
+			ctx.lineWidth = 2.4;
+			ctx.beginPath();
+			let started = false;
+			const nPts = 220;
+			for (let i = 0; i <= nPts; i++) {
+				const th = -maxTheta + i / nPts * 2 * maxTheta;
+				const rad = conicOrbitRadius(eccentricity, p, th);
+				if (!Number.isFinite(rad) || rad > 22) continue;
+				const xVal = eccentricity > 1 ? -rad * Math.cos(th) : rad * Math.cos(th);
+				const yVal = rad * Math.sin(th);
+				const sx = ox + xVal * pxPerM;
+				const sy = oy - yVal * pxPerM;
+				if (!started) {
+					ctx.moveTo(sx, sy);
+					started = true;
+				} else ctx.lineTo(sx, sy);
+			}
+			ctx.stroke();
+			ctx.fillStyle = eccentricity > 1 ? "#DC2626" : "#F59E0B";
+			ctx.beginPath();
+			ctx.arc(ox, oy, 7, 0, Math.PI * 2);
+			ctx.fill();
+			const phase = eccentricity >= 1 ? -maxTheta * .85 + tNow % 6 / 6 * (1.7 * maxTheta) : tNow * 1.1;
+			const curR = Math.min(18, conicOrbitRadius(eccentricity, p, phase));
+			const xP = eccentricity > 1 ? -curR * Math.cos(phase) : curR * Math.cos(phase);
+			const yP = curR * Math.sin(phase);
+			const sx = ox + xP * pxPerM;
+			const sy = oy - yP * pxPerM;
+			const dir = eccentricity > 1 ? 1 : -1;
+			const len = Math.max(20, Math.min(64, 90 / Math.max(.8, curR * curR)));
+			const ux = xP / Math.max(1e-4, Math.hypot(xP, yP));
+			const uy = yP / Math.max(1e-4, Math.hypot(xP, yP));
+			drawArrow(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) {
+				drawBadge(ctx, 18, 24, `Orbit Type: ${orbitKind} (e = ${formatNum(eccentricity, 2)})`, "#1E293B");
+				drawBadge(ctx, sx + dir * ux * len + 8, sy - dir * uy * len, eccentricity > 1 ? "F_r > 0 (repulsive)" : "F_r < 0 (attractive)", "#DC2626");
+			}
+		}
+	}, [
+		mode,
+		size,
+		tNow,
+		radius,
+		omega,
+		deltaT,
+		omega0,
+		alpha0,
+		gamma,
+		tMax,
+		alphaZ,
+		latitudeAngleDeg,
+		centralSubMode,
+		spiralType,
+		r0,
+		radialRate,
+		eccentricity,
+		orbitYawDeg,
+		orbitPitchDeg,
+		showGrid,
+		showAxisLabels,
+		showLabels,
+		showComponents,
+		showResultant,
+		zoom
+	]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "relative w-full",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			"aria-label": ariaLabel,
+			onPointerDown: (e) => {
+				if (mode !== "angular-3d") return;
+				dragRef.current = {
+					active: true,
+					x: e.clientX,
+					y: e.clientY
+				};
+			},
+			onPointerMove: (e) => {
+				if (mode !== "angular-3d" || !dragRef.current.active) return;
+				const dx = e.clientX - dragRef.current.x;
+				const dy = e.clientY - dragRef.current.y;
+				dragRef.current = {
+					active: true,
+					x: e.clientX,
+					y: e.clientY
+				};
+				setOrbitYawDeg((y) => y + dx * .5);
+				setOrbitPitchDeg((p) => Math.max(8, Math.min(80, p + dy * .4)));
+			},
+			onPointerUp: () => {
+				dragRef.current.active = false;
+			},
+			onPointerLeave: () => {
+				dragRef.current.active = false;
+			},
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: `block w-full rounded-lg bg-white ${mode === "angular-3d" ? "cursor-grab active:cursor-grabbing" : ""}`
+		})
+	});
+}
+// src/simulations/circular/CircularMotionLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
+	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [tNow, setTNow] = (0, import_react.useState)(.8);
+	const [radius, setRadius] = (0, import_react.useState)(3.5);
+	const [omega, setOmega] = (0, import_react.useState)(2);
+	const [deltaT, setDeltaT] = (0, import_react.useState)(.45);
+	const [omega0, setOmega0] = (0, import_react.useState)(0);
+	const [alpha0, setAlpha0] = (0, import_react.useState)(3);
+	const [gamma, setGamma] = (0, import_react.useState)(-1.5);
+	const tMaxIntegral = 4;
+	const [alphaZ, setAlphaZ] = (0, import_react.useState)(1.2);
+	const [latitudeAngleDeg, setLatitudeAngleDeg] = (0, import_react.useState)(90);
+	const [centralSubMode, setCentralSubMode] = (0, import_react.useState)("spiral");
+	const [spiralType, setSpiralType] = (0, import_react.useState)("exponential");
+	const [r0, setR0] = (0, import_react.useState)(1.2);
+	const [radialRate, setRadialRate] = (0, import_react.useState)(.45);
+	const [eccentricity, setEccentricity] = (0, import_react.useState)(1.55);
+	const activeTMax = simConfig.id === "circular-accel-integral" ? tMaxIntegral : simConfig.id === "circular-central-coriolis" ? 4 : 6.28;
+	(0, import_react.useEffect)(() => {
+		setIsPlaying(false);
+		if (simConfig.id === "circular-accel-integral") setTNow(2);
+		else if (simConfig.id === "circular-central-coriolis") setTNow(1.6);
+		else setTNow(.6);
+	}, [simConfig.id]);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			setTNow((prev) => {
+				const next = prev + dt * speed;
+				return next > activeTMax ? 0 : Number(next.toFixed(3));
+			});
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [
+		isPlaying,
+		speed,
+		activeTMax
+	]);
+	const handleReset = () => {
+		setDisplayOptions(DEFAULT_DISPLAY);
+		setIsPlaying(false);
+		setSpeed(1);
+		if (simConfig.id === "circular-polar-vectors") {
+			setRadius(3.5);
+			setOmega(2);
+			setDeltaT(.45);
+			setTNow(.6);
+		} else if (simConfig.id === "circular-accel-integral") {
+			setRadius(2);
+			setOmega0(0);
+			setAlpha0(3);
+			setGamma(-1.5);
+			setTNow(2);
+		} else if (simConfig.id === "circular-angular-3d") {
+			setRadius(3.2);
+			setOmega(2.2);
+			setAlphaZ(1.2);
+			setLatitudeAngleDeg(90);
+			setTNow(.6);
+		} else {
+			setCentralSubMode("spiral");
+			setSpiralType("exponential");
+			setR0(1.2);
+			setRadialRate(.45);
+			setOmega(2.2);
+			setEccentricity(1.55);
+			setTNow(1.6);
+		}
+	};
+	const renderByMode = () => {
+		if (simConfig.id === "circular-polar-vectors") {
+			const theta = omega * tNow;
+			const { rHat, thetaHat } = polarUnitVectors(theta);
+			const chord = chordVelocityApprox(radius, omega, deltaT);
+			const ucm = ucmPeriodAndFrequency(radius, omega);
+			return {
+				mode: "polar-vectors",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm-rad",
+							label: "Circle Radius R",
+							value: radius,
+							min: 1.5,
+							max: 6,
+							step: .1,
+							unit: "m",
+							onChange: setRadius
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm-omega",
+							label: "Angular Velocity ω",
+							value: omega,
+							min: -5,
+							max: 5,
+							step: .1,
+							unit: "rad/s",
+							onChange: setOmega
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm-dt",
+							label: "Chord Time Step Δt",
+							value: deltaT,
+							min: .02,
+							max: 1,
+							step: .02,
+							unit: "s",
+							onChange: setDeltaT
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm-tnow",
+							label: "Time t",
+							value: tNow,
+							min: 0,
+							max: activeTMax,
+							step: .05,
+							unit: "s",
+							onChange: (v) => {
+								setIsPlaying(false);
+								setTNow(v);
+							}
+						})
+					]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-medium text-slate-600",
+						children: "Quick Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setDeltaT(.04);
+								setOmega(2.5);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Small-Angle Limit"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setDeltaT(.6);
+								setOmega(2);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Finite Chord"
+						})]
+					})]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-slate-500 font-medium",
+									children: [
+										"Polar Basis at θ = ",
+										formatNum(theta, 2),
+										" rad"
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `\\hat{r} = (${formatNum(rHat.x, 2)},\\, ${formatNum(rHat.y, 2)})`,
+									displayMode: false
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "pt-0.5",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+										latex: `\\hat{\\theta} = (${formatNum(thetaHat.x, 2)},\\, ${formatNum(thetaHat.y, 2)})`,
+										displayMode: false
+									})
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-blue-800 font-semibold",
+									children: "Chord vs. Tangent Speed"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `\\Delta\\theta = ${formatNum(chord.deltaTheta, 3)}\\text{ rad}`,
+									displayMode: false
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `|\\Delta\\vec{r}|/\\Delta t = ${formatNum(chord.chordSpeed, 3)}\\text{ m/s}`,
+									displayMode: false
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `v = R|\\omega| = ${formatNum(chord.tangentSpeed, 3)}\\text{ m/s}`,
+									displayMode: false
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-[11px] text-slate-600 font-mono",
+									children: [
+										"Chord error: ",
+										formatNum(chord.relativeDiffPct, 2),
+										"%"
+									]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-slate-600 font-medium",
+									children: "Period & Frequency (Sec 4.4)"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `T = ${Number.isFinite(ucm.period) ? formatNum(ucm.period, 2) : "\\infty"}\\text{ s}`,
+									displayMode: false
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `f = ${formatNum(ucm.frequency, 2)}\\text{ Hz}`,
+									displayMode: false
+								}) })
+							]
+						})
+					]
+				}),
+				quickCheckConfig: {
+					title: simConfig.title,
+					prompt: simConfig.quickCheck.prompt,
+					options: simConfig.quickCheck.options,
+					correctIndex: simConfig.quickCheck.correctIndex,
+					explanation: simConfig.quickCheck.explanation
+				}
+			};
+		}
+		if (simConfig.id === "circular-accel-integral") {
+			const kin = angularKinematicsAtTime(0, omega0, alpha0, gamma, tNow);
+			const comp = circularComponents(radius, kin.theta, kin.omega, kin.alpha);
+			const ucm = ucmPeriodAndFrequency(radius, kin.omega);
+			return {
+				mode: "accel-integral",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmi-rad",
+							label: "Radius R",
+							value: radius,
+							min: .5,
+							max: 4,
+							step: .1,
+							unit: "m",
+							onChange: setRadius
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmi-w0",
+							label: "Initial ω₀",
+							value: omega0,
+							min: -4,
+							max: 4,
+							step: .2,
+							unit: "rad/s",
+							onChange: setOmega0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmi-a0",
+							label: "Initial α₀",
+							value: alpha0,
+							min: -4,
+							max: 5,
+							step: .2,
+							unit: "rad/s²",
+							onChange: setAlpha0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmi-gam",
+							label: "Angular Jerk γ (dα/dt)",
+							value: gamma,
+							min: -3,
+							max: 3,
+							step: .1,
+							unit: "rad/s³",
+							onChange: setGamma
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmi-tnow",
+							label: "Time t",
+							value: tNow,
+							min: 0,
+							max: tMaxIntegral,
+							step: .05,
+							unit: "s",
+							onChange: (v) => {
+								setIsPlaying(false);
+								setTNow(v);
+							}
+						})
+					]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-medium text-slate-600",
+						children: "Curriculum Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setRadius(2);
+									setOmega0(0);
+									setAlpha0(1);
+									setGamma(0);
+									setTNow(2);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Ex 4.1 (θ = 0.5t²)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setRadius(.5);
+									setOmega0(0);
+									setAlpha0(3);
+									setGamma(-1.5);
+									setTNow(2);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Ex 4.3 (α = 3 − 1.5t)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setRadius(2.5);
+									setOmega0(3);
+									setAlpha0(0);
+									setGamma(0);
+									setTNow(1.5);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Uniform UCM"
+							})
+						]
+					})]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-slate-500 font-medium",
+									children: [
+										"Angular Integrals at t = ",
+										formatNum(tNow, 2),
+										" s"
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `\\alpha(t) = ${formatNum(kin.alpha, 2)}\\text{ rad/s}^2`,
+									displayMode: false
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `\\omega(t) = ${formatNum(kin.omega, 2)}\\text{ rad/s}`,
+									displayMode: false
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `\\theta(t) = ${formatNum(kin.theta, 2)}\\text{ rad}`,
+									displayMode: false
+								}) })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-indigo-900 font-semibold",
+									children: "Polar Accelerations"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `a_r = -R\\omega^2 = ${formatNum(comp.aRadialScalar, 2)}\\text{ m/s}^2`,
+									displayMode: false
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `a_\\theta = R\\alpha = ${formatNum(comp.aTangentialScalar, 2)}\\text{ m/s}^2`,
+									displayMode: false
+								}) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `|\\vec{a}| = ${formatNum(comp.aMag, 2)}\\text{ m/s}^2`,
+									displayMode: false
+								}) })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-slate-600 font-medium",
+									children: "Instantaneous Cycle"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `v = ${formatNum(comp.speed, 2)}\\text{ m/s}`,
+									displayMode: false
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+									latex: `T = ${Number.isFinite(ucm.period) ? formatNum(ucm.period, 2) : "\\infty"}\\text{ s}`,
+									displayMode: false
+								}) })
+							]
+						})
+					]
+				}),
+				quickCheckConfig: {
+					title: simConfig.title,
+					prompt: simConfig.quickCheck.prompt,
+					options: simConfig.quickCheck.options,
+					correctIndex: simConfig.quickCheck.correctIndex,
+					explanation: simConfig.quickCheck.explanation
+				}
+			};
+		}
+		if (simConfig.id === "circular-angular-3d") {
+			const phiRad = latitudeAngleDeg * Math.PI / 180;
+			const rPerp = radius * Math.sin(phiRad);
+			const res3 = rightHandCircular3D(rPerp, omega * tNow, omega, alphaZ);
+			return {
+				mode: "angular-3d",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm3-rad",
+							label: "Radial Distance |r⃗|",
+							value: radius,
+							min: 1.5,
+							max: 4.5,
+							step: .1,
+							unit: "m",
+							onChange: setRadius
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm3-omega",
+							label: "Angular Velocity ω_z",
+							value: omega,
+							min: -4,
+							max: 4,
+							step: .2,
+							unit: "rad/s",
+							onChange: setOmega
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm3-alpha",
+							label: "Angular Accel α_z",
+							value: alphaZ,
+							min: -3.5,
+							max: 3.5,
+							step: .2,
+							unit: "rad/s²",
+							onChange: setAlphaZ
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cm3-phi",
+							label: "Polar Angle φ from +z Axis",
+							value: latitudeAngleDeg,
+							min: 15,
+							max: 90,
+							step: 5,
+							unit: "°",
+							onChange: setLatitudeAngleDeg
+						})
+					]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-medium text-slate-600",
+						children: "Right-Hand Rule Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setOmega(2.5);
+									setAlphaZ(1.5);
+									setLatitudeAngleDeg(90);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "CCW (+k̂) Spin-Up"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setOmega(-2.5);
+									setAlphaZ(1);
+									setLatitudeAngleDeg(90);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "CW (−k̂) Braking"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setOmega(2);
+									setAlphaZ(0);
+									setLatitudeAngleDeg(30);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Ex 4.2 (60° Lat)"
+							})
+						]
+					})]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-violet-50/70 border border-violet-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-violet-900 font-semibold",
+								children: "Axial Vectors (Right-Hand Rule)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\vec{\\omega} = ${formatNum(omega, 2)}\\hat{k}\\text{ rad/s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\vec{\\alpha} = ${formatNum(alphaZ, 2)}\\hat{k}\\text{ rad/s}^2`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-[11px] text-slate-600",
+								children: ["Direction: ", omega >= 0 ? "+z (Out / CCW)" : "−z (In / CW)"]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-600 font-medium",
+								children: "3D Cross Products"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `r_\\perp = r\\sin\\phi = ${formatNum(rPerp, 2)}\\text{ m}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\vec{v} = (${formatNum(res3.v3.x, 2)},\\, ${formatNum(res3.v3.y, 2)},\\, 0)`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `|\\vec{v}| = \\omega r_\\perp = ${formatNum(Math.hypot(res3.v3.x, res3.v3.y), 2)}\\text{ m/s}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				}),
+				quickCheckConfig: {
+					title: simConfig.title,
+					prompt: simConfig.quickCheck.prompt,
+					options: simConfig.quickCheck.options,
+					correctIndex: simConfig.quickCheck.correctIndex,
+					explanation: simConfig.quickCheck.explanation
+				}
+			};
+		}
+		const spiral = spiralStateAtTime(spiralType, r0, radialRate, omega, tNow);
+		const orbitLabel = orbitTypeFromEccentricity(eccentricity);
+		return {
+			mode: "central-coriolis",
+			leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Central motion sub-mode",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setCentralSubMode("spiral"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${centralSubMode === "spiral" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Spiral & Coriolis"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setCentralSubMode("conic"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${centralSubMode === "conic" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Orbits & Rutherford"
+						})]
+					}),
+					centralSubMode === "spiral" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex gap-1.5",
+							children: ["linear", "exponential"].map((kind) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setSpiralType(kind),
+								className: `flex-1 py-1 rounded-md border text-xs font-medium capitalize ${spiralType === kind ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-white text-slate-600"}`,
+								children: [kind, " r(t)"]
+							}, kind))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmc-r0",
+							label: "Initial Radius r₀",
+							value: r0,
+							min: .5,
+							max: 3,
+							step: .1,
+							unit: "m",
+							onChange: setR0
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmc-rate",
+							label: spiralType === "linear" ? "Radial Speed v_r" : "Growth Rate k",
+							value: radialRate,
+							min: -.6,
+							max: 1.2,
+							step: .05,
+							unit: spiralType === "linear" ? "m/s" : "s⁻¹",
+							onChange: setRadialRate
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cmc-w",
+							label: "Angular Speed θ̇",
+							value: omega,
+							min: -4,
+							max: 4,
+							step: .1,
+							unit: "rad/s",
+							onChange: setOmega
+						})
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "cmc-ecc",
+						label: "Orbit Eccentricity e",
+						value: eccentricity,
+						min: 0,
+						max: 2.4,
+						step: .05,
+						onChange: setEccentricity
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "cmc-tnow",
+						label: "Time t",
+						value: tNow,
+						min: 0,
+						max: activeTMax,
+						step: .05,
+						unit: "s",
+						onChange: (v) => {
+							setIsPlaying(false);
+							setTNow(v);
+						}
+					})
+				]
+			}),
+			presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-medium text-slate-600",
+					children: "Quick Presets"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap gap-1.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setCentralSubMode("spiral");
+								setSpiralType("exponential");
+								setR0(.8);
+								setRadialRate(.45);
+								setOmega(2.2);
+								setTNow(1.6);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Ex 4.4 Exp. Spiral"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setCentralSubMode("conic");
+								setEccentricity(1.6);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Rutherford (e = 1.6)"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setCentralSubMode("conic");
+								setEccentricity(.6);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Ellipse (e = 0.6)"
+						})
+					]
+				})]
+			}),
+			rightCalculations: centralSubMode === "spiral" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-2.5 text-xs",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-slate-500 font-medium",
+							children: [
+								"Polar State at t = ",
+								formatNum(tNow, 2),
+								" s"
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `r = ${formatNum(spiral.r, 2)}\\text{ m}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `v_r = \\dot{r} = ${formatNum(spiral.vRadial, 2)}\\text{ m/s}`,
+							displayMode: false
+						}) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `v_\\theta = r\\dot{\\theta} = ${formatNum(spiral.vTheta, 2)}\\text{ m/s}`,
+							displayMode: false
+						}) })
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-amber-50/80 border border-amber-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-amber-900 font-semibold",
+							children: "Coriolis & Radial Acceleration"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `a_r = \\ddot{r} - r\\dot{\\theta}^2 = ${formatNum(spiral.aRadialTotal, 2)}\\text{ m/s}^2`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `a_{\\text{Cor}} = 2\\dot{r}\\dot{\\theta} = ${formatNum(spiral.coriolisTerm, 2)}\\text{ m/s}^2`,
+							displayMode: false
+						}) })
+					]
+				})]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-2.5 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-slate-500 font-medium",
+							children: "Conic Classification"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "font-bold text-slate-900 text-sm",
+							children: orbitLabel
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `e = ${formatNum(eccentricity, 2)}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-[11px] text-slate-600 leading-relaxed pt-1",
+							children: eccentricity > 1 ? "Repulsive 1/r² Coulomb force (F_r > 0) deflects particles along an open hyperbola." : eccentricity === 1 ? "Escape threshold (E = 0): particle follows a parabola." : "Bound orbit (E < 0) under attractive central force F_r = m a_r < 0."
+						})
+					]
+				})
+			}),
+			quickCheckConfig: {
+				title: simConfig.title,
+				prompt: simConfig.quickCheck.prompt,
+				options: simConfig.quickCheck.options,
+				correctIndex: simConfig.quickCheck.correctIndex,
+				explanation: simConfig.quickCheck.explanation
+			}
+		};
+	};
+	const rendered = renderByMode();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		sims: sims4,
+		activeSimId: simConfig.id,
+		onSelectSim: onChangeSimId,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		onStep: () => setTNow((t) => t + .1 > activeTMax ? 0 : Number((t + .1).toFixed(2))),
+		onReset: handleReset,
+		speed,
+		onChangeSpeed: setSpeed,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		leftControls: rendered.leftControls,
+		presets: rendered.presets,
+		keyEquationLatex: simConfig.keyEquationLatex,
+		rightCalculations: rendered.rightCalculations,
+		relatedTopics: simConfig.relatedTopics,
+		onNavigateTopic: onNavigateTopicTitle,
+		quickCheck: rendered.quickCheckConfig,
+		canvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionCanvas, {
+			mode: rendered.mode,
+			tNow,
+			radius,
+			omega,
+			deltaT,
+			omega0,
+			alpha0,
+			gamma,
+			tMax: tMaxIntegral,
+			alphaZ,
+			latitudeAngleDeg,
+			centralSubMode,
+			spiralType,
+			r0,
+			radialRate,
+			eccentricity,
+			showGrid: displayOptions.showGrid,
+			showAxisLabels: displayOptions.showAxisLabels,
+			showLabels: displayOptions.showVectorLabels,
+			showComponents: displayOptions.showComponents,
+			showResultant: displayOptions.showResultant,
+			zoom: displayOptions.zoom,
+			ariaLabel: `${simConfig.title} interactive circular motion simulation`
+		})
+	});
+}
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const isKinematics = simConfig?.chapterId === "kinematics";
-	const activeChapterId = isKinematics ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
+	const labHeading = activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -86040,25 +93801,40 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 				className: "text-2xl font-bold text-slate-900",
-				children: isKinematics ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab"
+				children: labHeading
 			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex flex-wrap items-center gap-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "inline-flex items-center p-1 rounded-lg bg-slate-100",
+						className: "inline-flex flex-wrap items-center p-1 rounded-lg bg-slate-100",
 						role: "group",
 						"aria-label": "Simulation chapter lab",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onChangeSimId("representation"),
-							className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${!isKinematics ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
-							children: "Ch. 1 · Vector Lab"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onChangeSimId("kinematics-motion"),
-							className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${isKinematics ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
-							children: "Ch. 2 · 1D Kinematics Lab"
-						})]
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("representation"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "vectors" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 1 · Vector Lab"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("kinematics-motion"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "kinematics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 2 · 1D Kinematics"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("kinematics2d-projectile"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "kinematics-2d" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 3 · 2D Kinematics"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("circular-polar-vectors"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "circular-motion" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 4 · Circular Motion"
+							})
+						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
@@ -86084,7 +93860,15 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), isKinematics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KinematicsLab, {
+		}), activeChapterId === "circular-motion" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircularMotionLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "kinematics-2d" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Kinematics2DLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "kinematics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KinematicsLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -86174,7 +93958,9 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "kinematics-lab-suite") onNavigate("simulations", { simId: "kinematics-motion" });
+							if (res.id === "circular-lab-suite") onNavigate("simulations", { simId: "circular-polar-vectors" });
+							else if (res.id === "kinematics2d-lab-suite") onNavigate("simulations", { simId: "kinematics2d-projectile" });
+							else if (res.id === "kinematics-lab-suite") onNavigate("simulations", { simId: "kinematics-motion" });
 							else if (res.type === "Simulation Suite") onNavigate("simulations", { simId: "representation" });
 							else if (res.type === "Problem Bank") onNavigate("practice");
 							else onNavigate("subject", { subjectId: res.subjectId });
@@ -86323,7 +94109,7 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-wrap items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg",
+						className: "inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg",
 						role: "group",
 						"aria-label": "Filter by chapter",
 						children: [
@@ -86338,6 +94124,14 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "kinematics",
 								label: "Ch. 2 · 1D Kinematics"
+							},
+							{
+								id: "kinematics-2d",
+								label: "Ch. 3 · 2D Kinematics"
+							},
+							{
+								id: "circular-motion",
+								label: "Ch. 4 · Circular Motion"
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

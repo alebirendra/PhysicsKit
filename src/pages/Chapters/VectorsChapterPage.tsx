@@ -45,11 +45,13 @@ export function VectorsChapterPage({
   const topics = getTopicsForChapter(chapter.id);
   const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
   const labName =
-    chapter.id === 'kinematics'
-      ? '1D Kinematics Lab'
+    chapter.id === 'circular-motion'
+      ? 'Circular Motion Lab'
       : chapter.id === 'kinematics-2d'
         ? '2D Kinematics Lab'
-        : 'Vector Lab';
+        : chapter.id === 'kinematics'
+          ? '1D Kinematics Lab'
+          : 'Vector Lab';
   const defaultSimId: SimulationId = chapter.simulationIds[0] ?? 'representation';
 
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(initialTopicId ?? null);
@@ -427,7 +429,9 @@ export function VectorsChapterPage({
             <h2 className="text-sm font-bold text-slate-900">Learning Objectives</h2>
             <ul className="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
               {chapter.learningObjectives.map((obj, i) => (
-                <li key={i}>{obj}</li>
+                <li key={i}>
+                  <MathText text={obj} />
+                </li>
               ))}
             </ul>
             <div className="pt-2">
