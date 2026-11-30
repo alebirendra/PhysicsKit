@@ -11,6 +11,7 @@ import { WorkEnergyLab } from '../../simulations/workEnergy/WorkEnergyLab';
 import { MomentumLab } from '../../simulations/momentum/MomentumLab';
 import { RotationalLab } from '../../simulations/rotational/RotationalLab';
 import { TorqueAngularLab } from '../../simulations/torqueAngular/TorqueAngularLab';
+import { MomentOfInertiaLab } from '../../simulations/momentOfInertia/MomentOfInertiaLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -24,46 +25,50 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'torque-angular-momentum'
-      ? 'torque-angular-momentum'
-      : simConfig?.chapterId === 'rotational-motion'
-        ? 'rotational-motion'
-        : simConfig?.chapterId === 'momentum'
-          ? 'momentum'
-          : simConfig?.chapterId === 'work-energy'
-            ? 'work-energy'
-            : simConfig?.chapterId === 'common-forces'
-              ? 'common-forces'
-              : simConfig?.chapterId === 'dynamics'
-                ? 'dynamics'
-                : simConfig?.chapterId === 'circular-motion'
-                  ? 'circular-motion'
-                  : simConfig?.chapterId === 'kinematics-2d'
-                    ? 'kinematics-2d'
-                    : simConfig?.chapterId === 'kinematics'
-                      ? 'kinematics'
-                      : 'vectors';
+    simConfig?.chapterId === 'moment-of-inertia'
+      ? 'moment-of-inertia'
+      : simConfig?.chapterId === 'torque-angular-momentum'
+        ? 'torque-angular-momentum'
+        : simConfig?.chapterId === 'rotational-motion'
+          ? 'rotational-motion'
+          : simConfig?.chapterId === 'momentum'
+            ? 'momentum'
+            : simConfig?.chapterId === 'work-energy'
+              ? 'work-energy'
+              : simConfig?.chapterId === 'common-forces'
+                ? 'common-forces'
+                : simConfig?.chapterId === 'dynamics'
+                  ? 'dynamics'
+                  : simConfig?.chapterId === 'circular-motion'
+                    ? 'circular-motion'
+                    : simConfig?.chapterId === 'kinematics-2d'
+                      ? 'kinematics-2d'
+                      : simConfig?.chapterId === 'kinematics'
+                        ? 'kinematics'
+                        : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'torque-angular-momentum'
-      ? 'Interactive Torque & Angular Momentum Lab'
-      : activeChapterId === 'rotational-motion'
-        ? 'Interactive Rotational Kinematics Lab'
-        : activeChapterId === 'momentum'
-          ? 'Interactive Momentum & Collisions Lab'
-          : activeChapterId === 'work-energy'
-            ? 'Interactive Work, Energy & Power Lab'
-            : activeChapterId === 'common-forces'
-              ? 'Interactive Common Forces Lab'
-              : activeChapterId === 'dynamics'
-                ? "Interactive Newton's Laws Lab"
-                : activeChapterId === 'circular-motion'
-                  ? 'Interactive Circular Motion Lab'
-                  : activeChapterId === 'kinematics-2d'
-                    ? 'Interactive 2D Kinematics Lab'
-                    : activeChapterId === 'kinematics'
-                      ? 'Interactive 1D Kinematics Lab'
-                      : 'Interactive Vector Lab';
+    activeChapterId === 'moment-of-inertia'
+      ? 'Interactive Moment of Inertia Lab'
+      : activeChapterId === 'torque-angular-momentum'
+        ? 'Interactive Torque & Angular Momentum Lab'
+        : activeChapterId === 'rotational-motion'
+          ? 'Interactive Rotational Kinematics Lab'
+          : activeChapterId === 'momentum'
+            ? 'Interactive Momentum & Collisions Lab'
+            : activeChapterId === 'work-energy'
+              ? 'Interactive Work, Energy & Power Lab'
+              : activeChapterId === 'common-forces'
+                ? 'Interactive Common Forces Lab'
+                : activeChapterId === 'dynamics'
+                  ? "Interactive Newton's Laws Lab"
+                  : activeChapterId === 'circular-motion'
+                    ? 'Interactive Circular Motion Lab'
+                    : activeChapterId === 'kinematics-2d'
+                      ? 'Interactive 2D Kinematics Lab'
+                      : activeChapterId === 'kinematics'
+                        ? 'Interactive 1D Kinematics Lab'
+                        : 'Interactive Vector Lab';
 
   const handleNavigateTopicTitle = (topicTitle: string) => {
     const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
@@ -176,6 +181,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 10 · Torque &amp; L
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('inertia-discrete-continuous')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'moment-of-inertia' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 11 · Moment of Inertia
+            </button>
           </div>
 
           <button
@@ -203,7 +217,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'torque-angular-momentum' ? (
+      {activeChapterId === 'moment-of-inertia' ? (
+        <MomentOfInertiaLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'torque-angular-momentum' ? (
         <TorqueAngularLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

@@ -290,3 +290,42 @@ test('searching "moment arm", "angular impulse", "orbital and spin", and "10.8" 
     'should match Section 10.8 Angular momentum about different origins topic',
   );
 });
+
+test('searching "radius of gyration", "parallel-axis theorem", "inertia tensor", and "11.12" finds Chapter 11 topics and simulations', () => {
+  const gyrationResults = searchPhysicsContent('radius of gyration');
+  assert.ok(
+    gyrationResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'radius-of-gyration'),
+    'should find Section 11.3 Radius of gyration topic',
+  );
+  assert.ok(
+    gyrationResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'inertia-discrete-continuous'),
+    'should find inertia-discrete-continuous simulation',
+  );
+
+  const parallelResults = searchPhysicsContent('parallel-axis theorem');
+  assert.ok(
+    parallelResults.some((r) => r.params?.topicId === 'parallel-axis-theorem'),
+    'should find Section 11.4 Parallel-axis theorem topic',
+  );
+  assert.ok(
+    parallelResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'inertia-theorems-shapes'),
+    'should find inertia-theorems-shapes simulation',
+  );
+
+  const tensorResults = searchPhysicsContent('inertia tensor');
+  assert.ok(
+    tensorResults.some((r) => r.params?.topicId === 'inertia-tensor'),
+    'should find Section 11.14 Inertia tensor topic',
+  );
+  assert.ok(
+    tensorResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'inertia-products-tensor'),
+    'should find inertia-products-tensor simulation',
+  );
+
+  const secResults = searchPhysicsContent('11.12');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'composite-bodies'),
+    'should match Section 11.12 Composite bodies topic',
+  );
+});
+

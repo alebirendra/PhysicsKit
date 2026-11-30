@@ -160,6 +160,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'momentum', label: 'Ch. 8 · Momentum' },
               { id: 'rotational-motion', label: 'Ch. 9 · Rotational' },
               { id: 'torque-angular-momentum', label: 'Ch. 10 · Torque & L' },
+              { id: 'moment-of-inertia', label: 'Ch. 11 · Moment of Inertia' },
             ].map((ch) => (
               <button
                 key={ch.id}

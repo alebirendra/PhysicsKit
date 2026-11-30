@@ -27,6 +27,8 @@ import { ROTATIONAL_TOPICS } from './subjects/classicalMechanics/rotationalMotio
 import { ROTATIONAL_EXERCISES } from './subjects/classicalMechanics/rotationalMotion/exercises';
 import { TORQUE_ANGULAR_TOPICS } from './subjects/classicalMechanics/torqueAngularMomentum/topics';
 import { TORQUE_ANGULAR_EXERCISES } from './subjects/classicalMechanics/torqueAngularMomentum/exercises';
+import { MOMENT_INERTIA_TOPICS } from './subjects/classicalMechanics/momentOfInertia/topics';
+import { MOMENT_INERTIA_EXERCISES } from './subjects/classicalMechanics/momentOfInertia/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -47,6 +49,7 @@ export const SUBJECTS: SubjectItem[] = [
       'momentum',
       'rotational-motion',
       'torque-angular-momentum',
+      'moment-of-inertia',
       'gravitation',
       'oscillations',
     ],
@@ -62,6 +65,7 @@ export const SUBJECTS: SubjectItem[] = [
       'momentum-lab-suite',
       'rotational-lab-suite',
       'torque-angular-lab-suite',
+      'moment-of-inertia-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -121,7 +125,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia'],
     status: 'available',
   },
   {
@@ -235,6 +239,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'moment-of-inertia-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Moment of Inertia, Theorems & Tensor Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring discrete summation and radius of gyration, Riemann mass integrals, parallel/perpendicular axis theorems, standard shape rolling races, composite cutouts, products of inertia, and the 3D inertia tensor.',
+    chapterIds: ['moment-of-inertia'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -242,7 +257,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia'],
     status: 'available',
   },
 ];
@@ -962,10 +977,76 @@ export const CHAPTERS: ChapterItem[] = [
     ],
   },
   {
-    id: 'gravitation',
+    id: 'moment-of-inertia',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 11,
+    title: 'Moment of Inertia',
+    summary:
+      'Master discrete and continuous moments of inertia, radius of gyration, the parallel- and perpendicular-axis theorems, standard rigid shapes (rods, rings, disks, cylinders, spheres, shells), composite cutouts, products of inertia, and the 3D inertia tensor.',
+    estimatedMinutes: 155,
+    status: 'available',
+    learningObjectives: [
+      'Compute rotational inertia for discrete particles ($I = \\sum m_i r_i^2$), continuous distributions ($I = \\int r^2\\,dm$), and summarize any rotor by its radius of gyration $k = \\sqrt{I/M}$.',
+      'Shift center-of-mass inertias cleanly with the parallel-axis theorem ($I = I_{\\text{CM}} + Md^2$) and relate planar lamina axes via the perpendicular-axis theorem ($I_z = I_x + I_y$).',
+      'Derive and apply moments of inertia for thin rods, hoops, flat disks, solid/annular cylinders, solid spheres, and hollow spherical shells—including rolling incline races.',
+      'Combine positive parts and negative cutouts using composite superposition, evaluate products of inertia $I_{xy}$, and compute $\\vec{L} = \\mathbf{I}\\vec{\\omega}$ from the $3\\times 3$ inertia tensor.',
+    ],
+    keyEquations: [
+      {
+        label: 'Discrete, Continuous & Radius of Gyration',
+        latex: 'I = \\sum_i m_i r_i^2 = \\int r_{\\perp}^2\\,dm, \\qquad k = \\sqrt{\\frac{I}{M}}',
+        meaning: 'Measures rotational resistance weighted by squared distance to the axis.',
+      },
+      {
+        label: 'Parallel & Perpendicular Axis Theorems',
+        latex: 'I = I_{\\text{CM}} + M d^2, \\qquad I_z = I_x + I_y \\;(\\text{planar lamina})',
+        meaning: 'Shifts axes away from CM or sums orthogonal in-plane lamina inertias.',
+      },
+      {
+        label: 'Standard Symmetric Bodies (CM Axis)',
+        latex: 'I_{\\text{rod}} = \\tfrac{1}{12}ML^2, \\quad I_{\\text{disk}} = \\tfrac{1}{2}MR^2, \\quad I_{\\text{sph}} = \\tfrac{2}{5}MR^2, \\quad I_{\\text{shell}} = \\tfrac{2}{3}MR^2',
+        meaning: 'Mass concentrated farther out gives a larger dimensionless shape factor.',
+      },
+      {
+        label: 'Composite Bodies & 3D Inertia Tensor',
+        latex: 'I_{\\text{total}} = \\sum_k \\bigl(I_{\\text{CM},k} + m_k d_k^2\\bigr), \\qquad I_{xy} = -\\sum_i m_i x_i y_i, \\qquad \\vec{L} = \\mathbf{I}\\vec{\\omega}',
+        meaning: 'Superposes positive/cutout parts and couples angular velocity to off-axis wobble.',
+      },
+    ],
+    topicIds: MOMENT_INERTIA_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'inertia-discrete-continuous',
+      'inertia-theorems-shapes',
+      'inertia-composite-bodies',
+      'inertia-products-tensor',
+    ],
+    modules: [
+      ...MOMENT_INERTIA_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-moi-lab',
+        kind: 'simulation',
+        title: 'Interactive Moment of Inertia Lab',
+        refId: 'inertia-discrete-continuous',
+      },
+      {
+        id: 'mod-moi-practice',
+        kind: 'exercise-set',
+        title: 'Moment of Inertia Practice Set',
+        refId: 'moment-of-inertia',
+      },
+    ],
+  },
+  {
+    id: 'gravitation',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 12,
     title: 'Gravitation',
     summary: 'Universal gravitation, orbital mechanics, and Kepler’s laws.',
     estimatedMinutes: 90,
@@ -980,7 +1061,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'oscillations',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 12,
+    number: 13,
     title: 'Oscillations',
     summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
     estimatedMinutes: 95,
@@ -2261,6 +2342,133 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Because the pin reaction acts directly at the pivot ($r = 0$), it generates zero torque about the pivot while still changing the system’s linear momentum.',
     },
   },
+  {
+    id: 'inertia-discrete-continuous',
+    chapterId: 'moment-of-inertia',
+    title: 'Discrete Masses, Gyration & Integral Slices Lab',
+    shortTitle: 'Discrete & Integral I',
+    summary:
+      'Shift a movable pivot across two adjustable point masses to track I = Σ mᵢrᵢ² and radius of gyration k = √(I/M), or refine N Riemann slices for rods and disks.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe the minimum rotational inertia at the center of mass and the quadratic rise of mᵢrᵢ² as pivot offset grows.',
+      'Compare midpoint Riemann slice sums for uniform rods and concentric annular disk rings against exact analytic integrals.',
+    ],
+    relatedTopics: [
+      'Definition of moment of inertia',
+      'Continuous mass distributions',
+      'Radius of gyration',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I &= \\sum_i m_i r_i^2 = M k^2 \\\\ I_{\\text{cont}} &= \\int r^2\\,dm \\end{aligned}',
+    quickCheck: {
+      prompt: 'For two fixed point masses on a light rod, which pivot placement minimizes total moment of inertia I and radius of gyration k?',
+      options: [
+        'At the lighter mass',
+        'At the heavier mass',
+        'At the system center of mass',
+        'At the far end of the rod',
+      ],
+      correctIndex: 2,
+      explanation: 'By Steiner’s theorem $I = I_{\\text{CM}} + Md^2$, rotational inertia reaches its strict global minimum when the axis passes through the center of mass ($d = 0$).',
+    },
+  },
+  {
+    id: 'inertia-theorems-shapes',
+    chapterId: 'moment-of-inertia',
+    title: 'Parallel/Perpendicular Theorems & Standard Shapes Lab',
+    shortTitle: 'Theorems & Shapes',
+    summary:
+      'Inspect the Steiner parabola I(d) = I_CM + Md² alongside the perpendicular-axis identity Iz = Ix + Iy, or race solid spheres, disks, shells, and rings down an incline.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify how shifting any axis off-center adds Md² quadratically while planar lamina satisfy Iz = Ix + Iy.',
+      'Explain why lower shape factor c = I/(MR²) wins a pure rolling incline race regardless of mass or radius.',
+    ],
+    relatedTopics: [
+      'Parallel-axis theorem',
+      'Perpendicular-axis theorem',
+      'Moments of inertia of rods',
+      'Moments of inertia of rings',
+      'Moments of inertia of disks',
+      'Moments of inertia of cylinders',
+      'Moments of inertia of spheres',
+      'Moments of inertia of spherical shells',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I &= I_{\\text{CM}} + Md^2 \\\\ I_z &= I_x + I_y \\\\ a_{\\text{roll}} &= \\frac{g\\sin\\theta}{1 + I/(MR^2)} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Released simultaneously from rest at the top of an incline without slipping, which object reaches the bottom first?',
+      options: [
+        'Thin circular ring (c = 1)',
+        'Hollow spherical shell (c = 2/3)',
+        'Uniform solid disk (c = 1/2)',
+        'Uniform solid sphere (c = 2/5)',
+      ],
+      correctIndex: 3,
+      explanation: 'A solid sphere has the smallest shape factor $c = 2/5$, reserving the smallest share of energy in rotation so $a = \\frac{5}{7}g\\sin\\theta$ is largest.',
+    },
+  },
+  {
+    id: 'inertia-composite-bodies',
+    chapterId: 'moment-of-inertia',
+    title: 'Composite Bodies & Negative-Mass Cutout Lab',
+    shortTitle: 'Composite Bodies',
+    summary:
+      'Assemble barbells, T-beams, and circular plates with eccentric drilled holes using positive and negative-mass superposition plus parallel-axis shifts.',
+    dimension: '2D',
+    learningObjectives: [
+      'Apply negative-mass superposition to subtract a drilled hole’s inertia and parallel-axis offset accurately.',
+      'Track how asymmetric additions or cutouts shift the composite center of mass and minimum-inertia axis.',
+    ],
+    relatedTopics: [
+      'Composite bodies',
+      'Parallel-axis theorem',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I_{\\text{tot}} &= \\sum_k s_k(I_k + m_k d_k^2) \\\\ x_{\\text{CM}} &= \\frac{\\sum s_k m_k x_k}{\\sum s_k m_k} \\end{aligned}',
+    quickCheck: {
+      prompt: 'When subtracting an off-center circular hole of mass m_h located at distance d from the disk center, how do you compute I_cutout about the disk center?',
+      options: [
+        'Subtract only ½ m_h r_h²',
+        'Subtract (½ m_h r_h² + m_h d²) using the parallel-axis theorem',
+        'Add m_h d² to the full disk inertia',
+        'Ignore the hole if r_h < d',
+      ],
+      correctIndex: 1,
+      explanation: 'Both the hole’s own spin inertia $\\tfrac{1}{2}m_h r_h^2$ and its parallel-axis offset term $m_h d^2$ must be evaluated about the common axis before subtracting.',
+    },
+  },
+  {
+    id: 'inertia-products-tensor',
+    chapterId: 'moment-of-inertia',
+    title: 'Products of Inertia & 3D Inertia Tensor Lab',
+    shortTitle: 'Tensor & Wobble 3D',
+    summary:
+      'Spin balanced and skewed point-mass pairs in 3D about the z-axis to watch off-diagonal products Ixz, Iyz tilt angular momentum L away from ω.',
+    dimension: '3D',
+    learningObjectives: [
+      'Connect off-diagonal products of inertia Ixy = −Σ mᵢxᵢyᵢ to dynamic imbalance and bearing wobble.',
+      'Observe how adding balancing counterweights zeroes Ixz and Iyz so L = Izz ω aligns purely along the spin axis.',
+    ],
+    relatedTopics: [
+      'Products of inertia',
+      'Inertia tensor',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I_{ij} &= \\sum m(r^2\\delta_{ij} - x_i x_j) \\\\ \\vec{L} &= \\mathbf{I}\\vec{\\omega} \\end{aligned}',
+    quickCheck: {
+      prompt: 'When a rotor spins purely about the z-axis (ω = (0, 0, ωz)), what condition guarantees angular momentum L points strictly parallel to ω with zero bearing wobble?',
+      options: [
+        'Ixx = Iyy = Izz',
+        'Total mass M = 1 kg',
+        'Both products of inertia Ixz = 0 and Iyz = 0',
+        'ωz must be negative',
+      ],
+      correctIndex: 2,
+      explanation: 'For $\\vec{\\omega} = (0,0,\\omega_z)$, $\\vec{L} = (I_{xz}\\omega_z,\\, I_{yz}\\omega_z,\\, I_{zz}\\omega_z)$, so $\\vec{L}\\parallel\\vec{\\omega}$ requires $I_{xz} = I_{yz} = 0$.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -2274,6 +2482,7 @@ export const TOPICS: TopicItem[] = [
   ...MOMENTUM_TOPICS,
   ...ROTATIONAL_TOPICS,
   ...TORQUE_ANGULAR_TOPICS,
+  ...MOMENT_INERTIA_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -2286,6 +2495,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...MOMENTUM_EXERCISES,
   ...ROTATIONAL_EXERCISES,
   ...TORQUE_ANGULAR_EXERCISES,
+  ...MOMENT_INERTIA_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

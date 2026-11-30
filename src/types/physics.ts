@@ -54,7 +54,11 @@ export type SimulationId =
   | 'torque-moment-arm'
   | 'torque-particle-origins'
   | 'torque-angular-impulse'
-  | 'torque-conservation-apps';
+  | 'torque-conservation-apps'
+  | 'inertia-discrete-continuous'
+  | 'inertia-theorems-shapes'
+  | 'inertia-composite-bodies'
+  | 'inertia-products-tensor';
 
 export interface Vector2D {
   x: number;
@@ -266,7 +270,21 @@ export interface TopicDiagramSpec {
     | 'angmom-impulse'
     | 'angmom-origins'
     | 'angmom-orbital-spin'
-    | 'angmom-applications';
+    | 'angmom-applications'
+    | 'moi-definition'
+    | 'moi-continuous'
+    | 'moi-gyration'
+    | 'moi-parallel-axis'
+    | 'moi-perpendicular-axis'
+    | 'moi-rods'
+    | 'moi-rings'
+    | 'moi-disks'
+    | 'moi-cylinders'
+    | 'moi-spheres'
+    | 'moi-spherical-shells'
+    | 'moi-composite'
+    | 'moi-products'
+    | 'moi-tensor';
   caption: string;
 }
 
@@ -368,7 +386,10 @@ export interface PracticeQuestion {
           | 'rot-rolling-vectors'
           | 'torque-wrench-arm'
           | 'angmom-origin-shift'
-          | 'angmom-bullet-rod';
+          | 'angmom-bullet-rod'
+          | 'moi-parallel-shift'
+          | 'moi-composite-cutout'
+          | 'moi-product-weights';
         title: string;
       };
   options?: string[];
