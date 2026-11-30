@@ -172,6 +172,22 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               <div className="text-[11px] text-slate-500">Classical Mechanics</div>
               <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 5 · Newton&apos;s Laws</div>
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'common-forces' })}
+              className="w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+            >
+              <div className="text-[11px] text-slate-500">Classical Mechanics</div>
+              <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 6 · Common Forces</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'work-energy' })}
+              className="w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+            >
+              <div className="text-[11px] text-slate-500">Classical Mechanics</div>
+              <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 7 · Work &amp; Energy</div>
+            </button>
           </div>
         )}
       </aside>
@@ -397,6 +413,20 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               className="hover:text-slate-900 transition-colors"
             >
               Ch. 5 · Newton&apos;s Laws
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'common-forces' })}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Ch. 6 · Common Forces
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'work-energy' })}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Ch. 7 · Work &amp; Energy
             </button>
             <button
               type="button"

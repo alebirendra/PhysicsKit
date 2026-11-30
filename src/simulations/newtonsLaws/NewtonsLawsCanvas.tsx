@@ -4,8 +4,11 @@ import {
   galileanFrameTransform,
   gasWallPressure,
   impulseMomentumStep,
+  inclineWithFriction,
+  momentumConservationCollision,
   netForceAndEquilibrium,
   thirdLawPair,
+  twoBodyCoupledSystem,
   type PulseShape,
 } from '../../services/physics/newtonsLawsMath';
 import { formatNum } from '../../services/physics/vectorMath';
@@ -40,16 +43,23 @@ interface NewtonsLawsCanvasProps {
   pulseDurationS: number;
   cartMassKg: number;
   cartV0: number;
-  constraintGeometry: 'table' | 'incline' | 'gas';
+  constraintGeometry: 'table' | 'incline' | 'coupled' | 'gas';
   inclineDeg: number;
+  muK: number;
   appliedUpForceN: number;
+  coupledM1Kg: number;
+  coupledM2Kg: number;
+  coupledDriveN: number;
   gasMoleculeCount: number;
   gasSpeedX: number;
   gasBoxLengthM: number;
-  // Mode 4: Third law
+  // Mode 4: Third law & Momentum Conservation
+  thirdLawSubMode: 'push' | 'collision';
   mass1Kg: number;
   mass2Kg: number;
   pushForceN: number;
+  collisionV1i: number;
+  collisionRestitution: number;
   // Display flags
   showGrid: boolean;
   showAxisLabels: boolean;
@@ -234,13 +244,20 @@ export function NewtonsLawsCanvas(props: NewtonsLawsCanvasProps) {
     cartV0,
     constraintGeometry,
     inclineDeg,
+    muK,
     appliedUpForceN,
+    coupledM1Kg,
+    coupledM2Kg,
+    coupledDriveN,
     gasMoleculeCount,
     gasSpeedX,
     gasBoxLengthM,
+    thirdLawSubMode,
     mass1Kg,
     mass2Kg,
     pushForceN,
+    collisionV1i,
+    collisionRestitution,
     showGrid,
     showAxisLabels,
     showLabels,
@@ -1044,10 +1061,114 @@ export function NewtonsLawsCanvas(props: NewtonsLawsCanvasProps) {
         return;
       }
 
-      // Horizontal Table (inclineDeg = 0) or Frictionless Incline
+      if (constraintGeometry === 'coupled') {
+        const sys = twoBodyCoupledSystem(coupledM1Kg, coupledM2Kg, coupledDriveN, muK);
+        const trackY = h * 0.44;
+        if (showGrid) {
+          drawCartesianGrid(ctx, w, h * 0.72, w * 0.5, trackY + 26, 36 * zoom, true, false);
+        }
+
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(28, trackY + 24);
+        ctx.lineTo(w - 28, trackY + 24);
+        ctx.stroke();
+
+        const dispM = Math.min(8, 0.5 * sys.accel * tNow * tNow);
+        const shiftPx = (dispM / 8) * Math.max(80, w - 340);
+        const w1 = Math.max(40, Math.min(64, 34 + coupledM1Kg * 4));
+        const w2 = Math.max(44, Math.min(72, 36 + coupledM2Kg * 4));
+        const b1X = 76 + shiftPx;
+        const ropeLen = 68;
+        const b2X = b1X + w1 / 2 + ropeLen + w2 / 2;
+
+        // Rope connecting m1 and m2
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(b1X + w1 / 2, trackY);
+        ctx.lineTo(b2X - w2 / 2, trackY);
+        ctx.stroke();
+
+        // Block 1 (trailing)
+        ctx.fillStyle = '#2563EB';
+        ctx.beginPath();
+        ctx.roundRect(b1X - w1 / 2, trackY - 22, w1, 44, 6);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 11px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`m₁=${formatNum(coupledM1Kg, 1)}kg`, b1X, trackY);
+
+        // Block 2 (lead)
+        ctx.fillStyle = '#DC2626';
+        ctx.beginPath();
+        ctx.roundRect(b2X - w2 / 2, trackY - 24, w2, 48, 6);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(`m₂=${formatNum(coupledM2Kg, 1)}kg`, b2X, trackY);
+
+        const fScale = Math.min(86, 68 * zoom) / Math.max(coupledDriveN, 20);
+        const driveLen = Math.max(24, coupledDriveN * fScale);
+        const tensLen = Math.max(16, sys.internalForce * fScale);
+
+        // Drive pull on m2
+        drawArrow(ctx, b2X + w2 / 2, trackY, Math.min(w - 16, b2X + w2 / 2 + driveLen), trackY, '#DC2626', 2.8);
+        // Internal tension pair
+        drawArrow(ctx, b1X + w1 / 2, trackY - 12, b1X + w1 / 2 + tensLen, trackY - 12, '#059669', 2.4);
+        drawArrow(ctx, b2X - w2 / 2, trackY - 12, b2X - w2 / 2 - tensLen, trackY - 12, '#059669', 2.4);
+
+        if (showComponents && muK > 0) {
+          const fk1Len = Math.max(12, sys.friction1 * fScale);
+          const fk2Len = Math.max(12, sys.friction2 * fScale);
+          drawArrow(ctx, b1X - w1 / 2, trackY + 14, b1X - w1 / 2 - fk1Len, trackY + 14, '#D97706', 2.2);
+          drawArrow(ctx, b2X - w2 / 2, trackY + 14, b2X - w2 / 2 - fk2Len, trackY + 14, '#D97706', 2.2);
+        }
+
+        if (showLabels) {
+          drawBadge(ctx, 20, 24, `Coupled Two-Block System (Sec 5.12): a = ${formatNum(sys.accel, 2)} m/s²`, '#0F172A');
+          drawBadge(ctx, (b1X + b2X) / 2, trackY - 30, `T = ${formatNum(sys.internalForce, 1)} N`, '#059669', 'center');
+          drawBadge(ctx, Math.min(w - 50, b2X + w2 / 2 + driveLen * 0.5), trackY - 20, `F = ${formatNum(coupledDriveN, 0)} N`, '#DC2626', 'center');
+        }
+
+        // Bottom FBD comparison summary
+        const cardY = h - 102;
+        ctx.fillStyle = '#F8FAFC';
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(22, cardY, w - 44, 84, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '700 12px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(
+          `System View: F_net = ${formatNum(sys.netForce, 1)} N on M = ${formatNum(sys.totalMass, 1)} kg  →  a = ${formatNum(sys.accel, 2)} m/s²`,
+          36,
+          cardY + 26,
+        );
+        ctx.fillStyle = '#047857';
+        ctx.font = '600 11px ui-sans-serif, system-ui, sans-serif';
+        ctx.fillText(
+          `Trailing Block m₁ FBD: T = f₁ + m₁a = ${formatNum(sys.friction1, 1)} + ${formatNum(coupledM1Kg * sys.accel, 1)} = ${formatNum(sys.internalForce, 1)} N`,
+          36,
+          cardY + 52,
+        );
+        return;
+      }
+
+      // Horizontal Table (inclineDeg = 0) or Incline with optional Friction
       const thetaDeg = constraintGeometry === 'table' ? 0 : inclineDeg;
       const thetaRad = (thetaDeg * Math.PI) / 180;
       const cData = constraintForceAnalysis(cartMassKg, thetaDeg, appliedUpForceN);
+      const fricData = inclineWithFriction(cartMassKg, thetaDeg, muK, muK);
+      const effectiveFk = cData.liftOff ? 0 : muK * cData.normalMag;
+      const netDownSlope = Math.max(0, cData.parallelForce - effectiveFk);
+      const accelWithFriction = netDownSlope / Math.max(0.1, cartMassKg);
 
       if (showGrid) {
         drawCartesianGrid(ctx, w, h, w * 0.5, h * 0.78, 36 * zoom, true, false);
@@ -1145,12 +1266,26 @@ export function NewtonsLawsCanvas(props: NewtonsLawsCanvasProps) {
         }
       }
 
-      // Components of mg if incline > 0 and showComponents
+      // Components of mg & kinetic friction if incline > 0 and showComponents
       if (thetaDeg > 0 && showComponents) {
         const perpLen = cData.weight * Math.cos(thetaRad) * fScale;
         const parLen = cData.parallelForce * fScale;
         drawArrow(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, '#64748B', 1.9, true);
         drawArrow(ctx, bx, by, bx + tx * parLen, by + ty * parLen, '#DC2626', 2.5);
+        if (effectiveFk > 0.2) {
+          const fkLen = Math.min(parLen * 1.1, effectiveFk * fScale);
+          drawArrow(ctx, bx, by, bx - tx * fkLen, by - ty * fkLen, '#D97706', 2.5);
+          if (showLabels) {
+            drawBadge(
+              ctx,
+              bx - tx * fkLen - 6,
+              by - ty * fkLen - 8,
+              `f_k = ${formatNum(effectiveFk, 1)} N`,
+              '#B45309',
+              'right',
+            );
+          }
+        }
         if (showLabels) {
           drawBadge(
             ctx,
@@ -1164,13 +1299,14 @@ export function NewtonsLawsCanvas(props: NewtonsLawsCanvasProps) {
 
       // Top summary strip
       if (showLabels) {
+        const clampedAccel = fricData.isSliding || appliedUpForceN > 0 ? accelWithFriction : 0;
         drawBadge(
           ctx,
           20,
           24,
           thetaDeg === 0
-            ? 'Horizontal Table Constraint (a_y = 0 -> N = mg − F_up)'
-            : `Frictionless Incline θ = ${thetaDeg}° · a_∥ = ${formatNum(cData.parallelAccel, 2)} m/s²`,
+            ? 'Horizontal Table FBD (a_y = 0 -> N = mg − F_up)'
+            : `Incline θ = ${thetaDeg}° (μ_k = ${formatNum(muK, 2)}) · a_∥ = ${formatNum(muK === 0 ? cData.parallelAccel : clampedAccel, 2)} m/s²`,
           '#1E293B',
         );
       }
@@ -1178,8 +1314,123 @@ export function NewtonsLawsCanvas(props: NewtonsLawsCanvasProps) {
     }
 
     // =========================================================
-    // MODE 4: Newton's Third Law Interaction Pairs
+    // MODE 4: Third Law Interaction Pairs & Momentum Conservation
     // =========================================================
+    if (thirdLawSubMode === 'collision') {
+      const col = momentumConservationCollision(mass1Kg, collisionV1i, mass2Kg, 0, collisionRestitution);
+      const tImpact = 0.9;
+      const isBefore = tNow <= tImpact;
+      const trackY = h * 0.5;
+      const centerX = w * 0.5;
+
+      if (showGrid) {
+        drawCartesianGrid(ctx, w, h * 0.72, centerX, trackY + 26, 36 * zoom, true, false);
+      }
+
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(24, trackY + 26);
+      ctx.lineTo(w - 24, trackY + 26);
+      ctx.stroke();
+
+      const w1 = Math.max(38, Math.min(68, 30 + Math.cbrt(mass1Kg) * 9));
+      const w2 = Math.max(38, Math.min(68, 30 + Math.cbrt(mass2Kg) * 9));
+      const impactX = centerX + 10;
+      const pxPerM = 28 * zoom;
+
+      const x1 = isBefore
+        ? impactX - w1 / 2 - (tImpact - tNow) * collisionV1i * pxPerM
+        : impactX - w1 / 2 + (tNow - tImpact) * col.v1f * pxPerM;
+      const x2 = isBefore
+        ? impactX + w2 / 2
+        : impactX + w2 / 2 + (tNow - tImpact) * col.v2f * pxPerM;
+
+      const c1X = Math.max(42, Math.min(w - 42, x1));
+      const c2X = Math.max(42, Math.min(w - 42, x2));
+
+      ctx.fillStyle = '#2563EB';
+      ctx.beginPath();
+      ctx.roundRect(c1X - w1 / 2, trackY - 22, w1, 44, 6);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 11px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`m₁=${formatNum(mass1Kg, 0)}kg`, c1X, trackY);
+
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath();
+      ctx.roundRect(c2X - w2 / 2, trackY - 22, w2, 44, 6);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, trackY);
+
+      const v1Now = isBefore ? collisionV1i : col.v1f;
+      const v2Now = isBefore ? 0 : col.v2f;
+      if (Math.abs(v1Now) > 0.05) {
+        drawArrow(ctx, c1X, trackY - 34, c1X + Math.sign(v1Now) * Math.min(72, Math.abs(v1Now) * 10), trackY - 34, '#2563EB', 2.6);
+      }
+      if (Math.abs(v2Now) > 0.05) {
+        drawArrow(ctx, c2X, trackY - 34, c2X + Math.sign(v2Now) * Math.min(72, Math.abs(v2Now) * 10), trackY - 34, '#DC2626', 2.6);
+      }
+
+      if (showLabels) {
+        drawBadge(
+          ctx,
+          centerX,
+          24,
+          isBefore
+            ? `Before Collision (t = ${formatNum(tNow, 2)} s): Total Momentum P = ${formatNum(col.pInitial, 1)} kg·m/s`
+            : `After Collision (e = ${formatNum(collisionRestitution, 1)}): Total Momentum P = ${formatNum(col.pFinal, 1)} kg·m/s`,
+          '#0F172A',
+          'center',
+        );
+        drawBadge(ctx, c1X, trackY - 52, `v₁ = ${formatNum(v1Now, 2)} m/s`, '#2563EB', 'center');
+        drawBadge(ctx, c2X, trackY + 46, `v₂ = ${formatNum(v2Now, 2)} m/s`, '#DC2626', 'center');
+      }
+
+      const barBoxY = h - 98;
+      ctx.fillStyle = '#F8FAFC';
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(22, barBoxY, w - 44, 84, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      const p1Now = mass1Kg * v1Now;
+      const p2Now = mass2Kg * v2Now;
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '700 11px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        `Conservation of Momentum (Sec 5.7): p₁ = ${formatNum(p1Now, 1)}   +   p₂ = ${formatNum(p2Now, 1)}   =   ${formatNum(p1Now + p2Now, 1)} kg·m/s`,
+        centerX,
+        barBoxY + 24,
+      );
+
+      const maxBarW = Math.max(100, w - 210);
+      const maxP = Math.max(Math.abs(col.pInitial), Math.abs(p1Now), Math.abs(p2Now), 10);
+      const drawBar = (y: number, label: string, val: number, color: string) => {
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 11px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, 38, y + 6);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.beginPath();
+        ctx.roundRect(114, y - 1, maxBarW, 12, 4);
+        ctx.fill();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(114, y - 1, Math.max(4, (Math.abs(val) / maxP) * maxBarW), 12, 4);
+        ctx.fill();
+      };
+      drawBar(barBoxY + 44, 'P_total', p1Now + p2Now, '#059669');
+      drawBar(barBoxY + 64, 'p₂ (target)', p2Now, '#DC2626');
+      return;
+    }
+
     const tPush = 0.6;
     const isPushing = tNow <= tPush;
     const activeT = Math.min(tNow, tPush);
@@ -1359,13 +1610,20 @@ export function NewtonsLawsCanvas(props: NewtonsLawsCanvasProps) {
     cartV0,
     constraintGeometry,
     inclineDeg,
+    muK,
     appliedUpForceN,
+    coupledM1Kg,
+    coupledM2Kg,
+    coupledDriveN,
     gasMoleculeCount,
     gasSpeedX,
     gasBoxLengthM,
+    thirdLawSubMode,
     mass1Kg,
     mass2Kg,
     pushForceN,
+    collisionV1i,
+    collisionRestitution,
     showGrid,
     showAxisLabels,
     showLabels,

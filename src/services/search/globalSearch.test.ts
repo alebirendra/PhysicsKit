@@ -77,32 +77,104 @@ test('searching "coriolis", "rutherford", and "4.5.2" finds Chapter 4 circular m
   );
 });
 
-test('searching "mass calibration", "post in equilibrium", "galileo", and "5.4" finds Chapter 5 Newtons Laws topics and simulations', () => {
-  const massResults = searchPhysicsContent('mass calibration');
+test('searching "concept of force", "conservation of momentum", "free-body diagrams", and "5.13" finds Chapter 5 Newtons Laws topics and simulations', () => {
+  const forceResults = searchPhysicsContent('concept of force');
   assert.ok(
-    massResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'mass-calibration'),
-    'should find Section 5.1.1 Mass Calibration topic',
+    forceResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'concept-of-force'),
+    'should find Section 5.1 Concept of force topic',
   );
   assert.ok(
-    massResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'newton-force-mass'),
+    forceResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'newton-force-mass'),
     'should find newton-force-mass simulation',
   );
 
-  const postResults = searchPhysicsContent('post in equilibrium');
+  const momentumResults = searchPhysicsContent('conservation of momentum');
   assert.ok(
-    postResults.some((r) => r.params?.topicId === 'example-post-equilibrium'),
-    'should find Example 5.1 Post in Equilibrium',
+    momentumResults.some((r) => r.params?.topicId === 'conservation-of-momentum'),
+    'should find Section 5.7 Conservation of momentum topic',
   );
 
-  const galileoResults = searchPhysicsContent('galileo');
+  const fbdResults = searchPhysicsContent('free-body diagrams');
   assert.ok(
-    galileoResults.some((r) => r.params?.topicId === 'newtons-first-law-inertial-frames'),
-    'should find Section 5.2 Newtons First Law & Galileo topic',
+    fbdResults.some((r) => r.params?.topicId === 'free-body-diagrams'),
+    'should find Section 5.10 Free-body diagrams topic',
   );
 
-  const secResults = searchPhysicsContent('5.4');
+  const secResults = searchPhysicsContent('5.13');
   assert.ok(
-    secResults.some((r) => r.params?.topicId === 'newtons-third-law-pairs'),
-    'should match Section 5.4 Newtons Third Law topic',
+    secResults.some((r) => r.params?.topicId === 'applications-of-newtons-laws'),
+    'should match Section 5.13 Applications of Newtons laws topic',
+  );
+});
+
+test('searching "hooke", "terminal velocity", "atwood", and "6.16" finds Chapter 6 Common Forces topics and simulations', () => {
+  const hookeResults = searchPhysicsContent('hooke');
+  assert.ok(
+    hookeResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'spring-force-and-hookes-law'),
+    'should find Section 6.4 Hookes law topic',
+  );
+  assert.ok(
+    hookeResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'forces-spring-friction'),
+    'should find forces-spring-friction simulation',
+  );
+
+  const dragResults = searchPhysicsContent('terminal velocity');
+  assert.ok(
+    dragResults.some((r) => r.params?.topicId === 'terminal-velocity'),
+    'should find Section 6.11 Terminal velocity topic',
+  );
+  assert.ok(
+    dragResults.some((r) => r.params?.simId === 'forces-drag-terminal'),
+    'should find forces-drag-terminal simulation',
+  );
+
+  const atwoodResults = searchPhysicsContent('atwood');
+  assert.ok(
+    atwoodResults.some((r) => r.params?.topicId === 'atwood-machine'),
+    'should find Section 6.15 Atwood machine topic',
+  );
+
+  const secResults = searchPhysicsContent('6.16');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'motion-on-curved-surfaces'),
+    'should match Section 6.16 Motion on curved surfaces topic',
+  );
+});
+
+test('searching "work-energy theorem", "potential-energy diagrams", "effective potential", and "7.12" finds Chapter 7 topics and simulations', () => {
+  const wetResults = searchPhysicsContent('work-energy theorem');
+  assert.ok(
+    wetResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'work-energy-theorem'),
+    'should find Section 7.6 Work-energy theorem topic',
+  );
+  assert.ok(
+    wetResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'energy-work-theorem'),
+    'should find energy-work-theorem simulation',
+  );
+
+  const pedResults = searchPhysicsContent('potential-energy diagrams');
+  assert.ok(
+    pedResults.some((r) => r.params?.topicId === 'potential-energy-diagrams'),
+    'should find Section 7.11 Potential-energy diagrams topic',
+  );
+  assert.ok(
+    pedResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'energy-potential-wells'),
+    'should find energy-potential-wells simulation',
+  );
+
+  const effResults = searchPhysicsContent('effective potential');
+  assert.ok(
+    effResults.some((r) => r.params?.topicId === 'effective-potential-energy'),
+    'should find Section 7.17 Effective potential energy topic',
+  );
+  assert.ok(
+    effResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'energy-power-effective'),
+    'should find energy-power-effective simulation',
+  );
+
+  const secResults = searchPhysicsContent('7.12');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'equilibrium-and-stability'),
+    'should match Section 7.12 Equilibrium and stability topic',
   );
 });

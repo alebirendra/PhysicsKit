@@ -31,8 +31,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const kinematics2dChapter = CHAPTERS.find((c) => c.id === 'kinematics-2d');
   const circularChapter = CHAPTERS.find((c) => c.id === 'circular-motion');
   const dynamicsChapter = CHAPTERS.find((c) => c.id === 'dynamics');
+  const commonForcesChapter = CHAPTERS.find((c) => c.id === 'common-forces');
+  const workEnergyChapter = CHAPTERS.find((c) => c.id === 'work-energy');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['representation', 'kinematics2d-projectile', 'circular-central-coriolis', 'newton-force-mass'].includes(s.id),
+    ['representation', 'newton-force-mass', 'forces-drag-terminal', 'energy-potential-wells'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -68,6 +70,18 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const dynProgressPct = dynamicsChapter
     ? Math.round((dynamicsDone / Math.max(1, dynamicsChapter.topicIds.length)) * 100)
     : 0;
+  const commonForcesDone = commonForcesChapter
+    ? commonForcesChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const cfProgressPct = commonForcesChapter
+    ? Math.round((commonForcesDone / Math.max(1, commonForcesChapter.topicIds.length)) * 100)
+    : 0;
+  const workEnergyDone = workEnergyChapter
+    ? workEnergyChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const weProgressPct = workEnergyChapter
+    ? Math.round((workEnergyDone / Math.max(1, workEnergyChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -86,7 +100,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, and Newton&apos;s Laws of Motion.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, and Work, Energy &amp; Power.
           </p>
 
           {/* Hero Search Bar */}
@@ -144,23 +158,25 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'dynamics' })}
+              onClick={() => onNavigate('chapter', { chapterId: 'work-energy' })}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>Ch. 5: Newton&apos;s Laws</span>
+              <span>Ch. 7: Work &amp; Energy</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Active Chapters Card Grid (Classical Mechanics -> Ch. 1 to Ch. 5) */}
-        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+        {/* Active Chapters Card Grid (Classical Mechanics -> Ch. 1 to Ch. 7) */}
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
           {[
             { ch: vectorsChapter, pct: progressPct, unit: 'topics', featured: false },
             { ch: kinematicsChapter, pct: kinProgressPct, unit: 'sections', featured: false },
             { ch: kinematics2dChapter, pct: kin2dProgressPct, unit: 'sections', featured: false },
             { ch: circularChapter, pct: circProgressPct, unit: 'sections', featured: false },
-            { ch: dynamicsChapter, pct: dynProgressPct, unit: 'sections', featured: true },
+            { ch: dynamicsChapter, pct: dynProgressPct, unit: 'sections', featured: false },
+            { ch: commonForcesChapter, pct: cfProgressPct, unit: 'sections', featured: false },
+            { ch: workEnergyChapter, pct: weProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -178,7 +194,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <h2 className="text-base font-bold text-slate-900 truncate">{ch.title}</h2>
+                      <h2 className="text-[15px] font-bold text-slate-900 leading-snug">{ch.title}</h2>
                       <div className="text-[11px] font-mono text-slate-500 mt-0.5">
                         {ch.topicIds.length} {unit} · {ch.simulationIds.length} labs · {ch.estimatedMinutes}m
                       </div>
@@ -229,15 +245,19 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'dynamics'
-                      ? "Newton's Laws Lab"
-                      : sim.chapterId === 'circular-motion'
-                        ? 'Circular Motion Lab'
-                        : sim.chapterId === 'kinematics-2d'
-                          ? '2D Kinematics Lab'
-                          : sim.chapterId === 'kinematics'
-                            ? '1D Kinematics Lab'
-                            : 'Vector Lab'}
+                    {sim.chapterId === 'work-energy'
+                      ? 'Work & Energy Lab'
+                      : sim.chapterId === 'common-forces'
+                        ? 'Common Forces Lab'
+                        : sim.chapterId === 'dynamics'
+                          ? "Newton's Laws Lab"
+                          : sim.chapterId === 'circular-motion'
+                            ? 'Circular Motion Lab'
+                            : sim.chapterId === 'kinematics-2d'
+                              ? '2D Kinematics Lab'
+                              : sim.chapterId === 'kinematics'
+                                ? '1D Kinematics Lab'
+                                : 'Vector Lab'}
                   </span>
                   <span className="font-mono text-blue-700 font-medium">{sim.dimension}</span>
                 </div>
@@ -329,7 +349,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
         <div className="lg:col-span-5 space-y-4">
           <h2 className="text-xl font-bold text-slate-900">Popular Chapters</h2>
           <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
-            {CHAPTERS.slice(0, 5).map((ch) => (
+            {CHAPTERS.slice(0, 7).map((ch) => (
               <div key={ch.id} className="p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs text-slate-500">

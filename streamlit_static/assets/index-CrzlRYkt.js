@@ -16407,551 +16407,879 @@ var CIRCULAR_MOTION_EXERCISES = [
 // src/content/subjects/classicalMechanics/newtonsLaws/topics.ts
 var NEWTONS_LAWS_TOPICS = [
 	{
-		id: "force-standard-body",
+		id: "concept-of-force",
 		chapterId: "dynamics",
 		order: 1,
 		sectionNumber: "5.1",
-		title: "Force, Quantity of Matter & Standard Body",
-		shortDescription: "Define force operationally from the acceleration it produces on a standard 1 kg body: F = m_s a_s.",
-		conceptIntro: "Kinematics describes how objects move—position, velocity, and acceleration—without asking why motion changes. Dynamics introduces the concept of force as an interaction that changes an object’s state of motion. Rather than leaving \"force\" vague, Newtonian mechanics builds an exact operational definition using a chosen standard reference body.",
-		physicalInterpretation: "Suppose we select a standard body of unit mass $m_s = 1.00\\text{ kg}$ (historically a platinum-iridium cylinder, now linked to fundamental constants) placed on a horizontal frictionless track. Stretching a spring by a fixed displacement $\\Delta x$ pulls this standard body with a reproducible acceleration $\\vec{a}_s$. We define a $1\\text{ N}$ force as the pull that accelerates a $1\\text{ kg}$ standard mass at $1\\text{ m/s}^2$.",
+		title: "Concept of force",
+		shortDescription: "Define force operationally as a vector push or pull via the acceleration of a standard 1 kg body (F = m_s a_s) and explore vector superposition.",
+		conceptIntro: "Kinematics describes how objects move—their position, velocity, and acceleration—without asking what causes motion to change. Dynamics begins with the concept of force: a physical interaction (a push, pull, contact pressure, or long-range gravitational/electromagnetic pull) between two objects that alters velocity. To make force quantitative rather than intuitive, mechanics defines it operationally using a standard reference body.",
+		physicalInterpretation: "Place a standard $m_s = 1.00\\text{ kg}$ body on a horizontal frictionless track and pull it with a calibrated spring stretched by a fixed extension $\\Delta x$. If that spring gives the standard mass a reproducible acceleration $\\vec{a}_s$, we define the force magnitude as $F = m_s a_s$ and its direction as the direction of $\\vec{a}_s$. When multiple pulls $\\vec{F}_1$ and $\\vec{F}_2$ act together, experiments confirm vector superposition: their combined effect equals a single net force $\\vec{F}_{\\text{net}} = \\vec{F}_1 + \\vec{F}_2$.",
 		mathematicalFormulation: {
-			summary: "Using the calibrated standard mass $m_s$, the magnitude and direction of any force applied to it are read straight from its resulting acceleration vector $\\vec{a}_s$.",
+			summary: "Force is a vector measured in newtons ($\\text{N}$) that combines linearly according to the parallelogram or component addition rule.",
 			equations: [{
 				label: "Operational Force Definition",
-				latex: "\\vec{F} = m_s\\,\\vec{a}_s",
-				context: "Force is proportional to and collinear with the acceleration it induces on the standard mass $m_s$."
+				latex: "\\vec{F} = m_s\\,\\vec{a}_s, \\quad 1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2",
+				context: "One newton accelerates a $1.0\\text{ kg}$ standard mass at $1.0\\text{ m/s}^2$."
 			}, {
-				label: "SI Unit of Force (Newton)",
-				latex: "1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2",
-				context: "One newton accelerates a $1.0\\text{ kg}$ standard body at $1.0\\text{ m/s}^2$."
+				label: "Vector Superposition of Forces",
+				latex: "\\vec{F}_{\\text{net}} = \\sum_{i=1}^{N} \\vec{F}_i = \\left(\\sum F_{ix}\\right)\\hat{i} + \\left(\\sum F_{iy}\\right)\\hat{j}",
+				context: "Multiple simultaneous interactions add as vectors component-by-component."
 			}]
 		},
 		visualExplanation: {
-			description: "Stretching a calibrated spring by fixed extensions $\\Delta x$, $2\\Delta x$, and $3\\Delta x$ pulls the standard $1\\text{ kg}$ body with proportionately scaled accelerations $\\vec{a}_s$, $2\\vec{a}_s$, and $3\\vec{a}_s$.",
+			description: "Pulling a standard $1\\text{ kg}$ reference block with a calibrated spring establishes force magnitude and direction from observed acceleration $\\vec{a}_s$.",
 			diagram: {
 				kind: "newton-standard-body",
-				caption: "Operational force calibration: pulling a 1 kg standard body on a frictionless surface."
+				caption: "Operational force calibration on a 1 kg standard body resting on a frictionless track."
 			}
 		},
 		workedExample: {
-			title: "Calibrating a Spring Pull on the Standard Body",
-			problem: "A horizontal spring stretched by $4.0\\text{ cm}$ pulls a standard $m_s = 1.00\\text{ kg}$ block across a frictionless air track, giving it a steady acceleration $a_s = 3.20\\text{ m/s}^2$ east. Find the applied force vector.",
-			given: ["m_s = 1.00\\text{ kg}", "a_s = 3.20\\text{ m/s}^2\\text{ (east)}"],
+			title: "Superposing Two Orthogonal Spring Pulls on a Standard Body",
+			problem: "Two calibrated springs pull horizontally on a $1.00\\text{ kg}$ standard puck on frictionless ice: $\\vec{F}_1 = 3.0\\text{ N}$ east ($+\\hat{i}$) and $\\vec{F}_2 = 4.0\\text{ N}$ north ($+\\hat{j}$). Find the resultant force vector and magnitude.",
+			given: [
+				"m_s = 1.00\\text{ kg}",
+				"\\vec{F}_1 = 3.0\\hat{i}\\text{ N}",
+				"\\vec{F}_2 = 4.0\\hat{j}\\text{ N}"
+			],
 			steps: [{
-				explanation: "Apply the operational definition $F = m_s a_s$.",
-				math: "F = (1.00\\text{ kg})(3.20\\text{ m/s}^2) = 3.20\\text{ N}"
+				explanation: "Add the orthogonal force components via vector superposition.",
+				math: "\\vec{F}_{\\text{net}} = 3.0\\hat{i} + 4.0\\hat{j}\\text{ N}"
 			}, {
-				explanation: "Assign the direction of the force to match the acceleration vector $\\vec{a}_s$.",
-				math: "\\vec{F} = 3.20\\text{ N east}"
+				explanation: "Compute magnitude and standard polar angle from components.",
+				math: "|\\vec{F}_{\\text{net}}| = \\sqrt{3.0^2 + 4.0^2} = 5.0\\text{ N}, \\quad \\theta = \\arctan\\!\\left(\\frac{4.0}{3.0}\\right) = 53.1^\\circ"
 			}],
-			answer: "$\\vec{F} = 3.20\\text{ N}$ directed east."
+			answer: "$\\vec{F}_{\\text{net}} = 5.0\\text{ N}$ directed $53.1^\\circ$ north of east."
 		},
 		simulationId: "newton-force-mass",
 		checkYourUnderstanding: {
-			prompt: "If a calibrated spring pulls a $1.0\\text{ kg}$ standard body with acceleration $4.5\\text{ m/s}^2$, what force magnitude does that same extension exert?",
+			prompt: "If a spring stretched by $2.0\\text{ cm}$ accelerates a $1.0\\text{ kg}$ standard mass at $4.5\\text{ m/s}^2$, what force does that same spring extension exert?",
 			options: [
 				"$0.22\\text{ N}$",
+				"$2.0\\text{ N}$",
 				"$4.5\\text{ N}$",
-				"$5.5\\text{ N}$",
-				"$9.8\\text{ N}$"
+				"$9.0\\text{ N}$"
 			],
-			correctIndex: 1,
+			correctIndex: 2,
 			explanation: "By $F = m_s a_s = (1.0\\text{ kg})(4.5\\text{ m/s}^2) = 4.5\\text{ N}$."
 		},
 		keywords: [
 			"5.1",
-			"force",
+			"concept of force",
 			"standard body",
-			"quantity of matter",
 			"newton",
-			"F = m_s a_s"
+			"superposition",
+			"push",
+			"pull"
 		]
 	},
 	{
-		id: "vector-superposition-forces",
+		id: "inertial-reference-frames",
 		chapterId: "dynamics",
 		order: 2,
-		sectionNumber: "5.1a",
-		title: "Accelerations and Forces Add as Vectors",
-		shortDescription: "Experimentally verify force superposition: simultaneous pulls produce a net acceleration equal to the vector sum of individual accelerations.",
-		conceptIntro: "When two calibrated springs pull on a standard body simultaneously at an angle, does the body accelerate along one force, average them, or follow a vector sum? Experiments show that forces and the accelerations they cause obey exact vector superposition.",
-		physicalInterpretation: "If force $\\vec{F}_1$ acting alone produces acceleration $\\vec{a}_1$ and force $\\vec{F}_2$ acting alone produces $\\vec{a}_2$, then applying $\\vec{F}_1$ and $\\vec{F}_2$ together produces net acceleration $\\vec{a}_{\\text{net}} = \\vec{a}_1 + \\vec{a}_2$. Equivalently, the two pulls act identically to a single resultant force $\\vec{F}_{\\text{net}} = \\vec{F}_1 + \\vec{F}_2$ computed via Cartesian components or tip-to-tail geometry.",
-		mathematicalFormulation: {
-			summary: "Superposition allows any collection of external forces acting on a particle to be summed component-by-component into one equivalent net force.",
-			equations: [{
-				label: "Vector Superposition of Forces",
-				latex: "\\vec{F}_{\\text{net}} = \\sum_{i=1}^{N} \\vec{F}_i = \\left(\\sum F_{ix}\\right)\\hat{i} + \\left(\\sum F_{iy}\\right)\\hat{j}",
-				context: "Each axis sums algebraically as independent scalar components."
-			}, {
-				label: "Superposition of Accelerations",
-				latex: "\\vec{a}_{\\text{net}} = \\vec{a}_1 + \\vec{a}_2 + \\dots = \\frac{\\vec{F}_{\\text{net}}}{m}",
-				context: "Simultaneous interactions superimpose linearly without distorting one another."
-			}]
-		},
-		visualExplanation: {
-			description: "Pulls $\\vec{F}_1$ and $\\vec{F}_2$ form two adjacent sides of a parallelogram whose diagonal is the net force $\\vec{F}_{\\text{net}}$, aligned strictly with $\\vec{a}_{\\text{net}}$.",
-			diagram: {
-				kind: "newton-force-superposition",
-				caption: "Vector addition of forces F₁ and F₂ produces net acceleration a_net = (F₁ + F₂)/m."
-			}
-		},
-		workedExample: {
-			title: "Two Perpendicular Ropes Pulling a Sled",
-			problem: "Two ropes pull horizontally on a $4.0\\text{ kg}$ sled on frictionless ice: $\\vec{F}_1 = 12\\text{ N}$ east ($0^\\circ$) and $\\vec{F}_2 = 16\\text{ N}$ north ($90^\\circ$). Find the net force magnitude, direction, and resulting acceleration.",
-			given: [
-				"m = 4.0\\text{ kg}",
-				"\\vec{F}_1 = (12, 0)\\text{ N}",
-				"\\vec{F}_2 = (0, 16)\\text{ N}"
-			],
-			steps: [
-				{
-					explanation: "Sum $x$ and $y$ components to obtain $\\vec{F}_{\\text{net}}$.",
-					math: "\\vec{F}_{\\text{net}} = 12\\hat{i} + 16\\hat{j}\\text{ N}"
-				},
-				{
-					explanation: "Compute magnitude and angle of $\\vec{F}_{\\text{net}}$.",
-					math: "|\\vec{F}_{\\text{net}}| = \\sqrt{12^2 + 16^2} = 20\\text{ N}, \\quad \\theta = \\arctan\\!\\left(\\frac{16}{12}\\right) = 53.1^\\circ\\text{ N of E}"
-				},
-				{
-					explanation: "Divide by mass $m = 4.0\\text{ kg}$ to get $\\vec{a}_{\\text{net}}$.",
-					math: "|\\vec{a}_{\\text{net}}| = \\frac{20\\text{ N}}{4.0\\text{ kg}} = 5.0\\text{ m/s}^2\\text{ at }53.1^\\circ"
-				}
-			],
-			answer: "$\\vec{F}_{\\text{net}} = 20\\text{ N}$ at $53.1^\\circ$, producing $a = 5.0\\text{ m/s}^2$ in the same direction."
-		},
-		simulationId: "newton-force-mass",
-		checkYourUnderstanding: {
-			prompt: "Two $10\\text{ N}$ forces act on a body at $+60^\\circ$ and $-60^\\circ$ relative to the $+x$ axis. What is the magnitude of the resultant force?",
-			options: [
-				"$0\\text{ N}$",
-				"$10\\text{ N}$",
-				"$17.3\\text{ N}$",
-				"$20\\text{ N}$"
-			],
-			correctIndex: 1,
-			explanation: "The $y$-components $\\pm 10\\sin 60^\\circ$ cancel, leaving $F_x = 10\\cos 60^\\circ + 10\\cos 60^\\circ = 5 + 5 = 10\\text{ N}$."
-		},
-		keywords: [
-			"superposition",
-			"vector addition of forces",
-			"net force",
-			"resultant force"
-		]
-	},
-	{
-		id: "example-post-equilibrium",
-		chapterId: "dynamics",
-		order: 3,
-		sectionNumber: "Example 5.1",
-		title: "Post in Equilibrium",
-		shortDescription: "Resolve horizontal tension pulls on a stationary post to compute the balancing force required for static equilibrium (ΣF = 0).",
-		conceptIntro: "When an object remains stationary ($\\vec{a} = \\vec{0}$), every individual force acting on it may be large—yet their vector sum vanishes completely. A classic engineering problem is a vertical post anchored in the ground while pulled sideways by multiple taut cables.",
-		physicalInterpretation: "Because the post neither translates nor tips ($∑\\vec{F} = \\vec{0}$), the ground exerts a horizontal shear reaction force $\\vec{F}_g$ (or a third guy-wire pulls back) equal in magnitude and opposite in direction to the vector sum of the cable tensions: $\\vec{F}_g = -(\\vec{T}_1 + \\vec{T}_2)$. Geometrically, the three force arrows close into a closed triangle.",
-		mathematicalFormulation: {
-			summary: "Static equilibrium enforces simultaneous force balance along both independent coordinate axes.",
-			equations: [{
-				label: "Equilibrium Condition",
-				latex: "\\sum \\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_g = \\vec{0}",
-				context: "Zero acceleration requires all horizontal and vertical components to sum to zero."
-			}, {
-				label: "Balancing Ground / Cable Reaction",
-				latex: "F_{gx} = -(F_{1x} + F_{2x}), \\quad F_{gy} = -(F_{1y} + F_{2y})",
-				context: "Gives the exact components of the balancing force $\\vec{F}_g = -\\vec{F}_{\\text{applied}}$."
-			}]
-		},
-		visualExplanation: {
-			description: "Top-down view of a post pulled by cables $\\vec{F}_1$ and $\\vec{F}_2$, balanced into static equilibrium by ground/anchor force $\\vec{F}_g = -(\\vec{F}_1 + \\vec{F}_2)$.",
-			diagram: {
-				kind: "newton-post-equilibrium",
-				caption: "Example 5.1: Closed force balance on a stationary post pulled by three horizontal forces."
-			}
-		},
-		workedExample: {
-			title: "Example 5.1 — Balancing Two Ropes on a Fence Post",
-			problem: "Two horizontal ropes pull on a vertical post fixed in the ground: $\\vec{F}_1 = 80\\text{ N}$ due east ($0^\\circ$) and $\\vec{F}_2 = 60\\text{ N}$ at $60^\\circ$ north of east. Find the magnitude and direction of the horizontal force $\\vec{F}_g$ exerted by the ground to keep the post in equilibrium.",
-			given: ["\\vec{F}_1 = (80, 0)\\text{ N}", "\\vec{F}_2 = (60\\cos 60^\\circ, 60\\sin 60^\\circ)\\text{ N}"],
-			steps: [
-				{
-					explanation: "Compute the Cartesian components of $\\vec{F}_1$ and $\\vec{F}_2$.",
-					math: "F_{1x} = 80\\text{ N},\\; F_{1y} = 0; \\quad F_{2x} = 30.0\\text{ N},\\; F_{2y} = 51.96\\text{ N}"
-				},
-				{
-					explanation: "Enforce $\\sum F_x = 0$ and $\\sum F_y = 0$ to solve for $\\vec{F}_g$.",
-					math: "F_{gx} = -(80 + 30) = -110.0\\text{ N}, \\quad F_{gy} = -51.96\\text{ N}"
-				},
-				{
-					explanation: "Compute magnitude and standard polar direction of $\\vec{F}_g$.",
-					math: "|\\vec{F}_g| = \\sqrt{(-110.0)^2 + (-51.96)^2} = 121.7\\text{ N}, \\quad \\theta_g = -154.7^\\circ\\text{ (or }25.3^\\circ\\text{ S of W)}"
-				}
-			],
-			answer: "$|\\vec{F}_g| = 121.7\\text{ N}$ directed $25.3^\\circ$ south of west (closing $\\sum \\vec{F} = \\vec{0}$)."
-		},
-		simulationId: "newton-force-mass",
-		checkYourUnderstanding: {
-			prompt: "A post in static equilibrium is pulled by $\\vec{F}_1 = 30\\hat{i}\\text{ N}$ and $\\vec{F}_2 = 40\\hat{j}\\text{ N}$. What balancing force $\\vec{F}_3$ must act on the post?",
-			options: [
-				"$50\\text{ N}$ at $+53.1^\\circ$",
-				"$-30\\hat{i} - 40\\hat{j}\\text{ N}$ (magnitude $50\\text{ N}$ at $-126.9^\\circ$)",
-				"$70\\text{ N}$ along $-\\hat{i}$",
-				"$0\\text{ N}$"
-			],
-			correctIndex: 1,
-			explanation: "Equilibrium requires $\\vec{F}_3 = -(\\vec{F}_1 + \\vec{F}_2) = -30\\hat{i} - 40\\hat{j}\\text{ N}$, with magnitude $\\sqrt{30^2 + 40^2} = 50\\text{ N}$."
-		},
-		keywords: [
-			"example 5.1",
-			"post in equilibrium",
-			"static equilibrium",
-			"equilibrant",
-			"force balance"
-		]
-	},
-	{
-		id: "mass-calibration",
-		chapterId: "dynamics",
-		order: 4,
-		sectionNumber: "5.1.1",
-		title: "Mass Calibration",
-		shortDescription: "Compare accelerations under an identical force to calibrate inertial mass m_in = m_s (a_s / a_in) independently of gravity.",
-		conceptIntro: "How do we measure the inertial mass of an unknown object without relying on a spring scale or planetary gravity? By applying the exact same calibrated force to both our standard body $m_s$ and the unknown body $m_{\\text{in}}$, and comparing how sluggishly each responds.",
-		physicalInterpretation: "Inertial mass measures an object’s intrinsic resistance to changes in velocity. If the same stretched spring accelerates a $1\\text{ kg}$ standard puck at $6\\text{ m/s}^2$ and accelerates an unknown metal block at only $2\\text{ m/s}^2$ (one-third as fast), then the unknown block has three times the inertia: $m_{\\text{in}} = 3\\text{ kg}$. Furthermore, inertial masses are strictly additive ($m_{A+B} = m_A + m_B$).",
-		mathematicalFormulation: {
-			summary: "Equating the calibrated force $F_s = m_s a_s$ applied to both bodies defines inertial mass purely from kinematics.",
-			equations: [{
-				label: "Inertial Mass Calibration Formula",
-				latex: "m_{\\text{in}} = m_s \\frac{a_s}{a_{\\text{in}}}",
-				context: "Smaller observed acceleration under the same force implies proportionally larger inertial mass."
-			}, {
-				label: "Additivity of Mass",
-				latex: "m_{1+2} = m_1 + m_2 \\implies a_{1+2} = \\frac{F}{m_1 + m_2}",
-				context: "Joining two calibrated bodies produces the arithmetic sum of their inertial masses."
-			}]
-		},
-		visualExplanation: {
-			description: "Identical springs apply equal force $F$ to the standard $1\\text{ kg}$ cart and an unknown cart; the ratio of track accelerations reveals $m_{\\text{in}} = m_s (a_s / a_{\\text{in}})$.",
-			diagram: {
-				kind: "newton-mass-calibration",
-				caption: "Equal force F accelerates the 1 kg standard body more rapidly than a heavier unknown mass."
-			}
-		},
-		workedExample: {
-			title: "Calibrating an Unknown Spacecraft Sample Mass",
-			problem: "In microgravity, a spring thruster applies a fixed force that accelerates a $1.00\\text{ kg}$ reference block at $a_s = 6.40\\text{ m/s}^2$. When attached to a rock sample, the same thruster produces $a_{\\text{in}} = 1.60\\text{ m/s}^2$. What is the rock’s inertial mass?",
-			given: [
-				"m_s = 1.00\\text{ kg}",
-				"a_s = 6.40\\text{ m/s}^2",
-				"a_{\\text{in}} = 1.60\\text{ m/s}^2"
-			],
-			steps: [{
-				explanation: "Use the inverse acceleration ratio $m_{\\text{in}} = m_s (a_s / a_{\\text{in}})$.",
-				math: "m_{\\text{in}} = (1.00\\text{ kg}) \\frac{6.40\\text{ m/s}^2}{1.60\\text{ m/s}^2} = 4.00\\text{ kg}"
-			}, {
-				explanation: "Verify that both experience the same calibrated force $F = 6.40\\text{ N}$.",
-				math: "F = m_{\\text{in}} a_{\\text{in}} = (4.00)(1.60) = 6.40\\text{ N}"
-			}],
-			answer: "$m_{\\text{in}} = 4.00\\text{ kg}$."
-		},
-		simulationId: "newton-force-mass",
-		checkYourUnderstanding: {
-			prompt: "A constant force accelerates a $1.0\\text{ kg}$ standard mass at $9.0\\text{ m/s}^2$ and an unknown crate at $1.5\\text{ m/s}^2$. What is the crate’s inertial mass?",
-			options: [
-				"$0.17\\text{ kg}$",
-				"$6.0\\text{ kg}$",
-				"$7.5\\text{ kg}$",
-				"$13.5\\text{ kg}$"
-			],
-			correctIndex: 1,
-			explanation: "$m_{\\text{in}} = m_s (a_s / a_{\\text{in}}) = 1.0 \\times (9.0 / 1.5) = 6.0\\text{ kg}$."
-		},
-		keywords: [
-			"5.1.1",
-			"mass calibration",
-			"inertial mass",
-			"standard body",
-			"additivity"
-		]
-	},
-	{
-		id: "newtons-first-law-inertial-frames",
-		chapterId: "dynamics",
-		order: 5,
 		sectionNumber: "5.2",
-		title: "Newton's First Law, Inertial Frames & Galileo",
-		shortDescription: "Analyze force-free motion (F_net = 0 -> v = const), Galilean invariance across constant-velocity frames, and fictitious forces in accelerating frames.",
-		conceptIntro: "Newton’s First Law (originally discovered by Galileo) states that an isolated body with zero net external force maintains constant velocity—either staying at rest or gliding straight at constant speed. Just as importantly, this law defines the special class of reference frames in which Newton’s laws hold without artificial extra forces: inertial frames.",
-		physicalInterpretation: "Galileo argued via his ship thought experiment that no mechanical experiment inside a smoothly sailing cabin (constant velocity $\\vec{V}_0$) can distinguish motion from rest because $\\vec{a}' = \\vec{a}$. However, inside a braking or accelerating train ($\\vec{A}_{\\text{frame}} \\neq \\vec{0}$), a frictionless puck appears to lurch backward by $\\vec{a}' = -\\vec{A}_{\\text{frame}}$ even though zero real horizontal force touches it—proving the accelerating train is non-inertial.",
+		title: "Inertial reference frames",
+		shortDescription: "Distinguish constant-velocity inertial frames (Galilean invariance) from accelerating non-inertial frames where apparent pseudo-forces emerge.",
+		conceptIntro: "Motion and acceleration only make sense relative to a chosen reference frame—a coordinate grid and synchronized clocks attached to an observer. Not every reference frame is equally simple for dynamics: Newton’s laws hold in their standard form only inside special frames called inertial reference frames.",
+		physicalInterpretation: "An inertial reference frame is one that is either at rest or gliding at constant velocity $\\vec{V}_0$ in a straight line relative to the distant stars. By Galileo’s principle of relativity, any two inertial frames measure identical accelerations ($\\vec{a}' = \\vec{a}$), so mechanical experiments yield identical results inside a smoothly cruising train or ship. By contrast, inside an accelerating or braking train ($\\vec{A}_{\\text{frame}} \\neq \\vec{0}$), an untouched frictionless puck accelerates backward by $-\\vec{A}_{\\text{frame}}$, requiring an observer in that non-inertial frame to invent a fictitious pseudo-force $-m\\vec{A}_{\\text{frame}}$.",
 		mathematicalFormulation: {
-			summary: "Galilean relativity leaves acceleration invariant between inertial frames moving at constant relative velocity $\\vec{V}_0$, whereas frame acceleration $\\vec{A}_{\\text{frame}}$ introduces an apparent fictitious term.",
+			summary: "Galilean velocity addition transforms velocities linearly while leaving accelerations strictly invariant across inertial frames.",
 			equations: [{
-				label: "Newton's First Law (Law of Inertia)",
-				latex: "\\vec{F}_{\\text{net}} = \\vec{0} \\iff \\vec{a} = \\frac{d\\vec{v}}{dt} = \\vec{0} \\;(\\text{in inertial frames})",
-				context: "Rest and straight-line constant velocity are physically equivalent states."
+				label: "Galilean Frame Transformation",
+				latex: "\\vec{v}' = \\vec{v} - \\vec{V}_{\\text{frame}}, \\quad \\vec{a}' = \\vec{a} - \\vec{A}_{\\text{frame}}",
+				context: "When $\\vec{A}_{\\text{frame}} = \\vec{0}$, $\\vec{a}' = \\vec{a}$ and both frames are inertial."
 			}, {
-				label: "Galilean Transformation (Inertial vs. Accelerating Frame)",
-				latex: "\\vec{v}' = \\vec{v} - \\vec{V}_0, \\quad \\vec{a}' = \\vec{a} - \\vec{A}_{\\text{frame}}",
-				context: "When $\\vec{A}_{\\text{frame}} = \\vec{0}$, $\\vec{a}' = \\vec{a}$; when $\\vec{A}_{\\text{frame}} \\neq \\vec{0}$, an apparent pseudo-force $-m\\vec{A}_{\\text{frame}}$ appears."
+				label: "Apparent Pseudo-Force in Accelerating Frames",
+				latex: "\\vec{F}_{\\text{eff}} = \\vec{F}_{\\text{real}} - m\\vec{A}_{\\text{frame}}",
+				context: "The extra term $-m\\vec{A}_{\\text{frame}}$ has no physical agent pushing the body."
 			}]
 		},
 		visualExplanation: {
-			description: "A frictionless puck stays at constant horizontal velocity in the ground frame while an accelerating train frame sees an apparent backward deflection $-m\\vec{A}_{\\text{frame}}$.",
+			description: "Compare a frictionless puck observed inside a constant-velocity train ($A_{\\text{frame}} = 0$, inertial) versus a forward-accelerating train ($A_{\\text{frame}} > 0$, non-inertial).",
 			diagram: {
 				kind: "newton-inertial-frames",
-				caption: "Inertial constant-velocity cabin (Galileo) vs. non-inertial accelerating train frame."
+				caption: "Inertial constant-velocity cabin vs. non-inertial accelerating frame with apparent backward force."
 			}
 		},
 		workedExample: {
-			title: "Coffee Cup on a Frictionless Dash in an Accelerating Train",
-			problem: "A passenger sits in a train accelerating forward at $A_{\\text{frame}} = +2.5\\text{ m/s}^2$ relative to the ground, watching a $0.40\\text{ kg}$ hockey puck glide on a frictionless table. Find the puck’s acceleration and apparent force in (a) the ground frame and (b) the train’s frame.",
+			title: "Puck Inside an Accelerating Railcar",
+			problem: "A $0.50\\text{ kg}$ hockey puck rests on a frictionless table inside a train accelerating forward at $A_{\\text{frame}} = +3.0\\text{ m/s}^2$. Find the puck’s acceleration and apparent horizontal force (a) from the ground frame and (b) inside the train’s frame.",
 			given: [
-				"m = 0.40\\text{ kg}",
-				"A_{\\text{frame}} = +2.5\\text{ m/s}^2",
+				"m = 0.50\\text{ kg}",
+				"A_{\\text{frame}} = +3.0\\text{ m/s}^2",
 				"F_{\\text{real,horiz}} = 0"
 			],
 			steps: [{
-				explanation: "In the ground inertial frame, no horizontal force acts on the puck.",
+				explanation: "In the ground inertial frame, no real horizontal force pushes the puck.",
 				math: "a_{\\text{ground}} = 0\\text{ m/s}^2, \\quad F_{\\text{real}} = 0\\text{ N}"
 			}, {
-				explanation: "Transform into the accelerating train frame via $a' = a_{\\text{ground}} - A_{\\text{frame}}$.",
-				math: "a' = 0 - 2.5 = -2.5\\text{ m/s}^2 \\implies F_{\\text{fictitious}} = m a' = (0.40)(-2.5) = -1.0\\text{ N}"
+				explanation: "Transform into the accelerating cabin frame using $a' = a_{\\text{ground}} - A_{\\text{frame}}$.",
+				math: "a' = 0 - 3.0 = -3.0\\text{ m/s}^2, \\quad F_{\\text{pseudo}} = -m A_{\\text{frame}} = -(0.50)(3.0) = -1.5\\text{ N}"
 			}],
-			answer: "Ground frame: $a = 0$ (obeys First Law). Train frame: $a' = -2.5\\text{ m/s}^2$, requiring a $-1.0\\text{ N}$ fictitious force."
+			answer: "Ground frame: $a = 0$. Train frame: $a' = -3.0\\text{ m/s}^2$ with apparent pseudo-force $-1.5\\text{ N}$."
 		},
 		simulationId: "newton-inertial-frames",
 		checkYourUnderstanding: {
-			prompt: "Inside a windowless train moving in a straight line at constant velocity $120\\text{ km/h}$, you drop a ball straight down from your hand. Where does it land relative to your feet?",
+			prompt: "A train travels along a straight, level track at a steady speed of $90\\text{ km/h}$ ($A_{\\text{frame}} = 0$). Which statement about this train’s cabin frame is true?",
 			options: [
-				"Far behind your feet because the train moves forward",
-				"Ahead of your feet",
-				"Directly at your feet, identical to standing still on the platform",
-				"It floats without falling"
+				"It is non-inertial because its speed is nonzero",
+				"It is an inertial reference frame where Newton’s laws hold identically to the platform",
+				"Dropped objects drift backward at $90\\text{ km/h}$",
+				"A constant forward pseudo-force acts on every passenger"
 			],
-			correctIndex: 2,
-			explanation: "A constant-velocity straight-line train is an inertial frame; by Galilean invariance, the dropped ball keeps horizontal speed $120\\text{ km/h}$ and falls straight to your feet."
+			correctIndex: 1,
+			explanation: "Any frame moving at constant velocity in a straight line ($\\vec{A}_{\\text{frame}} = \\vec{0}$) is an inertial reference frame."
 		},
 		keywords: [
 			"5.2",
-			"newtons first law",
-			"inertia",
-			"inertial frame",
-			"galileo",
-			"relative motion",
-			"fictitious force"
+			"inertial reference frames",
+			"galilean relativity",
+			"non-inertial frame",
+			"pseudo-force"
 		]
 	},
 	{
-		id: "momentum-impulse-second-law",
+		id: "newtons-first-law",
 		chapterId: "dynamics",
-		order: 6,
+		order: 3,
 		sectionNumber: "5.3",
-		title: "Momentum, Impulse & Newton's Second Law",
-		shortDescription: "Connect linear momentum p = mv and impulse I = FΔt = Δp to the general dynamical law F = dp/dt and constant-mass F = ma.",
-		conceptIntro: "Newton originally formulated his Second Law not merely as $\\vec{F} = m\\vec{a}$, but in terms of the \"quantity of motion\"—what we now call linear momentum $\\vec{p} = m\\vec{v}$. Expressing dynamics as $\\vec{F} = d\\vec{p}/dt$ remains valid even when mass changes (like a rocket burning propellant) or speeds approach relativity.",
-		physicalInterpretation: "A force acting over a time interval $\\Delta t$ delivers an impulse $\\vec{I} = \\int \\vec{F}(t)\\,dt$ equal to the shaded area under the $F(t)$ curve. By integrating $\\vec{F} = d\\vec{p}/dt$, that impulse equals the exact vector change in momentum $\\Delta \\vec{p} = \\vec{p}_f - \\vec{p}_i$. When mass $m$ is constant, differentiating $\\vec{p} = m\\vec{v}$ immediately gives $\\vec{F}_{\\text{net}} = m\\vec{a}$.",
+		title: "Newton's first law",
+		shortDescription: "State the Law of Inertia (F_net = 0 <=> v = const), Galileo’s frictionless limit, and operational inertial mass calibration.",
+		conceptIntro: "Before Galileo and Newton, everyday friction misled observers into thinking constant motion required a continuous push. Galileo’s inclined-plane thought experiments revealed the opposite: friction is what stops motion, and in the absence of net external force, an object preserves its velocity forever.",
+		physicalInterpretation: "Newton’s First Law—the Law of Inertia—states that in an inertial frame, a body acted on by zero net force maintains constant velocity ($\\vec{a} = \\vec{0}$): if at rest it stays at rest; if moving it continues at constant speed in a straight line. Inertia is quantified by inertial mass $m_{\\text{in}}$, which can be calibrated cleanly without gravity by comparing how strongly two bodies resist acceleration under the same calibrated force: $m_{\\text{in}} = m_s (a_s / a_{\\text{in}})$.",
 		mathematicalFormulation: {
-			summary: "Impulse links force-over-time directly to momentum transfer $\\Delta \\vec{p}$.",
+			summary: "Zero net force implies zero acceleration, while inertial mass quantifies an object’s intrinsic resistance to velocity change.",
 			equations: [{
-				label: "Momentum & Newton’s Second Law",
-				latex: "\\vec{p} = m\\vec{v}, \\quad \\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} \\xrightarrow{m=\\text{const}} m\\vec{a}",
-				context: "Rate of change of linear momentum equals net external force."
+				label: "Newton's First Law (Law of Inertia)",
+				latex: "\\vec{F}_{\\text{net}} = \\vec{0} \\iff \\vec{v} = \\text{constant} \\quad (\\vec{a} = \\vec{0})",
+				context: "Rest ($\\vec{v} = \\vec{0}$) and uniform straight-line motion are dynamically equivalent."
 			}, {
-				label: "Impulse–Momentum Theorem",
-				latex: "\\vec{I} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\vec{F}_{\\text{avg}}\\,\\Delta t = \\Delta \\vec{p} = m\\vec{v}_2 - m\\vec{v}_1",
-				context: "Area under the force–time graph gives total momentum delivered."
+				label: "Operational Mass Calibration",
+				latex: "m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}}",
+				context: "Under identical applied force, greater inertia yields smaller acceleration."
 			}]
 		},
 		visualExplanation: {
-			description: "A time-varying force pulse $F(t)$ encloses impulse area $I = \\Delta p$, shifting the cart’s momentum bar from $p_i = m v_i$ to $p_f = p_i + I$.",
+			description: "Applying the same force $F$ to a $1\\text{ kg}$ standard mass and a $3\\text{ kg}$ unknown block demonstrates inertia: the heavier mass accelerates only one-third as fast.",
 			diagram: {
-				kind: "newton-impulse-momentum",
-				caption: "Shaded area under F(t) equals delivered impulse I = Δp = mΔv."
+				kind: "newton-mass-calibration",
+				caption: "Inertial mass resists acceleration: equal force produces inverse accelerations a_in / a_s = m_s / m_in."
 			}
 		},
 		workedExample: {
-			title: "Triangular Force Pulse on a Hockey Puck",
-			problem: "A $0.25\\text{ kg}$ hockey puck glides initially at $v_0 = +4.0\\text{ m/s}$. A stick strikes it in the same direction with a triangular force pulse rising linearly from $0$ to $F_{\\text{peak}} = 30\\text{ N}$ and back to $0$ over $\\Delta t = 0.20\\text{ s}$. Find the impulse $I$, average force $F_{\\text{avg}}$, and final speed $v_f$.",
+			title: "Calibrating Inertia in Deep Space",
+			problem: "Far from any planet, a spring launcher delivers the same constant impulse force to a $1.00\\text{ kg}$ standard puck, giving $a_s = 6.00\\text{ m/s}^2$, and to an unknown asteroid core sample, giving $a_{\\text{in}} = 1.50\\text{ m/s}^2$. Once released, the core drifts freely. Find its inertial mass and subsequent motion.",
 			given: [
-				"m = 0.25\\text{ kg}",
-				"v_0 = 4.0\\text{ m/s}",
+				"m_s = 1.00\\text{ kg}",
+				"a_s = 6.00\\text{ m/s}^2",
+				"a_{\\text{in}} = 1.50\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Compute inertial mass from the ratio of accelerations under identical force.",
+				math: "m_{\\text{in}} = m_s \\frac{a_s}{a_{\\text{in}}} = (1.00\\text{ kg})\\frac{6.00}{1.50} = 4.00\\text{ kg}"
+			}, {
+				explanation: "Once released ($\\vec{F}_{\\text{net}} = \\vec{0}$), invoke Newton’s First Law.",
+				math: "\\vec{a} = \\vec{0} \\implies \\vec{v} = \\text{constant straight-line velocity}"
+			}],
+			answer: "$m_{\\text{in}} = 4.00\\text{ kg}$, gliding afterward at constant velocity in a straight line."
+		},
+		simulationId: "newton-inertial-frames",
+		checkYourUnderstanding: {
+			prompt: "A spacecraft in deep space shuts off its engines while traveling at $12,000\\text{ m/s}$ with zero external forces acting on it. What happens next?",
+			options: [
+				"It gradually slows to a stop because no engine force pushes it",
+				"It continues moving in a straight line at $12,000\\text{ m/s}$ indefinitely",
+				"It curves into a circle",
+				"Its mass drops to zero"
+			],
+			correctIndex: 1,
+			explanation: "By Newton’s First Law, with $\\vec{F}_{\\text{net}} = \\vec{0}$, velocity remains strictly constant."
+		},
+		keywords: [
+			"5.3",
+			"newtons first law",
+			"law of inertia",
+			"mass calibration",
+			"galileo",
+			"constant velocity"
+		]
+	},
+	{
+		id: "newtons-second-law",
+		chapterId: "dynamics",
+		order: 4,
+		sectionNumber: "5.4",
+		title: "Newton's second law",
+		shortDescription: "Relate net external vector force to acceleration via F_net = m a, resolving equations of motion into independent Cartesian components.",
+		conceptIntro: "When external forces do not balance, velocity must change. Newton’s Second Law gives the exact quantitative bridge between cause (net force $\\vec{F}_{\\text{net}}$), resistance (inertial mass $m$), and effect (acceleration $\\vec{a}$): $\\vec{F}_{\\text{net}} = m\\vec{a}$.",
+		physicalInterpretation: "Notice two vital features of $\\vec{F}_{\\text{net}} = m\\vec{a}$. First, $\\vec{F}_{\\text{net}}$ is the vector sum of ALL external forces acting ON the single body—never just one isolated force. Second, because it is a vector equation, acceleration always points in the exact direction of $\\vec{F}_{\\text{net}}$ and splits cleanly into independent scalar equations along orthogonal axes ($\\sum F_x = m a_x$, $\\sum F_y = m a_y$, $\\sum F_z = m a_z$).",
+		mathematicalFormulation: {
+			summary: "For a particle of fixed mass $m$ in an inertial frame, acceleration equals net force divided by mass.",
+			equations: [{
+				label: "Newton's Second Law (Vector Form)",
+				latex: "\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i = m\\vec{a}",
+				context: "Valid in inertial reference frames for constant-mass bodies."
+			}, {
+				label: "Component Equations of Motion",
+				latex: "\\sum F_x = m a_x, \\quad \\sum F_y = m a_y, \\quad \\sum F_z = m a_z",
+				context: "Forces along $x$ affect only $a_x$; forces along $y$ affect only $a_y$."
+			}]
+		},
+		visualExplanation: {
+			description: "Simultaneous forces $\\vec{F}_1$ and $\\vec{F}_2$ add by the parallelogram rule to yield $\\vec{F}_{\\text{net}}$, driving acceleration $\\vec{a}_{\\text{net}} = \\vec{F}_{\\text{net}}/m$ along the diagonal.",
+			diagram: {
+				kind: "newton-force-superposition",
+				caption: "Vector sum of external forces determines both magnitude and direction of acceleration a = F_net / m."
+			}
+		},
+		workedExample: {
+			title: "Two Forces Accelerating a Cargo Crate",
+			problem: "A $5.0\\text{ kg}$ crate on a frictionless floor is pulled simultaneously by $\\vec{F}_1 = 15\\text{ N}$ east ($0^\\circ$) and $\\vec{F}_2 = 20\\text{ N}$ north ($90^\\circ$). Find the crate’s acceleration vector.",
+			given: [
+				"m = 5.0\\text{ kg}",
+				"\\vec{F}_1 = (15, 0)\\text{ N}",
+				"\\vec{F}_2 = (0, 20)\\text{ N}"
+			],
+			steps: [{
+				explanation: "Sum components along each axis to apply $\\sum F_x = m a_x$ and $\\sum F_y = m a_y$.",
+				math: "a_x = \\frac{15}{5.0} = 3.0\\text{ m/s}^2, \\quad a_y = \\frac{20}{5.0} = 4.0\\text{ m/s}^2"
+			}, {
+				explanation: "Combine into resultant acceleration magnitude and direction.",
+				math: "|\\vec{a}| = \\sqrt{3.0^2 + 4.0^2} = 5.0\\text{ m/s}^2 \\text{ at } \\theta = \\arctan\\!\\left(\\frac{4.0}{3.0}\\right) = 53.1^\\circ\\text{ N of E}"
+			}],
+			answer: "$\\vec{a} = 3.0\\hat{i} + 4.0\\hat{j}\\text{ m/s}^2$ (magnitude $5.0\\text{ m/s}^2$ at $53.1^\\circ$)."
+		},
+		simulationId: "newton-force-mass",
+		checkYourUnderstanding: {
+			prompt: "Two forces of $12\\text{ N}$ east and $4.0\\text{ N}$ west act on a $2.0\\text{ kg}$ block on frictionless ice. What is the block’s acceleration?",
+			options: [
+				"$8.0\\text{ m/s}^2$ east",
+				"$4.0\\text{ m/s}^2$ east",
+				"$6.0\\text{ m/s}^2$ east",
+				"$2.0\\text{ m/s}^2$ west"
+			],
+			correctIndex: 1,
+			explanation: "$F_{\\text{net}} = 12 - 4.0 = 8.0\\text{ N}$ east, so $a = F_{\\text{net}}/m = 8.0 / 2.0 = 4.0\\text{ m/s}^2$ east."
+		},
+		keywords: [
+			"5.4",
+			"newtons second law",
+			"F = ma",
+			"net force",
+			"equation of motion",
+			"acceleration"
+		]
+	},
+	{
+		id: "newtons-third-law",
+		chapterId: "dynamics",
+		order: 5,
+		sectionNumber: "5.5",
+		title: "Newton's third law",
+		shortDescription: "State the mutual interaction law F₁,₂ = −F₂,₁, showing why forces come in equal-and-opposite pairs on distinct objects with unequal accelerations.",
+		conceptIntro: "A single isolated force can never exist in nature. Whenever body $2$ pushes or pulls on body $1$, body $1$ simultaneously pushes or pulls back on body $2$ with the exact same force magnitude in the opposite direction: $\\vec{F}_{1,2} = -\\vec{F}_{2,1}$.",
+		physicalInterpretation: "Two fundamental insights prevent common mistakes. First, $\\vec{F}_{1,2}$ acts on body $1$ while $\\vec{F}_{2,1}$ acts on body $2$—they NEVER cancel each other when analyzing either object individually. Second, equal interaction forces do NOT imply equal motion: when a light skater ($m_1$) pushes a heavy crate ($m_2$), both feel the same force magnitude, yet the lighter body undergoes a proportionally larger acceleration since $a_1 / a_2 = m_2 / m_1$.",
+		mathematicalFormulation: {
+			summary: "Mutual interactions between any two bodies are strictly equal in magnitude, opposite in direction, and collinear.",
+			equations: [{
+				label: "Newton's Third Law",
+				latex: "\\vec{F}_{1,2} = -\\vec{F}_{2,1}",
+				context: "Force on object 1 due to 2 equals negative force on object 2 due to 1."
+			}, {
+				label: "Acceleration Ratio Under Mutual Push",
+				latex: "m_1\\vec{a}_1 = -m_2\\vec{a}_2 \\implies \\frac{|\\vec{a}_1|}{|\\vec{a}_2|} = \\frac{m_2}{m_1}",
+				context: "Equal force produces greater acceleration on the smaller mass."
+			}]
+		},
+		visualExplanation: {
+			description: "Two blocks of unequal mass $m_1 < m_2$ push apart on ice: forces $\\vec{F}_{1,2}$ and $\\vec{F}_{2,1}$ have identical arrow lengths, while $m_1$ recoils faster.",
+			diagram: {
+				kind: "newton-third-law-pairs",
+				caption: "Equal-and-opposite interaction forces act on two distinct objects, producing inverse mass-scaled accelerations."
+			}
+		},
+		workedExample: {
+			title: "Two Skaters Pushing Off on Frictionless Ice",
+			problem: "A $50\\text{ kg}$ skater pushes a $150\\text{ kg}$ crate across frictionless ice with a horizontal force of $+240\\text{ N}$. Find the force on the skater and each object’s acceleration.",
+			given: [
+				"m_1 = 50\\text{ kg}",
+				"m_2 = 150\\text{ kg}",
+				"F_{2,1} = +240\\text{ N}"
+			],
+			steps: [{
+				explanation: "Apply Newton’s Third Law to find the force exerted by the crate on the skater.",
+				math: "F_{1,2} = -F_{2,1} = -240\\text{ N}"
+			}, {
+				explanation: "Apply $a = F/m$ separately to each body.",
+				math: "a_1 = \\frac{-240}{50} = -4.8\\text{ m/s}^2, \\quad a_2 = \\frac{+240}{150} = +1.6\\text{ m/s}^2"
+			}],
+			answer: "Force on skater is $-240\\text{ N}$; $a_1 = -4.8\\text{ m/s}^2$ (3× larger magnitude) and $a_2 = +1.6\\text{ m/s}^2$."
+		},
+		simulationId: "newton-third-law",
+		checkYourUnderstanding: {
+			prompt: "A heavy truck collides head-on with a small compact car. How does the magnitude of the impact force on the car compare to that on the truck?",
+			options: [
+				"The car receives a much larger force than the truck",
+				"The truck receives a larger force because of its momentum",
+				"Both forces have the exact same magnitude at every instant",
+				"Neither experiences a force during a quick impact"
+			],
+			correctIndex: 2,
+			explanation: "Newton’s Third Law guarantees $|\\vec{F}_{\\text{car,truck}}| = |\\vec{F}_{\\text{truck,car}}|$ at all instants; the car decelerates more only because its mass is smaller."
+		},
+		keywords: [
+			"5.5",
+			"newtons third law",
+			"mutual force",
+			"F12 = -F21",
+			"recoil acceleration"
+		]
+	},
+	{
+		id: "momentum-formulation-second-law",
+		chapterId: "dynamics",
+		order: 6,
+		sectionNumber: "5.6",
+		title: "Momentum formulation of Newton's second law",
+		shortDescription: "Express Newton’s Second Law generally as F_net = dp/dt where p = mv, and derive the impulse-momentum theorem I = ∫F(t)dt = Δp.",
+		conceptIntro: "Newton originally wrote his Second Law not as $\\vec{F} = m\\vec{a}$, but in terms of the \"quantity of motion\"—linear momentum $\\vec{p} = m\\vec{v}$. Writing $\\vec{F}_{\\text{net}} = d\\vec{p}/dt$ is deeper and more general: it holds even when mass varies (rockets burning fuel, conveyor belts) and integrates directly into the Impulse–Momentum Theorem.",
+		physicalInterpretation: "During a brief collision or push, a force $F(t)$ changes rapidly over interval $\\Delta t$. Integrating $\\vec{F} = d\\vec{p}/dt$ shows that the impulse $\\vec{I} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt$—visually the shaded area under the force–time graph—equals the exact momentum change $\\Delta\\vec{p} = \\vec{p}_2 - \\vec{p}_1$. Extending collision time $\\Delta t$ (as in car airbags or padded mats) delivers the same $\\Delta p$ with a much smaller peak force.",
+		mathematicalFormulation: {
+			summary: "Force equals the instantaneous time rate of change of momentum; impulse equals total momentum transferred over $\\Delta t$.",
+			equations: [{
+				label: "Momentum Formulation of the Second Law",
+				latex: "\\vec{p} = m\\vec{v}, \\quad \\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} = m\\frac{d\\vec{v}}{dt} + \\vec{v}\\frac{dm}{dt}",
+				context: "Reduces to $\\vec{F}_{\\text{net}} = m\\vec{a}$ whenever mass $m$ is constant."
+			}, {
+				label: "Impulse–Momentum Theorem",
+				latex: "\\vec{I} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\vec{F}_{\\text{avg}}\\,\\Delta t = \\Delta \\vec{p}",
+				context: "Area under $F(t)$ equals the vector change in linear momentum."
+			}]
+		},
+		visualExplanation: {
+			description: "The shaded area beneath a time-varying force pulse $F(t)$ equals the total impulse $I = F_{\\text{avg}}\\Delta t$, producing momentum shift $\\Delta p$.",
+			diagram: {
+				kind: "newton-impulse-momentum",
+				caption: "Area under the F(t) force pulse equals delivered impulse I = Δp."
+			}
+		},
+		workedExample: {
+			title: "Triangular Force Pulse Accelerating a Cart",
+			problem: "A $2.0\\text{ kg}$ cart initially moving at $v_0 = +2.0\\text{ m/s}$ receives a forward triangular force pulse peaking at $F_{\\text{peak}} = 30\\text{ N}$ over $\\Delta t = 0.80\\text{ s}$. Find the impulse $I$, average force $F_{\\text{avg}}$, and final speed $v_f$.",
+			given: [
+				"m = 2.0\\text{ kg}",
+				"v_0 = 2.0\\text{ m/s}",
 				"F_{\\text{peak}} = 30\\text{ N}",
-				"\\Delta t = 0.20\\text{ s}"
+				"\\Delta t = 0.80\\text{ s}"
 			],
 			steps: [
 				{
 					explanation: "Compute impulse as the triangular area under $F(t)$.",
-					math: "I = \\tfrac{1}{2} F_{\\text{peak}} \\Delta t = \\tfrac{1}{2}(30\\text{ N})(0.20\\text{ s}) = 3.0\\text{ N}\\cdot\\text{s}"
+					math: "I = \\tfrac{1}{2} F_{\\text{peak}}\\Delta t = \\tfrac{1}{2}(30)(0.80) = 12.0\\text{ N}\\cdot\\text{s}"
 				},
 				{
-					explanation: "Find average force $F_{\\text{avg}} = I / \\Delta t$ and final momentum $p_f = m v_0 + I$.",
-					math: "F_{\\text{avg}} = \\frac{3.0}{0.20} = 15.0\\text{ N}, \\quad p_f = (0.25)(4.0) + 3.0 = 4.0\\text{ kg}\\cdot\\text{m/s}"
+					explanation: "Find average force and add impulse to initial momentum $p_0 = m v_0$.",
+					math: "F_{\\text{avg}} = \\frac{12.0}{0.80} = 15.0\\text{ N}, \\quad p_f = (2.0)(2.0) + 12.0 = 16.0\\text{ kg}\\cdot\\text{m/s}"
 				},
 				{
-					explanation: "Divide final momentum by mass to obtain $v_f$.",
-					math: "v_f = \\frac{4.0}{0.25} = 16.0\\text{ m/s}"
+					explanation: "Solve for final velocity $v_f = p_f / m$.",
+					math: "v_f = \\frac{16.0}{2.0} = 8.0\\text{ m/s}"
 				}
 			],
-			answer: "$I = 3.0\\text{ N}\\cdot\\text{s}$, $F_{\\text{avg}} = 15.0\\text{ N}$, and $v_f = 16.0\\text{ m/s}$."
+			answer: "$I = 12.0\\text{ N}\\cdot\\text{s}$, $F_{\\text{avg}} = 15.0\\text{ N}$, and $v_f = 8.0\\text{ m/s}$."
 		},
 		simulationId: "newton-impulse-constraints",
 		checkYourUnderstanding: {
-			prompt: "A $2.0\\text{ kg}$ ball moving right at $+5.0\\text{ m/s}$ bounces straight back left at $-5.0\\text{ m/s}$ after hitting a wall for $0.10\\text{ s}$. What is the magnitude of the average force on the ball?",
+			prompt: "A $2.0\\text{ kg}$ ball traveling at $+5.0\\text{ m/s}$ rebounds straight back at $-5.0\\text{ m/s}$ after contacting a wall for $0.10\\text{ s}$. What is the average force magnitude on the ball?",
 			options: [
 				"$0\\text{ N}$",
+				"$20\\text{ N}$",
 				"$100\\text{ N}$",
-				"$200\\text{ N}$",
-				"$20\\text{ N}$"
+				"$200\\text{ N}$"
 			],
-			correctIndex: 2,
-			explanation: "$\\Delta p = m(v_f - v_0) = 2.0(-5.0 - 5.0) = -20\\text{ kg}\\cdot\\text{m/s}$, so $|F_{\\text{avg}}| = |\\Delta p|/\\Delta t = 20 / 0.10 = 200\\text{ N}$."
+			correctIndex: 3,
+			explanation: "$|\\Delta p| = |2.0(-5.0 - 5.0)| = 20\\text{ kg}\\cdot\\text{m/s}$, so $|F_{\\text{avg}}| = 20 / 0.10 = 200\\text{ N}$."
 		},
 		keywords: [
-			"5.3",
-			"momentum",
+			"5.6",
+			"momentum formulation",
+			"dp/dt",
+			"linear momentum",
 			"impulse",
-			"F = dp/dt",
-			"F = ma",
-			"I = F dt"
+			"impulse-momentum theorem"
 		]
 	},
 	{
-		id: "equations-of-motion-constraints",
+		id: "conservation-of-momentum",
 		chapterId: "dynamics",
 		order: 7,
-		sectionNumber: "5.3a",
-		title: "Equation of Motion, Force Laws & Constraint Forces",
-		shortDescription: "Contrast explicit force laws with geometric constraint forces on a horizontal table, frictionless incline, and gas molecule wall collisions.",
-		conceptIntro: "Writing Newton’s Second Law $\\vec{F}_{\\text{net}} = m\\vec{a}$ turns physics into a differential equation of motion—but only once we know the forces! Forces divide into two classes: explicit physical force laws (like gravity $mg$ or springs $-kx$) and self-adjusting constraint forces (like table normal force $N$, ramp normal force, or container wall forces).",
-		physicalInterpretation: "A constraint force has no fixed formula of its own; instead, a rigid table or incline supplies whatever perpendicular normal force $N$ is required to prevent interpenetration ($a_\\perp = 0$), giving $N = mg$ on a flat table and $N = mg\\cos\\theta$ on a slope of angle $\\theta$. Similarly, rigid container walls confine gas molecules by exerting repeated impulsive constraints $\\Delta p_x = 2mv_x$ on each bounce, creating macroscopic gas pressure $P = F/A$.",
+		sectionNumber: "5.7",
+		title: "Conservation of momentum",
+		shortDescription: "Derive total momentum conservation from Newton’s Second and Third Laws for isolated systems (F_ext = 0 => ΔP_tot = 0) across collisions and recoil.",
+		conceptIntro: "Combining the momentum form of Newton’s Second Law ($\\vec{F} = d\\vec{p}/dt$) with Newton’s Third Law ($\\vec{F}_{1,2} = -\\vec{F}_{2,1}$) produces one of physics’ deepest conservation laws: whenever external net force on a system vanishes, the total linear momentum of that system remains strictly constant.",
+		physicalInterpretation: "Inside an isolated two-body system (such as colliding carts on an air track or skaters pushing off on ice), internal interaction forces satisfy $\\vec{F}_{1,2} + \\vec{F}_{2,1} = \\vec{0}$. Therefore $\\frac{d}{dt}(\\vec{p}_1 + \\vec{p}_2) = \\vec{0}$ at every instant—even during violent inelastic crashes where kinetic energy turns into heat and sound! One body’s momentum gain exactly equals the other body’s momentum loss.",
 		mathematicalFormulation: {
-			summary: "Apply $F_\\perp = m a_\\perp = 0$ to solve constraint forces and impulse-rate averaging for microscopic gas pressure.",
+			summary: "When net external force $\\vec{F}_{\\text{ext}}$ is zero, total system momentum $\\vec{P} = \\sum m_i\\vec{v}_i$ is invariant before, during, and after any internal interaction.",
 			equations: [{
-				label: "Table & Incline Normal Constraint",
-				latex: "N_{\\text{table}} = mg, \\quad N_{\\text{incline}} = mg\\cos\\theta, \\quad a_\\parallel = g\\sin\\theta",
-				context: "Normal force adapts dynamically to hold perpendicular acceleration at zero."
+				label: "Derivation from Second & Third Laws",
+				latex: "\\frac{d\\vec{P}_{\\text{sys}}}{dt} = \\sum \\vec{F}_{\\text{ext}} + \\underbrace{(\\vec{F}_{1,2} + \\vec{F}_{2,1})}_{\\vec{0}} = \\vec{0}",
+				context: "Internal Third Law pairs cancel identically across the whole system."
 			}, {
-				label: "Gas Wall Constraint Impulse & Pressure",
-				latex: "\\Delta p_x = 2 m v_x, \\quad \\bar{F}_{\\text{wall}} = N_{\\text{mol}} \\frac{m v_x^2}{L}, \\quad P = \\frac{\\bar{F}_{\\text{wall}}}{A}",
-				context: "Repeated elastic normal impulses from bouncing molecules sustain steady pressure on the wall."
+				label: "Conservation of Linear Momentum",
+				latex: "m_1\\vec{v}_{1i} + m_2\\vec{v}_{2i} = m_1\\vec{v}_{1f} + m_2\\vec{v}_{2f}",
+				context: "Holds for elastic collisions, inelastic collisions, explosions, and recoil."
 			}]
 		},
 		visualExplanation: {
-			description: "Side-by-side comparison of three constraint geometries: vertical support $N = mg$ on a table, tilted support $N = mg\\cos\\theta$ on an incline, and gas molecule reflections creating wall pressure.",
+			description: "Before and after an isolated collision, individual momenta $\\vec{p}_1$ and $\\vec{p}_2$ change, yet their vector sum $\\vec{p}_1 + \\vec{p}_2$ stays locked at the same constant value.",
 			diagram: {
-				kind: "newton-constraint-forces",
-				caption: "Constraint forces adjust to preserve geometry: flat table, tilted incline, and reflecting gas molecules."
+				kind: "newton-momentum-conservation",
+				caption: "Isolated collision: internal impulses satisfy Δp₁ = −Δp₂ so p₁ + p₂ stays constant."
 			}
 		},
 		workedExample: {
-			title: "Normal Constraint on an Incline & Gas Molecule Wall Force",
-			problem: "(a) A $5.0\\text{ kg}$ crate slides down a frictionless $30^\\circ$ ramp ($g = 9.8\\text{ m/s}^2$). Find the constraint normal force $N$ and down-slope acceleration $a_\\parallel$. (b) If a molecule of mass $m = 5.0 \\times 10^{-26}\\text{ kg}$ strikes a wall perpendicularly at $400\\text{ m/s}$ and rebounds at $400\\text{ m/s}$, find the impulse delivered to the wall.",
+			title: "Inelastic Coupling of Two Air-Track Carts",
+			problem: "A $3.0\\text{ kg}$ cart moving right at $v_{1i} = +4.0\\text{ m/s}$ collides and sticks to a stationary $1.0\\text{ kg}$ cart ($v_{2i} = 0$) on a frictionless track. Find their common final speed $v_f$.",
 			given: [
-				"m_{\\text{crate}} = 5.0\\text{ kg}",
-				"\\theta = 30^\\circ",
-				"m_{\\text{mol}} = 5.0\\times 10^{-26}\\text{ kg}",
-				"v_x = 400\\text{ m/s}"
+				"m_1 = 3.0\\text{ kg}",
+				"v_{1i} = +4.0\\text{ m/s}",
+				"m_2 = 1.0\\text{ kg}",
+				"v_{2i} = 0"
 			],
 			steps: [{
-				explanation: "Enforce zero perpendicular acceleration ($N - mg\\cos\\theta = 0$) and solve along the ramp.",
-				math: "N = (5.0)(9.8)\\cos 30^\\circ = 42.4\\text{ N}, \\quad a_\\parallel = g\\sin 30^\\circ = 4.90\\text{ m/s}^2"
+				explanation: "Equate total initial momentum to total final momentum ($F_{\\text{ext},x} = 0$).",
+				math: "m_1 v_{1i} + m_2 v_{2i} = (m_1 + m_2) v_f"
 			}, {
-				explanation: "Compute momentum change of the rebounding gas molecule; wall receives equal opposite impulse.",
-				math: "I_{\\text{wall}} = |\\Delta p_x| = 2 m_{\\text{mol}} v_x = 2(5.0\\times 10^{-26})(400) = 4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}"
+				explanation: "Substitute values and solve for $v_f$.",
+				math: "(3.0)(4.0) + 0 = (3.0 + 1.0)v_f \\implies v_f = \\frac{12.0}{4.0} = +3.0\\text{ m/s}"
 			}],
-			answer: "(a) $N = 42.4\\text{ N}$, $a_\\parallel = 4.90\\text{ m/s}^2$; (b) $I_{\\text{wall}} = 4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}$."
-		},
-		simulationId: "newton-impulse-constraints",
-		checkYourUnderstanding: {
-			prompt: "As you tilt a frictionless ramp steeper from $\\theta = 0^\\circ$ toward $\\theta = 90^\\circ$, how does the normal constraint force $N = mg\\cos\\theta$ behave?",
-			options: [
-				"It stays equal to $mg$",
-				"It decreases smoothly from $mg$ down to $0$",
-				"It increases above $mg$",
-				"It reverses direction to point into the ramp"
-			],
-			correctIndex: 1,
-			explanation: "Because $\\cos\\theta$ drops from $1$ at $0^\\circ$ to $0$ at $90^\\circ$, the ramp supports less of the block’s weight until the block is in free fall."
-		},
-		keywords: [
-			"equation of motion",
-			"force laws",
-			"constraint forces",
-			"normal force",
-			"table",
-			"incline",
-			"gas molecules"
-		]
-	},
-	{
-		id: "newtons-third-law-pairs",
-		chapterId: "dynamics",
-		order: 8,
-		sectionNumber: "5.4",
-		title: "Newton's Third Law & Interaction Pairs",
-		shortDescription: "Master mutual action–reaction pairs F₁,₂ = −F₂,₁ acting on distinct bodies, unequal accelerations when masses differ, and momentum balance.",
-		conceptIntro: "Forces never exist in isolation; every force is one half of a mutual interaction between two distinct objects. Newton’s Third Law states that whenever body $2$ exerts a force $\\vec{F}_{1,2}$ on body $1$, body $1$ simultaneously exerts an equal-and-opposite force $\\vec{F}_{2,1} = -\\vec{F}_{1,2}$ on body $2$.",
-		physicalInterpretation: "Two crucial rules prevent the classic Third Law misconceptions. First, $\\vec{F}_{1,2}$ and $\\vec{F}_{2,1}$ NEVER cancel each other because they act on DIFFERENT bodies. Second, equal force magnitude does NOT mean equal acceleration: when a light skater pushes a heavy crate, $|\\vec{F}_{1,2}| = |\\vec{F}_{2,1}|$ is exact, yet the light skater recoils with far larger acceleration ($a_1 = F/m_1 > a_2 = F/m_2$). Note also that $N$ and $mg$ on a book resting on a table act on the SAME book—they balance by equilibrium, not by the Third Law!",
-		mathematicalFormulation: {
-			summary: "Mutual interaction pairs are strictly equal in magnitude, opposite in direction, collinear, and act on opposite partners.",
-			equations: [{
-				label: "Newton's Third Law",
-				latex: "\\vec{F}_{1,2} = -\\vec{F}_{2,1}",
-				context: "Force on body 1 by body 2 equals negative force on body 2 by body 1."
-			}, {
-				label: "Consequence for Accelerations & Momentum",
-				latex: "m_1 \\vec{a}_1 = -m_2 \\vec{a}_2 \\implies \\Delta \\vec{p}_1 + \\Delta \\vec{p}_2 = \\vec{0}",
-				context: "Equal interaction impulses produce opposite momentum changes, conserving isolated pair momentum."
-			}]
-		},
-		visualExplanation: {
-			description: "A light skater ($m_1$) and heavy crate ($m_2$) push off each other with identical interaction force magnitudes $|\\vec{F}_{1,2}| = |\\vec{F}_{2,1}|$, resulting in $a_1 / a_2 = m_2 / m_1$.",
-			diagram: {
-				kind: "newton-third-law-pairs",
-				caption: "Interaction pair F₁,₂ = −F₂,₁ acts on two separate objects, giving larger acceleration to smaller mass."
-			}
-		},
-		workedExample: {
-			title: "Two Ice Skaters Pushing Off Each Other",
-			problem: "Skater 1 ($m_1 = 50\\text{ kg}$) and Skater 2 ($m_2 = 100\\text{ kg}$) face each other on frictionless ice and push off with a mutual horizontal force of magnitude $200\\text{ N}$ for $0.30\\text{ s}$. Find each skater’s force, acceleration, and recoil speed.",
-			given: [
-				"m_1 = 50\\text{ kg}",
-				"m_2 = 100\\text{ kg}",
-				"|F_{1,2}| = |F_{2,1}| = 200\\text{ N}",
-				"\\Delta t = 0.30\\text{ s}"
-			],
-			steps: [
-				{
-					explanation: "Assign Third Law pair forces in opposite directions ($F_{1,2}$ left, $F_{2,1}$ right).",
-					math: "F_{1,2} = -200\\text{ N}, \\quad F_{2,1} = +200\\text{ N}"
-				},
-				{
-					explanation: "Apply $\\vec{F} = m\\vec{a}$ separately to each skater.",
-					math: "a_1 = \\frac{-200}{50} = -4.0\\text{ m/s}^2, \\quad a_2 = \\frac{+200}{100} = +2.0\\text{ m/s}^2"
-				},
-				{
-					explanation: "Compute recoil velocities after $\\Delta t = 0.30\\text{ s}$ and check momentum sum.",
-					math: "v_1 = -1.20\\text{ m/s},\\; v_2 = +0.60\\text{ m/s}; \\quad p_1 + p_2 = -60 + 60 = 0"
-				}
-			],
-			answer: "Both experience $200\\text{ N}$; Skater 1 accelerates at $-4.0\\text{ m/s}^2$ ($v_1 = -1.20\\text{ m/s}$) while Skater 2 accelerates at $+2.0\\text{ m/s}^2$ ($v_2 = +0.60\\text{ m/s}$)."
+			answer: "The coupled carts glide together at $v_f = +3.0\\text{ m/s}$, preserving $P = 12.0\\text{ kg}\\cdot\\text{m/s}$."
 		},
 		simulationId: "newton-third-law",
 		checkYourUnderstanding: {
-			prompt: "A heavy truck collides head-on with a small compact car. How does the magnitude of the force the truck exerts on the car compare to the force the car exerts on the truck?",
+			prompt: "A $4.0\\text{ kg}$ cart moving at $+3.0\\text{ m/s}$ hits and sticks to a $2.0\\text{ kg}$ cart initially at rest on a frictionless track. What is their final speed?",
 			options: [
-				"The truck exerts a much larger force on the car",
-				"The car exerts a larger force because it decelerates more",
-				"The two forces are strictly equal in magnitude at every instant",
-				"Neither exerts a force during elastic contact"
+				"$1.5\\text{ m/s}$",
+				"$2.0\\text{ m/s}$",
+				"$3.0\\text{ m/s}$",
+				"$6.0\\text{ m/s}$"
 			],
-			correctIndex: 2,
-			explanation: "By Newton’s Third Law ($\\vec{F}_{\\text{car,truck}} = -\\vec{F}_{\\text{truck,car}}$), the forces are identical in magnitude; the car suffers greater acceleration only because its mass is smaller."
+			correctIndex: 1,
+			explanation: "$P_i = 4.0 \\times 3.0 = 12.0\\text{ kg}\\cdot\\text{m/s}$. Setting $(4.0 + 2.0)v_f = 12.0$ gives $v_f = 2.0\\text{ m/s}$."
 		},
 		keywords: [
-			"5.4",
-			"newtons third law",
-			"interaction pairs",
-			"action reaction",
-			"F12 = -F21"
+			"5.7",
+			"conservation of momentum",
+			"isolated system",
+			"collisions",
+			"recoil",
+			"p_initial = p_final"
+		]
+	},
+	{
+		id: "action-reaction-pairs",
+		chapterId: "dynamics",
+		order: 8,
+		sectionNumber: "5.8",
+		title: "Action-reaction pairs",
+		shortDescription: "Correctly identify true Third Law interaction pairs (same physical interaction, swapped agent/receiver) versus single-body equilibrium balances.",
+		conceptIntro: "One of the trickiest conceptual hurdles in mechanics is distinguishing genuine action–reaction pairs from forces that merely happen to balance on a single object. A book resting on a table feels upward normal force $N$ and downward gravity $mg$—they are equal and opposite, yet they are NOT an action–reaction pair!",
+		physicalInterpretation: "Every true action–reaction pair passes three strict tests: (1) the two forces act on DIFFERENT objects ($A \\to B$ and $B \\to A$); (2) both belong to the SAME physical interaction type (both gravitational, both normal contact, both friction, or both electromagnetic); and (3) reversing the sentence (\"Earth pulls book down\" $\\leftrightarrow$ \"Book pulls Earth up\") forms the exact partner. For a book on a table, $N_{\\text{table}\\to\\text{book}}$ pairs with $N_{\\text{book}\\to\\text{table}}$, while $W_{\\text{Earth}\\to\\text{book}}$ pairs with $W_{\\text{book}\\to\\text{Earth}}$.",
+		mathematicalFormulation: {
+			summary: "True interaction partners always swap subject and object labels while preserving interaction type.",
+			equations: [{
+				label: "Normal Contact Pair",
+				latex: "\\vec{N}_{\\text{table}\\to\\text{book}} = -\\vec{N}_{\\text{book}\\to\\text{table}}",
+				context: "Both are electromagnetic contact forces acting across the book–table boundary."
+			}, {
+				label: "Gravitational Attraction Pair",
+				latex: "\\vec{W}_{\\text{Earth}\\to\\text{book}} = -\\vec{W}_{\\text{book}\\to\\text{Earth}}",
+				context: "The book pulls upward on Earth with the exact same weight $mg$!"
+			}]
+		},
+		visualExplanation: {
+			description: "A book resting on a table participates in two separate Third Law pairs: contact normal forces between book and table, and gravitational pulls between book and Earth.",
+			diagram: {
+				kind: "newton-action-reaction-id",
+				caption: "Distinguishing the contact pair (green) from the gravitational pair (red) for a book on a table."
+			}
+		},
+		workedExample: {
+			title: "Rocket Exhaust & Gas Molecule Wall Pair",
+			problem: "Identify the exact action–reaction partner for each force: (a) hot exhaust gas pushed downward by a rocket nozzle, and (b) a $5.0\\times 10^{-26}\\text{ kg}$ gas molecule hitting a container wall and receiving impulse $-4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}$.",
+			given: ["I_{\\text{wall}\\to\\text{mol}} = -4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}"],
+			steps: [{
+				explanation: "Swap agent and receiver for the rocket thrust interaction.",
+				math: "\\vec{F}_{\\text{rocket}\\to\\text{gas}} = -\\vec{F}_{\\text{gas}\\to\\text{rocket}} \\;(\\text{upward thrust on rocket})"
+			}, {
+				explanation: "Swap wall and molecule to find the pressure impulse delivered to the wall.",
+				math: "I_{\\text{mol}\\to\\text{wall}} = -I_{\\text{wall}\\to\\text{mol}} = +4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}"
+			}],
+			answer: "(a) Exhaust gas pushes the rocket upward; (b) molecule pushes the wall outward with $+4.0\\times 10^{-23}\\text{ N}\\cdot\\text{s}$."
+		},
+		simulationId: "newton-third-law",
+		checkYourUnderstanding: {
+			prompt: "A $2.0\\text{ kg}$ book sits motionless on a table. What is the true Newton’s Third Law reaction force to the Earth’s downward gravitational pull on the book?",
+			options: [
+				"The upward normal force exerted by the table on the book",
+				"The upward gravitational pull exerted by the book on the Earth",
+				"The downward push of the book on the table",
+				"Air resistance around the book"
+			],
+			correctIndex: 1,
+			explanation: "Swapping Earth and book in \"Earth pulls book down gravitationally\" gives \"Book pulls Earth up gravitationally.\""
+		},
+		keywords: [
+			"5.8",
+			"action-reaction pairs",
+			"interaction partner",
+			"book on table",
+			"normal vs gravity",
+			"rocket thrust"
+		]
+	},
+	{
+		id: "fundamental-forces-mechanics",
+		chapterId: "dynamics",
+		order: 9,
+		sectionNumber: "5.9",
+		title: "Fundamental forces in mechanics",
+		shortDescription: "Contrast fundamental physics interactions with macroscopic mechanical forces: gravity (mg), normal constraint (N), tension (T), friction (μ_s, μ_k), and springs (-kx).",
+		conceptIntro: "At the microscopic level, every force in the universe stems from four fundamental interactions: gravitational, electromagnetic, strong nuclear, and weak nuclear. In classical mechanics, gravity acts directly on mass while macroscopic contact forces—normal support, rope tension, friction, and elastic springs—are all collective electromagnetic forces between surface atoms.",
+		physicalInterpretation: "Notice the vital difference between explicit force laws and self-adjusting constraint forces. Gravity near Earth ($W = mg$) and Hookean springs ($F_s = -kx$) follow fixed formulas. By contrast, normal force $N$, ideal rope tension $T$, and static friction $f_s$ automatically adjust whatever magnitude is needed to prevent penetration, stretching, or slipping—up to breaking or sliding limits ($f_{s,\\max} = \\mu_s N$). Once sliding begins, kinetic friction drops to $f_k = \\mu_k N$ opposing relative velocity.",
+		mathematicalFormulation: {
+			summary: "Five core mechanical forces cover nearly all classical dynamics problems.",
+			equations: [{
+				label: "Weight, Spring & Kinetic/Static Friction",
+				latex: "W = mg, \\quad F_s = -kx, \\quad f_s \\le \\mu_s N, \\quad f_k = \\mu_k N",
+				context: "Typically $\\mu_k < \\mu_s$; static friction matches applied parallel load until breakaway."
+			}, {
+				label: "Constraint Forces (Normal & Tension)",
+				latex: "N \\ge 0\\;(\\perp\\text{ surface}), \\quad T \\ge 0\\;(\\text{along taut rope})",
+				context: "Ropes only pull (never push); rigid surfaces only push outward ($N \\ge 0$)."
+			}]
+		},
+		visualExplanation: {
+			description: "Overview of the mechanical force toolkit: downward weight $mg$, outward normal $N$, taut rope tension $T$, resisting friction $f_s/f_k$, and Hookean spring restoring force $-kx$.",
+			diagram: {
+				kind: "newton-fundamental-forces",
+				caption: "Core mechanical forces: gravitational weight, normal support, rope tension, friction, and elastic springs."
+			}
+		},
+		workedExample: {
+			title: "Static Threshold vs. Kinetic Sliding on a Rough Floor",
+			problem: "A $10\\text{ kg}$ crate rests on a horizontal floor with $\\mu_s = 0.50$ and $\\mu_k = 0.30$ ($g = 9.8\\text{ m/s}^2$). (a) Find the horizontal pull required to start the crate moving. (b) If pulled continuously with $50\\text{ N}$, find its acceleration.",
+			given: [
+				"m = 10\\text{ kg}",
+				"\\mu_s = 0.50",
+				"\\mu_k = 0.30",
+				"N = mg = 98\\text{ N}"
+			],
+			steps: [{
+				explanation: "Compute maximum static friction threshold $f_{s,\\max} = \\mu_s N$.",
+				math: "f_{s,\\max} = (0.50)(98\\text{ N}) = 49\\text{ N}"
+			}, {
+				explanation: "Because $50\\text{ N} > 49\\text{ N}$, the crate slides; switch to kinetic friction $f_k = \\mu_k N$.",
+				math: "f_k = (0.30)(98) = 29.4\\text{ N} \\implies a = \\frac{50 - 29.4}{10} = 2.06\\text{ m/s}^2"
+			}],
+			answer: "(a) Pull must exceed $49\\text{ N}$ to break static grip; (b) with $50\\text{ N}$, $a = 2.06\\text{ m/s}^2$."
+		},
+		simulationId: "newton-impulse-constraints",
+		checkYourUnderstanding: {
+			prompt: "A $10\\text{ kg}$ crate ($\\mu_s = 0.50$, $mg = 98\\text{ N}$) sits on a horizontal floor while you push it gently sideways with $30\\text{ N}$. What is the friction force acting on the crate?",
+			options: [
+				"$0\\text{ N}$",
+				"$30\\text{ N}$ opposing your push",
+				"$49\\text{ N}$ opposing your push",
+				"$98\\text{ N}$ upward"
+			],
+			correctIndex: 1,
+			explanation: "Since $30\\text{ N} < f_{s,\\max} = 49\\text{ N}$, the crate remains stationary and static friction adjusts to exactly $30\\text{ N}$."
+		},
+		keywords: [
+			"5.9",
+			"fundamental forces",
+			"gravity",
+			"normal force",
+			"tension",
+			"friction",
+			"hookes law",
+			"spring"
+		]
+	},
+	{
+		id: "free-body-diagrams",
+		chapterId: "dynamics",
+		order: 10,
+		sectionNumber: "5.10",
+		title: "Free-body diagrams",
+		shortDescription: "Isolate a target body as a single dot/outline, draw ONLY external forces acting ON it, and align coordinate axes with acceleration.",
+		conceptIntro: "Every reliable solution to a mechanics problem starts with a Free-Body Diagram (FBD). An FBD strips away visual clutter—tables, ropes, walls, and neighboring blocks—and isolates one chosen body so you can apply $\\vec{F}_{\\text{net}} = m\\vec{a}$ without missing forces or double-counting reactions.",
+		physicalInterpretation: "Three golden rules govern every valid FBD: (1) Draw ONLY forces exerted ON the chosen target body by its environment—never draw forces the body exerts on other objects; (2) NEVER draw \"$m\\vec{a}$\" as an extra force arrow on the diagram (rather, $m\\vec{a}$ is the RESULT of summing the real force arrows); and (3) Tilt your $(x, y)$ axes to align with the expected acceleration vector whenever possible (such as along a ramp), minimizing the number of vectors that need trigonometric decomposition.",
+		mathematicalFormulation: {
+			summary: "Resolving every FBD arrow onto chosen $(x, y)$ axes turns geometry directly into algebraic equations of motion.",
+			equations: [{
+				label: "FBD Component Projection",
+				latex: "\\sum F_{x,\\text{FBD}} = m a_x, \\quad \\sum F_{y,\\text{FBD}} = m a_y",
+				context: "Only arrows entering the FBD of body $m$ appear on the left-hand side."
+			}, {
+				label: "Angled Pull Normal Reduction",
+				latex: "N + T\\sin\\phi - mg = 0 \\implies N = mg - T\\sin\\phi",
+				context: "Pulling upward at angle $\\phi$ reduces the surface normal force $N$ below $mg$."
+			}]
+		},
+		visualExplanation: {
+			description: "Transitioning from the physical scene (block on floor pulled by angled rope) to its clean isolated Free-Body Diagram showing only $N$, $mg$, $T$, and $f_k$.",
+			diagram: {
+				kind: "newton-free-body-diagram",
+				caption: "Isolated FBD replaces surroundings with the exact external force vectors acting ON mass m."
+			}
+		},
+		workedExample: {
+			title: "Angled Sled Pull FBD & Reduced Normal Force",
+			problem: "A $10\\text{ kg}$ sled is pulled across horizontal snow by a rope with tension $T = 40\\text{ N}$ angled at $\\phi = 30^\\circ$ above horizontal. Using an FBD, find the normal force $N$ exerted by the snow ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 10\\text{ kg}",
+				"T = 40\\text{ N}",
+				"\\phi = 30^\\circ",
+				"a_y = 0"
+			],
+			steps: [{
+				explanation: "List all vertical forces on the sled’s FBD: upward $N$, upward $T\\sin 30^\\circ$, downward $mg$.",
+				math: "\\sum F_y = N + T\\sin 30^\\circ - mg = 0"
+			}, {
+				explanation: "Solve for $N$ (note $N < mg$ because the rope lifts slightly).",
+				math: "N = (10)(9.8) - 40\\sin 30^\\circ = 98 - 20 = 78\\text{ N}"
+			}],
+			answer: "$N = 78\\text{ N}$ upward ($20\\text{ N}$ less than the sled’s weight $98\\text{ N}$)."
+		},
+		simulationId: "newton-impulse-constraints",
+		checkYourUnderstanding: {
+			prompt: "Which item must NEVER be drawn as a force arrow inside the Free-Body Diagram of a sliding block?",
+			options: [
+				"Downward gravitational weight $mg$ exerted by Earth",
+				"Perpendicular normal force $N$ exerted by the ramp",
+				"A separate force arrow labeled $ma$ alongside the real pulls",
+				"Kinetic friction $f_k$ opposing motion"
+			],
+			correctIndex: 2,
+			explanation: "$m\\vec{a}$ is the consequence of the net real force ($\\sum \\vec{F} = m\\vec{a}$), not an extra physical force acting on the block."
+		},
+		keywords: [
+			"5.10",
+			"free-body diagrams",
+			"FBD",
+			"isolate body",
+			"axes alignment",
+			"angled tension"
+		]
+	},
+	{
+		id: "equilibrium-of-a-particle",
+		chapterId: "dynamics",
+		order: 11,
+		sectionNumber: "5.11",
+		title: "Equilibrium of a particle",
+		shortDescription: "Solve static and constant-velocity particle equilibrium (ΣF = 0) across horizontal posts, hanging cables, and balanced force triangles.",
+		conceptIntro: "A particle is in mechanical equilibrium whenever its acceleration vanishes ($\\vec{a} = \\vec{0}$)—either sitting completely stationary (static equilibrium) or gliding at constant velocity (dynamic equilibrium). By Newton’s First and Second Laws, equilibrium occurs if and only if the net force vector sums to zero.",
+		physicalInterpretation: "In Example 5.1, a fence post anchored in the ground is pulled sideways by two taut cables $\\vec{F}_1$ and $\\vec{F}_2$. Because the post stays fixed, the ground exerts an exact balancing reaction $\\vec{F}_g = -(\\vec{F}_1 + \\vec{F}_2)$ so the three force vectors form a closed triangle. The exact same mathematics solves hanging streetlights supported by angled cables, where horizontal and vertical tension components balance weight.",
+		mathematicalFormulation: {
+			summary: "Vector equilibrium requires independent component cancellation along every coordinate axis.",
+			equations: [{
+				label: "Particle Equilibrium Condition",
+				latex: "\\sum \\vec{F} = \\vec{0} \\iff \\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum F_z = 0",
+				context: "Closed force polygon: tip of the final force arrow returns to the tail of the first."
+			}, {
+				label: "Equilibrant Force Formula",
+				latex: "\\vec{F}_{\\text{eq}} = -\\left(\\vec{F}_1 + \\vec{F}_2 + \\dots\\right)",
+				context: "Gives the exact reaction or third cable force required to restore equilibrium."
+			}]
+		},
+		visualExplanation: {
+			description: "Top-down equilibrium of a post pulled by $\\vec{F}_1$ and $\\vec{F}_2$: the balancing ground reaction $\\vec{F}_g = -(\\vec{F}_1 + \\vec{F}_2)$ closes the force polygon to zero.",
+			diagram: {
+				kind: "newton-post-equilibrium",
+				caption: "Example 5.1: Three forces acting on a stationary post close into ΣF = 0."
+			}
+		},
+		workedExample: {
+			title: "Example 5.1 — Balancing Two Cables on a Post",
+			problem: "Two horizontal cables pull a vertical post fixed in the ground: $\\vec{F}_1 = 80\\text{ N}$ east ($0^\\circ$) and $\\vec{F}_2 = 60\\text{ N}$ at $60^\\circ$ north of east. Find the balancing ground force $\\vec{F}_g$ keeping the post in equilibrium.",
+			given: [
+				"\\vec{F}_1 = (80, 0)\\text{ N}",
+				"\\vec{F}_2 = (60\\cos 60^\\circ, 60\\sin 60^\\circ)\\text{ N}",
+				"\\sum \\vec{F} = \\vec{0}"
+			],
+			steps: [
+				{
+					explanation: "Resolve applied cable forces into $x$ and $y$ components.",
+					math: "F_{1x} = 80,\\; F_{1y} = 0; \\quad F_{2x} = 30.0,\\; F_{2y} = 51.96\\text{ N}"
+				},
+				{
+					explanation: "Set $\\sum F_x = 0$ and $\\sum F_y = 0$ to solve for $\\vec{F}_g$.",
+					math: "F_{gx} = -(80 + 30) = -110.0\\text{ N}, \\quad F_{gy} = -51.96\\text{ N}"
+				},
+				{
+					explanation: "Find magnitude and polar angle of $\\vec{F}_g$.",
+					math: "|\\vec{F}_g| = \\sqrt{(-110)^2 + (-51.96)^2} = 121.7\\text{ N}, \\quad \\theta_g = -154.7^\\circ"
+				}
+			],
+			answer: "$|\\vec{F}_g| = 121.7\\text{ N}$ directed $25.3^\\circ$ south of west."
+		},
+		simulationId: "newton-force-mass",
+		checkYourUnderstanding: {
+			prompt: "A post in static equilibrium is pulled by $\\vec{F}_1 = 60\\hat{i}\\text{ N}$ and $\\vec{F}_2 = 80\\hat{j}\\text{ N}$. What magnitude must the balancing force $\\vec{F}_g$ have?",
+			options: [
+				"$20\\text{ N}$",
+				"$70\\text{ N}$",
+				"$100\\text{ N}$",
+				"$140\\text{ N}$"
+			],
+			correctIndex: 2,
+			explanation: "$\\vec{F}_g = -60\\hat{i} - 80\\hat{j}\\text{ N}$, so $|\\vec{F}_g| = \\sqrt{60^2 + 80^2} = 100\\text{ N}$."
+		},
+		keywords: [
+			"5.11",
+			"equilibrium of a particle",
+			"static equilibrium",
+			"example 5.1",
+			"closed polygon",
+			"tension balance"
+		]
+	},
+	{
+		id: "multiple-force-systems",
+		chapterId: "dynamics",
+		order: 12,
+		sectionNumber: "5.12",
+		title: "Multiple-force systems",
+		shortDescription: "Analyze coupled multi-body systems (linked blocks, contact blocks, Atwood machines) using both system-level and individual-body FBDs.",
+		conceptIntro: "Real machines rarely contain a single isolated block: trains pull railcars, ropes link masses across pulleys, and stacked blocks push against one another. Analyzing multiple-force systems combines two complementary views—the whole-system FBD (to find shared acceleration quickly) and individual-body FBDs (to solve internal tensions or contact forces).",
+		physicalInterpretation: "Consider two blocks $m_1$ and $m_2$ connected by a light taut rope and pulled by an external force $F_{\\text{drive}}$. Because the rope is inextensible, both share the same acceleration $a$. Treating $(m_1 + m_2)$ as a single composite system cancels the internal tension pair $+T$ and $-T$, immediately giving $a = F_{\\text{net,ext}}/(m_1 + m_2)$. Isolating trailing block $m_1$ alone then reveals $T = m_1 a + f_1$.",
+		mathematicalFormulation: {
+			summary: "System-level FBD solves shared acceleration; single-body FBD isolates internal constraint forces.",
+			equations: [{
+				label: "Coupled Two-Block Horizontal System",
+				latex: "a = \\frac{F_{\\text{drive}} - f_{k1} - f_{k2}}{m_1 + m_2}, \\quad T = f_{k1} + m_1 a",
+				context: "Internal rope tension $T$ pulls only the trailing mass $m_1$ (plus its friction)."
+			}, {
+				label: "Atwood Machine (Two Hanging Masses)",
+				latex: "a = \\frac{(m_2 - m_1)g}{m_1 + m_2}, \\quad T = \\frac{2 m_1 m_2 g}{m_1 + m_2}",
+				context: "For $m_2 > m_1$ over an ideal frictionless pulley."
+			}]
+		},
+		visualExplanation: {
+			description: "External drive force $F_{\\text{drive}}$ accelerates coupled blocks $m_1$ and $m_2$ together while internal tension pair $T$ and $-T$ transmits force to $m_1$.",
+			diagram: {
+				kind: "newton-multiple-force-system",
+				caption: "Coupled two-block system: shared acceleration a from total mass, internal tension T from trailing block FBD."
+			}
+		},
+		workedExample: {
+			title: "Two Linked Blocks Pulled Across a Smooth Track",
+			problem: "Block $1$ ($m_1 = 2.0\\text{ kg}$) is tied behind Block $2$ ($m_2 = 4.0\\text{ kg}$) on a frictionless surface. A forward force $F_{\\text{drive}} = 30\\text{ N}$ pulls Block $2$. Find the system acceleration $a$ and the connecting rope tension $T$.",
+			given: [
+				"m_1 = 2.0\\text{ kg}",
+				"m_2 = 4.0\\text{ kg}",
+				"F_{\\text{drive}} = 30\\text{ N}"
+			],
+			steps: [{
+				explanation: "Apply Newton’s Second Law to the combined $(m_1 + m_2)$ system.",
+				math: "a = \\frac{F_{\\text{drive}}}{m_1 + m_2} = \\frac{30}{2.0 + 4.0} = 5.0\\text{ m/s}^2"
+			}, {
+				explanation: "Draw the FBD of trailing Block $1$ alone (only horizontal force is $T$).",
+				math: "T = m_1 a = (2.0\\text{ kg})(5.0\\text{ m/s}^2) = 10.0\\text{ N}"
+			}],
+			answer: "$a = 5.0\\text{ m/s}^2$ and rope tension $T = 10.0\\text{ N}$."
+		},
+		simulationId: "newton-impulse-constraints",
+		checkYourUnderstanding: {
+			prompt: "Blocks $A$ ($3.0\\text{ kg}$) and $B$ ($6.0\\text{ kg}$) sit touching on frictionless ice. You push Block $A$ forward with $18\\text{ N}$. What contact force does Block $A$ exert on Block $B$?",
+			options: [
+				"$6.0\\text{ N}$",
+				"$9.0\\text{ N}$",
+				"$12.0\\text{ N}$",
+				"$18.0\\text{ N}$"
+			],
+			correctIndex: 2,
+			explanation: "Shared acceleration is $a = 18 / (3 + 6) = 2.0\\text{ m/s}^2$. Since only contact force $F_{B,A}$ pushes $B$, $F_{B,A} = m_B a = 6.0 \\times 2.0 = 12.0\\text{ N}$."
+		},
+		keywords: [
+			"5.12",
+			"multiple-force systems",
+			"coupled blocks",
+			"tension",
+			"atwood machine",
+			"contact force"
+		]
+	},
+	{
+		id: "applications-of-newtons-laws",
+		chapterId: "dynamics",
+		order: 13,
+		sectionNumber: "5.13",
+		title: "Applications of Newton's laws",
+		shortDescription: "Apply FBDs and F = ma to inclined planes with friction, elevators (apparent weight N = m(g + a_y)), and gas wall constraint pressure.",
+		conceptIntro: "Putting the entire Chapter 5 framework together—identifying forces, drawing clean FBDs, aligning axes, and solving $\\sum \\vec{F} = m\\vec{a}$—unlocks real engineering and physics applications ranging from ramps with friction to accelerating elevators and microscopic kinetic gas pressure.",
+		physicalInterpretation: "On a tilted incline at angle $\\theta$, aligning the $x$-axis down-slope makes $a_y = 0$, immediately yielding the normal constraint $N = mg\\cos\\theta$. Gravity’s down-slope component $mg\\sin\\theta$ then battles kinetic friction $f_k = \\mu_k N$, giving $a_\\parallel = g(\\sin\\theta - \\mu_k\\cos\\theta)$. In a vertical elevator accelerating at $a_y$, a bathroom scale reads the normal force $N = m(g + a_y)$—making you feel heavier when accelerating upward ($a_y > 0$) and weightless in free fall ($a_y = -g$).",
+		mathematicalFormulation: {
+			summary: "Systematic FBD equations solve incline motion with friction, apparent weight, and wall impulse constraints.",
+			equations: [{
+				label: "Inclined Plane with Kinetic Friction",
+				latex: "N = mg\\cos\\theta, \\quad a_\\parallel = g(\\sin\\theta - \\mu_k\\cos\\theta)",
+				context: "Reduces to $a_\\parallel = g\\sin\\theta$ when frictionless ($\\mu_k = 0$); sliding starts if $\\tan\\theta > \\mu_s$."
+			}, {
+				label: "Elevator Apparent Weight & Gas Wall Pressure",
+				latex: "N_{\\text{scale}} = m(g + a_y), \\quad \\bar{F}_{\\text{wall}} = N_{\\text{mol}}\\frac{m v_x^2}{L}",
+				context: "Normal force adapts dynamically to vertical acceleration or molecular wall rebounds."
+			}]
+		},
+		visualExplanation: {
+			description: "Block sliding down a rough ramp of angle $\\theta$: weight $mg$ resolves into perpendicular $mg\\cos\\theta$ (balanced by $N$) and down-slope $mg\\sin\\theta$ opposed by kinetic friction $f_k = \\mu_k N$.",
+			diagram: {
+				kind: "newton-applications-incline",
+				caption: "Application of Newton’s laws to an inclined plane with normal constraint N and kinetic friction f_k."
+			}
+		},
+		workedExample: {
+			title: "Sliding Down a Rough Ramp & Elevator Scale Reading",
+			problem: "(a) A $5.0\\text{ kg}$ crate slides down a $37^\\circ$ ramp ($\\sin 37^\\circ = 0.60, \\cos 37^\\circ = 0.80$) with $\\mu_k = 0.25$ ($g = 9.8\\text{ m/s}^2$). Find $N$ and down-slope acceleration $a_\\parallel$. (b) What does a scale read beneath a $60\\text{ kg}$ rider in an elevator accelerating upward at $a_y = +2.2\\text{ m/s}^2$?",
+			given: [
+				"m = 5.0\\text{ kg}",
+				"\\theta = 37^\\circ",
+				"\\mu_k = 0.25",
+				"m_{\\text{rider}} = 60\\text{ kg}",
+				"a_y = +2.2\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Resolve forces perpendicular and parallel to the $37^\\circ$ ramp.",
+				math: "N = (5.0)(9.8)(0.80) = 39.2\\text{ N}, \\quad a_\\parallel = 9.8(0.60 - 0.25\\times 0.80) = 9.8(0.40) = 3.92\\text{ m/s}^2"
+			}, {
+				explanation: "Apply $\\sum F_y = N - mg = m a_y$ to the elevator rider.",
+				math: "N_{\\text{scale}} = m(g + a_y) = 60(9.8 + 2.2) = 720\\text{ N}"
+			}],
+			answer: "(a) $N = 39.2\\text{ N}$ and $a_\\parallel = 3.92\\text{ m/s}^2$; (b) apparent weight is $720\\text{ N}$."
+		},
+		simulationId: "newton-impulse-constraints",
+		checkYourUnderstanding: {
+			prompt: "You stand on a spring scale inside an elevator accelerating downward at $2.8\\text{ m/s}^2$ ($g = 9.8\\text{ m/s}^2$). Compared to your true weight $mg$, the scale reads:",
+			options: [
+				"Greater than $mg$",
+				"Equal to $mg$",
+				"Less than $mg$, equal to $m(9.8 - 2.8) = 7.0\\,m$",
+				"Zero"
+			],
+			correctIndex: 2,
+			explanation: "From $N - mg = m a_y$ with $a_y = -2.8\\text{ m/s}^2$, $N = m(g + a_y) = m(9.8 - 2.8) = 7.0\\,m < mg$."
+		},
+		keywords: [
+			"5.13",
+			"applications of newtons laws",
+			"inclined plane",
+			"friction",
+			"elevator",
+			"apparent weight",
+			"gas pressure"
 		]
 	}
 ];
@@ -16960,185 +17288,2919 @@ var NEWTONS_LAWS_EXERCISES = [
 	{
 		id: "nl-q1",
 		chapterId: "dynamics",
-		topicId: "force-standard-body",
+		topicId: "concept-of-force",
 		difficulty: "Easy",
 		type: "numerical",
-		prompt: "A stretched spring pulls a $1.00\\text{ kg}$ standard body across a frictionless track with acceleration $a_s = 5.4\\text{ m/s}^2$. What force magnitude is exerted?",
+		prompt: "A calibrated spring stretched by $3.0\\text{ cm}$ pulls a standard $1.00\\text{ kg}$ puck on a frictionless track with acceleration $a_s = 5.4\\text{ m/s}^2$. What force magnitude does the spring exert?",
 		numericAnswer: 5.4,
-		numericTolerance: .05,
+		numericTolerance: .1,
 		unit: "N",
 		explanation: "By the operational definition $F = m_s a_s = (1.00\\text{ kg})(5.4\\text{ m/s}^2) = 5.4\\text{ N}$."
 	},
 	{
 		id: "nl-q2",
 		chapterId: "dynamics",
-		topicId: "mass-calibration",
+		topicId: "inertial-reference-frames",
 		difficulty: "Easy",
-		type: "numerical",
-		prompt: "An identical spring extension accelerates a $1.00\\text{ kg}$ standard body at $a_s = 8.0\\text{ m/s}^2$ and an unknown block at $a_{\\text{in}} = 2.0\\text{ m/s}^2$. Calculate the inertial mass $m_{\\text{in}}$ of the unknown block.",
-		numericAnswer: 4,
-		numericTolerance: .05,
-		unit: "kg",
-		explanation: "Using $m_{\\text{in}} = m_s (a_s / a_{\\text{in}}) = 1.00 \\times (8.0 / 2.0) = 4.0\\text{ kg}$."
+		type: "conceptual",
+		prompt: "Inside a train moving in a straight line at a steady $100\\text{ km/h}$ ($A_{\\text{frame}} = 0$), a puck sits at rest on a frictionless table. What happens to the puck?",
+		options: [
+			"It accelerates toward the back of the train",
+			"It remains at rest relative to the table because the cabin is an inertial frame",
+			"It experiences a forward pseudo-force",
+			"It lifts vertically off the table"
+		],
+		correctOptionIndex: 1,
+		explanation: "Any constant-velocity straight-line frame is an inertial reference frame, so $a' = a = 0$ and the puck stays at rest."
 	},
 	{
 		id: "nl-q3",
 		chapterId: "dynamics",
-		topicId: "vector-superposition-forces",
-		difficulty: "Medium",
-		type: "multiple-choice",
-		prompt: "Two horizontal forces pull on a $2.0\\text{ kg}$ block on frictionless ice: $\\vec{F}_1 = (6.0\\hat{i} + 2.0\\hat{j})\\text{ N}$ and $\\vec{F}_2 = (-2.0\\hat{i} + 1.0\\hat{j})\\text{ N}$. What is the magnitude of the block’s acceleration?",
-		options: [
-			"$1.5\\text{ m/s}^2$",
-			"$2.5\\text{ m/s}^2$",
-			"$5.0\\text{ m/s}^2$",
-			"$7.0\\text{ m/s}^2$"
-		],
-		correctOptionIndex: 1,
-		explanation: "$\\vec{F}_{\\text{net}} = (4.0\\hat{i} + 3.0\\hat{j})\\text{ N}$ has magnitude $\\sqrt{4^2 + 3^2} = 5.0\\text{ N}$, so $a = 5.0 / 2.0 = 2.5\\text{ m/s}^2$."
+		topicId: "newtons-first-law",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Under an identical spring pull, a $1.00\\text{ kg}$ standard block accelerates at $8.0\\text{ m/s}^2$ while an unknown crate accelerates at $2.0\\text{ m/s}^2$. What is the crate’s inertial mass?",
+		numericAnswer: 4,
+		numericTolerance: .1,
+		unit: "kg",
+		explanation: "By inertial mass calibration, $m_{\\text{in}} = m_s (a_s / a_{\\text{in}}) = 1.00 \\times (8.0 / 2.0) = 4.0\\text{ kg}$."
 	},
 	{
 		id: "nl-q4",
 		chapterId: "dynamics",
-		topicId: "example-post-equilibrium",
-		difficulty: "Medium",
-		type: "diagram",
-		prompt: "In the Example 5.1 post equilibrium diagram, two cables pull with $\\vec{F}_1 = 60\\hat{i}\\text{ N}$ and $\\vec{F}_2 = 80\\hat{j}\\text{ N}$. What magnitude must the third balancing ground force $\\vec{F}_g$ supply so $\\sum \\vec{F} = \\vec{0}$?",
-		diagram: {
-			kind: "newton-post-equilibrium",
-			title: "Example 5.1 post in horizontal equilibrium"
-		},
+		topicId: "newtons-second-law",
+		difficulty: "Easy",
+		type: "multiple-choice",
+		prompt: "Two perpendicular forces act on a $5.0\\text{ kg}$ block on frictionless ice: $\\vec{F}_1 = 15\\hat{i}\\text{ N}$ and $\\vec{F}_2 = 20\\hat{j}\\text{ N}$. What is the magnitude of the block’s acceleration?",
 		options: [
-			"$20\\text{ N}$",
-			"$100\\text{ N}$",
-			"$140\\text{ N}$",
-			"$70\\text{ N}$"
+			"$3.0\\text{ m/s}^2$",
+			"$4.0\\text{ m/s}^2$",
+			"$5.0\\text{ m/s}^2$",
+			"$7.0\\text{ m/s}^2$"
 		],
-		correctOptionIndex: 1,
-		explanation: "Equilibrium requires $\\vec{F}_g = -(\\vec{F}_1 + \\vec{F}_2) = -60\\hat{i} - 80\\hat{j}\\text{ N}$, whose magnitude is $\\sqrt{60^2 + 80^2} = 100\\text{ N}$."
+		correctOptionIndex: 2,
+		explanation: "$|\\vec{F}_{\\text{net}}| = \\sqrt{15^2 + 20^2} = 25\\text{ N}$, so $a = F_{\\text{net}}/m = 25/5.0 = 5.0\\text{ m/s}^2$."
 	},
 	{
 		id: "nl-q5",
 		chapterId: "dynamics",
-		topicId: "newtons-first-law-inertial-frames",
+		topicId: "newtons-third-law",
 		difficulty: "Easy",
-		type: "conceptual",
-		prompt: "A puck sits motionless on a frictionless table inside a train. As the train accelerates forward at $+2.0\\text{ m/s}^2$, the puck appears to accelerate backward at $-2.0\\text{ m/s}^2$ inside the cabin. Why?",
-		options: [
-			"Gravity suddenly tilts backward inside trains",
-			"Air drag pushes the puck forward",
-			"The accelerating train is a non-inertial frame, while the puck obeys inertia in the ground frame",
-			"Newton’s Third Law reverses inside moving trains"
-		],
-		correctOptionIndex: 2,
-		explanation: "Because no real horizontal force acts on the puck, its velocity stays constant in the ground inertial frame; the accelerating train overtakes it, creating an apparent pseudo-acceleration $-\\vec{A}_{\\text{frame}}$."
+		type: "diagram",
+		prompt: "As shown, a $40\\text{ kg}$ skater pushes off an $80\\text{ kg}$ crate on frictionless ice, experiencing a $120\\text{ N}$ force to the left. What is the magnitude of the force $F$ acting on the crate to the right?",
+		diagram: {
+			kind: "newton-third-law-push",
+			title: "Third Law push between 40 kg and 80 kg"
+		},
+		numericAnswer: 120,
+		numericTolerance: 1,
+		unit: "N",
+		explanation: "By Newton’s Third Law ($\\vec{F}_{1,2} = -\\vec{F}_{2,1}$), both objects experience the exact same interaction force magnitude $120\\text{ N}$."
 	},
 	{
 		id: "nl-q6",
 		chapterId: "dynamics",
-		topicId: "newtons-first-law-inertial-frames",
-		difficulty: "Easy",
-		type: "true-false",
-		prompt: "True or False: Any reference frame moving at a constant velocity vector $\\vec{V}_0$ relative to an inertial frame is also a valid inertial frame in which $\\vec{F}_{\\text{net}} = m\\vec{a}$ holds without fictitious forces.",
-		options: ["True", "False"],
-		correctOptionIndex: 0,
-		explanation: "True. Since $\\vec{V}_0$ is constant, $\\vec{A}_{\\text{frame}} = d\\vec{V}_0/dt = \\vec{0}$, so $\\vec{a}' = \\vec{a}$ identically (Galilean invariance)."
+		topicId: "momentum-formulation-second-law",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A $2.0\\text{ kg}$ cart initially at rest receives a triangular force pulse peaking at $F_{\\text{peak}} = 24\\text{ N}$ over $\\Delta t = 0.50\\text{ s}$. What is the cart’s final speed?",
+		numericAnswer: 3,
+		numericTolerance: .1,
+		unit: "m/s",
+		explanation: "Impulse is the triangle area $I = \\tfrac{1}{2}(24)(0.50) = 6.0\\text{ N}\\cdot\\text{s}$, so $v_f = I/m = 6.0 / 2.0 = 3.0\\text{ m/s}$."
 	},
 	{
 		id: "nl-q7",
 		chapterId: "dynamics",
-		topicId: "momentum-impulse-second-law",
+		topicId: "conservation-of-momentum",
 		difficulty: "Medium",
-		type: "numerical",
-		prompt: "A force $F(t)$ acts for $\\Delta t = 0.40\\text{ s}$ with an average value of $F_{\\text{avg}} = 25\\text{ N}$ on a $2.0\\text{ kg}$ cart initially at rest. What speed does the cart reach?",
-		numericAnswer: 5,
+		type: "diagram",
+		prompt: "In the isolated collision shown, a $3.0\\text{ kg}$ cart moving at $4.0\\text{ m/s}$ collides and sticks to a stationary $1.0\\text{ kg}$ cart. Find their shared speed after collision.",
+		diagram: {
+			kind: "newton-momentum-collision",
+			title: "Inelastic collision of 3 kg and 1 kg carts"
+		},
+		numericAnswer: 3,
 		numericTolerance: .05,
 		unit: "m/s",
-		explanation: "Impulse is $I = F_{\\text{avg}} \\Delta t = (25)(0.40) = 10.0\\text{ N}\\cdot\\text{s} = \\Delta p$, so $v_f = 10.0 / 2.0 = 5.0\\text{ m/s}$."
+		explanation: "By conservation of momentum, $(3.0)(4.0) + 0 = (3.0 + 1.0)v_f \\implies v_f = 12.0/4.0 = 3.0\\text{ m/s}$."
 	},
 	{
 		id: "nl-q8",
 		chapterId: "dynamics",
-		topicId: "momentum-impulse-second-law",
-		difficulty: "Hard",
-		type: "numerical",
-		prompt: "A particle’s momentum varies with time as $p(t) = 3.0 t^2 + 4.0 t$ (in $\\text{kg}\\cdot\\text{m/s}$). Using $F = dp/dt$, calculate the instantaneous net force at $t = 2.0\\text{ s}$.",
-		numericAnswer: 16,
-		numericTolerance: .05,
-		unit: "N",
-		explanation: "Differentiating gives $F(t) = dp/dt = 6.0 t + 4.0$. At $t = 2.0\\text{ s}$, $F(2.0) = 6.0(2.0) + 4.0 = 16\\text{ N}$."
+		topicId: "action-reaction-pairs",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "A lamp hangs motionless from a ceiling cord. Which force forms a true Newton’s Third Law action–reaction pair with the upward tension force exerted by the cord on the lamp?",
+		options: [
+			"The downward gravitational weight of the lamp exerted by the Earth",
+			"The downward pull exerted by the lamp on the cord",
+			"The normal force exerted by the floor",
+			"Air buoyancy acting on the lamp"
+		],
+		correctOptionIndex: 1,
+		explanation: "Swapping agent and receiver in \"cord pulls lamp up\" yields \"lamp pulls cord down\"—same electromagnetic tension interaction on two distinct bodies."
 	},
 	{
 		id: "nl-q9",
 		chapterId: "dynamics",
-		topicId: "equations-of-motion-constraints",
+		topicId: "fundamental-forces-mechanics",
 		difficulty: "Medium",
-		type: "diagram",
-		prompt: "A $10\\text{ kg}$ block rests on the frictionless $37^\\circ$ incline shown ($\\cos 37^\\circ \\approx 0.80$, $g = 10\\text{ m/s}^2$). What is the normal constraint force $N$ exerted by the ramp?",
-		diagram: {
-			kind: "newton-incline-constraint",
-			title: "Block on frictionless 37 degree incline"
-		},
+		type: "multiple-choice",
+		prompt: "A $10\\text{ kg}$ crate rests on a horizontal floor with $\\mu_s = 0.40$ and $\\mu_k = 0.25$ ($g = 9.8\\text{ m/s}^2$). If you push it horizontally with $30\\text{ N}$, what is the friction force?",
 		options: [
-			"$60\\text{ N}$",
-			"$80\\text{ N}$",
-			"$100\\text{ N}$",
-			"$125\\text{ N}$"
+			"$0\\text{ N}$",
+			"$24.5\\text{ N}$",
+			"$30.0\\text{ N}$",
+			"$39.2\\text{ N}$"
 		],
-		correctOptionIndex: 1,
-		explanation: "Perpendicular equilibrium gives $N = mg\\cos 37^\\circ = (10)(10)(0.80) = 80\\text{ N}$."
+		correctOptionIndex: 2,
+		explanation: "Max static friction is $f_{s,\\max} = 0.40 \\times 98 = 39.2\\text{ N}$. Since $30\\text{ N} < 39.2\\text{ N}$, static friction balances the push at $30.0\\text{ N}$."
 	},
 	{
 		id: "nl-q10",
 		chapterId: "dynamics",
-		topicId: "equations-of-motion-constraints",
-		difficulty: "Hard",
-		type: "multiple-choice",
-		prompt: "In a gas box of length $L$, $N_{\\text{mol}}$ molecules of mass $m$ bounce elastically perpendicular to a wall of area $A$ with speed $v_x$. How does each collision contribute to wall pressure?",
-		options: [
-			"Each bounce imparts $\\Delta p_x = m v_x$ at rate $v_x / L$",
-			"Each bounce imparts $\\Delta p_x = 2 m v_x$ at rate $v_x / (2L)$, giving $F_{\\text{avg}} = N_{\\text{mol}} m v_x^2 / L$",
-			"Wall pressure does not depend on molecular speed $v_x$",
-			"Elastic collisions transfer zero impulse to the wall"
-		],
-		correctOptionIndex: 1,
-		explanation: "Reversing velocity from $+v_x$ to $-v_x$ changes momentum by $2 m v_x$, occurring every round-trip time $2L/v_x$, so $\\bar{F} = N_{\\text{mol}}(2mv_x)(v_x/2L) = N_{\\text{mol}}mv_x^2/L$."
+		topicId: "free-body-diagrams",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A $10\\text{ kg}$ sled ($g = 9.8\\text{ m/s}^2$) is pulled along flat snow by a rope with tension $50\\text{ N}$ angled at $37^\\circ$ above horizontal ($\\sin 37^\\circ = 0.60$). From the sled’s FBD, find the normal force $N$.",
+		numericAnswer: 68,
+		numericTolerance: 1,
+		unit: "N",
+		explanation: "Vertical balance $\\sum F_y = N + T\\sin 37^\\circ - mg = 0$ gives $N = 98 - 50(0.60) = 68\\text{ N}$."
 	},
 	{
 		id: "nl-q11",
 		chapterId: "dynamics",
-		topicId: "newtons-third-law-pairs",
+		topicId: "equilibrium-of-a-particle",
 		difficulty: "Medium",
 		type: "diagram",
-		prompt: "In the Third Law push diagram, a $40\\text{ kg}$ child pushes a $80\\text{ kg}$ crate on frictionless ice. While pushing, if the child experiences force $120\\text{ N}$ leftward, what are the force on the crate and its acceleration?",
+		prompt: "Two horizontal ropes pull a stationary post with $\\vec{F}_1 = 60\\hat{i}\\text{ N}$ and $\\vec{F}_2 = 80\\hat{j}\\text{ N}$. What magnitude must the ground reaction force $\\vec{F}_g$ supply to maintain static equilibrium?",
 		diagram: {
-			kind: "newton-third-law-push",
-			title: "Skater and crate Third Law interaction pair"
+			kind: "newton-post-equilibrium",
+			title: "Equilibrium forces on a post"
 		},
-		options: [
-			"$60\\text{ N}$ rightward; $a = 0.75\\text{ m/s}^2$",
-			"$120\\text{ N}$ rightward; $a = 1.50\\text{ m/s}^2$",
-			"$240\\text{ N}$ rightward; $a = 3.00\\text{ m/s}^2$",
-			"$120\\text{ N}$ leftward; $a = 1.50\\text{ m/s}^2$"
-		],
-		correctOptionIndex: 1,
-		explanation: "By $\\vec{F}_{\\text{crate,child}} = -\\vec{F}_{\\text{child,crate}}$, the crate receives $120\\text{ N}$ rightward, giving $a_{\\text{crate}} = 120 / 80 = 1.50\\text{ m/s}^2$."
+		numericAnswer: 100,
+		numericTolerance: 1,
+		unit: "N",
+		explanation: "Equilibrium requires $\\vec{F}_g = -(\\vec{F}_1 + \\vec{F}_2) = -60\\hat{i} - 80\\hat{j}\\text{ N}$, whose magnitude is $\\sqrt{60^2 + 80^2} = 100\\text{ N}$."
 	},
 	{
 		id: "nl-q12",
 		chapterId: "dynamics",
-		topicId: "newtons-third-law-pairs",
+		topicId: "multiple-force-systems",
 		difficulty: "Hard",
-		type: "conceptual",
-		prompt: "A book sits at rest on a table: Earth pulls down with weight $m\\vec{g}$ and the table pushes up with normal force $\\vec{N}$. Why are $\\vec{N}$ and $m\\vec{g}$ NOT a Newton’s Third Law action–reaction pair?",
+		type: "diagram",
+		prompt: "In the frictionless coupled system shown, a $30\\text{ N}$ pull accelerates the $4.0\\text{ kg}$ lead block and $2.0\\text{ kg}$ trailing block together. What is the tension $T$ in the connecting rope?",
+		diagram: {
+			kind: "newton-coupled-blocks",
+			title: "Two coupled blocks pulled by 30 N"
+		},
+		numericAnswer: 10,
+		numericTolerance: .2,
+		unit: "N",
+		explanation: "System acceleration is $a = 30 / (2 + 4) = 5.0\\text{ m/s}^2$. Isolating the $2.0\\text{ kg}$ block gives $T = m_1 a = (2.0)(5.0) = 10\\text{ N}$."
+	},
+	{
+		id: "nl-q13",
+		chapterId: "dynamics",
+		topicId: "applications-of-newtons-laws",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "A $10\\text{ kg}$ block rests on a frictionless $37^\\circ$ incline ($\\cos 37^\\circ = 0.80$, $g = 9.8\\text{ m/s}^2$). What is the perpendicular normal constraint force $N$?",
+		diagram: {
+			kind: "newton-incline-constraint",
+			title: "Block on 37 deg incline"
+		},
+		numericAnswer: 78.4,
+		numericTolerance: 1,
+		unit: "N",
+		explanation: "Zero acceleration perpendicular to the ramp requires $N = mg\\cos 37^\\circ = (10)(9.8)(0.80) = 78.4\\text{ N}$."
+	},
+	{
+		id: "nl-q14",
+		chapterId: "dynamics",
+		topicId: "applications-of-newtons-laws",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A $60\\text{ kg}$ passenger stands on a scale inside an elevator accelerating upward at $a_y = +2.2\\text{ m/s}^2$ ($g = 9.8\\text{ m/s}^2$). What apparent weight $N$ does the scale read?",
+		numericAnswer: 720,
+		numericTolerance: 2,
+		unit: "N",
+		explanation: "From $N - mg = m a_y$, $N = m(g + a_y) = 60(9.8 + 2.2) = 720\\text{ N}$."
+	},
+	{
+		id: "nl-q15",
+		chapterId: "dynamics",
+		topicId: "inertial-reference-frames",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A $0.80\\text{ kg}$ puck sits on a frictionless table inside a train accelerating forward at $A_{\\text{frame}} = +2.5\\text{ m/s}^2$. What is the magnitude of the apparent pseudo-force seen in the train’s non-inertial frame?",
+		numericAnswer: 2,
+		numericTolerance: .05,
+		unit: "N",
+		explanation: "In the accelerating frame, $|F_{\\text{pseudo}}| = m A_{\\text{frame}} = (0.80\\text{ kg})(2.5\\text{ m/s}^2) = 2.0\\text{ N}$ backward."
+	}
+];
+// src/content/subjects/classicalMechanics/commonForces/topics.ts
+var COMMON_FORCES_TOPICS = [
+	{
+		id: "gravitational-force",
+		chapterId: "common-forces",
+		order: 1,
+		sectionNumber: "6.1",
+		title: "Gravitational force",
+		shortDescription: "Explore Newton’s universal law of gravitation $F = G m_1 m_2 / r^2$, radial inverse-square field lines, and near-Earth surface approximation $mg$.",
+		conceptIntro: "Every particle of matter in the universe attracts every other particle with a gravitational pull directed along the line joining their centers. Newton showed that the same inverse-square law keeping the Moon in orbit also pulls an apple toward Earth’s center.",
+		physicalInterpretation: "Newton’s law of universal gravitation depends symmetrically on both masses ($m_1 m_2$) and weakens rapidly as the square of their center-to-center separation $r$. By the shell theorem, a spherically symmetric planet of mass $M$ and radius $R$ attracts any external body as if all of $M$ were concentrated at its center, giving a nearly uniform local gravitational field $g = GM / R^2 \\approx 9.8\\text{ m/s}^2$ near Earth’s surface.",
+		mathematicalFormulation: {
+			summary: "Gravitational attraction is always attractive, obeys Newton’s Third Law ($\\vec{F}_{12} = -\\vec{F}_{21}$), and reduces to $\\vec{F}_g = m\\vec{g}$ near a planetary surface.",
+			equations: [{
+				label: "Universal Gravitation",
+				latex: "\\vec{F}_{12} = -G\\frac{m_1 m_2}{r^2}\\,\\hat{r}_{12}, \\quad G = 6.674 \\times 10^{-11}\\text{ N}\\cdot\\text{m}^2/\\text{kg}^2",
+				context: "Attractive central force between two point masses or spherical shells."
+			}, {
+				label: "Surface Gravitational Field",
+				latex: "g(r) = \\frac{GM_E}{r^2}, \\quad g(R_E) \\approx 9.81\\text{ m/s}^2",
+				context: "Local gravitational acceleration at distance $r \\ge R_E$ from Earth’s center."
+			}]
+		},
+		visualExplanation: {
+			description: "Equal-and-opposite gravitational attraction vectors act along the center-to-center line between masses $m_1$ and $m_2$, scaling as $1/r^2$.",
+			diagram: {
+				kind: "forces-gravitation",
+				caption: "Mutual inverse-square gravitational attraction between two spherical masses separated by r."
+			}
+		},
+		workedExample: {
+			title: "Gravitational Field at One Earth Radius Above the Surface",
+			problem: "At Earth’s surface ($r = R_E$), gravitational field strength is $g_0 = 9.80\\text{ m/s}^2$. What is the gravitational force on a $500\\text{ kg}$ satellite orbiting at altitude $h = R_E$ (center-to-center distance $r = 2R_E$)?",
+			given: [
+				"m = 500\\text{ kg}",
+				"g_0 = 9.80\\text{ m/s}^2",
+				"r = 2R_E"
+			],
+			steps: [{
+				explanation: "Use the inverse-square scaling $g(r) = g_0 (R_E / r)^2$.",
+				math: "g(2R_E) = 9.80 \\left(\\frac{R_E}{2R_E}\\right)^2 = \\frac{9.80}{4} = 2.45\\text{ m/s}^2"
+			}, {
+				explanation: "Multiply satellite mass by the local field $g(2R_E)$.",
+				math: "F_g = m\\,g(2R_E) = (500)(2.45) = 1225\\text{ N}"
+			}],
+			answer: "$F_g = 1225\\text{ N}$ directed toward Earth’s center."
+		},
+		simulationId: "forces-gravity-tension",
+		checkYourUnderstanding: {
+			prompt: "If the center-to-center distance between two planets is tripled while their masses remain unchanged, how does the gravitational force between them change?",
+			options: [
+				"It becomes 3 times smaller",
+				"It becomes 9 times smaller",
+				"It becomes 9 times larger",
+				"It stays constant"
+			],
+			correctIndex: 1,
+			explanation: "Since $F \\propto 1/r^2$, multiplying $r$ by $3$ reduces the force by $3^2 = 9$."
+		},
+		keywords: [
+			"6.1",
+			"gravitational force",
+			"universal gravitation",
+			"inverse square",
+			"Newton",
+			"field g"
+		]
+	},
+	{
+		id: "weight-and-normal-reaction",
+		chapterId: "common-forces",
+		order: 2,
+		sectionNumber: "6.2",
+		title: "Weight and normal reaction",
+		shortDescription: "Contrast gravitational weight W = mg with the perpendicular constraint normal reaction N on flat, tilted, and accelerating surfaces.",
+		conceptIntro: "Weight and normal force are among the most frequently confused forces in mechanics because they happen to match ($N = mg$) on a stationary flat table. Physically, however, they come from completely different origins and behave very differently once surfaces tilt or accelerate.",
+		physicalInterpretation: "True weight $\\vec{W} = m\\vec{g}$ is Earth’s downward gravitational pull on a body, independent of any floor or scale. The normal reaction $\\vec{N}$ is a microscopic electromagnetic contact repulsion exerted perpendicular (\"normal\") to a supporting surface to prevent interpenetration. On a ramp at angle $\\theta$, the surface only supports the perpendicular weight component ($N = mg\\cos\\theta$); inside an accelerating elevator ($a_y$), a bathroom scale measures the normal reaction $N = m(g + a_y)$, called apparent weight.",
+		mathematicalFormulation: {
+			summary: "Weight points vertically downward; normal reaction adjusts dynamically perpendicular to the contact plane and vanishes ($N = 0$) at liftoff.",
+			equations: [{
+				label: "Gravitational Weight vs. Tilted Normal Reaction",
+				latex: "W = mg, \\quad N_{\\text{incline}} = mg\\cos\\theta",
+				context: "Normal force decreases toward zero as incline angle $\\theta \\to 90^\\circ$."
+			}, {
+				label: "Apparent Weight on Accelerating Floor",
+				latex: "N = m(g + a_y) \\quad (N \\ge 0)",
+				context: "Accelerating upward ($a_y > 0$) increases $N$; free fall ($a_y = -g$) yields $N = 0$."
+			}]
+		},
+		visualExplanation: {
+			description: "On a level floor $N$ balances $mg$ directly, whereas on an incline of angle $\\theta$ the surface pushes perpendicular to the ramp with $N = mg\\cos\\theta$.",
+			diagram: {
+				kind: "forces-weight-normal",
+				caption: "Weight W = mg compared with perpendicular normal reaction N on flat and inclined surfaces."
+			}
+		},
+		workedExample: {
+			title: "Scale Reading in a Braking Elevator",
+			problem: "A $70\\text{ kg}$ student stands on a calibrated scale inside an elevator moving downward while slowing down with upward acceleration $a_y = +1.8\\text{ m/s}^2$. Find the true weight $W$ and the scale reading (normal reaction $N$).",
+			given: [
+				"m = 70\\text{ kg}",
+				"g = 9.8\\text{ m/s}^2",
+				"a_y = +1.8\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Compute true gravitational weight downward.",
+				math: "W = mg = (70)(9.8) = 686\\text{ N}"
+			}, {
+				explanation: "Apply $\\sum F_y = N - mg = m a_y$ to solve for the normal reaction.",
+				math: "N = m(g + a_y) = 70(9.8 + 1.8) = 812\\text{ N}"
+			}],
+			answer: "True weight $W = 686\\text{ N}$; apparent weight (scale reading) $N = 812\\text{ N}$."
+		},
+		simulationId: "forces-gravity-tension",
+		checkYourUnderstanding: {
+			prompt: "A $10\\text{ kg}$ block rests on a frictionless ramp inclined at $60^\\circ$ above horizontal. Using $g = 10\\text{ m/s}^2$, what is the normal reaction $N$?",
+			options: [
+				"$100\\text{ N}$",
+				"$86.6\\text{ N}$",
+				"$50\\text{ N}$",
+				"$0\\text{ N}$"
+			],
+			correctIndex: 2,
+			explanation: "$N = mg\\cos 60^\\circ = (10)(10)(0.5) = 50\\text{ N}$."
+		},
+		keywords: [
+			"6.2",
+			"weight",
+			"normal reaction",
+			"normal force",
+			"apparent weight",
+			"scale reading"
+		]
+	},
+	{
+		id: "tension-in-strings-and-cables",
+		chapterId: "common-forces",
+		order: 3,
+		sectionNumber: "6.3",
+		title: "Tension in strings and cables",
+		shortDescription: "Analyze tensile pulling forces transmitted along taut ropes, ideal massless strings, and symmetric or asymmetric multi-cable suspensions.",
+		conceptIntro: "Ropes, strings, chains, and steel cables can only pull—never push—along the direction of the taut line. Inside a stretched cable, atomic bonds pull neighboring cross-sections together, transmitting force from one end to the other.",
+		physicalInterpretation: "When a string has negligible mass ($m_{\\text{rope}} \\approx 0$) and passes over frictionless pins, Newton’s Second Law ($T_{\\text{right}} - T_{\\text{left}} = m_{\\text{rope}}a \\approx 0$) guarantees uniform tension $T$ throughout the string. For a load suspended by two angled cables at angles $\\alpha$ and $\\beta$ above the horizontal, the steeper cable always carries the larger share of the tension because its vertical component must support most of $mg$ while balancing horizontal forces.",
+		mathematicalFormulation: {
+			summary: "Tension acts purely along the cable axis away from the attached object and satisfies full vector equilibrium $\\sum \\vec{F} = \\vec{0}$ for stationary loads.",
+			equations: [{
+				label: "Asymmetric Two-Cable Suspension",
+				latex: "T_1\\cos\\alpha = T_2\\cos\\beta, \\quad T_1\\sin\\alpha + T_2\\sin\\beta = mg",
+				context: "Horizontal components cancel while vertical components sum to support weight $mg$."
+			}, {
+				label: "Vertical Hoist / Elevator Cable",
+				latex: "T = m(g + a_y)",
+				context: "Accelerating a load upward increases cable tension above $mg$."
+			}]
+		},
+		visualExplanation: {
+			description: "A hanging mass $m$ supported by two cables tilted at angles $\\alpha$ and $\\beta$ creates a three-force equilibrium knot where $T_1$ and $T_2$ balance $mg$.",
+			diagram: {
+				kind: "forces-tension-cables",
+				caption: "Two-cable suspension balancing horizontal tensions and vertical load mg."
+			}
+		},
+		workedExample: {
+			title: "Asymmetric Traffic Light Suspension",
+			problem: "A $20\\text{ kg}$ sign hangs from a knot held by two massless cables angled at $\\alpha = 30^\\circ$ (left) and $\\beta = 60^\\circ$ (right) above the horizontal. Find tensions $T_1$ and $T_2$ ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 20\\text{ kg}",
+				"\\alpha = 30^\\circ",
+				"\\beta = 60^\\circ",
+				"mg = 196\\text{ N}"
+			],
+			steps: [{
+				explanation: "Enforce horizontal equilibrium at the knot.",
+				math: "T_1\\cos 30^\\circ = T_2\\cos 60^\\circ \\implies T_2 = T_1\\frac{\\cos 30^\\circ}{\\cos 60^\\circ} = \\sqrt{3}\\,T_1"
+			}, {
+				explanation: "Substitute into vertical equilibrium $T_1\\sin 30^\\circ + T_2\\sin 60^\\circ = mg$.",
+				math: "T_1(0.5) + (\\sqrt{3}\\,T_1)\\!\\left(\\frac{\\sqrt{3}}{2}\\right) = 2 T_1 = 196\\text{ N} \\implies T_1 = 98\\text{ N}, \\; T_2 = 169.7\\text{ N}"
+			}],
+			answer: "$T_1 = 98.0\\text{ N}$ (left $30^\\circ$ cable) and $T_2 = 169.7\\text{ N}$ (steeper $60^\\circ$ cable)."
+		},
+		simulationId: "forces-gravity-tension",
+		checkYourUnderstanding: {
+			prompt: "Why is it impossible to pull a heavy clothesline completely flat ($\\alpha = \\beta = 0^\\circ$) no matter how hard you pull horizontally?",
+			options: [
+				"Because rope mass vanishes when stretched",
+				"Because vertical equilibrium requires $2T\\sin\\theta = mg$, so $T = mg/(2\\sin\\theta) \\to \\infty$ as $\\theta \\to 0$",
+				"Because tension always pushes inward",
+				"Because air drag bends the rope upward"
+			],
+			correctIndex: 1,
+			explanation: "A horizontal force has zero vertical component; at least a slight sag angle $\\theta > 0$ is needed to provide upward $2T\\sin\\theta = mg$."
+		},
+		keywords: [
+			"6.3",
+			"tension",
+			"string",
+			"cable",
+			"massless rope",
+			"equilibrium knot"
+		]
+	},
+	{
+		id: "spring-force-and-hookes-law",
+		chapterId: "common-forces",
+		order: 4,
+		sectionNumber: "6.4",
+		title: "Spring force and Hooke's law",
+		shortDescription: "Model linear elastic restoring forces $F_s = -k \\Delta x$, spring stiffness constant $k$, series/parallel combinations, and elastic potential energy.",
+		conceptIntro: "Unlike gravity or constant contact pulls, elastic springs exert a position-dependent force: the farther you stretch or compress a coil spring from its relaxed natural length, the harder it pulls or pushes back toward equilibrium.",
+		physicalInterpretation: "Within a material’s elastic limit, Hooke’s law states that the restoring spring force is strictly proportional to displacement $\\Delta x = x - x_0$ and opposite in direction ($F_s = -k\\Delta x$). The stiffness constant $k$ (in $\\text{N/m}$) measures how many newtons are needed per meter of stretch: stiff suspension coils have large $k$, while soft lab springs have small $k$.",
+		mathematicalFormulation: {
+			summary: "Hooke’s law defines a linear restoring force whose magnitude grows linearly with extension and whose work integral defines elastic energy.",
+			equations: [{
+				label: "Hooke's Law (Vector Restoring Force)",
+				latex: "\\vec{F}_s = -k\\,\\Delta\\vec{x} = -k(x - x_0)\\hat{i}",
+				context: "Negative sign guarantees the force always restores toward equilibrium $x_0$."
+			}, {
+				label: "Vertical Static Stretch & Elastic Energy",
+				latex: "\\Delta y_{\\text{eq}} = \\frac{mg}{k}, \\quad U_s = \\frac{1}{2}k(\\Delta x)^2",
+				context: "Area under the linear $F$-versus-$\\Delta x$ triangle equals stored elastic energy."
+			}]
+		},
+		visualExplanation: {
+			description: "Extending a block by $+\\Delta x$ past its relaxed equilibrium $x = 0$ generates a leftward restoring force $F_s = -k\\Delta x$.",
+			diagram: {
+				kind: "forces-spring-hooke",
+				caption: "Coil spring displaced by +Δx producing restoring Hooke force F_s = −k Δx."
+			}
+		},
+		workedExample: {
+			title: "Calibrating a Spring and Hanging Equilibrium",
+			problem: "A vertical spring stretches by $\\Delta y = 8.0\\text{ cm}$ when a $2.0\\text{ kg}$ mass hangs quietly at rest. Find the spring constant $k$ and the restoring force if stretched an extra $4.0\\text{ cm}$ downward ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 2.0\\text{ kg}",
+				"\\Delta y_1 = 0.080\\text{ m}",
+				"\\Delta y_2 = 0.120\\text{ m}"
+			],
+			steps: [{
+				explanation: "At vertical equilibrium, upward spring magnitude equals weight $k\\Delta y_1 = mg$.",
+				math: "k = \\frac{mg}{\\Delta y_1} = \\frac{(2.0)(9.8)}{0.080} = 245\\text{ N/m}"
+			}, {
+				explanation: "Compute restoring force at total extension $0.120\\text{ m}$.",
+				math: "F_s = k\\,\\Delta y_2 = (245)(0.120) = 29.4\\text{ N}\\text{ (upward)}"
+			}],
+			answer: "$k = 245\\text{ N/m}$ and upward spring force magnitude $29.4\\text{ N}$."
+		},
+		simulationId: "forces-spring-friction",
+		checkYourUnderstanding: {
+			prompt: "A spring with $k = 400\\text{ N/m}$ is compressed by $5.0\\text{ cm}$ ($\\Delta x = -0.050\\text{ m}$). What is the spring force $F_s$?",
+			options: [
+				"$-20\\text{ N}$",
+				"$+20\\text{ N}$",
+				"$+80\\text{ N}$",
+				"$-2000\\text{ N}$"
+			],
+			correctIndex: 1,
+			explanation: "By Hooke’s law, $F_s = -k\\Delta x = -(400)(-0.050) = +20\\text{ N}$ (pushing back in $+x$)."
+		},
+		keywords: [
+			"6.4",
+			"spring force",
+			"Hookes law",
+			"spring constant",
+			"restoring force",
+			"elastic"
+		]
+	},
+	{
+		id: "static-friction",
+		chapterId: "common-forces",
+		order: 5,
+		sectionNumber: "6.5",
+		title: "Static friction",
+		shortDescription: "Understand self-adjusting static friction $f_s \\le \\mu_s N$ that prevents relative slipping between contacting surfaces up to impending motion.",
+		conceptIntro: "When you push gently against a heavy wooden crate on a concrete floor, the crate does not budge. A horizontal gripping force—static friction—automatically matches your push in magnitude and opposes it until your effort exceeds the grip threshold.",
+		physicalInterpretation: "Static friction arises from interlocking microscopic asperities and molecular adhesion across the true contact area. Crucial rule: $f_s = \\mu_s N$ only gives the maximum possible static grip right before slipping begins (\"impending motion\"). For any smaller push $F_{\\text{app}} < \\mu_s N$, static friction self-adjusts so that $f_s = F_{\\text{app}}$ and net force stays zero.",
+		mathematicalFormulation: {
+			summary: "Static friction satisfies an inequality rather than a fixed equality, capped by the product of static coefficient $\\mu_s$ and normal reaction $N$.",
+			equations: [{
+				label: "Static Friction Inequality & Threshold",
+				latex: "0 \\le f_s \\le f_{s,\\max} = \\mu_s N",
+				context: "Equality $f_s = \\mu_s N$ holds exclusively at the verge of slipping."
+			}, {
+				label: "Critical Repose Angle on an Incline",
+				latex: "\\tan\\theta_{\\max} = \\mu_s",
+				context: "At $\\theta = \\theta_{\\max}$, $mg\\sin\\theta = \\mu_s mg\\cos\\theta$."
+			}]
+		},
+		visualExplanation: {
+			description: "As applied pull $F_{\\text{app}}$ ramps up from zero, static friction rises 1-to-1 along $f_s = F_{\\text{app}}$ until hitting the peak $\\mu_s N$, where sliding begins.",
+			diagram: {
+				kind: "forces-static-friction",
+				caption: "Friction force vs. applied push showing self-adjusting static ramp up to f_s,max = μ_s N."
+			}
+		},
+		workedExample: {
+			title: "Checking Whether a Crate Moves Under Applied Push",
+			problem: "A $25\\text{ kg}$ crate rests on a floor with $\\mu_s = 0.50$ and $\\mu_k = 0.35$. You push horizontally with $F_{\\text{app}} = 90\\text{ N}$. Does the crate slide, and what is the actual friction force ($g = 9.8\\text{ m/s}^2$)?",
+			given: [
+				"m = 25\\text{ kg}",
+				"\\mu_s = 0.50",
+				"F_{\\text{app}} = 90\\text{ N}"
+			],
+			steps: [{
+				explanation: "Find the normal force and maximum static friction threshold.",
+				math: "N = mg = (25)(9.8) = 245\\text{ N}, \\quad f_{s,\\max} = \\mu_s N = 0.50(245) = 122.5\\text{ N}"
+			}, {
+				explanation: "Compare applied force $90\\text{ N}$ against $f_{s,\\max} = 122.5\\text{ N}$.",
+				math: "90\\text{ N} < 122.5\\text{ N} \\implies a = 0, \\quad f_s = 90\\text{ N}"
+			}],
+			answer: "The crate remains at rest; the actual static friction force is $90\\text{ N}$ (not $122.5\\text{ N}$)."
+		},
+		simulationId: "forces-spring-friction",
+		checkYourUnderstanding: {
+			prompt: "A $10\\text{ kg}$ block sits on a level table with $\\mu_s = 0.60$ ($g = 10\\text{ m/s}^2$). If you push sideways with $25\\text{ N}$, what is the static friction force?",
+			options: [
+				"$60\\text{ N}$",
+				"$25\\text{ N}$",
+				"$35\\text{ N}$",
+				"$0\\text{ N}$"
+			],
+			correctIndex: 1,
+			explanation: "Since $f_{s,\\max} = 0.60(100) = 60\\text{ N}$ exceeds $25\\text{ N}$, the block stays put and $f_s = 25\\text{ N}$."
+		},
+		keywords: [
+			"6.5",
+			"static friction",
+			"coefficient of static friction",
+			"impending motion",
+			"angle of repose"
+		]
+	},
+	{
+		id: "kinetic-friction",
+		chapterId: "common-forces",
+		order: 6,
+		sectionNumber: "6.6",
+		title: "Kinetic friction",
+		shortDescription: "Analyze sliding kinetic friction $f_k = \\mu_k N$ opposing relative velocity between surfaces, noting $\\mu_k < \\mu_s$ and speed independence.",
+		conceptIntro: "Once an applied force breaks the static grip and a body begins sliding across a rough surface, friction drops slightly to a nearly steady value called kinetic (sliding) friction.",
+		physicalInterpretation: "During sliding, microscopic junctions continuously shear and reform without settling deeply into each other, which is why the kinetic coefficient $\\mu_k$ is nearly always smaller than $\\mu_s$. Over everyday speeds, kinetic friction $f_k = \\mu_k N$ depends on surface materials and normal pressure rather than apparent contact area or sliding speed, and always points strictly opposite to the object’s relative velocity vector $\\vec{v}_{\\text{rel}}$.",
+		mathematicalFormulation: {
+			summary: "Kinetic friction has a fixed magnitude proportional to normal reaction $N$ and direction opposite relative sliding motion.",
+			equations: [{
+				label: "Kinetic Friction Magnitude & Direction",
+				latex: "\\vec{f}_k = -\\mu_k N\\,\\hat{v}_{\\text{rel}}, \\quad \\mu_k < \\mu_s",
+				context: "Always opposes the instantaneous direction of sliding relative to the surface."
+			}, {
+				label: "Horizontal Sliding Acceleration",
+				latex: "a = \\frac{F_{\\text{app}} - \\mu_k N}{m}",
+				context: "When $F_{\\text{app}} = 0$ (coasting), deceleration is simply $a = -\\mu_k g$."
+			}]
+		},
+		visualExplanation: {
+			description: "A block sliding rightward at velocity $\\vec{v}$ experiences constant leftward kinetic friction $f_k = \\mu_k N$ at the contact interface.",
+			diagram: {
+				kind: "forces-kinetic-friction",
+				caption: "Kinetic friction f_k = μ_k N opposing the direction of sliding velocity v."
+			}
+		},
+		workedExample: {
+			title: "Stopping Distance of a Coasting Puck",
+			problem: "A hockey puck is launched at $v_0 = 8.0\\text{ m/s}$ across rough concrete where $\\mu_k = 0.40$. Find its deceleration and stopping distance ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"v_0 = 8.0\\text{ m/s}",
+				"\\mu_k = 0.40",
+				"v_f = 0"
+			],
+			steps: [{
+				explanation: "On level ground $N = mg$, so kinetic friction produces deceleration $a = -f_k / m = -\\mu_k g$.",
+				math: "a = -(0.40)(9.8) = -3.92\\text{ m/s}^2"
+			}, {
+				explanation: "Use $v_f^2 = v_0^2 + 2 a \\Delta x$ to solve for stopping distance.",
+				math: "\\Delta x = \\frac{-v_0^2}{2a} = \\frac{-(8.0)^2}{2(-3.92)} \\approx 8.16\\text{ m}"
+			}],
+			answer: "Deceleration $3.92\\text{ m/s}^2$ opposite motion; stopping distance $8.16\\text{ m}$."
+		},
+		simulationId: "forces-spring-friction",
+		checkYourUnderstanding: {
+			prompt: "A heavy crate slides across a rough floor at constant velocity under a horizontal rope pull of $150\\text{ N}$. If the normal force is $500\\text{ N}$, what is $\\mu_k$?",
+			options: [
+				"$0.15$",
+				"$0.30$",
+				"$0.50$",
+				"$3.33$"
+			],
+			correctIndex: 1,
+			explanation: "At constant velocity $a = 0$, so $f_k = 150\\text{ N}$ and $\\mu_k = f_k / N = 150 / 500 = 0.30$."
+		},
+		keywords: [
+			"6.6",
+			"kinetic friction",
+			"sliding friction",
+			"mu_k",
+			"stopping distance"
+		]
+	},
+	{
+		id: "rolling-friction",
+		chapterId: "common-forces",
+		order: 7,
+		sectionNumber: "6.7",
+		title: "Rolling friction",
+		shortDescription: "Explain why rolling resistance $f_r = \\mu_r N$ is dramatically smaller than sliding friction via contact deformation and forward normal shift.",
+		conceptIntro: "Why did the invention of the wheel transform transport? A steel train wheel rolling on a steel rail experiences roughly 100 to 500 times less resistance than a steel block dragged along that same rail, even when carrying identical weight.",
+		physicalInterpretation: "For a perfectly rigid wheel on a perfectly rigid road rolling without slipping, the contact point is instantaneously at rest and ideal rolling loses zero energy. In reality, both tire and pavement deform slightly under load: material compresses ahead of the axle and rebounds incompletely behind it (hysteresis). That shifts the center of upward normal pressure slightly forward by a tiny offset $d$, producing a retarding torque $N d$ equivalent to an effective rolling resistance force $f_r = \\mu_r N$, where $\\mu_r = d/R$ is typically $0.001$ to $0.02$.",
+		mathematicalFormulation: {
+			summary: "Rolling friction scales with normal reaction $N$ and a tiny dimensionless coefficient $\\mu_r \\approx d/R \\ll \\mu_k$.",
+			equations: [{
+				label: "Rolling Resistance Law",
+				latex: "f_r = \\mu_r N, \\quad \\mu_r \\approx \\frac{d}{R}",
+				context: "Larger wheel radius $R$ and stiffer materials (smaller $d$) reduce rolling drag."
+			}, {
+				label: "Coasting Power Loss Against Rolling",
+				latex: "P_{\\text{roll}} = f_r v = \\mu_r N v",
+				context: "Linearly proportional to speed $v$, unlike aerodynamic drag which grows as $v^3$."
+			}]
+		},
+		visualExplanation: {
+			description: "Slight tire deformation shifts the normal reaction $N$ forward by distance $d$ ahead of the axle, creating an opposing rolling resistance $f_r = \\mu_r N$.",
+			diagram: {
+				kind: "forces-rolling-friction",
+				caption: "Asymmetric normal pressure distribution shifts N forward by d, producing rolling resistance f_r."
+			}
+		},
+		workedExample: {
+			title: "Comparing Sliding vs. Rolling Resistance on a Car",
+			problem: "A $1400\\text{ kg}$ car rolls on level asphalt with rolling coefficient $\\mu_r = 0.015$ (whereas locked tires sliding on dry asphalt have $\\mu_k = 0.75$). Compare the horizontal drag forces ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 1400\\text{ kg}",
+				"\\mu_r = 0.015",
+				"\\mu_k = 0.75"
+			],
+			steps: [{
+				explanation: "Compute normal load $N = mg$.",
+				math: "N = (1400)(9.8) = 13{,}720\\text{ N}"
+			}, {
+				explanation: "Evaluate both rolling resistance and kinetic sliding friction.",
+				math: "f_r = (0.015)(13{,}720) = 205.8\\text{ N}, \\quad f_k = (0.75)(13{,}720) = 10{,}290\\text{ N}"
+			}],
+			answer: "Rolling resistance is only $205.8\\text{ N}$—fifty times smaller than $10{,}290\\text{ N}$ sliding friction."
+		},
+		simulationId: "forces-spring-friction",
+		checkYourUnderstanding: {
+			prompt: "Pumping a bicycle tire to higher pressure noticeably lowers rolling effort on smooth pavement primarily because:",
+			options: [
+				"It eliminates gravity on the rider",
+				"It reduces tire deformation and hysteresis offset $d$, lowering $\\mu_r$",
+				"It makes $\\mu_s$ larger than $1$",
+				"It reverses the normal force direction"
+			],
+			correctIndex: 1,
+			explanation: "Stiffer tires flex less at the contact patch, shrinking the forward offset $d$ and thus lowering $\\mu_r = d/R$."
+		},
+		keywords: [
+			"6.7",
+			"rolling friction",
+			"rolling resistance",
+			"hysteresis",
+			"wheel"
+		]
+	},
+	{
+		id: "fluid-resistance-and-drag",
+		chapterId: "common-forces",
+		order: 8,
+		sectionNumber: "6.8",
+		title: "Fluid resistance and drag",
+		shortDescription: "Introduce velocity-dependent resistive drag forces in liquids and gases, Reynolds number regimes, and physical fluid momentum transfer.",
+		conceptIntro: "Unlike dry solid friction—which remains nearly constant regardless of speed—a body moving through air, water, or oil experiences fluid resistance (drag) that vanishes at rest and grows stronger the faster it moves.",
+		physicalInterpretation: "Fluid drag originates from two mechanisms: viscous shear as fluid layers slide along the object’s skin, and inertial pressure difference as the object pushes fluid out of its path and leaves a turbulent wake behind it. The dimensionless Reynolds number $Re = \\rho v L / \\eta$ tells us which dominates: tiny dust motes or oil droplets at low $Re$ feel viscous linear drag ($\\propto v$), whereas falling raindrops, cyclists, and cars at high $Re$ feel inertial quadratic drag ($\\propto v^2$).",
+		mathematicalFormulation: {
+			summary: "Fluid drag acts strictly opposite to velocity $\\vec{v}$ relative to the fluid and scales with fluid properties, object size, and speed.",
+			equations: [{
+				label: "General Fluid Drag Direction & Reynolds Number",
+				latex: "\\vec{F}_d = -f(v)\\,\\hat{v}, \\quad \\mathrm{Re} = \\frac{\\rho v L}{\\eta}",
+				context: "Low $\\mathrm{Re} \\lesssim 1$: viscous linear regime; high $\\mathrm{Re} \\gtrsim 10^3$: turbulent quadratic regime."
+			}, {
+				label: "Equation of Motion in a Fluid",
+				latex: "m\\frac{dv}{dt} = mg - F_d(v)",
+				context: "Downward gravitational pull competes against speed-dependent upward fluid drag."
+			}]
+		},
+		visualExplanation: {
+			description: "Fluid streamlines part around a moving sphere while skin friction and downstream wake pressure produce a net drag vector $\\vec{F}_{\\text{drag}}$ opposing $\\vec{v}$.",
+			diagram: {
+				kind: "forces-fluid-drag",
+				caption: "Fluid streamlines around a moving body generating resistive drag opposing velocity v."
+			}
+		},
+		workedExample: {
+			title: "Choosing Linear vs. Quadratic Drag via Reynolds Number",
+			problem: "Estimate the Reynolds number $\\mathrm{Re} = \\rho v D / \\eta$ for (a) a $10\\,\\mu\\text{m}$ pollen grain drifting at $0.005\\text{ m/s}$ and (b) a $0.07\\text{ m}$ baseball thrown at $30\\text{ m/s}$ in air ($\\rho = 1.2\\text{ kg/m}^3$, $\\eta = 1.8 \\times 10^{-5}\\text{ Pa}\\cdot\\text{s}$).",
+			given: ["\\rho = 1.2\\text{ kg/m}^3", "\\eta = 1.8 \\times 10^{-5}\\text{ Pa}\\cdot\\text{s}"],
+			steps: [{
+				explanation: "Evaluate $\\mathrm{Re}$ for the microscopic pollen grain.",
+				math: "\\mathrm{Re}_{\\text{pollen}} = \\frac{(1.2)(0.005)(1.0\\times 10^{-5})}{1.8\\times 10^{-5}} \\approx 3.3\\times 10^{-3} \\ll 1"
+			}, {
+				explanation: "Evaluate $\\mathrm{Re}$ for the fast baseball.",
+				math: "\\mathrm{Re}_{\\text{ball}} = \\frac{(1.2)(30)(0.07)}{1.8\\times 10^{-5}} \\approx 1.4\\times 10^{5} \\gg 1"
+			}],
+			answer: "Pollen ($\\mathrm{Re} \\approx 0.003$) obeys linear Stokes drag; the baseball ($\\mathrm{Re} \\approx 1.4\\times 10^5$) obeys quadratic drag."
+		},
+		simulationId: "forces-drag-terminal",
+		checkYourUnderstanding: {
+			prompt: "How does fluid drag differ fundamentally from dry kinetic friction between two solid blocks?",
+			options: [
+				"Fluid drag points in the direction of velocity",
+				"Fluid drag vanishes at $v = 0$ and grows with speed $v$, whereas dry kinetic friction stays nearly constant ($\\mu_k N$)",
+				"Fluid drag is always larger than gravity",
+				"Fluid drag depends only on object mass"
+			],
+			correctIndex: 1,
+			explanation: "At zero speed relative to the fluid there is no drag; as speed rises, $F_d(v)$ increases monotonically."
+		},
+		keywords: [
+			"6.8",
+			"fluid resistance",
+			"drag",
+			"Reynolds number",
+			"viscosity"
+		]
+	},
+	{
+		id: "linear-drag",
+		chapterId: "common-forces",
+		order: 9,
+		sectionNumber: "6.9",
+		title: "Linear drag",
+		shortDescription: "Solve $m\\,dv/dt = mg - bv$ analytically to obtain exponential velocity approach $v(t) = v_t(1 - e^{-t/\\tau})$ and Stokes law $b = 6\\pi\\eta r$.",
+		conceptIntro: "When a small sphere settles slowly through viscous syrup, oil, or calm air at low Reynolds number, fluid drag is directly proportional to speed: $F_d = bv$. Because the resulting differential equation is linear, it admits an exact exponential solution.",
+		physicalInterpretation: "Starting from rest ($v_0 = 0$), gravity initially gives full acceleration $g$, so speed increases rapidly. As speed builds, upward drag $bv$ grows proportionally until acceleration shrinks smoothly toward zero. The characteristic time constant $\\tau = m/b$ sets the timescale: after one $\\tau$, the object reaches $1 - e^{-1} \\approx 63.2\\%$ of its terminal speed $v_t = mg/b$.",
+		mathematicalFormulation: {
+			summary: "Separating variables in $m\\,dv/dt = mg - bv$ yields exponential relaxation of speed toward $v_t = mg/b$.",
+			equations: [{
+				label: "Stokes Law & Linear Drag Force",
+				latex: "\\vec{F}_d = -b\\vec{v}, \\quad b = 6\\pi\\eta r\\text{ (sphere)}",
+				context: "Damping coefficient $b$ depends on fluid viscosity $\\eta$ and sphere radius $r$."
+			}, {
+				label: "Exponential Velocity & Position (from rest)",
+				latex: "v(t) = v_t\\left(1 - e^{-t/\\tau}\\right), \\quad v_t = \\frac{mg}{b}, \\; \\tau = \\frac{m}{b}",
+				context: "Initial slope at $t = 0$ is $v_t / \\tau = g$."
+			}]
+		},
+		visualExplanation: {
+			description: "Under linear drag $F_d = bv$, speed rises smoothly from zero along $v_t(1 - e^{-t/\\tau})$, passing $63.2\\%$ of $v_t$ at $t = \\tau = m/b$.",
+			diagram: {
+				kind: "forces-linear-drag",
+				caption: "Exponential velocity growth under linear drag with time constant τ = m/b."
+			}
+		},
+		workedExample: {
+			title: "Steel Bearing Settling in Viscous Glycerin",
+			problem: "A $0.050\\text{ kg}$ sphere falls from rest into glycerin with linear drag coefficient $b = 0.25\\text{ kg/s}$. Find its time constant $\\tau$, terminal velocity $v_t$, and speed at $t = 0.40\\text{ s}$ ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 0.050\\text{ kg}",
+				"b = 0.25\\text{ kg/s}",
+				"t = 0.40\\text{ s}"
+			],
+			steps: [{
+				explanation: "Compute time constant $\\tau = m/b$ and terminal speed $v_t = mg/b$.",
+				math: "\\tau = \\frac{0.050}{0.25} = 0.20\\text{ s}, \\quad v_t = \\frac{(0.050)(9.8)}{0.25} = 1.96\\text{ m/s}"
+			}, {
+				explanation: "Evaluate $v(0.40\\text{ s})$ at $t / \\tau = 2.0$.",
+				math: "v(0.40) = 1.96\\left(1 - e^{-2.0}\\right) = 1.96(0.8647) \\approx 1.69\\text{ m/s}"
+			}],
+			answer: "$\\tau = 0.20\\text{ s}$, $v_t = 1.96\\text{ m/s}$, and $v(0.40\\text{ s}) \\approx 1.69\\text{ m/s}$."
+		},
+		simulationId: "forces-drag-terminal",
+		checkYourUnderstanding: {
+			prompt: "Under linear drag $F_d = bv$ starting from rest, what fraction of terminal velocity $v_t$ is reached after exactly two time constants ($t = 2\\tau$)?",
+			options: [
+				"$50.0\\%$",
+				"$63.2\\%$",
+				"$86.5\\%$",
+				"$95.0\\%$"
+			],
+			correctIndex: 2,
+			explanation: "$1 - e^{-2} \\approx 1 - 0.1353 = 0.8647$, or $86.5\\%$ of $v_t$."
+		},
+		keywords: [
+			"6.9",
+			"linear drag",
+			"Stokes law",
+			"time constant",
+			"exponential"
+		]
+	},
+	{
+		id: "quadratic-drag",
+		chapterId: "common-forces",
+		order: 10,
+		sectionNumber: "6.10",
+		title: "Quadratic drag",
+		shortDescription: "Analyze high-speed aerodynamic drag $F_d = \\frac{1}{2}\\rho C_d A v^2$ and its hyperbolic tangent velocity evolution $v(t) = v_t\\tanh(t / \\tau_q)$.",
+		conceptIntro: "Skydivers, raindrops, cars, and sports balls move fast enough that pushing air aside dominates over fluid viscosity. At these high Reynolds numbers, the fluid drag force grows quadratically with speed: doubling speed quadruples air resistance.",
+		physicalInterpretation: "In a time $\\Delta t$, an object with cross-sectional area $A$ sweeps out fluid volume $A v \\Delta t$ of mass $\\rho A v \\Delta t$ and accelerates it to speed $\\sim v$. Momentum transfer per second therefore scales as $(\\rho A v) \\cdot v = \\rho A v^2$. Integrating $m\\,dv/dt = mg - cv^2$ from rest yields a hyperbolic tangent curve $v(t) = v_t\\tanh(t/\\tau_q)$ that approaches terminal speed even more briskly than an exponential.",
+		mathematicalFormulation: {
+			summary: "Quadratic drag depends on fluid density $\\rho$, drag coefficient $C_d$, frontal area $A$, and speed squared.",
+			equations: [{
+				label: "Aerodynamic Quadratic Drag Law",
+				latex: "F_d = c v^2 = \\frac{1}{2}\\rho\\,C_d\\,A\\,v^2",
+				context: "Streamlined shapes have lower $C_d$ ($approx 0.04$–$0.3$); flat plates have $C_d \\approx 1.1$–$1.3$."
+			}, {
+				label: "Velocity & Distance from Rest",
+				latex: "v(t) = v_t\\tanh\\!\\left(\\frac{t}{\\tau_q}\\right), \\quad v_t = \\sqrt{\\frac{mg}{c}}, \\; \\tau_q = \\frac{v_t}{g}",
+				context: "Position grows as $y(t) = \\frac{v_t^2}{g}\\ln\\cosh(t/\\tau_q)$."
+			}]
+		},
+		visualExplanation: {
+			description: "Under quadratic drag $F_d = cv^2$, falling speed follows $v_t\\tanh(t/\\tau_q)$, flattening tightly onto $v_t = \\sqrt{mg/c}$ after roughly $2\\tau_q$–$3\\tau_q$.",
+			diagram: {
+				kind: "forces-quadratic-drag",
+				caption: "Velocity curve v(t) = v_t tanh(t/τ_q) for high-Reynolds-number quadratic air drag."
+			}
+		},
+		workedExample: {
+			title: "Aerodynamic Drag on a Highway Sedan",
+			problem: "A car with frontal area $A = 2.2\\text{ m}^2$ and drag coefficient $C_d = 0.30$ cruises at $v = 30\\text{ m/s}$ through air ($\\rho = 1.20\\text{ kg/m}^3$). Calculate the aerodynamic drag coefficient $c = \\tfrac{1}{2}\\rho C_d A$ and the drag force $F_d$.",
+			given: [
+				"A = 2.2\\text{ m}^2",
+				"C_d = 0.30",
+				"\\rho = 1.20\\text{ kg/m}^3",
+				"v = 30\\text{ m/s}"
+			],
+			steps: [{
+				explanation: "Calculate the lumped quadratic drag factor $c = \\tfrac{1}{2}\\rho C_d A$.",
+				math: "c = 0.5(1.20)(0.30)(2.2) = 0.396\\text{ kg/m}"
+			}, {
+				explanation: "Multiply $c$ by $v^2$ to obtain aerodynamic drag.",
+				math: "F_d = c v^2 = (0.396)(30)^2 = 356.4\\text{ N}"
+			}],
+			answer: "$c = 0.396\\text{ kg/m}$ and aerodynamic drag $F_d = 356.4\\text{ N}$."
+		},
+		simulationId: "forces-drag-terminal",
+		checkYourUnderstanding: {
+			prompt: "If a cyclist increases speed from $5\\text{ m/s}$ to $10\\text{ m/s}$ in still air, by what factor do the quadratic air drag force and the power needed to overcome it increase?",
+			options: [
+				"Drag $\\times 2$, Power $\\times 2$",
+				"Drag $\\times 4$, Power $\\times 4$",
+				"Drag $\\times 4$, Power $\\times 8$",
+				"Drag $\\times 2$, Power $\\times 4$"
+			],
+			correctIndex: 2,
+			explanation: "$F_d \\propto v^2$ quadruples ($2^2 = 4$), and mechanical power $P = F_d v \\propto v^3$ increases eightfold ($2^3 = 8$)."
+		},
+		keywords: [
+			"6.10",
+			"quadratic drag",
+			"aerodynamic drag",
+			"drag coefficient",
+			"tanh"
+		]
+	},
+	{
+		id: "terminal-velocity",
+		chapterId: "common-forces",
+		order: 11,
+		sectionNumber: "6.11",
+		title: "Terminal velocity",
+		shortDescription: "Determine terminal velocity $v_t$ when upward fluid drag balances downward weight ($dv/dt = 0$) and analyze mass and area scaling.",
+		conceptIntro: "Falling raindrops, parachutists, and pebbles do not accelerate indefinitely at $9.8\\text{ m/s}^2$. Once speed grows high enough for upward drag to match downward weight, net force vanishes and the object descends at a steady terminal velocity $v_t$.",
+		physicalInterpretation: "Setting $a = dv/dt = 0$ in $ma = mg - F_d(v_t)$ gives the universal equilibrium condition $F_d(v_t) = mg$. Notice why opening a parachute drops terminal speed dramatically: expanding area $A$ and drag coefficient $C_d$ lets drag match $mg$ at a much gentler speed. Likewise, two identically shaped spheres of different mass obey $v_t \\propto \\sqrt{m}$, so the denser sphere falls with a higher terminal speed.",
+		mathematicalFormulation: {
+			summary: "Terminal velocity is set directly by force equilibrium $F_d(v_t) = mg$ without solving differential equations.",
+			equations: [{
+				label: "Terminal Speed (Quadratic Regime)",
+				latex: "\\frac{1}{2}\\rho\\,C_d\\,A\\,v_t^2 = mg \\implies v_t = \\sqrt{\\frac{2mg}{\\rho\\,C_d\\,A}}",
+				context: "Governs skydivers, raindrops, hailstones, and sports balls in air."
+			}, {
+				label: "Terminal Speed (Linear Regime)",
+				latex: "b\\,v_t = mg \\implies v_t = \\frac{mg}{b}",
+				context: "Governs fine mist, bacteria, and spheres in thick viscous oils."
+			}]
+		},
+		visualExplanation: {
+			description: "At terminal velocity, the upward fluid drag arrow equals the downward gravitational weight arrow ($F_d = mg$), so acceleration drops to zero.",
+			diagram: {
+				kind: "forces-terminal-velocity",
+				caption: "Force balance at terminal velocity: upward drag F_drag = mg produces zero net force."
+			}
+		},
+		workedExample: {
+			title: "Skydiver Terminal Velocity Before Opening Parachute",
+			problem: "An $80\\text{ kg}$ skydiver falls belly-to-earth with frontal area $A = 0.70\\text{ m}^2$ and $C_d = 1.0$ in air of density $\\rho = 1.20\\text{ kg/m}^3$. Compute the terminal speed $v_t$ ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 80\\text{ kg}",
+				"A = 0.70\\text{ m}^2",
+				"C_d = 1.0",
+				"\\rho = 1.20\\text{ kg/m}^3"
+			],
+			steps: [{
+				explanation: "Set quadratic drag equal to weight: $\\tfrac{1}{2}\\rho C_d A v_t^2 = mg$.",
+				math: "v_t = \\sqrt{\\frac{2(80)(9.8)}{(1.20)(1.0)(0.70)}} = \\sqrt{\\frac{1568}{0.84}}"
+			}, {
+				explanation: "Evaluate the square root.",
+				math: "v_t = \\sqrt{1866.7} \\approx 43.2\\text{ m/s}\\text{ (about }155\\text{ km/h)}"
+			}],
+			answer: "$v_t \\approx 43.2\\text{ m/s}$."
+		},
+		simulationId: "forces-drag-terminal",
+		checkYourUnderstanding: {
+			prompt: "Two spheres of identical size and surface ($C_d$ and $A$ equal) are dropped from a tall tower: one is solid iron ($8\\text{ kg}$) and one is hollow plastic ($2\\text{ kg}$). Assuming quadratic drag, how do their terminal speeds compare?",
+			options: [
+				"They have the same terminal speed",
+				"The iron sphere has twice the terminal speed ($2\\times$)",
+				"The iron sphere has four times the terminal speed ($4\\times$)",
+				"The plastic sphere falls faster"
+			],
+			correctIndex: 1,
+			explanation: "Since $v_t = \\sqrt{2mg / (\\rho C_d A)} \\propto \\sqrt{m}$, quadrupling the mass doubles $v_t$ ($\\sqrt{4} = 2$)."
+		},
+		keywords: [
+			"6.11",
+			"terminal velocity",
+			"force balance",
+			"skydiver",
+			"parachute"
+		]
+	},
+	{
+		id: "inclined-plane-problems",
+		chapterId: "common-forces",
+		order: 12,
+		sectionNumber: "6.12",
+		title: "Inclined-plane problems",
+		shortDescription: "Solve ramp mechanics cleanly using tilted x′-y′ coordinates aligned parallel and perpendicular to an incline with static or kinetic friction.",
+		conceptIntro: "Ramps, roof slopes, and hillside roads are solved cleanly by rotating our coordinate axes so that $+x'$ runs along the ramp and $+y'$ points perpendicular to it. That single rotation eliminates acceleration along $y'$ ($a_{y'} = 0$).",
+		physicalInterpretation: "In tilted axes, only gravity $\\vec{W} = m\\vec{g}$ needs resolving: $mg\\cos\\theta$ presses into the ramp (setting $N = mg\\cos\\theta$ when no other perpendicular forces act), while $mg\\sin\\theta$ pulls parallel down the slope. Static friction holds the block stationary whenever the net down-slope driving force stays below $\\mu_s N$; once overcome, kinetic friction $\\mu_k N$ opposes whichever direction the block actually slides.",
+		mathematicalFormulation: {
+			summary: "Aligning axes with the incline decouples perpendicular constraint balance ($N = mg\\cos\\theta$) from parallel dynamics.",
+			equations: [{
+				label: "Sliding Down a Rough Incline",
+				latex: "N = mg\\cos\\theta, \\quad a_\\parallel = g(\\sin\\theta - \\mu_k\\cos\\theta)",
+				context: "Holds whenever $\\tan\\theta > \\mu_s$ and the block slides down-slope."
+			}, {
+				label: "Pulling Up a Rough Incline with Force F_app",
+				latex: "m a_{\\text{up}} = F_{\\text{app}} - mg\\sin\\theta - \\mu_k mg\\cos\\theta",
+				context: "Both gravity’s down-slope component and kinetic friction resist upward pulling."
+			}]
+		},
+		visualExplanation: {
+			description: "Rotating the free-body diagram onto the ramp angle $\\theta$ aligns normal $N$ along $+y'$ and friction $f$ along $\\pm x'$, leaving only $mg$ split into $\\sin\\theta$ and $\\cos\\theta$.",
+			diagram: {
+				kind: "forces-inclined-plane",
+				caption: "Rotated incline axes resolving mg into normal balance mg cos θ and slope pull mg sin θ."
+			}
+		},
+		workedExample: {
+			title: "Block Sliding Down a Rough 37° Ramp",
+			problem: "A $4.0\\text{ kg}$ crate is released from rest on a $37^\\circ$ ramp ($\\sin 37^\\circ = 0.60$, $\\cos 37^\\circ = 0.80$) with $\\mu_s = 0.50$ and $\\mu_k = 0.30$. Determine whether it slides and find its acceleration ($g = 10\\text{ m/s}^2$).",
+			given: [
+				"m = 4.0\\text{ kg}",
+				"\\theta = 37^\\circ",
+				"\\mu_s = 0.50",
+				"\\mu_k = 0.30"
+			],
+			steps: [{
+				explanation: "Check static threshold: compare $\\tan 37^\\circ = 0.75$ against $\\mu_s = 0.50$.",
+				math: "\\tan 37^\\circ = 0.75 > \\mu_s = 0.50 \\implies \\text{crate slides down}"
+			}, {
+				explanation: "Compute down-slope acceleration using kinetic friction.",
+				math: "a_\\parallel = g(\\sin 37^\\circ - \\mu_k\\cos 37^\\circ) = 10(0.60 - 0.30\\times 0.80) = 3.6\\text{ m/s}^2"
+			}],
+			answer: "The crate slides down the ramp with acceleration $a = 3.6\\text{ m/s}^2$."
+		},
+		simulationId: "forces-pulley-curved",
+		checkYourUnderstanding: {
+			prompt: "When a block is pushed UP a rough incline and slides upward, in which direction do gravity’s slope component and kinetic friction point?",
+			options: [
+				"Both point up the incline",
+				"Gravity points down-slope; kinetic friction points up-slope",
+				"Both point down the incline, opposing the upward motion",
+				"Kinetic friction vanishes on inclines"
+			],
+			correctIndex: 2,
+			explanation: "Gravity always pulls down-slope, and kinetic friction always opposes the upward sliding velocity—so both act down-slope."
+		},
+		keywords: [
+			"6.12",
+			"inclined plane",
+			"ramp",
+			"rotated axes",
+			"slope friction"
+		]
+	},
+	{
+		id: "connected-bodies",
+		chapterId: "common-forces",
+		order: 13,
+		sectionNumber: "6.13",
+		title: "Connected bodies",
+		shortDescription: "Analyze multi-body systems linked by ropes or contact pushers (including half-Atwood table/ramp setups) using shared acceleration and internal tension.",
+		conceptIntro: "Real mechanical systems—train cars coupled together, a sled towed by a dog team, or a block on a table pulled by a hanging weight over a pulley—move together as constrained partners.",
+		physicalInterpretation: "When two bodies $m_1$ and $m_2$ are linked by an inextensible taut rope, they share the same magnitude of acceleration $|a|$ along their respective paths, and the massless string transmits one uniform tension $T$ pulling each body along the string. You can find acceleration quickly using the \"system view\" (external driving forces minus external drag divided by $m_1 + m_2$), then isolate one body to solve cleanly for the internal tension $T$.",
+		mathematicalFormulation: {
+			summary: "Combine individual body equations to eliminate internal tension $T$, solve for shared acceleration $a$, and back-substitute for $T$.",
+			equations: [{
+				label: "Half-Atwood System (Block on Rough Table + Hanging Mass)",
+				latex: "a = \\frac{m_2 g - \\mu_k m_1 g}{m_1 + m_2}, \\quad T = m_2(g - a)",
+				context: "Valid when $m_2 g > \\mu_s m_1 g$ so $m_2$ accelerates downward."
+			}, {
+				label: "Half-Atwood on Rough Incline (θ)",
+				latex: "a = \\frac{m_2 g - m_1 g(\\sin\\theta + \\mu_k\\cos\\theta)}{m_1 + m_2}",
+				context: "Positive $a$ moves $m_1$ up the ramp and $m_2$ downward."
+			}]
+		},
+		visualExplanation: {
+			description: "Block $m_1$ on a table (or incline) is pulled by rope tension $T$ over a frictionless pulley to hanging mass $m_2$, enforcing equal speed and acceleration magnitude.",
+			diagram: {
+				kind: "forces-connected-bodies",
+				caption: "Half-Atwood connected system sharing acceleration magnitude a and internal rope tension T."
+			}
+		},
+		workedExample: {
+			title: "Half-Atwood Machine on a Rough Table",
+			problem: "A $3.0\\text{ kg}$ block on a horizontal table ($\\mu_k = 0.20$) is tied by a light cord over a frictionless pulley to a hanging $2.0\\text{ kg}$ mass. Find the acceleration $a$ and rope tension $T$ ($g = 10\\text{ m/s}^2$).",
+			given: [
+				"m_1 = 3.0\\text{ kg}",
+				"m_2 = 2.0\\text{ kg}",
+				"\\mu_k = 0.20",
+				"g = 10\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Write system Newton II along motion direction: hanging weight minus table friction drives $(m_1 + m_2)$.",
+				math: "a = \\frac{m_2 g - \\mu_k m_1 g}{m_1 + m_2} = \\frac{20 - 0.20(30)}{3.0 + 2.0} = \\frac{14}{5.0} = 2.8\\text{ m/s}^2"
+			}, {
+				explanation: "Isolate hanging block $m_2$: $m_2 g - T = m_2 a$.",
+				math: "T = m_2(g - a) = 2.0(10 - 2.8) = 14.4\\text{ N}"
+			}],
+			answer: "$a = 2.8\\text{ m/s}^2$ and tension $T = 14.4\\text{ N}$."
+		},
+		simulationId: "forces-pulley-curved",
+		checkYourUnderstanding: {
+			prompt: "In a frictionless half-Atwood setup ($m_1$ on a level table, $m_2$ hanging vertically), how does the rope tension $T$ compare to the hanging weight $m_2 g$ while $m_2$ accelerates downward?",
+			options: [
+				"$T > m_2 g$",
+				"$T = m_2 g$",
+				"$T < m_2 g$",
+				"$T = 0$"
+			],
+			correctIndex: 2,
+			explanation: "Since $m_2$ accelerates downward ($a > 0$), net downward force $m_2 g - T = m_2 a > 0$, so $T < m_2 g$."
+		},
+		keywords: [
+			"6.13",
+			"connected bodies",
+			"half-Atwood",
+			"coupled masses",
+			"tension"
+		]
+	},
+	{
+		id: "pulley-systems",
+		chapterId: "common-forces",
+		order: 14,
+		sectionNumber: "6.14",
+		title: "Pulley systems",
+		shortDescription: "Analyze fixed, movable, and multi-strand block-and-tackle pulleys, mechanical advantage (IMA = n), rope travel kinematics, and efficiency.",
+		conceptIntro: "A single fixed pulley merely redirects your pull without reducing the effort force needed to lift a heavy engine. Combining fixed and movable pulleys into a block-and-tackle system, however, multiplies your pulling force dramatically.",
+		physicalInterpretation: "If a continuous frictionless rope runs around movable pulleys so that $n$ vertical rope segments support the movable load block, each segment carries tension $T$. Vertical equilibrium of the load then requires $n T = mg$, meaning you only pull with effort $F_{\\text{in}} = T = mg/n$! By energy conservation, this force reduction trades off directly against distance: you must pull $n$ meters of rope to lift the load $1\\text{ m}$.",
+		mathematicalFormulation: {
+			summary: "Count the $n$ supporting rope segments attached to the movable load pulley to determine Ideal Mechanical Advantage.",
+			equations: [{
+				label: "Ideal Mechanical Advantage (n Supporting Strands)",
+				latex: "\\mathrm{IMA} = n, \\quad F_{\\text{ideal}} = \\frac{mg}{n}, \\quad d_{\\text{pull}} = n\\,h_{\\text{load}}",
+				context: "A single rope under uniform tension $T$ shares load $mg$ equally across $n$ strands."
+			}, {
+				label: "Actual Effort with Pulley Efficiency η",
+				latex: "F_{\\text{actual}} = \\frac{mg}{n\\,\\eta}, \\quad \\mathrm{AMA} = \\eta\\,\\mathrm{IMA}",
+				context: "Axle friction and pulley inertia raise required effort ($\\eta < 1$)."
+			}]
+		},
+		visualExplanation: {
+			description: "A movable lower pulley suspended by two vertical tension strands cuts the effort force to $F = mg/2$, doubling the pull distance.",
+			diagram: {
+				kind: "forces-pulley-system",
+				caption: "Two-strand fixed-plus-movable pulley system yielding Ideal Mechanical Advantage IMA = 2."
+			}
+		},
+		workedExample: {
+			title: "Four-Strand Block and Tackle Hoist",
+			problem: "A mechanic uses a 4-strand pulley system ($\\mathrm{IMA} = 4$) with $80\\%$ efficiency ($\\eta = 0.80$) to lift a $200\\text{ kg}$ engine block slowly by $0.50\\text{ m}$. Find the pulling force required and the length of rope pulled ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 200\\text{ kg}",
+				"n = 4",
+				"\\eta = 0.80",
+				"h = 0.50\\text{ m}"
+			],
+			steps: [{
+				explanation: "Compute load weight $mg$ and ideal effort $mg / n$.",
+				math: "mg = (200)(9.8) = 1960\\text{ N}, \\quad F_{\\text{ideal}} = \\frac{1960}{4} = 490\\text{ N}"
+			}, {
+				explanation: "Divide by efficiency $\\eta = 0.80$ and multiply lift height by $n = 4$.",
+				math: "F_{\\text{actual}} = \\frac{490}{0.80} = 612.5\\text{ N}, \\quad d_{\\text{pull}} = 4(0.50\\text{ m}) = 2.0\\text{ m}"
+			}],
+			answer: "Pull force $F = 612.5\\text{ N}$ through $2.0\\text{ m}$ of rope."
+		},
+		simulationId: "forces-pulley-curved",
+		checkYourUnderstanding: {
+			prompt: "In an ideal 3-strand block-and-tackle pulley lifting a $600\\text{ N}$ crate, how much rope must you pull to raise the crate by $1.2\\text{ m}$?",
+			options: [
+				"$0.4\\text{ m}$",
+				"$1.2\\text{ m}$",
+				"$2.4\\text{ m}$",
+				"$3.6\\text{ m}$"
+			],
+			correctIndex: 3,
+			explanation: "Force is reduced by $3\\times$ ($200\\text{ N}$), so rope travel multiplies by $3\\times$: $d = 3(1.2\\text{ m}) = 3.6\\text{ m}$."
+		},
+		keywords: [
+			"6.14",
+			"pulley system",
+			"mechanical advantage",
+			"block and tackle",
+			"IMA",
+			"efficiency"
+		]
+	},
+	{
+		id: "atwood-machine",
+		chapterId: "common-forces",
+		order: 15,
+		sectionNumber: "6.15",
+		title: "Atwood machine",
+		shortDescription: "Derive exact acceleration a = (m₂ − m₁)g / (m₁ + m₂) and tension T = 2m₁m₂g / (m₁ + m₂) for two hanging masses over an ideal pulley.",
+		conceptIntro: "Invented by George Atwood in 1784 to slow down free fall so students could time acceleration accurately with pendulum clocks, the Atwood machine pairs two unequal masses $m_1$ and $m_2$ across an overhead pulley.",
+		physicalInterpretation: "Because $m_1$ rises whenever $m_2$ falls, their weights oppose each other: the net gravitational drive is only $(m_2 - m_1)g$, while the total inertia that must accelerate is $(m_1 + m_2)$. When $m_1$ and $m_2$ are close in mass, acceleration becomes a small, easily measured fraction of $g$. Notably, tension $T$ always sits strictly between the smaller weight $m_1 g$ and the larger weight $m_2 g$—specifically, their harmonic mean!",
+		mathematicalFormulation: {
+			summary: "Solving $T - m_1 g = m_1 a$ and $m_2 g - T = m_2 a$ simultaneously yields both $a$ and $T$ in closed form.",
+			equations: [{
+				label: "Atwood Acceleration",
+				latex: "a = \\frac{m_2 - m_1}{m_1 + m_2}\\,g",
+				context: "Reduces to $a = 0$ when $m_1 = m_2$ and $a \\to g$ when $m_2 \\gg m_1$."
+			}, {
+				label: "Atwood Rope Tension",
+				latex: "T = \\frac{2 m_1 m_2}{m_1 + m_2}\\,g",
+				context: "Always satisfies $m_1 g < T < m_2 g$ whenever $m_1 < m_2$."
+			}]
+		},
+		visualExplanation: {
+			description: "With $m_2 > m_1$, the heavier mass accelerates downward at $a$ while $m_1$ rises at the exact same rate under shared tension $T$.",
+			diagram: {
+				kind: "forces-atwood-machine",
+				caption: "Ideal Atwood machine showing equal acceleration magnitude a and uniform tension T."
+			}
+		},
+		workedExample: {
+			title: "Classic Atwood Pair (4.0 kg and 6.0 kg)",
+			problem: "Two masses $m_1 = 4.0\\text{ kg}$ and $m_2 = 6.0\\text{ kg}$ hang from a light cord over an ideal frictionless pulley. Find the acceleration magnitude $a$ and rope tension $T$ ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m_1 = 4.0\\text{ kg}",
+				"m_2 = 6.0\\text{ kg}",
+				"g = 9.8\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Compute Atwood acceleration $a = \\frac{m_2 - m_1}{m_1 + m_2} g$.",
+				math: "a = \\frac{6.0 - 4.0}{6.0 + 4.0}(9.8) = 0.20(9.8) = 1.96\\text{ m/s}^2"
+			}, {
+				explanation: "Compute rope tension $T = \\frac{2 m_1 m_2}{m_1 + m_2} g$.",
+				math: "T = \\frac{2(4.0)(6.0)}{10.0}(9.8) = 4.8(9.8) = 47.04\\text{ N}"
+			}],
+			answer: "$a = 1.96\\text{ m/s}^2$ ($m_2$ down, $m_1$ up) and $T = 47.0\\text{ N}$."
+		},
+		simulationId: "forces-pulley-curved",
+		checkYourUnderstanding: {
+			prompt: "In an Atwood machine with $m_1 = 3\\text{ kg}$ and $m_2 = 5\\text{ kg}$ ($g = 10\\text{ m/s}^2$), what is the tension $T$ in the rope?",
+			options: [
+				"$15.0\\text{ N}$",
+				"$37.5\\text{ N}$",
+				"$40.0\\text{ N}$",
+				"$50.0\\text{ N}$"
+			],
+			correctIndex: 1,
+			explanation: "$T = \\frac{2 m_1 m_2}{m_1 + m_2}g = \\frac{2(3)(5)}{8}(10) = 37.5\\text{ N}$, sitting between $30\\text{ N}$ and $50\\text{ N}$."
+		},
+		keywords: [
+			"6.15",
+			"Atwood machine",
+			"pulley",
+			"tension",
+			"harmonic mean"
+		]
+	},
+	{
+		id: "motion-on-curved-surfaces",
+		chapterId: "common-forces",
+		order: 16,
+		sectionNumber: "6.16",
+		title: "Motion on curved surfaces",
+		shortDescription: "Apply radial Newton II ($\\Sigma F_r = mv^2/R$) to vehicles cresting hills, dipping through valleys, looping vertical tracks, and rounding banked curves.",
+		conceptIntro: "When a car speeds over a rounded hill crest, plunges through a dip, or banks around a highway curve, its velocity changes direction continuously. That centripetal acceleration $v^2 / R$ forces the surface normal reaction $N$ to depart sharply from $mg$.",
+		physicalInterpretation: "At the crest of a hill of radius $R$, gravity pulls inward while normal force pushes outward: $mg - N = mv^2/R$, so $N = m(g - v^2/R)$. Going faster reduces apparent weight until $v = \\sqrt{gR}$, where $N = 0$ and the car loses road contact! Conversely, in a valley dip both track curvature and gravity point oppositely, forcing $N = m(g + v^2/R)$—you feel heavier. On a frictionless banked curve of angle $\\theta$, tilting $N$ provides radial centripetal force $N\\sin\\theta = mv^2/R$ at the ideal speed $v = \\sqrt{gR\\tan\\theta}$.",
+		mathematicalFormulation: {
+			summary: "Write $\\sum F_{\\text{inward}} = mv^2 / R$ along the local radius of curvature $R$ at each point on the path.",
+			equations: [{
+				label: "Hill Crest vs. Valley Dip",
+				latex: "N_{\\text{crest}} = m\\left(g - \\frac{v^2}{R}\\right), \\quad N_{\\text{dip}} = m\\left(g + \\frac{v^2}{R}\\right)",
+				context: "Crest liftoff occurs when $v \\ge \\sqrt{gR}$; loop-the-loop minimum top speed is also $\\sqrt{gR}$."
+			}, {
+				label: "Ideal Frictionless Banked Turn",
+				latex: "N\\cos\\theta = mg, \\; N\\sin\\theta = \\frac{mv^2}{R} \\implies v_{\\text{ideal}} = \\sqrt{gR\\tan\\theta}",
+				context: "Zero tire friction is needed along the slope at speed $v_{\\text{ideal}}$."
+			}]
+		},
+		visualExplanation: {
+			description: "Over a convex hill crest, normal support $N$ shrinks below $mg$ to leave downward net force $mv^2/R$; in a concave valley dip, $N$ exceeds $mg$ to curve the path upward.",
+			diagram: {
+				kind: "forces-curved-surfaces",
+				caption: "Normal reaction N at a hill crest (unloaded) vs. a valley dip (compressed)."
+			}
+		},
+		workedExample: {
+			title: "Maximum Speed Over a Rounded Bridge Crest",
+			problem: "A $1200\\text{ kg}$ car drives over a circular hill crest of radius $R = 45\\text{ m}$. Find (a) the normal force at $v = 15\\text{ m/s}$ and (b) the critical speed at which the tires lose contact ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 1200\\text{ kg}",
+				"R = 45\\text{ m}",
+				"v = 15\\text{ m/s}"
+			],
+			steps: [{
+				explanation: "Evaluate $N = m(g - v^2 / R)$ at $v = 15\\text{ m/s}$.",
+				math: "N = 1200\\left(9.8 - \\frac{15^2}{45}\\right) = 1200(9.8 - 5.0) = 5760\\text{ N}"
+			}, {
+				explanation: "Set $N = 0$ to find critical liftoff speed $v_{\\max} = \\sqrt{gR}$.",
+				math: "v_{\\max} = \\sqrt{(9.8)(45)} = \\sqrt{441} = 21.0\\text{ m/s}"
+			}],
+			answer: "$N = 5760\\text{ N}$ at $15\\text{ m/s}$; tires lift off above $v_{\\max} = 21.0\\text{ m/s}$."
+		},
+		simulationId: "forces-pulley-curved",
+		checkYourUnderstanding: {
+			prompt: "A roller-coaster car passes upside-down through the top of a vertical circular loop of radius $R = 10\\text{ m}$ ($g = 9.8\\text{ m/s}^2$). What minimum speed must it maintain so it never loses contact with the rails?",
+			options: [
+				"$3.1\\text{ m/s}$",
+				"$7.0\\text{ m/s}$",
+				"$9.9\\text{ m/s}$",
+				"$14.0\\text{ m/s}$"
+			],
+			correctIndex: 2,
+			explanation: "At the threshold $N = 0$, gravity alone supplies $mv^2/R = mg \\implies v_{\\min} = \\sqrt{gR} = \\sqrt{98} \\approx 9.9\\text{ m/s}$."
+		},
+		keywords: [
+			"6.16",
+			"curved surfaces",
+			"hill crest",
+			"valley dip",
+			"banked curve",
+			"loop the loop"
+		]
+	},
+	{
+		id: "contact-forces-and-constraint-forces",
+		chapterId: "common-forces",
+		order: 17,
+		sectionNumber: "6.17",
+		title: "Contact forces and constraint forces",
+		shortDescription: "Unify total surface contact reaction R = N + f and contrast geometric constraint forces against explicit force laws.",
+		conceptIntro: "Throughout mechanics we draw normal reaction $\\vec{N}$ and friction $\\vec{f}$ as separate arrows for convenience. Physically, however, both are perpendicular and parallel components of one single electromagnetic contact force $\\vec{R}$ exerted by the supporting surface.",
+		physicalInterpretation: "Unlike explicit force laws such as gravity ($Gm_1 m_2 / r^2$) or springs ($-k\\Delta x$), constraint forces—normal support $\\vec{N}$, inextensible string tension $\\vec{T}$, and static friction $\\vec{f}_s$—have no standalone formula in terms of position or velocity alone. Instead, they take whatever magnitude is geometrically required to enforce constraints: $y \\ge 0$ (no penetration), $L = \\text{const}$ (taut cord), or $v_{\\text{rel}} = 0$ (no slip), up to material failure limits.",
+		mathematicalFormulation: {
+			summary: "Total surface contact reaction $\\vec{R} = \\vec{N} + \\vec{f}$ tilts within the friction cone $\\tan\\phi \\le \\mu_s$ whenever static equilibrium holds.",
+			equations: [{
+				label: "Total Contact Force Decomposition",
+				latex: "\\vec{R} = \\vec{N} + \\vec{f}, \\quad R = \\sqrt{N^2 + f^2}",
+				context: "Normal $\\vec{N}$ prevents interpenetration; friction $\\vec{f}$ resists tangential sliding."
+			}, {
+				label: "Friction Cone Constraint Condition",
+				latex: "\\tan\\phi = \\frac{f}{N} \\le \\mu_s",
+				context: "Surface reaction $\\vec{R}$ cannot tilt farther than angle $\\phi_{\\max} = \\arctan\\mu_s$ from the normal."
+			}]
+		},
+		visualExplanation: {
+			description: "Total contact force $\\vec{R}$ splits orthogonally into perpendicular constraint support $\\vec{N}$ and tangential surface friction $\\vec{f}$.",
+			diagram: {
+				kind: "forces-contact-constraints",
+				caption: "Total surface reaction R decomposed into normal constraint N and tangential friction f."
+			}
+		},
+		workedExample: {
+			title: "Magnitude and Angle of the Total Contact Reaction",
+			problem: "A $10\\text{ kg}$ crate slides across a rough level floor ($g = 9.8\\text{ m/s}^2$) with kinetic friction coefficient $\\mu_k = 0.40$. Find the magnitude $R$ of the single total contact force exerted by the floor and its tilt angle $\\phi$ from the vertical normal.",
+			given: [
+				"m = 10\\text{ kg}",
+				"\\mu_k = 0.40",
+				"g = 9.8\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Compute perpendicular normal $N$ and parallel kinetic friction $f_k$.",
+				math: "N = mg = 98\\text{ N}, \\quad f_k = \\mu_k N = 0.40(98) = 39.2\\text{ N}"
+			}, {
+				explanation: "Combine orthogonally into total contact reaction $R = \\sqrt{N^2 + f_k^2}$ and tilt angle $\\phi$.",
+				math: "R = \\sqrt{98^2 + 39.2^2} = 98\\sqrt{1 + 0.40^2} \\approx 105.5\\text{ N}, \\quad \\phi = \\arctan(0.40) \\approx 21.8^\\circ"
+			}],
+			answer: "Total contact force $R = 105.5\\text{ N}$ tilted $21.8^\\circ$ backward from the upward normal."
+		},
+		simulationId: "forces-gravity-tension",
+		checkYourUnderstanding: {
+			prompt: "Why do we call normal force $\\vec{N}$ and ideal rope tension $\\vec{T}$ \"constraint forces\"?",
+			options: [
+				"Because they are always zero during motion",
+				"Because their magnitudes are not fixed formulas; they adjust dynamically to satisfy geometric restrictions like staying on a surface or keeping rope length constant",
+				"Because they only exist in outer space",
+				"Because they violate Newton’s Third Law"
+			],
+			correctIndex: 1,
+			explanation: "Constraint forces enforce physical restrictions (no surface penetration, fixed cord length) and are solved directly from Newton’s Second Law."
+		},
+		keywords: [
+			"6.17",
+			"contact forces",
+			"constraint forces",
+			"friction cone",
+			"total reaction"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/commonForces/exercises.ts
+var COMMON_FORCES_EXERCISES = [
+	{
+		id: "cf-q1",
+		chapterId: "common-forces",
+		topicId: "gravitational-force",
+		difficulty: "Easy",
+		type: "multiple-choice",
+		prompt: "Two spherical asteroids attract each other with gravitational force $F = 36\\text{ N}$. If their center-to-center distance is tripled without changing either mass, what is the new gravitational force?",
 		options: [
-			"Because $\\vec{N}$ and $m\\vec{g}$ are not always equal in magnitude",
-			"Because Third Law forces must be gravitational in origin",
-			"Because both $\\vec{N}$ and $m\\vec{g}$ act on the SAME object (the book), whereas Third Law pairs act on two different interacting bodies",
-			"Because the book is not moving"
+			"$4.0\\text{ N}$",
+			"$12\\text{ N}$",
+			"$18\\text{ N}$",
+			"$108\\text{ N}$"
+		],
+		correctOptionIndex: 0,
+		explanation: "By Newton’s inverse-square law $F \\propto 1/r^2$, tripling $r$ divides $F$ by $3^2 = 9$: $36/9 = 4.0\\text{ N}$."
+	},
+	{
+		id: "cf-q2",
+		chapterId: "common-forces",
+		topicId: "weight-and-normal-reaction",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A $60\\text{ kg}$ person stands on a scale inside an elevator accelerating upward at $a_y = 2.2\\text{ m/s}^2$. What normal reaction $N$ does the scale read ($g = 9.8\\text{ m/s}^2$)?",
+		numericAnswer: 720,
+		numericTolerance: 2,
+		unit: "N",
+		explanation: "Apparent weight is $N = m(g + a_y) = 60(9.8 + 2.2) = 720\\text{ N}$."
+	},
+	{
+		id: "cf-q3",
+		chapterId: "common-forces",
+		topicId: "tension-in-strings-and-cables",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A $10\\text{ kg}$ lamp hangs symmetrically from two identical cables, each rising at $30^\\circ$ above the horizontal. Find the tension $T$ in each cable ($g = 9.8\\text{ m/s}^2$).",
+		numericAnswer: 98,
+		numericTolerance: 1,
+		unit: "N",
+		explanation: "Vertical balance gives $2 T \\sin 30^\\circ = mg \\implies 2T(0.5) = 98\\text{ N} \\implies T = 98\\text{ N}$."
+	},
+	{
+		id: "cf-q4",
+		chapterId: "common-forces",
+		topicId: "spring-force-and-hookes-law",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A horizontal spring with stiffness $k = 320\\text{ N/m}$ is stretched by $\\Delta x = 0.15\\text{ m}$ from its equilibrium length. What is the magnitude of the spring restoring force?",
+		numericAnswer: 48,
+		numericTolerance: .5,
+		unit: "N",
+		explanation: "By Hooke’s law, $|F_s| = k|\\Delta x| = (320)(0.15) = 48\\text{ N}$."
+	},
+	{
+		id: "cf-q5",
+		chapterId: "common-forces",
+		topicId: "static-friction",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "As shown, a spring ($k = 200\\text{ N/m}$) stretched by $\\Delta x = 0.15\\text{ m}$ pulls rightward on a $5.0\\text{ kg}$ block resting on a rough table ($\\mu_s = 0.70$, $g = 10\\text{ m/s}^2$). Does the block slip, and what is the static friction force acting on it?",
+		diagram: {
+			kind: "forces-spring-friction",
+			title: "Spring pulling 5 kg block against static friction"
+		},
+		options: [
+			"It slips; kinetic friction is $35\\text{ N}$",
+			"It stays at rest; static friction is $30\\text{ N}$",
+			"It stays at rest; static friction is $35\\text{ N}$",
+			"It accelerates rightward at $1.0\\text{ m/s}^2$"
+		],
+		correctOptionIndex: 1,
+		explanation: "Spring pull is $k\\Delta x = 200(0.15) = 30\\text{ N}$, while $f_{s,\\max} = \\mu_s mg = 0.70(50) = 35\\text{ N}$. Since $30 < 35$, the block remains stationary and $f_s = 30\\text{ N}$."
+	},
+	{
+		id: "cf-q6",
+		chapterId: "common-forces",
+		topicId: "kinetic-friction",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A $12\\text{ kg}$ box slides horizontally across a rough floor ($\\mu_k = 0.25$) while pushed by a steady $54\\text{ N}$ horizontal force. Find its acceleration ($g = 10\\text{ m/s}^2$).",
+		numericAnswer: 2,
+		numericTolerance: .1,
+		unit: "m/s²",
+		explanation: "Kinetic friction is $f_k = \\mu_k mg = 0.25(120) = 30\\text{ N}$, so $a = (54 - 30)/12 = 2.0\\text{ m/s}^2$."
+	},
+	{
+		id: "cf-q7",
+		chapterId: "common-forces",
+		topicId: "rolling-friction",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "What causes rolling resistance $f_r = \\mu_r N$ on a rubber tire rolling smoothly without slipping along flat asphalt?",
+		options: [
+			"The contact patch sliding backward at high speed",
+			"Inelastic compression and rebound (hysteresis) shifting the normal force slightly forward of the axle",
+			"Gravitational attraction between the tire and air",
+			"Static friction exceeding $\\mu_s N$"
+		],
+		correctOptionIndex: 1,
+		explanation: "Deformation ahead of the contact patch shifts the normal reaction forward by a small offset $d$, producing retarding torque $Nd$ and $f_r \\approx (d/R)N$."
+	},
+	{
+		id: "cf-q8",
+		chapterId: "common-forces",
+		topicId: "fluid-resistance-and-drag",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "When does a falling body transition from low-Reynolds-number linear drag ($F_d = bv$) to high-Reynolds-number quadratic drag ($F_d = cv^2$)?",
+		options: [
+			"When fluid viscosity is extremely high and speed is tiny",
+			"When inertial momentum transfer and turbulent wake formation dominate over viscous shear ($\\mathrm{Re} \\gg 1$)",
+			"Only inside a complete vacuum",
+			"When mass equals zero"
+		],
+		correctOptionIndex: 1,
+		explanation: "High Reynolds number ($\\mathrm{Re} = \\rho v L / \\eta \\gg 1$) indicates inertial fluid displacement and wake pressure dominate viscous drag, giving $F_d \\propto v^2$."
+	},
+	{
+		id: "cf-q9",
+		chapterId: "common-forces",
+		topicId: "linear-drag",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A $2.0\\text{ kg}$ sphere drops from rest through thick oil with linear drag coefficient $b = 0.50\\text{ kg/s}$. What is its terminal velocity $v_t$ ($g = 9.8\\text{ m/s}^2$)?",
+		numericAnswer: 39.2,
+		numericTolerance: .2,
+		unit: "m/s",
+		explanation: "At terminal speed $bv_t = mg \\implies v_t = mg / b = (2.0)(9.8) / 0.50 = 39.2\\text{ m/s}$."
+	},
+	{
+		id: "cf-q10",
+		chapterId: "common-forces",
+		topicId: "quadratic-drag",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "A cyclist moving against aerodynamic quadratic drag ($F_d = cv^2$) doubles her cruising speed from $6\\text{ m/s}$ to $12\\text{ m/s}$. By what factor does the air drag force increase?",
+		options: [
+			"$2\\times$",
+			"$3\\times$",
+			"$4\\times$",
+			"$8\\times$"
 		],
 		correctOptionIndex: 2,
-		explanation: "The Third Law partner to Earth’s gravity on the book is the book’s gravitational pull UPWARD on Earth; the partner to the table’s upward normal on the book is the book pushing DOWNWARD on the table."
+		explanation: "Because $F_d \\propto v^2$, doubling $v$ multiplies air drag by $2^2 = 4$."
+	},
+	{
+		id: "cf-q11",
+		chapterId: "common-forces",
+		topicId: "terminal-velocity",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A probe of mass $10\\text{ kg}$ falls in air with quadratic drag $F_d = 0.25\\,v^2$ (SI units). What terminal velocity does it approach ($g = 10\\text{ m/s}^2$)?",
+		numericAnswer: 20,
+		numericTolerance: .2,
+		unit: "m/s",
+		explanation: "Setting $c v_t^2 = mg$ gives $0.25 v_t^2 = 100 \\implies v_t^2 = 400 \\implies v_t = 20\\text{ m/s}$."
+	},
+	{
+		id: "cf-q12",
+		chapterId: "common-forces",
+		topicId: "inclined-plane-problems",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A $5.0\\text{ kg}$ block slides down a $37^\\circ$ ramp ($\\sin 37^\\circ = 0.60$, $\\cos 37^\\circ = 0.80$) with kinetic friction coefficient $\\mu_k = 0.25$. Calculate its down-slope acceleration ($g = 10\\text{ m/s}^2$).",
+		numericAnswer: 4,
+		numericTolerance: .1,
+		unit: "m/s²",
+		explanation: "$a_\\parallel = g(\\sin\\theta - \\mu_k\\cos\\theta) = 10(0.60 - 0.25\\times 0.80) = 10(0.40) = 4.0\\text{ m/s}^2$."
+	},
+	{
+		id: "cf-q13",
+		chapterId: "common-forces",
+		topicId: "connected-bodies",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A $3.0\\text{ kg}$ block on a frictionless horizontal table is connected by a light cord over an ideal pulley to a $2.0\\text{ kg}$ hanging block. Find the tension $T$ in the cord ($g = 10\\text{ m/s}^2$).",
+		numericAnswer: 12,
+		numericTolerance: .2,
+		unit: "N",
+		explanation: "System acceleration is $a = m_2 g / (m_1 + m_2) = 20/5 = 4.0\\text{ m/s}^2$, so $T = m_1 a = (3.0)(4.0) = 12.0\\text{ N}$."
+	},
+	{
+		id: "cf-q14",
+		chapterId: "common-forces",
+		topicId: "pulley-systems",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "A 4-strand pulley hoist ($\\mathrm{IMA} = 4$) operates at $75\\%$ efficiency while lifting a $300\\text{ kg}$ steel beam ($g = 10\\text{ m/s}^2$). What effort force is required?",
+		options: [
+			"$750\\text{ N}$",
+			"$1000\\text{ N}$",
+			"$1500\\text{ N}$",
+			"$2250\\text{ N}$"
+		],
+		correctOptionIndex: 1,
+		explanation: "Ideal effort is $3000 / 4 = 750\\text{ N}$; dividing by efficiency $\\eta = 0.75$ gives $F_{\\text{actual}} = 750 / 0.75 = 1000\\text{ N}$."
+	},
+	{
+		id: "cf-q15",
+		chapterId: "common-forces",
+		topicId: "atwood-machine",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "In the ideal Atwood machine shown ($m_1 = 4.0\\text{ kg}$, $m_2 = 6.0\\text{ kg}$, $g = 9.8\\text{ m/s}^2$), what is the tension $T$ in the light rope?",
+		diagram: {
+			kind: "forces-atwood-pulley",
+			title: "Atwood machine with 4 kg and 6 kg masses"
+		},
+		numericAnswer: 47.04,
+		numericTolerance: .3,
+		unit: "N",
+		explanation: "$T = \\frac{2 m_1 m_2}{m_1 + m_2} g = \\frac{2(4.0)(6.0)}{10.0}(9.8) = 47.04\\text{ N}$."
+	},
+	{
+		id: "cf-q16",
+		chapterId: "common-forces",
+		topicId: "motion-on-curved-surfaces",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "An $800\\text{ kg}$ car drives at $v = 14\\text{ m/s}$ over a circular hill crest of radius $R = 40\\text{ m}$ ($g = 9.8\\text{ m/s}^2$). Find the normal reaction $N$ exerted by the road at the top.",
+		diagram: {
+			kind: "forces-curved-track",
+			title: "Car over a circular hill crest"
+		},
+		numericAnswer: 3920,
+		numericTolerance: 20,
+		unit: "N",
+		explanation: "$N = m(g - v^2 / R) = 800(9.8 - 196/40) = 800(9.8 - 4.9) = 3920\\text{ N}$."
+	},
+	{
+		id: "cf-q17",
+		chapterId: "common-forces",
+		topicId: "contact-forces-and-constraint-forces",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A block presses on a rough floor with normal force $N = 80\\text{ N}$ while experiencing kinetic friction $f_k = 60\\text{ N}$. What is the magnitude $R$ of the total surface contact force $\\vec{R} = \\vec{N} + \\vec{f}_k$?",
+		numericAnswer: 100,
+		numericTolerance: .5,
+		unit: "N",
+		explanation: "Because $\\vec{N} \\perp \\vec{f}_k$, $R = \\sqrt{80^2 + 60^2} = 100\\text{ N}$."
+	}
+];
+// src/content/subjects/classicalMechanics/workEnergy/topics.ts
+var WORK_ENERGY_TOPICS = [
+	{
+		id: "definition-of-work",
+		chapterId: "work-energy",
+		order: 1,
+		sectionNumber: "7.1",
+		title: "Definition of work",
+		shortDescription: "Define mechanical work $dW = \\vec{F}\\cdot d\\vec{r}$ as energy transferred by a force acting through a displacement.",
+		conceptIntro: "In everyday speech, holding a heavy suitcase feels like hard work. In physics, mechanical work measures strictly the energy transferred to or from an object by a force while its point of application undergoes displacement.",
+		physicalInterpretation: "Only the force component parallel to the instantaneous motion changes the object’s speed; a perpendicular force bends the trajectory without doing work.",
+		mathematicalFormulation: {
+			summary: "Differential work is the scalar dot product of force and infinitesimal displacement, measured in joules ($1\\text{ J} = 1\\text{ N}\\cdot\\text{m}$).",
+			equations: [{
+				label: "Differential Work",
+				latex: "dW = \\vec{F}\\cdot d\\vec{r} = F\\,ds\\cos\\theta",
+				context: "Scalar energy transfer over an infinitesimal displacement $d\\vec{r}$ at angle $\\theta$ to $\\vec{F}$."
+			}, {
+				label: "Units of Energy & Work",
+				latex: "1\\text{ J} = 1\\text{ N}\\cdot\\text{m} = 1\\text{ kg}\\cdot\\text{m}^2/\\text{s}^2",
+				context: "Work is a signed scalar quantity, positive when helping motion and negative when opposing it."
+			}]
+		},
+		visualExplanation: {
+			description: "Projecting force $\\vec{F}$ onto displacement $\\Delta\\vec{r}$ isolates the active component $F\\cos\\theta$ driving energy transfer.",
+			diagram: {
+				kind: "energy-definition-work",
+				caption: "Only the parallel projection F cos θ contributes to mechanical work W = F · Δr."
+			}
+		},
+		workedExample: {
+			title: "Pulling a Crate at an Angle",
+			problem: "A worker pulls a crate $6.0\\text{ m}$ horizontally using a $50\\text{ N}$ tension angled $37^\\circ$ above the floor. How much work does the tension do?",
+			given: [
+				"F = 50\\text{ N}",
+				"d = 6.0\\text{ m}",
+				"\\theta = 37^\\circ",
+				"\\cos 37^\\circ \\approx 0.80"
+			],
+			steps: [{
+				explanation: "Find the force component parallel to the horizontal displacement.",
+				math: "F_\\parallel = F\\cos 37^\\circ = 50(0.80) = 40\\text{ N}"
+			}, {
+				explanation: "Multiply by displacement $d$.",
+				math: "W = F_\\parallel d = 40 \\times 6.0 = 240\\text{ J}"
+			}],
+			answer: "$240\\text{ J}$."
+		},
+		simulationId: "energy-work-theorem",
+		checkYourUnderstanding: {
+			prompt: "When you carry a $15\\text{ kg}$ backpack horizontally at constant velocity across flat ground for $20\\text{ m}$, how much work does the upward normal force of your shoulders do?",
+			options: [
+				"3000 J",
+				"300 J",
+				"Zero joules",
+				"−3000 J"
+			],
+			correctIndex: 2,
+			explanation: "Upward support is perpendicular ($\\theta = 90^\\circ$) to horizontal displacement, so $\\cos 90^\\circ = 0$ and $W = 0$."
+		},
+		keywords: [
+			"7.1",
+			"definition of work",
+			"dot product",
+			"joule",
+			"energy transfer"
+		]
+	},
+	{
+		id: "work-done-by-constant-forces",
+		chapterId: "work-energy",
+		order: 2,
+		sectionNumber: "7.2",
+		title: "Work done by constant forces",
+		shortDescription: "Evaluate $W = \\vec{F}\\cdot\\Delta\\vec{r} = Fd\\cos\\theta$ when both force magnitude and direction remain fixed.",
+		conceptIntro: "When a force $\\vec{F}$ stays constant across a straight displacement $\\Delta\\vec{r}$, integration collapses into a single dot product between the force vector and the displacement vector.",
+		physicalInterpretation: "For $\\theta < 90^\\circ$, work is positive (adding energy); for $\\theta = 90^\\circ$, work is zero; for $\\theta > 90^\\circ$, work is negative (removing energy).",
+		mathematicalFormulation: {
+			summary: "Total work on a body pushed by multiple constant forces equals the sum of individual works, or equivalently the dot product of $\\vec{F}_{\\text{net}}$ with $\\Delta\\vec{r}$.",
+			equations: [{
+				label: "Constant-Force Dot Product",
+				latex: "W = \\vec{F}\\cdot\\Delta\\vec{r} = F_x\\Delta x + F_y\\Delta y + F_z\\Delta z = Fd\\cos\\theta",
+				context: "Algebraic component sum matches magnitude-angle projection."
+			}, {
+				label: "Net Work by Superposition",
+				latex: "W_{\\text{net}} = \\sum_i W_i = \\left(\\sum_i \\vec{F}_i\\right)\\cdot\\Delta\\vec{r} = \\vec{F}_{\\text{net}}\\cdot\\Delta\\vec{r}",
+				context: "Works cleanly whenever every force is uniform along the displacement."
+			}]
+		},
+		visualExplanation: {
+			description: "A sled pulled forward experiences positive work from the pull, zero work from normal support and gravity on flat ground, and negative work from kinetic friction.",
+			diagram: {
+				kind: "energy-constant-work",
+				caption: "Forces parallel to motion do positive work, perpendicular forces do zero work, and opposing friction does negative work."
+			}
+		},
+		workedExample: {
+			title: "Net Work with Pull and Friction",
+			problem: "A $40\\text{ N}$ horizontal pull drags a box $5.0\\text{ m}$ across a floor where constant kinetic friction is $12\\text{ N}$. Find the work done by each force and $W_{\\text{net}}$.",
+			given: [
+				"F_{\\text{pull}} = 40\\text{ N}",
+				"f_k = 12\\text{ N}",
+				"d = 5.0\\text{ m}"
+			],
+			steps: [{
+				explanation: "Compute positive work by the forward pull ($\\theta = 0^\\circ$).",
+				math: "W_{\\text{pull}} = 40(5.0)\\cos 0^\\circ = +200\\text{ J}"
+			}, {
+				explanation: "Compute negative work by opposing friction ($\\theta = 180^\\circ$), zero work by $N$ and $mg$, and sum.",
+				math: "W_f = 12(5.0)\\cos 180^\\circ = -60\\text{ J}, \\quad W_{\\text{net}} = 200 - 60 = +140\\text{ J}"
+			}],
+			answer: "$W_{\\text{pull}} = 200\\text{ J}$, $W_f = -60\\text{ J}$, $W_N = W_g = 0$, and $W_{\\text{net}} = +140\\text{ J}$."
+		},
+		simulationId: "energy-work-theorem",
+		checkYourUnderstanding: {
+			prompt: "A constant force $\\vec{F} = (4\\hat{i} - 3\\hat{j})\\text{ N}$ acts through displacement $\\Delta\\vec{r} = (5\\hat{i} + 2\\hat{j})\\text{ m}$. What work does it perform?",
+			options: [
+				"26 J",
+				"14 J",
+				"20 J",
+				"10 J"
+			],
+			correctIndex: 1,
+			explanation: "$W = F_x\\Delta x + F_y\\Delta y = (4)(5) + (-3)(2) = 20 - 6 = 14\\text{ J}$."
+		},
+		keywords: [
+			"7.2",
+			"constant force",
+			"dot product",
+			"net work",
+			"friction work"
+		]
+	},
+	{
+		id: "work-done-by-variable-forces",
+		chapterId: "work-energy",
+		order: 3,
+		sectionNumber: "7.3",
+		title: "Work done by variable forces",
+		shortDescription: "Integrate $W = \\int_{x_1}^{x_2} F_x(x)\\,dx$ as the signed area under a force–position graph.",
+		conceptIntro: "Most real forces—such as stretching a spring, compressing gas, or gravitational pull over astronomical distances—vary with position rather than staying constant.",
+		physicalInterpretation: "Breaking displacement into tiny strips $dx$ over which $F_x(x)$ is nearly uniform turns total work into the signed geometric area under the $F_x$-versus-$x$ curve.",
+		mathematicalFormulation: {
+			summary: "For 1D motion along the $x$-axis, integrating $F_x(x)$ yields exact work, including the classic spring formula $W_s = -\\frac{1}{2}k(x_2^2 - x_1^2)$.",
+			equations: [{
+				label: "1D Variable-Force Integral",
+				latex: "W = \\lim_{\\Delta x\\to 0}\\sum_i F_x(x_i)\\,\\Delta x = \\int_{x_1}^{x_2} F_x(x)\\,dx",
+				context: "Area above the $x$-axis adds positive work; area below contributes negative work."
+			}, {
+				label: "Hookean Spring Work",
+				latex: "W_s = \\int_{x_1}^{x_2} (-kx)\\,dx = -\\tfrac{1}{2}k\\!\\left(x_2^2 - x_1^2\\right)",
+				context: "Restoring spring force does negative work while stretched outward from $x = 0$."
+			}]
+		},
+		visualExplanation: {
+			description: "Each narrow vertical strip of width $dx$ and height $F(x)$ contributes differential work $dW = F(x)\\,dx$.",
+			diagram: {
+				kind: "energy-variable-work",
+				caption: "Total work equals the shaded area under the force-position curve F(x) from x₁ to x₂."
+			}
+		},
+		workedExample: {
+			title: "Work Stretching a Spring from x₁ to x₂",
+			problem: "An ideal spring ($k = 200\\text{ N/m}$) is stretched slowly from $x_1 = 0.10\\text{ m}$ to $x_2 = 0.30\\text{ m}$. Find the work done by the spring and by the external agent.",
+			given: [
+				"k = 200\\text{ N/m}",
+				"x_1 = 0.10\\text{ m}",
+				"x_2 = 0.30\\text{ m}"
+			],
+			steps: [{
+				explanation: "Integrate the spring restoring force $F_s = -kx$ from $x_1$ to $x_2$.",
+				math: "W_s = -\\tfrac{1}{2}(200)\\left(0.30^2 - 0.10^2\\right) = -100(0.09 - 0.01) = -8.0\\text{ J}"
+			}, {
+				explanation: "An external pull balancing the spring ($F_{\\text{ext}} = +kx$) does opposite positive work.",
+				math: "W_{\\text{ext}} = +\\tfrac{1}{2}k(x_2^2 - x_1^2) = +8.0\\text{ J}"
+			}],
+			answer: "$W_s = -8.0\\text{ J}$ and $W_{\\text{ext}} = +8.0\\text{ J}$."
+		},
+		simulationId: "energy-work-theorem",
+		checkYourUnderstanding: {
+			prompt: "A force $F(x) = 6x^2\\text{ N}$ pushes a particle along the $x$-axis from $x = 0$ to $x = 2\\text{ m}$. How much work does it do?",
+			options: [
+				"12 J",
+				"16 J",
+				"24 J",
+				"48 J"
+			],
+			correctIndex: 1,
+			explanation: "$W = \\int_0^2 6x^2\\,dx = [2x^3]_0^2 = 2(8) = 16\\text{ J}$."
+		},
+		keywords: [
+			"7.3",
+			"variable force",
+			"area under F-x",
+			"spring integral",
+			"Hooke"
+		]
+	},
+	{
+		id: "work-as-a-line-integral",
+		chapterId: "work-energy",
+		order: 4,
+		sectionNumber: "7.4",
+		title: "Work as a line integral",
+		shortDescription: "Compute work along curved 2D/3D paths via $W = \\int_C \\vec{F}(\\vec{r})\\cdot d\\vec{r}$.",
+		conceptIntro: "Particles rarely travel along a straight coordinate axis. Along any curved path $C$ in space, both the force vector $\\vec{F}(\\vec{r})$ and the path tangent direction $d\\vec{r}$ can continuously rotate.",
+		physicalInterpretation: "Parameterizing position by $\\vec{r}(t)$ turns the line integral into an ordinary time integral $\\int (\\vec{F}\\cdot\\vec{v})\\,dt$, accumulating tangential pushes along the exact route.",
+		mathematicalFormulation: {
+			summary: "The line integral sums dot products $\\vec{F}\\cdot d\\vec{r}$ over every tangent segment along curve $C$.",
+			equations: [{
+				label: "Cartesian Line Integral",
+				latex: "W = \\int_C \\vec{F}\\cdot d\\vec{r} = \\int_C \\left(F_x\\,dx + F_y\\,dy + F_z\\,dz\\right)",
+				context: "Evaluate by substituting $y(x)$ and $dy = y'(x)\\,dx$ or a parameter $t$."
+			}, {
+				label: "Parametric Form",
+				latex: "W = \\int_{t_1}^{t_2} \\vec{F}(\\vec{r}(t))\\cdot \\frac{d\\vec{r}}{dt}\\,dt",
+				context: "Reduces any multi-dimensional curve integral to a single 1D integral."
+			}]
+		},
+		visualExplanation: {
+			description: "At every point along curve $C$ from $A$ to $B$, work accumulates the projection of $\\vec{F}(\\vec{r})$ onto local path tangent $d\\vec{r}$.",
+			diagram: {
+				kind: "energy-line-integral",
+				caption: "Work along curve C integrates F(r) · dr at each tangent step from A to B."
+			}
+		},
+		workedExample: {
+			title: "Line Integral Along a Parabolic Path",
+			problem: "Evaluate the work done by $\\vec{F} = (y\\hat{i} + 2x\\hat{j})\\text{ N}$ from $(0,0)$ to $(2,4)\\text{ m}$ along the parabola $y = x^2$.",
+			given: [
+				"\\vec{F} = (y, 2x)",
+				"y = x^2",
+				"dy = 2x\\,dx",
+				"x \\in [0, 2]"
+			],
+			steps: [{
+				explanation: "Substitute $y = x^2$ and $dy = 2x\\,dx$ into $F_x\\,dx + F_y\\,dy$.",
+				math: "W = \\int_0^2 \\left(x^2\\,dx + 2x(2x\\,dx)\\right) = \\int_0^2 5x^2\\,dx"
+			}, {
+				explanation: "Integrate from $0$ to $2$.",
+				math: "W = \\left[\\frac{5}{3}x^3\\right]_0^2 = \\frac{40}{3} \\approx 13.3\\text{ J}"
+			}],
+			answer: "$40/3\\text{ J} \\approx 13.3\\text{ J}$."
+		},
+		simulationId: "energy-work-theorem",
+		checkYourUnderstanding: {
+			prompt: "For the nonconservative vortex force $\\vec{F} = (-y\\hat{i} + x\\hat{j})\\text{ N}$ around a counterclockwise circle of radius $R$ ($ds = R\\,d\\theta$), the work done in one full loop is:",
+			options: [
+				"0 J",
+				"$2\\pi R^2\\text{ J}$",
+				"$\\pi R^2\\text{ J}$",
+				"$-2\\pi R^2\\text{ J}$"
+			],
+			correctIndex: 1,
+			explanation: "$\\vec{F}$ has constant magnitude $R$ tangent to the counterclockwise circle everywhere, so $\\oint \\vec{F}\\cdot d\\vec{r} = R(2\\pi R) = 2\\pi R^2\\text{ J}$."
+		},
+		keywords: [
+			"7.4",
+			"line integral",
+			"path integral",
+			"F dot dr",
+			"curved trajectory"
+		]
+	},
+	{
+		id: "kinetic-energy",
+		chapterId: "work-energy",
+		order: 5,
+		sectionNumber: "7.5",
+		title: "Kinetic energy",
+		shortDescription: "Quantify energy of motion via $K = \\tfrac{1}{2}mv^2 = \\tfrac{p^2}{2m}$, strictly non-negative and quadratic in speed.",
+		conceptIntro: "A moving object carries the capacity to push, deform, or lift another object upon contact. Kinetic energy $K$ captures this translational energy of motion using only mass and speed squared.",
+		physicalInterpretation: "Because $v^2 = \\vec{v}\\cdot\\vec{v} \\ge 0$, kinetic energy is always zero or positive and depends on speed rather than direction—yet it doubles with mass and quadruples when speed doubles.",
+		mathematicalFormulation: {
+			summary: "Translational kinetic energy links mass, speed, and linear momentum magnitude $p = mv$.",
+			equations: [{
+				label: "Translational Kinetic Energy",
+				latex: "K = \\tfrac{1}{2}m|\\vec{v}|^2 = \\tfrac{1}{2}m(v_x^2 + v_y^2 + v_z^2)",
+				context: "Always $\\ge 0$; quadruples when speed doubles."
+			}, {
+				label: "Momentum Form",
+				latex: "K = \\frac{p^2}{2m}",
+				context: "Useful in collisions: for fixed momentum $p$, lighter objects carry higher kinetic energy."
+			}]
+		},
+		visualExplanation: {
+			description: "Plotting $K$ against speed $v$ reveals an upward-opening parabola: doubling $v$ multiplies stopping distance and kinetic energy by $4$.",
+			diagram: {
+				kind: "energy-kinetic",
+				caption: "Quadratic scaling K = ½mv²: doubling speed v quadruples kinetic energy K."
+			}
+		},
+		workedExample: {
+			title: "Comparing Momentum and Kinetic Energy",
+			problem: "A $2.0\\text{ kg}$ cart moves at $6.0\\text{ m/s}$. Find its kinetic energy, and find the new speed if its kinetic energy triples.",
+			given: [
+				"m = 2.0\\text{ kg}",
+				"v_1 = 6.0\\text{ m/s}",
+				"K_2 = 3K_1"
+			],
+			steps: [{
+				explanation: "Compute initial kinetic energy $K_1$.",
+				math: "K_1 = \\tfrac{1}{2}(2.0)(6.0)^2 = 36\\text{ J}"
+			}, {
+				explanation: "Solve $K_2 = 108\\text{ J} = \\tfrac{1}{2}mv_2^2$ for $v_2$.",
+				math: "v_2 = \\sqrt{\\frac{2(108)}{2.0}} = \\sqrt{108} = 6\\sqrt{3} \\approx 10.4\\text{ m/s}"
+			}],
+			answer: "$K_1 = 36\\text{ J}$ and $v_2 \\approx 10.4\\text{ m/s}$."
+		},
+		simulationId: "energy-work-theorem",
+		checkYourUnderstanding: {
+			prompt: "A $1\\text{ kg}$ ball and a $4\\text{ kg}$ block have the exact same momentum magnitude $p = 8\\text{ kg}\\cdot\\text{m/s}$. Which carries more kinetic energy?",
+			options: [
+				"The 4 kg block (4× more)",
+				"They have equal kinetic energy",
+				"The 1 kg ball (4× more)",
+				"Neither has kinetic energy"
+			],
+			correctIndex: 2,
+			explanation: "Since $K = p^2/(2m)$ at fixed $p$, kinetic energy varies inversely with $m$, giving the $1\\text{ kg}$ ball $32\\text{ J}$ vs. $8\\text{ J}$."
+		},
+		keywords: [
+			"7.5",
+			"kinetic energy",
+			"half mv squared",
+			"momentum energy",
+			"speed squared"
+		]
+	},
+	{
+		id: "work-energy-theorem",
+		chapterId: "work-energy",
+		order: 6,
+		sectionNumber: "7.6",
+		title: "Work-energy theorem",
+		shortDescription: "Prove $W_{\\text{net}} = \\Delta K = K_f - K_i$ directly from Newton’s Second Law and chain-rule integration.",
+		conceptIntro: "Instead of tracking acceleration step by step through time, the Work–Energy Theorem bridges forces directly to changes in speed across position.",
+		physicalInterpretation: "Positive net work boosts kinetic energy ($K_f > K_i$), negative net work drains it ($K_f < K_i$), and zero net work leaves speed unchanged.",
+		mathematicalFormulation: {
+			summary: "Substituting $\\vec{F}_{\\text{net}} = m\\,d\\vec{v}/dt$ into the line integral converts $d\\vec{r} = \\vec{v}\\,dt$ into an exact differential of $\\frac{1}{2}mv^2$.",
+			equations: [{
+				label: "Chain-Rule Derivation",
+				latex: "W_{\\text{net}} = \\int m\\frac{d\\vec{v}}{dt}\\cdot\\vec{v}\\,dt = \\int_{v_i}^{v_f} m\\vec{v}\\cdot d\\vec{v} = \\tfrac{1}{2}mv_f^2 - \\tfrac{1}{2}mv_i^2",
+				context: "Holds for constant or variable net forces along straight or curved 3D paths."
+			}, {
+				label: "Work–Energy Theorem",
+				latex: "W_{\\text{net}} = \\Delta K = K_f - K_i",
+				context: "Applies in any inertial frame using the net work of all real forces."
+			}]
+		},
+		visualExplanation: {
+			description: "Net mechanical work acts like an energy deposit or withdrawal changing initial kinetic bar $K_1$ directly into final kinetic bar $K_2$.",
+			diagram: {
+				kind: "energy-work-theorem",
+				caption: "Net work Wnet equals the change in kinetic energy ΔK = K₂ − K₁."
+			}
+		},
+		workedExample: {
+			title: "Braking Distance via Work–Energy",
+			problem: "A $1200\\text{ kg}$ car moving at $20\\text{ m/s}$ locks its brakes under constant kinetic friction $f_k = 6000\\text{ N}$. Find the stopping distance.",
+			given: [
+				"m = 1200\\text{ kg}",
+				"v_i = 20\\text{ m/s}",
+				"v_f = 0",
+				"f_k = 6000\\text{ N}"
+			],
+			steps: [{
+				explanation: "Set net work $-f_k d$ equal to $\\Delta K = 0 - \\tfrac{1}{2}mv_i^2$.",
+				math: "-6000\\,d = -\\tfrac{1}{2}(1200)(20)^2 = -240{,}000\\text{ J}"
+			}, {
+				explanation: "Solve for stopping distance $d$.",
+				math: "d = \\frac{240{,}000}{6000} = 40\\text{ m}"
+			}],
+			answer: "$40\\text{ m}$."
+		},
+		simulationId: "energy-work-theorem",
+		checkYourUnderstanding: {
+			prompt: "An object slides at $4.0\\text{ m/s}$ ($K_i = 16\\text{ J}$) onto a rough patch that does $-12\\text{ J}$ of net work on it. Its final kinetic energy and speed are:",
+			options: [
+				"28 J and 5.3 m/s",
+				"4 J and 2.0 m/s",
+				"4 J and 1.0 m/s",
+				"12 J and 3.5 m/s"
+			],
+			correctIndex: 1,
+			explanation: "$K_f = 16 - 12 = 4\\text{ J}$. Since $K = \\tfrac{1}{2}mv^2$ dropped by $1/4$, speed halves from $4.0$ to $2.0\\text{ m/s}$."
+		},
+		keywords: [
+			"7.6",
+			"work-energy theorem",
+			"delta K",
+			"stopping distance",
+			"net work"
+		]
+	},
+	{
+		id: "conservative-and-nonconservative-forces",
+		chapterId: "work-energy",
+		order: 7,
+		sectionNumber: "7.7",
+		title: "Conservative and nonconservative forces",
+		shortDescription: "Distinguish path-independent conservative forces ($\\oint \\vec{F}\\cdot d\\vec{r} = 0$) from path-dependent dissipative forces.",
+		conceptIntro: "If you hike from a valley floor to a mountain summit, gravity subtracts the exact same mechanical work whether you take a steep scramble or gentle switchbacks. Kinetic friction, however, removes more energy on the longer trail.",
+		physicalInterpretation: "Conservative forces store reversible energy that can be recovered completely on any return trip; nonconservative forces convert ordered mechanical work into thermal energy or irreversible input/loss.",
+		mathematicalFormulation: {
+			summary: "Four equivalent conditions identify a conservative force, including zero closed-loop work and vanishing curl in simply connected regions.",
+			equations: [{
+				label: "Path Independence & Closed Loop",
+				latex: "W_{A\\to B}^{\\text{path }1} = W_{A\\to B}^{\\text{path }2} \\iff \\oint \\vec{F}\\cdot d\\vec{r} = 0",
+				context: "Round-trip work by gravity or an ideal spring is identically zero."
+			}, {
+				label: "Curl Test (Differential Criterion)",
+				latex: "\\nabla \\times \\vec{F} = \\vec{0} \\quad\\Big(\\text{in 2D: } \\frac{\\partial F_y}{\\partial x} = \\frac{\\partial F_x}{\\partial y}\\Big)",
+				context: "Checks whether $\\vec{F}$ derives from a scalar potential $-\\nabla U$."
+			}]
+		},
+		visualExplanation: {
+			description: "Between the same endpoints, conservative paths yield identical work, whereas longer rough paths produce strictly more negative friction work.",
+			diagram: {
+				kind: "energy-conservative-paths",
+				caption: "Conservative work depends only on endpoints; friction work depends on total path length."
+			}
+		},
+		workedExample: {
+			title: "Checking Two Paths Against Friction and Gravity",
+			problem: "A $2.0\\text{ kg}$ block moves $3.0\\text{ m}$ east and $4.0\\text{ m}$ north across a rough flat table ($f_k = 5.0\\text{ N}$). Compare work by gravity ($g = 9.8\\text{ m/s}^2$) and friction along the straight diagonal versus the two-leg axis route.",
+			given: [
+				"\\Delta x = 3.0\\text{ m}",
+				"\\Delta y = 4.0\\text{ m}",
+				"f_k = 5.0\\text{ N}"
+			],
+			steps: [{
+				explanation: "Gravity is perpendicular to the horizontal table along every path, so $W_g = 0$ on both routes.",
+				math: "W_{g,\\text{diag}} = W_{g,\\text{legs}} = 0\\text{ J}"
+			}, {
+				explanation: "Diagonal length is $\\sqrt{3^2+4^2} = 5.0\\text{ m}$, while two-leg distance is $3+4 = 7.0\\text{ m}$.",
+				math: "W_{f,\\text{diag}} = -5(5) = -25\\text{ J}, \\quad W_{f,\\text{legs}} = -5(7) = -35\\text{ J}"
+			}],
+			answer: "Conservative $W_g = 0$ on both paths; nonconservative $W_f = -25\\text{ J}$ (diagonal) vs. $-35\\text{ J}$ (two-leg)."
+		},
+		simulationId: "energy-work-theorem",
+		checkYourUnderstanding: {
+			prompt: "Which force field below is conservative?",
+			options: [
+				"Kinetic friction $\\vec{f}_k = -\\mu_k N\\hat{v}$",
+				"Vortex field $\\vec{F} = -y\\hat{i} + x\\hat{j}$",
+				"Central inverse-square gravity $\\vec{F} = -\\frac{GMm}{r^2}\\hat{r}$",
+				"Fluid drag $\\vec{F}_d = -b\\vec{v}$"
+			],
+			correctIndex: 2,
+			explanation: "Central forces depending only on radial distance $r$ satisfy $\\nabla\\times\\vec{F} = \\vec{0}$ and store reversible potential energy."
+		},
+		keywords: [
+			"7.7",
+			"conservative force",
+			"nonconservative",
+			"path independence",
+			"curl zero"
+		]
+	},
+	{
+		id: "potential-energy",
+		chapterId: "work-energy",
+		order: 8,
+		sectionNumber: "7.8",
+		title: "Potential energy",
+		shortDescription: "Associate configuration-dependent potential energy $U(\\vec{r})$ with conservative forces via $\\Delta U = -W_c$ and $\\vec{F} = -\\nabla U$.",
+		conceptIntro: "Whenever a force is conservative, its work between any two positions depends only on the starting and ending coordinates. That path independence lets us assign a stored-energy number $U(\\vec{r})$ to each configuration.",
+		physicalInterpretation: "Potential energy belongs to the interacting system (such as Earth + ball, or mass + spring). A conservative force always pushes the system downhill toward lower $U$, doing positive work as $U$ decreases.",
+		mathematicalFormulation: {
+			summary: "Change in potential energy is the negative of conservative work, and the force is the negative spatial derivative (gradient) of $U$.",
+			equations: [{
+				label: "Potential Energy Definition",
+				latex: "\\Delta U = U_B - U_A = -\\int_A^B \\vec{F}_c\\cdot d\\vec{r} = -W_c",
+				context: "Only differences $\\Delta U$ are physically measurable; the reference zero $U(\\vec{r}_0) = 0$ is arbitrary."
+			}, {
+				label: "Force from Potential Gradient",
+				latex: "F_x = -\\frac{dU}{dx}, \\qquad \\vec{F}_c = -\\nabla U = -\\left(\\frac{\\partial U}{\\partial x}\\hat{i} + \\frac{\\partial U}{\\partial y}\\hat{j} + \\frac{\\partial U}{\\partial z}\\hat{k}\\right)",
+				context: "Steeper upward slopes in $U(x)$ correspond to stronger restoring forces in $-x$."
+			}]
+		},
+		visualExplanation: {
+			description: "At any coordinate $x$, the tangent slope $+dU/dx$ sets the magnitude of the conservative force while the minus sign points $F$ downhill.",
+			diagram: {
+				kind: "energy-potential-general",
+				caption: "Force F = −dU/dx always points toward decreasing potential energy U(x)."
+			}
+		},
+		workedExample: {
+			title: "Recovering Force from a Cubic Potential",
+			problem: "A particle moves along the $x$-axis in a potential $U(x) = (2.0\\text{ J/m}^3)x^3 - (6.0\\text{ J/m})x$. Find the force $F_x(x)$ and evaluate it at $x = 2.0\\text{ m}$.",
+			given: ["U(x) = 2x^3 - 6x", "x = 2.0\\text{ m}"],
+			steps: [{
+				explanation: "Differentiate $U(x)$ and apply the minus sign.",
+				math: "F_x(x) = -\\frac{dU}{dx} = -(6x^2 - 6) = 6 - 6x^2"
+			}, {
+				explanation: "Evaluate at $x = 2.0\\text{ m}$.",
+				math: "F_x(2.0) = 6 - 6(2.0)^2 = -18\\text{ N}"
+			}],
+			answer: "$F_x(x) = (6 - 6x^2)\\text{ N}$, giving $-18\\text{ N}$ at $x = 2.0\\text{ m}$."
+		},
+		simulationId: "energy-potential-wells",
+		checkYourUnderstanding: {
+			prompt: "If a conservative force does $+45\\text{ J}$ of work on a system as it moves from state $A$ to state $B$, what is $\\Delta U = U_B - U_A$?",
+			options: [
+				"+45 J",
+				"−45 J",
+				"0 J",
+				"+90 J"
+			],
+			correctIndex: 1,
+			explanation: "By definition $\\Delta U = -W_c = -(+45\\text{ J}) = -45\\text{ J}$: stored potential energy drops to fuel kinetic energy."
+		},
+		keywords: [
+			"7.8",
+			"potential energy",
+			"negative gradient",
+			"dU dx",
+			"reference level"
+		]
+	},
+	{
+		id: "gravitational-potential-energy",
+		chapterId: "work-energy",
+		order: 9,
+		sectionNumber: "7.9",
+		title: "Gravitational potential energy",
+		shortDescription: "Model both near-surface uniform weight energy $U_g = mgy$ and universal astronomical potential $U_G(r) = -GMm/r$.",
+		conceptIntro: "Lifting an object against gravity stores energy in the Earth–object gravitational field. Near Earth’s surface where $g$ is constant, this rises linearly with altitude $y$; across planetary distances, it follows an inverse-$r$ well.",
+		physicalInterpretation: "Setting $y = 0$ anywhere shifts $U_g = mgy$ by a constant without changing $\\Delta U_g = mg\\Delta y$ or motion. At cosmic scales, placing $U_G(\\infty) = 0$ makes bound orbits have negative $U_G(r)$.",
+		mathematicalFormulation: {
+			summary: "Both gravitational formulas share the exact identity $\\Delta U_g = -W_g$.",
+			equations: [{
+				label: "Near-Surface Gravitational Potential Energy",
+				latex: "U_g(y) = mgy, \\qquad \\Delta U_g = mg(y_f - y_i)",
+				context: "Valid when elevation change is small compared with planetary radius $R_E$."
+			}, {
+				label: "Universal Gravitational Potential Energy",
+				latex: "U_G(r) = -\\frac{GMm}{r} \\quad (U_G(\\infty) = 0)",
+				context: "Yields radial inward force $F_r = -dU_G/dr = -GMm/r^2$ and escape speed $v_{\\text{esc}} = \\sqrt{2GM/R}$."
+			}]
+		},
+		visualExplanation: {
+			description: "Only vertical height change $y$ matters for $U_g = mgy$; moving sideways at constant altitude adds zero gravitational potential energy.",
+			diagram: {
+				kind: "energy-gravitational-pe",
+				caption: "Near-Earth gravitational potential energy Ug = mgy relative to a chosen y = 0 datum."
+			}
+		},
+		workedExample: {
+			title: "Height Change on a Roller Coaster Track",
+			problem: "A $400\\text{ kg}$ coaster car drops from a $28\\text{ m}$ peak into a $6.0\\text{ m}$ dip ($g = 9.8\\text{ m/s}^2$). Compute $\\Delta U_g$ and the work done by gravity.",
+			given: [
+				"m = 400\\text{ kg}",
+				"y_i = 28\\text{ m}",
+				"y_f = 6.0\\text{ m}",
+				"g = 9.8\\text{ m/s}^2"
+			],
+			steps: [{
+				explanation: "Find $\\Delta U_g = mg(y_f - y_i)$.",
+				math: "\\Delta U_g = 400(9.8)(6.0 - 28) = -86{,}240\\text{ J}"
+			}, {
+				explanation: "Use $W_g = -\\Delta U_g$.",
+				math: "W_g = +86{,}240\\text{ J} \\approx +86.2\\text{ kJ}"
+			}],
+			answer: "$\\Delta U_g = -86.2\\text{ kJ}$ and $W_g = +86.2\\text{ kJ}$."
+		},
+		simulationId: "energy-conservation-dissipation",
+		checkYourUnderstanding: {
+			prompt: "Three identical balls are launched with the same speed from cliff height $h$: straight up, horizontally, and at $45^\\circ$ down. Neglecting drag, which ball hits the valley floor below with the greatest speed?",
+			options: [
+				"The ball thrown straight down",
+				"The ball thrown straight up",
+				"All three hit with the exact same speed",
+				"The ball thrown horizontally"
+			],
+			correctIndex: 2,
+			explanation: "All three start with identical $K_i + mgh$ and lose identical $mgh$ to reach $y = 0$, yielding the same $K_f$ and impact speed."
+		},
+		keywords: [
+			"7.9",
+			"gravitational potential energy",
+			"mgy",
+			"escape velocity",
+			"universal potential"
+		]
+	},
+	{
+		id: "elastic-potential-energy",
+		chapterId: "work-energy",
+		order: 10,
+		sectionNumber: "7.10",
+		title: "Elastic potential energy",
+		shortDescription: "Store reversible deformation energy in a Hookean spring via $U_s = \\tfrac{1}{2}kx^2$.",
+		conceptIntro: "Compressing or stretching an elastic spring stores energy regardless of which direction you deform it. Releasing the block converts that elastic deformation cleanly back into kinetic energy.",
+		physicalInterpretation: "Because $U_s = \\frac{1}{2}kx^2$ depends on $x^2$, both $+x$ extension and $-x$ compression store positive elastic energy symmetric about equilibrium $x = 0$.",
+		mathematicalFormulation: {
+			summary: "Integrating $-(-kx)$ from equilibrium $x = 0$ yields a quadratic parabolic well whose stiffness scales with $k$.",
+			equations: [{
+				label: "Elastic Potential Energy",
+				latex: "U_s(x) = \\tfrac{1}{2}kx^2, \\qquad \\Delta U_s = \\tfrac{1}{2}kx_f^2 - \\tfrac{1}{2}kx_i^2",
+				context: "Always $\\ge 0$ when $x$ is measured from the unstretched length."
+			}, {
+				label: "Restoring Derivative",
+				latex: "F_s = -\\frac{dU_s}{dx} = -kx",
+				context: "Recovers Hooke’s law pointing toward equilibrium $x = 0$."
+			}]
+		},
+		visualExplanation: {
+			description: "A horizontal spring–mass oscillator exchanges kinetic energy at $x = 0$ with parabolic elastic potential energy $U_s = \\frac{1}{2}kx^2$ at the turnarounds $\\pm x_{\\max}$.",
+			diagram: {
+				kind: "energy-elastic-pe",
+				caption: "Parabolic spring potential Us = ½kx² is symmetric for tension (+x) and compression (−x)."
+			}
+		},
+		workedExample: {
+			title: "Launching a Mass from a Compressed Spring",
+			problem: "A $0.50\\text{ kg}$ glider is pressed $0.20\\text{ m}$ against a horizontal spring ($k = 400\\text{ N/m}$) on a frictionless air track and released. Find the launch speed.",
+			given: [
+				"m = 0.50\\text{ kg}",
+				"k = 400\\text{ N/m}",
+				"x_i = -0.20\\text{ m}",
+				"x_f = 0"
+			],
+			steps: [{
+				explanation: "Compute stored elastic energy before release.",
+				math: "U_{s,i} = \\tfrac{1}{2}(400)(-0.20)^2 = 8.0\\text{ J}"
+			}, {
+				explanation: "Equate $U_{s,i}$ to final kinetic energy $\\tfrac{1}{2}mv_f^2$.",
+				math: "v_f = \\sqrt{\\frac{2(8.0)}{0.50}} = \\sqrt{32} \\approx 5.66\\text{ m/s}"
+			}],
+			answer: "$5.66\\text{ m/s}$."
+		},
+		simulationId: "energy-conservation-dissipation",
+		checkYourUnderstanding: {
+			prompt: "If a spring is compressed by twice the distance ($2x$ instead of $x$), how does the stored elastic potential energy change?",
+			options: [
+				"Doubles",
+				"Triples",
+				"Quadruples",
+				"Increases by $\\sqrt{2}$"
+			],
+			correctIndex: 2,
+			explanation: "Since $U_s = \\tfrac{1}{2}kx^2$, doubling $x$ multiplies $U_s$ by $2^2 = 4$."
+		},
+		keywords: [
+			"7.10",
+			"elastic potential energy",
+			"spring energy",
+			"Hooke law",
+			"compression"
+		]
+	},
+	{
+		id: "potential-energy-diagrams",
+		chapterId: "work-energy",
+		order: 11,
+		sectionNumber: "7.11",
+		title: "Potential-energy diagrams",
+		shortDescription: "Read kinetic energy $K = E - U(x)$, turning points, and classically forbidden zones directly from a plot of $U(x)$ and total energy $E$.",
+		conceptIntro: "Even without solving differential equations for $x(t)$, plotting potential energy $U(x)$ alongside a horizontal constant-energy line $E$ reveals almost everything about a particle’s motion at a glance.",
+		physicalInterpretation: "Wherever $E > U(x)$, the vertical gap $E - U(x)$ equals kinetic energy $K(x) > 0$. Where $E = U(x)$, the particle stops momentarily and reverses at a turning point; regions with $E < U(x)$ are classically forbidden.",
+		mathematicalFormulation: {
+			summary: "Conservation of mechanical energy constrains speed at every position $x$ to $\\sqrt{2(E - U(x))/m}$.",
+			equations: [{
+				label: "Energy Partition on $U(x)$ Plot",
+				latex: "E = K(x) + U(x) \\implies K(x) = E - U(x) \\ge 0",
+				context: "Classically allowed regions require $U(x) \\le E$."
+			}, {
+				label: "Turning Points & Speed",
+				latex: "U(x_{\\text{turn}}) = E, \\qquad v(x) = \\pm\\sqrt{\\frac{2\\left(E - U(x)\\right)}{m}}",
+				context: "Particle reaches peak speed at the deepest minimum of $U(x)$."
+			}]
+		},
+		visualExplanation: {
+			description: "A horizontal total-energy line $E$ intersects $U(x)$ at turning points $x_{\\min}$ and $x_{\\max}$, separating allowed oscillation inside from shaded forbidden flanks.",
+			diagram: {
+				kind: "energy-pe-diagram",
+				caption: "Total energy line E sets kinetic energy K = E − U, turning points where U = E, and forbidden regions."
+			}
+		},
+		workedExample: {
+			title: "Finding Turning Points in a Quartic Double Well",
+			problem: "A particle moves in $U(x) = x^4 - 4x^2\\text{ J}$ with total mechanical energy $E = -3.0\\text{ J}$. Find the allowed intervals for $x$.",
+			given: ["U(x) = x^4 - 4x^2", "E = -3.0\\text{ J}"],
+			steps: [{
+				explanation: "Set $U(x) = E$ to find turning points.",
+				math: "x^4 - 4x^2 + 3 = (x^2 - 1)(x^2 - 3) = 0"
+			}, {
+				explanation: "Check where $U(x) \\le -3$: between $|x| = 1$ and $|x| = \\sqrt{3}$, the central barrier at $x=0$ ($U=0$) is forbidden.",
+				math: "x \\in [-\\sqrt{3}, -1] \\;\\text{or}\\; [1, \\sqrt{3}]"
+			}],
+			answer: "Trapped inside either well: $[-1.73\\text{ m}, -1.0\\text{ m}]$ or $[1.0\\text{ m}, 1.73\\text{ m}]$."
+		},
+		simulationId: "energy-potential-wells",
+		checkYourUnderstanding: {
+			prompt: "On a potential-energy diagram, at which coordinate does a bound particle achieve its maximum speed?",
+			options: [
+				"At the turning point where $U(x) = E$",
+				"At the local maximum of $U(x)$ inside the allowed zone",
+				"At the deepest minimum of $U(x)$ inside the allowed zone",
+				"Where $dU/dx$ is largest"
+			],
+			correctIndex: 2,
+			explanation: "Because $K = E - U(x)$, kinetic energy and speed peak wherever $U(x)$ is lowest."
+		},
+		keywords: [
+			"7.11",
+			"potential energy diagram",
+			"turning point",
+			"forbidden region",
+			"energy line"
+		]
+	},
+	{
+		id: "equilibrium-and-stability",
+		chapterId: "work-energy",
+		order: 12,
+		sectionNumber: "7.12",
+		title: "Equilibrium and stability",
+		shortDescription: "Locate equilibria where $dU/dx = 0$ and classify stable valleys ($U'' > 0$), unstable peaks ($U'' < 0$), and neutral plateaus ($U'' = 0$).",
+		conceptIntro: "A marble resting at the bottom of a bowl, balanced atop an inverted dome, or sitting on a flat table experiences zero net force at all three spots—yet only one resists a slight nudge.",
+		physicalInterpretation: "At a local minimum ($U'' > 0$), any small displacement creates a restoring force pulling back toward equilibrium; at a peak ($U'' < 0$), a tiny nudge sends the particle accelerating away.",
+		mathematicalFormulation: {
+			summary: "Expanding $U(x)$ around $x_0$ in a Taylor series exposes an effective spring constant $k_{\\text{eff}} = U''(x_0)$ for small oscillations.",
+			equations: [{
+				label: "Equilibrium Condition",
+				latex: "F_x(x_0) = -\\left.\\frac{dU}{dx}\\right|_{x_0} = 0",
+				context: "Horizontal tangent marks every equilibrium point."
+			}, {
+				label: "Second-Derivative Stability Test",
+				latex: "\\frac{d^2U}{dx^2} > 0 \\text{ (stable)}, \\quad \\frac{d^2U}{dx^2} < 0 \\text{ (unstable)}, \\quad \\frac{d^2U}{dx^2} = 0 \\text{ (neutral / higher-order)}",
+				context: "Near a stable minimum, small oscillation frequency is $\\omega = \\sqrt{U''(x_0)/m}$."
+			}]
+		},
+		visualExplanation: {
+			description: "Curvature of $U(x)$ determines physical stability: concave-up valleys trap the particle, concave-down hills repel it, and flat plateaus offer neutral equilibrium.",
+			diagram: {
+				kind: "energy-equilibrium-stability",
+				caption: "Stable (U″ > 0), unstable (U″ < 0), and neutral (U″ = 0) equilibrium points on U(x)."
+			}
+		},
+		workedExample: {
+			title: "Classifying Equilibria of a Double-Well Potential",
+			problem: "Locate and classify all equilibria of $U(x) = x^4 - 8x^2\\text{ J}$.",
+			given: ["U(x) = x^4 - 8x^2"],
+			steps: [{
+				explanation: "Set $-dU/dx = 0$ to solve for equilibria.",
+				math: "\\frac{dU}{dx} = 4x^3 - 16x = 4x(x^2 - 4) = 0 \\implies x = 0, \\pm 2\\text{ m}"
+			}, {
+				explanation: "Test the sign of $U''(x) = 12x^2 - 16$ at each point.",
+				math: "U''(0) = -16 < 0 \\;(\\text{unstable}), \\quad U''(\\pm 2) = 32 > 0 \\;(\\text{stable})"
+			}],
+			answer: "$x = 0$ is unstable; $x = \\pm 2\\text{ m}$ are stable minima with $U_{\\min} = -16\\text{ J}$."
+		},
+		simulationId: "energy-potential-wells",
+		checkYourUnderstanding: {
+			prompt: "For small displacements around a stable equilibrium minimum where $d^2U/dx^2 = k_{\\text{eff}} > 0$, what is the leading restoring force?",
+			options: [
+				"$F \\approx +k_{\\text{eff}}(x - x_0)$",
+				"$F \\approx -k_{\\text{eff}}(x - x_0)$",
+				"$F \\approx 0$ everywhere nearby",
+				"$F \\approx -k_{\\text{eff}}^2$"
+			],
+			correctIndex: 1,
+			explanation: "Since $U(x) \\approx U(x_0) + \\tfrac{1}{2}U''(x_0)(x - x_0)^2$, taking $-dU/dx$ yields Hookean restoring force $-k_{\\text{eff}}(x - x_0)$."
+		},
+		keywords: [
+			"7.12",
+			"equilibrium",
+			"stability",
+			"second derivative",
+			"small oscillations"
+		]
+	},
+	{
+		id: "conservation-of-mechanical-energy",
+		chapterId: "work-energy",
+		order: 13,
+		sectionNumber: "7.13",
+		title: "Conservation of mechanical energy",
+		shortDescription: "Apply $E_{\\text{mech}} = K + U = \\text{constant}$ whenever only conservative forces perform work.",
+		conceptIntro: "When friction, drag, and external pushes do zero work, energy sloshes back and forth between kinetic and potential accounts without losing a single joule.",
+		physicalInterpretation: "Constraint forces such as a smooth track’s normal force or an inextensible pendulum’s tension remain perpendicular to instantaneous motion, doing zero work so $E_{\\text{mech}}$ stays strictly conserved along arbitrary curved tracks.",
+		mathematicalFormulation: {
+			summary: "Total mechanical energy $K + U$ at any initial state equals $K + U$ at any later state.",
+			equations: [{
+				label: "Conservation of Mechanical Energy",
+				latex: "K_i + U_i = K_f + U_f \\iff \\Delta K + \\Delta U = 0",
+				context: "Requires $W_{nc} = 0$ across the interval."
+			}, {
+				label: "Gravity + Spring Combined Form",
+				latex: "\\tfrac{1}{2}mv_i^2 + mgy_i + \\tfrac{1}{2}kx_i^2 = \\tfrac{1}{2}mv_f^2 + mgy_f + \\tfrac{1}{2}kx_f^2",
+				context: "Includes both gravitational and elastic potential stores simultaneously."
+			}]
+		},
+		visualExplanation: {
+			description: "As a smooth coaster car descends from crest to valley, potential bar $U_g$ drains directly into kinetic bar $K$ while total column $E = K + U$ keeps constant height.",
+			diagram: {
+				kind: "energy-conservation-mech",
+				caption: "Total bar height E = K + U remains constant as gravitational energy converts into kinetic energy."
+			}
+		},
+		workedExample: {
+			title: "Pendulum Speed at Lowest Point",
+			problem: "A $2.0\\text{ kg}$ pendulum bob is released from rest at height $0.80\\text{ m}$ above its lowest swing point ($g = 9.8\\text{ m/s}^2$). Find its speed at the bottom.",
+			given: [
+				"m = 2.0\\text{ kg}",
+				"y_i = 0.80\\text{ m}",
+				"y_f = 0",
+				"v_i = 0"
+			],
+			steps: [{
+				explanation: "Tension does zero work because it stays perpendicular to the arc; equate $U_{g,i} = K_f$.",
+				math: "mgy_i = \\tfrac{1}{2}mv_f^2 \\implies v_f = \\sqrt{2gy_i}"
+			}, {
+				explanation: "Evaluate numerically.",
+				math: "v_f = \\sqrt{2(9.8)(0.80)} = \\sqrt{15.68} \\approx 3.96\\text{ m/s}"
+			}],
+			answer: "$3.96\\text{ m/s}$ (independent of mass $m$ or string length)."
+		},
+		simulationId: "energy-conservation-dissipation",
+		checkYourUnderstanding: {
+			prompt: "A smooth curved slide drops $5.0\\text{ m}$ vertically without friction ($g = 9.8\\text{ m/s}^2$). Starting from rest, what is the exit speed at the bottom?",
+			options: [
+				"7.0 m/s",
+				"9.9 m/s",
+				"14.0 m/s",
+				"98 m/s"
+			],
+			correctIndex: 1,
+			explanation: "$v = \\sqrt{2gh} = \\sqrt{2(9.8)(5.0)} = \\sqrt{98} \\approx 9.9\\text{ m/s}$, regardless of the curve shape."
+		},
+		keywords: [
+			"7.13",
+			"conservation of mechanical energy",
+			"K plus U",
+			"pendulum",
+			"frictionless"
+		]
+	},
+	{
+		id: "dissipative-forces",
+		chapterId: "work-energy",
+		order: 14,
+		sectionNumber: "7.14",
+		title: "Dissipative forces",
+		shortDescription: "Account for kinetic friction and fluid drag via $W_{nc} = \\Delta E_{\\text{mech}} = -\\Delta E_{\\text{thermal}}$.",
+		conceptIntro: "Real slides warm up and moving cars lose mechanical energy to air turbulence. Nonconservative dissipative forces always oppose relative velocity, draining mechanical energy $K + U$ into internal thermal energy.",
+		physicalInterpretation: "Energy is never destroyed—dissipative work $-f_k d$ transfers macroscopic mechanical energy into microscopic molecular vibrations $E_{\\text{th}} = +f_k d$.",
+		mathematicalFormulation: {
+			summary: "Generalized work–energy conservation tracks both nonconservative work and internal thermal heating.",
+			equations: [{
+				label: "Generalized Mechanical Energy Balance",
+				latex: "K_i + U_i + W_{\\text{other}} = K_f + U_f + \\Delta E_{\\text{th}}",
+				context: "With kinetic friction over distance $d$, $\\Delta E_{\\text{th}} = f_k d = \\mu_k N d$."
+			}, {
+				label: "Change in Mechanical Energy",
+				latex: "\\Delta E_{\\text{mech}} = \\Delta K + \\Delta U = W_{nc} = -f_k d \\le 0",
+				context: "Only applied external forces ($W_{\\text{other}} > 0$) can raise total mechanical energy."
+			}]
+		},
+		visualExplanation: {
+			description: "As a block slides distance $\\Delta x$ under opposing kinetic friction $f_k$, mechanical energy drops by $f_k d$ while thermal energy rises by the exact same amount.",
+			diagram: {
+				kind: "energy-dissipative-forces",
+				caption: "Dissipative friction converts mechanical energy into internal thermal energy Eth = fk d."
+			}
+		},
+		workedExample: {
+			title: "Rough Slide with Friction Loss",
+			problem: "A $4.0\\text{ kg}$ crate slides down a $5.0\\text{ m}$-long ramp inclined at $37^\\circ$ from rest ($g = 9.8\\text{ m/s}^2$, $\\mu_k = 0.25$). Find the thermal energy generated and the crate’s speed at the bottom.",
+			given: [
+				"m = 4.0\\text{ kg}",
+				"d = 5.0\\text{ m}",
+				"\\theta = 37^\\circ",
+				"\\mu_k = 0.25"
+			],
+			steps: [{
+				explanation: "Compute vertical drop $h = 5.0\\sin 37^\\circ = 3.0\\text{ m}$ and friction loss $E_{\\text{th}} = \\mu_k(mg\\cos 37^\\circ)d$.",
+				math: "U_{g,i} = 4.0(9.8)(3.0) = 117.6\\text{ J}, \\quad \\Delta E_{\\text{th}} = 0.25(4.0)(9.8)(0.80)(5.0) = 39.2\\text{ J}"
+			}, {
+				explanation: "Remaining energy becomes $K_f = 117.6 - 39.2 = 78.4\\text{ J}$; solve for $v_f$.",
+				math: "v_f = \\sqrt{\\frac{2(78.4)}{4.0}} = \\sqrt{39.2} \\approx 6.26\\text{ m/s}"
+			}],
+			answer: "$\\Delta E_{\\text{th}} = 39.2\\text{ J}$ and $v_f \\approx 6.26\\text{ m/s}$."
+		},
+		simulationId: "energy-conservation-dissipation",
+		checkYourUnderstanding: {
+			prompt: "A sled starts at the top of a snowy hill with $500\\text{ J}$ of potential energy and reaches the bottom with $410\\text{ J}$ of kinetic energy. How much work did snow friction do on the sled?",
+			options: [
+				"+90 J",
+				"−90 J",
+				"−410 J",
+				"−500 J"
+			],
+			correctIndex: 1,
+			explanation: "$W_f = E_f - E_i = 410 - 500 = -90\\text{ J}$ (creating $+90\\text{ J}$ of thermal energy)."
+		},
+		keywords: [
+			"7.14",
+			"dissipative forces",
+			"thermal energy",
+			"friction loss",
+			"nonconservative work"
+		]
+	},
+	{
+		id: "power-and-efficiency",
+		chapterId: "work-energy",
+		order: 15,
+		sectionNumber: "7.15",
+		title: "Power and efficiency",
+		shortDescription: "Measure energy transfer rate $P = dW/dt = \\vec{F}\\cdot\\vec{v}$ in watts and usable fraction $\\eta = P_{\\text{out}}/P_{\\text{in}}$.",
+		conceptIntro: "Two cranes lifting the same beam do the same work, yet a stronger crane finishes in half the time. Power captures how fast energy is delivered, while efficiency tracks what fraction becomes useful mechanical output rather than waste heat.",
+		physicalInterpretation: "At steady speed against drag or up a grade, required power scales directly with force times velocity: $P = Fv\\cos\\theta$. Real motors demand $P_{\\text{in}} = P_{\\text{out}}/\\eta$ electrical or fuel power.",
+		mathematicalFormulation: {
+			summary: "Instantaneous mechanical power is the dot product of force and velocity, measured in watts ($1\\text{ W} = 1\\text{ J/s}$).",
+			equations: [{
+				label: "Average & Instantaneous Power",
+				latex: "P_{\\text{avg}} = \\frac{\\Delta W}{\\Delta t}, \\qquad P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v} = Fv\\cos\\theta",
+				context: "One horsepower equals $746\\text{ W}$; one kilowatt-hour equals $3.6\\text{ MJ}$."
+			}, {
+				label: "Mechanical Efficiency",
+				latex: "\\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} = \\frac{W_{\\text{out}}}{W_{\\text{in}}} \\le 1, \\qquad P_{\\text{loss}} = P_{\\text{in}} - P_{\\text{out}}",
+				context: "Waste heat accounts for the missing $(1 - \\eta)P_{\\text{in}}$."
+			}]
+		},
+		visualExplanation: {
+			description: "An engine converts input power $P_{\\text{in}}$ into useful mechanical drive $\\vec{F}\\cdot\\vec{v}$ plus thermal waste loss $P_{\\text{loss}}$.",
+			diagram: {
+				kind: "energy-power-efficiency",
+				caption: "Efficiency η = Pout / Pin splits input power into useful work rate F · v and waste heat."
+			}
+		},
+		workedExample: {
+			title: "Elevator Motor Power & Electrical Input",
+			problem: "An $800\\text{ kg}$ elevator rises at constant speed $2.5\\text{ m/s}$ ($g = 9.8\\text{ m/s}^2$). If its motor is $80\\%$ efficient, find mechanical output power and electrical input power.",
+			given: [
+				"m = 800\\text{ kg}",
+				"v = 2.5\\text{ m/s}",
+				"\\eta = 0.80"
+			],
+			steps: [{
+				explanation: "At constant speed, cable tension equals weight $mg = 7840\\text{ N}$; compute $P_{\\text{out}} = Tv$.",
+				math: "P_{\\text{out}} = 7840 \\times 2.5 = 19{,}600\\text{ W} = 19.6\\text{ kW}"
+			}, {
+				explanation: "Divide by $\\eta = 0.80$ to get required electrical input.",
+				math: "P_{\\text{in}} = \\frac{19.6\\text{ kW}}{0.80} = 24.5\\text{ kW}"
+			}],
+			answer: "$P_{\\text{out}} = 19.6\\text{ kW}$ and $P_{\\text{in}} = 24.5\\text{ kW}$ ($4.9\\text{ kW}$ waste heat)."
+		},
+		simulationId: "energy-power-effective",
+		checkYourUnderstanding: {
+			prompt: "A cyclist pedals up a hill with $180\\text{ N}$ of tangential thrust at $6.0\\text{ m/s}$. What mechanical power is she delivering to the road?",
+			options: [
+				"30 W",
+				"186 W",
+				"1080 W",
+				"2160 W"
+			],
+			correctIndex: 2,
+			explanation: "$P = Fv\\cos 0^\\circ = 180 \\times 6.0 = 1080\\text{ W}$."
+		},
+		keywords: [
+			"7.15",
+			"power",
+			"efficiency",
+			"watts",
+			"F dot v"
+		]
+	},
+	{
+		id: "energy-methods-in-mechanics",
+		chapterId: "work-energy",
+		order: 16,
+		sectionNumber: "7.16",
+		title: "Energy methods in mechanics",
+		shortDescription: "Solve multi-stage mechanics problems (ramps, loops, and spring bumpers) directly between initial and final states without needing time $t$.",
+		conceptIntro: "When acceleration varies along a curved track or across a spring compression, integrating $F = ma$ in time can be messy. Energy methods bypass intermediate geometry whenever speeds and positions are what we care about.",
+		physicalInterpretation: "Simply define the system, pick a $U_g = 0$ datum, tally initial $K_i + U_i$, subtract thermal losses $f_k d$, and solve directly for final speed, altitude, or spring compression.",
+		mathematicalFormulation: {
+			summary: "A single global balance connects initial gravitational/kinetic states across rough stretches directly to final spring compression.",
+			equations: [{
+				label: "Master Energy Accounting Equation",
+				latex: "\\left(K_i + U_{g,i} + U_{s,i}\\right) + W_{\\text{ext}} - f_k d = K_f + U_{g,f} + U_{s,f}",
+				context: "Normal forces on smooth tracks vanish automatically because $\\vec{N}\\cdot d\\vec{r} = 0$."
+			}, {
+				label: "Ramp to Spring Compression",
+				latex: "mgh - \\mu_k mg(\\cos\\theta)\\,\\frac{h}{\\sin\\theta} = \\tfrac{1}{2}kx_{\\max}^2",
+				context: "Solves peak bumper compression in one algebraic step."
+			}]
+		},
+		visualExplanation: {
+			description: "A three-stage ride—descending height $h$, crossing a rough floor strip, and compressing a bumper spring—links state 1 straight to state 3 in one energy equation.",
+			diagram: {
+				kind: "energy-methods-mechanics",
+				caption: "Energy methods connect height h, friction loss fk d, and spring compression ½kx² directly."
+			}
+		},
+		workedExample: {
+			title: "Curved Drop, Rough Patch, and Bumper Spring",
+			problem: "A $2.0\\text{ kg}$ block slides from rest down a frictionless $5.0\\text{ m}$ drop ($g = 10\\text{ m/s}^2$), crosses a rough flat strip that removes $20\\text{ J}$, and stops against a spring ($k = 400\\text{ N/m}$). Find maximum spring compression $x_{\\max}$.",
+			given: [
+				"m = 2.0\\text{ kg}",
+				"h = 5.0\\text{ m}",
+				"\\Delta E_{\\text{th}} = 20\\text{ J}",
+				"k = 400\\text{ N/m}"
+			],
+			steps: [{
+				explanation: "Compute initial potential energy and subtract thermal loss.",
+				math: "E_{\\text{avail}} = mgh - 20 = 2.0(10)(5.0) - 20 = 80\\text{ J}"
+			}, {
+				explanation: "Equate remaining energy to $\\tfrac{1}{2}kx_{\\max}^2$ at momentary rest.",
+				math: "\\tfrac{1}{2}(400)x_{\\max}^2 = 80 \\implies x_{\\max} = \\sqrt{0.40} \\approx 0.632\\text{ m}"
+			}],
+			answer: "$x_{\\max} \\approx 0.632\\text{ m}$."
+		},
+		simulationId: "energy-conservation-dissipation",
+		checkYourUnderstanding: {
+			prompt: "When is Newton’s Second Law still needed alongside energy conservation on a vertical roller-coaster loop?",
+			options: [
+				"To compute speed at the top of the loop",
+				"To find the normal contact force $N$ so the car stays on the track",
+				"To find total mechanical energy",
+				"Energy conservation alone gives normal force"
+			],
+			correctIndex: 1,
+			explanation: "Energy gives $v(y)$ effortlessly, while radial Newton II ($N + mg = mv^2/R$) is required for constraint force $N$ because $\\vec{N}$ does zero work."
+		},
+		keywords: [
+			"7.16",
+			"energy methods",
+			"multi-stage",
+			"spring bumper",
+			"conservation strategy"
+		]
+	},
+	{
+		id: "effective-potential-energy",
+		chapterId: "work-energy",
+		order: 17,
+		sectionNumber: "7.17",
+		title: "Effective potential energy",
+		shortDescription: "Reduce 2D/3D central orbital motion to a 1D radial problem using $U_{\\text{eff}}(r) = U(r) + \\tfrac{L^2}{2mr^2}$.",
+		conceptIntro: "In planetary orbits or central-force scattering, conservation of angular momentum $L = mr^2\\dot{\\theta}$ locks angular kinetic energy into a repulsive radial barrier. That collapses a two-dimensional orbit into an ordinary 1D potential diagram in radius $r$!",
+		physicalInterpretation: "Gravity pulls inward ($-k_G/r$) while the centrifugal term $+L^2/(2mr^2)$ resists falling into $r = 0$, carving an asymmetric potential valley whose bottom is an exact circular orbit.",
+		mathematicalFormulation: {
+			summary: "Combining radial kinetic energy with effective potential turns central-force energy conservation into $E = \\tfrac{1}{2}m\\dot{r}^2 + U_{\\text{eff}}(r)$.",
+			equations: [{
+				label: "Effective Potential (Kepler / Central Force)",
+				latex: "U_{\\text{eff}}(r) = U(r) + \\frac{L^2}{2mr^2} = -\\frac{GMm}{r} + \\frac{L^2}{2mr^2}",
+				context: "Total energy splits cleanly into radial kinetic energy $\\tfrac{1}{2}m\\dot{r}^2$ plus $U_{\\text{eff}}(r)$."
+			}, {
+				label: "Circular Equilibrium Radius & Energy",
+				latex: "r_0 = \\frac{L^2}{GMm^2}, \\qquad U_{\\text{eff}}(r_0) = -\\frac{G^2 M^2 m^3}{2L^2}",
+				context: "$E = U_{\\text{eff}}(r_0)$ gives a circle; $U_{\\text{eff}}(r_0) < E < 0$ gives bound ellipses oscillating between $r_{\\min}$ and $r_{\\max}$; $E \\ge 0$ escapes."
+			}]
+		},
+		visualExplanation: {
+			description: "Summing the steep $+1/r^2$ centrifugal barrier and $-1/r$ gravitational well produces the valley $U_{\\text{eff}}(r)$ with circular minimum $r_0$ and elliptical turning points.",
+			diagram: {
+				kind: "energy-effective-potential",
+				caption: "Effective potential Ueff(r) = −GMm/r + L²/(2mr²) predicts circular, elliptical, and unbound orbits."
+			}
+		},
+		workedExample: {
+			title: "Circular Orbit Radius from Effective Potential",
+			problem: "A satellite of mass $m = 1.0\\text{ kg}$ orbits under central parameter $k_G = GMm = 12\\text{ N}\\cdot\\text{m}^2$ with angular momentum $L = 6.0\\text{ kg}\\cdot\\text{m}^2/\\text{s}$. Find the circular equilibrium radius $r_0$ and minimum effective potential.",
+			given: [
+				"m = 1.0\\text{ kg}",
+				"k_G = 12\\text{ N}\\cdot\\text{m}^2",
+				"L = 6.0\\text{ kg}\\cdot\\text{m}^2/\\text{s}"
+			],
+			steps: [{
+				explanation: "Set $dU_{\\text{eff}}/dr = k_G/r^2 - L^2/(mr^3) = 0$ to solve for $r_0$.",
+				math: "r_0 = \\frac{L^2}{m k_G} = \\frac{6.0^2}{(1.0)(12)} = 3.0\\text{ m}"
+			}, {
+				explanation: "Evaluate $U_{\\text{eff}}(r_0) = -k_G/r_0 + L^2/(2mr_0^2)$.",
+				math: "U_{\\text{eff}}(3.0) = -\\frac{12}{3.0} + \\frac{36}{2(1.0)(9.0)} = -4.0 + 2.0 = -2.0\\text{ J}"
+			}],
+			answer: "$r_0 = 3.0\\text{ m}$ and $U_{\\text{eff,min}} = -2.0\\text{ J}$."
+		},
+		simulationId: "energy-power-effective",
+		checkYourUnderstanding: {
+			prompt: "For a planet orbiting under inverse-square gravity with $L > 0$, what happens when total mechanical energy satisfies $U_{\\text{eff,min}} < E < 0$?",
+			options: [
+				"It spirals immediately into $r = 0$",
+				"It escapes to infinity on a hyperbola",
+				"It stays bound in an elliptical orbit oscillating between $r_{\\min}$ and $r_{\\max}$",
+				"It remains stationary at $r = r_0$"
+			],
+			correctIndex: 2,
+			explanation: "With negative total energy above the well floor, the centrifugal wall prevents collapse to $r = 0$ while the $-1/r$ well prevents escape, yielding two turning points (periapsis $r_{\\min}$ and apoapsis $r_{\\max}$)."
+		},
+		keywords: [
+			"7.17",
+			"effective potential",
+			"centrifugal barrier",
+			"angular momentum",
+			"orbital turning points"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/workEnergy/exercises.ts
+var WORK_ENERGY_EXERCISES = [
+	{
+		id: "we-q1",
+		chapterId: "work-energy",
+		topicId: "definition-of-work",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "A satellite moves in a uniform circular orbit around Earth at constant speed under inward gravitational force. How much work does gravity do on the satellite during one quarter-orbit?",
+		options: [
+			"Positive, equal to $mgr$",
+			"Negative, equal to $-mgr$",
+			"Zero, because gravity is always perpendicular to instantaneous velocity $d\\vec{r}$",
+			"Equal to $\\tfrac{1}{2}mv^2$"
+		],
+		correctOptionIndex: 2,
+		explanation: "Along a circular orbit, gravitational force $\\vec{F}_g$ points radially inward while $d\\vec{r}$ is tangent, so $\\vec{F}_g\\cdot d\\vec{r} = 0$ everywhere."
+	},
+	{
+		id: "we-q2",
+		chapterId: "work-energy",
+		topicId: "work-done-by-constant-forces",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A hiker pulls a sled $8.0\\text{ m}$ across level snow with a constant tension of $50\\text{ N}$ angled $60^\\circ$ above horizontal. Calculate the work done by the tension force (in J).",
+		numericAnswer: 200,
+		numericTolerance: 2,
+		unit: "J",
+		explanation: "$W = Fd\\cos\\theta = 50(8.0)\\cos 60^\\circ = 400(0.5) = 200\\text{ J}$."
+	},
+	{
+		id: "we-q3",
+		chapterId: "work-energy",
+		topicId: "work-done-by-variable-forces",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "The graph shows a variable horizontal force $F(x)$ acting on a cart from $x = 0$ to $x = 10\\text{ m}$: rising linearly to $12\\text{ N}$ at $4\\text{ m}$, holding $12\\text{ N}$ until $8\\text{ m}$, and dropping linearly to $0$ at $10\\text{ m}$. How much total work does $F(x)$ perform?",
+		diagram: {
+			kind: "energy-force-distance",
+			title: "Force versus position trapezoid area"
+		},
+		options: [
+			"60 J",
+			"72 J",
+			"84 J",
+			"120 J"
+		],
+		correctOptionIndex: 2,
+		explanation: "Area is a trapezoid with top base $4\\text{ m}$, bottom base $10\\text{ m}$, and height $12\\text{ N}$: $W = \\tfrac{1}{2}(4 + 10)(12) = 84\\text{ J}$."
+	},
+	{
+		id: "we-q4",
+		chapterId: "work-energy",
+		topicId: "work-as-a-line-integral",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "Compute the line-integral work $\\int_C \\vec{F}\\cdot d\\vec{r}$ done by $\\vec{F} = (3x^2\\hat{i} + 2y\\hat{j})\\text{ N}$ along a curve from $(0, 0)$ to $(2, 3)\\text{ m}$ (in J).",
+		numericAnswer: 17,
+		numericTolerance: .2,
+		unit: "J",
+		explanation: "$W = \\int_0^2 3x^2\\,dx + \\int_0^3 2y\\,dy = [x^3]_0^2 + [y^2]_0^3 = 8 + 9 = 17\\text{ J}$."
+	},
+	{
+		id: "we-q5",
+		chapterId: "work-energy",
+		topicId: "kinetic-energy",
+		difficulty: "Easy",
+		type: "multiple-choice",
+		prompt: "Two cars have masses $m$ and $2m$, moving at speeds $2v$ and $v$ respectively. How do their kinetic energies compare?",
+		options: [
+			"They have equal kinetic energy",
+			"The lighter, faster car has twice the kinetic energy ($2:1$)",
+			"The heavier, slower car has twice the kinetic energy ($1:2$)",
+			"The lighter car has four times the kinetic energy ($4:1$)"
+		],
+		correctOptionIndex: 1,
+		explanation: "$K_1 = \\tfrac{1}{2}m(2v)^2 = 2mv^2$, whereas $K_2 = \\tfrac{1}{2}(2m)v^2 = mv^2$, giving a $2:1$ ratio."
+	},
+	{
+		id: "we-q6",
+		chapterId: "work-energy",
+		topicId: "work-energy-theorem",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A $4.0\\text{ kg}$ block moving at $3.0\\text{ m/s}$ receives $+54\\text{ J}$ of net mechanical work. What is its final speed (in m/s)?",
+		numericAnswer: 6,
+		numericTolerance: .1,
+		unit: "m/s",
+		explanation: "$K_i = \\tfrac{1}{2}(4.0)(3.0)^2 = 18\\text{ J}$, so $K_f = 18 + 54 = 72\\text{ J}$ and $v_f = \\sqrt{2(72)/4.0} = 6.0\\text{ m/s}$."
+	},
+	{
+		id: "we-q7",
+		chapterId: "work-energy",
+		topicId: "conservative-and-nonconservative-forces",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: For any closed round-trip path starting and ending at the exact same point, the net work done by a nonconservative force such as kinetic friction must equal zero.",
+		options: ["True", "False"],
+		correctOptionIndex: 1,
+		explanation: "False. Zero closed-loop work ($∮ \\vec{F}\\cdot d\\vec{r} = 0$) defines conservative forces; kinetic friction opposes motion throughout the entire loop, yielding strictly negative net work."
+	},
+	{
+		id: "we-q8",
+		chapterId: "work-energy",
+		topicId: "potential-energy",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A particle moves along the $x$-axis in potential energy $U(x) = 3x^2 - 12x + 5\\text{ J}$. What is the force $F_x$ acting on it at $x = 3.0\\text{ m}$ (in N)?",
+		numericAnswer: -6,
+		numericTolerance: .1,
+		unit: "N",
+		explanation: "$F_x = -dU/dx = -(6x - 12) = 12 - 6x$. At $x = 3.0\\text{ m}$, $F_x = 12 - 18 = -6\\text{ N}$."
+	},
+	{
+		id: "we-q9",
+		chapterId: "work-energy",
+		topicId: "gravitational-potential-energy",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Taking $g = 9.8\\text{ m/s}^2$, how much gravitational potential energy does a $5.0\\text{ kg}$ stone gain when carried from floor level up a $4.0\\text{ m}$ staircase (in J)?",
+		numericAnswer: 196,
+		numericTolerance: 1,
+		unit: "J",
+		explanation: "$\\Delta U_g = mg\\Delta y = 5.0(9.8)(4.0) = 196\\text{ J}$."
+	},
+	{
+		id: "we-q10",
+		chapterId: "work-energy",
+		topicId: "elastic-potential-energy",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "How much work must an external agent perform to stretch a spring ($k = 500\\text{ N/m}$) from $x_i = 0.10\\text{ m}$ to $x_f = 0.30\\text{ m}$ (in J)?",
+		numericAnswer: 20,
+		numericTolerance: .3,
+		unit: "J",
+		explanation: "$W_{\\text{ext}} = \\Delta U_s = \\tfrac{1}{2}(500)(0.30^2 - 0.10^2) = 250(0.08) = 20\\text{ J}$."
+	},
+	{
+		id: "we-q11",
+		chapterId: "work-energy",
+		topicId: "potential-energy-diagrams",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the potential-energy diagram shown, the particle has total mechanical energy $E = 10\\text{ J}$. Point $A$ sits at $U = 2\\text{ J}$ and barrier peak $B$ sits at $U = 14\\text{ J}$. If the particle starts at $A$, what are its kinetic energy at $A$ and its behavior toward $B$?",
+		diagram: {
+			kind: "energy-pe-well",
+			title: "Potential energy well and barrier"
+		},
+		options: [
+			"$K_A = 8\\text{ J}$; it crosses peak $B$ easily",
+			"$K_A = 8\\text{ J}$; peak $B$ lies in a forbidden region so the particle reflects before $B$",
+			"$K_A = 12\\text{ J}$; it stops permanently at $B$",
+			"$K_A = 10\\text{ J}$; it tunnels classically over $B$"
+		],
+		correctOptionIndex: 1,
+		explanation: "$K_A = E - U_A = 10 - 2 = 8\\text{ J}$. Since $U_B = 14\\text{ J} > E = 10\\text{ J}$, the barrier is classically forbidden and the particle turns back before reaching $B$."
+	},
+	{
+		id: "we-q12",
+		chapterId: "work-energy",
+		topicId: "equilibrium-and-stability",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "A particle has potential energy $U(x) = x^3 - 12x\\text{ J}$. Which statement correctly identifies its equilibrium positions and stability?",
+		options: [
+			"Unstable at $x = -2\\text{ m}$; stable at $x = +2\\text{ m}$",
+			"Stable at $x = -2\\text{ m}$; unstable at $x = +2\\text{ m}$",
+			"Both $x = \\pm 2\\text{ m}$ are stable minima",
+			"Only $x = 0$ is an equilibrium point"
+		],
+		correctOptionIndex: 0,
+		explanation: "$U'(x) = 3x^2 - 12 = 0 \\implies x = \\pm 2$. Checking $U''(x) = 6x$: $U''(-2) = -12 < 0$ (unstable) and $U''(+2) = +12 > 0$ (stable)."
+	},
+	{
+		id: "we-q13",
+		chapterId: "work-energy",
+		topicId: "conservation-of-mechanical-energy",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A $1.5\\text{ kg}$ ball is thrown straight upward at $14\\text{ m/s}$ without air resistance ($g = 9.8\\text{ m/s}^2$). Using energy conservation, find its maximum rise height (in m).",
+		numericAnswer: 10,
+		numericTolerance: .15,
+		unit: "m",
+		explanation: "$\\tfrac{1}{2}mv_i^2 = mgh \\implies h = v_i^2/(2g) = 196 / 19.6 = 10.0\\text{ m}$."
+	},
+	{
+		id: "we-q14",
+		chapterId: "work-energy",
+		topicId: "dissipative-forces",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A $2.0\\text{ kg}$ puck slides across rough ice at $8.0\\text{ m/s}$ and comes to rest after sliding $16\\text{ m}$. What magnitude of kinetic friction force slowed the puck (in N)?",
+		numericAnswer: 4,
+		numericTolerance: .1,
+		unit: "N",
+		explanation: "Initial kinetic energy $K_i = \\tfrac{1}{2}(2.0)(8.0)^2 = 64\\text{ J}$ dissipates as $f_k d = 16 f_k$, so $f_k = 64/16 = 4.0\\text{ N}$."
+	},
+	{
+		id: "we-q15",
+		chapterId: "work-energy",
+		topicId: "power-and-efficiency",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A winch lifts a $300\\text{ kg}$ load vertically at steady speed $2.0\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). If the electric motor operates at $75\\%$ efficiency, what electrical input power does it draw (in W)?",
+		numericAnswer: 8e3,
+		numericTolerance: 50,
+		unit: "W",
+		explanation: "Mechanical output power is $P_{\\text{out}} = mgv = 300(10)(2.0) = 6000\\text{ W}$; input power is $P_{\\text{in}} = 6000 / 0.75 = 8000\\text{ W}$."
+	},
+	{
+		id: "we-q16",
+		chapterId: "work-energy",
+		topicId: "energy-methods-in-mechanics",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "As shown, a $2.0\\text{ kg}$ block slides from rest down a frictionless $5.0\\text{ m}$ drop ($g = 10\\text{ m/s}^2$), loses $20\\text{ J}$ crossing a rough strip, and compresses a bumper spring ($k = 400\\text{ N/m}$). What is the maximum compression of the spring (in m)?",
+		diagram: {
+			kind: "energy-ramp-spring",
+			title: "Height drop, friction loss, and spring bumper compression"
+		},
+		numericAnswer: .632,
+		numericTolerance: .02,
+		unit: "m",
+		explanation: "Initial $U_g = 2.0(10)(5.0) = 100\\text{ J}$; after $20\\text{ J}$ loss, $80\\text{ J} = \\tfrac{1}{2}(400)x^2 \\implies x = \\sqrt{0.40} \\approx 0.632\\text{ m}$."
+	},
+	{
+		id: "we-q17",
+		chapterId: "work-energy",
+		topicId: "effective-potential-energy",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A $1.0\\text{ kg}$ body orbits under effective potential $U_{\\text{eff}}(r) = -\\frac{20}{r} + \\frac{100}{2r^2}\\text{ J}$ (with $k_G = 20\\text{ N}\\cdot\\text{m}^2$ and $L = 10\\text{ kg}\\cdot\\text{m}^2/\\text{s}$). Find the circular-orbit equilibrium radius $r_0$ (in m).",
+		numericAnswer: 5,
+		numericTolerance: .1,
+		unit: "m",
+		explanation: "Setting $dU_{\\text{eff}}/dr = 20/r^2 - 100/r^3 = 0$ gives $r_0 = L^2/(m k_G) = 100 / 20 = 5.0\\text{ m}$."
 	}
 ];
 // src/content/registry.ts
@@ -17155,6 +20217,7 @@ var SUBJECTS = [
 			"kinematics-2d",
 			"circular-motion",
 			"dynamics",
+			"common-forces",
 			"work-energy",
 			"momentum",
 			"rotational-motion",
@@ -17168,6 +20231,8 @@ var SUBJECTS = [
 			"kinematics2d-lab-suite",
 			"circular-lab-suite",
 			"newtons-laws-lab-suite",
+			"common-forces-lab-suite",
+			"work-energy-lab-suite",
 			"cm-problem-bank"
 		],
 		accentColor: "#2563EB"
@@ -17227,6 +20292,7 @@ var LEARNING_RESOURCES = [
 			"kinematics-2d",
 			"circular-motion",
 			"dynamics",
+			"common-forces",
 			"work-energy"
 		],
 		status: "available"
@@ -17274,11 +20340,31 @@ var LEARNING_RESOURCES = [
 	{
 		id: "newtons-laws-lab-suite",
 		subjectId: "classical-mechanics",
-		title: "Newton's Laws, Impulse & Constraints Lab",
+		title: "Newton's Laws, FBDs & Momentum Conservation Lab",
 		authorOrSource: "PhysicsKit Simulation Engine",
 		type: "Simulation Suite",
-		description: "Four interactive labs covering operational mass calibration, Example 5.1 post equilibrium, Galilean inertial vs. accelerating train frames, impulse-momentum, constraint forces (table, incline, gas wall pressure), and Third Law interaction pairs.",
+		description: "Four interactive labs covering force and inertial mass calibration, particle equilibrium, Galilean inertial vs. accelerating frames, momentum formulation F = dp/dt, coupled multi-body systems, friction inclines, Third Law pairs, and conservation of momentum.",
 		chapterIds: ["dynamics"],
+		status: "available"
+	},
+	{
+		id: "common-forces-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Common Forces, Drag, Pulleys & Curved Motion Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive labs covering universal gravitation, two-cable tension, Hooke’s law springs, static/kinetic/rolling friction, linear and quadratic fluid drag, terminal velocity, Atwood machines, multi-strand pulleys, and curved track dynamics.",
+		chapterIds: ["common-forces"],
+		status: "available"
+	},
+	{
+		id: "work-energy-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Work, Energy, Potential Wells & Effective Potential Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive labs exploring constant and variable work, 2D line integrals, potential-energy diagrams and stability, dissipative ramp-spring conservation, power efficiency, and orbital effective potential.",
+		chapterIds: ["work-energy"],
 		status: "available"
 	},
 	{
@@ -17293,7 +20379,9 @@ var LEARNING_RESOURCES = [
 			"kinematics",
 			"kinematics-2d",
 			"circular-motion",
-			"dynamics"
+			"dynamics",
+			"common-forces",
+			"work-energy"
 		],
 		status: "available"
 	}
@@ -17614,46 +20702,46 @@ var CHAPTERS = [
 		resourceId: "cm-foundations-text",
 		number: 5,
 		title: "Newton's Laws of Motion",
-		summary: "Build dynamics from operational force F = m_s a_s and mass calibration to vector force equilibrium, Galilean inertial frames, impulse-momentum F = dp/dt, constraint forces, and Newton’s Third Law pairs.",
-		estimatedMinutes: 130,
+		summary: "Master the concept of force, inertial reference frames, Newton’s three laws, momentum formulation F = dp/dt, conservation of momentum, action-reaction pairs, fundamental mechanical forces, free-body diagrams, equilibrium, coupled systems, and dynamics applications.",
+		estimatedMinutes: 145,
 		status: "available",
 		learningObjectives: [
-			"Define force operationally via the acceleration of a standard 1 kg body (F = m_s a_s) and calibrate unknown inertial masses m_in = m_s (a_s / a_in).",
-			"Apply vector superposition of forces and solve static equilibrium conditions (ΣF = 0), including Example 5.1 on a tethered post.",
-			"Distinguish Galilean inertial reference frames from accelerating non-inertial frames where apparent fictitious forces emerge.",
-			"Connect linear momentum p = mv and impulse I = ∫F(t)dt = Δp to Newton’s Second Law F = dp/dt and F = ma.",
-			"Analyze constraint forces (table, incline, gas wall collisions) and Newton’s Third Law interaction pairs F₁,₂ = −F₂,₁."
+			"Define force operationally (F = m_s a_s), distinguish inertial from non-inertial frames, and apply Newton’s three laws of motion.",
+			"Connect F_net = dp/dt and impulse I = Δp to conservation of total linear momentum in isolated collisions and recoil.",
+			"Identify true action-reaction pairs cleanly and model gravity, normal support, rope tension, friction (μ_s, μ_k), and elastic springs.",
+			"Construct clean free-body diagrams (FBDs) to solve particle equilibrium (ΣF = 0) and coupled multiple-force systems.",
+			"Apply Newton’s laws systematically to rough inclined planes, elevator apparent weight N = m(g + a_y), and constraint pressure."
 		],
 		keyEquations: [
 			{
-				label: "Operational Force & Mass Calibration",
-				latex: "\\vec{F} = m_s\\,\\vec{a}_s, \\quad m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}}",
-				meaning: "Defines force from a standard body and calibrates inertial mass via acceleration ratios."
-			},
-			{
-				label: "Vector Superposition & Equilibrium",
-				latex: "\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i, \\quad \\sum \\vec{F} = \\vec{0}\\;(\\text{equilibrium})",
-				meaning: "Forces add as vectors; static equilibrium requires zero net force along every axis."
+				label: "Operational Force & Newton’s Second Law",
+				latex: "\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i = m\\vec{a}, \\quad m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}}",
+				meaning: "Links net external force to acceleration and calibrates inertial mass."
 			},
 			{
 				label: "Galilean Frame Transformation",
-				latex: "\\vec{v}' = \\vec{v} - \\vec{V}_0, \\quad \\vec{a}' = \\vec{a} - \\vec{A}_{\\text{frame}}",
-				meaning: "Leaves acceleration invariant across constant-velocity inertial frames."
+				latex: "\\vec{v}' = \\vec{v} - \\vec{V}_{\\text{frame}}, \\quad \\vec{a}' = \\vec{a} - \\vec{A}_{\\text{frame}}",
+				meaning: "Acceleration is invariant across inertial frames; accelerating frames introduce −m A_frame."
 			},
 			{
-				label: "Newton's Second Law & Impulse",
-				latex: "\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} = m\\vec{a}, \\quad \\vec{I} = \\int \\vec{F}\\,dt = \\Delta\\vec{p}",
-				meaning: "Links net force directly to momentum rate of change and impulse area."
+				label: "Momentum Formulation & Conservation",
+				latex: "\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt}, \\quad \\sum \\vec{p}_i = \\sum \\vec{p}_f \\;(\\vec{F}_{\\text{ext}} = \\vec{0})",
+				meaning: "Impulse equals momentum change; isolated systems preserve total linear momentum."
 			},
 			{
-				label: "Incline & Gas Wall Constraints",
-				latex: "N_{\\text{incline}} = mg\\cos\\theta, \\quad \\Delta p_x = 2mv_x",
-				meaning: "Self-adjusting normal constraints enforce surface and container boundaries."
-			},
-			{
-				label: "Newton's Third Law Pair",
+				label: "Newton's Third Law (Action–Reaction)",
 				latex: "\\vec{F}_{1,2} = -\\vec{F}_{2,1}",
-				meaning: "Mutual interaction forces act on two distinct bodies with equal magnitude and opposite direction."
+				meaning: "Equal and opposite forces act on distinct interacting bodies."
+			},
+			{
+				label: "Particle Equilibrium & Friction",
+				latex: "\\sum \\vec{F} = \\vec{0}, \\quad f_s \\le \\mu_s N, \\quad f_k = \\mu_k N",
+				meaning: "Zero acceleration requires closed force balance; static and kinetic friction oppose sliding."
+			},
+			{
+				label: "Inclines, Coupled Blocks & Apparent Weight",
+				latex: "a_\\parallel = g(\\sin\\theta - \\mu_k\\cos\\theta), \\quad N_{\\text{elev}} = m(g + a_y)",
+				meaning: "Core FBD solutions for ramps with friction and accelerating elevators."
 			}
 		],
 		topicIds: NEWTONS_LAWS_TOPICS.map((t) => t.id),
@@ -17685,25 +20773,142 @@ var CHAPTERS = [
 		]
 	},
 	{
-		id: "work-energy",
+		id: "common-forces",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
 		number: 6,
-		title: "Work and Energy",
-		summary: "Work via dot products, kinetic & potential energy, and conservation laws.",
-		estimatedMinutes: 95,
-		status: "coming-soon",
-		learningObjectives: [],
-		keyEquations: [],
-		topicIds: [],
-		simulationIds: [],
-		modules: []
+		title: "Common Forces and Their Applications",
+		summary: "Master gravitational attraction, weight and normal reactions, cable tension, Hooke’s law springs, static/kinetic/rolling friction, linear and quadratic fluid drag, terminal velocity, inclined planes, connected bodies, pulley hoists, Atwood machines, curved tracks, and constraint forces.",
+		estimatedMinutes: 170,
+		status: "available",
+		learningObjectives: [
+			"Apply Newton’s universal gravitation F = Gm₁m₂/r², contrast weight mg with normal reaction N, and solve two-cable tension equilibrium.",
+			"Model Hooke’s law restoring forces Fₛ = −kΔx alongside static, kinetic, and rolling friction regimes.",
+			"Solve linear (Fdrag = bv) and quadratic (Fdrag = cv²) fluid resistance equations to predict exponential/tanh growth toward terminal velocity vₜ.",
+			"Solve inclined-plane systems, half-Atwood connected bodies, multi-strand pulleys (IMA = n), and ideal Atwood machines.",
+			"Determine surface contact reactions on hill crests, valley dips, vertical loops, and banked curves using radial Newton II."
+		],
+		keyEquations: [
+			{
+				label: "Gravitation, Springs & Friction",
+				latex: "F_g = \\frac{Gm_1 m_2}{r^2}, \\quad F_s = -k\\Delta x, \\quad f_s \\le \\mu_s N, \\; f_k = \\mu_k N",
+				meaning: "Core force laws for gravity, elastic springs, and dry surface friction."
+			},
+			{
+				label: "Linear & Quadratic Fluid Drag",
+				latex: "v_{\\text{lin}}(t) = v_t(1 - e^{-t/\\tau}), \\quad v_{\\text{quad}}(t) = v_t\\tanh(t/\\tau_q)",
+				meaning: "Velocity approaches terminal equilibrium when fluid drag balances weight."
+			},
+			{
+				label: "Atwood Machine & Pulleys",
+				latex: "a = \\frac{m_2 - m_1}{m_1 + m_2}g, \\quad T = \\frac{2m_1 m_2}{m_1 + m_2}g, \\quad F_{\\text{ideal}} = \\frac{mg}{n}",
+				meaning: "Exact coupled mass dynamics and multi-strand mechanical advantage."
+			},
+			{
+				label: "Curved Tracks & Total Contact",
+				latex: "N_{\\text{crest}} = m\\!\\left(g - \\frac{v^2}{R}\\right), \\quad v_{\\text{bank}} = \\sqrt{gR\\tan\\theta}",
+				meaning: "Radial constraint support over hills, dips, and banked roadway turns."
+			}
+		],
+		topicIds: COMMON_FORCES_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"forces-gravity-tension",
+			"forces-spring-friction",
+			"forces-drag-terminal",
+			"forces-pulley-curved"
+		],
+		modules: [
+			...COMMON_FORCES_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-cf-lab",
+				kind: "simulation",
+				title: "Interactive Common Forces Lab",
+				refId: "forces-gravity-tension"
+			},
+			{
+				id: "mod-cf-practice",
+				kind: "exercise-set",
+				title: "Common Forces Practice & Quiz Set",
+				refId: "common-forces"
+			}
+		]
+	},
+	{
+		id: "work-energy",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 7,
+		title: "Work, Energy, and Power",
+		summary: "Master mechanical work via dot products and line integrals, kinetic energy and the work-energy theorem, conservative forces, gravitational and elastic potential energy, potential-energy diagrams and stability, conservation and dissipation, power and efficiency, energy methods, and effective potential energy.",
+		estimatedMinutes: 175,
+		status: "available",
+		learningObjectives: [
+			"Compute mechanical work for constant forces ($W = \\vec{F}\\cdot\\Delta\\vec{r}$), 1D variable forces ($\\int F\\,dx$), and 2D/3D curved line integrals.",
+			"Apply the Work–Energy Theorem ($W_{\\text{net}} = \\Delta K$) and contrast path-independent conservative forces with dissipative forces.",
+			"Construct potential-energy functions $U_g = mgy$ and $U_s = \\tfrac{1}{2}kx^2$, locate turning points, and test equilibrium stability via $d^2U/dx^2$.",
+			"Solve multi-stage mechanics systems with conservation of mechanical energy ($K + U$) and friction thermal accounting ($\\Delta E_{\\text{th}} = f_k d$).",
+			"Calculate instantaneous power ($P = \\vec{F}\\cdot\\vec{v}$) and efficiency $\\eta$, and analyze central orbits via effective potential $U_{\\text{eff}}(r)$."
+		],
+		keyEquations: [
+			{
+				label: "Work & Line Integral",
+				latex: "W = \\int_C \\vec{F}\\cdot d\\vec{r}, \\quad W_{\\text{const}} = Fd\\cos\\theta",
+				meaning: "Measures scalar energy transfer along straight or curved paths."
+			},
+			{
+				label: "Kinetic Energy & Work–Energy Theorem",
+				latex: "K = \\tfrac{1}{2}mv^2, \\quad W_{\\text{net}} = \\Delta K = K_f - K_i",
+				meaning: "Net work equals total change in translational kinetic energy."
+			},
+			{
+				label: "Potential Energy & Equilibrium Stability",
+				latex: "F_x = -\\frac{dU}{dx}, \\quad U_g = mgy, \\quad U_s = \\tfrac{1}{2}kx^2",
+				meaning: "Force points downhill on U(x); local minima with U″ > 0 are stable."
+			},
+			{
+				label: "Conservation, Power & Effective Potential",
+				latex: "K_i + U_i - f_k d = K_f + U_f, \\quad P = \\vec{F}\\cdot\\vec{v}, \\quad U_{\\text{eff}} = U(r) + \\frac{L^2}{2mr^2}",
+				meaning: "Energy balance with dissipation, power delivery rate, and radial orbital potential."
+			}
+		],
+		topicIds: WORK_ENERGY_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"energy-work-theorem",
+			"energy-potential-wells",
+			"energy-conservation-dissipation",
+			"energy-power-effective"
+		],
+		modules: [
+			...WORK_ENERGY_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-we-lab",
+				kind: "simulation",
+				title: "Interactive Work, Energy & Power Lab",
+				refId: "energy-work-theorem"
+			},
+			{
+				id: "mod-we-practice",
+				kind: "exercise-set",
+				title: "Work, Energy & Power Practice & Quiz Set",
+				refId: "work-energy"
+			}
+		]
 	},
 	{
 		id: "momentum",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 7,
+		number: 8,
 		title: "Momentum",
 		summary: "Impulse, elastic and inelastic collisions, and center of mass.",
 		estimatedMinutes: 85,
@@ -17718,7 +20923,7 @@ var CHAPTERS = [
 		id: "rotational-motion",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 8,
+		number: 9,
 		title: "Rotational Motion",
 		summary: "Torque via cross products, moment of inertia, and angular momentum.",
 		estimatedMinutes: 115,
@@ -17733,7 +20938,7 @@ var CHAPTERS = [
 		id: "gravitation",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 9,
+		number: 10,
 		title: "Gravitation",
 		summary: "Universal gravitation, orbital mechanics, and Kepler’s laws.",
 		estimatedMinutes: 90,
@@ -17748,7 +20953,7 @@ var CHAPTERS = [
 		id: "oscillations",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 10,
+		number: 11,
 		title: "Oscillations",
 		summary: "Simple harmonic motion, pendulums, damping, and resonance.",
 		estimatedMinutes: 95,
@@ -18275,16 +21480,15 @@ var SIMULATIONS = [
 	{
 		id: "newton-force-mass",
 		chapterId: "dynamics",
-		title: "Standard Force, Mass Calibration & Post Equilibrium",
-		shortTitle: "Force & Mass Calibration",
-		summary: "Compare accelerations of a 1 kg standard body and unknown test mass under equal spring force, or explore Example 5.1 vector balance on a stationary post.",
+		title: "Force, Second Law & Particle Equilibrium",
+		shortTitle: "Force & Equilibrium",
+		summary: "Compare accelerations of a 1 kg standard body and unknown test mass under equal spring force, or close the vector polygon for a particle in static equilibrium.",
 		dimension: "2D",
-		learningObjectives: ["Measure inertial mass m_in = m_s (a_s / a_in) from acceleration ratios under an identical force.", "Close the vector force polygon ΣF = F₁ + F₂ + F_g = 0 for a post in static equilibrium."],
+		learningObjectives: ["Measure inertial mass m_in = m_s (a_s / a_in) from acceleration ratios under an identical force.", "Close the vector force polygon ΣF = F₁ + F₂ + F_g = 0 for a particle in static equilibrium."],
 		relatedTopics: [
-			"Force, Quantity of Matter & Standard Body",
-			"Accelerations and Forces Add as Vectors",
-			"Post in Equilibrium",
-			"Mass Calibration"
+			"Concept of force",
+			"Newton's second law",
+			"Equilibrium of a particle"
 		],
 		keyEquationLatex: "\\begin{aligned} m_{\\text{in}} &= m_s \\frac{a_s}{a_{\\text{in}}} \\\\ \\sum \\vec{F} &= \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_g = \\vec{0} \\end{aligned}",
 		quickCheck: {
@@ -18302,12 +21506,12 @@ var SIMULATIONS = [
 	{
 		id: "newton-inertial-frames",
 		chapterId: "dynamics",
-		title: "Galilean Inertial vs. Accelerating Train Frames",
+		title: "Inertial Reference Frames & Newton's First Law",
 		shortTitle: "Inertial Frames",
-		summary: "Observe a frictionless puck simultaneously from the ground inertial frame S and a train cabin S′ as frame acceleration A_frame shifts from 0 (Galileo) to non-zero.",
+		summary: "Observe a frictionless puck simultaneously from the ground inertial frame S and a train cabin S′ as frame acceleration A_frame shifts from 0 (First Law) to non-zero.",
 		dimension: "2D",
 		learningObjectives: ["Verify Galilean invariance: when A_frame = 0, no horizontal deflection or pseudo-force appears inside the train.", "See how non-zero train acceleration creates an apparent pseudo-force −m A_frame in S′."],
-		relatedTopics: ["Newton's First Law, Inertial Frames & Galileo"],
+		relatedTopics: ["Inertial reference frames", "Newton's first law"],
 		keyEquationLatex: "\\begin{aligned} \\vec{v}' &= \\vec{v} - \\vec{V}_{\\text{train}} \\\\ \\vec{a}' &= \\vec{a} - \\vec{A}_{\\text{frame}} \\end{aligned}",
 		quickCheck: {
 			prompt: "When a train travels straight at constant velocity (A_frame = 0), how does a puck on a frictionless table behave inside the cabin?",
@@ -18324,13 +21528,19 @@ var SIMULATIONS = [
 	{
 		id: "newton-impulse-constraints",
 		chapterId: "dynamics",
-		title: "Impulse-Momentum & Constraint Forces Lab",
-		shortTitle: "Impulse & Constraints",
-		summary: "Switch between live F(t) force-pulse areas I = ∫F dt = Δp and self-adjusting constraint forces on a table, tilted incline, or gas container wall.",
+		title: "Momentum (dp/dt), FBDs, Friction & Coupled Systems",
+		shortTitle: "Momentum & Applications",
+		summary: "Explore F(t) impulse areas I = Δp alongside interactive FBDs for rough inclines (μ_k), coupled two-block tension systems, and gas wall pressure.",
 		dimension: "2D",
-		learningObjectives: ["Connect shaded area under rectangle, triangle, or half-sine F(t) pulses directly to Δp.", "Contrast N = mg cos θ on an incline with elastic wall reflections Δp_x = 2mv_x creating gas pressure."],
-		relatedTopics: ["Momentum, Impulse & Newton's Second Law", "Equation of Motion, Force Laws & Constraint Forces"],
-		keyEquationLatex: "\\begin{aligned} \\vec{I} &= \\int \\vec{F}(t)\\,dt = \\Delta\\vec{p} \\\\ N_{\\text{incline}} &= mg\\cos\\theta \\end{aligned}",
+		learningObjectives: ["Connect shaded area under rectangle, triangle, or half-sine F(t) pulses directly to Δp.", "Compare N = mg cos θ and kinetic friction f_k = μ_k N on a ramp with coupled two-block tension T."],
+		relatedTopics: [
+			"Momentum formulation of Newton's second law",
+			"Fundamental forces in mechanics",
+			"Free-body diagrams",
+			"Multiple-force systems",
+			"Applications of Newton's laws"
+		],
+		keyEquationLatex: "\\begin{aligned} \\vec{I} &= \\int \\vec{F}(t)\\,dt = \\Delta\\vec{p} \\\\ a_\\parallel &= g(\\sin\\theta - \\mu_k\\cos\\theta) \\end{aligned}",
 		quickCheck: {
 			prompt: "On a frictionless 30° incline, what supplies the perpendicular constraint force keeping a block from sinking into the ramp?",
 			options: [
@@ -18346,13 +21556,17 @@ var SIMULATIONS = [
 	{
 		id: "newton-third-law",
 		chapterId: "dynamics",
-		title: "Newton's Third Law & Interaction Pairs",
-		shortTitle: "Third Law Pairs",
-		summary: "Push two bodies of adjustable mass m₁ and m₂ apart on frictionless ice to compare equal-magnitude opposite forces F₁,₂ = −F₂,₁ against distinct accelerations and zero-sum momentum.",
+		title: "Action-Reaction Pairs & Conservation of Momentum",
+		shortTitle: "3rd Law & Momentum",
+		summary: "Switch between equal-and-opposite Third Law interaction pushes (F₁,₂ = −F₂,₁) and isolated two-body collisions demonstrating exact momentum conservation.",
 		dimension: "1D",
-		learningObjectives: ["Verify that |F₁,₂| = |F₂,₁| stays strictly equal even when m₁ and m₂ differ greatly.", "Observe how the lighter mass acquires proportionally greater acceleration while Δp₁ + Δp₂ = 0."],
-		relatedTopics: ["Newton's Third Law & Interaction Pairs"],
-		keyEquationLatex: "\\begin{aligned} \\vec{F}_{1,2} &= -\\vec{F}_{2,1} \\\\ m_1\\vec{a}_1 + m_2\\vec{a}_2 &= \\vec{0} \\end{aligned}",
+		learningObjectives: ["Verify that |F₁,₂| = |F₂,₁| stays strictly equal even when m₁ and m₂ differ greatly.", "Confirm that total momentum p₁ + p₂ stays strictly conserved across both elastic and inelastic collisions."],
+		relatedTopics: [
+			"Newton's third law",
+			"Conservation of momentum",
+			"Action-reaction pairs"
+		],
+		keyEquationLatex: "\\begin{aligned} \\vec{F}_{1,2} &= -\\vec{F}_{2,1} \\\\ \\sum m\\vec{v}_i &= \\sum m\\vec{v}_f \\end{aligned}",
 		quickCheck: {
 			prompt: "A 50 kg skater pushes a 150 kg crate across frictionless ice with 240 N. Compared to the force on the crate, the force on the skater is:",
 			options: [
@@ -18364,6 +21578,221 @@ var SIMULATIONS = [
 			correctIndex: 2,
 			explanation: "By Newton’s Third Law, interaction forces are always equal in magnitude (240 N) and opposite; only the resulting accelerations differ."
 		}
+	},
+	{
+		id: "forces-gravity-tension",
+		chapterId: "common-forces",
+		title: "Universal Gravitation & Cable Tension Lab",
+		shortTitle: "Gravity & Tension",
+		summary: "Compare Newton’s inverse-square gravitational attraction F = Gm₁m₂/r² with asymmetric two-cable suspension equilibrium.",
+		dimension: "2D",
+		learningObjectives: ["Verify inverse-square gravitational scaling when center distance r doubles or triples.", "Observe how steeper cables carry a larger share of vertical load while balancing horizontal tension."],
+		relatedTopics: [
+			"Gravitational force",
+			"Weight and normal reaction",
+			"Tension in strings and cables",
+			"Contact forces and constraint forces"
+		],
+		keyEquationLatex: "\\begin{aligned} F_g &= \\frac{G m_1 m_2}{r^2} \\\\ T_1\\cos\\alpha &= T_2\\cos\\beta \\end{aligned}",
+		quickCheck: {
+			prompt: "When a hanging sign is supported by two cables at 30° (left) and 60° (right) above horizontal, which cable carries the greater tension?",
+			options: [
+				"The 30° cable carries more tension",
+				"The steeper 60° cable carries more tension",
+				"Both cables carry equal tension",
+				"Neither cable carries vertical tension"
+			],
+			correctIndex: 1,
+			explanation: "Since $T_1\\cos 30^\\circ = T_2\\cos 60^\\circ$, $T_2 = \\sqrt{3}\\,T_1 > T_1$."
+		}
+	},
+	{
+		id: "forces-spring-friction",
+		chapterId: "common-forces",
+		title: "Hooke's Law & Friction Regimes Lab",
+		shortTitle: "Springs & Friction",
+		summary: "Explore linear elastic restoring forces Fₛ = −kΔx and compare self-adjusting static hold, kinetic sliding, and rolling resistance.",
+		dimension: "1D",
+		learningObjectives: ["Relate spring stiffness k and extension Δx to restoring force and stored elastic energy.", "Identify the breakaway threshold fₛ,max = μₛ N separating static equilibrium from kinetic sliding and rolling drag."],
+		relatedTopics: [
+			"Spring force and Hooke's law",
+			"Static friction",
+			"Kinetic friction",
+			"Rolling friction"
+		],
+		keyEquationLatex: "\\begin{aligned} F_s &= -k\\Delta x \\\\ f_s \\le \\mu_s N, \\; f_k &= \\mu_k N \\end{aligned}",
+		quickCheck: {
+			prompt: "A 10 kg crate sits on a floor with μₛ = 0.50 (g = 10 m/s²). If you pull horizontally with 38 N, what is the friction force?",
+			options: [
+				"50 N",
+				"38 N",
+				"30 N",
+				"0 N"
+			],
+			correctIndex: 1,
+			explanation: "Because $38\\text{ N} < f_{s,\\max} = 50\\text{ N}$, static friction matches the pull at $38\\text{ N}$."
+		}
+	},
+	{
+		id: "forces-drag-terminal",
+		chapterId: "common-forces",
+		title: "Fluid Drag & Terminal Velocity Lab",
+		shortTitle: "Fluid Drag & vₜ",
+		summary: "Simulate falling bodies under linear (bv) and quadratic (cv²) fluid resistance side by side as upward drag grows to balance weight mg.",
+		dimension: "1D",
+		learningObjectives: ["Contrast exponential linear-drag relaxation v(t) = vₜ(1 − e⁻ᵗ/ᵀ) with quadratic-drag vₜ tanh(t/τq).", "Observe acceleration dropping to zero once upward fluid drag equals downward weight mg."],
+		relatedTopics: [
+			"Fluid resistance and drag",
+			"Linear drag",
+			"Quadratic drag",
+			"Terminal velocity"
+		],
+		keyEquationLatex: "\\begin{aligned} v_{\\text{lin}} &= v_t(1 - e^{-t/\\tau}) \\\\ v_{\\text{quad}} &= v_t\\tanh(t/\\tau_q) \\end{aligned}",
+		quickCheck: {
+			prompt: "At terminal velocity during vertical fall through air, what is the net acceleration of the falling sphere?",
+			options: [
+				"g downward",
+				"g/2 downward",
+				"Zero (drag equals mg)",
+				"2g upward"
+			],
+			correctIndex: 2,
+			explanation: "At terminal speed $F_{\\text{drag}} = mg$, so $\\sum F = 0$ and $a = 0$."
+		}
+	},
+	{
+		id: "forces-pulley-curved",
+		chapterId: "common-forces",
+		title: "Atwood, Pulleys, Connected Ramps & Curved Tracks",
+		shortTitle: "Pulleys & Curves",
+		summary: "Switch between an Atwood machine, rough inclined connected bodies, n-strand pulley hoists, and hill-crest/valley/banked curved tracks.",
+		dimension: "2D",
+		learningObjectives: ["Verify Atwood acceleration a = (m₂ − m₁)g/(m₁ + m₂) and tension T = 2m₁m₂g/(m₁ + m₂).", "Determine surface normal reaction N = m(g ± v²/R) and critical crest liftoff speed √(gR)."],
+		relatedTopics: [
+			"Inclined-plane problems",
+			"Connected bodies",
+			"Pulley systems",
+			"Atwood machine",
+			"Motion on curved surfaces"
+		],
+		keyEquationLatex: "\\begin{aligned} a &= \\frac{m_2 - m_1}{m_1 + m_2}g \\\\ N_{\\text{crest}} &= m\\!\\left(g - \\frac{v^2}{R}\\right) \\end{aligned}",
+		quickCheck: {
+			prompt: "Over a hill crest of radius R = 40 m (g = 10 m/s²), at what speed does a car momentarily lose contact with the road (N = 0)?",
+			options: [
+				"10 m/s",
+				"20 m/s",
+				"40 m/s",
+				"400 m/s"
+			],
+			correctIndex: 1,
+			explanation: "Setting $N = m(g - v^2/R) = 0$ yields $v = \\sqrt{gR} = \\sqrt{400} = 20\\text{ m/s}$."
+		}
+	},
+	{
+		id: "energy-work-theorem",
+		chapterId: "work-energy",
+		title: "Work, Line Integrals & Kinetic Energy Lab",
+		shortTitle: "Work & Kinetic Energy",
+		summary: "Compare constant-force dot product work W = Fd cos θ and kinetic energy gain ΔK against variable spring integrals and 2D conservative vs. friction paths.",
+		dimension: "2D",
+		learningObjectives: ["Watch how force angle θ toggles work between positive acceleration, perpendicular zero work, and negative braking.", "Compare path-independent conservative line integrals against path-length-dependent friction work."],
+		relatedTopics: [
+			"Definition of work",
+			"Work done by constant forces",
+			"Work done by variable forces",
+			"Work as a line integral",
+			"Kinetic energy",
+			"Work-energy theorem"
+		],
+		keyEquationLatex: "\\begin{aligned} W &= \\int_C \\vec{F}\\cdot d\\vec{r} \\\\ W_{\\text{net}} &= K_f - K_i \\end{aligned}",
+		quickCheck: {
+			prompt: "When a constant force pushes perpendicular (θ = 90°) to an object’s displacement, what happens to its kinetic energy?",
+			options: [
+				"Kinetic energy doubles",
+				"Kinetic energy stays unchanged because W = 0",
+				"Kinetic energy drops to zero",
+				"Kinetic energy equals Fd"
+			],
+			correctIndex: 1,
+			explanation: "Since $W = Fd\\cos 90^\\circ = 0$, the Work–Energy Theorem gives $\\Delta K = 0$."
+		}
+	},
+	{
+		id: "energy-potential-wells",
+		chapterId: "work-energy",
+		title: "Potential-Energy Diagrams & Stability Lab",
+		shortTitle: "Potential Wells",
+		summary: "Explore a quartic double-well U(x) = a x⁴ − b x², adjust total energy E to locate turning points and forbidden zones, and inspect stable vs. unstable equilibria.",
+		dimension: "1D",
+		learningObjectives: ["Read kinetic energy K = E − U(x), turning points, and classically forbidden flanks directly from U(x).", "Distinguish stable minima (U″ > 0) from unstable central barrier peaks (U″ < 0) via live force arrows F = −dU/dx."],
+		relatedTopics: [
+			"Conservative and nonconservative forces",
+			"Potential energy",
+			"Potential-energy diagrams",
+			"Equilibrium and stability"
+		],
+		keyEquationLatex: "\\begin{aligned} K(x) &= E - U(x) \\\\ F_x &= -\\frac{dU}{dx} \\end{aligned}",
+		quickCheck: {
+			prompt: "On a double-well diagram U(x) = a x⁴ − b x², what characterizes the central peak at x = 0?",
+			options: [
+				"Stable equilibrium (U″ > 0)",
+				"Unstable equilibrium (U″ < 0)",
+				"Neutral equilibrium everywhere",
+				"Infinite kinetic energy"
+			],
+			correctIndex: 1,
+			explanation: "At $x = 0$, $dU/dx = 0$ and $d^2U/dx^2 = -2b < 0$, making it an unstable local maximum."
+		}
+	},
+	{
+		id: "energy-conservation-dissipation",
+		chapterId: "work-energy",
+		title: "Mechanical Energy Conservation & Dissipation Lab",
+		shortTitle: "Conservation & Ramp",
+		summary: "Drop a block down an adjustable incline with kinetic friction μₖ into a bumper spring k while watching Ug, K, Us, and thermal loss Eth balance.",
+		dimension: "2D",
+		learningObjectives: ["Verify that K + Ug + Us stays constant when μₖ = 0.", "Track thermal dissipation Eth = fk d draining peak speed and spring compression when friction acts."],
+		relatedTopics: [
+			"Gravitational potential energy",
+			"Elastic potential energy",
+			"Conservation of mechanical energy",
+			"Dissipative forces",
+			"Energy methods in mechanics"
+		],
+		keyEquationLatex: "\\begin{aligned} K_i + U_i &= K_f + U_f + \\Delta E_{\\text{th}} \\\\ U_s &= \\tfrac{1}{2}kx^2 \\end{aligned}",
+		quickCheck: {
+			prompt: "If a block slides from height h down a rough ramp (μₖ > 0) into a horizontal bumper spring, how does peak spring compression compare to the frictionless case?",
+			options: [
+				"It is larger because friction adds heat",
+				"It is identical regardless of friction",
+				"It is smaller because thermal loss ΔEth reduces available mechanical energy",
+				"It doubles"
+			],
+			correctIndex: 2,
+			explanation: "Dissipative friction transfers $f_k d$ into thermal energy, leaving less energy for $\\tfrac{1}{2}kx_{\\max}^2$."
+		}
+	},
+	{
+		id: "energy-power-effective",
+		chapterId: "work-energy",
+		title: "Power, Efficiency & Effective Potential Lab",
+		shortTitle: "Power & Orbits",
+		summary: "Switch between motor power flow P = Fv cos θ with efficiency η and central-force effective potential Ueff(r) governing circular, elliptical, and unbound orbits.",
+		dimension: "2D",
+		learningObjectives: ["Connect mechanical output power Fv cos θ and efficiency η to required input power and waste heat.", "Predict circular equilibrium radius r₀ and bound radial turning points from Ueff(r) = −kG/r + L²/(2mr²)."],
+		relatedTopics: ["Power and efficiency", "Effective potential energy"],
+		keyEquationLatex: "\\begin{aligned} P &= \\vec{F}\\cdot\\vec{v}, \\; \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\\\ U_{\\text{eff}}(r) &= -\\frac{k_G}{r} + \\frac{L^2}{2mr^2} \\end{aligned}",
+		quickCheck: {
+			prompt: "In a central inverse-square gravity well with angular momentum L > 0, what orbit corresponds to E = Ueff,min at radius r₀?",
+			options: [
+				"Unbound hyperbolic escape",
+				"Radial straight-line fall into r = 0",
+				"Exact circular orbit at constant radius r₀",
+				"Parabolic escape orbit"
+			],
+			correctIndex: 2,
+			explanation: "When $E = U_{\\text{eff}}(r_0)$, radial kinetic energy $\\tfrac{1}{2}m\\dot{r}^2 = 0$ identically, locking the planet at constant radius $r_0$."
+		}
 	}
 ];
 var TOPICS = [
@@ -18371,14 +21800,18 @@ var TOPICS = [
 	...KINEMATICS_TOPICS,
 	...KINEMATICS_2D_TOPICS,
 	...CIRCULAR_MOTION_TOPICS,
-	...NEWTONS_LAWS_TOPICS
+	...NEWTONS_LAWS_TOPICS,
+	...COMMON_FORCES_TOPICS,
+	...WORK_ENERGY_TOPICS
 ];
 var PRACTICE_QUESTIONS = [
 	...VECTORS_EXERCISES,
 	...KINEMATICS_EXERCISES,
 	...KINEMATICS_2D_EXERCISES,
 	...CIRCULAR_MOTION_EXERCISES,
-	...NEWTONS_LAWS_EXERCISES
+	...NEWTONS_LAWS_EXERCISES,
+	...COMMON_FORCES_EXERCISES,
+	...WORK_ENERGY_EXERCISES
 ];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
@@ -18724,6 +22157,30 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 5 · Newton's Laws"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "common-forces" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 6 · Common Forces"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "work-energy" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 7 · Work & Energy"
+							})]
 						})
 					]
 				})
@@ -18949,6 +22406,18 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "common-forces" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 6 · Common Forces"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "work-energy" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 7 · Work & Energy"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -18975,11 +22444,13 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const kinematics2dChapter = CHAPTERS.find((c) => c.id === "kinematics-2d");
 	const circularChapter = CHAPTERS.find((c) => c.id === "circular-motion");
 	const dynamicsChapter = CHAPTERS.find((c) => c.id === "dynamics");
+	const commonForcesChapter = CHAPTERS.find((c) => c.id === "common-forces");
+	const workEnergyChapter = CHAPTERS.find((c) => c.id === "work-energy");
 	const featuredSims = SIMULATIONS.filter((s) => [
 		"representation",
-		"kinematics2d-projectile",
-		"circular-central-coriolis",
-		"newton-force-mass"
+		"newton-force-mass",
+		"forces-drag-terminal",
+		"energy-potential-wells"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
@@ -18992,6 +22463,10 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const circProgressPct = circularChapter ? Math.round(circularDone / Math.max(1, circularChapter.topicIds.length) * 100) : 0;
 	const dynamicsDone = dynamicsChapter ? dynamicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const dynProgressPct = dynamicsChapter ? Math.round(dynamicsDone / Math.max(1, dynamicsChapter.topicIds.length) * 100) : 0;
+	const commonForcesDone = commonForcesChapter ? commonForcesChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const cfProgressPct = commonForcesChapter ? Math.round(commonForcesDone / Math.max(1, commonForcesChapter.topicIds.length) * 100) : 0;
+	const workEnergyDone = workEnergyChapter ? workEnergyChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const weProgressPct = workEnergyChapter ? Math.round(workEnergyDone / Math.max(1, workEnergyChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -19014,7 +22489,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, and Newton's Laws of Motion."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, and Work, Energy & Power."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -19078,9 +22553,9 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onNavigate("chapter", { chapterId: "dynamics" }),
+								onClick: () => onNavigate("chapter", { chapterId: "work-energy" }),
 								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 5: Newton's Laws" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 7: Work & Energy" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-4 h-4 text-blue-600",
 									"aria-hidden": "true"
 								})]
@@ -19088,7 +22563,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5",
+					className: "lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2",
 					children: [
 						{
 							ch: vectorsChapter,
@@ -19118,6 +22593,18 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 							ch: dynamicsChapter,
 							pct: dynProgressPct,
 							unit: "sections",
+							featured: false
+						},
+						{
+							ch: commonForcesChapter,
+							pct: cfProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: workEnergyChapter,
+							pct: weProgressPct,
+							unit: "sections",
 							featured: true
 						}
 					].map(({ ch, pct, unit, featured }) => ch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -19136,7 +22623,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-									className: "text-base font-bold text-slate-900 truncate",
+									className: "text-[15px] font-bold text-slate-900 leading-snug",
 									children: ch.title
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "text-[11px] font-mono text-slate-500 mt-0.5",
@@ -19193,7 +22680,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -19300,7 +22787,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: "Popular Chapters"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "bg-white border border-slate-200 rounded-xl divide-y divide-slate-100",
-						children: CHAPTERS.slice(0, 5).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: CHAPTERS.slice(0, 7).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "p-4 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
@@ -46104,6 +49591,3862 @@ function MathText({ text, className = "" }) {
 		})
 	});
 }
+// src/components/equations/CommonForcesDiagrams.tsx
+function SvgArrow$2({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "5 4" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+var COMMON_FORCES_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"forces-gravitation",
+	"forces-weight-normal",
+	"forces-tension-cables",
+	"forces-spring-hooke",
+	"forces-static-friction",
+	"forces-kinetic-friction",
+	"forces-rolling-friction",
+	"forces-fluid-drag",
+	"forces-linear-drag",
+	"forces-quadratic-drag",
+	"forces-terminal-velocity",
+	"forces-inclined-plane",
+	"forces-connected-bodies",
+	"forces-pulley-system",
+	"forces-atwood-machine",
+	"forces-curved-surfaces",
+	"forces-contact-constraints"
+]);
+function CommonForcesTopicSvgContent({ kind, w, h }) {
+	if (kind === "forces-gravitation") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "108",
+			x2: "272",
+			y2: "108",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5",
+			strokeDasharray: "5 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "88",
+			cy: "108",
+			r: "30",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "88",
+			y: "112",
+			fontSize: "12",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "272",
+			cy: "108",
+			r: "20",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "272",
+			y: "112",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 120,
+			y1: 108,
+			x2: 168,
+			y2: 108,
+			color: "#2563EB",
+			strokeWidth: 2.6,
+			id: "cfg-f12"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 250,
+			y1: 108,
+			x2: 202,
+			y2: 108,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "cfg-f21"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "96",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "F₁₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "220",
+			y: "96",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "F₂₁ = −F₁₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "156",
+			x2: "272",
+			y2: "156",
+			stroke: "#475569",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "150",
+			x2: "88",
+			y2: "162",
+			stroke: "#475569",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "272",
+			y1: "150",
+			x2: "272",
+			y2: "162",
+			stroke: "#475569",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "172",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "r (center-to-center) · F = G m₁ m₂ / r²"
+		})
+	] });
+	if (kind === "forces-weight-normal") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "26",
+			y1: "146",
+			x2: "152",
+			y2: "146",
+			stroke: "#475569",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "66",
+			y: "108",
+			width: "46",
+			height: "38",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 89,
+			y1: 127,
+			x2: 89,
+			y2: 62,
+			color: "#059669",
+			strokeWidth: 2.6,
+			id: "cfwn-n1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 89,
+			y1: 127,
+			x2: 89,
+			y2: 188,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "cfwn-w1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "100",
+			y: "72",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N = mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "100",
+			y: "182",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "W = mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "196,158 334,158 334,82",
+			fill: "#F1F5F9",
+			stroke: "#64748B",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "248",
+			y: "88",
+			width: "38",
+			height: "26",
+			rx: "3",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8",
+			transform: "rotate(-29 267 101)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 267,
+			y1: 101,
+			x2: 240,
+			y2: 52,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "cfwn-n2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 267,
+			y1: 101,
+			x2: 267,
+			y2: 166,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "cfwn-w2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N = mg cos θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "275",
+			y: "152",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "220",
+			y: "152",
+			fontSize: "10",
+			fill: "#334155",
+			children: "θ"
+		})
+	] });
+	if (kind === "forces-tension-cables") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "40",
+			y1: "34",
+			x2: "320",
+			y2: "34",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "82",
+			y1: "34",
+			x2: "178",
+			y2: "108",
+			stroke: "#475569",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "278",
+			y1: "34",
+			x2: "178",
+			y2: "108",
+			stroke: "#475569",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "178",
+			y1: "108",
+			x2: "178",
+			y2: "146",
+			stroke: "#334155",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "154",
+			y: "146",
+			width: "48",
+			height: "34",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "178",
+			y: "167",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "178",
+			cy: "108",
+			r: "4.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 178,
+			y1: 108,
+			x2: 112,
+			y2: 58,
+			color: "#059669",
+			strokeWidth: 2.6,
+			id: "cft-t1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 178,
+			y1: 108,
+			x2: 244,
+			y2: 58,
+			color: "#2563EB",
+			strokeWidth: 2.6,
+			id: "cft-t2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 178,
+			y1: 108,
+			x2: 178,
+			y2: 194,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "cft-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "98",
+			y: "84",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "T₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "246",
+			y: "84",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "T₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "212",
+			y: "182",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "108",
+			y: "48",
+			fontSize: "10",
+			fill: "#475569",
+			children: "α"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "240",
+			y: "48",
+			fontSize: "10",
+			fill: "#475569",
+			children: "β"
+		})
+	] });
+	if (kind === "forces-spring-hooke") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "42",
+			y1: "36",
+			x2: "42",
+			y2: "112",
+			stroke: "#334155",
+			strokeWidth: "3.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "42",
+			y1: "112",
+			x2: "328",
+			y2: "112",
+			stroke: "#94A3B8",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "34",
+			x2: "176",
+			y2: "128",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "28",
+			fontSize: "10",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "x = 0 (relaxed)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+			points: "42,84 68,84 80,68 96,100 112,68 128,100 144,68 160,100 176,68 192,100 208,68 220,84 238,84",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "2.2",
+			strokeLinejoin: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "238",
+			y: "64",
+			width: "44",
+			height: "48",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "92",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 238,
+			y1: 84,
+			x2: 182,
+			y2: 84,
+			color: "#DC2626",
+			strokeWidth: 2.8,
+			id: "cfs-fs"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "54",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Fₛ = −k Δx"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 176,
+			y1: 134,
+			x2: 260,
+			y2: 134,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "cfs-dx"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "150",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "+Δx"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "182",
+			fontSize: "11",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Restoring force always opposes displacement from equilibrium"
+		})
+	] });
+	if (kind === "forces-static-friction") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "168",
+			x2: "328",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "24",
+			x2: "48",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "168",
+			x2: "188",
+			y2: "48",
+			stroke: "#2563EB",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "188",
+			y1: "48",
+			x2: "188",
+			y2: "82",
+			stroke: "#94A3B8",
+			strokeWidth: "1.6",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "188",
+			y1: "82",
+			x2: "314",
+			y2: "82",
+			stroke: "#059669",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "188",
+			cy: "48",
+			r: "4.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "12",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "184",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Fapp"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "38",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "fₛ,ₘₐₓ = μₛ N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "72",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Kinetic: fₖ = μₖ N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "114",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Static: fₛ = Fapp"
+		})
+	] });
+	if (kind === "forces-kinetic-friction") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "30",
+			y1: "146",
+			x2: "330",
+			y2: "146",
+			stroke: "#475569",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "132",
+			y: "96",
+			width: "76",
+			height: "50",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "170",
+			y: "125",
+			fontSize: "12",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 208,
+			y1: 120,
+			x2: 290,
+			y2: 120,
+			color: "#059669",
+			strokeWidth: 2.6,
+			id: "cfkf-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 132,
+			y1: 136,
+			x2: 58,
+			y2: 136,
+			color: "#DC2626",
+			strokeWidth: 2.8,
+			id: "cfkf-fk"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 170,
+			y1: 96,
+			x2: 170,
+			y2: 42,
+			color: "#0284C7",
+			strokeWidth: 2.4,
+			id: "cfkf-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 170,
+			y1: 146,
+			x2: 170,
+			y2: 192,
+			color: "#334155",
+			strokeWidth: 2.4,
+			id: "cfkf-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "254",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Motion v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "90",
+			y: "124",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "fₖ = μₖ N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0284C7",
+			children: "N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "186",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "mg"
+		})
+	] });
+	if (kind === "forces-rolling-friction") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "154",
+			x2: "326",
+			y2: "154",
+			stroke: "#475569",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "170",
+			cy: "100",
+			r: "52",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "170",
+			cy: "100",
+			r: "6",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 170,
+			y1: 100,
+			x2: 244,
+			y2: 100,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "cfrf-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 188,
+			y1: 154,
+			x2: 188,
+			y2: 76,
+			color: "#0284C7",
+			strokeWidth: 2.5,
+			id: "cfrf-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 170,
+			y1: 100,
+			x2: 170,
+			y2: 184,
+			color: "#334155",
+			strokeWidth: 2.4,
+			id: "cfrf-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 170,
+			y1: 154,
+			x2: 106,
+			y2: 154,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "cfrf-fr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "248",
+			y: "96",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v, ω"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "78",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0284C7",
+			children: "N (shifted +d)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "134",
+			y: "172",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "fᵣ = μᵣ N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "178",
+			y: "184",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "mg"
+		})
+	] });
+	if (kind === "forces-fluid-drag") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 64 Q 170 42 302 64",
+			fill: "none",
+			stroke: "#93C5FD",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 84 Q 170 52 302 84",
+			fill: "none",
+			stroke: "#60A5FA",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 128 Q 170 160 302 128",
+			fill: "none",
+			stroke: "#60A5FA",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 148 Q 170 170 302 148",
+			fill: "none",
+			stroke: "#93C5FD",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "172",
+			cy: "106",
+			r: "24",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 196,
+			y1: 106,
+			x2: 268,
+			y2: 106,
+			color: "#059669",
+			strokeWidth: 2.6,
+			id: "cffd-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 148,
+			y1: 106,
+			x2: 76,
+			y2: 106,
+			color: "#DC2626",
+			strokeWidth: 2.8,
+			id: "cffd-fd"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "96",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v (body)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "108",
+			y: "96",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Fdrag"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "186",
+			fontSize: "10",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Viscous shear + pressure wake oppose velocity v"
+		})
+	] });
+	if (kind === "forces-linear-drag" || kind === "forces-quadratic-drag") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "168",
+			x2: "328",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "28",
+			x2: "48",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "54",
+			x2: "324",
+			y2: "54",
+			stroke: "#DC2626",
+			strokeWidth: "1.6",
+			strokeDasharray: "5 4"
+		}),
+		kind === "forces-linear-drag" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 48 168 C 92 90 156 59 320 55",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "168",
+				x2: "112",
+				y2: "54",
+				stroke: "#94A3B8",
+				strokeWidth: "1.4",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "112",
+				cy: "96",
+				r: "4.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "122",
+				y: "106",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "t = τ: 63.2% vₜ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "190",
+				y: "148",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "v(t) = vₜ (1 − e⁻ᵗ/ᵀ)"
+			})
+		] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 168 C 96 106 146 62 320 55",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.8"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "190",
+			y: "148",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v(t) = vₜ tanh(t / τq)"
+		})] }),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "vₜ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "16",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "316",
+			y: "184",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "t"
+		})
+	] });
+	if (kind === "forces-terminal-velocity") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "105",
+			r: "22",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 180,
+			y1: 83,
+			x2: 180,
+			y2: 28,
+			color: "#059669",
+			strokeWidth: 2.8,
+			id: "cftv-fd"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 180,
+			y1: 127,
+			x2: 180,
+			y2: 182,
+			color: "#DC2626",
+			strokeWidth: 2.8,
+			id: "cftv-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "192",
+			y: "52",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Fdrag = mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "192",
+			y: "168",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Weight = mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "a = 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "236",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "v = vₜ = const"
+		})
+	] });
+	if (kind === "forces-inclined-plane") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "48,170 314,170 314,56",
+			fill: "#F1F5F9",
+			stroke: "#64748B",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "164",
+			y: "78",
+			width: "46",
+			height: "30",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2",
+			transform: "rotate(-23 187 93)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 187,
+			y1: 93,
+			x2: 164,
+			y2: 38,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "cfip-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 187,
+			y1: 93,
+			x2: 244,
+			y2: 68,
+			color: "#D97706",
+			strokeWidth: 2.5,
+			id: "cfip-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 187,
+			y1: 93,
+			x2: 187,
+			y2: 166,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "cfip-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N = mg cos θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "252",
+			y: "68",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "f = μ N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "156",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "160",
+			fontSize: "11",
+			fill: "#334155",
+			children: "θ"
+		})
+	] });
+	if (kind === "forces-connected-bodies") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "34",
+			y: "108",
+			width: "210",
+			height: "76",
+			fill: "#F1F5F9",
+			stroke: "#94A3B8",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "256",
+			cy: "94",
+			r: "14",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "86",
+			y: "72",
+			width: "54",
+			height: "36",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "113",
+			y: "94",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "140",
+			y1: "84",
+			x2: "256",
+			y2: "80",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "270",
+			y1: "94",
+			x2: "270",
+			y2: "136",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "250",
+			y: "136",
+			width: "40",
+			height: "36",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "270",
+			y: "158",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 140,
+			y1: 84,
+			x2: 194,
+			y2: 82,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "cfcb-t1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 270,
+			y1: 136,
+			x2: 270,
+			y2: 106,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "cfcb-t2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "72",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "282",
+			y: "124",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "42",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Shared |a| and rope tension T"
+		})
+	] });
+	if (kind === "forces-pulley-system") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "80",
+			y1: "26",
+			x2: "260",
+			y2: "26",
+			stroke: "#334155",
+			strokeWidth: "3.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "144",
+			cy: "54",
+			r: "16",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "144",
+			y1: "26",
+			x2: "144",
+			y2: "54",
+			stroke: "#334155",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "118",
+			r: "16",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "160",
+			y1: "54",
+			x2: "160",
+			y2: "118",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "192",
+			y1: "26",
+			x2: "192",
+			y2: "118",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "128",
+			y1: "54",
+			x2: "108",
+			y2: "130",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 113,
+			y1: 110,
+			x2: 103,
+			y2: 150,
+			color: "#2563EB",
+			strokeWidth: 2.6,
+			id: "cfps-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "134",
+			x2: "176",
+			y2: "152",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "150",
+			y: "152",
+			width: "52",
+			height: "32",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "172",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "72",
+			y: "142",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "F = mg/2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "236",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "2 strands (IMA = 2)"
+		})
+	] });
+	if (kind === "forces-atwood-machine") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "110",
+			y1: "26",
+			x2: "250",
+			y2: "26",
+			stroke: "#334155",
+			strokeWidth: "3.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "26",
+			x2: "180",
+			y2: "58",
+			stroke: "#334155",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "58",
+			r: "24",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "156",
+			y1: "58",
+			x2: "156",
+			y2: "120",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "204",
+			y1: "58",
+			x2: "204",
+			y2: "146",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "136",
+			y: "120",
+			width: "40",
+			height: "32",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "156",
+			y: "140",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "182",
+			y: "146",
+			width: "44",
+			height: "38",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "204",
+			y: "169",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 124,
+			y1: 144,
+			x2: 124,
+			y2: 112,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "cfam-a1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 238,
+			y1: 148,
+			x2: 238,
+			y2: 180,
+			color: "#DC2626",
+			strokeWidth: 2.2,
+			id: "cfam-a2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "108",
+			y: "132",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "a↑"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "246",
+			y: "168",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "a↓"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "278",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "m₂ > m₁"
+		})
+	] });
+	if (kind === "forces-curved-surfaces") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 30 144 Q 110 42 182 114 T 330 116",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "110",
+			cy: "84",
+			r: "9",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 110,
+			y1: 75,
+			x2: 110,
+			y2: 42,
+			color: "#059669",
+			strokeWidth: 2.3,
+			id: "cfcs-n1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 110,
+			y1: 93,
+			x2: 110,
+			y2: 140,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "cfcs-mg1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "110",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "N = m(g − v²/R)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "256",
+			cy: "140",
+			r: "9",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 256,
+			y1: 131,
+			x2: 256,
+			y2: 66,
+			color: "#059669",
+			strokeWidth: 2.8,
+			id: "cfcs-n2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 256,
+			y1: 149,
+			x2: 256,
+			y2: 182,
+			color: "#DC2626",
+			strokeWidth: 2.3,
+			id: "cfcs-mg2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "56",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "N = m(g + v²/R)"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "36",
+			y1: "158",
+			x2: w - 36,
+			y2: "158",
+			stroke: "#475569",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "136",
+			y: "106",
+			width: "88",
+			height: "52",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "158",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "68",
+			x2: "118",
+			y2: "68",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "118",
+			y1: "68",
+			x2: "118",
+			y2: "158",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 180,
+			y1: 158,
+			x2: 180,
+			y2: 68,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "cfcc-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 180,
+			y1: 158,
+			x2: 118,
+			y2: 158,
+			color: "#D97706",
+			strokeWidth: 2.5,
+			id: "cfcc-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 180,
+			y1: 158,
+			x2: 118,
+			y2: 68,
+			color: "#DC2626",
+			strokeWidth: 3,
+			id: "cfcc-r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "192",
+			y: "76",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N (⊥ constraint)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "92",
+			y: "176",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "f (∥ friction)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "64",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "R = N + f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h - 14,
+			fontSize: "10",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Normal + friction form the total surface contact force R"
+		})
+	] });
+}
+function CommonForcesPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "forces-atwood-pulley") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "100",
+			y1: "22",
+			x2: "220",
+			y2: "22",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "160",
+			y1: "22",
+			x2: "160",
+			y2: "52",
+			stroke: "#334155",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "160",
+			cy: "52",
+			r: "20",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "140",
+			y1: "52",
+			x2: "140",
+			y2: "108",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "52",
+			x2: "180",
+			y2: "128",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "122",
+			y: "108",
+			width: "36",
+			height: "32",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "140",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "4 kg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "162",
+			y: "128",
+			width: "36",
+			height: "36",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "150",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "6 kg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "114",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "g = 9.8 m/s²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "132",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "a = ?, T = ?"
+		})
+	] });
+	if (diagram.kind === "forces-spring-friction") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "36",
+			x2: "34",
+			y2: "136",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "136",
+			x2: "292",
+			y2: "136",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+			points: "34,114 54,114 64,100 76,128 88,100 100,128 112,100 122,114 142,114",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "142",
+			y: "96",
+			width: "46",
+			height: "40",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "165",
+			y: "120",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "5 kg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 188,
+			y1: 116,
+			x2: 256,
+			y2: 116,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "pq-fsf-pull"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "224",
+			y: "104",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "k = 200 N/m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "165",
+			y: "160",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Δx = 0.15 m · μₛ = 0.70"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 34 150 Q 160 32 286 150",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "160",
+			cy: "84",
+			r: "8",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 160,
+			y1: 76,
+			x2: 160,
+			y2: 42,
+			color: "#059669",
+			strokeWidth: 2.3,
+			id: "pq-fct-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 160,
+			y1: 92,
+			x2: 160,
+			y2: 140,
+			color: "#DC2626",
+			strokeWidth: 2.4,
+			id: "pq-fct-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "172",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N = ?"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "172",
+			y: "132",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "168",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Hill Crest: R = 40 m, v = 14 m/s, m = 800 kg"
+		})
+	] });
+}
+// src/components/equations/WorkEnergyDiagrams.tsx
+function SvgArrow$1({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "5 4" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+var WORK_ENERGY_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"energy-definition-work",
+	"energy-constant-work",
+	"energy-variable-work",
+	"energy-line-integral",
+	"energy-kinetic",
+	"energy-work-theorem",
+	"energy-conservative-paths",
+	"energy-potential-general",
+	"energy-gravitational-pe",
+	"energy-elastic-pe",
+	"energy-pe-diagram",
+	"energy-equilibrium-stability",
+	"energy-conservation-mech",
+	"energy-dissipative-forces",
+	"energy-power-efficiency",
+	"energy-methods-mechanics",
+	"energy-effective-potential"
+]);
+function WorkEnergyTopicSvgContent({ kind, w, h }) {
+	if (kind === "energy-definition-work") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "150",
+			x2: w - 28,
+			y2: "150",
+			stroke: "#64748B",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "114",
+			width: "52",
+			height: "36",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "90",
+			y: "136",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 116,
+			y1: 132,
+			x2: 268,
+			y2: 132,
+			color: "#059669",
+			strokeWidth: 2.8,
+			id: "we-dw-dr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 90,
+			y1: 114,
+			x2: 182,
+			y2: 50,
+			color: "#DC2626",
+			strokeWidth: 2.8,
+			id: "we-dw-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "182",
+			y1: "50",
+			x2: "182",
+			y2: "132",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 90,
+			y1: 132,
+			x2: 182,
+			y2: 132,
+			color: "#B45309",
+			strokeWidth: 2.4,
+			id: "we-dw-fpar"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 122 132 A 32 32 0 0 0 116 113",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "128",
+			y: "116",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "54",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "F"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "140",
+			y: "146",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "F cos θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "272",
+			y: "136",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Δr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "180",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "W = F · Δr = F Δr cos θ (measured in Joules, J)"
+		})
+	] });
+	if (kind === "energy-constant-work") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "146",
+			x2: w - 28,
+			y2: "146",
+			stroke: "#64748B",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "74",
+			y: "110",
+			width: "48",
+			height: "36",
+			rx: "4",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 122,
+			y1: 128,
+			x2: 252,
+			y2: 128,
+			color: "#2563EB",
+			strokeWidth: 2.8,
+			id: "we-cw-d"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 98,
+			y1: 110,
+			x2: 98,
+			y2: 48,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "we-cw-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 98,
+			y1: 146,
+			x2: 98,
+			y2: 182,
+			color: "#475569",
+			strokeWidth: 2.2,
+			id: "we-cw-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 122,
+			y1: 122,
+			x2: 198,
+			y2: 76,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "we-cw-p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 74,
+			y1: 138,
+			x2: 34,
+			y2: 138,
+			color: "#D97706",
+			strokeWidth: 2.4,
+			id: "we-cw-fk"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "108",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N (W = 0, θ = 90°)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "202",
+			y: "76",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "F (W > 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "48",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#D97706",
+			textAnchor: "middle",
+			children: "f (W < 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "132",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "d"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "26",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Constant Force: W = F d cos θ (positive, zero, or negative)"
+		})
+	] });
+	if (kind === "energy-variable-work") {
+		const gx0 = 54;
+		const gy0 = 152;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: gy0,
+				x2: w - 30,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: "30",
+				x2: gx0,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M 88 ${gy0} L 88 98 Q 144 42 204 82 Q 252 110 278 62 L 278 ${gy0} Z`,
+				fill: "#DBEAFE",
+				fillOpacity: "0.82"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "164",
+				y: "69",
+				width: "16",
+				height: 83,
+				fill: "#2563EB",
+				fillOpacity: "0.35",
+				stroke: "#1D4ED8",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 68 118 Q 144 40 204 82 Q 252 110 296 48",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 26,
+				y: "42",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F(x)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w - 28,
+				y: 156,
+				fontSize: "11",
+				fill: "#475569",
+				children: "x"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "88",
+				y: 168,
+				fontSize: "10",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: "x₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: 168,
+				fontSize: "10",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: "x₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "172",
+				y: 168,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				textAnchor: "middle",
+				children: "dx"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "196",
+				y: "128",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: "W = ∫ F(x) dx"
+			})
+		] });
+	}
+	if (kind === "energy-line-integral") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "40",
+			y1: "162",
+			x2: w - 30,
+			y2: "162",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "24",
+			x2: "48",
+			y2: h - 24,
+			stroke: "#94A3B8",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 74 148 Q 130 56 206 110 T 296 52",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "74",
+			cy: "148",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "296",
+			cy: "52",
+			r: "5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "94",
+			r: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 94,
+			x2: 224,
+			y2: 98,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "we-li-dr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 94,
+			x2: 208,
+			y2: 48,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "we-li-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "68",
+			y: "160",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "304",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "214",
+			y: "48",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "F(r)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "230",
+			y: "108",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "dr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "186",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "W = ∫_C F · dr = ∫ (Fx dx + Fy dy + Fz dz)"
+		})
+	] });
+	if (kind === "energy-kinetic") {
+		const gx0 = 56;
+		const gy0 = 154;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: gy0,
+				x2: w - 32,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: "28",
+				x2: gx0,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: `M ${gx0} ${gy0} Q 186 150 296 42`,
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "176",
+				cy: "126",
+				r: "4.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "296",
+				cy: "42",
+				r: "4.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "176",
+				y1: "126",
+				x2: "176",
+				y2: gy0,
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "296",
+				y1: "42",
+				x2: "296",
+				y2: gy0,
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 36,
+				y: "42",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "K"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w - 28,
+				y: 158,
+				fontSize: "11",
+				fill: "#475569",
+				children: "v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "176",
+				y: 170,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				textAnchor: "middle",
+				children: "v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "296",
+				y: 170,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "2v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "116",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "K = ½mv²"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "242",
+				y: "42",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "4K (quadruples!)"
+			})
+		] });
+	}
+	if (kind === "energy-work-theorem") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "44",
+			width: "84",
+			height: "106",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "68",
+			y: "66",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Initial State"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "46",
+			y: "102",
+			width: "44",
+			height: "36",
+			fill: "#3B82F6",
+			rx: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "68",
+			y: "92",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "K₁ = ½mv₁²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 120,
+			y1: 96,
+			x2: 236,
+			y2: 96,
+			color: "#059669",
+			strokeWidth: 3,
+			id: "we-wet-arr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "178",
+			y: "80",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "+ Wnet"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "178",
+			y: "118",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "ΣF · Δr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "246",
+			y: "44",
+			width: "88",
+			height: "106",
+			rx: "8",
+			fill: "#ECFDF5",
+			stroke: "#059669",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "290",
+			y: "66",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Final State"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "268",
+			y: "76",
+			width: "44",
+			height: "62",
+			fill: "#10B981",
+			rx: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "290",
+			y: "156",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "K₂ = K₁ + Wnet"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "184",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Wnet = ΔK = ½mv₂² − ½mv₁²"
+		})
+	] });
+	if (kind === "energy-conservative-paths") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "20",
+			y: "24",
+			width: "152",
+			height: "156",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#93C5FD",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "96",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Conservative (Gravity)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "48",
+			cy: "142",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "144",
+			cy: "70",
+			r: "5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 142 Q 72 64 144 70",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 142 Q 124 148 144 70",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "96",
+			y: "166",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "W₁ = W₂ (∮ F·dr = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "188",
+			y: "24",
+			width: "152",
+			height: "156",
+			rx: "8",
+			fill: "#FFF7ED",
+			stroke: "#FDBA74",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#C2410C",
+			textAnchor: "middle",
+			children: "Nonconservative (Friction)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "214",
+			cy: "142",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "314",
+			cy: "70",
+			r: "5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "214",
+			y1: "142",
+			x2: "314",
+			y2: "70",
+			stroke: "#D97706",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 214 142 L 314 142 L 314 70",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "166",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#9A3412",
+			textAnchor: "middle",
+			children: "|Wlong| > |Wshort|"
+		})
+	] });
+	if (kind === "energy-potential-general") {
+		const gx0 = 56;
+		const gy0 = 152;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: gy0,
+				x2: w - 30,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: "28",
+				x2: gx0,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 76 144 Q 160 120 286 42",
+				fill: "none",
+				stroke: "#7C3AED",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "156",
+				y1: "108",
+				x2: "256",
+				y2: "62",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "206",
+				cy: "85",
+				r: "5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+				x1: 206,
+				y1: 85,
+				x2: 156,
+				y2: 85,
+				color: "#DC2626",
+				strokeWidth: 2.6,
+				id: "we-pg-f"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 30,
+				y: "42",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#7C3AED",
+				children: "U(x)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w - 28,
+				y: 156,
+				fontSize: "11",
+				fill: "#475569",
+				children: "x"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "150",
+				y: "76",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "F = −dU/dx"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "196",
+				y: "176",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: "Force points downhill toward lower potential energy"
+			})
+		] });
+	}
+	if (kind === "energy-gravitational-pe") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "36",
+			y1: "158",
+			x2: w - 36,
+			y2: "158",
+			stroke: "#334155",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "44",
+			y: "174",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "Reference level y = 0 (Ug = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "110",
+			cy: "54",
+			r: "14",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "110",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "156",
+			y1: "54",
+			x2: "156",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "150",
+			y1: "54",
+			x2: "162",
+			y2: "54",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "150",
+			y1: "158",
+			x2: "162",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "168",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "height y"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 110,
+			y1: 72,
+			x2: 110,
+			y2: 116,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "we-gpe-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "102",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "92",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "Ug = m g y"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "114",
+			fontSize: "10",
+			fill: "#475569",
+			children: "Wg = −ΔUg"
+		})
+	] });
+	if (kind === "energy-elastic-pe") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "36",
+			y1: "24",
+			x2: "36",
+			y2: "76",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 36 50 L 52 40 L 64 60 L 76 40 L 88 60 L 100 40 L 112 50 L 130 50",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "130",
+			y: "34",
+			width: "38",
+			height: "32",
+			rx: "4",
+			fill: "#DCFCE7",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "104",
+			y1: "22",
+			x2: "104",
+			y2: "82",
+			stroke: "#94A3B8",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "104",
+			y: "94",
+			fontSize: "9",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "x = 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "149",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "200",
+			y1: "158",
+			x2: "334",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "267",
+			y1: "36",
+			x2: "267",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 212 52 Q 267 244 322 52",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "275",
+			y: "46",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Us = ½kx²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "326",
+			y: "172",
+			fontSize: "10",
+			fill: "#475569",
+			children: "+x"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "172",
+			fontSize: "10",
+			fill: "#475569",
+			children: "−x"
+		})
+	] });
+	if (kind === "energy-pe-diagram") {
+		const gx0 = 44;
+		const gy0 = 166;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: gy0,
+				x2: w - 24,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: "22",
+				x2: gx0,
+				y2: gy0,
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: gx0,
+				y: "30",
+				width: "44",
+				height: 136,
+				fill: "#FEE2E2",
+				fillOpacity: "0.65"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "276",
+				y: "30",
+				width: "60",
+				height: 136,
+				fill: "#FEE2E2",
+				fillOpacity: "0.65"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 74 36 Q 112 162 184 134 Q 252 108 292 36",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx0,
+				y1: "76",
+				x2: w - 24,
+				y2: "76",
+				stroke: "#059669",
+				strokeWidth: "2.2",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "88",
+				cy: "76",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "276",
+				cy: "76",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+				x1: 184,
+				y1: 76,
+				x2: 184,
+				y2: 134,
+				color: "#D97706",
+				strokeWidth: 2.2,
+				id: "we-ped-k"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 50,
+				y: "68",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "E = K + U"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "192",
+				y: "108",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#D97706",
+				children: "K = E − U"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "88",
+				y: "178",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "x min"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "276",
+				y: "178",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "x max"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "306",
+				y: "54",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#991B1B",
+				textAnchor: "middle",
+				children: "Forbidden"
+			})
+		] });
+	}
+	if (kind === "energy-equilibrium-stability") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 74 Q 78 158 118 74 Q 158 32 198 74",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "220",
+			y1: "126",
+			x2: "328",
+			y2: "126",
+			stroke: "#059669",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "78",
+			cy: "116",
+			r: "6",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "158",
+			cy: "53",
+			r: "6",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "274",
+			cy: "120",
+			r: "6",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "78",
+			y: "144",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Stable (U\" > 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "158",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Unstable (U\" < 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "146",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Neutral (U\" = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "182",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Equilibrium at dU/dx = 0; sign of d²U/dx² decides stability"
+		})
+	] });
+	if (kind === "energy-conservation-mech") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 36 52 Q 86 52 128 148 Q 166 178 214 96",
+			fill: "none",
+			stroke: "#334155",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "52",
+			cy: "52",
+			r: "7",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "152",
+			cy: "162",
+			r: "7",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "52",
+			y: "36",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "All Ug"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "152",
+			y: "184",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "All K"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "236",
+			y: "42",
+			width: "100",
+			height: "128",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "286",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "E = K + U = const"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "250",
+			y: "76",
+			width: "20",
+			height: "72",
+			fill: "#2563EB",
+			rx: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "162",
+			fontSize: "9",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "Top"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "280",
+			y: "112",
+			width: "20",
+			height: "36",
+			fill: "#2563EB",
+			rx: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "280",
+			y: "76",
+			width: "20",
+			height: "36",
+			fill: "#059669",
+			rx: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "290",
+			y: "162",
+			fontSize: "9",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Mid"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "310",
+			y: "76",
+			width: "20",
+			height: "72",
+			fill: "#059669",
+			rx: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "320",
+			y: "162",
+			fontSize: "9",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Low"
+		})
+	] });
+	if (kind === "energy-dissipative-forces") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "142",
+			x2: w - 28,
+			y2: "142",
+			stroke: "#64748B",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "84",
+			y: "106",
+			width: "50",
+			height: "36",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 134,
+			y1: 124,
+			x2: 212,
+			y2: 124,
+			color: "#2563EB",
+			strokeWidth: 2.5,
+			id: "we-df-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 84,
+			y1: 132,
+			x2: 38,
+			y2: 132,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "we-df-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "114",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Δx"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "58",
+			y: "122",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "fk"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "228",
+			y: "42",
+			width: "104",
+			height: "84",
+			rx: "6",
+			fill: "#FFF7ED",
+			stroke: "#FDBA74"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "280",
+			y: "62",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#C2410C",
+			textAnchor: "middle",
+			children: "Energy Audit"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "280",
+			y: "84",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "ΔEmech = −fk d"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "280",
+			y: "104",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "ΔEth = +fk d"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "176",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Total energy E = K + U + Eth remains strictly conserved"
+		})
+	] });
+	if (kind === "energy-power-efficiency") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "24",
+			y: "64",
+			width: "84",
+			height: "62",
+			rx: "8",
+			fill: "#FEF3C7",
+			stroke: "#D97706",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "66",
+			y: "92",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#92400E",
+			textAnchor: "middle",
+			children: "Input Power"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "66",
+			y: "108",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#92400E",
+			textAnchor: "middle",
+			children: "P in"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 108,
+			y1: 95,
+			x2: 148,
+			y2: 95,
+			color: "#D97706",
+			strokeWidth: 2.6,
+			id: "we-pe-in"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "150",
+			y: "54",
+			width: "76",
+			height: "82",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "90",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Machine"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "106",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "η = Pout/Pin"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 226,
+			y1: 84,
+			x2: 266,
+			y2: 84,
+			color: "#059669",
+			strokeWidth: 2.8,
+			id: "we-pe-out"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "268",
+			y: "54",
+			width: "72",
+			height: "58",
+			rx: "8",
+			fill: "#ECFDF5",
+			stroke: "#059669",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "304",
+			y: "80",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Useful P"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "304",
+			y: "96",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "P = F · v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 188,
+			y1: 136,
+			x2: 188,
+			y2: 166,
+			color: "#DC2626",
+			strokeWidth: 2.4,
+			id: "we-pe-loss"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "182",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Waste Heat P loss"
+		})
+	] });
+	if (kind === "energy-methods-mechanics") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 48 Q 48 144 128 144 L 240 144",
+			fill: "none",
+			stroke: "#334155",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "48",
+			cy: "64",
+			r: "7",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 240 144 L 252 134 L 260 154 L 268 134 L 276 154 L 284 144 L 298 144",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "298",
+			y1: "122",
+			x2: "298",
+			y2: "166",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "64",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "1. Height h (Ug)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "164",
+			y: "132",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "2. Rough strip (fk d)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "268",
+			y: "114",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "3. Spring (½kx²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "184",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Energy methods jump straight from initial to final states without time t"
+		})
+	] });
+	const gx0 = 46;
+	const gy0 = 112;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: gx0,
+			y1: gy0,
+			x2: w - 24,
+			y2: gy0,
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: gx0,
+			y1: "22",
+			x2: gx0,
+			y2: h - 22,
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 62 32 Q 90 100 318 108",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 68 186 Q 112 126 318 118",
+			fill: "none",
+			stroke: "#0284C7",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 74 28 Q 92 168 134 156 Q 190 132 318 115",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: gx0,
+			y1: "138",
+			x2: w - 24,
+			y2: "138",
+			stroke: "#059669",
+			strokeWidth: "2",
+			strokeDasharray: "5 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "96",
+			cy: "138",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "204",
+			cy: "138",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "128",
+			cy: "156",
+			r: "4",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "+L²/(2mr²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "122",
+			y: "184",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0284C7",
+			children: "−GMm/r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "132",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "E < 0 (Bound)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "102",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "U eff(r)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "128",
+			y: "172",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "r₀"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w - 22,
+			y: 124,
+			fontSize: "10",
+			fill: "#475569",
+			children: "r"
+		})
+	] });
+}
+function WorkEnergyPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "energy-force-distance") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "42",
+			y1: "152",
+			x2: "294",
+			y2: "152",
+			stroke: "#64748B",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "42",
+			y1: "24",
+			x2: "42",
+			y2: "152",
+			stroke: "#64748B",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "42,152 132,54 222,54 268,152",
+			fill: "#DBEAFE",
+			fillOpacity: "0.85"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+			points: "42,152 132,54 222,54 268,152",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "132",
+			y1: "54",
+			x2: "132",
+			y2: "152",
+			stroke: "#94A3B8",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "222",
+			y1: "54",
+			x2: "222",
+			y2: "152",
+			stroke: "#94A3B8",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "12",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "F (N)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "14",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "12"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "42",
+			y: "168",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "132",
+			y: "168",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "222",
+			y: "168",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "268",
+			y: "168",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "10 m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "112",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "W = Area"
+		})
+	] });
+	if (diagram.kind === "energy-pe-well") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "42",
+			y1: "154",
+			x2: "294",
+			y2: "154",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "42",
+			y1: "22",
+			x2: "42",
+			y2: "154",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 62 38 Q 112 152 162 84 Q 204 28 242 128 Q 266 154 286 44",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "42",
+			y1: "76",
+			x2: "292",
+			y2: "76",
+			stroke: "#059669",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "112",
+			cy: "116",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "196",
+			cy: "54",
+			r: "4.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "12",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "U(x)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "70",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "E = 10 J"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "112",
+			y: "134",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "A (2 J)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "44",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "B (14 J)"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 42 Q 66 140 144 140 L 236 140",
+			fill: "none",
+			stroke: "#334155",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "48",
+			cy: "56",
+			r: "7",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 236 140 L 246 130 L 254 150 L 262 130 L 270 150 L 278 140 L 290 140",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "290",
+			y1: "118",
+			x2: "290",
+			y2: "162",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "m = 2 kg, h = 5 m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "130",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Rough: 20 J loss"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "112",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "k = 400 N/m"
+		})
+	] });
+}
 // src/components/equations/VectorDiagramSvg.tsx
 function SvgArrow({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
@@ -46184,7 +53527,13 @@ var NEWTON_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"newton-inertial-frames",
 	"newton-impulse-momentum",
 	"newton-constraint-forces",
-	"newton-third-law-pairs"
+	"newton-third-law-pairs",
+	"newton-momentum-conservation",
+	"newton-action-reaction-id",
+	"newton-fundamental-forces",
+	"newton-free-body-diagram",
+	"newton-multiple-force-system",
+	"newton-applications-incline"
 ]);
 function NewtonTopicSvgContent({ kind, w, h }) {
 	if (kind === "newton-standard-body") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
@@ -46871,7 +54220,7 @@ function NewtonTopicSvgContent({ kind, w, h }) {
 			children: "Δp_x = 2mv_x"
 		})
 	] });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+	if (kind === "newton-third-law-pairs") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
 			x1: "24",
 			y1: "146",
@@ -46962,6 +54311,901 @@ function NewtonTopicSvgContent({ kind, w, h }) {
 			fill: "#334155",
 			textAnchor: "middle",
 			children: "|F₁,₂| = |F₂,₁|  while  a₁ / a₂ = m₂ / m₁"
+		})
+	] });
+	if (kind === "newton-momentum-conservation") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "28",
+			y: "28",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "Before (Isolated System)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "26",
+			y1: "84",
+			x2: w - 26,
+			y2: "84",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "52",
+			y: "52",
+			width: "38",
+			height: "32",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "71",
+			y: "72",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 90,
+			y1: 68,
+			x2: 148,
+			y2: 68,
+			color: "#2563EB",
+			strokeWidth: 2.4,
+			id: "nmc-p1i"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "120",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "p₁ᵢ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "206",
+			y: "48",
+			width: "46",
+			height: "36",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "229",
+			y: "70",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "70",
+			fontSize: "10",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "p_tot = const"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "28",
+			y: "114",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "After (F_ext = 0 ⇒ Δp₁ + Δp₂ = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "26",
+			y1: "168",
+			x2: w - 26,
+			y2: "168",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "86",
+			y: "136",
+			width: "38",
+			height: "32",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "105",
+			y: "156",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 86,
+			y1: 152,
+			x2: 52,
+			y2: 152,
+			color: "#2563EB",
+			strokeWidth: 2.2,
+			id: "nmc-p1f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "220",
+			y: "132",
+			width: "46",
+			height: "36",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "243",
+			y: "154",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 266,
+			y1: 150,
+			x2: 334,
+			y2: 150,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "nmc-p2f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "302",
+			y: "140",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "p₂_f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "192",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "p₁ᵢ + p₂ᵢ = p₁_f + p₂_f"
+		})
+	] });
+	if (kind === "newton-action-reaction-id") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "132",
+			y: "56",
+			width: "96",
+			height: "32",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "76",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Book"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "78",
+			y: "92",
+			width: "204",
+			height: "16",
+			rx: "3",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "104",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Table Surface"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 156,
+			y1: 56,
+			x2: 156,
+			y2: 22,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "nari-nb"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 204,
+			y1: 108,
+			x2: 204,
+			y2: 144,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "nari-nt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "34",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "end",
+			children: "N (Table→Book)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "212",
+			y: "138",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "start",
+			children: "N' (Book→Table)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "180",
+			cy: "176",
+			rx: "68",
+			ry: "18",
+			fill: "#FEF3C7",
+			stroke: "#D97706",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "180",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#92400E",
+			textAnchor: "middle",
+			children: "Earth"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 156,
+			y1: 88,
+			x2: 156,
+			y2: 146,
+			color: "#DC2626",
+			strokeWidth: 2.2,
+			id: "nari-gb"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 180,
+			y1: 158,
+			x2: 180,
+			y2: 126,
+			color: "#DC2626",
+			strokeWidth: 2.2,
+			id: "nari-ge"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "138",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "end",
+			children: "W (Earth→Book)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "180",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "W' (Book→Earth)"
+		})
+	] });
+	if (kind === "newton-fundamental-forces") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "20",
+			y: "24",
+			width: "152",
+			height: "74",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "30",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Gravity & Normal"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "76",
+			y: "54",
+			width: "40",
+			height: "24",
+			rx: "3",
+			fill: "#DBEAFE",
+			stroke: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 96,
+			y1: 54,
+			x2: 96,
+			y2: 30,
+			color: "#059669",
+			strokeWidth: 2,
+			id: "nff-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 96,
+			y1: 78,
+			x2: 96,
+			y2: 94,
+			color: "#DC2626",
+			strokeWidth: 2,
+			id: "nff-w"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "104",
+			y: "44",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "104",
+			y: "92",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "188",
+			y: "24",
+			width: "152",
+			height: "74",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "198",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Rope Tension T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "264",
+			y1: "48",
+			x2: "264",
+			y2: "70",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "248",
+			y: "70",
+			width: "32",
+			height: "20",
+			rx: "3",
+			fill: "#FEF3C7",
+			stroke: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 264,
+			y1: 70,
+			x2: 264,
+			y2: 48,
+			color: "#2563EB",
+			strokeWidth: 2.2,
+			id: "nff-t"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "272",
+			y: "60",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "20",
+			y: "110",
+			width: "152",
+			height: "76",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "30",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Friction (f ≤ μ_s N)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "168",
+			x2: "158",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "74",
+			y: "142",
+			width: "42",
+			height: "26",
+			rx: "3",
+			fill: "#E0E7FF",
+			stroke: "#4F46E5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 116,
+			y1: 155,
+			x2: 154,
+			y2: 155,
+			color: "#2563EB",
+			strokeWidth: 2,
+			id: "nff-pull"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 74,
+			y1: 164,
+			x2: 38,
+			y2: 164,
+			color: "#DC2626",
+			strokeWidth: 2.2,
+			id: "nff-fr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "52",
+			y: "156",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "f_s, f_k"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "188",
+			y: "110",
+			width: "152",
+			height: "76",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "198",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Elastic Spring (−kx)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "202",
+			y1: "138",
+			x2: "202",
+			y2: "176",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 202 157 L 214 149 L 222 165 L 230 149 L 238 165 L 246 157 L 260 157",
+			fill: "none",
+			stroke: "#475569",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "260",
+			y: "143",
+			width: "34",
+			height: "28",
+			rx: "3",
+			fill: "#DCFCE7",
+			stroke: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 260,
+			y1: 157,
+			x2: 224,
+			y2: 157,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "nff-sp"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "298",
+			y: "162",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "F_s = −kx"
+		})
+	] });
+	if (kind === "newton-free-body-diagram") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "28",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Physical Scene"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "22",
+			y1: "154",
+			x2: "156",
+			y2: "154",
+			stroke: "#334155",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "58",
+			y: "114",
+			width: "52",
+			height: "40",
+			rx: "4",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "110",
+			y1: "128",
+			x2: "150",
+			y2: "108",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "84",
+			y: "138",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "176",
+			y: "20",
+			width: "164",
+			height: "168",
+			rx: "8",
+			fill: "#FFFFFF",
+			stroke: "#2563EB",
+			strokeWidth: "1.6",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "258",
+			y: "38",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Isolated FBD of m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "256",
+			cy: "112",
+			r: "6",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 256,
+			y1: 112,
+			x2: 256,
+			y2: 54,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "nfbd-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 256,
+			y1: 112,
+			x2: 256,
+			y2: 168,
+			color: "#0F172A",
+			strokeWidth: 2.5,
+			id: "nfbd-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 256,
+			y1: 112,
+			x2: 316,
+			y2: 84,
+			color: "#2563EB",
+			strokeWidth: 2.5,
+			id: "nfbd-t"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 256,
+			y1: 112,
+			x2: 198,
+			y2: 112,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "nfbd-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "62",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "168",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "312",
+			y: "78",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "192",
+			y: "104",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "f_k"
+		})
+	] });
+	if (kind === "newton-multiple-force-system") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "24",
+			y1: "142",
+			x2: w - 24,
+			y2: "142",
+			stroke: "#64748B",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "102",
+			width: "46",
+			height: "40",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "87",
+			y: "126",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "110",
+			y1: "122",
+			x2: "188",
+			y2: "122",
+			stroke: "#334155",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 110,
+			y1: 112,
+			x2: 146,
+			y2: 112,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "nmfs-t1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 188,
+			y1: 112,
+			x2: 152,
+			y2: 112,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "nmfs-t2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "128",
+			y: "102",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "170",
+			y: "102",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "−T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "188",
+			y: "96",
+			width: "54",
+			height: "46",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "215",
+			y: "123",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 242,
+			y1: 119,
+			x2: 322,
+			y2: 119,
+			color: "#DC2626",
+			strokeWidth: 3,
+			id: "nmfs-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "284",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "F_drive"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "42",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Shared Acceleration: a = F_net / (m₁ + m₂)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "174",
+			fontSize: "10",
+			fontWeight: "600",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Internal tension T cancels in system FBD, solved via m₁ FBD"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "48,168 308,168 308,68",
+			fill: "#F1F5F9",
+			stroke: "#64748B",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "162",
+			y: "76",
+			width: "44",
+			height: "28",
+			rx: "3",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8",
+			transform: "rotate(-21 184 90)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 184,
+			y1: 90,
+			x2: 160,
+			y2: 34,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "nai-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 184,
+			y1: 90,
+			x2: 184,
+			y2: 162,
+			color: "#0F172A",
+			strokeWidth: 2.5,
+			id: "nai-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 184,
+			y1: 90,
+			x2: 236,
+			y2: 70,
+			color: "#D97706",
+			strokeWidth: 2.5,
+			id: "nai-fk"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+			x1: 184,
+			y1: 90,
+			x2: 126,
+			y2: 112,
+			color: "#DC2626",
+			strokeWidth: 2.4,
+			dashed: true,
+			id: "nai-par"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "end",
+			children: "N = mg cos θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "192",
+			y: "158",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "68",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "f_k = μ_k N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "106",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "mg sin θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "84",
+			y: "160",
+			fontSize: "10",
+			fill: "#334155",
+			children: "θ"
 		})
 	] });
 }
@@ -49753,6 +57997,8 @@ function TopicDiagramSvg({ spec }) {
 	const isKinematics2D = KINEMATICS_2D_DIAGRAM_KINDS.has(spec.kind);
 	const isCircularMotion = CIRCULAR_MOTION_DIAGRAM_KINDS.has(spec.kind);
 	const isNewton = NEWTON_DIAGRAM_KINDS.has(spec.kind);
+	const isCommonForces = COMMON_FORCES_DIAGRAM_KINDS.has(spec.kind);
+	const isWorkEnergy = WORK_ENERGY_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -49792,6 +58038,14 @@ function TopicDiagramSvg({ spec }) {
 					w,
 					h
 				}) : isNewton ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NewtonTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isCommonForces ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommonForcesTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isWorkEnergy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkEnergyTopicSvgContent, {
 					kind: spec.kind,
 					w,
 					h
@@ -51342,7 +59596,184 @@ function PracticeDiagramSvg({ diagram }) {
 							fill: "#DC2626",
 							children: "F = ?"
 						})
-					] })
+					] }),
+					diagram.kind === "newton-coupled-blocks" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "20",
+							y1: "142",
+							x2: "300",
+							y2: "142",
+							stroke: "#64748B",
+							strokeWidth: "2"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "52",
+							y: "106",
+							width: "44",
+							height: "36",
+							rx: "4",
+							fill: "#DBEAFE",
+							stroke: "#2563EB",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "74",
+							y: "128",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#1E40AF",
+							textAnchor: "middle",
+							children: "2 kg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "96",
+							y1: "124",
+							x2: "146",
+							y2: "124",
+							stroke: "#334155",
+							strokeWidth: "2.2"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "121",
+							y: "114",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#059669",
+							textAnchor: "middle",
+							children: "T = ?"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "146",
+							y: "100",
+							width: "54",
+							height: "42",
+							rx: "4",
+							fill: "#FEE2E2",
+							stroke: "#DC2626",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "173",
+							y: "125",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#991B1B",
+							textAnchor: "middle",
+							children: "4 kg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 200,
+							y1: 121,
+							x2: 272,
+							y2: 121,
+							color: "#DC2626",
+							strokeWidth: 2.6,
+							id: "pq-ncb-f"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "238",
+							y: "108",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#DC2626",
+							textAnchor: "middle",
+							children: "30 N"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "160",
+							y: "50",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#334155",
+							textAnchor: "middle",
+							children: "Frictionless Coupled System"
+						})
+					] }),
+					diagram.kind === "newton-momentum-collision" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							x1: "20",
+							y1: "132",
+							x2: "300",
+							y2: "132",
+							stroke: "#94A3B8",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "56",
+							y: "92",
+							width: "40",
+							height: "40",
+							rx: "4",
+							fill: "#DBEAFE",
+							stroke: "#2563EB",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "76",
+							y: "116",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#1E40AF",
+							textAnchor: "middle",
+							children: "3 kg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow, {
+							x1: 96,
+							y1: 112,
+							x2: 148,
+							y2: 112,
+							color: "#2563EB",
+							strokeWidth: 2.5,
+							id: "pq-nmc-v"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "122",
+							y: "100",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#2563EB",
+							textAnchor: "middle",
+							children: "4 m/s"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "196",
+							y: "96",
+							width: "36",
+							height: "36",
+							rx: "4",
+							fill: "#FEE2E2",
+							stroke: "#DC2626",
+							strokeWidth: "1.8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "214",
+							y: "118",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#991B1B",
+							textAnchor: "middle",
+							children: "1 kg"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "214",
+							y: "84",
+							fontSize: "10",
+							fill: "#64748B",
+							textAnchor: "middle",
+							children: "v₂ᵢ = 0"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+							x: "160",
+							y: "44",
+							fontSize: "10",
+							fontWeight: "700",
+							fill: "#0F172A",
+							textAnchor: "middle",
+							children: "Stick Together (v_f = ?)"
+						})
+					] }),
+					(diagram.kind === "forces-atwood-pulley" || diagram.kind === "forces-spring-friction" || diagram.kind === "forces-curved-track") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommonForcesPracticeSvgContent, { diagram }),
+					(diagram.kind === "energy-force-distance" || diagram.kind === "energy-pe-well" || diagram.kind === "energy-ramp-spring") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkEnergyPracticeSvgContent, { diagram })
 				]
 			})
 		});
@@ -51457,7 +59888,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const chapter = getChapterById(chapterId) ?? getChapterById("vectors");
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
-	const labName = chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -89390,7 +97821,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$4 = {
+var DEFAULT_DISPLAY$6 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -89400,7 +97831,7 @@ var DEFAULT_DISPLAY$4 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -89459,7 +97890,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$4);
+		setDisplayOptions(DEFAULT_DISPLAY$6);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -91879,7 +100310,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY$3 = {
+var DEFAULT_DISPLAY$5 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -91890,7 +100321,7 @@ var DEFAULT_DISPLAY$3 = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -91928,7 +100359,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$3);
+		setDisplayOptions(DEFAULT_DISPLAY$5);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -93309,7 +101740,7 @@ function Kinematics2DCanvas(props) {
 	});
 }
 // src/simulations/kinematics2d/Kinematics2DLab.tsx
-var DEFAULT_DISPLAY$2 = {
+var DEFAULT_DISPLAY$4 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -93320,7 +101751,7 @@ var DEFAULT_DISPLAY$2 = {
 function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
 	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -93374,7 +101805,7 @@ function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$2);
+		setDisplayOptions(DEFAULT_DISPLAY$4);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "kinematics2d-vectors") {
@@ -94255,7 +102686,7 @@ function conicOrbitRadius(eccentricity, semiLatusRectum, thetaRad) {
 	return semiLatusRectum / denom;
 }
 // src/simulations/circular/CircularMotionCanvas.tsx
-function drawArrow$1(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$3(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -94401,10 +102832,10 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const p1y = oy - rPx * Math.sin(theta1);
 			const p2x = ox + rPx * Math.cos(theta2);
 			const p2y = oy - rPx * Math.sin(theta2);
-			drawArrow$1(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
+			drawArrow$3(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
 			if (showResultant) {
-				drawArrow$1(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
-				drawArrow$1(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
+				drawArrow$3(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
+				drawArrow$3(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
 				if (showLabels) {
 					const midX = (p1x + p2x) / 2;
 					const midY = (p1y + p2y) / 2;
@@ -94417,8 +102848,8 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const { rHat, thetaHat } = polarUnitVectors(theta1);
 			const basisLen = sideBySide ? 44 : 38;
 			if (showComponents) {
-				drawArrow$1(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
-				drawArrow$1(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
+				drawArrow$3(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
+				drawArrow$3(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
 				if (showLabels) {
 					drawBadge$1(ctx, p1x + rHat.x * (basisLen + 14), p1y - rHat.y * (basisLen + 14), "r̂", "#0284C7", "center");
 					drawBadge$1(ctx, p1x + thetaHat.x * (basisLen + 15), p1y - thetaHat.y * (basisLen + 15), "θ̂", "#059669", "center");
@@ -94463,9 +102894,9 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const v1y = vy0 - sign * b1.y * vLen;
 				const v2x = vx0 + sign * b2.x * vLen;
 				const v2y = vy0 - sign * b2.y * vLen;
-				drawArrow$1(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
-				drawArrow$1(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
-				drawArrow$1(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawArrow$3(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$3(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$3(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
 				drawBadge$1(ctx, v1x + sign * b1.x * 12, v1y - sign * b1.y * 12, "v₁", "#059669", "center");
 				drawBadge$1(ctx, v2x + sign * b2.x * 12, v2y - sign * b2.y * 12, "v₂", "#0284C7", "center");
 				drawBadge$1(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv → −r̂", "#DC2626", "center");
@@ -94476,8 +102907,8 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.beginPath();
 				ctx.arc(ux0, uy0, 34, 0, Math.PI * 2);
 				ctx.stroke();
-				drawArrow$1(ctx, ux0, uy0, ux0 + rHat.x * 34, uy0 - rHat.y * 34, "#0284C7", 2.2);
-				drawArrow$1(ctx, ux0, uy0, ux0 + thetaHat.x * 34, uy0 - thetaHat.y * 34, "#059669", 2.2);
+				drawArrow$3(ctx, ux0, uy0, ux0 + rHat.x * 34, uy0 - rHat.y * 34, "#0284C7", 2.2);
+				drawArrow$3(ctx, ux0, uy0, ux0 + thetaHat.x * 34, uy0 - thetaHat.y * 34, "#059669", 2.2);
 				drawBadge$1(ctx, panelX + panelW * .5, h - 28, "dr̂/dt = ω θ̂   ·   dθ̂/dt = −ω r̂", "#334155", "center");
 			} else {
 				const topY = plotH + 8;
@@ -94506,9 +102937,9 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const v1y = vy0 - sign * b1.y * vLen;
 				const v2x = vx0 + sign * b2.x * vLen;
 				const v2y = vy0 - sign * b2.y * vLen;
-				drawArrow$1(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
-				drawArrow$1(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
-				drawArrow$1(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawArrow$3(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$3(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$3(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
 				drawBadge$1(ctx, v1x + sign * b1.x * 13, v1y - sign * b1.y * 13, "v₁", "#059669", "center");
 				drawBadge$1(ctx, v2x + sign * b2.x * 13, v2y - sign * b2.y * 13, "v₂", "#0284C7", "center");
 				drawBadge$1(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv", "#DC2626", "center");
@@ -94534,8 +102965,8 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.beginPath();
 				ctx.arc(ux0, uy0, uRad, 0, Math.PI * 2);
 				ctx.stroke();
-				drawArrow$1(ctx, ux0, uy0, ux0 + rHat.x * uRad, uy0 - rHat.y * uRad, "#0284C7", 2.4);
-				drawArrow$1(ctx, ux0, uy0, ux0 + thetaHat.x * uRad, uy0 - thetaHat.y * uRad, "#059669", 2.4);
+				drawArrow$3(ctx, ux0, uy0, ux0 + rHat.x * uRad, uy0 - rHat.y * uRad, "#0284C7", 2.4);
+				drawArrow$3(ctx, ux0, uy0, ux0 + thetaHat.x * uRad, uy0 - thetaHat.y * uRad, "#059669", 2.4);
 				drawBadge$1(ctx, ux0 + rHat.x * (uRad + 14), uy0 - rHat.y * (uRad + 14), "r̂", "#0284C7", "center");
 				drawBadge$1(ctx, ux0 + thetaHat.x * (uRad + 14), uy0 - thetaHat.y * (uRad + 14), "θ̂", "#059669", "center");
 				drawBadge$1(ctx, rightX + cardW * .5, topY + panelH - 18, "dr̂/dt = ωθ̂ · dθ̂/dt = −ωr̂", "#334155", "center");
@@ -94569,12 +103000,12 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			ctx.stroke();
 			const velScale = sideBySide ? 6.5 : 4.2;
 			const accScale = sideBySide ? 3.2 : 2.1;
-			drawArrow$1(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
+			drawArrow$3(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
 			if (showComponents) {
-				drawArrow$1(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
-				drawArrow$1(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
+				drawArrow$3(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
+				drawArrow$3(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
 			}
-			if (showResultant) drawArrow$1(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
+			if (showResultant) drawArrow$3(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
@@ -94750,7 +103181,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const base3d = rightHandCircular3D(rPerp, theta, omega, alphaZ);
 			const rPt = project(r3.x, r3.y, r3.z);
 			const centerRingPt = project(0, 0, zRing);
-			drawArrow$1(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
+			drawArrow$3(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
 			if (Math.abs(zRing) > .05) {
 				ctx.strokeStyle = "#93C5FD";
 				ctx.lineWidth = 1.4;
@@ -94762,20 +103193,20 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.setLineDash([]);
 			}
 			const omegaTip = project(0, 0, Math.max(-3.2, Math.min(4, omega * .9)));
-			drawArrow$1(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
+			drawArrow$3(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
 			if (Math.abs(alphaZ) > .05) {
 				const aBase = project(.28, 0, 0);
 				const aTip = project(.28, 0, Math.max(-3, Math.min(3.8, alphaZ * .8)));
-				drawArrow$1(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
+				drawArrow$3(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
 				if (showLabels) drawBadge$1(ctx, aTip.x + 10, aTip.y, "α", "#D97706");
 			}
 			const vScale = .36;
 			const vTip = project(r3.x + base3d.v3.x * vScale, r3.y + base3d.v3.y * vScale, r3.z);
-			drawArrow$1(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
+			drawArrow$3(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
 			if (showComponents) {
 				const acScale = .16;
 				const acTip = project(r3.x + base3d.aCentripetal3.x * acScale, r3.y + base3d.aCentripetal3.y * acScale, r3.z);
-				drawArrow$1(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
+				drawArrow$3(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
 				if (showLabels) drawBadge$1(ctx, acTip.x - 14, acTip.y - 12, "ω × v", "#DC2626", "center");
 			}
 			ctx.fillStyle = "#0F172A";
@@ -94827,22 +103258,22 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const cur = spiralStateAtTime(spiralType, r0, radialRate, omega, tNow);
 			const px = ox + cur.rVec.x * pxPerM;
 			const py = oy - cur.rVec.y * pxPerM;
-			drawArrow$1(ctx, ox, oy, px, py, "#2563EB", 2.2);
+			drawArrow$3(ctx, ox, oy, px, py, "#2563EB", 2.2);
 			const { rHat, thetaHat } = polarUnitVectors(cur.theta);
 			const vScale = 13;
 			const aScale = 4;
 			if (showComponents) {
-				drawArrow$1(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
-				drawArrow$1(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
+				drawArrow$3(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
+				drawArrow$3(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
 			}
-			drawArrow$1(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
+			drawArrow$3(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
 			const acTipX = px + cur.aCentripetalVec.x * aScale;
 			const acTipY = py - cur.aCentripetalVec.y * aScale;
 			const corTipX = px + cur.aCoriolisVec.x * aScale;
 			const corTipY = py - cur.aCoriolisVec.y * aScale;
-			drawArrow$1(ctx, px, py, acTipX, acTipY, "#DC2626", 2.3);
-			drawArrow$1(ctx, px, py, corTipX, corTipY, "#D97706", 2.8);
-			if (showResultant) drawArrow$1(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
+			drawArrow$3(ctx, px, py, acTipX, acTipY, "#DC2626", 2.3);
+			drawArrow$3(ctx, px, py, corTipX, corTipY, "#D97706", 2.8);
+			if (showResultant) drawArrow$3(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
@@ -94899,7 +103330,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const len = Math.max(20, Math.min(64, 90 / Math.max(.8, curR * curR)));
 			const ux = xP / Math.max(1e-4, Math.hypot(xP, yP));
 			const uy = yP / Math.max(1e-4, Math.hypot(xP, yP));
-			drawArrow$1(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
+			drawArrow$3(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
@@ -94977,7 +103408,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 	});
 }
 // src/simulations/circular/CircularMotionLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$3 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -94988,7 +103419,7 @@ var DEFAULT_DISPLAY$1 = {
 function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
 	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -95034,7 +103465,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$1);
+		setDisplayOptions(DEFAULT_DISPLAY$3);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "circular-polar-vectors") {
@@ -95976,8 +104407,76 @@ function thirdLawPair(m1, m2, forceOn1By2, duration = 1) {
 		netDeltaP: deltaP1 + deltaP2
 	};
 }
+/**
+* 1D Conservation of Linear Momentum for isolated two-body collisions/recoil (Section 5.7):
+* p_total = m1*v1i + m2*v2i = m1*v1f + m2*v2f, parameterized by coefficient of restitution e in [0, 1].
+*/
+function momentumConservationCollision(m1, v1i, m2, v2i, restitution = 1) {
+	const safeM1 = Math.max(.05, m1);
+	const safeM2 = Math.max(.05, m2);
+	const e = Math.max(0, Math.min(1, restitution));
+	const pInitial = safeM1 * v1i + safeM2 * v2i;
+	const v1f = (safeM1 * v1i + safeM2 * v2i - safeM2 * e * (v1i - v2i)) / (safeM1 + safeM2);
+	const v2f = (safeM1 * v1i + safeM2 * v2i + safeM1 * e * (v1i - v2i)) / (safeM1 + safeM2);
+	return {
+		pInitial,
+		pFinal: safeM1 * v1f + safeM2 * v2f,
+		v1f,
+		v2f,
+		deltaP1: safeM1 * (v1f - v1i),
+		deltaP2: safeM2 * (v2f - v2i),
+		keInitial: .5 * safeM1 * v1i * v1i + .5 * safeM2 * v2i * v2i,
+		keFinal: .5 * safeM1 * v1f * v1f + .5 * safeM2 * v2f * v2f
+	};
+}
+/**
+* Inclined plane with static and kinetic friction (Sections 5.9, 5.10, 5.13).
+* Positive down-slope direction.
+*/
+function inclineWithFriction(mass, inclineDeg, muS, muK, g = 9.8) {
+	const rad = inclineDeg * Math.PI / 180;
+	const weight = mass * g;
+	const normalMag = weight * Math.cos(rad);
+	const gravityDownSlope = weight * Math.sin(rad);
+	const maxStaticFriction = Math.max(0, muS) * normalMag;
+	const kineticFriction = Math.max(0, muK) * normalMag;
+	const isSliding = gravityDownSlope > maxStaticFriction + 1e-9;
+	return {
+		weight,
+		normalMag,
+		gravityDownSlope,
+		maxStaticFriction,
+		kineticFriction,
+		isSliding,
+		frictionMag: isSliding ? kineticFriction : gravityDownSlope,
+		accelDownSlope: (isSliding ? Math.max(0, gravityDownSlope - kineticFriction) : 0) / Math.max(.05, mass)
+	};
+}
+/**
+* Coupled two-block system pulled/pushed horizontally on a rough surface (Section 5.12):
+* Drive force F pulls lead block m2 connected by rope (or pushing m1 -> m2) with kinetic friction muK.
+*/
+function twoBodyCoupledSystem(m1, m2, driveForceN, muK = 0, g = 9.8) {
+	const safeM1 = Math.max(.1, m1);
+	const safeM2 = Math.max(.1, m2);
+	const totalMass = safeM1 + safeM2;
+	const friction1 = Math.max(0, muK) * safeM1 * g;
+	const friction2 = Math.max(0, muK) * safeM2 * g;
+	const totalFriction = friction1 + friction2;
+	const moving = driveForceN > totalFriction;
+	const netForce = moving ? driveForceN - totalFriction : 0;
+	const accel = netForce / totalMass;
+	return {
+		totalMass,
+		friction1,
+		friction2,
+		netForce,
+		accel,
+		internalForce: moving ? friction1 + safeM1 * accel : Math.min(driveForceN, friction1)
+	};
+}
 // src/simulations/newtonsLaws/NewtonsLawsCanvas.tsx
-function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$2(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -96082,7 +104581,7 @@ function drawCartesianGrid(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabel
 	}
 }
 function NewtonsLawsCanvas(props) {
-	const { mode, tNow, forceMassSubMode, stdMassKg, appliedForceN, unknownMassKg, f1Mag, f1AngleDeg, f2Mag, f2AngleDeg, equilibriumEnabled, puckMassKg, trainV0, trainAccel, impulseSubMode, pulseShape, pulsePeakN, pulseDurationS, cartMassKg, cartV0, constraintGeometry, inclineDeg, appliedUpForceN, gasMoleculeCount, gasSpeedX, gasBoxLengthM, mass1Kg, mass2Kg, pushForceN, showGrid, showAxisLabels, showLabels, showComponents, showResultant, zoom, ariaLabel } = props;
+	const { mode, tNow, forceMassSubMode, stdMassKg, appliedForceN, unknownMassKg, f1Mag, f1AngleDeg, f2Mag, f2AngleDeg, equilibriumEnabled, puckMassKg, trainV0, trainAccel, impulseSubMode, pulseShape, pulsePeakN, pulseDurationS, cartMassKg, cartV0, constraintGeometry, inclineDeg, muK, appliedUpForceN, coupledM1Kg, coupledM2Kg, coupledDriveN, gasMoleculeCount, gasSpeedX, gasBoxLengthM, thirdLawSubMode, mass1Kg, mass2Kg, pushForceN, collisionV1i, collisionRestitution, showGrid, showAxisLabels, showLabels, showComponents, showResultant, zoom, ariaLabel } = props;
 	const containerRef = (0, import_react.useRef)(null);
 	const canvasRef = (0, import_react.useRef)(null);
 	const [containerWidth, setContainerWidth] = (0, import_react.useState)(520);
@@ -96171,10 +104670,10 @@ function NewtonsLawsCanvas(props) {
 					const springEnd = Math.min(w - 30, bx + blockW / 2 + 44);
 					drawSpring(ctx, bx + blockW / 2, trackY - 4, springEnd, 6, 4.5, "#475569");
 					const forceArrowLen = Math.max(24, Math.min(72, appliedForceN * 5));
-					drawArrow(ctx, springEnd, trackY - 4, Math.min(w - 14, springEnd + forceArrowLen), trackY - 4, "#DC2626", 2.6);
+					drawArrow$2(ctx, springEnd, trackY - 4, Math.min(w - 14, springEnd + forceArrowLen), trackY - 4, "#DC2626", 2.6);
 					if (showComponents) {
 						const aLen = Math.max(16, Math.min(82, accelVal * 8.5));
-						drawArrow(ctx, bx, trackY + 38, Math.min(w - 18, bx + aLen), trackY + 38, color, 2.2);
+						drawArrow$2(ctx, bx, trackY + 38, Math.min(w - 18, bx + aLen), trackY + 38, color, 2.2);
 					}
 					if (showLabels) {
 						drawBadge(ctx, Math.min(w - 64, springEnd + 6), trackY - 22, `F = ${formatNum(appliedForceN, 1)} N`, "#DC2626");
@@ -96270,11 +104769,11 @@ function NewtonsLawsCanvas(props) {
 				ctx.stroke();
 				ctx.restore();
 			}
-			drawArrow(ctx, ox, oy, p1.x, p1.y, "#2563EB", 2.8);
-			drawArrow(ctx, ox, oy, p2.x, p2.y, "#059669", 2.8);
-			if (showResultant) drawArrow(ctx, ox, oy, pSum.x, pSum.y, "#F59E0B", 2.2, true);
+			drawArrow$2(ctx, ox, oy, p1.x, p1.y, "#2563EB", 2.8);
+			drawArrow$2(ctx, ox, oy, p2.x, p2.y, "#059669", 2.8);
+			if (showResultant) drawArrow$2(ctx, ox, oy, pSum.x, pSum.y, "#F59E0B", 2.2, true);
 			if (equilibriumEnabled) {
-				drawArrow(ctx, ox, oy, pEq.x, pEq.y, "#DC2626", 3);
+				drawArrow$2(ctx, ox, oy, pEq.x, pEq.y, "#DC2626", 3);
 				ctx.save();
 				ctx.strokeStyle = "rgba(220, 38, 38, 0.35)";
 				ctx.lineWidth = 2;
@@ -96343,10 +104842,10 @@ function NewtonsLawsCanvas(props) {
 			const s0 = subPt(0, 0);
 			const s1 = subPt(f1.x, f1.y);
 			const s2 = subPt(fNet.x, fNet.y);
-			drawArrow(ctx, s0.x, s0.y, s1.x, s1.y, "#2563EB", 2.4);
-			drawArrow(ctx, s1.x, s1.y, s2.x, s2.y, "#059669", 2.4);
-			if (equilibriumEnabled) drawArrow(ctx, s2.x, s2.y, s0.x, s0.y, "#DC2626", 2.6);
-			else drawArrow(ctx, s0.x, s0.y, s2.x, s2.y, "#D97706", 2.6, true);
+			drawArrow$2(ctx, s0.x, s0.y, s1.x, s1.y, "#2563EB", 2.4);
+			drawArrow$2(ctx, s1.x, s1.y, s2.x, s2.y, "#059669", 2.4);
+			if (equilibriumEnabled) drawArrow$2(ctx, s2.x, s2.y, s0.x, s0.y, "#DC2626", 2.6);
+			else drawArrow$2(ctx, s0.x, s0.y, s2.x, s2.y, "#D97706", 2.6, true);
 			if (showLabels) {
 				drawBadge(ctx, (s0.x + s1.x) / 2, (s0.y + s1.y) / 2 - 10, "F₁", "#2563EB", "center");
 				drawBadge(ctx, (s1.x + s2.x) / 2 + 8, (s1.y + s2.y) / 2, "F₂", "#059669", "left");
@@ -96415,7 +104914,7 @@ function NewtonsLawsCanvas(props) {
 			ctx.beginPath();
 			ctx.roundRect(clampedPuckPx - 12, puckY - 12, 24, 16, 4);
 			ctx.fill();
-			drawArrow(ctx, clampedPuckPx, puckY - 18, clampedPuckPx + Math.min(48, trainV0 * 6), puckY - 18, "#2563EB", 2.2);
+			drawArrow$2(ctx, clampedPuckPx, puckY - 18, clampedPuckPx + Math.min(48, trainV0 * 6), puckY - 18, "#2563EB", 2.2);
 			if (showLabels) drawBadge(ctx, clampedPuckPx, puckY - 34, `v = ${formatNum(trainV0, 1)} m/s, a = 0`, "#2563EB", "center");
 			ctx.fillStyle = gal.isInertial ? "#F0FDF4" : "#FEF2F2";
 			ctx.strokeStyle = gal.isInertial ? "#BBF7D0" : "#FECACA";
@@ -96457,7 +104956,7 @@ function NewtonsLawsCanvas(props) {
 			if (!gal.isInertial) {
 				const pseudoDir = gal.apparentPseudoForce >= 0 ? 1 : -1;
 				const arrowLen = Math.max(22, Math.min(64, Math.abs(gal.apparentPseudoForce) * 5.5));
-				drawArrow(ctx, puckPrimeX, puckPrimeY - 2, puckPrimeX + pseudoDir * arrowLen, puckPrimeY - 2, "#DC2626", 2.6, true);
+				drawArrow$2(ctx, puckPrimeX, puckPrimeY - 2, puckPrimeX + pseudoDir * arrowLen, puckPrimeY - 2, "#DC2626", 2.6, true);
 				if (showLabels) drawBadge(ctx, puckPrimeX + pseudoDir * (arrowLen * .5), puckPrimeY - 22, `F_pseudo = ${formatNum(gal.apparentPseudoForce, 2)} N`, "#DC2626", "center");
 			} else if (showLabels) drawBadge(ctx, cabinCenterX, puckPrimeY - 26, "Inertial Frame (A_frame = 0): Puck stays at x' = 0", "#059669", "center");
 			if (showLabels) drawBadge(ctx, w - 24, botY + 22, gal.isInertial ? "Inertial · Galileo Ship" : `Non-Inertial (a' = ${formatNum(gal.aPrime, 2)} m/s²)`, gal.isInertial ? "#059669" : "#DC2626", "right");
@@ -96551,7 +105050,7 @@ function NewtonsLawsCanvas(props) {
 				ctx.textBaseline = "middle";
 				ctx.fillText(`${formatNum(cartMassKg, 1)} kg`, cartX, trackY);
 				const vLen = Math.max(16, Math.min(72, Math.abs(res.vAtT) * 5));
-				drawArrow(ctx, cartX + 26, trackY, cartX + 26 + Math.sign(res.vAtT || 1) * vLen, trackY, "#059669", 2.5);
+				drawArrow$2(ctx, cartX + 26, trackY, cartX + 26 + Math.sign(res.vAtT || 1) * vLen, trackY, "#059669", 2.5);
 				if (showLabels) drawBadge(ctx, cartX, trackY - 30, `v(t) = ${formatNum(res.vAtT, 2)} m/s`, "#059669", "center");
 				const barY = h - 78;
 				ctx.fillStyle = "#F8FAFC";
@@ -96624,8 +105123,8 @@ function NewtonsLawsCanvas(props) {
 						ctx.stroke();
 					}
 				}
-				drawArrow(ctx, rightWallX - 4, boxY + boxH * .5, rightWallX - 52, boxY + boxH * .5, "#059669", 2.8);
-				drawArrow(ctx, rightWallX + 4, boxY + boxH * .5, rightWallX + 36, boxY + boxH * .5, "#DC2626", 2.6);
+				drawArrow$2(ctx, rightWallX - 4, boxY + boxH * .5, rightWallX - 52, boxY + boxH * .5, "#059669", 2.8);
+				drawArrow$2(ctx, rightWallX + 4, boxY + boxH * .5, rightWallX + 36, boxY + boxH * .5, "#DC2626", 2.6);
 				if (showLabels) {
 					drawBadge(ctx, 44, 26, `Gas Chamber L = ${formatNum(gasBoxLengthM, 2)} m · N = ${gasMoleculeCount}`, "#0F172A");
 					drawBadge(ctx, rightWallX - 10, boxY + boxH * .5 - 24, "Wall Constraint N(t)", "#059669", "right");
@@ -96647,9 +105146,82 @@ function NewtonsLawsCanvas(props) {
 				ctx.fillText(`Mean Wall Constraint Force F_avg = ${(gas.totalAvgForce * 0x56bc75e2d63100000).toFixed(2)}×10⁻²⁰ N   ·   Pressure P = F/A`, 38, infoY + 48);
 				return;
 			}
+			if (constraintGeometry === "coupled") {
+				const sys = twoBodyCoupledSystem(coupledM1Kg, coupledM2Kg, coupledDriveN, muK);
+				const trackY = h * .44;
+				if (showGrid) drawCartesianGrid(ctx, w, h * .72, w * .5, trackY + 26, 36 * zoom, true, false);
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.moveTo(28, trackY + 24);
+				ctx.lineTo(w - 28, trackY + 24);
+				ctx.stroke();
+				const shiftPx = Math.min(8, .5 * sys.accel * tNow * tNow) / 8 * Math.max(80, w - 340);
+				const w1 = Math.max(40, Math.min(64, 34 + coupledM1Kg * 4));
+				const w2 = Math.max(44, Math.min(72, 36 + coupledM2Kg * 4));
+				const b1X = 76 + shiftPx;
+				const b2X = b1X + w1 / 2 + 68 + w2 / 2;
+				ctx.strokeStyle = "#334155";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				ctx.moveTo(b1X + w1 / 2, trackY);
+				ctx.lineTo(b2X - w2 / 2, trackY);
+				ctx.stroke();
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.roundRect(b1X - w1 / 2, trackY - 22, w1, 44, 6);
+				ctx.fill();
+				ctx.fillStyle = "#FFFFFF";
+				ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "center";
+				ctx.textBaseline = "middle";
+				ctx.fillText(`m₁=${formatNum(coupledM1Kg, 1)}kg`, b1X, trackY);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.roundRect(b2X - w2 / 2, trackY - 24, w2, 48, 6);
+				ctx.fill();
+				ctx.fillStyle = "#FFFFFF";
+				ctx.fillText(`m₂=${formatNum(coupledM2Kg, 1)}kg`, b2X, trackY);
+				const fScale = Math.min(86, 68 * zoom) / Math.max(coupledDriveN, 20);
+				const driveLen = Math.max(24, coupledDriveN * fScale);
+				const tensLen = Math.max(16, sys.internalForce * fScale);
+				drawArrow$2(ctx, b2X + w2 / 2, trackY, Math.min(w - 16, b2X + w2 / 2 + driveLen), trackY, "#DC2626", 2.8);
+				drawArrow$2(ctx, b1X + w1 / 2, trackY - 12, b1X + w1 / 2 + tensLen, trackY - 12, "#059669", 2.4);
+				drawArrow$2(ctx, b2X - w2 / 2, trackY - 12, b2X - w2 / 2 - tensLen, trackY - 12, "#059669", 2.4);
+				if (showComponents && muK > 0) {
+					const fk1Len = Math.max(12, sys.friction1 * fScale);
+					const fk2Len = Math.max(12, sys.friction2 * fScale);
+					drawArrow$2(ctx, b1X - w1 / 2, trackY + 14, b1X - w1 / 2 - fk1Len, trackY + 14, "#D97706", 2.2);
+					drawArrow$2(ctx, b2X - w2 / 2, trackY + 14, b2X - w2 / 2 - fk2Len, trackY + 14, "#D97706", 2.2);
+				}
+				if (showLabels) {
+					drawBadge(ctx, 20, 24, `Coupled Two-Block System (Sec 5.12): a = ${formatNum(sys.accel, 2)} m/s²`, "#0F172A");
+					drawBadge(ctx, (b1X + b2X) / 2, trackY - 30, `T = ${formatNum(sys.internalForce, 1)} N`, "#059669", "center");
+					drawBadge(ctx, Math.min(w - 50, b2X + w2 / 2 + driveLen * .5), trackY - 20, `F = ${formatNum(coupledDriveN, 0)} N`, "#DC2626", "center");
+				}
+				const cardY = h - 102;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.roundRect(22, cardY, w - 44, 84, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "left";
+				ctx.fillText(`System View: F_net = ${formatNum(sys.netForce, 1)} N on M = ${formatNum(sys.totalMass, 1)} kg  →  a = ${formatNum(sys.accel, 2)} m/s²`, 36, cardY + 26);
+				ctx.fillStyle = "#047857";
+				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText(`Trailing Block m₁ FBD: T = f₁ + m₁a = ${formatNum(sys.friction1, 1)} + ${formatNum(coupledM1Kg * sys.accel, 1)} = ${formatNum(sys.internalForce, 1)} N`, 36, cardY + 52);
+				return;
+			}
 			const thetaDeg = constraintGeometry === "table" ? 0 : inclineDeg;
 			const thetaRad = thetaDeg * Math.PI / 180;
 			const cData = constraintForceAnalysis(cartMassKg, thetaDeg, appliedUpForceN);
+			const fricData = inclineWithFriction(cartMassKg, thetaDeg, muK, muK);
+			const effectiveFk = cData.liftOff ? 0 : muK * cData.normalMag;
+			const accelWithFriction = Math.max(0, cData.parallelForce - effectiveFk) / Math.max(.1, cartMassKg);
 			if (showGrid) drawCartesianGrid(ctx, w, h, w * .5, h * .78, 36 * zoom, true, false);
 			const baseLeftX = 54;
 			const baseRightX = w - 54;
@@ -96701,25 +105273,112 @@ function NewtonsLawsCanvas(props) {
 			const fScale = Math.min(110, 92 * zoom) / Math.max(cData.weight, 10);
 			const wLen = cData.weight * fScale;
 			const nLen = cData.normalMag * fScale;
-			drawArrow(ctx, bx, by, bx, by + wLen, "#0F172A", 2.8);
+			drawArrow$2(ctx, bx, by, bx, by + wLen, "#0F172A", 2.8);
 			if (showLabels) drawBadge(ctx, bx + 8, by + wLen - 6, `mg = ${formatNum(cData.weight, 1)} N`, "#0F172A");
 			if (nLen > 2) {
-				drawArrow(ctx, bx, by, bx + nx * nLen, by + ny * nLen, "#059669", 2.9);
+				drawArrow$2(ctx, bx, by, bx + nx * nLen, by + ny * nLen, "#059669", 2.9);
 				if (showLabels) drawBadge(ctx, bx + nx * nLen + 8, by + ny * nLen, `N = ${formatNum(cData.normalMag, 1)} N`, "#059669");
 			} else if (showLabels) drawBadge(ctx, bx + 28, by - 26, "Lift-off! N = 0", "#DC2626");
 			if (appliedUpForceN > .2) {
 				const upLen = appliedUpForceN * fScale;
-				drawArrow(ctx, bx, by, bx + nx * upLen, by + ny * upLen - 4, "#2563EB", 2.2, true);
+				drawArrow$2(ctx, bx, by, bx + nx * upLen, by + ny * upLen - 4, "#2563EB", 2.2, true);
 				if (showLabels) drawBadge(ctx, bx - 8, by - upLen * .6, `F_up = ${formatNum(appliedUpForceN, 1)} N`, "#2563EB", "right");
 			}
 			if (thetaDeg > 0 && showComponents) {
 				const perpLen = cData.weight * Math.cos(thetaRad) * fScale;
 				const parLen = cData.parallelForce * fScale;
-				drawArrow(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, "#64748B", 1.9, true);
-				drawArrow(ctx, bx, by, bx + tx * parLen, by + ty * parLen, "#DC2626", 2.5);
+				drawArrow$2(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, "#64748B", 1.9, true);
+				drawArrow$2(ctx, bx, by, bx + tx * parLen, by + ty * parLen, "#DC2626", 2.5);
+				if (effectiveFk > .2) {
+					const fkLen = Math.min(parLen * 1.1, effectiveFk * fScale);
+					drawArrow$2(ctx, bx, by, bx - tx * fkLen, by - ty * fkLen, "#D97706", 2.5);
+					if (showLabels) drawBadge(ctx, bx - tx * fkLen - 6, by - ty * fkLen - 8, `f_k = ${formatNum(effectiveFk, 1)} N`, "#B45309", "right");
+				}
 				if (showLabels) drawBadge(ctx, bx + tx * parLen + 8, by + ty * parLen + 8, `mg sin θ = ${formatNum(cData.parallelForce, 1)} N`, "#DC2626");
 			}
-			if (showLabels) drawBadge(ctx, 20, 24, thetaDeg === 0 ? "Horizontal Table Constraint (a_y = 0 -> N = mg − F_up)" : `Frictionless Incline θ = ${thetaDeg}° · a_∥ = ${formatNum(cData.parallelAccel, 2)} m/s²`, "#1E293B");
+			if (showLabels) {
+				const clampedAccel = fricData.isSliding || appliedUpForceN > 0 ? accelWithFriction : 0;
+				drawBadge(ctx, 20, 24, thetaDeg === 0 ? "Horizontal Table FBD (a_y = 0 -> N = mg − F_up)" : `Incline θ = ${thetaDeg}° (μ_k = ${formatNum(muK, 2)}) · a_∥ = ${formatNum(muK === 0 ? cData.parallelAccel : clampedAccel, 2)} m/s²`, "#1E293B");
+			}
+			return;
+		}
+		if (thirdLawSubMode === "collision") {
+			const col = momentumConservationCollision(mass1Kg, collisionV1i, mass2Kg, 0, collisionRestitution);
+			const tImpact = .9;
+			const isBefore = tNow <= tImpact;
+			const trackY = h * .5;
+			const centerX = w * .5;
+			if (showGrid) drawCartesianGrid(ctx, w, h * .72, centerX, trackY + 26, 36 * zoom, true, false);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 3;
+			ctx.beginPath();
+			ctx.moveTo(24, trackY + 26);
+			ctx.lineTo(w - 24, trackY + 26);
+			ctx.stroke();
+			const w1 = Math.max(38, Math.min(68, 30 + Math.cbrt(mass1Kg) * 9));
+			const w2 = Math.max(38, Math.min(68, 30 + Math.cbrt(mass2Kg) * 9));
+			const impactX = centerX + 10;
+			const pxPerM = 28 * zoom;
+			const x1 = isBefore ? impactX - w1 / 2 - (tImpact - tNow) * collisionV1i * pxPerM : impactX - w1 / 2 + (tNow - tImpact) * col.v1f * pxPerM;
+			const x2 = isBefore ? impactX + w2 / 2 : impactX + w2 / 2 + (tNow - tImpact) * col.v2f * pxPerM;
+			const c1X = Math.max(42, Math.min(w - 42, x1));
+			const c2X = Math.max(42, Math.min(w - 42, x2));
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.roundRect(c1X - w1 / 2, trackY - 22, w1, 44, 6);
+			ctx.fill();
+			ctx.fillStyle = "#FFFFFF";
+			ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.textBaseline = "middle";
+			ctx.fillText(`m₁=${formatNum(mass1Kg, 0)}kg`, c1X, trackY);
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.roundRect(c2X - w2 / 2, trackY - 22, w2, 44, 6);
+			ctx.fill();
+			ctx.fillStyle = "#FFFFFF";
+			ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, trackY);
+			const v1Now = isBefore ? collisionV1i : col.v1f;
+			const v2Now = isBefore ? 0 : col.v2f;
+			if (Math.abs(v1Now) > .05) drawArrow$2(ctx, c1X, trackY - 34, c1X + Math.sign(v1Now) * Math.min(72, Math.abs(v1Now) * 10), trackY - 34, "#2563EB", 2.6);
+			if (Math.abs(v2Now) > .05) drawArrow$2(ctx, c2X, trackY - 34, c2X + Math.sign(v2Now) * Math.min(72, Math.abs(v2Now) * 10), trackY - 34, "#DC2626", 2.6);
+			if (showLabels) {
+				drawBadge(ctx, centerX, 24, isBefore ? `Before Collision (t = ${formatNum(tNow, 2)} s): Total Momentum P = ${formatNum(col.pInitial, 1)} kg·m/s` : `After Collision (e = ${formatNum(collisionRestitution, 1)}): Total Momentum P = ${formatNum(col.pFinal, 1)} kg·m/s`, "#0F172A", "center");
+				drawBadge(ctx, c1X, trackY - 52, `v₁ = ${formatNum(v1Now, 2)} m/s`, "#2563EB", "center");
+				drawBadge(ctx, c2X, trackY + 46, `v₂ = ${formatNum(v2Now, 2)} m/s`, "#DC2626", "center");
+			}
+			const barBoxY = h - 98;
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.roundRect(22, barBoxY, w - 44, 84, 10);
+			ctx.fill();
+			ctx.stroke();
+			const p1Now = mass1Kg * v1Now;
+			const p2Now = mass2Kg * v2Now;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText(`Conservation of Momentum (Sec 5.7): p₁ = ${formatNum(p1Now, 1)}   +   p₂ = ${formatNum(p2Now, 1)}   =   ${formatNum(p1Now + p2Now, 1)} kg·m/s`, centerX, barBoxY + 24);
+			const maxBarW = Math.max(100, w - 210);
+			const maxP = Math.max(Math.abs(col.pInitial), Math.abs(p1Now), Math.abs(p2Now), 10);
+			const drawBar = (y, label, val, color) => {
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "left";
+				ctx.fillText(label, 38, y + 6);
+				ctx.fillStyle = "#E2E8F0";
+				ctx.beginPath();
+				ctx.roundRect(114, y - 1, maxBarW, 12, 4);
+				ctx.fill();
+				ctx.fillStyle = color;
+				ctx.beginPath();
+				ctx.roundRect(114, y - 1, Math.max(4, Math.abs(val) / maxP * maxBarW), 12, 4);
+				ctx.fill();
+			};
+			drawBar(barBoxY + 44, "P_total", p1Now + p2Now, "#059669");
+			drawBar(barBoxY + 64, "p₂ (target)", p2Now, "#DC2626");
 			return;
 		}
 		const tPush = .6;
@@ -96767,8 +105426,8 @@ function NewtonsLawsCanvas(props) {
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, iceY);
 		const fArrowLen = Math.max(34, Math.min(76, pushForceN * .28));
-		drawArrow(ctx, c1X, iceY - 36, c1X - fArrowLen, iceY - 36, "#2563EB", isPushing ? 3 : 1.6, !isPushing);
-		drawArrow(ctx, c2X, iceY - 36, c2X + fArrowLen, iceY - 36, "#DC2626", isPushing ? 3 : 1.6, !isPushing);
+		drawArrow$2(ctx, c1X, iceY - 36, c1X - fArrowLen, iceY - 36, "#2563EB", isPushing ? 3 : 1.6, !isPushing);
+		drawArrow$2(ctx, c2X, iceY - 36, c2X + fArrowLen, iceY - 36, "#DC2626", isPushing ? 3 : 1.6, !isPushing);
 		if (showLabels) {
 			drawBadge(ctx, c1X - fArrowLen * .5, iceY - 56, `F₁,₂ = −${formatNum(pushForceN, 0)} N`, "#2563EB", "center");
 			drawBadge(ctx, c2X + fArrowLen * .5, iceY - 56, `F₂,₁ = +${formatNum(pushForceN, 0)} N`, "#DC2626", "center");
@@ -96777,8 +105436,8 @@ function NewtonsLawsCanvas(props) {
 			const maxA = Math.max(Math.abs(pair.a1), Math.abs(pair.a2), 1);
 			const a1Len = Math.max(14, Math.abs(pair.a1) / maxA * 62);
 			const a2Len = Math.max(14, Math.abs(pair.a2) / maxA * 62);
-			drawArrow(ctx, c1X, iceY + 42, c1X - a1Len, iceY + 42, "#1D4ED8", 2.2);
-			drawArrow(ctx, c2X, iceY + 42, c2X + a2Len, iceY + 42, "#B91C1C", 2.2);
+			drawArrow$2(ctx, c1X, iceY + 42, c1X - a1Len, iceY + 42, "#1D4ED8", 2.2);
+			drawArrow$2(ctx, c2X, iceY + 42, c2X + a2Len, iceY + 42, "#B91C1C", 2.2);
 			if (showLabels) {
 				drawBadge(ctx, c1X, iceY + 62, `a₁ = ${formatNum(pair.a1, 2)} m/s²`, "#1D4ED8", "center");
 				drawBadge(ctx, c2X, iceY + 62, `a₂ = +${formatNum(pair.a2, 2)} m/s²`, "#B91C1C", "center");
@@ -96843,13 +105502,20 @@ function NewtonsLawsCanvas(props) {
 		cartV0,
 		constraintGeometry,
 		inclineDeg,
+		muK,
 		appliedUpForceN,
+		coupledM1Kg,
+		coupledM2Kg,
+		coupledDriveN,
 		gasMoleculeCount,
 		gasSpeedX,
 		gasBoxLengthM,
+		thirdLawSubMode,
 		mass1Kg,
 		mass2Kg,
 		pushForceN,
+		collisionV1i,
+		collisionRestitution,
 		showGrid,
 		showAxisLabels,
 		showLabels,
@@ -96872,7 +105538,7 @@ function NewtonsLawsCanvas(props) {
 	});
 }
 // src/simulations/newtonsLaws/NewtonsLawsLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$2 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -96883,7 +105549,7 @@ var DEFAULT_DISPLAY = {
 function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims5 = SIMULATIONS.filter((s) => s.chapterId === "dynamics");
 	const simConfig = sims5.find((s) => s.id === activeSimId) ?? getSimulationById("newton-force-mass") ?? sims5[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -96907,13 +105573,20 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [cartV0, setCartV0] = (0, import_react.useState)(2);
 	const [constraintGeometry, setConstraintGeometry] = (0, import_react.useState)("incline");
 	const [inclineDeg, setInclineDeg] = (0, import_react.useState)(30);
+	const [muK, setMuK] = (0, import_react.useState)(0);
 	const [appliedUpForceN, setAppliedUpForceN] = (0, import_react.useState)(0);
+	const [coupledM1Kg, setCoupledM1Kg] = (0, import_react.useState)(2);
+	const [coupledM2Kg, setCoupledM2Kg] = (0, import_react.useState)(4);
+	const [coupledDriveN, setCoupledDriveN] = (0, import_react.useState)(30);
 	const [gasMoleculeCount, setGasMoleculeCount] = (0, import_react.useState)(18);
 	const [gasSpeedX, setGasSpeedX] = (0, import_react.useState)(400);
 	const [gasBoxLengthM, setGasBoxLengthM] = (0, import_react.useState)(1.2);
+	const [thirdLawSubMode, setThirdLawSubMode] = (0, import_react.useState)("push");
 	const [mass1Kg, setMass1Kg] = (0, import_react.useState)(50);
 	const [mass2Kg, setMass2Kg] = (0, import_react.useState)(100);
 	const [pushForceN, setPushForceN] = (0, import_react.useState)(200);
+	const [collisionV1i, setCollisionV1i] = (0, import_react.useState)(4);
+	const [collisionRestitution, setCollisionRestitution] = (0, import_react.useState)(1);
 	const activeTMax = simConfig.id === "newton-force-mass" ? 2.2 : simConfig.id === "newton-inertial-frames" ? 3 : simConfig.id === "newton-impulse-constraints" ? impulseSubMode === "impulse" ? Math.max(1.2, pulseDurationS * 1.45) : 4 : 2;
 	(0, import_react.useEffect)(() => {
 		setIsPlaying(false);
@@ -96943,7 +105616,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY);
+		setDisplayOptions(DEFAULT_DISPLAY$2);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "newton-force-mass") {
@@ -96971,15 +105644,22 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 			setCartV0(2);
 			setConstraintGeometry("incline");
 			setInclineDeg(30);
+			setMuK(0);
 			setAppliedUpForceN(0);
+			setCoupledM1Kg(2);
+			setCoupledM2Kg(4);
+			setCoupledDriveN(30);
 			setGasMoleculeCount(18);
 			setGasSpeedX(400);
 			setGasBoxLengthM(1.2);
 			setTNow(.6);
 		} else {
+			setThirdLawSubMode("push");
 			setMass1Kg(50);
 			setMass2Kg(100);
 			setPushForceN(200);
+			setCollisionV1i(4);
+			setCollisionRestitution(1);
 			setTNow(.5);
 		}
 	};
@@ -97012,7 +105692,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 							type: "button",
 							onClick: () => setForceMassSubMode("equilibrium"),
 							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${forceMassSubMode === "equilibrium" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
-							children: "Ex 5.1 Equilibrium"
+							children: "Equilibrium (5.11)"
 						})]
 					}), forceMassSubMode === "calibration" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
@@ -97150,7 +105830,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-slate-500 font-medium",
-								children: "Operational Force (Sec 5.1)"
+								children: "Concept of Force (Sec 5.1)"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
 								latex: `F = m_s a_s = ${formatNum(appliedForceN, 2)}\\text{ N}`,
@@ -97166,7 +105846,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-emerald-900 font-semibold",
-								children: "Inertial Calibration (Sec 5.1.1)"
+								children: "Inertia Calibration (Sec 5.3)"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
 								latex: `a_{\\text{in}} = ${formatNum(aUnk, 2)}\\text{ m/s}^2`,
@@ -97346,6 +106026,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		if (simConfig.id === "newton-impulse-constraints") {
 			const imp = impulseMomentumStep(cartMassKg, cartV0, pulsePeakN, pulseDurationS, pulseShape, tNow);
 			const con = constraintForceAnalysis(cartMassKg, constraintGeometry === "table" ? 0 : inclineDeg, appliedUpForceN);
+			const coupled = twoBodyCoupledSystem(coupledM1Kg, coupledM2Kg, coupledDriveN, muK);
 			const gas = gasWallPressure(gasMoleculeCount, 5e-26, gasSpeedX, .04, gasBoxLengthM);
 			return {
 				mode: "newton-impulse-constraints",
@@ -97434,16 +106115,17 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 							}
 						})
 					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex gap-1.5",
+						className: "grid grid-cols-2 gap-1.5",
 						children: [
 							"table",
 							"incline",
+							"coupled",
 							"gas"
 						].map((geom) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setConstraintGeometry(geom),
-							className: `flex-1 py-1 rounded-md border text-xs font-medium capitalize ${constraintGeometry === geom ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-white text-slate-600"}`,
-							children: geom
+							className: `py-1 px-2 rounded-md border text-xs font-medium capitalize ${constraintGeometry === geom ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-white text-slate-600"}`,
+							children: geom === "coupled" ? "2-Block System" : geom
 						}, geom))
 					}), constraintGeometry === "gas" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
@@ -97475,6 +106157,46 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 							unit: "m",
 							onChange: setGasBoxLengthM
 						})
+					] }) : constraintGeometry === "coupled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-cm1",
+							label: "Trailing Mass m₁",
+							value: coupledM1Kg,
+							min: 1,
+							max: 10,
+							step: .5,
+							unit: "kg",
+							onChange: setCoupledM1Kg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-cm2",
+							label: "Lead Mass m₂",
+							value: coupledM2Kg,
+							min: 1,
+							max: 10,
+							step: .5,
+							unit: "kg",
+							onChange: setCoupledM2Kg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-cdrive",
+							label: "Drive Force F",
+							value: coupledDriveN,
+							min: 10,
+							max: 100,
+							step: 5,
+							unit: "N",
+							onChange: setCoupledDriveN
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-cmuk",
+							label: "Friction Coeff μ_k",
+							value: muK,
+							min: 0,
+							max: .5,
+							step: .05,
+							onChange: setMuK
+						})
 					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
 							id: "nl-bmass",
@@ -97486,7 +106208,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 							unit: "kg",
 							onChange: setCartMassKg
 						}),
-						constraintGeometry === "incline" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						constraintGeometry === "incline" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
 							id: "nl-inc",
 							label: "Ramp Angle θ",
 							value: inclineDeg,
@@ -97495,7 +106217,15 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 							step: 5,
 							unit: "°",
 							onChange: setInclineDeg
-						}),
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "nl-muk",
+							label: "Kinetic Friction μ_k",
+							value: muK,
+							min: 0,
+							max: .6,
+							step: .05,
+							onChange: setMuK
+						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
 							id: "nl-fup",
 							label: "Upward Pull F_up",
@@ -97536,11 +106266,26 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 									setImpulseSubMode("constraints");
 									setConstraintGeometry("incline");
 									setCartMassKg(5);
-									setInclineDeg(30);
+									setInclineDeg(37);
+									setMuK(.25);
 									setAppliedUpForceN(0);
 								},
 								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
-								children: "30° Incline"
+								children: "37° Rough Incline"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setImpulseSubMode("constraints");
+									setConstraintGeometry("coupled");
+									setCoupledM1Kg(2);
+									setCoupledM2Kg(4);
+									setCoupledDriveN(30);
+									setMuK(0);
+									setTNow(1);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Coupled Blocks (5.12)"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
@@ -97628,6 +106373,27 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 							displayMode: false
 						})]
 					})]
+				}) : constraintGeometry === "coupled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-slate-600 font-medium",
+							children: "System Acceleration (Sec 5.12)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `a = \\frac{F_{\\text{net}}}{m_1+m_2} = ${formatNum(coupled.accel, 2)}\\text{ m/s}^2`,
+							displayMode: false
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-emerald-900 font-semibold",
+							children: "Internal Rope Tension T"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `T = f_1 + m_1 a = ${formatNum(coupled.internalForce, 1)}\\text{ N}`,
+							displayMode: false
+						})]
+					})]
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "space-y-2.5 text-xs",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -97658,7 +106424,11 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 								displayMode: false
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
-								latex: `a_\\parallel = g\\sin\\theta = ${formatNum(con.parallelAccel, 2)}\\text{ m/s}^2`,
+								latex: `f_k = \\mu_k N = ${formatNum(muK * con.normalMag, 1)}\\text{ N}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a_\\parallel = ${formatNum(Math.max(0, (con.parallelForce - muK * con.normalMag) / Math.max(.1, cartMassKg)), 2)}\\text{ m/s}^2`,
 								displayMode: false
 							}) })
 						]
@@ -97667,11 +106437,28 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 			};
 		}
 		const pair = thirdLawPair(mass1Kg, mass2Kg, -pushForceN, .6);
+		const col = momentumConservationCollision(mass1Kg, collisionV1i, mass2Kg, 0, collisionRestitution);
 		return {
 			mode: "newton-third-law",
 			leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-3",
 				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Third law or collision sub-mode",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setThirdLawSubMode("push"),
+							className: `flex-1 py-1.5 px-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${thirdLawSubMode === "push" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "3rd Law Pairs"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setThirdLawSubMode("collision"),
+							className: `flex-1 py-1.5 px-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${thirdLawSubMode === "collision" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Collision (Sec 5.7)"
+						})]
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
 						id: "nl-m1",
 						label: "Body 1 Mass m₁",
@@ -97692,7 +106479,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 						unit: "kg",
 						onChange: setMass2Kg
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					thirdLawSubMode === "push" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
 						id: "nl-push",
 						label: "Interaction Force |F₁,₂|",
 						value: pushForceN,
@@ -97701,7 +106488,24 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 						step: 20,
 						unit: "N",
 						onChange: setPushForceN
-					}),
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "nl-cv1i",
+						label: "Initial Speed v₁ᵢ",
+						value: collisionV1i,
+						min: 1,
+						max: 8,
+						step: .5,
+						unit: "m/s",
+						onChange: setCollisionV1i
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "nl-rest",
+						label: "Restitution e (0=Stick)",
+						value: collisionRestitution,
+						min: 0,
+						max: 1,
+						step: .1,
+						onChange: setCollisionRestitution
+					})] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
 						id: "nl-t3",
 						label: "Elapsed Time t",
@@ -97724,30 +106528,84 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 					children: "Interaction Presets"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-wrap gap-1.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => {
-							setMass1Kg(50);
-							setMass2Kg(150);
-							setPushForceN(240);
-							setTNow(.45);
-						},
-						className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
-						children: "1:3 Skater Push"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => {
-							setMass1Kg(80);
-							setMass2Kg(80);
-							setPushForceN(200);
-							setTNow(.45);
-						},
-						className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
-						children: "Equal Mass Push"
-					})]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setThirdLawSubMode("push");
+								setMass1Kg(50);
+								setMass2Kg(150);
+								setPushForceN(240);
+								setTNow(.45);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "1:3 Skater Push"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setThirdLawSubMode("collision");
+								setMass1Kg(60);
+								setMass2Kg(20);
+								setCollisionV1i(4);
+								setCollisionRestitution(0);
+								setTNow(1.3);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Inelastic Stick (e=0)"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setThirdLawSubMode("collision");
+								setMass1Kg(40);
+								setMass2Kg(80);
+								setCollisionV1i(6);
+								setCollisionRestitution(1);
+								setTNow(1.3);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Elastic Bounce (e=1)"
+						})
+					]
 				})]
 			}),
-			rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			rightCalculations: thirdLawSubMode === "collision" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-2.5 text-xs",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-emerald-900 font-semibold",
+							children: "Momentum Conservation (Sec 5.7)"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `P_i = m_1 v_{1i} = ${formatNum(col.pInitial, 1)}\\text{ kg}\\cdot\\text{m/s}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `P_f = m_1 v_{1f} + m_2 v_{2f} = ${formatNum(col.pFinal, 1)}\\text{ kg}\\cdot\\text{m/s}`,
+							displayMode: false
+						}) })
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-blue-900 font-semibold",
+							children: "Post-Collision Velocities"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `v_{1f} = ${formatNum(col.v1f, 2)}\\text{ m/s}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `v_{2f} = ${formatNum(col.v2f, 2)}\\text{ m/s}`,
+							displayMode: false
+						}) })
+					]
+				})]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-2.5 text-xs",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -97755,7 +106613,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-slate-500 font-medium",
-								children: "Equal & Opposite Forces (Sec 5.4)"
+								children: "Equal & Opposite Forces (Sec 5.5)"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
 								latex: `F_{1,2} = ${formatNum(pair.f12, 0)}\\text{ N}`,
@@ -97859,13 +106717,20 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 			cartV0,
 			constraintGeometry,
 			inclineDeg,
+			muK,
 			appliedUpForceN,
+			coupledM1Kg,
+			coupledM2Kg,
+			coupledDriveN,
 			gasMoleculeCount,
 			gasSpeedX,
 			gasBoxLengthM,
+			thirdLawSubMode,
 			mass1Kg,
 			mass2Kg,
 			pushForceN,
+			collisionV1i,
+			collisionRestitution,
 			showGrid: displayOptions.showGrid,
 			showAxisLabels: displayOptions.showAxisLabels,
 			showLabels: displayOptions.showVectorLabels,
@@ -97878,12 +106743,4049 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		onNavigateTopic: onNavigateTopicTitle
 	});
 }
+// src/services/physics/commonForcesMath.ts
+var GRAVITY_G = 9.8;
+var UNIVERSAL_G = 66743e-15;
+/**
+* 6.1 Newton's Law of Universal Gravitation:
+* F = G * m1 * m2 / r^2, field g_1 = G * m1 / r^2
+*/
+function universalGravitation(m1Kg, m2Kg, distanceM, G = UNIVERSAL_G) {
+	const safeR = Math.max(1e-6, distanceM);
+	return {
+		forceMag: G * m1Kg * m2Kg / (safeR * safeR),
+		fieldAtM2: G * m1Kg / (safeR * safeR)
+	};
+}
+/**
+* 6.3 Equilibrium tension in two angled cables supporting a hanging mass:
+* T1 cos(alpha) = T2 cos(beta)
+* T1 sin(alpha) + T2 sin(beta) = m g
+*/
+function hangingTwoAngleTension(massKg, leftAngleDeg, rightAngleDeg, g = GRAVITY_G) {
+	const weight = massKg * g;
+	const a = Math.max(1, Math.min(89, leftAngleDeg)) * Math.PI / 180;
+	const b = Math.max(1, Math.min(89, rightAngleDeg)) * Math.PI / 180;
+	const denom = Math.sin(a + b);
+	const tLeft = weight * Math.cos(b) / denom;
+	const tRight = weight * Math.cos(a) / denom;
+	return {
+		weight,
+		tLeft,
+		tRight,
+		tLeftX: -tLeft * Math.cos(a),
+		tLeftY: tLeft * Math.sin(a),
+		tRightX: tRight * Math.cos(b),
+		tRightY: tRight * Math.sin(b)
+	};
+}
+/**
+* 6.4 Spring force and Hooke's law: F_s = -k * dx, U_s = 0.5 * k * dx^2
+*/
+function hookesLawForce(springConstantNm, displacementM) {
+	const k = Math.max(0, springConstantNm);
+	const restoringForce = -k * displacementM;
+	return {
+		restoringForce,
+		magnitude: Math.abs(restoringForce),
+		potentialEnergy: .5 * k * displacementM * displacementM
+	};
+}
+/**
+* 6.5 - 6.7 Unified Friction Analysis (Static, Kinetic, Rolling):
+* Evaluates a body pulled horizontally by appliedForceN on a rough flat surface.
+*/
+function frictionForceAnalysis(massKg, appliedForceN, muS, muK, muR, mode = "sliding", g = GRAVITY_G) {
+	const safeM = Math.max(.05, massKg);
+	const normalMag = safeM * g;
+	const maxStaticFriction = Math.max(0, muS) * normalMag;
+	const kineticFriction = Math.max(0, muK) * normalMag;
+	const rollingFriction = Math.max(0, muR) * normalMag;
+	const dir = appliedForceN >= 0 ? 1 : -1;
+	const absF = Math.abs(appliedForceN);
+	if (mode === "rolling") {
+		const moving = absF > rollingFriction + 1e-9;
+		const activeFrictionMag = moving ? rollingFriction : absF;
+		const netForce = moving ? dir * (absF - rollingFriction) : 0;
+		return {
+			normalMag,
+			maxStaticFriction,
+			kineticFriction,
+			rollingFriction,
+			activeFrictionMag,
+			activeFrictionSigned: -dir * activeFrictionMag,
+			netForce,
+			accel: netForce / safeM,
+			regime: "rolling"
+		};
+	}
+	if (absF < maxStaticFriction - 1e-9) return {
+		normalMag,
+		maxStaticFriction,
+		kineticFriction,
+		rollingFriction,
+		activeFrictionMag: absF,
+		activeFrictionSigned: -appliedForceN,
+		netForce: 0,
+		accel: 0,
+		regime: "static-hold"
+	};
+	if (Math.abs(absF - maxStaticFriction) <= 1e-9) return {
+		normalMag,
+		maxStaticFriction,
+		kineticFriction,
+		rollingFriction,
+		activeFrictionMag: maxStaticFriction,
+		activeFrictionSigned: -dir * maxStaticFriction,
+		netForce: 0,
+		accel: 0,
+		regime: "impending-slip"
+	};
+	const netForce = dir * Math.max(0, absF - kineticFriction);
+	return {
+		normalMag,
+		maxStaticFriction,
+		kineticFriction,
+		rollingFriction,
+		activeFrictionMag: kineticFriction,
+		activeFrictionSigned: -dir * kineticFriction,
+		netForce,
+		accel: netForce / safeM,
+		regime: "kinetic-sliding"
+	};
+}
+/**
+* 6.8, 6.9 & 6.11 Linear fluid drag: m dv/dt = m g - b v (downward positive, v0 = 0 default).
+*/
+function linearDragStep(massKg, bCoeff, tSec, v0Ms = 0, g = GRAVITY_G) {
+	const safeM = Math.max(.05, massKg);
+	const safeB = Math.max(1e-4, bCoeff);
+	const t = Math.max(0, tSec);
+	const terminalVelocity = safeM * g / safeB;
+	const timeConstant = safeM / safeB;
+	const expFactor = Math.exp(-t / timeConstant);
+	const velocity = terminalVelocity + (v0Ms - terminalVelocity) * expFactor;
+	const distance = terminalVelocity * t + timeConstant * (v0Ms - terminalVelocity) * (1 - expFactor);
+	const dragForce = safeB * velocity;
+	return {
+		terminalVelocity,
+		timeConstant,
+		velocity,
+		distance,
+		dragForce,
+		accel: g - dragForce / safeM
+	};
+}
+/**
+* 6.8, 6.10 & 6.11 Quadratic fluid drag: m dv/dt = m g - c v^2 (starting from rest v0 = 0).
+*/
+function quadraticDragStep(massKg, cCoeff, tSec, g = GRAVITY_G) {
+	const safeM = Math.max(.05, massKg);
+	const safeC = Math.max(1e-5, cCoeff);
+	const t = Math.max(0, tSec);
+	const terminalVelocity = Math.sqrt(safeM * g / safeC);
+	const characteristicTime = terminalVelocity / g;
+	const u = t / characteristicTime;
+	const velocity = terminalVelocity * Math.tanh(u);
+	const lnCoshU = u + Math.log1p(Math.exp(-2 * u)) - Math.LN2;
+	const distance = terminalVelocity * terminalVelocity / g * lnCoshU;
+	const dragForce = safeC * velocity * velocity;
+	const sech = 1 / Math.cosh(u);
+	return {
+		terminalVelocity,
+		characteristicTime,
+		velocity,
+		distance,
+		dragForce,
+		accel: g * sech * sech
+	};
+}
+/**
+* 6.13 Connected bodies (half-Atwood: m1 on rough incline connected over pulley to hanging m2).
+* Positive acceleration means m2 descends and m1 moves up the incline.
+*/
+function halfAtwoodConnectedBodies(mInclineKg, mHangingKg, inclineDeg, muS, muK, g = GRAVITY_G) {
+	const m1 = Math.max(.1, mInclineKg);
+	const m2 = Math.max(.1, mHangingKg);
+	const rad = inclineDeg * Math.PI / 180;
+	const normalMag = m1 * g * Math.cos(rad);
+	const maxStaticFriction = Math.max(0, muS) * normalMag;
+	const kineticFriction = Math.max(0, muK) * normalMag;
+	const w1Slope = m1 * g * Math.sin(rad);
+	const w2 = m2 * g;
+	const netDriveNoFriction = w2 - w1Slope;
+	if (Math.abs(netDriveNoFriction) <= maxStaticFriction + 1e-9) return {
+		normalMag,
+		maxStaticFriction,
+		kineticFriction,
+		netDriveNoFriction,
+		isMoving: false,
+		direction: "equilibrium",
+		accelMag: 0,
+		tension: w2
+	};
+	if (netDriveNoFriction > 0) {
+		const accelMag = Math.max(0, netDriveNoFriction - kineticFriction) / (m1 + m2);
+		return {
+			normalMag,
+			maxStaticFriction,
+			kineticFriction,
+			netDriveNoFriction,
+			isMoving: true,
+			direction: "m2-down",
+			accelMag,
+			tension: m2 * (g - accelMag)
+		};
+	}
+	const accelMag = Math.max(0, -netDriveNoFriction - kineticFriction) / (m1 + m2);
+	return {
+		normalMag,
+		maxStaticFriction,
+		kineticFriction,
+		netDriveNoFriction,
+		isMoving: true,
+		direction: "m1-down",
+		accelMag,
+		tension: m2 * (g + accelMag)
+	};
+}
+/**
+* 6.14 Mechanical advantage of an n-strand ideal or real pulley system.
+*/
+function pulleyMechanicalAdvantage(loadMassKg, supportingStrands, efficiency = 1, g = GRAVITY_G) {
+	const n = Math.max(1, Math.round(supportingStrands));
+	const eff = Math.max(.1, Math.min(1, efficiency));
+	const loadWeight = loadMassKg * g;
+	const idealEffort = loadWeight / n;
+	return {
+		loadWeight,
+		idealEffort,
+		actualEffort: idealEffort / eff,
+		ima: n,
+		ama: n * eff
+	};
+}
+/**
+* 6.15 Ideal Atwood Machine: two masses m1 and m2 over a light frictionless pulley.
+* Positive accel means m2 moves downward and m1 moves upward.
+*/
+function atwoodMachine(m1Kg, m2Kg, g = GRAVITY_G) {
+	const m1 = Math.max(.1, m1Kg);
+	const m2 = Math.max(.1, m2Kg);
+	return {
+		accel: (m2 - m1) * g / (m1 + m2),
+		tension: 2 * m1 * m2 * g / (m1 + m2),
+		netGravityDiff: (m2 - m1) * g
+	};
+}
+/**
+* 6.16 & 6.17 Motion on curved surfaces and contact/constraint forces:
+* Supports hill crest, valley dip, vertical loop top, and frictionless banked curve.
+*/
+function curvedSurfaceDynamics(massKg, speedMs, radiusM, geometry, bankAngleDeg = 25, g = GRAVITY_G) {
+	const m = Math.max(.1, massKg);
+	const R = Math.max(.5, radiusM);
+	const v = Math.max(0, speedMs);
+	const weight = m * g;
+	const centripetalRequired = m * v * v / R;
+	if (geometry === "hill-crest") {
+		const rawN = weight - centripetalRequired;
+		const isContactLost = rawN <= 0;
+		const normalMag = Math.max(0, rawN);
+		return {
+			weight,
+			centripetalRequired,
+			normalMag,
+			criticalSpeed: Math.sqrt(g * R),
+			isContactLost,
+			netForceMag: isContactLost ? weight : centripetalRequired,
+			contactRatioToWeight: normalMag / weight
+		};
+	}
+	if (geometry === "valley-dip") {
+		const normalMag = weight + centripetalRequired;
+		return {
+			weight,
+			centripetalRequired,
+			normalMag,
+			criticalSpeed: Infinity,
+			isContactLost: false,
+			netForceMag: centripetalRequired,
+			contactRatioToWeight: normalMag / weight
+		};
+	}
+	if (geometry === "loop-top") {
+		const rawN = centripetalRequired - weight;
+		const isContactLost = rawN < 0;
+		const normalMag = Math.max(0, rawN);
+		return {
+			weight,
+			centripetalRequired,
+			normalMag,
+			criticalSpeed: Math.sqrt(g * R),
+			isContactLost,
+			netForceMag: weight + normalMag,
+			contactRatioToWeight: normalMag / weight
+		};
+	}
+	const rad = Math.max(1, Math.min(80, bankAngleDeg)) * Math.PI / 180;
+	const idealSpeed = Math.sqrt(g * R * Math.tan(rad));
+	const normalMag = weight / Math.cos(rad);
+	return {
+		weight,
+		centripetalRequired,
+		normalMag,
+		criticalSpeed: idealSpeed,
+		isContactLost: false,
+		netForceMag: normalMag * Math.sin(rad),
+		contactRatioToWeight: normalMag / weight
+	};
+}
+// src/simulations/commonForces/CommonForcesCanvas.tsx
+function drawArrow$1(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const headLen = Math.min(10, Math.max(6, len * .24));
+	const angle = Math.atan2(dy, dx);
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.lineCap = "round";
+	if (dashed) ctx.setLineDash([5, 4]);
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2 - headLen * .65 * Math.cos(angle), y2 - headLen * .65 * Math.sin(angle));
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+	ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function drawTag$1(ctx, text, x, y, color, align = "center") {
+	ctx.save();
+	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+	const metrics = ctx.measureText(text);
+	const padX = 6;
+	const boxW = metrics.width + 12;
+	const boxH = 18;
+	const bx = align === "center" ? x - boxW / 2 : align === "left" ? x : x - boxW;
+	const by = y - 13;
+	ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+	ctx.strokeStyle = "rgba(203, 213, 225, 0.9)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.roundRect(bx, by, boxW, boxH, 4);
+	ctx.fill();
+	ctx.stroke();
+	ctx.fillStyle = color;
+	ctx.textAlign = "left";
+	ctx.fillText(text, bx + padX, y);
+	ctx.restore();
+}
+function drawSpringZigzag(ctx, x1, y1, x2, y2, coils = 9, amp = 9) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 10) return;
+	const ux = dx / len;
+	const uy = dy / len;
+	const nx = -uy;
+	const ny = ux;
+	const lead = 12;
+	const bodyLen = Math.max(8, len - 24);
+	ctx.save();
+	ctx.strokeStyle = "#475569";
+	ctx.lineWidth = 2.2;
+	ctx.lineJoin = "round";
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x1 + ux * lead, y1 + uy * lead);
+	const steps = coils * 2;
+	for (let i = 1; i < steps; i += 1) {
+		const s = lead + i / steps * bodyLen;
+		const side = i % 2 === 1 ? amp : -amp;
+		ctx.lineTo(x1 + ux * s + nx * side, y1 + uy * s + ny * side);
+	}
+	ctx.lineTo(x2 - ux * lead, y2 - uy * lead);
+	ctx.lineTo(x2, y2);
+	ctx.stroke();
+	ctx.restore();
+}
+function CommonForcesCanvas(props) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 760,
+		height: 470
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(320, Math.round(entry.contentRect.width));
+				const h = Math.max(360, Math.min(540, Math.round(w * .62)));
+				setSize({
+					width: w,
+					height: h
+				});
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const dpr = Math.min(2, window.devicePixelRatio || 1);
+		const { width: w, height: h } = size;
+		canvas.width = w * dpr;
+		canvas.height = h * dpr;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, w, h);
+		if (props.showGrid) {
+			const step = 32 * props.zoom;
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			for (let x = w / 2 % step; x < w; x += step) {
+				ctx.moveTo(x, 0);
+				ctx.lineTo(x, h);
+			}
+			for (let y = h / 2 % step; y < h; y += step) {
+				ctx.moveTo(0, y);
+				ctx.lineTo(w, y);
+			}
+			ctx.stroke();
+		}
+		if (props.mode === "forces-gravity-tension") {
+			if (props.gravSubMode === "gravity") {
+				const cy = h * .44;
+				const pxSpan = Math.min(w * .62, Math.max(120, props.gravDistM * 38 * props.zoom));
+				const x1 = w / 2 - pxSpan / 2;
+				const x2 = w / 2 + pxSpan / 2;
+				const r1 = 18 + Math.sqrt(props.gravM1Kg) * 5;
+				const r2 = 16 + Math.sqrt(props.gravM2Kg) * 5;
+				const res = universalGravitation(props.gravM1Kg * 1e6, props.gravM2Kg * 1e6, props.gravDistM);
+				const arrowLen = Math.min(pxSpan * .42, Math.max(26, res.forceMag * 6.5));
+				ctx.save();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				ctx.moveTo(x1, cy);
+				ctx.lineTo(x2, cy);
+				ctx.stroke();
+				ctx.restore();
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				ctx.arc(x1, cy, r1, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#FEE2E2";
+				ctx.strokeStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(x2, cy, r2, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				if (props.showLabels) {
+					ctx.fillStyle = "#1E40AF";
+					ctx.font = "700 12px \"Plus Jakarta Sans\", system-ui, sans-serif";
+					ctx.textAlign = "center";
+					ctx.fillText(`m₁ = ${formatNum(props.gravM1Kg, 1)}×10⁶ kg`, x1, cy - r1 - 10);
+					ctx.fillStyle = "#991B1B";
+					ctx.fillText(`m₂ = ${formatNum(props.gravM2Kg, 1)}×10⁶ kg`, x2, cy - r2 - 10);
+				}
+				drawArrow$1(ctx, x1 + r1 + 4, cy, x1 + r1 + 4 + arrowLen, cy, "#2563EB", 3);
+				drawArrow$1(ctx, x2 - r2 - 4, cy, x2 - r2 - 4 - arrowLen, cy, "#DC2626", 3);
+				if (props.showLabels) {
+					drawTag$1(ctx, `F₁₂ = ${formatNum(res.forceMag, 2)} N`, x1 + r1 + 4 + arrowLen / 2, cy - 16, "#1D4ED8");
+					drawTag$1(ctx, `F₂₁ = ${formatNum(res.forceMag, 2)} N`, x2 - r2 - 4 - arrowLen / 2, cy + 28, "#B91C1C");
+				}
+				const dimY = cy + Math.max(r1, r2) + 42;
+				ctx.strokeStyle = "#475569";
+				ctx.lineWidth = 1.5;
+				ctx.beginPath();
+				ctx.moveTo(x1, dimY);
+				ctx.lineTo(x2, dimY);
+				ctx.moveTo(x1, dimY - 6);
+				ctx.lineTo(x1, dimY + 6);
+				ctx.moveTo(x2, dimY - 6);
+				ctx.lineTo(x2, dimY + 6);
+				ctx.stroke();
+				drawTag$1(ctx, `r = ${formatNum(props.gravDistM, 1)} m`, w / 2, dimY + 24, "#0F172A");
+				const gx = 36;
+				const gy = h - 98;
+				const gw = w - 72;
+				const gh = 64;
+				ctx.fillStyle = "rgba(255,255,255,0.9)";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.beginPath();
+				ctx.roundRect(gx, gy, gw, gh, 8);
+				ctx.fill();
+				ctx.stroke();
+				const fRef = universalGravitation(props.gravM1Kg * 1e6, props.gravM2Kg * 1e6, 2).forceMag;
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				for (let i = 0; i <= 80; i += 1) {
+					const rVal = 2 + i / 80 * 10;
+					const fVal = universalGravitation(props.gravM1Kg * 1e6, props.gravM2Kg * 1e6, rVal).forceMag;
+					const px = 50 + i / 80 * (gw - 28);
+					const py = gy + gh - 12 - Math.min(1, fVal / Math.max(1e-6, fRef)) * 40;
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const dotX = 50 + Math.min(1, Math.max(0, (props.gravDistM - 2) / 10)) * (gw - 28);
+				const dotY = gy + gh - 12 - Math.min(1, res.forceMag / Math.max(1e-6, fRef)) * 40;
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(dotX, dotY, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				drawTag$1(ctx, "Inverse-Square F(r) Curve", 132, gy + 18, "#334155");
+				return;
+			}
+			const ceilY = 46;
+			const knotX = w * .5;
+			const knotY = h * .53;
+			const alphaRad = props.cableAlphaDeg * Math.PI / 180;
+			const betaRad = props.cableBetaDeg * Math.PI / 180;
+			const leftAnchorX = Math.max(40, knotX - (knotY - ceilY) / Math.tan(alphaRad));
+			const rightAnchorX = Math.min(w - 40, knotX + (knotY - ceilY) / Math.tan(betaRad));
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 4;
+			ctx.beginPath();
+			ctx.moveTo(32, ceilY);
+			ctx.lineTo(w - 32, ceilY);
+			ctx.stroke();
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			ctx.moveTo(leftAnchorX, ceilY);
+			ctx.lineTo(knotX, knotY);
+			ctx.lineTo(rightAnchorX, ceilY);
+			ctx.moveTo(knotX, knotY);
+			ctx.lineTo(knotX, knotY + 42);
+			ctx.stroke();
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(knotX - 28, knotY + 42, 56, 38, 6);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#1E40AF";
+			ctx.font = "700 12px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText(`${formatNum(props.cableMassKg, 0)} kg`, knotX, knotY + 65);
+			const tRes = hangingTwoAngleTension(props.cableMassKg, props.cableAlphaDeg, props.cableBetaDeg);
+			const forceScale = 105 / Math.max(tRes.weight, tRes.tLeft, tRes.tRight);
+			const t1EndX = knotX + tRes.tLeftX * forceScale;
+			const t1EndY = knotY - tRes.tLeftY * forceScale;
+			const t2EndX = knotX + tRes.tRightX * forceScale;
+			const t2EndY = knotY - tRes.tRightY * forceScale;
+			const wEndY = knotY + tRes.weight * forceScale;
+			if (props.showComponents) {
+				ctx.save();
+				ctx.setLineDash([4, 4]);
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 1.5;
+				ctx.beginPath();
+				ctx.moveTo(t1EndX, t1EndY);
+				ctx.lineTo(t1EndX, knotY);
+				ctx.moveTo(t1EndX, t1EndY);
+				ctx.lineTo(knotX, t1EndY);
+				ctx.stroke();
+				ctx.strokeStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.moveTo(t2EndX, t2EndY);
+				ctx.lineTo(t2EndX, knotY);
+				ctx.moveTo(t2EndX, t2EndY);
+				ctx.lineTo(knotX, t2EndY);
+				ctx.stroke();
+				ctx.restore();
+			}
+			drawArrow$1(ctx, knotX, knotY, t1EndX, t1EndY, "#059669", 3);
+			drawArrow$1(ctx, knotX, knotY, t2EndX, t2EndY, "#2563EB", 3);
+			drawArrow$1(ctx, knotX, knotY, knotX, wEndY, "#DC2626", 3);
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(knotX, knotY, 5, 0, Math.PI * 2);
+			ctx.fill();
+			if (props.showLabels) {
+				drawTag$1(ctx, `α = ${props.cableAlphaDeg}°`, leftAnchorX + 30, 66, "#475569");
+				drawTag$1(ctx, `β = ${props.cableBetaDeg}°`, rightAnchorX - 30, 66, "#475569");
+				drawTag$1(ctx, `T₁ = ${formatNum(tRes.tLeft, 1)} N`, t1EndX - 36, t1EndY + 4, "#047857");
+				drawTag$1(ctx, `T₂ = ${formatNum(tRes.tRight, 1)} N`, t2EndX + 38, t2EndY + 4, "#1D4ED8");
+				drawTag$1(ctx, `mg = ${formatNum(tRes.weight, 1)} N`, knotX, wEndY + 20, "#B91C1C");
+			}
+			return;
+		}
+		if (props.mode === "forces-spring-friction") {
+			if (props.springFricSubMode === "spring") {
+				const wallX = 56;
+				const floorY = h * .44;
+				const eqX = w * .46;
+				const omega = Math.sqrt(props.springK / Math.max(.2, props.springMassKg));
+				const dxM = props.springAmpM * Math.cos(omega * props.tNow);
+				const blockX = eqX + dxM * (280 * props.zoom);
+				const sp = hookesLawForce(props.springK, dxM);
+				ctx.strokeStyle = "#334155";
+				ctx.lineWidth = 3.5;
+				ctx.beginPath();
+				ctx.moveTo(wallX, floorY - 76);
+				ctx.lineTo(wallX, floorY);
+				ctx.lineTo(w - 36, floorY);
+				ctx.stroke();
+				ctx.save();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				ctx.moveTo(eqX, floorY - 78);
+				ctx.lineTo(eqX, floorY + 28);
+				ctx.stroke();
+				ctx.restore();
+				if (props.showAxisLabels) drawTag$1(ctx, "x = 0 (eq)", eqX, floorY - 84, "#475569");
+				drawSpringZigzag(ctx, wallX, floorY - 24, blockX - 24, floorY - 24, 10, 10);
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				ctx.roundRect(blockX - 24, floorY - 48, 48, 48, 6);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#1E40AF";
+				ctx.font = "700 12px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText(`${formatNum(props.springMassKg, 1)} kg`, blockX, floorY - 20);
+				const arrowPx = Math.max(-130, Math.min(130, sp.restoringForce * .85));
+				if (Math.abs(arrowPx) > 4) {
+					drawArrow$1(ctx, blockX, floorY - 24, blockX + arrowPx, floorY - 24, "#DC2626", 3);
+					if (props.showLabels) drawTag$1(ctx, `Fₛ = ${formatNum(sp.restoringForce, 1)} N`, blockX + arrowPx * .6, floorY - 68, "#B91C1C");
+				}
+				const gx = w * .14;
+				const gy = h * .58;
+				const gw = w * .72;
+				const gh = h * .34;
+				const cx = gx + gw / 2;
+				const cy = gy + gh / 2;
+				ctx.fillStyle = "rgba(255,255,255,0.92)";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(gx, gy, gw, gh, 8);
+				ctx.fill();
+				ctx.stroke();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(gx + 16, cy);
+				ctx.lineTo(gx + gw - 16, cy);
+				ctx.moveTo(cx, gy + 10);
+				ctx.lineTo(cx, gy + gh - 10);
+				ctx.stroke();
+				const maxX = Math.max(.45, props.springAmpM * 1.15);
+				const maxF = props.springK * maxX;
+				const dotX = cx + dxM / maxX * (gw / 2 - 24);
+				const dotY = cy - sp.restoringForce / Math.max(1, maxF) * (gh / 2 - 14);
+				ctx.fillStyle = "rgba(37, 99, 235, 0.14)";
+				ctx.beginPath();
+				ctx.moveTo(cx, cy);
+				ctx.lineTo(dotX, cy);
+				ctx.lineTo(dotX, dotY);
+				ctx.closePath();
+				ctx.fill();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				ctx.moveTo(cx - (gw / 2 - 24), cy - (gh / 2 - 14));
+				ctx.lineTo(cx + (gw / 2 - 24), cy + (gh / 2 - 14));
+				ctx.stroke();
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+				ctx.fill();
+				drawTag$1(ctx, `Uₛ = ${formatNum(sp.potentialEnergy, 2)} J`, gx + 88, gy + 24, "#1D4ED8");
+				drawTag$1(ctx, "Fₛ vs Δx (slope = −k)", gx + gw - 90, gy + 24, "#334155");
+				return;
+			}
+			const fRes = frictionForceAnalysis(props.fricMassKg, props.fricPullN, props.fricMuS, props.fricMuK, props.fricMuR, props.fricKind);
+			const floorY = h * .45;
+			const dispM = Math.min(3.5, .5 * fRes.accel * props.tNow * props.tNow);
+			const bodyX = w * .28 + dispM * 64;
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 3;
+			ctx.beginPath();
+			ctx.moveTo(28, floorY);
+			ctx.lineTo(w - 28, floorY);
+			ctx.stroke();
+			if (props.fricKind === "rolling") {
+				ctx.fillStyle = "#EFF6FF";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				ctx.arc(bodyX, floorY - 30, 30, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				const rot = dispM / .35;
+				ctx.beginPath();
+				ctx.moveTo(bodyX, floorY - 30);
+				ctx.lineTo(bodyX + 26 * Math.cos(rot), floorY - 30 + 26 * Math.sin(rot));
+				ctx.stroke();
+			} else {
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				ctx.roundRect(bodyX - 34, floorY - 50, 68, 50, 6);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#1E40AF";
+				ctx.font = "700 12px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText(`${formatNum(props.fricMassKg, 1)} kg`, bodyX, floorY - 21);
+			}
+			const fScale = 1.1;
+			const pullLen = Math.min(140, props.fricPullN * fScale);
+			const fricLen = Math.min(140, fRes.activeFrictionMag * fScale);
+			drawArrow$1(ctx, bodyX + 34, floorY - 25, bodyX + 34 + pullLen, floorY - 25, "#2563EB", 3);
+			drawArrow$1(ctx, bodyX - 34, floorY - 12, bodyX - 34 - fricLen, floorY - 12, "#DC2626", 3);
+			drawArrow$1(ctx, bodyX, floorY - 50, bodyX, floorY - 102, "#059669", 2.4);
+			if (props.showLabels) {
+				drawTag$1(ctx, `Fapp = ${formatNum(props.fricPullN, 1)} N`, bodyX + 44 + pullLen * .5, floorY - 40, "#1D4ED8");
+				drawTag$1(ctx, `f = ${formatNum(fRes.activeFrictionMag, 1)} N`, bodyX - 44 - fricLen * .5, floorY + 24, "#B91C1C");
+				drawTag$1(ctx, `N = ${formatNum(fRes.normalMag, 1)} N`, bodyX, floorY - 110, "#047857");
+			}
+			const gx = w * .12;
+			const gy = h * .58;
+			const gw = w * .76;
+			const gh = h * .34;
+			ctx.fillStyle = "rgba(255,255,255,0.92)";
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.beginPath();
+			ctx.roundRect(gx, gy, gw, gh, 8);
+			ctx.fill();
+			ctx.stroke();
+			const axX = gx + 42;
+			const axY = gy + gh - 22;
+			const plotW = gw - 64;
+			const plotH = gh - 42;
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.moveTo(axX, gy + 14);
+			ctx.lineTo(axX, axY);
+			ctx.lineTo(axX + plotW, axY);
+			ctx.stroke();
+			const maxApp = Math.max(120, fRes.maxStaticFriction * 1.6);
+			const maxFricY = Math.max(80, fRes.maxStaticFriction * 1.25);
+			const toPlot = (fApp, fVal) => ({
+				x: axX + Math.min(1, fApp / maxApp) * plotW,
+				y: axY - Math.min(1, fVal / maxFricY) * plotH
+			});
+			if (props.fricKind === "rolling") {
+				const pRoll = toPlot(fRes.rollingFriction, fRes.rollingFriction);
+				const pEnd = toPlot(maxApp, fRes.rollingFriction);
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				ctx.moveTo(axX, axY);
+				ctx.lineTo(pRoll.x, pRoll.y);
+				ctx.lineTo(pEnd.x, pEnd.y);
+				ctx.stroke();
+			} else {
+				const pPeak = toPlot(fRes.maxStaticFriction, fRes.maxStaticFriction);
+				const pKinStart = toPlot(fRes.maxStaticFriction, fRes.kineticFriction);
+				const pKinEnd = toPlot(maxApp, fRes.kineticFriction);
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				ctx.moveTo(axX, axY);
+				ctx.lineTo(pPeak.x, pPeak.y);
+				ctx.stroke();
+				ctx.strokeStyle = "#059669";
+				ctx.beginPath();
+				ctx.moveTo(pKinStart.x, pKinStart.y);
+				ctx.lineTo(pKinEnd.x, pKinEnd.y);
+				ctx.stroke();
+			}
+			const op = toPlot(props.fricPullN, fRes.activeFrictionMag);
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(op.x, op.y, 5, 0, Math.PI * 2);
+			ctx.fill();
+			drawTag$1(ctx, fRes.regime === "static-hold" ? "STATIC HOLD (a = 0)" : fRes.regime === "impending-slip" ? "IMPENDING SLIP" : fRes.regime === "rolling" ? "ROLLING RESISTANCE" : "KINETIC SLIDING", gx + gw - 96, gy + 24, "#0F172A");
+			return;
+		}
+		if (props.mode === "forces-drag-terminal") {
+			const lin = linearDragStep(props.dragMassKg, props.dragLinearB, props.tNow);
+			const quad = quadraticDragStep(props.dragMassKg, props.dragQuadC, props.tNow);
+			const dropX = 28;
+			const dropY = 24;
+			const dropW = Math.min(230, w * .31);
+			const dropH = h - 48;
+			ctx.fillStyle = "rgba(239, 246, 255, 0.72)";
+			ctx.strokeStyle = "#93C5FD";
+			ctx.lineWidth = 1.6;
+			ctx.beginPath();
+			ctx.roundRect(dropX, dropY, dropW, dropH, 10);
+			ctx.fill();
+			ctx.stroke();
+			const maxFallM = Math.max(18, lin.terminalVelocity * 2.5, quad.terminalVelocity * 2.5);
+			const weight = props.dragMassKg * 9.8;
+			if (props.dragLawMode === "both" || props.dragLawMode === "linear") {
+				const sx = props.dragLawMode === "both" ? dropX + dropW * .34 : dropX + dropW * .5;
+				const sy = 62 + Math.min(dropH - 76, lin.distance / maxFallM * (dropH - 76));
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				ctx.arc(sx, sy, 14, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				const fdLen = Math.min(48, lin.dragForce / Math.max(1, weight) * 42);
+				drawArrow$1(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
+				drawArrow$1(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
+				if (props.showLabels) drawTag$1(ctx, "Linear", sx, 44, "#1D4ED8");
+			}
+			if (props.dragLawMode === "both" || props.dragLawMode === "quadratic") {
+				const sx = props.dragLawMode === "both" ? dropX + dropW * .68 : dropX + dropW * .5;
+				const sy = 62 + Math.min(dropH - 76, quad.distance / maxFallM * (dropH - 76));
+				ctx.fillStyle = "#D1FAE5";
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				ctx.arc(sx, sy, 14, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				const fdLen = Math.min(48, quad.dragForce / Math.max(1, weight) * 42);
+				drawArrow$1(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
+				drawArrow$1(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
+				if (props.showLabels) drawTag$1(ctx, "Quadratic", sx, 44, "#047857");
+			}
+			const gx = dropX + dropW + 24;
+			const gy = 24;
+			const gw = w - gx - 24;
+			const gh = h - 48;
+			ctx.fillStyle = "rgba(255,255,255,0.94)";
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.beginPath();
+			ctx.roundRect(gx, gy, gw, gh, 10);
+			ctx.fill();
+			ctx.stroke();
+			const ox = gx + 48;
+			const oy = gy + gh - 34;
+			const pw = gw - 74;
+			const ph = gh - 64;
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 1.5;
+			ctx.beginPath();
+			ctx.moveTo(ox, 48);
+			ctx.lineTo(ox, oy);
+			ctx.lineTo(ox + pw, oy);
+			ctx.stroke();
+			const tMax = 10;
+			const vMax = Math.max(5, (props.dragLawMode !== "quadratic" ? lin.terminalVelocity : 0) * 1.12, (props.dragLawMode !== "linear" ? quad.terminalVelocity : 0) * 1.12);
+			if (props.dragLawMode !== "quadratic") {
+				const yVt = oy - lin.terminalVelocity / vMax * ph;
+				ctx.save();
+				ctx.strokeStyle = "#93C5FD";
+				ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				ctx.moveTo(ox, yVt);
+				ctx.lineTo(ox + pw, yVt);
+				ctx.stroke();
+				ctx.restore();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				for (let i = 0; i <= 100; i += 1) {
+					const ti = i / 100 * tMax;
+					const vi = linearDragStep(props.dragMassKg, props.dragLinearB, ti).velocity;
+					const px = ox + ti / tMax * pw;
+					const py = oy - vi / vMax * ph;
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const dotX = ox + Math.min(tMax, props.tNow) / tMax * pw;
+				const dotY = oy - lin.velocity / vMax * ph;
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			if (props.dragLawMode !== "linear") {
+				const yVt = oy - quad.terminalVelocity / vMax * ph;
+				ctx.save();
+				ctx.strokeStyle = "#6EE7B7";
+				ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				ctx.moveTo(ox, yVt);
+				ctx.lineTo(ox + pw, yVt);
+				ctx.stroke();
+				ctx.restore();
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				for (let i = 0; i <= 100; i += 1) {
+					const ti = i / 100 * tMax;
+					const vi = quadraticDragStep(props.dragMassKg, props.dragQuadC, ti).velocity;
+					const px = ox + ti / tMax * pw;
+					const py = oy - vi / vMax * ph;
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const dotX = ox + Math.min(tMax, props.tNow) / tMax * pw;
+				const dotY = oy - quad.velocity / vMax * ph;
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			if (props.showAxisLabels) {
+				drawTag$1(ctx, "v (m/s)", ox - 6, 46, "#334155");
+				drawTag$1(ctx, "Time t (s)", ox + pw - 30, oy + 22, "#334155");
+			}
+			return;
+		}
+		if (props.mechSubMode === "atwood") {
+			const res = atwoodMachine(props.atwoodM1Kg, props.atwoodM2Kg);
+			const px = w / 2;
+			const py = 74;
+			const pr = 30;
+			const travel = Math.max(-52, Math.min(52, .5 * res.accel * props.tNow * props.tNow * 24));
+			const y1 = 210 - travel;
+			const y2 = 210 + travel;
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 4;
+			ctx.beginPath();
+			ctx.moveTo(px - 90, 26);
+			ctx.lineTo(px + 90, 26);
+			ctx.moveTo(px, 26);
+			ctx.lineTo(px, py);
+			ctx.stroke();
+			ctx.fillStyle = "#E2E8F0";
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 2.4;
+			ctx.beginPath();
+			ctx.arc(px, py, pr, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.stroke();
+			const rot = travel / pr;
+			ctx.beginPath();
+			ctx.moveTo(px - pr * Math.cos(rot), py - pr * Math.sin(rot));
+			ctx.lineTo(px + pr * Math.cos(rot), py + pr * Math.sin(rot));
+			ctx.stroke();
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			ctx.moveTo(px - pr, py);
+			ctx.lineTo(px - pr, y1);
+			ctx.moveTo(px + pr, py);
+			ctx.lineTo(px + pr, y2);
+			ctx.stroke();
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(px - pr - 24, y1, 48, 42, 6);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#FEE2E2";
+			ctx.strokeStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.roundRect(px + pr - 24, y2, 48, 42, 6);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText(`m₁=${formatNum(props.atwoodM1Kg, 1)}`, px - pr, y1 + 25);
+			ctx.fillText(`m₂=${formatNum(props.atwoodM2Kg, 1)}`, px + pr, y2 + 25);
+			drawArrow$1(ctx, px - pr, y1, px - pr, y1 - 46, "#059669", 2.6);
+			drawArrow$1(ctx, px + pr, y2, px + pr, y2 - 46, "#059669", 2.6);
+			drawArrow$1(ctx, px - pr, y1 + 42, px - pr, y1 + 42 + props.atwoodM1Kg * 4.5, "#2563EB", 2.6);
+			drawArrow$1(ctx, px + pr, y2 + 42, px + pr, y2 + 42 + props.atwoodM2Kg * 4.5, "#DC2626", 2.6);
+			if (props.showLabels) {
+				drawTag$1(ctx, `T = ${formatNum(res.tension, 1)} N`, px - pr - 54, y1 - 24, "#047857");
+				drawTag$1(ctx, `T = ${formatNum(res.tension, 1)} N`, px + pr + 54, y2 - 24, "#047857");
+				drawTag$1(ctx, `a = ${formatNum(res.accel, 2)} m/s²`, px, h - 26, "#0F172A");
+			}
+			return;
+		}
+		if (props.mechSubMode === "connected") {
+			const res = halfAtwoodConnectedBodies(props.atwoodM1Kg, props.atwoodM2Kg, props.inclineDeg, props.inclineMuK * 1.25, props.inclineMuK);
+			const rad = props.inclineDeg * Math.PI / 180;
+			const baseRightX = w * .68;
+			const baseY = h * .78;
+			const rampLen = Math.min(w * .52, 340);
+			const topX = baseRightX;
+			const topY = baseY - rampLen * Math.sin(rad);
+			const leftX = baseRightX - rampLen * Math.cos(rad);
+			ctx.fillStyle = "#F1F5F9";
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.moveTo(leftX, baseY);
+			ctx.lineTo(baseRightX, baseY);
+			ctx.lineTo(topX, topY);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			const pulleyX = topX + 12;
+			const pulleyY = topY - 12;
+			ctx.fillStyle = "#E2E8F0";
+			ctx.strokeStyle = "#475569";
+			ctx.beginPath();
+			ctx.arc(pulleyX, pulleyY, 13, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.stroke();
+			const shift = res.isMoving ? (res.direction === "m2-down" ? 1 : -1) * Math.min(46, .5 * res.accelMag * props.tNow * props.tNow * 18) : 0;
+			const sAlong = rampLen * .52 + shift;
+			const bx = leftX + sAlong * Math.cos(rad);
+			const by = baseY - sAlong * Math.sin(rad);
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.moveTo(bx, by - 16);
+			ctx.lineTo(pulleyX - 8, pulleyY - 8);
+			ctx.stroke();
+			const hangY = pulleyY + 86 + shift;
+			ctx.beginPath();
+			ctx.moveTo(pulleyX + 13, pulleyY);
+			ctx.lineTo(pulleyX + 13, hangY);
+			ctx.stroke();
+			ctx.save();
+			ctx.translate(bx, by);
+			ctx.rotate(-rad);
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(-24, -34, 48, 34, 5);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#1E40AF";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText(`m₁=${formatNum(props.atwoodM1Kg, 1)}`, 0, -13);
+			ctx.restore();
+			ctx.fillStyle = "#FEE2E2";
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(pulleyX - 9, hangY, 44, 38, 5);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#991B1B";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText(`m₂=${formatNum(props.atwoodM2Kg, 1)}`, pulleyX + 13, hangY + 23);
+			drawTag$1(ctx, res.isMoving ? `${res.direction === "m2-down" ? "m₂ descending" : "m₁ sliding down"} · a = ${formatNum(res.accelMag, 2)} m/s²` : "Static Equilibrium (a = 0)", w * .44, 36, "#0F172A");
+			return;
+		}
+		if (props.mechSubMode === "pulley") {
+			const res = pulleyMechanicalAdvantage(props.pulleyLoadKg, props.pulleyStrands, props.pulleyEff);
+			const cx = w * .48;
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 4;
+			ctx.beginPath();
+			ctx.moveTo(cx - 120, 32);
+			ctx.lineTo(cx + 120, 32);
+			ctx.stroke();
+			const liftPx = Math.min(48, props.tNow * 14);
+			const topY = 74;
+			const botY = 230 - liftPx;
+			ctx.fillStyle = "#E2E8F0";
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(cx, topY, 26, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.stroke();
+			ctx.beginPath();
+			ctx.arc(cx, botY, 26, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.stroke();
+			const n = props.pulleyStrands;
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 2.2;
+			for (let i = 0; i < n; i += 1) {
+				const sx = cx - 18 + i / Math.max(1, n - 1) * 36;
+				ctx.beginPath();
+				ctx.moveTo(sx, i % 2 === 0 ? topY : 32);
+				ctx.lineTo(sx, botY);
+				ctx.stroke();
+			}
+			ctx.strokeStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.moveTo(cx - 26, topY);
+			ctx.lineTo(cx - 76, 184);
+			ctx.stroke();
+			drawArrow$1(ctx, cx - 64, 158, cx - 84, 206, "#2563EB", 3);
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			ctx.roundRect(cx - 42, botY + 34, 84, 52, 6);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#1E40AF";
+			ctx.font = "700 12px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText(`Load ${formatNum(res.loadWeight, 0)} N`, cx, botY + 64);
+			if (props.showLabels) {
+				drawTag$1(ctx, `Effort F = ${formatNum(res.actualEffort, 1)} N`, cx - 108, 224, "#1D4ED8");
+				drawTag$1(ctx, `${n} supporting strands · IMA = ${n}`, cx + 115, (topY + botY) / 2, "#047857");
+			}
+			return;
+		}
+		const cRes = curvedSurfaceDynamics(props.curvedMassKg, props.curvedSpeedMs, props.curvedRadiusM, props.curvedGeom, props.curvedBankDeg);
+		if (props.curvedGeom === "banked-curve") {
+			const rad = props.curvedBankDeg * Math.PI / 180;
+			const cx = w * .5;
+			const cy = h * .62;
+			const halfSpan = 150;
+			ctx.fillStyle = "#E2E8F0";
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 2.5;
+			ctx.beginPath();
+			ctx.moveTo(cx - halfSpan, cy + halfSpan * Math.tan(rad) * .5);
+			ctx.lineTo(cx + halfSpan, cy - halfSpan * Math.tan(rad) * .5);
+			ctx.lineTo(cx + halfSpan, cy + halfSpan * Math.tan(rad) * .5);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			ctx.save();
+			ctx.translate(cx, cy);
+			ctx.rotate(-rad);
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			ctx.roundRect(-28, -32, 56, 32, 6);
+			ctx.fill();
+			ctx.stroke();
+			ctx.restore();
+			const vecScale = 95 / Math.max(cRes.normalMag, cRes.weight);
+			const nx = -Math.sin(rad) * cRes.normalMag * vecScale;
+			const ny = -Math.cos(rad) * cRes.normalMag * vecScale;
+			drawArrow$1(ctx, cx, cy - 12, cx + nx, cy - 12 + ny, "#059669", 3);
+			drawArrow$1(ctx, cx, cy - 12, cx, cy - 12 + cRes.weight * vecScale, "#DC2626", 3);
+			if (props.showComponents) drawArrow$1(ctx, cx, cy - 12, cx + nx, cy - 12, "#2563EB", 2.4, true);
+			if (props.showLabels) {
+				drawTag$1(ctx, `N = ${formatNum(cRes.normalMag, 0)} N`, cx + nx - 12, cy - 26 + ny, "#047857");
+				drawTag$1(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, cx + 52, cy + cRes.weight * vecScale - 10, "#B91C1C");
+				drawTag$1(ctx, `Ideal Speed: ${formatNum(cRes.criticalSpeed, 1)} m/s`, w / 2, 34, "#0F172A");
+			}
+			return;
+		}
+		const isCrest = props.curvedGeom === "hill-crest";
+		const arcCenterY = isCrest ? h * .92 : h * .14;
+		const arcR = 230;
+		ctx.strokeStyle = "#475569";
+		ctx.lineWidth = 4;
+		ctx.beginPath();
+		if (isCrest) ctx.arc(w / 2, arcCenterY, arcR, Math.PI * 1.18, Math.PI * 1.82);
+		else ctx.arc(w / 2, arcCenterY, arcR, Math.PI * .18, Math.PI * .82);
+		ctx.stroke();
+		const sweep = Math.sin(props.tNow * 1.1) * .24;
+		const theta = isCrest ? Math.PI * 1.5 + sweep : Math.PI * .5 - sweep;
+		const carX = w / 2 + arcR * Math.cos(theta);
+		const carY = arcCenterY + arcR * Math.sin(theta) - (isCrest ? 14 : -14);
+		ctx.fillStyle = cRes.isContactLost ? "#FEE2E2" : "#DBEAFE";
+		ctx.strokeStyle = cRes.isContactLost ? "#DC2626" : "#2563EB";
+		ctx.lineWidth = 2.4;
+		ctx.beginPath();
+		ctx.arc(carX, carY, 14, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.stroke();
+		const scale = 88 / Math.max(cRes.weight, cRes.normalMag, 1);
+		drawArrow$1(ctx, carX, carY, carX, carY + cRes.weight * scale, "#DC2626", 3);
+		if (!cRes.isContactLost) drawArrow$1(ctx, carX, carY, carX, carY - cRes.normalMag * scale, "#059669", 3);
+		if (props.showLabels) {
+			drawTag$1(ctx, cRes.isContactLost ? "CONTACT LOST (N = 0)" : `N = ${formatNum(cRes.normalMag, 0)} N`, carX, carY - (cRes.isContactLost ? 28 : cRes.normalMag * scale + 18), cRes.isContactLost ? "#B91C1C" : "#047857");
+			drawTag$1(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, carX + 54, carY + cRes.weight * scale, "#B91C1C");
+		}
+	}, [props, size]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			"data-testid": `canvas-${props.mode}`,
+			role: "img",
+			"aria-label": props.ariaLabel,
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "block rounded-xl border border-slate-200 bg-slate-50"
+		})
+	});
+}
+// src/simulations/commonForces/CommonForcesLab.tsx
+var DEFAULT_DISPLAY$1 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims6 = SIMULATIONS.filter((s) => s.chapterId === "common-forces");
+	const simConfig = sims6.find((s) => s.id === activeSimId) ?? getSimulationById("forces-gravity-tension") ?? sims6[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [tNow, setTNow] = (0, import_react.useState)(1.2);
+	const [gravSubMode, setGravSubMode] = (0, import_react.useState)("tension");
+	const [gravM1Kg, setGravM1Kg] = (0, import_react.useState)(5);
+	const [gravM2Kg, setGravM2Kg] = (0, import_react.useState)(3);
+	const [gravDistM, setGravDistM] = (0, import_react.useState)(4);
+	const [cableMassKg, setCableMassKg] = (0, import_react.useState)(20);
+	const [cableAlphaDeg, setCableAlphaDeg] = (0, import_react.useState)(30);
+	const [cableBetaDeg, setCableBetaDeg] = (0, import_react.useState)(60);
+	const [springFricSubMode, setSpringFricSubMode] = (0, import_react.useState)("spring");
+	const [springK, setSpringK] = (0, import_react.useState)(120);
+	const [springMassKg, setSpringMassKg] = (0, import_react.useState)(2);
+	const [springAmpM, setSpringAmpM] = (0, import_react.useState)(.35);
+	const [fricMassKg, setFricMassKg] = (0, import_react.useState)(10);
+	const [fricPullN, setFricPullN] = (0, import_react.useState)(42);
+	const [fricMuS, setFricMuS] = (0, import_react.useState)(.5);
+	const [fricMuK, setFricMuK] = (0, import_react.useState)(.3);
+	const [fricMuR, setFricMuR] = (0, import_react.useState)(.02);
+	const [fricKind, setFricKind] = (0, import_react.useState)("sliding");
+	const [dragLawMode, setDragLawMode] = (0, import_react.useState)("both");
+	const [dragMassKg, setDragMassKg] = (0, import_react.useState)(4);
+	const [dragLinearB, setDragLinearB] = (0, import_react.useState)(2);
+	const [dragQuadC, setDragQuadC] = (0, import_react.useState)(.12);
+	const [mechSubMode, setMechSubMode] = (0, import_react.useState)("atwood");
+	const [atwoodM1Kg, setAtwoodM1Kg] = (0, import_react.useState)(4);
+	const [atwoodM2Kg, setAtwoodM2Kg] = (0, import_react.useState)(6);
+	const [inclineDeg, setInclineDeg] = (0, import_react.useState)(30);
+	const [inclineMuK, setInclineMuK] = (0, import_react.useState)(.2);
+	const [pulleyStrands, setPulleyStrands] = (0, import_react.useState)(4);
+	const [pulleyLoadKg, setPulleyLoadKg] = (0, import_react.useState)(120);
+	const [pulleyEff, setPulleyEff] = (0, import_react.useState)(.85);
+	const [curvedGeom, setCurvedGeom] = (0, import_react.useState)("hill-crest");
+	const [curvedSpeedMs, setCurvedSpeedMs] = (0, import_react.useState)(14);
+	const [curvedRadiusM, setCurvedRadiusM] = (0, import_react.useState)(30);
+	const [curvedMassKg, setCurvedMassKg] = (0, import_react.useState)(1e3);
+	const [curvedBankDeg, setCurvedBankDeg] = (0, import_react.useState)(25);
+	const activeTMax = simConfig.id === "forces-drag-terminal" ? 10 : simConfig.id === "forces-spring-friction" ? 4 : 3;
+	(0, import_react.useEffect)(() => {
+		setIsPlaying(false);
+		if (simConfig.id === "forces-drag-terminal") setTNow(2.6);
+		else if (simConfig.id === "forces-spring-friction") setTNow(.8);
+		else if (simConfig.id === "forces-pulley-curved") setTNow(1);
+		else setTNow(1);
+	}, [simConfig.id]);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			setTNow((prev) => {
+				const next = prev + dt * speed;
+				return next > activeTMax ? 0 : Number(next.toFixed(3));
+			});
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [
+		isPlaying,
+		speed,
+		activeTMax
+	]);
+	const handleReset = () => {
+		setDisplayOptions(DEFAULT_DISPLAY$1);
+		setIsPlaying(false);
+		setSpeed(1);
+		if (simConfig.id === "forces-gravity-tension") {
+			setGravSubMode("tension");
+			setGravM1Kg(5);
+			setGravM2Kg(3);
+			setGravDistM(4);
+			setCableMassKg(20);
+			setCableAlphaDeg(30);
+			setCableBetaDeg(60);
+			setTNow(1);
+		} else if (simConfig.id === "forces-spring-friction") {
+			setSpringFricSubMode("spring");
+			setSpringK(120);
+			setSpringMassKg(2);
+			setSpringAmpM(.35);
+			setFricMassKg(10);
+			setFricPullN(42);
+			setFricMuS(.5);
+			setFricMuK(.3);
+			setFricMuR(.02);
+			setFricKind("sliding");
+			setTNow(.8);
+		} else if (simConfig.id === "forces-drag-terminal") {
+			setDragLawMode("both");
+			setDragMassKg(4);
+			setDragLinearB(2);
+			setDragQuadC(.12);
+			setTNow(2.6);
+		} else {
+			setMechSubMode("atwood");
+			setAtwoodM1Kg(4);
+			setAtwoodM2Kg(6);
+			setInclineDeg(30);
+			setInclineMuK(.2);
+			setPulleyStrands(4);
+			setPulleyLoadKg(120);
+			setPulleyEff(.85);
+			setCurvedGeom("hill-crest");
+			setCurvedSpeedMs(14);
+			setCurvedRadiusM(30);
+			setCurvedMassKg(1e3);
+			setCurvedBankDeg(25);
+			setTNow(1);
+		}
+	};
+	const renderByMode = () => {
+		if (simConfig.id === "forces-gravity-tension") {
+			const gRes = universalGravitation(gravM1Kg * 1e6, gravM2Kg * 1e6, gravDistM);
+			const tRes = hangingTwoAngleTension(cableMassKg, cableAlphaDeg, cableBetaDeg);
+			return {
+				mode: "forces-gravity-tension",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Gravity and tension sub-mode",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setGravSubMode("tension"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${gravSubMode === "tension" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Cable Tension (6.3)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setGravSubMode("gravity"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${gravSubMode === "gravity" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Gravitation (6.1)"
+						})]
+					}), gravSubMode === "gravity" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-gm1",
+							label: "Mass m₁ (×10⁶)",
+							value: gravM1Kg,
+							min: 1,
+							max: 12,
+							step: .5,
+							unit: "kg",
+							onChange: setGravM1Kg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-gm2",
+							label: "Mass m₂ (×10⁶)",
+							value: gravM2Kg,
+							min: 1,
+							max: 12,
+							step: .5,
+							unit: "kg",
+							onChange: setGravM2Kg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-gr",
+							label: "Center Distance r",
+							value: gravDistM,
+							min: 2,
+							max: 12,
+							step: .5,
+							unit: "m",
+							onChange: setGravDistM
+						})
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-cm",
+							label: "Hanging Mass m",
+							value: cableMassKg,
+							min: 5,
+							max: 60,
+							step: 1,
+							unit: "kg",
+							onChange: setCableMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-ca",
+							label: "Left Angle α",
+							value: cableAlphaDeg,
+							min: 15,
+							max: 75,
+							step: 1,
+							unit: "°",
+							onChange: setCableAlphaDeg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-cb",
+							label: "Right Angle β",
+							value: cableBetaDeg,
+							min: 15,
+							max: 75,
+							step: 1,
+							unit: "°",
+							onChange: setCableBetaDeg
+						})
+					] })]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-600",
+						children: "Quick Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setGravSubMode("tension");
+									setCableMassKg(20);
+									setCableAlphaDeg(30);
+									setCableBetaDeg(60);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "30° / 60° Sign"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setGravSubMode("tension");
+									setCableMassKg(30);
+									setCableAlphaDeg(15);
+									setCableBetaDeg(15);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Shallow Sag High T"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setGravSubMode("gravity");
+									setGravM1Kg(8);
+									setGravM2Kg(6);
+									setGravDistM(3);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Close Orbit Pair"
+							})
+						]
+					})]
+				}),
+				rightCalculations: gravSubMode === "gravity" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Inverse-Square Attraction"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F = ${formatNum(gRes.forceMag, 2)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `g_1 = ${formatNum(gRes.fieldAtM2, 3)}\\times 10^{-6}\\text{ m/s}^2`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 leading-relaxed",
+						children: [
+							"Doubling separation ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-mono",
+								children: "r"
+							}),
+							" divides gravitational pull by ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-mono",
+								children: "4"
+							}),
+							"."
+						]
+					})]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Cable Tensions"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `T_1 = ${formatNum(tRes.tLeft, 1)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `T_2 = ${formatNum(tRes.tRight, 1)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-600 font-semibold",
+								children: "Equilibrium Balance"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `T_{1x} + T_{2x} = 0.0\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `T_{1y} + T_{2y} = ${formatNum(tRes.weight, 1)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		if (simConfig.id === "forces-spring-friction") {
+			const omega = Math.sqrt(springK / Math.max(.2, springMassKg));
+			const dxM = springAmpM * Math.cos(omega * tNow);
+			const sp = hookesLawForce(springK, dxM);
+			const fr = frictionForceAnalysis(fricMassKg, fricPullN, fricMuS, fricMuK, fricMuR, fricKind);
+			return {
+				mode: "forces-spring-friction",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Spring and friction sub-mode",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSpringFricSubMode("spring"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${springFricSubMode === "spring" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Hooke's Spring (6.4)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSpringFricSubMode("friction"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${springFricSubMode === "friction" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Friction (6.5–6.7)"
+						})]
+					}), springFricSubMode === "spring" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-sk",
+							label: "Spring Constant k",
+							value: springK,
+							min: 20,
+							max: 400,
+							step: 10,
+							unit: "N/m",
+							onChange: setSpringK
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-sm",
+							label: "Block Mass m",
+							value: springMassKg,
+							min: .5,
+							max: 6,
+							step: .5,
+							unit: "kg",
+							onChange: setSpringMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-sa",
+							label: "Amplitude Δxₘₐₓ",
+							value: springAmpM,
+							min: .1,
+							max: .45,
+							step: .05,
+							unit: "m",
+							onChange: setSpringAmpM
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-st",
+							label: "Phase Time t",
+							value: tNow,
+							min: 0,
+							max: 4,
+							step: .05,
+							unit: "s",
+							onChange: setTNow
+						})
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+							role: "group",
+							"aria-label": "Friction contact mode",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setFricKind("sliding"),
+								className: `flex-1 py-1 rounded-md text-xs font-semibold ${fricKind === "sliding" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+								children: "Block (Static/Kinetic)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setFricKind("rolling"),
+								className: `flex-1 py-1 rounded-md text-xs font-semibold ${fricKind === "rolling" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+								children: "Wheel (Rolling)"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-fpull",
+							label: "Applied Pull Fapp",
+							value: fricPullN,
+							min: 0,
+							max: 100,
+							step: 2,
+							unit: "N",
+							onChange: setFricPullN
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-fm",
+							label: "Body Mass m",
+							value: fricMassKg,
+							min: 2,
+							max: 25,
+							step: 1,
+							unit: "kg",
+							onChange: setFricMassKg
+						}),
+						fricKind === "sliding" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-mus",
+							label: "Static μₛ",
+							value: fricMuS,
+							min: .1,
+							max: .9,
+							step: .05,
+							unit: "",
+							onChange: (val) => {
+								setFricMuS(val);
+								if (fricMuK > val) setFricMuK(val);
+							}
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-muk",
+							label: "Kinetic μₖ",
+							value: fricMuK,
+							min: .05,
+							max: fricMuS,
+							step: .05,
+							unit: "",
+							onChange: setFricMuK
+						})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-mur",
+							label: "Rolling μᵣ",
+							value: fricMuR,
+							min: .005,
+							max: .08,
+							step: .005,
+							unit: "",
+							onChange: setFricMuR
+						})
+					] })]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-600",
+						children: "Quick Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setSpringFricSubMode("friction");
+									setFricKind("sliding");
+									setFricMassKg(10);
+									setFricMuS(.5);
+									setFricMuK(.3);
+									setFricPullN(40);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Static Hold"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setSpringFricSubMode("friction");
+									setFricKind("sliding");
+									setFricMassKg(10);
+									setFricMuS(.5);
+									setFricMuK(.3);
+									setFricPullN(65);
+									setTNow(.8);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Breakaway Slip"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setSpringFricSubMode("friction");
+									setFricKind("rolling");
+									setFricMassKg(10);
+									setFricMuR(.02);
+									setFricPullN(15);
+									setTNow(1);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Low-Drag Wheel"
+							})
+						]
+					})]
+				}),
+				rightCalculations: springFricSubMode === "spring" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "space-y-2.5 text-xs",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Hooke's Law Telemetry"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\Delta x = ${formatNum(dxM, 3)}\\text{ m}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_s = ${formatNum(sp.restoringForce, 1)}\\text{ N}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `U_s = ${formatNum(sp.potentialEnergy, 2)}\\text{ J}`,
+								displayMode: false
+							}) })
+						]
+					})
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-slate-600 font-semibold",
+								children: "Friction Thresholds"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `f_{s,\\max} = ${formatNum(fr.maxStaticFriction, 1)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: fricKind === "rolling" ? `f_r = ${formatNum(fr.rollingFriction, 1)}\\text{ N}` : `f_k = ${formatNum(fr.kineticFriction, 1)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Live Motion State"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `f_{\\text{active}} = ${formatNum(fr.activeFrictionMag, 1)}\\text{ N}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a = ${formatNum(fr.accel, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		if (simConfig.id === "forces-drag-terminal") {
+			const lin = linearDragStep(dragMassKg, dragLinearB, tNow);
+			const quad = quadraticDragStep(dragMassKg, dragQuadC, tNow);
+			return {
+				mode: "forces-drag-terminal",
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+							role: "group",
+							"aria-label": "Drag model selector",
+							children: [
+								"both",
+								"linear",
+								"quadratic"
+							].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setDragLawMode(m),
+								className: `flex-1 py-1.5 rounded-md text-xs font-semibold capitalize ${dragLawMode === m ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+								children: m
+							}, m))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-dm",
+							label: "Sphere Mass m",
+							value: dragMassKg,
+							min: .5,
+							max: 15,
+							step: .5,
+							unit: "kg",
+							onChange: setDragMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-db",
+							label: "Linear Coeff b",
+							value: dragLinearB,
+							min: .5,
+							max: 8,
+							step: .25,
+							unit: "kg/s",
+							onChange: setDragLinearB
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-dc",
+							label: "Quadratic Coeff c",
+							value: dragQuadC,
+							min: .02,
+							max: .6,
+							step: .02,
+							unit: "kg/m",
+							onChange: setDragQuadC
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-dt",
+							label: "Fall Time t",
+							value: tNow,
+							min: 0,
+							max: 10,
+							step: .1,
+							unit: "s",
+							onChange: setTNow
+						})
+					]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-600",
+						children: "Quick Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setDragLawMode("both");
+								setDragMassKg(4);
+								setDragLinearB(2);
+								setDragQuadC(.12);
+								setTNow(2.6);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Equal vₜ Match"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setDragLawMode("quadratic");
+								setDragMassKg(12);
+								setDragQuadC(.5);
+								setTNow(4.5);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Parachute Chute"
+						})]
+					})]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Linear Drag (F = bv)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v_t = ${formatNum(lin.terminalVelocity, 2)}\\text{ m/s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v(t) = ${formatNum(lin.velocity, 2)}\\text{ m/s}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\tau = m/b = ${formatNum(lin.timeConstant, 2)}\\text{ s}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Quadratic Drag (F = cv²)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v_t = ${formatNum(quad.terminalVelocity, 2)}\\text{ m/s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v(t) = ${formatNum(quad.velocity, 2)}\\text{ m/s}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `a(t) = ${formatNum(quad.accel, 2)}\\text{ m/s}^2`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		const atRes = atwoodMachine(atwoodM1Kg, atwoodM2Kg);
+		const connRes = halfAtwoodConnectedBodies(atwoodM1Kg, atwoodM2Kg, inclineDeg, inclineMuK * 1.25, inclineMuK);
+		const pulRes = pulleyMechanicalAdvantage(pulleyLoadKg, pulleyStrands, pulleyEff);
+		const curvRes = curvedSurfaceDynamics(curvedMassKg, curvedSpeedMs, curvedRadiusM, curvedGeom, curvedBankDeg);
+		return {
+			mode: "forces-pulley-curved",
+			leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Applied dynamics mechanism",
+						children: [
+							{
+								id: "atwood",
+								label: "Atwood (6.15)"
+							},
+							{
+								id: "connected",
+								label: "Ramp/Link (6.12)"
+							},
+							{
+								id: "pulley",
+								label: "Pulley IMA (6.14)"
+							},
+							{
+								id: "curved",
+								label: "Curved (6.16)"
+							}
+						].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setMechSubMode(item.id),
+							className: `py-1.5 px-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${mechSubMode === item.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: item.label
+						}, item.id))
+					}),
+					(mechSubMode === "atwood" || mechSubMode === "connected") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-am1",
+							label: mechSubMode === "atwood" ? "Left Mass m₁" : "Ramp Mass m₁",
+							value: atwoodM1Kg,
+							min: 1,
+							max: 12,
+							step: .5,
+							unit: "kg",
+							onChange: setAtwoodM1Kg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-am2",
+							label: mechSubMode === "atwood" ? "Right Mass m₂" : "Hanging Mass m₂",
+							value: atwoodM2Kg,
+							min: 1,
+							max: 12,
+							step: .5,
+							unit: "kg",
+							onChange: setAtwoodM2Kg
+						}),
+						mechSubMode === "connected" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-ang",
+							label: "Ramp Angle θ",
+							value: inclineDeg,
+							min: 10,
+							max: 60,
+							step: 2,
+							unit: "°",
+							onChange: setInclineDeg
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-muk",
+							label: "Kinetic Friction μₖ",
+							value: inclineMuK,
+							min: 0,
+							max: .6,
+							step: .05,
+							unit: "",
+							onChange: setInclineMuK
+						})] })
+					] }),
+					mechSubMode === "pulley" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-pstrands",
+							label: "Supporting Strands n",
+							value: pulleyStrands,
+							min: 1,
+							max: 6,
+							step: 1,
+							unit: "",
+							onChange: setPulleyStrands
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-pload",
+							label: "Load Mass m",
+							value: pulleyLoadKg,
+							min: 20,
+							max: 300,
+							step: 10,
+							unit: "kg",
+							onChange: setPulleyLoadKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-peff",
+							label: "Efficiency η",
+							value: pulleyEff,
+							min: .5,
+							max: 1,
+							step: .05,
+							unit: "",
+							onChange: setPulleyEff
+						})
+					] }),
+					mechSubMode === "curved" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+							role: "group",
+							"aria-label": "Curved track shape",
+							children: [
+								{
+									id: "hill-crest",
+									label: "Hill Crest"
+								},
+								{
+									id: "valley-dip",
+									label: "Valley Dip"
+								},
+								{
+									id: "banked-curve",
+									label: "Banked"
+								}
+							].map((g) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setCurvedGeom(g.id),
+								className: `flex-1 py-1 rounded-md text-xs font-semibold ${curvedGeom === g.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+								children: g.label
+							}, g.id))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-cv",
+							label: "Speed v",
+							value: curvedSpeedMs,
+							min: 2,
+							max: 32,
+							step: 1,
+							unit: "m/s",
+							onChange: setCurvedSpeedMs
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-cr",
+							label: "Radius R",
+							value: curvedRadiusM,
+							min: 10,
+							max: 80,
+							step: 5,
+							unit: "m",
+							onChange: setCurvedRadiusM
+						}),
+						curvedGeom === "banked-curve" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "cf-cbank",
+							label: "Bank Angle θ",
+							value: curvedBankDeg,
+							min: 5,
+							max: 50,
+							step: 1,
+							unit: "°",
+							onChange: setCurvedBankDeg
+						})
+					] })
+				]
+			}),
+			presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-slate-600",
+					children: "Quick Presets"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap gap-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => {
+							setMechSubMode("atwood");
+							setAtwoodM1Kg(4);
+							setAtwoodM2Kg(6);
+							setTNow(1);
+						},
+						className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+						children: "Atwood 4 kg / 6 kg"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => {
+							setMechSubMode("curved");
+							setCurvedGeom("hill-crest");
+							setCurvedRadiusM(30);
+							setCurvedSpeedMs(18);
+						},
+						className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+						children: "Crest Liftoff Test"
+					})]
+				})]
+			}),
+			rightCalculations: mechSubMode === "atwood" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-2.5 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-blue-900 font-semibold",
+							children: "Atwood Solution"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `a = ${formatNum(atRes.accel, 2)}\\text{ m/s}^2`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `T = ${formatNum(atRes.tension, 1)}\\text{ N}`,
+							displayMode: false
+						}) })
+					]
+				})
+			}) : mechSubMode === "connected" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-2.5 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-emerald-900 font-semibold",
+							children: "Connected Ramp System"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `a = ${formatNum(connRes.accelMag, 2)}\\text{ m/s}^2`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `T = ${formatNum(connRes.tension, 1)}\\text{ N}`,
+							displayMode: false
+						}) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `f_k = ${formatNum(connRes.kineticFriction, 1)}\\text{ N}`,
+							displayMode: false
+						}) })
+					]
+				})
+			}) : mechSubMode === "pulley" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-2.5 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-blue-900 font-semibold",
+							children: "Mechanical Advantage"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `\\mathrm{IMA} = ${pulRes.ima}, \\; \\mathrm{AMA} = ${formatNum(pulRes.ama, 2)}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `F_{\\text{effort}} = ${formatNum(pulRes.actualEffort, 1)}\\text{ N}`,
+							displayMode: false
+						}) })
+					]
+				})
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-2.5 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: `p-2.5 rounded-lg border space-y-1 ${curvRes.isContactLost ? "bg-red-50 border-red-200" : "bg-emerald-50/70 border-emerald-200"}`,
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: `font-semibold ${curvRes.isContactLost ? "text-red-900" : "text-emerald-900"}`,
+							children: curvRes.isContactLost ? "Contact Lost (N = 0)" : "Surface Constraint"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `N = ${formatNum(curvRes.normalMag, 0)}\\text{ N}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `\\frac{mv^2}{R} = ${formatNum(curvRes.centripetalRequired, 0)}\\text{ N}`,
+							displayMode: false
+						}) }),
+						Number.isFinite(curvRes.criticalSpeed) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `v_{\\text{crit}} = ${formatNum(curvRes.criticalSpeed, 1)}\\text{ m/s}`,
+							displayMode: false
+						}) })
+					]
+				})
+			})
+		};
+	};
+	const rendered = renderByMode();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims6,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsZoom: true,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: true,
+		leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-4",
+			children: [rendered.leftControls, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "pt-2 border-t border-slate-100",
+				children: rendered.presets
+			})]
+		}),
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommonForcesCanvas, {
+			mode: rendered.mode,
+			tNow,
+			gravSubMode,
+			gravM1Kg,
+			gravM2Kg,
+			gravDistM,
+			cableMassKg,
+			cableAlphaDeg,
+			cableBetaDeg,
+			springFricSubMode,
+			springK,
+			springMassKg,
+			springAmpM,
+			fricMassKg,
+			fricPullN,
+			fricMuS,
+			fricMuK,
+			fricMuR,
+			fricKind,
+			dragLawMode,
+			dragMassKg,
+			dragLinearB,
+			dragQuadC,
+			mechSubMode,
+			atwoodM1Kg,
+			atwoodM2Kg,
+			inclineDeg,
+			inclineMuK,
+			pulleyStrands,
+			pulleyLoadKg,
+			pulleyEff,
+			curvedGeom,
+			curvedSpeedMs,
+			curvedRadiusM,
+			curvedMassKg,
+			curvedBankDeg,
+			showGrid: displayOptions.showGrid,
+			showAxisLabels: displayOptions.showAxisLabels,
+			showLabels: displayOptions.showVectorLabels,
+			showComponents: displayOptions.showComponents,
+			zoom: displayOptions.zoom,
+			ariaLabel: simConfig.title
+		}),
+		rightCalculations: rendered.rightCalculations,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/workEnergyMath.ts
+function constantForceWork(forceN, displacementM, angleDeg) {
+	const rad = angleDeg * Math.PI / 180;
+	const parallelForceN = forceN * Math.cos(rad);
+	return {
+		parallelForceN,
+		perpendicularForceN: forceN * Math.sin(rad),
+		workJ: parallelForceN * displacementM
+	};
+}
+function variableSpringWork(kNm, xInitialM, xFinalM) {
+	const uInitialJ = .5 * kNm * xInitialM * xInitialM;
+	const uFinalJ = .5 * kNm * xFinalM * xFinalM;
+	const deltaUsJ = uFinalJ - uInitialJ;
+	return {
+		workBySpringJ: -deltaUsJ,
+		workByExternalJ: deltaUsJ,
+		uInitialJ,
+		uFinalJ,
+		deltaUsJ
+	};
+}
+/**
+* Compares path independence of a conservative gravity/spring-like force field
+* F_cons = (-c1 x, -c2) against a non-conservative kinetic friction force of magnitude fK
+* along two distinct paths from (0, 0) to (xEnd, yEnd):
+* Path A: straight diagonal line (length sqrt(xEnd^2 + yEnd^2))
+* Path B: horizontal to (xEnd, 0) then vertical to (xEnd, yEnd) (length |xEnd| + |yEnd|)
+*/
+function lineIntegralPathComparison(xEndM, yEndM, springK, weightMg, frictionMagN) {
+	const exactDeltaCons = -.5 * springK * xEndM * xEndM - weightMg * yEndM;
+	const straightLen = Math.hypot(xEndM, yEndM);
+	const manhattanLen = Math.abs(xEndM) + Math.abs(yEndM);
+	return {
+		conservativeWorkPathAJ: exactDeltaCons,
+		conservativeWorkPathBJ: exactDeltaCons,
+		nonConservativeWorkPathAJ: -frictionMagN * straightLen,
+		nonConservativeWorkPathBJ: -frictionMagN * manhattanLen
+	};
+}
+function workEnergyTheoremStep(massKg, vInitialMs, netWorkJ) {
+	const m = Math.max(.01, massKg);
+	const kInitialJ = .5 * m * vInitialMs * vInitialMs;
+	const rawKf = kInitialJ + netWorkJ;
+	const stopped = rawKf <= 0;
+	const kFinalJ = Math.max(0, rawKf);
+	return {
+		kInitialJ,
+		kFinalJ,
+		deltaKJ: kFinalJ - kInitialJ,
+		vFinalMs: Math.sqrt(2 * kFinalJ / m),
+		stopped
+	};
+}
+function mechanicalEnergyRamp(massKg, heightM, vInitialMs, inclineDeg, muK, bumperSpringK, g = 9.8) {
+	const m = Math.max(.1, massKg);
+	const h = Math.max(0, heightM);
+	const thetaRad = Math.max(5, Math.min(85, inclineDeg)) * Math.PI / 180;
+	const rampLengthM = h > 0 ? h / Math.sin(thetaRad) : 0;
+	const uGravInitialJ = m * g * h;
+	const kInitialJ = .5 * m * vInitialMs * vInitialMs;
+	const totalMechanicalInitialJ = uGravInitialJ + kInitialJ;
+	const normalForceN = m * g * Math.cos(thetaRad);
+	const frictionForceN = muK * normalForceN;
+	const maxFrictionLoss = frictionForceN * rampLengthM;
+	const thermalLossJ = Math.min(totalMechanicalInitialJ, maxFrictionLoss);
+	const totalMechanicalAfterRampJ = Math.max(0, totalMechanicalInitialJ - thermalLossJ);
+	return {
+		uGravInitialJ,
+		kInitialJ,
+		uSpringInitialJ: 0,
+		totalMechanicalInitialJ,
+		normalForceN,
+		frictionForceN,
+		thermalLossJ,
+		totalMechanicalAfterRampJ,
+		vBottomMs: Math.sqrt(2 * totalMechanicalAfterRampJ / m),
+		maxSpringCompressionM: bumperSpringK > 0 ? Math.sqrt(2 * totalMechanicalAfterRampJ / bumperSpringK) : 0
+	};
+}
+/**
+* Evaluates a symmetric quartic double-well potential:
+* U(x) = a x^4 - b x^2  (with a > 0, b > 0)
+* Equilibria: x = 0 (unstable peak, U'' = -2b < 0) and x = ±sqrt(b / (2a)) (stable minima, U'' = 4b > 0).
+*/
+function potentialWellAnalysis(aQuartic, bQuad, xM, totalEnergyJ) {
+	const a = Math.max(.05, aQuartic);
+	const b = Math.max(.1, bQuad);
+	const x2 = xM * xM;
+	const uJ = a * x2 * x2 - b * x2;
+	const forceN = 2 * b * xM - 4 * a * x2 * xM;
+	const d2Udx2 = 12 * a * x2 - 2 * b;
+	const xEqPosM = Math.sqrt(b / (2 * a));
+	const minWellEnergyJ = -(b * b) / (4 * a);
+	let stability = "non-equilibrium";
+	if (Math.abs(forceN) < 1e-6) {
+		if (d2Udx2 > 1e-6) stability = "stable";
+		else if (d2Udx2 < -1e-6) stability = "unstable";
+		else stability = "neutral";
+	}
+	const rawKinetic = totalEnergyJ - uJ;
+	const allowed = rawKinetic >= 0;
+	const kineticJ = Math.max(0, rawKinetic);
+	const disc = Math.max(0, b * b + 4 * a * totalEnergyJ);
+	const rootOuterSq = Math.max(0, (b + Math.sqrt(disc)) / (2 * a));
+	const rootInnerSq = totalEnergyJ < 0 ? Math.max(0, (b - Math.sqrt(disc)) / (2 * a)) : 0;
+	return {
+		uJ,
+		forceN,
+		d2Udx2,
+		stability,
+		kineticJ,
+		allowed,
+		turningPointInnerX: Math.sqrt(rootInnerSq),
+		turningPointOuterX: Math.sqrt(rootOuterSq),
+		minWellEnergyJ,
+		xEqPosM
+	};
+}
+function powerAndEfficiency(forceN, velocityMs, angleDeg, efficiencyFraction) {
+	const rad = angleDeg * Math.PI / 180;
+	const instantPowerW = Math.max(0, forceN * velocityMs * Math.cos(rad));
+	const eta = Math.max(.05, Math.min(1, efficiencyFraction));
+	const wasteHeatW = instantPowerW / eta - instantPowerW;
+	return {
+		instantPowerW,
+		efficiencyPct: eta * 100,
+		wasteHeatW
+	};
+}
+/**
+* Effective potential for central inverse-square gravity:
+* U_eff(r) = -kG / r + L^2 / (2 m r^2)
+* where kG = G M m > 0.
+*/
+function effectivePotentialKepler(massKg, kGravityNm2, angMomentumL, rM, totalEnergyJ) {
+	const m = Math.max(.1, massKg);
+	const kG = Math.max(.1, kGravityNm2);
+	const L = Math.max(.1, angMomentumL);
+	const r = Math.max(.2, rM);
+	const uGravJ = -kG / r;
+	const uCentrifugalJ = L * L / (2 * m * r * r);
+	const uEffJ = uGravJ + uCentrifugalJ;
+	const radialForceN = -kG / (r * r) + L * L / (m * r * r * r);
+	const rCircularEqM = L * L / (m * kG);
+	const uEffMinJ = -(m * kG * kG) / (2 * L * L);
+	const rawKr = totalEnergyJ - uEffJ;
+	const allowed = rawKr >= 0;
+	const radialKineticJ = Math.max(0, rawKr);
+	let orbitRegime = "bound-elliptical";
+	if (totalEnergyJ >= 0) orbitRegime = "unbound";
+	else if (Math.abs(totalEnergyJ - uEffMinJ) <= 1e-4 * Math.abs(uEffMinJ)) orbitRegime = "circular";
+	return {
+		uGravJ,
+		uCentrifugalJ,
+		uEffJ,
+		radialForceN,
+		rCircularEqM,
+		uEffMinJ,
+		radialKineticJ,
+		allowed,
+		orbitRegime
+	};
+}
+// src/simulations/workEnergy/WorkEnergyCanvas.tsx
+function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const headLen = Math.min(10, Math.max(6, len * .24));
+	const angle = Math.atan2(dy, dx);
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.lineCap = "round";
+	if (dashed) ctx.setLineDash([5, 4]);
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2 - headLen * .65 * Math.cos(angle), y2 - headLen * .65 * Math.sin(angle));
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+	ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function drawTag(ctx, text, x, y, color, align = "center") {
+	ctx.save();
+	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+	ctx.textAlign = align;
+	ctx.textBaseline = "middle";
+	const w = ctx.measureText(text).width + 10;
+	const bx = align === "center" ? x - w / 2 : align === "left" ? x - 4 : x - w + 4;
+	ctx.fillStyle = "rgba(255,255,255,0.92)";
+	ctx.fillRect(bx, y - 9, w, 18);
+	ctx.fillStyle = color;
+	ctx.fillText(text, x, y);
+	ctx.restore();
+}
+function drawGrid(ctx, w, h, zoom) {
+	const step = 36 * Math.max(.75, Math.min(1.4, zoom));
+	ctx.save();
+	ctx.strokeStyle = "#F1F5F9";
+	ctx.lineWidth = 1;
+	for (let x = w / 2 % step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = h / 2 % step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawBar(ctx, x, baseY, barW, maxH, val, maxVal, color, label, valText) {
+	const frac = maxVal > 0 ? Math.min(1, Math.max(0, val / maxVal)) : 0;
+	const barH = Math.max(2, frac * maxH);
+	ctx.save();
+	ctx.fillStyle = color;
+	ctx.beginPath();
+	ctx.roundRect(x, baseY - barH, barW, barH, [
+		4,
+		4,
+		0,
+		0
+	]);
+	ctx.fill();
+	ctx.fillStyle = "#334155";
+	ctx.font = "600 10px \"Plus Jakarta Sans\", system-ui, sans-serif";
+	ctx.textAlign = "center";
+	ctx.fillText(label, x + barW / 2, baseY + 14);
+	ctx.fillStyle = color;
+	ctx.font = "700 10px \"JetBrains Mono\", monospace";
+	ctx.fillText(valText, x + barW / 2, baseY - barH - 7);
+	ctx.restore();
+}
+function WorkEnergyCanvas(props) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 680,
+		height: 420
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const observer = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(320, Math.floor(entry.contentRect.width));
+				const h = Math.max(360, Math.min(470, Math.floor(w * .64)));
+				setSize({
+					width: w,
+					height: h
+				});
+			}
+		});
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = window.devicePixelRatio || 1;
+		canvas.width = size.width * dpr;
+		canvas.height = size.height * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const w = size.width;
+		const h = size.height;
+		ctx.clearRect(0, 0, w, h);
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, w, h);
+		if (props.showGrid) drawGrid(ctx, w, h, props.zoom);
+		if (props.mode === "energy-work-theorem") {
+			if (props.workSubMode === "constant") {
+				const cRes = constantForceWork(props.constForceN, props.constDispM, props.constAngleDeg);
+				const wet = workEnergyTheoremStep(props.constMassKg, props.constVInitMs, cRes.workJ);
+				const frac = Math.min(1, Math.max(0, props.tNow / 3));
+				const curDisp = props.constDispM * frac;
+				const curWork = cRes.workJ * frac;
+				const curWet = workEnergyTheoremStep(props.constMassKg, props.constVInitMs, curWork);
+				const trackY = h * .54;
+				const trackX0 = 54;
+				const trackX1 = w - 210;
+				const spanPx = Math.max(140, trackX1 - trackX0);
+				ctx.save();
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 2.5;
+				ctx.beginPath();
+				ctx.moveTo(38, trackY);
+				ctx.lineTo(trackX1 + 24, trackY);
+				ctx.stroke();
+				const blockW = 46;
+				const blockH = 34;
+				const bx = trackX0 + (spanPx - blockW) * frac;
+				const by = trackY - blockH;
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.setLineDash([4, 3]);
+				ctx.strokeRect(trackX0, by, blockW, blockH);
+				ctx.setLineDash([]);
+				if (frac > .04) {
+					drawArrow(ctx, 77, trackY + 24, bx + blockW / 2, trackY + 24, "#059669", 2.4);
+					if (props.showLabels) drawTag(ctx, `d = ${formatNum(curDisp, 1)} m`, (trackX0 + bx + blockW) / 2, trackY + 42, "#059669");
+				}
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.roundRect(bx, by, blockW, blockH, 5);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#1E40AF";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText(`${formatNum(props.constMassKg, 0)} kg`, bx + blockW / 2, by + 20);
+				const rad = props.constAngleDeg * Math.PI / 180;
+				const fLen = 40 + props.constForceN / 80 * 48;
+				const fx0 = bx + blockW / 2;
+				const fy0 = by + blockH / 2;
+				const fx1 = fx0 + fLen * Math.cos(rad);
+				const fy1 = fy0 - fLen * Math.sin(rad);
+				if (props.showComponents) {
+					drawArrow(ctx, fx0, fy0, fx1, fy0, "#D97706", 2, true);
+					drawArrow(ctx, fx0, fy0, fx0, fy1, "#64748B", 1.6, true);
+					if (props.showLabels) drawTag(ctx, `F cos θ = ${formatNum(cRes.parallelForceN, 1)} N`, fx0 + (fx1 - fx0) * .6, fy0 + 18, "#B45309");
+				}
+				drawArrow(ctx, fx0, fy0, fx1, fy1, "#DC2626", 2.8);
+				if (props.showLabels) {
+					const fAlign = props.constAngleDeg < 70 && fx1 + 85 < w - 185 ? "left" : "center";
+					const fTagX = fAlign === "left" ? fx1 + 8 : fx1;
+					const fTagY = fAlign === "left" ? fy1 : fy1 - 14;
+					drawTag(ctx, `F = ${formatNum(props.constForceN, 0)} N`, fTagX, fTagY, "#DC2626", fAlign);
+					drawTag(ctx, `v = ${formatNum(curWet.vFinalMs, 2)} m/s`, bx + blockW / 2, by - 16, "#1D4ED8");
+				}
+				const barPanelX = w - 175;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.roundRect(barPanelX, 42, 155, h - 68, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText("Work–Energy Audit", barPanelX + 77, 62);
+				const maxE = Math.max(40, wet.kInitialJ, wet.kFinalJ, Math.abs(cRes.workJ), curWet.kFinalJ) * 1.15;
+				const baseBarY = h - 50;
+				const maxBarH = h - 140;
+				drawBar(ctx, barPanelX + 18, baseBarY, 30, maxBarH, curWet.kInitialJ, maxE, "#2563EB", "K₁", `${formatNum(curWet.kInitialJ, 0)} J`);
+				drawBar(ctx, barPanelX + 63, baseBarY, 30, maxBarH, Math.abs(curWork), maxE, curWork >= 0 ? "#059669" : "#DC2626", curWork >= 0 ? "+W" : "−|W|", `${curWork >= 0 ? "+" : ""}${formatNum(curWork, 0)} J`);
+				drawBar(ctx, barPanelX + 108, baseBarY, 30, maxBarH, curWet.kFinalJ, maxE, "#7C3AED", "K₂", `${formatNum(curWet.kFinalJ, 0)} J`);
+				if (props.showAxisLabels) drawTag(ctx, "Constant Force Dot Product & Work–Energy Theorem (7.1–7.6)", w * .36, 24, "#0F172A");
+				ctx.restore();
+			} else {
+				const splitX = w * .49;
+				const frac = Math.min(1, Math.max(.05, props.tNow / 3));
+				const xMax = 1.2;
+				const xCur = xMax * frac;
+				const springRes = variableSpringWork(props.springK, 0, xCur);
+				const pathRes = lineIntegralPathComparison(props.pathXEndM, props.pathYEndM, props.springK, 19.6, props.pathFrictionN);
+				const gx0 = 56;
+				const gx1 = splitX - 24;
+				const gyBase = h - 62;
+				const gyTop = 58;
+				ctx.save();
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 1.6;
+				ctx.beginPath();
+				ctx.moveTo(gx0, gyBase);
+				ctx.lineTo(gx1, gyBase);
+				ctx.moveTo(gx0, gyTop);
+				ctx.lineTo(gx0, gyBase);
+				ctx.stroke();
+				const xEndPx = gx0 + (gx1 - gx0 - 16) * frac;
+				const maxF = Math.max(20, props.springK * xMax);
+				const fEndPx = gyBase - props.springK * xCur / maxF * (gyBase - gyTop - 20);
+				const fMaxPx = gyBase - (gyBase - gyTop - 20);
+				ctx.fillStyle = "rgba(37, 99, 235, 0.2)";
+				ctx.beginPath();
+				ctx.moveTo(gx0, gyBase);
+				ctx.lineTo(xEndPx, fEndPx);
+				ctx.lineTo(xEndPx, gyBase);
+				ctx.closePath();
+				ctx.fill();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.5;
+				ctx.beginPath();
+				ctx.moveTo(gx0, gyBase);
+				ctx.lineTo(gx1 - 16, fMaxPx);
+				ctx.stroke();
+				ctx.fillStyle = "#1D4ED8";
+				ctx.beginPath();
+				ctx.arc(xEndPx, fEndPx, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				if (props.showLabels) {
+					drawTag(ctx, `Wext = ${formatNum(springRes.workByExternalJ, 1)} J`, Math.max(110, (gx0 + xEndPx) / 2 + 12), gyBase - 24, "#1E40AF");
+					drawTag(ctx, `x = ${formatNum(xCur, 2)} m`, Math.max(90, xEndPx), gyBase + 16, "#334155");
+				}
+				if (props.showAxisLabels) {
+					drawTag(ctx, "Variable Force Area: ∫ kx dx (7.3)", splitX * .5, 24, "#0F172A");
+					ctx.fillStyle = "#475569";
+					ctx.font = "600 10px \"Plus Jakarta Sans\", sans-serif";
+					ctx.fillText("F(x)", 38, 64);
+				}
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.lineWidth = 1.5;
+				ctx.beginPath();
+				ctx.moveTo(splitX, 20);
+				ctx.lineTo(splitX, h - 20);
+				ctx.stroke();
+				const ox = splitX + 46;
+				const oy = h - 66;
+				const scalePx = Math.min((w - ox - 38) / Math.max(2, props.pathXEndM), (oy - 72) / Math.max(2, props.pathYEndM));
+				const pxEnd = ox + props.pathXEndM * scalePx;
+				const pyEnd = oy - props.pathYEndM * scalePx;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(ox - 12, oy);
+				ctx.lineTo(w - 22, oy);
+				ctx.moveTo(ox, oy + 12);
+				ctx.lineTo(ox, 48);
+				ctx.stroke();
+				drawArrow(ctx, ox, oy, pxEnd, pyEnd, "#2563EB", 2.6);
+				ctx.strokeStyle = "#D97706";
+				ctx.lineWidth = 2.4;
+				ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				ctx.moveTo(ox, oy);
+				ctx.lineTo(pxEnd, oy);
+				ctx.lineTo(pxEnd, pyEnd);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(ox, oy, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(pxEnd, pyEnd, 5, 0, Math.PI * 2);
+				ctx.fill();
+				if (props.showLabels) {
+					drawTag(ctx, "Path A (Direct)", (ox + pxEnd) / 2 - 22, (oy + pyEnd) / 2 - 14, "#2563EB");
+					drawTag(ctx, "Path B (2-Leg)", pxEnd - 44, oy + 16, "#B45309");
+					drawTag(ctx, `Wc = ${formatNum(pathRes.conservativeWorkPathAJ, 1)} J (Both!)`, splitX + (w - splitX) * .5, h - 32, "#059669");
+				}
+				if (props.showAxisLabels) drawTag(ctx, "Line Integral: Path A vs B (7.4 & 7.7)", splitX + (w - splitX) * .5, 24, "#0F172A");
+				ctx.restore();
+			}
+		} else if (props.mode === "energy-potential-wells") {
+			const padL = 56;
+			const padR = 32;
+			const padT = 46;
+			const padB = 46;
+			const xRange = 3.2;
+			const yMinPlot = Math.min(-12, -(props.wellB * props.wellB) / (4 * props.wellA) - 3);
+			const yMaxPlot = 14;
+			const toPxX = (x) => padL + (x + xRange) / (2 * xRange) * (w - padL - padR);
+			const toPxY = (u) => padT + (yMaxPlot - u) / (yMaxPlot - yMinPlot) * (h - padT - padB);
+			const zeroY = toPxY(0);
+			const centerX = toPxX(0);
+			const energyY = toPxY(props.wellEnergyJ);
+			const pt = potentialWellAnalysis(props.wellA, props.wellB, props.wellProbeX, props.wellEnergyJ);
+			ctx.save();
+			ctx.fillStyle = "rgba(239, 68, 68, 0.13)";
+			const stepN = 120;
+			for (let i = 0; i < stepN; i++) {
+				const x1 = -3.2 + 2 * xRange * i / stepN;
+				const x2 = -3.2 + 2 * xRange * (i + 1) / stepN;
+				const xm = .5 * (x1 + x2);
+				if (props.wellA * xm ** 4 - props.wellB * xm ** 2 > props.wellEnergyJ) {
+					const px1 = toPxX(x1);
+					const px2 = toPxX(x2);
+					ctx.fillRect(px1, padT, px2 - px1 + .5, h - padT - padB);
+				}
+			}
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.moveTo(padL, zeroY);
+			ctx.lineTo(w - padR, zeroY);
+			ctx.moveTo(centerX, padT);
+			ctx.lineTo(centerX, h - padB);
+			ctx.stroke();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.8;
+			ctx.beginPath();
+			let started = false;
+			for (let i = 0; i <= 180; i++) {
+				const xVal = -3.2 + 2 * xRange * i / 180;
+				const uVal = props.wellA * xVal ** 4 - props.wellB * xVal ** 2;
+				if (uVal <= 18 && uVal >= yMinPlot - 4) {
+					const px = toPxX(xVal);
+					const py = toPxY(uVal);
+					if (!started) {
+						ctx.moveTo(px, py);
+						started = true;
+					} else ctx.lineTo(px, py);
+				}
+			}
+			ctx.stroke();
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 2.2;
+			ctx.setLineDash([6, 4]);
+			ctx.beginPath();
+			ctx.moveTo(padL, energyY);
+			ctx.lineTo(w - padR, energyY);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			[
+				-pt.xEqPosM,
+				0,
+				pt.xEqPosM
+			].forEach((eqX, idx) => {
+				const eqU = props.wellA * eqX ** 4 - props.wellB * eqX ** 2;
+				const ex = toPxX(eqX);
+				const ey = toPxY(eqU);
+				ctx.fillStyle = idx === 1 ? "#DC2626" : "#059669";
+				ctx.beginPath();
+				ctx.arc(ex, ey, 5.5, 0, Math.PI * 2);
+				ctx.fill();
+			});
+			const probePx = toPxX(props.wellProbeX);
+			const probePy = toPxY(Math.max(yMinPlot, Math.min(yMaxPlot, pt.uJ)));
+			if (pt.allowed) drawArrow(ctx, probePx, probePy, probePx, energyY, "#D97706", 2.4);
+			if (Math.abs(pt.forceN) > .1) drawArrow(ctx, probePx, probePy, probePx + Math.sign(pt.forceN) * Math.min(62, Math.max(18, Math.abs(pt.forceN) * 4)), probePy, "#DC2626", 2.8);
+			ctx.fillStyle = pt.allowed ? "#0F172A" : "#DC2626";
+			ctx.beginPath();
+			ctx.arc(probePx, probePy, 7, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = "#FFFFFF";
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			if (props.showLabels) {
+				drawTag(ctx, `E = ${formatNum(props.wellEnergyJ, 1)} J`, w - padR - 6, energyY - 14, "#059669", "right");
+				drawTag(ctx, "Unstable Peak", centerX, toPxY(0) - 18, "#DC2626");
+				drawTag(ctx, "Stable Min", toPxX(pt.xEqPosM), toPxY(pt.minWellEnergyJ) + 20, "#059669");
+				const kAlign = props.wellProbeX >= 0 ? "left" : "right";
+				const kTagX = props.wellProbeX >= 0 ? probePx + 12 : probePx - 12;
+				let kTagY = pt.allowed ? (probePy + energyY) / 2 : probePy - 20;
+				if (Math.abs(props.wellProbeX) < .55 && Math.abs(kTagY - (toPxY(0) - 18)) < 22) kTagY = toPxY(0) + 22;
+				drawTag(ctx, pt.allowed ? `K = ${formatNum(pt.kineticJ, 2)} J` : "Forbidden (E < U)", kTagX, Math.max(60, Math.min(h - padB - 12, kTagY)), pt.allowed ? "#B45309" : "#DC2626", kAlign);
+			}
+			if (props.showAxisLabels) drawTag(ctx, "Double-Well Potential Energy U(x) = a x⁴ − b x² (7.11–7.12)", w * .5, 22, "#0F172A");
+			ctx.restore();
+		} else if (props.mode === "energy-conservation-dissipation") {
+			const res = mechanicalEnergyRamp(props.rampMassKg, props.rampHeightM, 0, props.rampAngleDeg, props.rampMuK, props.rampSpringK);
+			const thetaRad = props.rampAngleDeg * Math.PI / 180;
+			const rampBaseX = 48;
+			const floorY = h - 68;
+			const maxH = 185;
+			const hPx = Math.min(maxH, Math.max(48, props.rampHeightM / 8 * maxH));
+			const rampRunPx = Math.min(185, hPx / Math.tan(thetaRad));
+			const rampTopY = floorY - hPx;
+			const rampFootX = rampBaseX + rampRunPx;
+			const springWallX = w - 210;
+			const springRestX = springWallX - 58;
+			const p = Math.min(1, Math.max(0, props.tNow / 3));
+			let blockX = 60;
+			let blockY = rampTopY;
+			let curUg = res.uGravInitialJ;
+			let curUs = 0;
+			let curEth = 0;
+			let curK = 0;
+			if (p <= .55) {
+				const s = p / .55;
+				const sDist = s * s;
+				blockX = rampBaseX + (rampFootX - rampBaseX) * sDist;
+				blockY = rampTopY + (floorY - rampTopY) * sDist;
+				curUg = res.uGravInitialJ * (1 - sDist);
+				curEth = res.thermalLossJ * sDist;
+				curK = Math.max(0, res.totalMechanicalInitialJ - curUg - curEth);
+			} else if (p <= .78) {
+				const s = (p - .55) / .23;
+				blockX = rampFootX + (springRestX - rampFootX) * s;
+				blockY = floorY;
+				curUg = 0;
+				curEth = res.thermalLossJ;
+				curK = Math.max(0, res.totalMechanicalAfterRampJ);
+			} else {
+				const s = (p - .78) / .22;
+				const compFrac = Math.sin(s * Math.PI * .5);
+				blockX = springRestX + Math.min(34, res.maxSpringCompressionM * 26) * compFrac;
+				blockY = floorY;
+				curUg = 0;
+				curEth = res.thermalLossJ;
+				curUs = res.totalMechanicalAfterRampJ * compFrac * compFrac;
+				curK = Math.max(0, res.totalMechanicalAfterRampJ - curUs);
+			}
+			ctx.save();
+			ctx.fillStyle = "#F1F5F9";
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			ctx.moveTo(rampBaseX, rampTopY);
+			ctx.lineTo(rampFootX, floorY);
+			ctx.lineTo(rampBaseX, floorY);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			ctx.beginPath();
+			ctx.moveTo(rampFootX, floorY);
+			ctx.lineTo(springWallX, floorY);
+			ctx.stroke();
+			if (props.rampMuK > 0) {
+				ctx.strokeStyle = "#F59E0B";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.moveTo(rampBaseX, rampTopY);
+				ctx.lineTo(rampFootX, floorY);
+				ctx.stroke();
+			}
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 3.5;
+			ctx.beginPath();
+			ctx.moveTo(springWallX, floorY - 42);
+			ctx.lineTo(springWallX, floorY + 8);
+			ctx.stroke();
+			const curSpringLeft = Math.max(springRestX, blockX + 16);
+			const coils = 6;
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			ctx.moveTo(springWallX, floorY - 14);
+			for (let i = 1; i <= coils; i++) {
+				const sx = springWallX - (springWallX - curSpringLeft) * i / 7;
+				const sy = floorY - 14 + (i % 2 === 0 ? -9 : 9);
+				ctx.lineTo(sx, sy);
+			}
+			ctx.lineTo(curSpringLeft, floorY - 14);
+			ctx.stroke();
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(blockX, blockY - 14, 14, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.stroke();
+			if (props.showLabels) {
+				drawTag(ctx, `h = ${formatNum(props.rampHeightM, 1)} m`, 74, rampTopY - 16, "#2563EB");
+				if (props.rampMuK > 0) drawTag(ctx, `μk = ${formatNum(props.rampMuK, 2)}`, (rampBaseX + rampFootX) / 2 - 22, (rampTopY + floorY) / 2 + 16, "#B45309");
+				drawTag(ctx, `k = ${formatNum(props.rampSpringK, 0)} N/m`, (springRestX + springWallX) / 2, floorY - 42, "#059669");
+			}
+			const barPanelX = w - 185;
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.roundRect(barPanelX, 42, 168, h - 68, 10);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText("Total Energy Conservation", barPanelX + 84, 62);
+			const maxE = Math.max(10, res.totalMechanicalInitialJ) * 1.15;
+			const baseBarY = h - 48;
+			const maxBarH = h - 140;
+			drawBar(ctx, barPanelX + 12, baseBarY, 28, maxBarH, curUg, maxE, "#2563EB", "Ug", `${formatNum(curUg, 0)}`);
+			drawBar(ctx, barPanelX + 49, baseBarY, 28, maxBarH, curK, maxE, "#059669", "K", `${formatNum(curK, 0)}`);
+			drawBar(ctx, barPanelX + 86, baseBarY, 28, maxBarH, curUs, maxE, "#7C3AED", "Us", `${formatNum(curUs, 0)}`);
+			drawBar(ctx, barPanelX + 123, baseBarY, 28, maxBarH, curEth, maxE, "#DC2626", "Eth", `${formatNum(curEth, 0)}`);
+			if (props.showAxisLabels) drawTag(ctx, "Conservation of Energy & Dissipative Losses (7.13–7.16)", w * .36, 22, "#0F172A");
+			ctx.restore();
+		} else if (props.powerSubMode === "power") {
+			const pRes = powerAndEfficiency(props.powForceN, props.powVelMs, props.powAngleDeg, props.powEff);
+			const inputW = pRes.instantPowerW + pRes.wasteHeatW;
+			const frac = props.tNow % 2.4 / 2.4;
+			const roadY = h * .5;
+			const x0 = 56;
+			const x1 = w - 76;
+			const cx = x0 + (x1 - x0 - 70) * frac;
+			ctx.save();
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 2.5;
+			ctx.beginPath();
+			ctx.moveTo(36, roadY);
+			ctx.lineTo(x1 + 20, roadY);
+			ctx.stroke();
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(cx, roadY - 40, 66, 32, 6);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#334155";
+			ctx.beginPath();
+			ctx.arc(cx + 16, roadY - 5, 6, 0, Math.PI * 2);
+			ctx.arc(cx + 50, roadY - 5, 6, 0, Math.PI * 2);
+			ctx.fill();
+			const rad = props.powAngleDeg * Math.PI / 180;
+			const fLen = 40 + props.powForceN / 200 * 52;
+			drawArrow(ctx, cx + 66, roadY - 24, cx + 66 + fLen * Math.cos(rad), roadY - 24 - fLen * Math.sin(rad), "#DC2626", 2.8);
+			drawArrow(ctx, cx + 33, roadY - 54, cx + 33 + 30 + props.powVelMs * 4, roadY - 54, "#059669", 2.5);
+			if (props.showLabels) {
+				drawTag(ctx, `F = ${formatNum(props.powForceN, 0)} N`, cx + 66 + fLen * Math.cos(rad), roadY - 38 - fLen * Math.sin(rad), "#DC2626");
+				drawTag(ctx, `v = ${formatNum(props.powVelMs, 1)} m/s`, cx + 48, roadY - 72, "#059669");
+			}
+			const barX = 60;
+			const barY = h - 98;
+			const barW = w - 120;
+			const outW = barW * (inputW > 0 ? pRes.instantPowerW / inputW : props.powEff);
+			ctx.fillStyle = "#059669";
+			ctx.beginPath();
+			ctx.roundRect(barX, barY, outW, 30, [
+				6,
+				0,
+				0,
+				6
+			]);
+			ctx.fill();
+			ctx.fillStyle = "#FCA5A5";
+			ctx.beginPath();
+			ctx.roundRect(barX + outW, barY, barW - outW, 30, [
+				0,
+				6,
+				6,
+				0
+			]);
+			ctx.fill();
+			ctx.fillStyle = "#FFFFFF";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+			ctx.textAlign = "center";
+			if (outW > 95) ctx.fillText(`Useful P = ${formatNum(pRes.instantPowerW, 0)} W`, barX + outW / 2, barY + 19);
+			if (barW - outW > 85) {
+				ctx.fillStyle = "#991B1B";
+				ctx.fillText(`Heat ${formatNum(pRes.wasteHeatW, 0)} W`, barX + outW + (barW - outW) / 2, barY + 19);
+			}
+			drawTag(ctx, `Total Input Power Pin = ${formatNum(inputW, 0)} W  (η = ${formatNum(pRes.efficiencyPct, 0)}%)`, w / 2, barY + 52, "#0F172A");
+			if (props.showAxisLabels) drawTag(ctx, "Instantaneous Power P = F · v & Efficiency η (7.15)", w / 2, 24, "#0F172A");
+			ctx.restore();
+		} else {
+			const splitX = w * .56;
+			const rEq = props.effAngMomL * props.effAngMomL / (props.effMassKg * props.effKG);
+			const effRes = effectivePotentialKepler(props.effMassKg, props.effKG, props.effAngMomL, rEq, props.effEnergyJ);
+			const padL = 48;
+			const padR = splitX - 18;
+			const padT = 46;
+			const padB = h - 42;
+			const rMaxPlot = Math.max(8, rEq * 3.4);
+			const uMinPlot = Math.min(-6, effRes.uEffMinJ * 1.45);
+			const uMaxPlot = Math.max(4, Math.abs(effRes.uEffMinJ) * 1.1);
+			const toPxR = (r) => padL + r / rMaxPlot * (padR - padL);
+			const toPxU = (u) => padT + (uMaxPlot - u) / (uMaxPlot - uMinPlot) * (padB - padT);
+			ctx.save();
+			const uZeroY = toPxU(0);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.moveTo(padL, uZeroY);
+			ctx.lineTo(padR, uZeroY);
+			ctx.moveTo(padL, padT);
+			ctx.lineTo(padL, padB);
+			ctx.stroke();
+			if (props.showComponents) {
+				ctx.strokeStyle = "#0284C7";
+				ctx.lineWidth = 1.5;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				let startedG = false;
+				for (let i = 4; i <= 140; i++) {
+					const rv = rMaxPlot * i / 140;
+					const ug = -props.effKG / rv;
+					if (ug >= uMinPlot) {
+						const px = toPxR(rv);
+						const py = toPxU(ug);
+						if (!startedG) {
+							ctx.moveTo(px, py);
+							startedG = true;
+						} else ctx.lineTo(px, py);
+					}
+				}
+				ctx.stroke();
+				ctx.strokeStyle = "#D97706";
+				ctx.beginPath();
+				let startedC = false;
+				for (let i = 4; i <= 140; i++) {
+					const rv = rMaxPlot * i / 140;
+					const uc = props.effAngMomL * props.effAngMomL / (2 * props.effMassKg * rv * rv);
+					if (uc <= uMaxPlot) {
+						const px = toPxR(rv);
+						const py = toPxU(uc);
+						if (!startedC) {
+							ctx.moveTo(px, py);
+							startedC = true;
+						} else ctx.lineTo(px, py);
+					}
+				}
+				ctx.stroke();
+				ctx.setLineDash([]);
+			}
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.8;
+			ctx.beginPath();
+			let startedE = false;
+			for (let i = 4; i <= 160; i++) {
+				const rv = rMaxPlot * i / 160;
+				const pt = effectivePotentialKepler(props.effMassKg, props.effKG, props.effAngMomL, rv, props.effEnergyJ);
+				if (pt.uEffJ <= uMaxPlot && pt.uEffJ >= uMinPlot) {
+					const px = toPxR(rv);
+					const py = toPxU(pt.uEffJ);
+					if (!startedE) {
+						ctx.moveTo(px, py);
+						startedE = true;
+					} else ctx.lineTo(px, py);
+				}
+			}
+			ctx.stroke();
+			const ePy = toPxU(Math.max(uMinPlot, Math.min(uMaxPlot, props.effEnergyJ)));
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 2;
+			ctx.setLineDash([5, 4]);
+			ctx.beginPath();
+			ctx.moveTo(padL, ePy);
+			ctx.lineTo(padR, ePy);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.fillStyle = "#059669";
+			ctx.beginPath();
+			ctx.arc(toPxR(rEq), toPxU(effRes.uEffMinJ), 5, 0, Math.PI * 2);
+			ctx.fill();
+			const eRatio = effRes.uEffMinJ < 0 ? Math.max(0, Math.sqrt(Math.max(0, 1 - props.effEnergyJ / effRes.uEffMinJ))) : 1.15;
+			const ecc = Math.min(1.25, eRatio);
+			const thetaOrbit = props.tNow * 2.1;
+			const denom = Math.max(.22, 1 + ecc * Math.cos(thetaOrbit));
+			const rLive = Math.min(rMaxPlot * .95, rEq / denom);
+			const ptLive = effectivePotentialKepler(props.effMassKg, props.effKG, props.effAngMomL, rLive, props.effEnergyJ);
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(toPxR(rLive), toPxU(Math.max(uMinPlot, Math.min(uMaxPlot, ptLive.uEffJ))), 5.5, 0, Math.PI * 2);
+			ctx.fill();
+			if (props.showLabels) {
+				const rLabel = Math.max(rMaxPlot * .1, rEq * .45);
+				const uLabelVal = effectivePotentialKepler(props.effMassKg, props.effKG, props.effAngMomL, rLabel, props.effEnergyJ).uEffJ;
+				const uLabelX = toPxR(rLabel) + 10;
+				let uLabelY = Math.max(64, Math.min(uZeroY - 18, toPxU(uLabelVal)));
+				const eLabelY = Math.max(60, Math.min(padB - 14, ePy - 12));
+				if (Math.abs(uLabelY - eLabelY) < 20) uLabelY = eLabelY > 86 ? 66 : eLabelY + 24;
+				drawTag(ctx, "Ueff(r)", uLabelX, uLabelY, "#2563EB", "left");
+				drawTag(ctx, `r₀ = ${formatNum(rEq, 2)} m`, toPxR(rEq), Math.min(padB - 12, toPxU(effRes.uEffMinJ) + 20), "#059669");
+				drawTag(ctx, `E = ${formatNum(props.effEnergyJ, 1)} J`, padR - 6, eLabelY, "#059669", "right");
+			}
+			if (props.showAxisLabels) drawTag(ctx, "Effective Potential Ueff(r) (7.17)", splitX * .5, 22, "#0F172A");
+			const ocx = splitX + (w - splitX) * .5;
+			const ocy = h * .52;
+			const orbitScale = Math.min((w - splitX) * .38, h * .34) / Math.max(1.5, rEq * (ecc < .95 ? 1 / (1 - ecc * .65) : 2.2));
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.moveTo(splitX, 20);
+			ctx.lineTo(splitX, h - 20);
+			ctx.stroke();
+			ctx.strokeStyle = ecc < 1 ? "#2563EB" : "#D97706";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			let oStarted = false;
+			const thLimit = ecc < 1 ? Math.PI * 2 : 2.1;
+			for (let i = 0; i <= 140; i++) {
+				const th = -thLimit + 2 * thLimit * i / 140;
+				const d = 1 + ecc * Math.cos(th);
+				if (d > .15) {
+					const rv = rEq / d;
+					const oxp = ocx + rv * orbitScale * Math.cos(th);
+					const oyp = ocy - rv * orbitScale * Math.sin(th);
+					if (oxp > splitX + 10 && oxp < w - 10 && oyp > 36 && oyp < h - 22) {
+						if (!oStarted) {
+							ctx.moveTo(oxp, oyp);
+							oStarted = true;
+						} else ctx.lineTo(oxp, oyp);
+					}
+				}
+			}
+			ctx.stroke();
+			ctx.fillStyle = "#F59E0B";
+			ctx.beginPath();
+			ctx.arc(ocx, ocy, 8, 0, Math.PI * 2);
+			ctx.fill();
+			const bx = ocx + rLive * orbitScale * Math.cos(thetaOrbit);
+			const by = ocy - rLive * orbitScale * Math.sin(thetaOrbit);
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.arc(Math.max(splitX + 16, Math.min(w - 16, bx)), Math.max(44, Math.min(h - 28, by)), 6, 0, Math.PI * 2);
+			ctx.fill();
+			if (props.showAxisLabels) drawTag(ctx, effRes.orbitRegime === "circular" ? "Circular Orbit" : effRes.orbitRegime === "bound-elliptical" ? "Bound Elliptical Orbit" : "Unbound Escape Orbit", ocx, 22, "#0F172A");
+			ctx.restore();
+		}
+	}, [props, size]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "w-full rounded-xl border border-slate-200 bg-white block",
+			"aria-label": props.ariaLabel
+		})
+	});
+}
+// src/simulations/workEnergy/WorkEnergyLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims7 = SIMULATIONS.filter((s) => s.chapterId === "work-energy");
+	const simConfig = sims7.find((s) => s.id === activeSimId) ?? getSimulationById("energy-work-theorem") ?? sims7[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [tNow, setTNow] = (0, import_react.useState)(1.8);
+	const [workSubMode, setWorkSubMode] = (0, import_react.useState)("constant");
+	const [constMassKg, setConstMassKg] = (0, import_react.useState)(4);
+	const [constVInitMs, setConstVInitMs] = (0, import_react.useState)(2);
+	const [constForceN, setConstForceN] = (0, import_react.useState)(35);
+	const [constAngleDeg, setConstAngleDeg] = (0, import_react.useState)(37);
+	const [constDispM, setConstDispM] = (0, import_react.useState)(6);
+	const [springK, setSpringK] = (0, import_react.useState)(160);
+	const [pathXEndM, setPathXEndM] = (0, import_react.useState)(3);
+	const [pathYEndM, setPathYEndM] = (0, import_react.useState)(4);
+	const [pathFrictionN, setPathFrictionN] = (0, import_react.useState)(5);
+	const [wellA, setWellA] = (0, import_react.useState)(.5);
+	const [wellB, setWellB] = (0, import_react.useState)(3);
+	const [wellEnergyJ, setWellEnergyJ] = (0, import_react.useState)(-2);
+	const [wellProbeX, setWellProbeX] = (0, import_react.useState)(1.6);
+	const [rampMassKg, setRampMassKg] = (0, import_react.useState)(2);
+	const [rampHeightM, setRampHeightM] = (0, import_react.useState)(5);
+	const [rampAngleDeg, setRampAngleDeg] = (0, import_react.useState)(35);
+	const [rampMuK, setRampMuK] = (0, import_react.useState)(.15);
+	const [rampSpringK, setRampSpringK] = (0, import_react.useState)(400);
+	const [powerSubMode, setPowerSubMode] = (0, import_react.useState)("effective");
+	const [powForceN, setPowForceN] = (0, import_react.useState)(120);
+	const [powVelMs, setPowVelMs] = (0, import_react.useState)(8);
+	const [powAngleDeg, setPowAngleDeg] = (0, import_react.useState)(0);
+	const [powEff, setPowEff] = (0, import_react.useState)(.8);
+	const [effMassKg, setEffMassKg] = (0, import_react.useState)(1);
+	const [effKG, setEffKG] = (0, import_react.useState)(12);
+	const [effAngMomL, setEffAngMomL] = (0, import_react.useState)(6);
+	const [effEnergyJ, setEffEnergyJ] = (0, import_react.useState)(-1.4);
+	(0, import_react.useEffect)(() => {
+		setIsPlaying(false);
+		setTNow(simConfig.id === "energy-conservation-dissipation" ? 2.8 : 1.8);
+	}, [simConfig.id]);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			setTNow((prev) => {
+				const next = prev + dt * speed;
+				return next > 3 ? 0 : Number(next.toFixed(3));
+			});
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [isPlaying, speed]);
+	const ptForPlay = potentialWellAnalysis(wellA, wellB, wellProbeX, wellEnergyJ);
+	const activeProbeX = isPlaying && simConfig.id === "energy-potential-wells" ? (() => {
+		const xMid = .5 * (ptForPlay.turningPointInnerX + ptForPlay.turningPointOuterX);
+		const amp = Math.max(.05, .5 * (ptForPlay.turningPointOuterX - ptForPlay.turningPointInnerX));
+		if (wellEnergyJ >= 0) return Number((ptForPlay.turningPointOuterX * Math.cos(tNow * 2.1)).toFixed(2));
+		return Number((xMid + amp * Math.cos(tNow * 2.6)).toFixed(2));
+	})() : wellProbeX;
+	const handleReset = () => {
+		setDisplayOptions(DEFAULT_DISPLAY);
+		setIsPlaying(false);
+		setSpeed(1);
+		if (simConfig.id === "energy-work-theorem") {
+			setWorkSubMode("constant");
+			setConstMassKg(4);
+			setConstVInitMs(2);
+			setConstForceN(35);
+			setConstAngleDeg(37);
+			setConstDispM(6);
+			setSpringK(160);
+			setPathXEndM(3);
+			setPathYEndM(4);
+			setPathFrictionN(5);
+			setTNow(1.8);
+		} else if (simConfig.id === "energy-potential-wells") {
+			setWellA(.5);
+			setWellB(3);
+			setWellEnergyJ(-2);
+			setWellProbeX(1.6);
+			setTNow(1.2);
+		} else if (simConfig.id === "energy-conservation-dissipation") {
+			setRampMassKg(2);
+			setRampHeightM(5);
+			setRampAngleDeg(35);
+			setRampMuK(.15);
+			setRampSpringK(400);
+			setTNow(2.8);
+		} else {
+			setPowerSubMode("effective");
+			setPowForceN(120);
+			setPowVelMs(8);
+			setPowAngleDeg(0);
+			setPowEff(.8);
+			setEffMassKg(1);
+			setEffKG(12);
+			setEffAngMomL(6);
+			setEffEnergyJ(-1.4);
+			setTNow(1.5);
+		}
+	};
+	const renderByMode = () => {
+		if (simConfig.id === "energy-work-theorem") {
+			const cRes = constantForceWork(constForceN, constDispM, constAngleDeg);
+			const wet = workEnergyTheoremStep(constMassKg, constVInitMs, cRes.workJ);
+			const spRes = variableSpringWork(springK, 0, 1.2);
+			const pathRes = lineIntegralPathComparison(pathXEndM, pathYEndM, springK, 19.6, pathFrictionN);
+			return {
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+						role: "group",
+						"aria-label": "Work mode selector",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setWorkSubMode("constant"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${workSubMode === "constant" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Constant & ΔK"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setWorkSubMode("integral"),
+							className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${workSubMode === "integral" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+							children: "Integrals & Paths"
+						})]
+					}), workSubMode === "constant" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-force",
+							label: "Applied Force F",
+							value: constForceN,
+							min: 0,
+							max: 80,
+							step: 5,
+							unit: "N",
+							onChange: setConstForceN
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-angle",
+							label: "Force Angle θ",
+							value: constAngleDeg,
+							min: 0,
+							max: 180,
+							step: 1,
+							unit: "°",
+							onChange: setConstAngleDeg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-disp",
+							label: "Displacement d",
+							value: constDispM,
+							min: 1,
+							max: 12,
+							step: .5,
+							unit: "m",
+							onChange: setConstDispM
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-mass",
+							label: "Block Mass m",
+							value: constMassKg,
+							min: 1,
+							max: 12,
+							step: .5,
+							unit: "kg",
+							onChange: setConstMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-vi",
+							label: "Initial Speed v₁",
+							value: constVInitMs,
+							min: 0,
+							max: 10,
+							step: .5,
+							unit: "m/s",
+							onChange: setConstVInitMs
+						})
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-k",
+							label: "Spring Stiffness k",
+							value: springK,
+							min: 40,
+							max: 300,
+							step: 10,
+							unit: "N/m",
+							onChange: setSpringK
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-px",
+							label: "Endpoint Δx",
+							value: pathXEndM,
+							min: 1,
+							max: 6,
+							step: .5,
+							unit: "m",
+							onChange: setPathXEndM
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-py",
+							label: "Endpoint Δy",
+							value: pathYEndM,
+							min: 1,
+							max: 6,
+							step: .5,
+							unit: "m",
+							onChange: setPathYEndM
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-fk",
+							label: "Kinetic Friction fₖ",
+							value: pathFrictionN,
+							min: 0,
+							max: 15,
+							step: 1,
+							unit: "N",
+							onChange: setPathFrictionN
+						})
+					] })]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-600",
+						children: "Quick Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setWorkSubMode("constant");
+									setConstForceN(40);
+									setConstAngleDeg(90);
+									setConstVInitMs(3);
+									setTNow(2.4);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Perpendicular Zero Work"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setWorkSubMode("constant");
+									setConstForceN(30);
+									setConstAngleDeg(180);
+									setConstDispM(4);
+									setConstMassKg(4);
+									setConstVInitMs(8);
+									setTNow(2.8);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "Opposing Braking Work"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setWorkSubMode("integral");
+									setPathXEndM(3);
+									setPathYEndM(4);
+									setPathFrictionN(5);
+									setTNow(2.8);
+								},
+								className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+								children: "3–4–5 Path Comparison"
+							})
+						]
+					})]
+				}),
+				rightCalculations: workSubMode === "constant" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Work Output"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `W = ${formatNum(cRes.workJ, 1)}\\text{ J}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_\\parallel = ${formatNum(cRes.parallelForceN, 1)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Kinetic Energy Change"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `K_1 = ${formatNum(wet.kInitialJ, 1)}\\text{ J},\\; K_2 = ${formatNum(wet.kFinalJ, 1)}\\text{ J}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v_f = ${formatNum(wet.vFinalMs, 2)}\\text{ m/s}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Conservative vs. Friction"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `W_{c,A} = W_{c,B} = ${formatNum(pathRes.conservativeWorkPathAJ, 1)}\\text{ J}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `W_{f,A} = ${formatNum(pathRes.nonConservativeWorkPathAJ, 1)}\\text{ J}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `W_{f,B} = ${formatNum(pathRes.nonConservativeWorkPathBJ, 1)}\\text{ J}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-slate-700 font-semibold",
+							children: "Spring Integral (to 1.2 m)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `W_{\\text{ext}} = ${formatNum(spRes.workByExternalJ, 1)}\\text{ J}`,
+							displayMode: false
+						})]
+					})]
+				})
+			};
+		}
+		if (simConfig.id === "energy-potential-wells") {
+			const pt = potentialWellAnalysis(wellA, wellB, activeProbeX, wellEnergyJ);
+			return {
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-wa",
+							label: "Quartic Coefficient a",
+							value: wellA,
+							min: .2,
+							max: 1.5,
+							step: .1,
+							unit: "J/m⁴",
+							onChange: setWellA
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-wb",
+							label: "Quadratic Coefficient b",
+							value: wellB,
+							min: .5,
+							max: 6,
+							step: .5,
+							unit: "J/m²",
+							onChange: setWellB
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-we",
+							label: "Total Energy E",
+							value: wellEnergyJ,
+							min: -8,
+							max: 10,
+							step: .5,
+							unit: "J",
+							onChange: setWellEnergyJ
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-wx",
+							label: "Particle Position x",
+							value: activeProbeX,
+							min: -2.8,
+							max: 2.8,
+							step: .1,
+							unit: "m",
+							onChange: setWellProbeX
+						})
+					]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-600",
+						children: "Quick Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setWellA(.5);
+								setWellB(3);
+								setWellEnergyJ(-2.5);
+								setWellProbeX(1.7);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Trapped in Right Well"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setWellA(.5);
+								setWellB(3);
+								setWellEnergyJ(3.5);
+								setWellProbeX(0);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Barrier Crossed (E > 0)"
+						})]
+					})]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-blue-900 font-semibold",
+								children: [
+									"State at x = ",
+									formatNum(activeProbeX, 2),
+									" m"
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `U(x) = ${formatNum(pt.uJ, 2)}\\text{ J}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `K = ${formatNum(pt.kineticJ, 2)}\\text{ J}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `F_x = -\\frac{dU}{dx} = ${formatNum(pt.forceN, 2)}\\text{ N}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Well Geometry"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `x_{\\text{eq}} = \\pm ${formatNum(pt.xEqPosM, 2)}\\text{ m}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `U_{\\min} = ${formatNum(pt.minWellEnergyJ, 2)}\\text{ J}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		if (simConfig.id === "energy-conservation-dissipation") {
+			const res = mechanicalEnergyRamp(rampMassKg, rampHeightM, 0, rampAngleDeg, rampMuK, rampSpringK);
+			return {
+				leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-rm",
+							label: "Block Mass m",
+							value: rampMassKg,
+							min: .5,
+							max: 8,
+							step: .5,
+							unit: "kg",
+							onChange: setRampMassKg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-rh",
+							label: "Initial Height h",
+							value: rampHeightM,
+							min: 1,
+							max: 8,
+							step: .5,
+							unit: "m",
+							onChange: setRampHeightM
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-rdeg",
+							label: "Ramp Angle θ",
+							value: rampAngleDeg,
+							min: 15,
+							max: 60,
+							step: 1,
+							unit: "°",
+							onChange: setRampAngleDeg
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-rmu",
+							label: "Ramp Friction μₖ",
+							value: rampMuK,
+							min: 0,
+							max: .5,
+							step: .05,
+							unit: "",
+							onChange: setRampMuK
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+							id: "we-rk",
+							label: "Bumper Spring k",
+							value: rampSpringK,
+							min: 100,
+							max: 800,
+							step: 50,
+							unit: "N/m",
+							onChange: setRampSpringK
+						})
+					]
+				}),
+				presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-600",
+						children: "Quick Presets"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setRampMuK(0);
+								setRampHeightM(5);
+								setRampSpringK(400);
+								setTNow(2.8);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Ideal Frictionless (μₖ = 0)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setRampMuK(.35);
+								setRampAngleDeg(30);
+								setRampHeightM(5);
+								setTNow(2.8);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Heavy Friction Damping"
+						})]
+					})]
+				}),
+				rightCalculations: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 text-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-blue-900 font-semibold",
+								children: "Energy Budget"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `E_{\\text{init}} = ${formatNum(res.totalMechanicalInitialJ, 1)}\\text{ J}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `\\Delta E_{\\text{th}} = ${formatNum(res.thermalLossJ, 1)}\\text{ J}`,
+								displayMode: false
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `E_{\\text{after}} = ${formatNum(res.totalMechanicalAfterRampJ, 1)}\\text{ J}`,
+								displayMode: false
+							}) })
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-emerald-900 font-semibold",
+								children: "Bottom Speed & Spring"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `v_{\\text{bottom}} = ${formatNum(res.vBottomMs, 2)}\\text{ m/s}`,
+								displayMode: false
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+								latex: `x_{\\max} = ${formatNum(res.maxSpringCompressionM, 3)}\\text{ m}`,
+								displayMode: false
+							}) })
+						]
+					})]
+				})
+			};
+		}
+		const pRes = powerAndEfficiency(powForceN, powVelMs, powAngleDeg, powEff);
+		const rEq = effAngMomL * effAngMomL / (effMassKg * effKG);
+		const effRes = effectivePotentialKepler(effMassKg, effKG, effAngMomL, rEq, effEnergyJ);
+		return {
+			leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "inline-flex w-full p-1 rounded-lg bg-slate-100",
+					role: "group",
+					"aria-label": "Power or effective potential sub-mode",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setPowerSubMode("effective"),
+						className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${powerSubMode === "effective" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Effective Potential (7.17)"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setPowerSubMode("power"),
+						className: `flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${powerSubMode === "power" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Power & η (7.15)"
+					})]
+				}), powerSubMode === "power" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "we-pf",
+						label: "Drive Force F",
+						value: powForceN,
+						min: 20,
+						max: 250,
+						step: 10,
+						unit: "N",
+						onChange: setPowForceN
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "we-pv",
+						label: "Speed v",
+						value: powVelMs,
+						min: 1,
+						max: 20,
+						step: .5,
+						unit: "m/s",
+						onChange: setPowVelMs
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "we-pang",
+						label: "Angle θ",
+						value: powAngleDeg,
+						min: 0,
+						max: 75,
+						step: 1,
+						unit: "°",
+						onChange: setPowAngleDeg
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "we-peff",
+						label: "Efficiency η",
+						value: powEff,
+						min: .25,
+						max: 1,
+						step: .05,
+						unit: "",
+						onChange: setPowEff
+					})
+				] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "we-ekg",
+						label: "Gravity Strength kG",
+						value: effKG,
+						min: 4,
+						max: 24,
+						step: 1,
+						unit: "N·m²",
+						onChange: setEffKG
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "we-el",
+						label: "Angular Momentum L",
+						value: effAngMomL,
+						min: 3,
+						max: 10,
+						step: .5,
+						unit: "J·s",
+						onChange: setEffAngMomL
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						id: "we-ee",
+						label: "Total Energy E",
+						value: effEnergyJ,
+						min: -4,
+						max: 2,
+						step: .1,
+						unit: "J",
+						onChange: setEffEnergyJ
+					})
+				] })]
+			}),
+			presets: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-slate-600",
+					children: "Quick Presets"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap gap-1.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setPowerSubMode("effective");
+								setEffMassKg(1);
+								setEffKG(12);
+								setEffAngMomL(6);
+								setEffEnergyJ(-2);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Circular Orbit (E = Uₘᵢₙ)"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setPowerSubMode("effective");
+								setEffMassKg(1);
+								setEffKG(12);
+								setEffAngMomL(6);
+								setEffEnergyJ(-1.1);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Bound Ellipse"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setPowerSubMode("power");
+								setPowForceN(150);
+								setPowVelMs(10);
+								setPowAngleDeg(0);
+								setPowEff(.75);
+							},
+							className: "px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700",
+							children: "Motor Drive (75% η)"
+						})
+					]
+				})]
+			}),
+			rightCalculations: powerSubMode === "power" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-2.5 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-emerald-900 font-semibold",
+							children: "Mechanical Power Output"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `P_{\\text{out}} = ${formatNum(pRes.instantPowerW, 0)}\\text{ W}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `P_{\\text{loss}} = ${formatNum(pRes.wasteHeatW, 0)}\\text{ W}`,
+							displayMode: false
+						}) })
+					]
+				})
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-2.5 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-blue-900 font-semibold",
+							children: "Orbital Equilibrium"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `r_0 = ${formatNum(effRes.rCircularEqM, 2)}\\text{ m}`,
+							displayMode: false
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `U_{\\text{eff,min}} = ${formatNum(effRes.uEffMinJ, 2)}\\text{ J}`,
+							displayMode: false
+						}) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `\\text{Regime: } \\text{${effRes.orbitRegime}}`,
+							displayMode: false
+						}) })
+					]
+				})
+			})
+		};
+	};
+	const rendered = renderByMode();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims7,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsZoom: true,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: true,
+		leftControls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-4",
+			children: [rendered.leftControls, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "pt-2 border-t border-slate-100",
+				children: rendered.presets
+			})]
+		}),
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkEnergyCanvas, {
+			mode: simConfig.id,
+			tNow,
+			workSubMode,
+			constMassKg,
+			constVInitMs,
+			constForceN,
+			constAngleDeg,
+			constDispM,
+			springK,
+			pathXEndM,
+			pathYEndM,
+			pathFrictionN,
+			wellA,
+			wellB,
+			wellEnergyJ,
+			wellProbeX: activeProbeX,
+			rampMassKg,
+			rampHeightM,
+			rampAngleDeg,
+			rampMuK,
+			rampSpringK,
+			powerSubMode,
+			powForceN,
+			powVelMs,
+			powAngleDeg,
+			powEff,
+			effMassKg,
+			effKG,
+			effAngMomL,
+			effEnergyJ,
+			showGrid: displayOptions.showGrid,
+			showAxisLabels: displayOptions.showAxisLabels,
+			showLabels: displayOptions.showVectorLabels,
+			showComponents: displayOptions.showComponents,
+			zoom: displayOptions.zoom,
+			ariaLabel: simConfig.title
+		}),
+		rightCalculations: rendered.rightCalculations,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const activeChapterId = simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
-	const labHeading = activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
+	const labHeading = activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -97944,6 +110846,18 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 								onClick: () => onChangeSimId("newton-force-mass"),
 								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "dynamics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
 								children: "Ch. 5 · Newton's Laws"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("forces-gravity-tension"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "common-forces" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 6 · Common Forces"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("energy-work-theorem"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "work-energy" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 7 · Work & Energy"
 							})
 						]
 					}),
@@ -97971,7 +110885,15 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), activeChapterId === "dynamics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NewtonsLawsLab, {
+		}), activeChapterId === "work-energy" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkEnergyLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "common-forces" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommonForcesLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "dynamics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NewtonsLawsLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -98073,7 +110995,9 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "newtons-laws-lab-suite") onNavigate("simulations", { simId: "newton-force-mass" });
+							if (res.id === "work-energy-lab-suite") onNavigate("simulations", { simId: "energy-work-theorem" });
+							else if (res.id === "common-forces-lab-suite") onNavigate("simulations", { simId: "forces-gravity-tension" });
+							else if (res.id === "newtons-laws-lab-suite") onNavigate("simulations", { simId: "newton-force-mass" });
 							else if (res.id === "circular-lab-suite") onNavigate("simulations", { simId: "circular-polar-vectors" });
 							else if (res.id === "kinematics2d-lab-suite") onNavigate("simulations", { simId: "kinematics2d-projectile" });
 							else if (res.id === "kinematics-lab-suite") onNavigate("simulations", { simId: "kinematics-motion" });
@@ -98252,6 +111176,14 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "dynamics",
 								label: "Ch. 5 · Newton's Laws"
+							},
+							{
+								id: "common-forces",
+								label: "Ch. 6 · Common Forces"
+							},
+							{
+								id: "work-energy",
+								label: "Ch. 7 · Work & Energy"
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

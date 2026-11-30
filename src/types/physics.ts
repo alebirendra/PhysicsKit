@@ -34,7 +34,15 @@ export type SimulationId =
   | 'newton-force-mass'
   | 'newton-inertial-frames'
   | 'newton-impulse-constraints'
-  | 'newton-third-law';
+  | 'newton-third-law'
+  | 'forces-gravity-tension'
+  | 'forces-spring-friction'
+  | 'forces-drag-terminal'
+  | 'forces-pulley-curved'
+  | 'energy-work-theorem'
+  | 'energy-potential-wells'
+  | 'energy-conservation-dissipation'
+  | 'energy-power-effective';
 
 export interface Vector2D {
   x: number;
@@ -168,7 +176,47 @@ export interface TopicDiagramSpec {
     | 'newton-inertial-frames'
     | 'newton-impulse-momentum'
     | 'newton-constraint-forces'
-    | 'newton-third-law-pairs';
+    | 'newton-third-law-pairs'
+    | 'newton-momentum-conservation'
+    | 'newton-action-reaction-id'
+    | 'newton-fundamental-forces'
+    | 'newton-free-body-diagram'
+    | 'newton-multiple-force-system'
+    | 'newton-applications-incline'
+    | 'forces-gravitation'
+    | 'forces-weight-normal'
+    | 'forces-tension-cables'
+    | 'forces-spring-hooke'
+    | 'forces-static-friction'
+    | 'forces-kinetic-friction'
+    | 'forces-rolling-friction'
+    | 'forces-fluid-drag'
+    | 'forces-linear-drag'
+    | 'forces-quadratic-drag'
+    | 'forces-terminal-velocity'
+    | 'forces-inclined-plane'
+    | 'forces-connected-bodies'
+    | 'forces-pulley-system'
+    | 'forces-atwood-machine'
+    | 'forces-curved-surfaces'
+    | 'forces-contact-constraints'
+    | 'energy-definition-work'
+    | 'energy-constant-work'
+    | 'energy-variable-work'
+    | 'energy-line-integral'
+    | 'energy-kinetic'
+    | 'energy-work-theorem'
+    | 'energy-conservative-paths'
+    | 'energy-potential-general'
+    | 'energy-gravitational-pe'
+    | 'energy-elastic-pe'
+    | 'energy-pe-diagram'
+    | 'energy-equilibrium-stability'
+    | 'energy-conservation-mech'
+    | 'energy-dissipative-forces'
+    | 'energy-power-efficiency'
+    | 'energy-methods-mechanics'
+    | 'energy-effective-potential';
   caption: string;
 }
 
@@ -253,7 +301,15 @@ export interface PracticeQuestion {
           | 'circ-spiral-coriolis'
           | 'newton-post-equilibrium'
           | 'newton-incline-constraint'
-          | 'newton-third-law-push';
+          | 'newton-third-law-push'
+          | 'newton-coupled-blocks'
+          | 'newton-momentum-collision'
+          | 'forces-atwood-pulley'
+          | 'forces-spring-friction'
+          | 'forces-curved-track'
+          | 'energy-force-distance'
+          | 'energy-pe-well'
+          | 'energy-ramp-spring';
         title: string;
       };
   options?: string[];

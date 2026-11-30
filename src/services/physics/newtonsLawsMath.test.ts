@@ -3,12 +3,16 @@ import assert from 'node:assert/strict';
 import {
   calibrateInertialMass,
   constraintForceAnalysis,
+  elevatorApparentWeight,
   galileanFrameTransform,
   gasWallPressure,
   impulseMomentumStep,
+  inclineWithFriction,
+  momentumConservationCollision,
   netForceAndEquilibrium,
   standardForceMagnitude,
   thirdLawPair,
+  twoBodyCoupledSystem,
 } from './newtonsLawsMath';
 
 test('operational standard force and inertial mass calibration satisfy F = m_s a_s and m_in = m_s a_s / a_in', () => {
@@ -91,4 +95,35 @@ test('Newton third law enforces F12 = -F21 and zero net internal momentum change
   assert.equal(pair.a1, 6.0);
   assert.equal(pair.a2, -2.0);
   assert.ok(Math.abs(pair.netDeltaP) < 1e-9);
+});
+
+test('momentum conservation holds for both elastic (e=1) and perfectly inelastic (e=0) collisions', () => {
+  const elastic = momentumConservationCollision(2, 6, 4, 0, 1);
+  assert.ok(Math.abs(elastic.pInitial - elastic.pFinal) < 1e-9);
+  assert.ok(Math.abs(elastic.keInitial - elastic.keFinal) < 1e-9);
+  assert.ok(Math.abs(elastic.v1f - -2) < 1e-9);
+  assert.ok(Math.abs(elastic.v2f - 4) < 1e-9);
+
+  const inelastic = momentumConservationCollision(3, 4, 1, 0, 0);
+  assert.ok(Math.abs(inelastic.pInitial - inelastic.pFinal) < 1e-9);
+  assert.ok(Math.abs(inelastic.v1f - 3) < 1e-9);
+  assert.ok(Math.abs(inelastic.v2f - 3) < 1e-9);
+  assert.ok(inelastic.keFinal < inelastic.keInitial);
+});
+
+test('inclineWithFriction distinguishes static equilibrium from kinetic sliding and computes coupled system tension', () => {
+  const held = inclineWithFriction(10, 20, 0.5, 0.3, 9.8);
+  assert.equal(held.isSliding, false);
+  assert.equal(held.accelDownSlope, 0);
+
+  const sliding = inclineWithFriction(10, 45, 0.5, 0.3, 9.8);
+  assert.equal(sliding.isSliding, true);
+  assert.ok(Math.abs(sliding.accelDownSlope - 9.8 * (Math.sin(Math.PI / 4) - 0.3 * Math.cos(Math.PI / 4))) < 1e-9);
+
+  const coupled = twoBodyCoupledSystem(2, 4, 30, 0, 9.8);
+  assert.ok(Math.abs(coupled.accel - 5.0) < 1e-9);
+  assert.ok(Math.abs(coupled.internalForce - 10.0) < 1e-9);
+
+  const elev = elevatorApparentWeight(60, 2.2, 9.8);
+  assert.ok(Math.abs(elev.apparentWeight - 720) < 1e-9);
 });

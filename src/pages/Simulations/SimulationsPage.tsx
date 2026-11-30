@@ -6,6 +6,8 @@ import { KinematicsLab } from '../../simulations/kinematics/KinematicsLab';
 import { Kinematics2DLab } from '../../simulations/kinematics2d/Kinematics2DLab';
 import { CircularMotionLab } from '../../simulations/circular/CircularMotionLab';
 import { NewtonsLawsLab } from '../../simulations/newtonsLaws/NewtonsLawsLab';
+import { CommonForcesLab } from '../../simulations/commonForces/CommonForcesLab';
+import { WorkEnergyLab } from '../../simulations/workEnergy/WorkEnergyLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -19,26 +21,34 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'dynamics'
-      ? 'dynamics'
-      : simConfig?.chapterId === 'circular-motion'
-        ? 'circular-motion'
-        : simConfig?.chapterId === 'kinematics-2d'
-          ? 'kinematics-2d'
-          : simConfig?.chapterId === 'kinematics'
-            ? 'kinematics'
-            : 'vectors';
+    simConfig?.chapterId === 'work-energy'
+      ? 'work-energy'
+      : simConfig?.chapterId === 'common-forces'
+        ? 'common-forces'
+        : simConfig?.chapterId === 'dynamics'
+          ? 'dynamics'
+          : simConfig?.chapterId === 'circular-motion'
+            ? 'circular-motion'
+            : simConfig?.chapterId === 'kinematics-2d'
+              ? 'kinematics-2d'
+              : simConfig?.chapterId === 'kinematics'
+                ? 'kinematics'
+                : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'dynamics'
-      ? "Interactive Newton's Laws Lab"
-      : activeChapterId === 'circular-motion'
-        ? 'Interactive Circular Motion Lab'
-        : activeChapterId === 'kinematics-2d'
-          ? 'Interactive 2D Kinematics Lab'
-          : activeChapterId === 'kinematics'
-            ? 'Interactive 1D Kinematics Lab'
-            : 'Interactive Vector Lab';
+    activeChapterId === 'work-energy'
+      ? 'Interactive Work, Energy & Power Lab'
+      : activeChapterId === 'common-forces'
+        ? 'Interactive Common Forces Lab'
+        : activeChapterId === 'dynamics'
+          ? "Interactive Newton's Laws Lab"
+          : activeChapterId === 'circular-motion'
+            ? 'Interactive Circular Motion Lab'
+            : activeChapterId === 'kinematics-2d'
+              ? 'Interactive 2D Kinematics Lab'
+              : activeChapterId === 'kinematics'
+                ? 'Interactive 1D Kinematics Lab'
+                : 'Interactive Vector Lab';
 
   const handleNavigateTopicTitle = (topicTitle: string) => {
     const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
@@ -106,6 +116,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 5 · Newton&apos;s Laws
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('forces-gravity-tension')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'common-forces' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 6 · Common Forces
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('energy-work-theorem')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'work-energy' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 7 · Work &amp; Energy
+            </button>
           </div>
 
           <button
@@ -133,7 +161,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'dynamics' ? (
+      {activeChapterId === 'work-energy' ? (
+        <WorkEnergyLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'common-forces' ? (
+        <CommonForcesLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'dynamics' ? (
         <NewtonsLawsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

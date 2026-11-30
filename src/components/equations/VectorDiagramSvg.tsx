@@ -1,4 +1,14 @@
 import type { PracticeQuestion, TopicDiagramSpec } from '../../types/physics';
+import {
+  COMMON_FORCES_DIAGRAM_KINDS,
+  CommonForcesPracticeSvgContent,
+  CommonForcesTopicSvgContent,
+} from './CommonForcesDiagrams';
+import {
+  WORK_ENERGY_DIAGRAM_KINDS,
+  WorkEnergyPracticeSvgContent,
+  WorkEnergyTopicSvgContent,
+} from './WorkEnergyDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -111,6 +121,12 @@ const NEWTON_DIAGRAM_KINDS = new Set<string>([
   'newton-impulse-momentum',
   'newton-constraint-forces',
   'newton-third-law-pairs',
+  'newton-momentum-conservation',
+  'newton-action-reaction-id',
+  'newton-fundamental-forces',
+  'newton-free-body-diagram',
+  'newton-multiple-force-system',
+  'newton-applications-incline',
 ]);
 
 function NewtonTopicSvgContent({ kind, w, h }: { kind: TopicDiagramSpec['kind']; w: number; h: number }) {
@@ -255,20 +271,194 @@ function NewtonTopicSvgContent({ kind, w, h }: { kind: TopicDiagramSpec['kind'];
     );
   }
 
-  // newton-third-law-pairs
+  if (kind === 'newton-third-law-pairs') {
+    return (
+      <>
+        <line x1="24" y1="146" x2={w - 24} y2="146" stroke="#94A3B8" strokeWidth="2" />
+        <rect x="78" y="102" width="44" height="44" rx="5" fill="#DBEAFE" stroke="#2563EB" strokeWidth="2" />
+        <text x="100" y="128" fontSize="11" fontWeight="700" fill="#1E40AF" textAnchor="middle">m₁</text>
+        <rect x="220" y="88" width="66" height="58" rx="5" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2" />
+        <text x="253" y="121" fontSize="11" fontWeight="700" fill="#991B1B" textAnchor="middle">m₂</text>
+        {/* Equal and opposite interaction arrows */}
+        <SvgArrow x1={78} y1={124} x2={26} y2={124} color="#2563EB" strokeWidth={2.8} id="ntl-f12" />
+        <SvgArrow x1={286} y1={124} x2={338} y2={124} color="#DC2626" strokeWidth={2.8} id="ntl-f21" />
+        <text x="52" y="112" fontSize="10" fontWeight="700" fill="#2563EB" textAnchor="middle">F₁,₂</text>
+        <text x="312" y="112" fontSize="10" fontWeight="700" fill="#DC2626" textAnchor="middle">F₂,₁ = −F₁,₂</text>
+        <text x={w / 2} y="46" fontSize="11" fontWeight="700" fill="#334155" textAnchor="middle">|F₁,₂| = |F₂,₁|  while  a₁ / a₂ = m₂ / m₁</text>
+      </>
+    );
+  }
+
+  if (kind === 'newton-momentum-conservation') {
+    return (
+      <>
+        {/* Before collision */}
+        <text x="28" y="28" fontSize="10" fontWeight="700" fill="#334155">Before (Isolated System)</text>
+        <line x1="26" y1="84" x2={w - 26} y2="84" stroke="#CBD5E1" strokeWidth="1.5" />
+        <rect x="52" y="52" width="38" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.8" />
+        <text x="71" y="72" fontSize="10" fontWeight="700" fill="#1E40AF" textAnchor="middle">m₁</text>
+        <SvgArrow x1={90} y1={68} x2={148} y2={68} color="#2563EB" strokeWidth={2.4} id="nmc-p1i" />
+        <text x="120" y="58" fontSize="10" fontWeight="700" fill="#2563EB" textAnchor="middle">p₁ᵢ</text>
+        <rect x="206" y="48" width="46" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.8" />
+        <text x="229" y="70" fontSize="10" fontWeight="700" fill="#991B1B" textAnchor="middle">m₂</text>
+        <text x="292" y="70" fontSize="10" fill="#64748B" textAnchor="middle">p_tot = const</text>
+
+        {/* After collision */}
+        <text x="28" y="114" fontSize="10" fontWeight="700" fill="#059669">After (F_ext = 0 ⇒ Δp₁ + Δp₂ = 0)</text>
+        <line x1="26" y1="168" x2={w - 26} y2="168" stroke="#CBD5E1" strokeWidth="1.5" />
+        <rect x="86" y="136" width="38" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.8" />
+        <text x="105" y="156" fontSize="10" fontWeight="700" fill="#1E40AF" textAnchor="middle">m₁</text>
+        <SvgArrow x1={86} y1={152} x2={52} y2={152} color="#2563EB" strokeWidth={2.2} id="nmc-p1f" />
+        <rect x="220" y="132" width="46" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.8" />
+        <text x="243" y="154" fontSize="10" fontWeight="700" fill="#991B1B" textAnchor="middle">m₂</text>
+        <SvgArrow x1={266} y1={150} x2={334} y2={150} color="#DC2626" strokeWidth={2.6} id="nmc-p2f" />
+        <text x="302" y="140" fontSize="10" fontWeight="700" fill="#DC2626" textAnchor="middle">p₂_f</text>
+        <text x={w / 2} y="192" fontSize="10" fontWeight="700" fill="#0F172A" textAnchor="middle">p₁ᵢ + p₂ᵢ = p₁_f + p₂_f</text>
+      </>
+    );
+  }
+
+  if (kind === 'newton-action-reaction-id') {
+    return (
+      <>
+        {/* Book on table */}
+        <rect x="132" y="56" width="96" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" strokeWidth="2" />
+        <text x="180" y="76" fontSize="11" fontWeight="700" fill="#1E40AF" textAnchor="middle">Book</text>
+        <rect x="78" y="92" width="204" height="16" rx="3" fill="#E2E8F0" stroke="#475569" strokeWidth="1.8" />
+        <text x="180" y="104" fontSize="9" fontWeight="700" fill="#334155" textAnchor="middle">Table Surface</text>
+
+        {/* Contact pair: N_table_on_book and N_book_on_table */}
+        <SvgArrow x1={156} y1={56} x2={156} y2={22} color="#059669" strokeWidth={2.4} id="nari-nb" />
+        <SvgArrow x1={204} y1={108} x2={204} y2={144} color="#059669" strokeWidth={2.4} id="nari-nt" />
+        <text x="148" y="34" fontSize="9" fontWeight="700" fill="#059669" textAnchor="end">N (Table→Book)</text>
+        <text x="212" y="138" fontSize="9" fontWeight="700" fill="#059669" textAnchor="start">N' (Book→Table)</text>
+
+        {/* Gravity pair */}
+        <ellipse cx="180" cy="176" rx="68" ry="18" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" />
+        <text x="180" y="180" fontSize="10" fontWeight="700" fill="#92400E" textAnchor="middle">Earth</text>
+        <SvgArrow x1={156} y1={88} x2={156} y2={146} color="#DC2626" strokeWidth={2.2} id="nari-gb" />
+        <SvgArrow x1={180} y1={158} x2={180} y2={126} color="#DC2626" strokeWidth={2.2} id="nari-ge" />
+        <text x="148" y="138" fontSize="9" fontWeight="700" fill="#DC2626" textAnchor="end">W (Earth→Book)</text>
+        <text x="256" y="180" fontSize="9" fontWeight="700" fill="#DC2626">W' (Book→Earth)</text>
+      </>
+    );
+  }
+
+  if (kind === 'newton-fundamental-forces') {
+    return (
+      <>
+        {/* 4 compact cards illustrating gravity, normal, tension, friction */}
+        <rect x="20" y="24" width="152" height="74" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+        <text x="30" y="42" fontSize="10" fontWeight="700" fill="#0F172A">Gravity &amp; Normal</text>
+        <rect x="76" y="54" width="40" height="24" rx="3" fill="#DBEAFE" stroke="#2563EB" />
+        <SvgArrow x1={96} y1={54} x2={96} y2={30} color="#059669" strokeWidth={2} id="nff-n" />
+        <SvgArrow x1={96} y1={78} x2={96} y2={94} color="#DC2626" strokeWidth={2} id="nff-w" />
+        <text x="104" y="44" fontSize="9" fontWeight="700" fill="#059669">N</text>
+        <text x="104" y="92" fontSize="9" fontWeight="700" fill="#DC2626">mg</text>
+
+        <rect x="188" y="24" width="152" height="74" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+        <text x="198" y="42" fontSize="10" fontWeight="700" fill="#0F172A">Rope Tension T</text>
+        <line x1="264" y1="48" x2="264" y2="70" stroke="#475569" strokeWidth="2" />
+        <rect x="248" y="70" width="32" height="20" rx="3" fill="#FEF3C7" stroke="#D97706" />
+        <SvgArrow x1={264} y1={70} x2={264} y2={48} color="#2563EB" strokeWidth={2.2} id="nff-t" />
+        <text x="272" y="60" fontSize="9" fontWeight="700" fill="#2563EB">T</text>
+
+        <rect x="20" y="110" width="152" height="76" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+        <text x="30" y="128" fontSize="10" fontWeight="700" fill="#0F172A">Friction (f ≤ μ_s N)</text>
+        <line x1="34" y1="168" x2="158" y2="168" stroke="#64748B" strokeWidth="2" />
+        <rect x="74" y="142" width="42" height="26" rx="3" fill="#E0E7FF" stroke="#4F46E5" />
+        <SvgArrow x1={116} y1={155} x2={154} y2={155} color="#2563EB" strokeWidth={2} id="nff-pull" />
+        <SvgArrow x1={74} y1={164} x2={38} y2={164} color="#DC2626" strokeWidth={2.2} id="nff-fr" />
+        <text x="52" y="156" fontSize="9" fontWeight="700" fill="#DC2626">f_s, f_k</text>
+
+        <rect x="188" y="110" width="152" height="76" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+        <text x="198" y="128" fontSize="10" fontWeight="700" fill="#0F172A">Elastic Spring (−kx)</text>
+        <line x1="202" y1="138" x2="202" y2="176" stroke="#334155" strokeWidth="3" />
+        <path d="M 202 157 L 214 149 L 222 165 L 230 149 L 238 165 L 246 157 L 260 157" fill="none" stroke="#475569" strokeWidth="1.8" />
+        <rect x="260" y="143" width="34" height="28" rx="3" fill="#DCFCE7" stroke="#059669" />
+        <SvgArrow x1={260} y1={157} x2={224} y2={157} color="#059669" strokeWidth={2.2} id="nff-sp" />
+        <text x="298" y="162" fontSize="9" fontWeight="700" fill="#059669">F_s = −kx</text>
+      </>
+    );
+  }
+
+  if (kind === 'newton-free-body-diagram') {
+    return (
+      <>
+        {/* Physical setup on left */}
+        <text x="86" y="28" fontSize="10" fontWeight="700" fill="#475569" textAnchor="middle">Physical Scene</text>
+        <line x1="22" y1="154" x2="156" y2="154" stroke="#334155" strokeWidth="2.5" />
+        <rect x="58" y="114" width="52" height="40" rx="4" fill="#E2E8F0" stroke="#475569" strokeWidth="1.8" />
+        <line x1="110" y1="128" x2="150" y2="108" stroke="#2563EB" strokeWidth="2" />
+        <text x="84" y="138" fontSize="11" fontWeight="700" fill="#0F172A" textAnchor="middle">m</text>
+
+        {/* Isolated FBD on right */}
+        <rect x="176" y="20" width="164" height="168" rx="8" fill="#FFFFFF" stroke="#2563EB" strokeWidth="1.6" strokeDasharray="5 3" />
+        <text x="258" y="38" fontSize="10" fontWeight="700" fill="#1D4ED8" textAnchor="middle">Isolated FBD of m</text>
+        <circle cx="256" cy="112" r="6" fill="#0F172A" />
+        <SvgArrow x1={256} y1={112} x2={256} y2={54} color="#059669" strokeWidth={2.5} id="nfbd-n" />
+        <SvgArrow x1={256} y1={112} x2={256} y2={168} color="#0F172A" strokeWidth={2.5} id="nfbd-mg" />
+        <SvgArrow x1={256} y1={112} x2={316} y2={84} color="#2563EB" strokeWidth={2.5} id="nfbd-t" />
+        <SvgArrow x1={256} y1={112} x2={198} y2={112} color="#DC2626" strokeWidth={2.5} id="nfbd-f" />
+        <text x="264" y="62" fontSize="10" fontWeight="700" fill="#059669">N</text>
+        <text x="264" y="168" fontSize="10" fontWeight="700" fill="#0F172A">mg</text>
+        <text x="312" y="78" fontSize="10" fontWeight="700" fill="#2563EB">T</text>
+        <text x="192" y="104" fontSize="10" fontWeight="700" fill="#DC2626">f_k</text>
+      </>
+    );
+  }
+
+  if (kind === 'newton-multiple-force-system') {
+    return (
+      <>
+        <line x1="24" y1="142" x2={w - 24} y2="142" stroke="#64748B" strokeWidth="2.5" />
+        {/* Trailing block m1 */}
+        <rect x="64" y="102" width="46" height="40" rx="4" fill="#DBEAFE" stroke="#2563EB" strokeWidth="2" />
+        <text x="87" y="126" fontSize="11" fontWeight="700" fill="#1E40AF" textAnchor="middle">m₁</text>
+        {/* Connecting taut rope */}
+        <line x1="110" y1="122" x2="188" y2="122" stroke="#334155" strokeWidth="2.4" />
+        <SvgArrow x1={110} y1={112} x2={146} y2={112} color="#059669" strokeWidth={2.2} id="nmfs-t1" />
+        <SvgArrow x1={188} y1={112} x2={152} y2={112} color="#059669" strokeWidth={2.2} id="nmfs-t2" />
+        <text x="128" y="102" fontSize="10" fontWeight="700" fill="#059669" textAnchor="middle">T</text>
+        <text x="170" y="102" fontSize="10" fontWeight="700" fill="#059669" textAnchor="middle">−T</text>
+
+        {/* Lead block m2 */}
+        <rect x="188" y="96" width="54" height="46" rx="4" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2" />
+        <text x="215" y="123" fontSize="11" fontWeight="700" fill="#991B1B" textAnchor="middle">m₂</text>
+        <SvgArrow x1={242} y1={119} x2={322} y2={119} color="#DC2626" strokeWidth={3} id="nmfs-f" />
+        <text x="284" y="108" fontSize="11" fontWeight="700" fill="#DC2626" textAnchor="middle">F_drive</text>
+
+        <text x={w / 2} y="42" fontSize="11" fontWeight="700" fill="#0F172A" textAnchor="middle">Shared Acceleration: a = F_net / (m₁ + m₂)</text>
+        <text x={w / 2} y="174" fontSize="10" fontWeight="600" fill="#475569" textAnchor="middle">Internal tension T cancels in system FBD, solved via m₁ FBD</text>
+      </>
+    );
+  }
+
+  // newton-applications-incline
   return (
     <>
-      <line x1="24" y1="146" x2={w - 24} y2="146" stroke="#94A3B8" strokeWidth="2" />
-      <rect x="78" y="102" width="44" height="44" rx="5" fill="#DBEAFE" stroke="#2563EB" strokeWidth="2" />
-      <text x="100" y="128" fontSize="11" fontWeight="700" fill="#1E40AF" textAnchor="middle">m₁</text>
-      <rect x="220" y="88" width="66" height="58" rx="5" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2" />
-      <text x="253" y="121" fontSize="11" fontWeight="700" fill="#991B1B" textAnchor="middle">m₂</text>
-      {/* Equal and opposite interaction arrows */}
-      <SvgArrow x1={78} y1={124} x2={26} y2={124} color="#2563EB" strokeWidth={2.8} id="ntl-f12" />
-      <SvgArrow x1={286} y1={124} x2={338} y2={124} color="#DC2626" strokeWidth={2.8} id="ntl-f21" />
-      <text x="52" y="112" fontSize="10" fontWeight="700" fill="#2563EB" textAnchor="middle">F₁,₂</text>
-      <text x="312" y="112" fontSize="10" fontWeight="700" fill="#DC2626" textAnchor="middle">F₂,₁ = −F₁,₂</text>
-      <text x={w / 2} y="46" fontSize="11" fontWeight="700" fill="#334155" textAnchor="middle">|F₁,₂| = |F₂,₁|  while  a₁ / a₂ = m₂ / m₁</text>
+      <polygon points="48,168 308,168 308,68" fill="#F1F5F9" stroke="#64748B" strokeWidth="1.8" />
+      <rect
+        x="162"
+        y="76"
+        width="44"
+        height="28"
+        rx="3"
+        fill="#DBEAFE"
+        stroke="#2563EB"
+        strokeWidth="1.8"
+        transform="rotate(-21 184 90)"
+      />
+      {/* Normal N, gravity mg, kinetic friction f_k */}
+      <SvgArrow x1={184} y1={90} x2={160} y2={34} color="#059669" strokeWidth={2.5} id="nai-n" />
+      <SvgArrow x1={184} y1={90} x2={184} y2={162} color="#0F172A" strokeWidth={2.5} id="nai-mg" />
+      <SvgArrow x1={184} y1={90} x2={236} y2={70} color="#D97706" strokeWidth={2.5} id="nai-fk" />
+      <SvgArrow x1={184} y1={90} x2={126} y2={112} color="#DC2626" strokeWidth={2.4} dashed id="nai-par" />
+      <text x="150" y="34" fontSize="10" fontWeight="700" fill="#059669" textAnchor="end">N = mg cos θ</text>
+      <text x="192" y="158" fontSize="10" fontWeight="700" fill="#0F172A">mg</text>
+      <text x="242" y="68" fontSize="10" fontWeight="700" fill="#D97706">f_k = μ_k N</text>
+      <text x="86" y="106" fontSize="10" fontWeight="700" fill="#DC2626">mg sin θ</text>
+      <text x="84" y="160" fontSize="10" fill="#334155">θ</text>
     </>
   );
 }
@@ -979,6 +1169,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isKinematics2D = KINEMATICS_2D_DIAGRAM_KINDS.has(spec.kind);
   const isCircularMotion = CIRCULAR_MOTION_DIAGRAM_KINDS.has(spec.kind);
   const isNewton = NEWTON_DIAGRAM_KINDS.has(spec.kind);
+  const isCommonForces = COMMON_FORCES_DIAGRAM_KINDS.has(spec.kind);
+  const isWorkEnergy = WORK_ENERGY_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1003,6 +1195,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <CircularMotionTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isNewton ? (
           <NewtonTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isCommonForces ? (
+          <CommonForcesTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isWorkEnergy ? (
+          <WorkEnergyTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1320,6 +1516,43 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
               <text x="34" y="110" fontSize="10" fontWeight="700" fill="#2563EB">120 N</text>
               <text x="234" y="110" fontSize="10" fontWeight="700" fill="#DC2626">F = ?</text>
             </>
+          )}
+          {diagram.kind === 'newton-coupled-blocks' && (
+            <>
+              <line x1="20" y1="142" x2="300" y2="142" stroke="#64748B" strokeWidth="2" />
+              <rect x="52" y="106" width="44" height="36" rx="4" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.8" />
+              <text x="74" y="128" fontSize="10" fontWeight="700" fill="#1E40AF" textAnchor="middle">2 kg</text>
+              <line x1="96" y1="124" x2="146" y2="124" stroke="#334155" strokeWidth="2.2" />
+              <text x="121" y="114" fontSize="10" fontWeight="700" fill="#059669" textAnchor="middle">T = ?</text>
+              <rect x="146" y="100" width="54" height="42" rx="4" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.8" />
+              <text x="173" y="125" fontSize="10" fontWeight="700" fill="#991B1B" textAnchor="middle">4 kg</text>
+              <SvgArrow x1={200} y1={121} x2={272} y2={121} color="#DC2626" strokeWidth={2.6} id="pq-ncb-f" />
+              <text x="238" y="108" fontSize="10" fontWeight="700" fill="#DC2626" textAnchor="middle">30 N</text>
+              <text x="160" y="50" fontSize="10" fontWeight="700" fill="#334155" textAnchor="middle">Frictionless Coupled System</text>
+            </>
+          )}
+          {diagram.kind === 'newton-momentum-collision' && (
+            <>
+              <line x1="20" y1="132" x2="300" y2="132" stroke="#94A3B8" strokeWidth="1.8" />
+              <rect x="56" y="92" width="40" height="40" rx="4" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.8" />
+              <text x="76" y="116" fontSize="10" fontWeight="700" fill="#1E40AF" textAnchor="middle">3 kg</text>
+              <SvgArrow x1={96} y1={112} x2={148} y2={112} color="#2563EB" strokeWidth={2.5} id="pq-nmc-v" />
+              <text x="122" y="100" fontSize="10" fontWeight="700" fill="#2563EB" textAnchor="middle">4 m/s</text>
+              <rect x="196" y="96" width="36" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.8" />
+              <text x="214" y="118" fontSize="10" fontWeight="700" fill="#991B1B" textAnchor="middle">1 kg</text>
+              <text x="214" y="84" fontSize="10" fill="#64748B" textAnchor="middle">v₂ᵢ = 0</text>
+              <text x="160" y="44" fontSize="10" fontWeight="700" fill="#0F172A" textAnchor="middle">Stick Together (v_f = ?)</text>
+            </>
+          )}
+          {(diagram.kind === 'forces-atwood-pulley' ||
+            diagram.kind === 'forces-spring-friction' ||
+            diagram.kind === 'forces-curved-track') && (
+            <CommonForcesPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'energy-force-distance' ||
+            diagram.kind === 'energy-pe-well' ||
+            diagram.kind === 'energy-ramp-spring') && (
+            <WorkEnergyPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

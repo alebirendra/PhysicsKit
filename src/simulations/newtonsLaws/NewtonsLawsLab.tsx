@@ -7,8 +7,10 @@ import {
   galileanFrameTransform,
   gasWallPressure,
   impulseMomentumStep,
+  momentumConservationCollision,
   netForceAndEquilibrium,
   thirdLawPair,
+  twoBodyCoupledSystem,
   type PulseShape,
 } from '../../services/physics/newtonsLawsMath';
 import { formatNum } from '../../services/physics/vectorMath';
@@ -74,17 +76,24 @@ export function NewtonsLawsLab({
   const [pulseDurationS, setPulseDurationS] = useState(0.8);
   const [cartMassKg, setCartMassKg] = useState(2.0);
   const [cartV0, setCartV0] = useState(2.0);
-  const [constraintGeometry, setConstraintGeometry] = useState<'table' | 'incline' | 'gas'>('incline');
+  const [constraintGeometry, setConstraintGeometry] = useState<'table' | 'incline' | 'coupled' | 'gas'>('incline');
   const [inclineDeg, setInclineDeg] = useState(30);
+  const [muK, setMuK] = useState(0);
   const [appliedUpForceN, setAppliedUpForceN] = useState(0);
+  const [coupledM1Kg, setCoupledM1Kg] = useState(2.0);
+  const [coupledM2Kg, setCoupledM2Kg] = useState(4.0);
+  const [coupledDriveN, setCoupledDriveN] = useState(30);
   const [gasMoleculeCount, setGasMoleculeCount] = useState(18);
   const [gasSpeedX, setGasSpeedX] = useState(400);
   const [gasBoxLengthM, setGasBoxLengthM] = useState(1.2);
 
-  // Mode 4: Third Law
+  // Mode 4: Third Law & Conservation of Momentum
+  const [thirdLawSubMode, setThirdLawSubMode] = useState<'push' | 'collision'>('push');
   const [mass1Kg, setMass1Kg] = useState(50);
   const [mass2Kg, setMass2Kg] = useState(100);
   const [pushForceN, setPushForceN] = useState(200);
+  const [collisionV1i, setCollisionV1i] = useState(4.0);
+  const [collisionRestitution, setCollisionRestitution] = useState(1.0);
 
   const activeTMax =
     simConfig.id === 'newton-force-mass'
@@ -156,15 +165,22 @@ export function NewtonsLawsLab({
       setCartV0(2.0);
       setConstraintGeometry('incline');
       setInclineDeg(30);
+      setMuK(0);
       setAppliedUpForceN(0);
+      setCoupledM1Kg(2.0);
+      setCoupledM2Kg(4.0);
+      setCoupledDriveN(30);
       setGasMoleculeCount(18);
       setGasSpeedX(400);
       setGasBoxLengthM(1.2);
       setTNow(0.6);
     } else {
+      setThirdLawSubMode('push');
       setMass1Kg(50);
       setMass2Kg(100);
       setPushForceN(200);
+      setCollisionV1i(4.0);
+      setCollisionRestitution(1.0);
       setTNow(0.5);
     }
   };
@@ -200,7 +216,7 @@ export function NewtonsLawsLab({
                   forceMassSubMode === 'equilibrium' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
                 }`}
               >
-                Ex 5.1 Equilibrium
+                Equilibrium (5.11)
               </button>
             </div>
 
@@ -343,14 +359,14 @@ export function NewtonsLawsLab({
           forceMassSubMode === 'calibration' ? (
             <div className="space-y-2.5 text-xs">
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-                <div className="text-slate-500 font-medium">Operational Force (Sec 5.1)</div>
+                <div className="text-slate-500 font-medium">Concept of Force (Sec 5.1)</div>
                 <MathBlock latex={`F = m_s a_s = ${formatNum(appliedForceN, 2)}\\text{ N}`} displayMode={false} />
                 <div>
                   <MathBlock latex={`a_s = ${formatNum(aStd, 2)}\\text{ m/s}^2`} displayMode={false} />
                 </div>
               </div>
               <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
-                <div className="text-emerald-900 font-semibold">Inertial Calibration (Sec 5.1.1)</div>
+                <div className="text-emerald-900 font-semibold">Inertia Calibration (Sec 5.3)</div>
                 <MathBlock latex={`a_{\\text{in}} = ${formatNum(aUnk, 2)}\\text{ m/s}^2`} displayMode={false} />
                 <div>
                   <MathBlock
@@ -514,6 +530,7 @@ export function NewtonsLawsLab({
     if (simConfig.id === 'newton-impulse-constraints') {
       const imp = impulseMomentumStep(cartMassKg, cartV0, pulsePeakN, pulseDurationS, pulseShape, tNow);
       const con = constraintForceAnalysis(cartMassKg, constraintGeometry === 'table' ? 0 : inclineDeg, appliedUpForceN);
+      const coupled = twoBodyCoupledSystem(coupledM1Kg, coupledM2Kg, coupledDriveN, muK);
       const gas = gasWallPressure(gasMoleculeCount, 5e-26, gasSpeedX, 0.04, gasBoxLengthM);
 
       return {
@@ -615,19 +632,19 @@ export function NewtonsLawsLab({
               </>
             ) : (
               <>
-                <div className="flex gap-1.5">
-                  {(['table', 'incline', 'gas'] as const).map((geom) => (
+                <div className="grid grid-cols-2 gap-1.5">
+                  {(['table', 'incline', 'coupled', 'gas'] as const).map((geom) => (
                     <button
                       key={geom}
                       type="button"
                       onClick={() => setConstraintGeometry(geom)}
-                      className={`flex-1 py-1 rounded-md border text-xs font-medium capitalize ${
+                      className={`py-1 px-2 rounded-md border text-xs font-medium capitalize ${
                         constraintGeometry === geom
                           ? 'border-blue-600 bg-blue-50 text-blue-700'
                           : 'border-slate-200 bg-white text-slate-600'
                       }`}
                     >
-                      {geom}
+                      {geom === 'coupled' ? '2-Block System' : geom}
                     </button>
                   ))}
                 </div>
@@ -663,6 +680,48 @@ export function NewtonsLawsLab({
                       onChange={setGasBoxLengthM}
                     />
                   </>
+                ) : constraintGeometry === 'coupled' ? (
+                  <>
+                    <ParamControl
+                      id="nl-cm1"
+                      label="Trailing Mass m₁"
+                      value={coupledM1Kg}
+                      min={1.0}
+                      max={10.0}
+                      step={0.5}
+                      unit="kg"
+                      onChange={setCoupledM1Kg}
+                    />
+                    <ParamControl
+                      id="nl-cm2"
+                      label="Lead Mass m₂"
+                      value={coupledM2Kg}
+                      min={1.0}
+                      max={10.0}
+                      step={0.5}
+                      unit="kg"
+                      onChange={setCoupledM2Kg}
+                    />
+                    <ParamControl
+                      id="nl-cdrive"
+                      label="Drive Force F"
+                      value={coupledDriveN}
+                      min={10}
+                      max={100}
+                      step={5}
+                      unit="N"
+                      onChange={setCoupledDriveN}
+                    />
+                    <ParamControl
+                      id="nl-cmuk"
+                      label="Friction Coeff μ_k"
+                      value={muK}
+                      min={0}
+                      max={0.5}
+                      step={0.05}
+                      onChange={setMuK}
+                    />
+                  </>
                 ) : (
                   <>
                     <ParamControl
@@ -676,16 +735,27 @@ export function NewtonsLawsLab({
                       onChange={setCartMassKg}
                     />
                     {constraintGeometry === 'incline' && (
-                      <ParamControl
-                        id="nl-inc"
-                        label="Ramp Angle θ"
-                        value={inclineDeg}
-                        min={5}
-                        max={65}
-                        step={5}
-                        unit="°"
-                        onChange={setInclineDeg}
-                      />
+                      <>
+                        <ParamControl
+                          id="nl-inc"
+                          label="Ramp Angle θ"
+                          value={inclineDeg}
+                          min={5}
+                          max={65}
+                          step={5}
+                          unit="°"
+                          onChange={setInclineDeg}
+                        />
+                        <ParamControl
+                          id="nl-muk"
+                          label="Kinetic Friction μ_k"
+                          value={muK}
+                          min={0}
+                          max={0.6}
+                          step={0.05}
+                          onChange={setMuK}
+                        />
+                      </>
                     )}
                     <ParamControl
                       id="nl-fup"
@@ -728,12 +798,28 @@ export function NewtonsLawsLab({
                   setImpulseSubMode('constraints');
                   setConstraintGeometry('incline');
                   setCartMassKg(5.0);
-                  setInclineDeg(30);
+                  setInclineDeg(37);
+                  setMuK(0.25);
                   setAppliedUpForceN(0);
                 }}
                 className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700"
               >
-                30° Incline
+                37° Rough Incline
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setImpulseSubMode('constraints');
+                  setConstraintGeometry('coupled');
+                  setCoupledM1Kg(2.0);
+                  setCoupledM2Kg(4.0);
+                  setCoupledDriveN(30);
+                  setMuK(0);
+                  setTNow(1.0);
+                }}
+                className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700"
+              >
+                Coupled Blocks (5.12)
               </button>
               <button
                 type="button"
@@ -798,6 +884,23 @@ export function NewtonsLawsLab({
                 />
               </div>
             </div>
+          ) : constraintGeometry === 'coupled' ? (
+            <div className="space-y-2.5 text-xs">
+              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                <div className="text-slate-600 font-medium">System Acceleration (Sec 5.12)</div>
+                <MathBlock
+                  latex={`a = \\frac{F_{\\text{net}}}{m_1+m_2} = ${formatNum(coupled.accel, 2)}\\text{ m/s}^2`}
+                  displayMode={false}
+                />
+              </div>
+              <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
+                <div className="text-emerald-900 font-semibold">Internal Rope Tension T</div>
+                <MathBlock
+                  latex={`T = f_1 + m_1 a = ${formatNum(coupled.internalForce, 1)}\\text{ N}`}
+                  displayMode={false}
+                />
+              </div>
+            </div>
           ) : (
             <div className="space-y-2.5 text-xs">
               <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
@@ -811,7 +914,16 @@ export function NewtonsLawsLab({
                 <div className="text-slate-600 font-medium">Down-Slope Equation of Motion</div>
                 <MathBlock latex={`F_\\parallel = mg\\sin\\theta = ${formatNum(con.parallelForce, 1)}\\text{ N}`} displayMode={false} />
                 <div>
-                  <MathBlock latex={`a_\\parallel = g\\sin\\theta = ${formatNum(con.parallelAccel, 2)}\\text{ m/s}^2`} displayMode={false} />
+                  <MathBlock
+                    latex={`f_k = \\mu_k N = ${formatNum(muK * con.normalMag, 1)}\\text{ N}`}
+                    displayMode={false}
+                  />
+                </div>
+                <div>
+                  <MathBlock
+                    latex={`a_\\parallel = ${formatNum(Math.max(0, (con.parallelForce - muK * con.normalMag) / Math.max(0.1, cartMassKg)), 2)}\\text{ m/s}^2`}
+                    displayMode={false}
+                  />
                 </div>
               </div>
             </div>
@@ -819,14 +931,35 @@ export function NewtonsLawsLab({
       };
     }
 
-    // Mode 4: Newton's Third Law Interaction Pairs
+    // Mode 4: Newton's Third Law (5.5, 5.8) & Momentum Conservation Collision (5.7)
     const tPush = 0.6;
     const pair = thirdLawPair(mass1Kg, mass2Kg, -pushForceN, tPush);
+    const col = momentumConservationCollision(mass1Kg, collisionV1i, mass2Kg, 0, collisionRestitution);
 
     return {
       mode: 'newton-third-law' as const,
       leftControls: (
         <div className="space-y-3">
+          <div className="inline-flex w-full p-1 rounded-lg bg-slate-100" role="group" aria-label="Third law or collision sub-mode">
+            <button
+              type="button"
+              onClick={() => setThirdLawSubMode('push')}
+              className={`flex-1 py-1.5 px-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                thirdLawSubMode === 'push' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+              }`}
+            >
+              3rd Law Pairs
+            </button>
+            <button
+              type="button"
+              onClick={() => setThirdLawSubMode('collision')}
+              className={`flex-1 py-1.5 px-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                thirdLawSubMode === 'collision' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+              }`}
+            >
+              Collision (Sec 5.7)
+            </button>
+          </div>
           <ParamControl
             id="nl-m1"
             label="Body 1 Mass m₁"
@@ -847,16 +980,40 @@ export function NewtonsLawsLab({
             unit="kg"
             onChange={setMass2Kg}
           />
-          <ParamControl
-            id="nl-push"
-            label="Interaction Force |F₁,₂|"
-            value={pushForceN}
-            min={40}
-            max={360}
-            step={20}
-            unit="N"
-            onChange={setPushForceN}
-          />
+          {thirdLawSubMode === 'push' ? (
+            <ParamControl
+              id="nl-push"
+              label="Interaction Force |F₁,₂|"
+              value={pushForceN}
+              min={40}
+              max={360}
+              step={20}
+              unit="N"
+              onChange={setPushForceN}
+            />
+          ) : (
+            <>
+              <ParamControl
+                id="nl-cv1i"
+                label="Initial Speed v₁ᵢ"
+                value={collisionV1i}
+                min={1}
+                max={8}
+                step={0.5}
+                unit="m/s"
+                onChange={setCollisionV1i}
+              />
+              <ParamControl
+                id="nl-rest"
+                label="Restitution e (0=Stick)"
+                value={collisionRestitution}
+                min={0}
+                max={1}
+                step={0.1}
+                onChange={setCollisionRestitution}
+              />
+            </>
+          )}
           <ParamControl
             id="nl-t3"
             label="Elapsed Time t"
@@ -879,6 +1036,7 @@ export function NewtonsLawsLab({
             <button
               type="button"
               onClick={() => {
+                setThirdLawSubMode('push');
                 setMass1Kg(50);
                 setMass2Kg(150);
                 setPushForceN(240);
@@ -891,51 +1049,85 @@ export function NewtonsLawsLab({
             <button
               type="button"
               onClick={() => {
-                setMass1Kg(80);
-                setMass2Kg(80);
-                setPushForceN(200);
-                setTNow(0.45);
+                setThirdLawSubMode('collision');
+                setMass1Kg(60);
+                setMass2Kg(20);
+                setCollisionV1i(4.0);
+                setCollisionRestitution(0);
+                setTNow(1.3);
               }}
               className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700"
             >
-              Equal Mass Push
+              Inelastic Stick (e=0)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setThirdLawSubMode('collision');
+                setMass1Kg(40);
+                setMass2Kg(80);
+                setCollisionV1i(6.0);
+                setCollisionRestitution(1.0);
+                setTNow(1.3);
+              }}
+              className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700"
+            >
+              Elastic Bounce (e=1)
             </button>
           </div>
         </div>
       ),
-      rightCalculations: (
-        <div className="space-y-2.5 text-xs">
-          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-            <div className="text-slate-500 font-medium">Equal & Opposite Forces (Sec 5.4)</div>
-            <MathBlock latex={`F_{1,2} = ${formatNum(pair.f12, 0)}\\text{ N}`} displayMode={false} />
-            <div>
-              <MathBlock latex={`F_{2,1} = +${formatNum(pair.f21, 0)}\\text{ N}`} displayMode={false} />
+      rightCalculations:
+        thirdLawSubMode === 'collision' ? (
+          <div className="space-y-2.5 text-xs">
+            <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
+              <div className="text-emerald-900 font-semibold">Momentum Conservation (Sec 5.7)</div>
+              <MathBlock latex={`P_i = m_1 v_{1i} = ${formatNum(col.pInitial, 1)}\\text{ kg}\\cdot\\text{m/s}`} displayMode={false} />
+              <div>
+                <MathBlock latex={`P_f = m_1 v_{1f} + m_2 v_{2f} = ${formatNum(col.pFinal, 1)}\\text{ kg}\\cdot\\text{m/s}`} displayMode={false} />
+              </div>
+            </div>
+            <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1">
+              <div className="text-blue-900 font-semibold">Post-Collision Velocities</div>
+              <MathBlock latex={`v_{1f} = ${formatNum(col.v1f, 2)}\\text{ m/s}`} displayMode={false} />
+              <div>
+                <MathBlock latex={`v_{2f} = ${formatNum(col.v2f, 2)}\\text{ m/s}`} displayMode={false} />
+              </div>
             </div>
           </div>
+        ) : (
+          <div className="space-y-2.5 text-xs">
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+              <div className="text-slate-500 font-medium">Equal &amp; Opposite Forces (Sec 5.5)</div>
+              <MathBlock latex={`F_{1,2} = ${formatNum(pair.f12, 0)}\\text{ N}`} displayMode={false} />
+              <div>
+                <MathBlock latex={`F_{2,1} = +${formatNum(pair.f21, 0)}\\text{ N}`} displayMode={false} />
+              </div>
+            </div>
 
-          <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1">
-            <div className="text-blue-900 font-semibold">Distinct Accelerations (a = F/m)</div>
-            <MathBlock latex={`a_1 = ${formatNum(pair.a1, 2)}\\text{ m/s}^2`} displayMode={false} />
-            <div>
-              <MathBlock latex={`a_2 = +${formatNum(pair.a2, 2)}\\text{ m/s}^2`} displayMode={false} />
+            <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1">
+              <div className="text-blue-900 font-semibold">Distinct Accelerations (a = F/m)</div>
+              <MathBlock latex={`a_1 = ${formatNum(pair.a1, 2)}\\text{ m/s}^2`} displayMode={false} />
+              <div>
+                <MathBlock latex={`a_2 = +${formatNum(pair.a2, 2)}\\text{ m/s}^2`} displayMode={false} />
+              </div>
+              <div className="text-[11px] text-slate-600 font-mono">
+                Ratio |a₁/a₂| = m₂/m₁ = {formatNum(mass2Kg / Math.max(1, mass1Kg), 2)}
+              </div>
             </div>
-            <div className="text-[11px] text-slate-600 font-mono">
-              Ratio |a₁/a₂| = m₂/m₁ = {formatNum(mass2Kg / Math.max(1, mass1Kg), 2)}
-            </div>
-          </div>
 
-          <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
-            <div className="text-emerald-900 font-semibold">Impulse & Momentum Balance</div>
-            <MathBlock latex={`\\Delta p_1 = ${formatNum(pair.deltaP1, 1)}\\text{ N}\\cdot\\text{s}`} displayMode={false} />
-            <div>
-              <MathBlock latex={`\\Delta p_2 = +${formatNum(pair.deltaP2, 1)}\\text{ N}\\cdot\\text{s}`} displayMode={false} />
-            </div>
-            <div>
-              <MathBlock latex={`\\Delta p_1 + \\Delta p_2 = ${formatNum(pair.netDeltaP, 2)}`} displayMode={false} />
+            <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
+              <div className="text-emerald-900 font-semibold">Impulse &amp; Momentum Balance</div>
+              <MathBlock latex={`\\Delta p_1 = ${formatNum(pair.deltaP1, 1)}\\text{ N}\\cdot\\text{s}`} displayMode={false} />
+              <div>
+                <MathBlock latex={`\\Delta p_2 = +${formatNum(pair.deltaP2, 1)}\\text{ N}\\cdot\\text{s}`} displayMode={false} />
+              </div>
+              <div>
+                <MathBlock latex={`\\Delta p_1 + \\Delta p_2 = ${formatNum(pair.netDeltaP, 2)}`} displayMode={false} />
+              </div>
             </div>
           </div>
-        </div>
-      ),
+        ),
     };
   };
 
@@ -987,13 +1179,20 @@ export function NewtonsLawsLab({
           cartV0={cartV0}
           constraintGeometry={constraintGeometry}
           inclineDeg={inclineDeg}
+          muK={muK}
           appliedUpForceN={appliedUpForceN}
+          coupledM1Kg={coupledM1Kg}
+          coupledM2Kg={coupledM2Kg}
+          coupledDriveN={coupledDriveN}
           gasMoleculeCount={gasMoleculeCount}
           gasSpeedX={gasSpeedX}
           gasBoxLengthM={gasBoxLengthM}
+          thirdLawSubMode={thirdLawSubMode}
           mass1Kg={mass1Kg}
           mass2Kg={mass2Kg}
           pushForceN={pushForceN}
+          collisionV1i={collisionV1i}
+          collisionRestitution={collisionRestitution}
           showGrid={displayOptions.showGrid}
           showAxisLabels={displayOptions.showAxisLabels}
           showLabels={displayOptions.showVectorLabels}

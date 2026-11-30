@@ -17,6 +17,10 @@ import { CIRCULAR_MOTION_TOPICS } from './subjects/classicalMechanics/circularMo
 import { CIRCULAR_MOTION_EXERCISES } from './subjects/classicalMechanics/circularMotion/exercises';
 import { NEWTONS_LAWS_TOPICS } from './subjects/classicalMechanics/newtonsLaws/topics';
 import { NEWTONS_LAWS_EXERCISES } from './subjects/classicalMechanics/newtonsLaws/exercises';
+import { COMMON_FORCES_TOPICS } from './subjects/classicalMechanics/commonForces/topics';
+import { COMMON_FORCES_EXERCISES } from './subjects/classicalMechanics/commonForces/exercises';
+import { WORK_ENERGY_TOPICS } from './subjects/classicalMechanics/workEnergy/topics';
+import { WORK_ENERGY_EXERCISES } from './subjects/classicalMechanics/workEnergy/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -32,6 +36,7 @@ export const SUBJECTS: SubjectItem[] = [
       'kinematics-2d',
       'circular-motion',
       'dynamics',
+      'common-forces',
       'work-energy',
       'momentum',
       'rotational-motion',
@@ -45,6 +50,8 @@ export const SUBJECTS: SubjectItem[] = [
       'kinematics2d-lab-suite',
       'circular-lab-suite',
       'newtons-laws-lab-suite',
+      'common-forces-lab-suite',
+      'work-energy-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -104,7 +111,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'work-energy'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy'],
     status: 'available',
   },
   {
@@ -154,12 +161,34 @@ export const LEARNING_RESOURCES: LearningResource[] = [
   {
     id: 'newtons-laws-lab-suite',
     subjectId: 'classical-mechanics',
-    title: "Newton's Laws, Impulse & Constraints Lab",
+    title: "Newton's Laws, FBDs & Momentum Conservation Lab",
     authorOrSource: 'PhysicsKit Simulation Engine',
     type: 'Simulation Suite',
     description:
-      'Four interactive labs covering operational mass calibration, Example 5.1 post equilibrium, Galilean inertial vs. accelerating train frames, impulse-momentum, constraint forces (table, incline, gas wall pressure), and Third Law interaction pairs.',
+      'Four interactive labs covering force and inertial mass calibration, particle equilibrium, Galilean inertial vs. accelerating frames, momentum formulation F = dp/dt, coupled multi-body systems, friction inclines, Third Law pairs, and conservation of momentum.',
     chapterIds: ['dynamics'],
+    status: 'available',
+  },
+  {
+    id: 'common-forces-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Common Forces, Drag, Pulleys & Curved Motion Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs covering universal gravitation, two-cable tension, Hooke’s law springs, static/kinetic/rolling friction, linear and quadratic fluid drag, terminal velocity, Atwood machines, multi-strand pulleys, and curved track dynamics.',
+    chapterIds: ['common-forces'],
+    status: 'available',
+  },
+  {
+    id: 'work-energy-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Work, Energy, Potential Wells & Effective Potential Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring constant and variable work, 2D line integrals, potential-energy diagrams and stability, dissipative ramp-spring conservation, power efficiency, and orbital effective potential.',
+    chapterIds: ['work-energy'],
     status: 'available',
   },
   {
@@ -170,7 +199,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy'],
     status: 'available',
   },
 ];
@@ -496,46 +525,46 @@ export const CHAPTERS: ChapterItem[] = [
     number: 5,
     title: "Newton's Laws of Motion",
     summary:
-      'Build dynamics from operational force F = m_s a_s and mass calibration to vector force equilibrium, Galilean inertial frames, impulse-momentum F = dp/dt, constraint forces, and Newton’s Third Law pairs.',
-    estimatedMinutes: 130,
+      'Master the concept of force, inertial reference frames, Newton’s three laws, momentum formulation F = dp/dt, conservation of momentum, action-reaction pairs, fundamental mechanical forces, free-body diagrams, equilibrium, coupled systems, and dynamics applications.',
+    estimatedMinutes: 145,
     status: 'available',
     learningObjectives: [
-      'Define force operationally via the acceleration of a standard 1 kg body (F = m_s a_s) and calibrate unknown inertial masses m_in = m_s (a_s / a_in).',
-      'Apply vector superposition of forces and solve static equilibrium conditions (ΣF = 0), including Example 5.1 on a tethered post.',
-      'Distinguish Galilean inertial reference frames from accelerating non-inertial frames where apparent fictitious forces emerge.',
-      'Connect linear momentum p = mv and impulse I = ∫F(t)dt = Δp to Newton’s Second Law F = dp/dt and F = ma.',
-      'Analyze constraint forces (table, incline, gas wall collisions) and Newton’s Third Law interaction pairs F₁,₂ = −F₂,₁.',
+      'Define force operationally (F = m_s a_s), distinguish inertial from non-inertial frames, and apply Newton’s three laws of motion.',
+      'Connect F_net = dp/dt and impulse I = Δp to conservation of total linear momentum in isolated collisions and recoil.',
+      'Identify true action-reaction pairs cleanly and model gravity, normal support, rope tension, friction (μ_s, μ_k), and elastic springs.',
+      'Construct clean free-body diagrams (FBDs) to solve particle equilibrium (ΣF = 0) and coupled multiple-force systems.',
+      'Apply Newton’s laws systematically to rough inclined planes, elevator apparent weight N = m(g + a_y), and constraint pressure.',
     ],
     keyEquations: [
       {
-        label: 'Operational Force & Mass Calibration',
-        latex: '\\vec{F} = m_s\\,\\vec{a}_s, \\quad m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}}',
-        meaning: 'Defines force from a standard body and calibrates inertial mass via acceleration ratios.',
-      },
-      {
-        label: 'Vector Superposition & Equilibrium',
-        latex: '\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i, \\quad \\sum \\vec{F} = \\vec{0}\\;(\\text{equilibrium})',
-        meaning: 'Forces add as vectors; static equilibrium requires zero net force along every axis.',
+        label: 'Operational Force & Newton’s Second Law',
+        latex: '\\vec{F}_{\\text{net}} = \\sum \\vec{F}_i = m\\vec{a}, \\quad m_{\\text{in}} = m_s\\frac{a_s}{a_{\\text{in}}}',
+        meaning: 'Links net external force to acceleration and calibrates inertial mass.',
       },
       {
         label: 'Galilean Frame Transformation',
-        latex: '\\vec{v}\' = \\vec{v} - \\vec{V}_0, \\quad \\vec{a}\' = \\vec{a} - \\vec{A}_{\\text{frame}}',
-        meaning: 'Leaves acceleration invariant across constant-velocity inertial frames.',
+        latex: '\\vec{v}\' = \\vec{v} - \\vec{V}_{\\text{frame}}, \\quad \\vec{a}\' = \\vec{a} - \\vec{A}_{\\text{frame}}',
+        meaning: 'Acceleration is invariant across inertial frames; accelerating frames introduce −m A_frame.',
       },
       {
-        label: "Newton's Second Law & Impulse",
-        latex: '\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} = m\\vec{a}, \\quad \\vec{I} = \\int \\vec{F}\\,dt = \\Delta\\vec{p}',
-        meaning: 'Links net force directly to momentum rate of change and impulse area.',
+        label: 'Momentum Formulation & Conservation',
+        latex: '\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt}, \\quad \\sum \\vec{p}_i = \\sum \\vec{p}_f \\;(\\vec{F}_{\\text{ext}} = \\vec{0})',
+        meaning: 'Impulse equals momentum change; isolated systems preserve total linear momentum.',
       },
       {
-        label: 'Incline & Gas Wall Constraints',
-        latex: 'N_{\\text{incline}} = mg\\cos\\theta, \\quad \\Delta p_x = 2mv_x',
-        meaning: 'Self-adjusting normal constraints enforce surface and container boundaries.',
-      },
-      {
-        label: "Newton's Third Law Pair",
+        label: "Newton's Third Law (Action–Reaction)",
         latex: '\\vec{F}_{1,2} = -\\vec{F}_{2,1}',
-        meaning: 'Mutual interaction forces act on two distinct bodies with equal magnitude and opposite direction.',
+        meaning: 'Equal and opposite forces act on distinct interacting bodies.',
+      },
+      {
+        label: 'Particle Equilibrium & Friction',
+        latex: '\\sum \\vec{F} = \\vec{0}, \\quad f_s \\le \\mu_s N, \\quad f_k = \\mu_k N',
+        meaning: 'Zero acceleration requires closed force balance; static and kinetic friction oppose sliding.',
+      },
+      {
+        label: 'Inclines, Coupled Blocks & Apparent Weight',
+        latex: 'a_\\parallel = g(\\sin\\theta - \\mu_k\\cos\\theta), \\quad N_{\\text{elev}} = m(g + a_y)',
+        meaning: 'Core FBD solutions for ramps with friction and accelerating elevators.',
       },
     ],
     topicIds: NEWTONS_LAWS_TOPICS.map((t) => t.id),
@@ -567,25 +596,144 @@ export const CHAPTERS: ChapterItem[] = [
     ],
   },
   {
-    id: 'work-energy',
+    id: 'common-forces',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 6,
-    title: 'Work and Energy',
-    summary: 'Work via dot products, kinetic & potential energy, and conservation laws.',
-    estimatedMinutes: 95,
-    status: 'coming-soon',
-    learningObjectives: [],
-    keyEquations: [],
-    topicIds: [],
-    simulationIds: [],
-    modules: [],
+    title: 'Common Forces and Their Applications',
+    summary:
+      'Master gravitational attraction, weight and normal reactions, cable tension, Hooke’s law springs, static/kinetic/rolling friction, linear and quadratic fluid drag, terminal velocity, inclined planes, connected bodies, pulley hoists, Atwood machines, curved tracks, and constraint forces.',
+    estimatedMinutes: 170,
+    status: 'available',
+    learningObjectives: [
+      'Apply Newton’s universal gravitation F = Gm₁m₂/r², contrast weight mg with normal reaction N, and solve two-cable tension equilibrium.',
+      'Model Hooke’s law restoring forces Fₛ = −kΔx alongside static, kinetic, and rolling friction regimes.',
+      'Solve linear (Fdrag = bv) and quadratic (Fdrag = cv²) fluid resistance equations to predict exponential/tanh growth toward terminal velocity vₜ.',
+      'Solve inclined-plane systems, half-Atwood connected bodies, multi-strand pulleys (IMA = n), and ideal Atwood machines.',
+      'Determine surface contact reactions on hill crests, valley dips, vertical loops, and banked curves using radial Newton II.',
+    ],
+    keyEquations: [
+      {
+        label: 'Gravitation, Springs & Friction',
+        latex: 'F_g = \\frac{Gm_1 m_2}{r^2}, \\quad F_s = -k\\Delta x, \\quad f_s \\le \\mu_s N, \\; f_k = \\mu_k N',
+        meaning: 'Core force laws for gravity, elastic springs, and dry surface friction.',
+      },
+      {
+        label: 'Linear & Quadratic Fluid Drag',
+        latex: 'v_{\\text{lin}}(t) = v_t(1 - e^{-t/\\tau}), \\quad v_{\\text{quad}}(t) = v_t\\tanh(t/\\tau_q)',
+        meaning: 'Velocity approaches terminal equilibrium when fluid drag balances weight.',
+      },
+      {
+        label: 'Atwood Machine & Pulleys',
+        latex: 'a = \\frac{m_2 - m_1}{m_1 + m_2}g, \\quad T = \\frac{2m_1 m_2}{m_1 + m_2}g, \\quad F_{\\text{ideal}} = \\frac{mg}{n}',
+        meaning: 'Exact coupled mass dynamics and multi-strand mechanical advantage.',
+      },
+      {
+        label: 'Curved Tracks & Total Contact',
+        latex: 'N_{\\text{crest}} = m\\!\\left(g - \\frac{v^2}{R}\\right), \\quad v_{\\text{bank}} = \\sqrt{gR\\tan\\theta}',
+        meaning: 'Radial constraint support over hills, dips, and banked roadway turns.',
+      },
+    ],
+    topicIds: COMMON_FORCES_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'forces-gravity-tension',
+      'forces-spring-friction',
+      'forces-drag-terminal',
+      'forces-pulley-curved',
+    ],
+    modules: [
+      ...COMMON_FORCES_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-cf-lab',
+        kind: 'simulation',
+        title: 'Interactive Common Forces Lab',
+        refId: 'forces-gravity-tension',
+      },
+      {
+        id: 'mod-cf-practice',
+        kind: 'exercise-set',
+        title: 'Common Forces Practice & Quiz Set',
+        refId: 'common-forces',
+      },
+    ],
+  },
+  {
+    id: 'work-energy',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 7,
+    title: 'Work, Energy, and Power',
+    summary:
+      'Master mechanical work via dot products and line integrals, kinetic energy and the work-energy theorem, conservative forces, gravitational and elastic potential energy, potential-energy diagrams and stability, conservation and dissipation, power and efficiency, energy methods, and effective potential energy.',
+    estimatedMinutes: 175,
+    status: 'available',
+    learningObjectives: [
+      'Compute mechanical work for constant forces ($W = \\vec{F}\\cdot\\Delta\\vec{r}$), 1D variable forces ($\\int F\\,dx$), and 2D/3D curved line integrals.',
+      'Apply the Work–Energy Theorem ($W_{\\text{net}} = \\Delta K$) and contrast path-independent conservative forces with dissipative forces.',
+      'Construct potential-energy functions $U_g = mgy$ and $U_s = \\tfrac{1}{2}kx^2$, locate turning points, and test equilibrium stability via $d^2U/dx^2$.',
+      'Solve multi-stage mechanics systems with conservation of mechanical energy ($K + U$) and friction thermal accounting ($\\Delta E_{\\text{th}} = f_k d$).',
+      'Calculate instantaneous power ($P = \\vec{F}\\cdot\\vec{v}$) and efficiency $\\eta$, and analyze central orbits via effective potential $U_{\\text{eff}}(r)$.',
+    ],
+    keyEquations: [
+      {
+        label: 'Work & Line Integral',
+        latex: 'W = \\int_C \\vec{F}\\cdot d\\vec{r}, \\quad W_{\\text{const}} = Fd\\cos\\theta',
+        meaning: 'Measures scalar energy transfer along straight or curved paths.',
+      },
+      {
+        label: 'Kinetic Energy & Work–Energy Theorem',
+        latex: 'K = \\tfrac{1}{2}mv^2, \\quad W_{\\text{net}} = \\Delta K = K_f - K_i',
+        meaning: 'Net work equals total change in translational kinetic energy.',
+      },
+      {
+        label: 'Potential Energy & Equilibrium Stability',
+        latex: 'F_x = -\\frac{dU}{dx}, \\quad U_g = mgy, \\quad U_s = \\tfrac{1}{2}kx^2',
+        meaning: 'Force points downhill on U(x); local minima with U″ > 0 are stable.',
+      },
+      {
+        label: 'Conservation, Power & Effective Potential',
+        latex: 'K_i + U_i - f_k d = K_f + U_f, \\quad P = \\vec{F}\\cdot\\vec{v}, \\quad U_{\\text{eff}} = U(r) + \\frac{L^2}{2mr^2}',
+        meaning: 'Energy balance with dissipation, power delivery rate, and radial orbital potential.',
+      },
+    ],
+    topicIds: WORK_ENERGY_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'energy-work-theorem',
+      'energy-potential-wells',
+      'energy-conservation-dissipation',
+      'energy-power-effective',
+    ],
+    modules: [
+      ...WORK_ENERGY_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-we-lab',
+        kind: 'simulation',
+        title: 'Interactive Work, Energy & Power Lab',
+        refId: 'energy-work-theorem',
+      },
+      {
+        id: 'mod-we-practice',
+        kind: 'exercise-set',
+        title: 'Work, Energy & Power Practice & Quiz Set',
+        refId: 'work-energy',
+      },
+    ],
   },
   {
     id: 'momentum',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 7,
+    number: 8,
     title: 'Momentum',
     summary: 'Impulse, elastic and inelastic collisions, and center of mass.',
     estimatedMinutes: 85,
@@ -600,7 +748,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'rotational-motion',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 8,
+    number: 9,
     title: 'Rotational Motion',
     summary: 'Torque via cross products, moment of inertia, and angular momentum.',
     estimatedMinutes: 115,
@@ -615,7 +763,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'gravitation',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 9,
+    number: 10,
     title: 'Gravitation',
     summary: 'Universal gravitation, orbital mechanics, and Kepler’s laws.',
     estimatedMinutes: 90,
@@ -630,7 +778,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'oscillations',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 10,
+    number: 11,
     title: 'Oscillations',
     summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
     estimatedMinutes: 95,
@@ -1193,20 +1341,19 @@ export const SIMULATIONS: SimulationConfig[] = [
   {
     id: 'newton-force-mass',
     chapterId: 'dynamics',
-    title: 'Standard Force, Mass Calibration & Post Equilibrium',
-    shortTitle: 'Force & Mass Calibration',
+    title: 'Force, Second Law & Particle Equilibrium',
+    shortTitle: 'Force & Equilibrium',
     summary:
-      'Compare accelerations of a 1 kg standard body and unknown test mass under equal spring force, or explore Example 5.1 vector balance on a stationary post.',
+      'Compare accelerations of a 1 kg standard body and unknown test mass under equal spring force, or close the vector polygon for a particle in static equilibrium.',
     dimension: '2D',
     learningObjectives: [
       'Measure inertial mass m_in = m_s (a_s / a_in) from acceleration ratios under an identical force.',
-      'Close the vector force polygon ΣF = F₁ + F₂ + F_g = 0 for a post in static equilibrium.',
+      'Close the vector force polygon ΣF = F₁ + F₂ + F_g = 0 for a particle in static equilibrium.',
     ],
     relatedTopics: [
-      'Force, Quantity of Matter & Standard Body',
-      'Accelerations and Forces Add as Vectors',
-      'Post in Equilibrium',
-      'Mass Calibration',
+      'Concept of force',
+      "Newton's second law",
+      'Equilibrium of a particle',
     ],
     keyEquationLatex:
       '\\begin{aligned} m_{\\text{in}} &= m_s \\frac{a_s}{a_{\\text{in}}} \\\\ \\sum \\vec{F} &= \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_g = \\vec{0} \\end{aligned}',
@@ -1221,16 +1368,16 @@ export const SIMULATIONS: SimulationConfig[] = [
   {
     id: 'newton-inertial-frames',
     chapterId: 'dynamics',
-    title: 'Galilean Inertial vs. Accelerating Train Frames',
+    title: "Inertial Reference Frames & Newton's First Law",
     shortTitle: 'Inertial Frames',
     summary:
-      'Observe a frictionless puck simultaneously from the ground inertial frame S and a train cabin S′ as frame acceleration A_frame shifts from 0 (Galileo) to non-zero.',
+      'Observe a frictionless puck simultaneously from the ground inertial frame S and a train cabin S′ as frame acceleration A_frame shifts from 0 (First Law) to non-zero.',
     dimension: '2D',
     learningObjectives: [
       'Verify Galilean invariance: when A_frame = 0, no horizontal deflection or pseudo-force appears inside the train.',
       'See how non-zero train acceleration creates an apparent pseudo-force −m A_frame in S′.',
     ],
-    relatedTopics: ["Newton's First Law, Inertial Frames & Galileo"],
+    relatedTopics: ['Inertial reference frames', "Newton's first law"],
     keyEquationLatex:
       '\\begin{aligned} \\vec{v}\' &= \\vec{v} - \\vec{V}_{\\text{train}} \\\\ \\vec{a}\' &= \\vec{a} - \\vec{A}_{\\text{frame}} \\end{aligned}',
     quickCheck: {
@@ -1249,21 +1396,24 @@ export const SIMULATIONS: SimulationConfig[] = [
   {
     id: 'newton-impulse-constraints',
     chapterId: 'dynamics',
-    title: 'Impulse-Momentum & Constraint Forces Lab',
-    shortTitle: 'Impulse & Constraints',
+    title: 'Momentum (dp/dt), FBDs, Friction & Coupled Systems',
+    shortTitle: 'Momentum & Applications',
     summary:
-      'Switch between live F(t) force-pulse areas I = ∫F dt = Δp and self-adjusting constraint forces on a table, tilted incline, or gas container wall.',
+      'Explore F(t) impulse areas I = Δp alongside interactive FBDs for rough inclines (μ_k), coupled two-block tension systems, and gas wall pressure.',
     dimension: '2D',
     learningObjectives: [
       'Connect shaded area under rectangle, triangle, or half-sine F(t) pulses directly to Δp.',
-      'Contrast N = mg cos θ on an incline with elastic wall reflections Δp_x = 2mv_x creating gas pressure.',
+      'Compare N = mg cos θ and kinetic friction f_k = μ_k N on a ramp with coupled two-block tension T.',
     ],
     relatedTopics: [
-      "Momentum, Impulse & Newton's Second Law",
-      'Equation of Motion, Force Laws & Constraint Forces',
+      "Momentum formulation of Newton's second law",
+      'Fundamental forces in mechanics',
+      'Free-body diagrams',
+      'Multiple-force systems',
+      "Applications of Newton's laws",
     ],
     keyEquationLatex:
-      '\\begin{aligned} \\vec{I} &= \\int \\vec{F}(t)\\,dt = \\Delta\\vec{p} \\\\ N_{\\text{incline}} &= mg\\cos\\theta \\end{aligned}',
+      '\\begin{aligned} \\vec{I} &= \\int \\vec{F}(t)\\,dt = \\Delta\\vec{p} \\\\ a_\\parallel &= g(\\sin\\theta - \\mu_k\\cos\\theta) \\end{aligned}',
     quickCheck: {
       prompt:
         'On a frictionless 30° incline, what supplies the perpendicular constraint force keeping a block from sinking into the ramp?',
@@ -1280,18 +1430,22 @@ export const SIMULATIONS: SimulationConfig[] = [
   {
     id: 'newton-third-law',
     chapterId: 'dynamics',
-    title: "Newton's Third Law & Interaction Pairs",
-    shortTitle: 'Third Law Pairs',
+    title: 'Action-Reaction Pairs & Conservation of Momentum',
+    shortTitle: '3rd Law & Momentum',
     summary:
-      'Push two bodies of adjustable mass m₁ and m₂ apart on frictionless ice to compare equal-magnitude opposite forces F₁,₂ = −F₂,₁ against distinct accelerations and zero-sum momentum.',
+      'Switch between equal-and-opposite Third Law interaction pushes (F₁,₂ = −F₂,₁) and isolated two-body collisions demonstrating exact momentum conservation.',
     dimension: '1D',
     learningObjectives: [
       'Verify that |F₁,₂| = |F₂,₁| stays strictly equal even when m₁ and m₂ differ greatly.',
-      'Observe how the lighter mass acquires proportionally greater acceleration while Δp₁ + Δp₂ = 0.',
+      'Confirm that total momentum p₁ + p₂ stays strictly conserved across both elastic and inelastic collisions.',
     ],
-    relatedTopics: ["Newton's Third Law & Interaction Pairs"],
+    relatedTopics: [
+      "Newton's third law",
+      'Conservation of momentum',
+      'Action-reaction pairs',
+    ],
     keyEquationLatex:
-      '\\begin{aligned} \\vec{F}_{1,2} &= -\\vec{F}_{2,1} \\\\ m_1\\vec{a}_1 + m_2\\vec{a}_2 &= \\vec{0} \\end{aligned}',
+      '\\begin{aligned} \\vec{F}_{1,2} &= -\\vec{F}_{2,1} \\\\ \\sum m\\vec{v}_i &= \\sum m\\vec{v}_f \\end{aligned}',
     quickCheck: {
       prompt:
         'A 50 kg skater pushes a 150 kg crate across frictionless ice with 240 N. Compared to the force on the crate, the force on the skater is:',
@@ -1305,6 +1459,257 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'By Newton’s Third Law, interaction forces are always equal in magnitude (240 N) and opposite; only the resulting accelerations differ.',
     },
   },
+  {
+    id: 'forces-gravity-tension',
+    chapterId: 'common-forces',
+    title: 'Universal Gravitation & Cable Tension Lab',
+    shortTitle: 'Gravity & Tension',
+    summary:
+      'Compare Newton’s inverse-square gravitational attraction F = Gm₁m₂/r² with asymmetric two-cable suspension equilibrium.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify inverse-square gravitational scaling when center distance r doubles or triples.',
+      'Observe how steeper cables carry a larger share of vertical load while balancing horizontal tension.',
+    ],
+    relatedTopics: [
+      'Gravitational force',
+      'Weight and normal reaction',
+      'Tension in strings and cables',
+      'Contact forces and constraint forces',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} F_g &= \\frac{G m_1 m_2}{r^2} \\\\ T_1\\cos\\alpha &= T_2\\cos\\beta \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'When a hanging sign is supported by two cables at 30° (left) and 60° (right) above horizontal, which cable carries the greater tension?',
+      options: [
+        'The 30° cable carries more tension',
+        'The steeper 60° cable carries more tension',
+        'Both cables carry equal tension',
+        'Neither cable carries vertical tension',
+      ],
+      correctIndex: 1,
+      explanation: 'Since $T_1\\cos 30^\\circ = T_2\\cos 60^\\circ$, $T_2 = \\sqrt{3}\\,T_1 > T_1$.',
+    },
+  },
+  {
+    id: 'forces-spring-friction',
+    chapterId: 'common-forces',
+    title: "Hooke's Law & Friction Regimes Lab",
+    shortTitle: 'Springs & Friction',
+    summary:
+      'Explore linear elastic restoring forces Fₛ = −kΔx and compare self-adjusting static hold, kinetic sliding, and rolling resistance.',
+    dimension: '1D',
+    learningObjectives: [
+      'Relate spring stiffness k and extension Δx to restoring force and stored elastic energy.',
+      'Identify the breakaway threshold fₛ,max = μₛ N separating static equilibrium from kinetic sliding and rolling drag.',
+    ],
+    relatedTopics: [
+      "Spring force and Hooke's law",
+      'Static friction',
+      'Kinetic friction',
+      'Rolling friction',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} F_s &= -k\\Delta x \\\\ f_s \\le \\mu_s N, \\; f_k &= \\mu_k N \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'A 10 kg crate sits on a floor with μₛ = 0.50 (g = 10 m/s²). If you pull horizontally with 38 N, what is the friction force?',
+      options: ['50 N', '38 N', '30 N', '0 N'],
+      correctIndex: 1,
+      explanation: 'Because $38\\text{ N} < f_{s,\\max} = 50\\text{ N}$, static friction matches the pull at $38\\text{ N}$.',
+    },
+  },
+  {
+    id: 'forces-drag-terminal',
+    chapterId: 'common-forces',
+    title: 'Fluid Drag & Terminal Velocity Lab',
+    shortTitle: 'Fluid Drag & vₜ',
+    summary:
+      'Simulate falling bodies under linear (bv) and quadratic (cv²) fluid resistance side by side as upward drag grows to balance weight mg.',
+    dimension: '1D',
+    learningObjectives: [
+      'Contrast exponential linear-drag relaxation v(t) = vₜ(1 − e⁻ᵗ/ᵀ) with quadratic-drag vₜ tanh(t/τq).',
+      'Observe acceleration dropping to zero once upward fluid drag equals downward weight mg.',
+    ],
+    relatedTopics: [
+      'Fluid resistance and drag',
+      'Linear drag',
+      'Quadratic drag',
+      'Terminal velocity',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_{\\text{lin}} &= v_t(1 - e^{-t/\\tau}) \\\\ v_{\\text{quad}} &= v_t\\tanh(t/\\tau_q) \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'At terminal velocity during vertical fall through air, what is the net acceleration of the falling sphere?',
+      options: ['g downward', 'g/2 downward', 'Zero (drag equals mg)', '2g upward'],
+      correctIndex: 2,
+      explanation: 'At terminal speed $F_{\\text{drag}} = mg$, so $\\sum F = 0$ and $a = 0$.',
+    },
+  },
+  {
+    id: 'forces-pulley-curved',
+    chapterId: 'common-forces',
+    title: 'Atwood, Pulleys, Connected Ramps & Curved Tracks',
+    shortTitle: 'Pulleys & Curves',
+    summary:
+      'Switch between an Atwood machine, rough inclined connected bodies, n-strand pulley hoists, and hill-crest/valley/banked curved tracks.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify Atwood acceleration a = (m₂ − m₁)g/(m₁ + m₂) and tension T = 2m₁m₂g/(m₁ + m₂).',
+      'Determine surface normal reaction N = m(g ± v²/R) and critical crest liftoff speed √(gR).',
+    ],
+    relatedTopics: [
+      'Inclined-plane problems',
+      'Connected bodies',
+      'Pulley systems',
+      'Atwood machine',
+      'Motion on curved surfaces',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} a &= \\frac{m_2 - m_1}{m_1 + m_2}g \\\\ N_{\\text{crest}} &= m\\!\\left(g - \\frac{v^2}{R}\\right) \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'Over a hill crest of radius R = 40 m (g = 10 m/s²), at what speed does a car momentarily lose contact with the road (N = 0)?',
+      options: ['10 m/s', '20 m/s', '40 m/s', '400 m/s'],
+      correctIndex: 1,
+      explanation: 'Setting $N = m(g - v^2/R) = 0$ yields $v = \\sqrt{gR} = \\sqrt{400} = 20\\text{ m/s}$.',
+    },
+  },
+  {
+    id: 'energy-work-theorem',
+    chapterId: 'work-energy',
+    title: 'Work, Line Integrals & Kinetic Energy Lab',
+    shortTitle: 'Work & Kinetic Energy',
+    summary:
+      'Compare constant-force dot product work W = Fd cos θ and kinetic energy gain ΔK against variable spring integrals and 2D conservative vs. friction paths.',
+    dimension: '2D',
+    learningObjectives: [
+      'Watch how force angle θ toggles work between positive acceleration, perpendicular zero work, and negative braking.',
+      'Compare path-independent conservative line integrals against path-length-dependent friction work.',
+    ],
+    relatedTopics: [
+      'Definition of work',
+      'Work done by constant forces',
+      'Work done by variable forces',
+      'Work as a line integral',
+      'Kinetic energy',
+      'Work-energy theorem',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} W &= \\int_C \\vec{F}\\cdot d\\vec{r} \\\\ W_{\\text{net}} &= K_f - K_i \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'When a constant force pushes perpendicular (θ = 90°) to an object’s displacement, what happens to its kinetic energy?',
+      options: [
+        'Kinetic energy doubles',
+        'Kinetic energy stays unchanged because W = 0',
+        'Kinetic energy drops to zero',
+        'Kinetic energy equals Fd',
+      ],
+      correctIndex: 1,
+      explanation: 'Since $W = Fd\\cos 90^\\circ = 0$, the Work–Energy Theorem gives $\\Delta K = 0$.',
+    },
+  },
+  {
+    id: 'energy-potential-wells',
+    chapterId: 'work-energy',
+    title: 'Potential-Energy Diagrams & Stability Lab',
+    shortTitle: 'Potential Wells',
+    summary:
+      'Explore a quartic double-well U(x) = a x⁴ − b x², adjust total energy E to locate turning points and forbidden zones, and inspect stable vs. unstable equilibria.',
+    dimension: '1D',
+    learningObjectives: [
+      'Read kinetic energy K = E − U(x), turning points, and classically forbidden flanks directly from U(x).',
+      'Distinguish stable minima (U″ > 0) from unstable central barrier peaks (U″ < 0) via live force arrows F = −dU/dx.',
+    ],
+    relatedTopics: [
+      'Conservative and nonconservative forces',
+      'Potential energy',
+      'Potential-energy diagrams',
+      'Equilibrium and stability',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} K(x) &= E - U(x) \\\\ F_x &= -\\frac{dU}{dx} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'On a double-well diagram U(x) = a x⁴ − b x², what characterizes the central peak at x = 0?',
+      options: [
+        'Stable equilibrium (U″ > 0)',
+        'Unstable equilibrium (U″ < 0)',
+        'Neutral equilibrium everywhere',
+        'Infinite kinetic energy',
+      ],
+      correctIndex: 1,
+      explanation: 'At $x = 0$, $dU/dx = 0$ and $d^2U/dx^2 = -2b < 0$, making it an unstable local maximum.',
+    },
+  },
+  {
+    id: 'energy-conservation-dissipation',
+    chapterId: 'work-energy',
+    title: 'Mechanical Energy Conservation & Dissipation Lab',
+    shortTitle: 'Conservation & Ramp',
+    summary:
+      'Drop a block down an adjustable incline with kinetic friction μₖ into a bumper spring k while watching Ug, K, Us, and thermal loss Eth balance.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that K + Ug + Us stays constant when μₖ = 0.',
+      'Track thermal dissipation Eth = fk d draining peak speed and spring compression when friction acts.',
+    ],
+    relatedTopics: [
+      'Gravitational potential energy',
+      'Elastic potential energy',
+      'Conservation of mechanical energy',
+      'Dissipative forces',
+      'Energy methods in mechanics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} K_i + U_i &= K_f + U_f + \\Delta E_{\\text{th}} \\\\ U_s &= \\tfrac{1}{2}kx^2 \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'If a block slides from height h down a rough ramp (μₖ > 0) into a horizontal bumper spring, how does peak spring compression compare to the frictionless case?',
+      options: [
+        'It is larger because friction adds heat',
+        'It is identical regardless of friction',
+        'It is smaller because thermal loss ΔEth reduces available mechanical energy',
+        'It doubles',
+      ],
+      correctIndex: 2,
+      explanation: 'Dissipative friction transfers $f_k d$ into thermal energy, leaving less energy for $\\tfrac{1}{2}kx_{\\max}^2$.',
+    },
+  },
+  {
+    id: 'energy-power-effective',
+    chapterId: 'work-energy',
+    title: 'Power, Efficiency & Effective Potential Lab',
+    shortTitle: 'Power & Orbits',
+    summary:
+      'Switch between motor power flow P = Fv cos θ with efficiency η and central-force effective potential Ueff(r) governing circular, elliptical, and unbound orbits.',
+    dimension: '2D',
+    learningObjectives: [
+      'Connect mechanical output power Fv cos θ and efficiency η to required input power and waste heat.',
+      'Predict circular equilibrium radius r₀ and bound radial turning points from Ueff(r) = −kG/r + L²/(2mr²).',
+    ],
+    relatedTopics: [
+      'Power and efficiency',
+      'Effective potential energy',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} P &= \\vec{F}\\cdot\\vec{v}, \\; \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\\\ U_{\\text{eff}}(r) &= -\\frac{k_G}{r} + \\frac{L^2}{2mr^2} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'In a central inverse-square gravity well with angular momentum L > 0, what orbit corresponds to E = Ueff,min at radius r₀?',
+      options: [
+        'Unbound hyperbolic escape',
+        'Radial straight-line fall into r = 0',
+        'Exact circular orbit at constant radius r₀',
+        'Parabolic escape orbit',
+      ],
+      correctIndex: 2,
+      explanation: 'When $E = U_{\\text{eff}}(r_0)$, radial kinetic energy $\\tfrac{1}{2}m\\dot{r}^2 = 0$ identically, locking the planet at constant radius $r_0$.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -1313,6 +1718,8 @@ export const TOPICS: TopicItem[] = [
   ...KINEMATICS_2D_TOPICS,
   ...CIRCULAR_MOTION_TOPICS,
   ...NEWTONS_LAWS_TOPICS,
+  ...COMMON_FORCES_TOPICS,
+  ...WORK_ENERGY_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -1320,6 +1727,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...KINEMATICS_2D_EXERCISES,
   ...CIRCULAR_MOTION_EXERCISES,
   ...NEWTONS_LAWS_EXERCISES,
+  ...COMMON_FORCES_EXERCISES,
+  ...WORK_ENERGY_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

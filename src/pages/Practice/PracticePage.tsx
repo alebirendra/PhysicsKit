@@ -155,6 +155,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'kinematics-2d', label: 'Ch. 3 · 2D Kinematics' },
               { id: 'circular-motion', label: 'Ch. 4 · Circular Motion' },
               { id: 'dynamics', label: "Ch. 5 · Newton's Laws" },
+              { id: 'common-forces', label: 'Ch. 6 · Common Forces' },
+              { id: 'work-energy', label: 'Ch. 7 · Work & Energy' },
             ].map((ch) => (
               <button
                 key={ch.id}
