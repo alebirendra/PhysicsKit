@@ -64,7 +64,9 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'rotational-lab-suite') {
+                  if (res.id === 'torque-angular-lab-suite') {
+                    onNavigate('simulations', { simId: 'torque-moment-arm' });
+                  } else if (res.id === 'rotational-lab-suite') {
                     onNavigate('simulations', { simId: 'rotational-angular-kinematics' });
                   } else if (res.id === 'momentum-lab-suite') {
                     onNavigate('simulations', { simId: 'momentum-impulse-conservation' });

@@ -256,3 +256,37 @@ test('searching "angular displacement", "rolling without slipping", "rolling wit
     'should match Section 9.11 Relative rotational motion topic',
   );
 });
+
+test('searching "moment arm", "angular impulse", "orbital and spin", and "10.8" finds Chapter 10 topics and simulations', () => {
+  const armResults = searchPhysicsContent('moment arm');
+  assert.ok(
+    armResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'moment-arm'),
+    'should find Section 10.2 Moment arm topic',
+  );
+  assert.ok(
+    armResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'torque-moment-arm'),
+    'should find torque-moment-arm simulation',
+  );
+
+  const impResults = searchPhysicsContent('angular impulse');
+  assert.ok(
+    impResults.some((r) => r.params?.topicId === 'angular-impulse'),
+    'should find Section 10.7 Angular impulse topic',
+  );
+  assert.ok(
+    impResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'torque-angular-impulse'),
+    'should find torque-angular-impulse simulation',
+  );
+
+  const orbSpinResults = searchPhysicsContent('orbital and spin');
+  assert.ok(
+    orbSpinResults.some((r) => r.params?.topicId === 'orbital-and-spin-angular-momentum'),
+    'should find Section 10.9 Orbital and spin angular momentum topic',
+  );
+
+  const secResults = searchPhysicsContent('10.8');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'angular-momentum-origins'),
+    'should match Section 10.8 Angular momentum about different origins topic',
+  );
+});

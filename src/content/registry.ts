@@ -25,6 +25,8 @@ import { MOMENTUM_TOPICS } from './subjects/classicalMechanics/momentum/topics';
 import { MOMENTUM_EXERCISES } from './subjects/classicalMechanics/momentum/exercises';
 import { ROTATIONAL_TOPICS } from './subjects/classicalMechanics/rotationalMotion/topics';
 import { ROTATIONAL_EXERCISES } from './subjects/classicalMechanics/rotationalMotion/exercises';
+import { TORQUE_ANGULAR_TOPICS } from './subjects/classicalMechanics/torqueAngularMomentum/topics';
+import { TORQUE_ANGULAR_EXERCISES } from './subjects/classicalMechanics/torqueAngularMomentum/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -44,6 +46,7 @@ export const SUBJECTS: SubjectItem[] = [
       'work-energy',
       'momentum',
       'rotational-motion',
+      'torque-angular-momentum',
       'gravitation',
       'oscillations',
     ],
@@ -58,6 +61,7 @@ export const SUBJECTS: SubjectItem[] = [
       'work-energy-lab-suite',
       'momentum-lab-suite',
       'rotational-lab-suite',
+      'torque-angular-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -117,7 +121,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum'],
     status: 'available',
   },
   {
@@ -220,6 +224,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'torque-angular-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Torque, Angular Impulse & Conservation Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring torque and moment-arm geometry, particle angular momentum and origin shifts, orbital + spin decomposition, torque pulses and angular impulse, and skater / bullet–rod / Kepler conservation applications.',
+    chapterIds: ['torque-angular-momentum'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -227,7 +242,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum'],
     status: 'available',
   },
 ];
@@ -886,10 +901,71 @@ export const CHAPTERS: ChapterItem[] = [
     ],
   },
   {
-    id: 'gravitation',
+    id: 'torque-angular-momentum',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 10,
+    title: 'Torque and Angular Momentum',
+    summary:
+      'Master torque and moment-arm geometry, particle and multi-body angular momentum, the torque-angular momentum theorem, angular impulse, origin-shift invariance, orbital vs. spin decomposition, and conservation applications.',
+    estimatedMinutes: 140,
+    status: 'available',
+    learningObjectives: [
+      'Compute torque τ = r × F via tangential force F⊥ = F sin φ and perpendicular moment arm r⊥ = r sin φ.',
+      'Evaluate angular momentum L = r × p for straight-line particles, multi-particle systems, and symmetric rigid rotors (L = Iω).',
+      'Apply τ_net,ext = dL/dt and the angular impulse-momentum theorem ∫τ dt = ΔL across transient torque pulses.',
+      'Transform L between origins (L_O′ = L_O − r_O′ × P), separate L into orbital + spin components, and apply conservation to skaters, bullet-rod pivots, and elliptical orbits.',
+    ],
+    keyEquations: [
+      {
+        label: 'Torque & Moment Arm',
+        latex: '\\vec{\\tau} = \\vec{r} \\times \\vec{F}, \\qquad \\tau = r F \\sin\\phi = r_{\\perp} F = r F_{\\perp}',
+        meaning: 'Signed turning tendency about pivot O using lever distance or perpendicular line-of-action arm.',
+      },
+      {
+        label: 'Angular Momentum & Rotational Second Law',
+        latex: '\\vec{L} = \\vec{r} \\times \\vec{p}, \\qquad \\vec{\\tau}_{\\text{net,ext}} = \\frac{d\\vec{L}}{dt}, \\qquad \\vec{\\mathcal{J}} = \\int \\vec{\\tau}\\,dt = \\Delta\\vec{L}',
+        meaning: 'Links net external torque and time-integrated angular impulse directly to changes in L.',
+      },
+      {
+        label: 'Origin Shift, Orbital + Spin & Conservation',
+        latex: '\\vec{L}_{O\'} = \\vec{L}_O - \\vec{r}_{O\'} \\times \\vec{P}, \\qquad \\vec{L}_O = \\vec{L}_{\\text{orb}} + \\vec{L}_{\\text{spin}}, \\qquad I_1\\omega_1 = I_2\\omega_2',
+        meaning: 'Relates reference origins, center-of-mass orbital/spin splitting, and zero-torque conservation.',
+      },
+    ],
+    topicIds: TORQUE_ANGULAR_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'torque-moment-arm',
+      'torque-particle-origins',
+      'torque-angular-impulse',
+      'torque-conservation-apps',
+    ],
+    modules: [
+      ...TORQUE_ANGULAR_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-torque-lab',
+        kind: 'simulation',
+        title: 'Interactive Torque & Angular Momentum Lab',
+        refId: 'torque-moment-arm',
+      },
+      {
+        id: 'mod-torque-practice',
+        kind: 'exercise-set',
+        title: 'Torque and Angular Momentum Practice Set',
+        refId: 'torque-angular-momentum',
+      },
+    ],
+  },
+  {
+    id: 'gravitation',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 11,
     title: 'Gravitation',
     summary: 'Universal gravitation, orbital mechanics, and Kepler’s laws.',
     estimatedMinutes: 90,
@@ -904,7 +980,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'oscillations',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 11,
+    number: 12,
     title: 'Oscillations',
     summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
     estimatedMinutes: 95,
@@ -2068,6 +2144,123 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: '$\\omega_{B/A} = \\omega_B - \\omega_A = (-3) - (+2) = -5\\text{ rad/s}$.',
     },
   },
+  {
+    id: 'torque-moment-arm',
+    chapterId: 'torque-angular-momentum',
+    title: 'Torque & Moment Arm Geometry Lab',
+    shortTitle: 'Torque & Moment Arm',
+    summary:
+      'Manipulate lever coordinates (rx, ry), force magnitude |F|, and force angle to inspect τ = r × F, the perpendicular moment arm r⊥, and F⊥ vs. F∥.',
+    dimension: '2D',
+    learningObjectives: [
+      'Compare torque calculated via tangential force r F⊥ against perpendicular moment arm r⊥ F.',
+      'Observe how sliding a force along its line of action leaves r⊥ and torque τz invariant.',
+    ],
+    relatedTopics: [
+      'Torque and moment of force',
+      'Moment arm',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\tau_z &= x F_y - y F_x \\\\ |\\tau| &= r F\\sin\\phi = r_{\\perp} F \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a fixed force magnitude F and pivot O, which adjustment doubles the torque?',
+      options: [
+        'Doubling the force component parallel to r',
+        'Doubling the perpendicular moment arm r⊥',
+        'Sliding F along its own line of action to double r',
+        'Aligning F parallel to r (φ = 0°)',
+      ],
+      correctIndex: 1,
+      explanation: 'Since $\\tau = r_{\\perp}F$, doubling the perpendicular moment arm $r_{\\perp}$ doubles torque directly.',
+    },
+  },
+  {
+    id: 'torque-particle-origins',
+    chapterId: 'torque-angular-momentum',
+    title: 'Particle Angular Momentum, Origin Shifts & Orbital/Spin Lab',
+    shortTitle: 'Particle, Origins & Spin',
+    summary:
+      'Explore constant straight-line angular momentum L = m v d⊥ with equal-area sweeps, origin transformation L_O′ = L_O − r_O′ × P, and rolling orbital + spin decomposition.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that a straight-line particle moving at offset d⊥ carries constant L_O and sweeps equal areas per unit time.',
+      'Contrast orbital CM angular momentum L_orb against internal spin L_spin and track how shifting origin O → O′ transforms L.',
+    ],
+    relatedTopics: [
+      'Angular momentum of a particle',
+      'Angular momentum of a system',
+      'Angular momentum about different origins',
+      'Orbital and spin angular momentum',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} L_{O\'} &= L_O - (x_{O\'}P_y - y_{O\'}P_x) \\\\ \\vec{L}_O &= \\vec{R}_{\\text{CM}}\\times M\\vec{V}_{\\text{CM}} + I_{\\text{CM}}\\vec{\\omega} \\end{aligned}',
+    quickCheck: {
+      prompt: 'When is a system’s angular momentum identical about every origin in space?',
+      options: [
+        'Whenever its total linear momentum P_tot = 0',
+        'Whenever it accelerates along a straight line',
+        'Only when net torque is large',
+        'Only for point masses on the x-axis',
+      ],
+      correctIndex: 0,
+      explanation: 'From $\\vec{L}_{O\'} = \\vec{L}_O - \\vec{r}_{O\'} \\times \\vec{P}_{\\text{tot}}$, $\\vec{P}_{\\text{tot}} = \\vec{0}$ makes the origin-shift cross product vanish everywhere.',
+    },
+  },
+  {
+    id: 'torque-angular-impulse',
+    chapterId: 'torque-angular-momentum',
+    title: 'Torque–Angular Momentum Theorem & Impulse Lab',
+    shortTitle: 'Angular Impulse',
+    summary:
+      'Compare square, triangular, and half-sine torque bursts τ(t) driving a flywheel, seeing live shaded area J_ang = ΔL and slope dL/dt = τ(t).',
+    dimension: '2D',
+    learningObjectives: [
+      'Relate the shaded area under τ(t) directly to angular impulse J_ang and total change ΔL = I(ωf − ω0).',
+      'Observe how slope dL/dt peaks wherever instantaneous torque τ(t) is largest.',
+    ],
+    relatedTopics: [
+      'Torque-angular momentum theorem',
+      'Angular impulse',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\vec{\\tau}_{\\text{net,ext}} &= \\frac{d\\vec{L}}{dt} \\\\ \\mathcal{J}_z &= \\int_{t_i}^{t_f}\\tau_z(t)\\,dt = \\Delta L_z \\end{aligned}',
+    quickCheck: {
+      prompt: 'If a torque pulse peaks at 10 N·m for 2.0 s with a symmetric triangular profile, what angular impulse is delivered?',
+      options: ['5.0 N·m·s', '10.0 N·m·s', '12.7 N·m·s', '20.0 N·m·s'],
+      correctIndex: 1,
+      explanation: 'The triangular area under $\\tau(t)$ is $\\frac{1}{2}(10\\text{ N}\\cdot\\text{m})(2.0\\text{ s}) = 10.0\\text{ N}\\cdot\\text{m}\\cdot\\text{s}$.',
+    },
+  },
+  {
+    id: 'torque-conservation-apps',
+    chapterId: 'torque-angular-momentum',
+    title: 'Conservation Applications: Skater, Bullet–Rod & Kepler Orbit Lab',
+    shortTitle: 'Conservation Apps',
+    summary:
+      'Simulate three classic zero-torque systems: deformable skater tuck (I₁ω₁ = I₂ω₂), inelastic bullet–rod capture about a pivot pin, and elliptical orbit equal-area wedges.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast conserved L against changing rotational kinetic energy in skater arm tucks and inelastic bullet–rod captures.',
+      'Connect Kepler’s equal-areas law and r_p v_p = r_a v_a directly to central-force conservation of angular momentum.',
+    ],
+    relatedTopics: [
+      'Conservation of angular momentum',
+      'Applications of angular momentum conservation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I_1\\omega_1 &= I_2\\omega_2 \\\\ m v_0 d &= (I_{\\text{rod}} + m d^2)\\omega_f \\\\ r_p v_p &= r_a v_a \\end{aligned}',
+    quickCheck: {
+      prompt: 'During an inelastic bullet–rod capture about a frictionless pivot pin, why is angular momentum about the pivot conserved even though linear momentum is not?',
+      options: [
+        'Gravity cancels the bullet momentum',
+        'The pivot pin force exerts an impulse (changing P) at zero moment arm (r = 0, so τ_pin = 0)',
+        'Kinetic energy is conserved during embedment',
+        'The rod has infinite rotational inertia',
+      ],
+      correctIndex: 1,
+      explanation: 'Because the pin reaction acts directly at the pivot ($r = 0$), it generates zero torque about the pivot while still changing the system’s linear momentum.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -2080,6 +2273,7 @@ export const TOPICS: TopicItem[] = [
   ...WORK_ENERGY_TOPICS,
   ...MOMENTUM_TOPICS,
   ...ROTATIONAL_TOPICS,
+  ...TORQUE_ANGULAR_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -2091,6 +2285,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...WORK_ENERGY_EXERCISES,
   ...MOMENTUM_EXERCISES,
   ...ROTATIONAL_EXERCISES,
+  ...TORQUE_ANGULAR_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

@@ -50,7 +50,11 @@ export type SimulationId =
   | 'rotational-angular-kinematics'
   | 'rotational-linear-coupling'
   | 'rotational-rolling-motion'
-  | 'rotational-relative-motion';
+  | 'rotational-relative-motion'
+  | 'torque-moment-arm'
+  | 'torque-particle-origins'
+  | 'torque-angular-impulse'
+  | 'torque-conservation-apps';
 
 export interface Vector2D {
   x: number;
@@ -252,7 +256,17 @@ export interface TopicDiagramSpec {
     | 'rot-rolling-motion'
     | 'rot-rolling-no-slip'
     | 'rot-rolling-with-slip'
-    | 'rot-relative-rotation';
+    | 'rot-relative-rotation'
+    | 'torque-moment-force'
+    | 'torque-moment-arm'
+    | 'angmom-particle'
+    | 'angmom-system'
+    | 'angmom-torque-theorem'
+    | 'angmom-conservation'
+    | 'angmom-impulse'
+    | 'angmom-origins'
+    | 'angmom-orbital-spin'
+    | 'angmom-applications';
   caption: string;
 }
 
@@ -351,7 +365,10 @@ export interface PracticeQuestion {
           | 'mom-ballistic-swing'
           | 'rot-wheel-kinematics'
           | 'rot-gear-coupling'
-          | 'rot-rolling-vectors';
+          | 'rot-rolling-vectors'
+          | 'torque-wrench-arm'
+          | 'angmom-origin-shift'
+          | 'angmom-bullet-rod';
         title: string;
       };
   options?: string[];

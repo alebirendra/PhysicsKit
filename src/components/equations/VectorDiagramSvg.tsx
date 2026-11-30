@@ -19,6 +19,11 @@ import {
   RotationalPracticeSvgContent,
   RotationalTopicSvgContent,
 } from './RotationalDiagrams';
+import {
+  TORQUE_ANGULAR_DIAGRAM_KINDS,
+  TorqueAngularPracticeSvgContent,
+  TorqueAngularTopicSvgContent,
+} from './TorqueAngularDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1183,6 +1188,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isWorkEnergy = WORK_ENERGY_DIAGRAM_KINDS.has(spec.kind);
   const isMomentum = MOMENTUM_DIAGRAM_KINDS.has(spec.kind);
   const isRotational = ROTATIONAL_DIAGRAM_KINDS.has(spec.kind);
+  const isTorqueAngular = TORQUE_ANGULAR_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1215,6 +1221,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <MomentumTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isRotational ? (
           <RotationalTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isTorqueAngular ? (
+          <TorqueAngularTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1579,6 +1587,11 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'rot-gear-coupling' ||
             diagram.kind === 'rot-rolling-vectors') && (
             <RotationalPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'torque-wrench-arm' ||
+            diagram.kind === 'angmom-origin-shift' ||
+            diagram.kind === 'angmom-bullet-rod') && (
+            <TorqueAngularPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

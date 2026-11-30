@@ -35,8 +35,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const workEnergyChapter = CHAPTERS.find((c) => c.id === 'work-energy');
   const momentumChapter = CHAPTERS.find((c) => c.id === 'momentum');
   const rotationalChapter = CHAPTERS.find((c) => c.id === 'rotational-motion');
+  const torqueChapter = CHAPTERS.find((c) => c.id === 'torque-angular-momentum');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['newton-force-mass', 'energy-potential-wells', 'momentum-collisions-1d2d', 'rotational-rolling-motion'].includes(s.id),
+    ['energy-potential-wells', 'momentum-collisions-1d2d', 'rotational-rolling-motion', 'torque-conservation-apps'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -96,6 +97,12 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const rotProgressPct = rotationalChapter
     ? Math.round((rotationalDone / Math.max(1, rotationalChapter.topicIds.length)) * 100)
     : 0;
+  const torqueDone = torqueChapter
+    ? torqueChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const torqueProgressPct = torqueChapter
+    ? Math.round((torqueDone / Math.max(1, torqueChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -114,7 +121,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, and Rotational Kinematics.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, and Torque &amp; Angular Momentum.
           </p>
 
           {/* Hero Search Bar */}
@@ -172,16 +179,16 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'rotational-motion' })}
+              onClick={() => onNavigate('chapter', { chapterId: 'torque-angular-momentum' })}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>Ch. 9: Rotational Kinematics</span>
+              <span>Ch. 10: Torque &amp; Angular Momentum</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Active Chapters Card Grid (Classical Mechanics -> Ch. 1 to Ch. 9) */}
+        {/* Active Chapters Card Grid (Classical Mechanics -> Ch. 1 to Ch. 10) */}
         <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
           {[
             { ch: vectorsChapter, pct: progressPct, unit: 'topics', featured: false },
@@ -192,7 +199,8 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: commonForcesChapter, pct: cfProgressPct, unit: 'sections', featured: false },
             { ch: workEnergyChapter, pct: weProgressPct, unit: 'sections', featured: false },
             { ch: momentumChapter, pct: momProgressPct, unit: 'sections', featured: false },
-            { ch: rotationalChapter, pct: rotProgressPct, unit: 'sections', featured: true },
+            { ch: rotationalChapter, pct: rotProgressPct, unit: 'sections', featured: false },
+            { ch: torqueChapter, pct: torqueProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -261,8 +269,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'rotational-motion'
-                      ? 'Rotational Kinematics Lab'
+                    {sim.chapterId === 'torque-angular-momentum'
+                      ? 'Torque & Angular Momentum Lab'
+                      : sim.chapterId === 'rotational-motion'
+                        ? 'Rotational Kinematics Lab'
                       : sim.chapterId === 'momentum'
                         ? 'Momentum & Collisions Lab'
                         : sim.chapterId === 'work-energy'
@@ -369,7 +379,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
         <div className="lg:col-span-5 space-y-4">
           <h2 className="text-xl font-bold text-slate-900">Popular Chapters</h2>
           <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
-            {CHAPTERS.slice(0, 9).map((ch) => (
+            {CHAPTERS.slice(0, 10).map((ch) => (
               <div key={ch.id} className="p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs text-slate-500">

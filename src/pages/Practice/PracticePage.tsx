@@ -159,6 +159,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'work-energy', label: 'Ch. 7 · Work & Energy' },
               { id: 'momentum', label: 'Ch. 8 · Momentum' },
               { id: 'rotational-motion', label: 'Ch. 9 · Rotational' },
+              { id: 'torque-angular-momentum', label: 'Ch. 10 · Torque & L' },
             ].map((ch) => (
               <button
                 key={ch.id}
