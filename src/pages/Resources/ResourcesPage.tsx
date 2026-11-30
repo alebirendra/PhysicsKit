@@ -64,7 +64,11 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'work-energy-lab-suite') {
+                  if (res.id === 'rotational-lab-suite') {
+                    onNavigate('simulations', { simId: 'rotational-angular-kinematics' });
+                  } else if (res.id === 'momentum-lab-suite') {
+                    onNavigate('simulations', { simId: 'momentum-impulse-conservation' });
+                  } else if (res.id === 'work-energy-lab-suite') {
                     onNavigate('simulations', { simId: 'energy-work-theorem' });
                   } else if (res.id === 'common-forces-lab-suite') {
                     onNavigate('simulations', { simId: 'forces-gravity-tension' });

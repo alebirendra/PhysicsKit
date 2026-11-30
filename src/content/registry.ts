@@ -21,6 +21,10 @@ import { COMMON_FORCES_TOPICS } from './subjects/classicalMechanics/commonForces
 import { COMMON_FORCES_EXERCISES } from './subjects/classicalMechanics/commonForces/exercises';
 import { WORK_ENERGY_TOPICS } from './subjects/classicalMechanics/workEnergy/topics';
 import { WORK_ENERGY_EXERCISES } from './subjects/classicalMechanics/workEnergy/exercises';
+import { MOMENTUM_TOPICS } from './subjects/classicalMechanics/momentum/topics';
+import { MOMENTUM_EXERCISES } from './subjects/classicalMechanics/momentum/exercises';
+import { ROTATIONAL_TOPICS } from './subjects/classicalMechanics/rotationalMotion/topics';
+import { ROTATIONAL_EXERCISES } from './subjects/classicalMechanics/rotationalMotion/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -52,6 +56,8 @@ export const SUBJECTS: SubjectItem[] = [
       'newtons-laws-lab-suite',
       'common-forces-lab-suite',
       'work-energy-lab-suite',
+      'momentum-lab-suite',
+      'rotational-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -111,7 +117,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion'],
     status: 'available',
   },
   {
@@ -192,6 +198,28 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'momentum-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Linear Momentum, Collisions & Rocket Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs covering time-varying impulse pulses and momentum conservation, 2-body center of mass vs. CM-frame kinematics, 1D/2D collisions with restitution e, ballistic pendulums, and Tsiolkovsky rocket propulsion.',
+    chapterIds: ['momentum'],
+    status: 'available',
+  },
+  {
+    id: 'rotational-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Rotational Kinematics, Gear Coupling & Rolling Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs covering angular kinematics with constant/variable α, rigid-body linear coupling and gear trains, pure vs. slipping rolling motion, and relative rotational frames.',
+    chapterIds: ['rotational-motion'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -199,7 +227,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion'],
     status: 'available',
   },
 ];
@@ -734,30 +762,128 @@ export const CHAPTERS: ChapterItem[] = [
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 8,
-    title: 'Momentum',
-    summary: 'Impulse, elastic and inelastic collisions, and center of mass.',
-    estimatedMinutes: 85,
-    status: 'coming-soon',
-    learningObjectives: [],
-    keyEquations: [],
-    topicIds: [],
-    simulationIds: [],
-    modules: [],
+    title: 'Linear Momentum and Collisions',
+    summary:
+      'Master linear momentum, impulse and the impulse-momentum theorem, momentum conservation, center of mass and CM reference frames, elastic/inelastic/perfectly inelastic collisions, coefficient of restitution, 1D and 2D collisions, ballistic pendulums, variable-mass systems, and the rocket equation.',
+    estimatedMinutes: 175,
+    status: 'available',
+    learningObjectives: [
+      'Relate net force, time-varying impulse ($\\vec{J} = \\int \\vec{F}\\,dt$), and momentum change ($\\Delta\\vec{p}$), and apply conservation of total momentum ($\\vec{P}_i = \\vec{P}_f$) to isolated interactions.',
+      'Locate the center of mass of discrete and continuous systems, track $\\vec{A}_{\\text{CM}} = \\vec{F}_{\\text{ext}}/M$, and decompose kinetic energy into $K_{\\text{CM}} + K_{\\text{rel}}$ inside the CM frame.',
+      'Classify and solve 1D and 2D collisions across the full restitution spectrum $e \\in [0, 1]$ from perfectly inelastic ($e = 0$) to perfectly elastic ($e = 1$).',
+      'Analyze multi-stage collision-plus-swing mechanics in a ballistic pendulum by separating momentum conservation at impact from mechanical energy conservation during swing.',
+      'Formulate variable-mass thrust and integrate Tsiolkovsky’s rocket equation $\\Delta v = v_{\\text{ex}}\\ln(m_0/m_f)$.',
+    ],
+    keyEquations: [
+      {
+        label: 'Impulse–Momentum Theorem',
+        latex: '\\vec{p} = m\\vec{v}, \\qquad \\vec{J} = \\int_{t_i}^{t_f}\\vec{F}\\,dt = \\Delta\\vec{p}',
+        meaning: 'Force integrated over time equals total momentum transfer.',
+      },
+      {
+        label: 'Center of Mass & König Decomposition',
+        latex: '\\vec{R}_{\\text{CM}} = \\frac{\\sum m_i\\vec{r}_i}{M}, \\qquad K = \\tfrac{1}{2}MV_{\\text{CM}}^2 + \\tfrac{1}{2}\\mu v_{\\text{rel}}^2',
+        meaning: 'Splits motion into conserved bulk CM translation and internal relative energy.',
+      },
+      {
+        label: 'Coefficient of Restitution & 1D Collision',
+        latex: 'e = \\frac{|v_{2f} - v_{1f}|}{|v_{1i} - v_{2i}|}, \\qquad v_{1f} = \\frac{(m_1 - e m_2)v_{1i} + (1+e)m_2 v_{2i}}{m_1 + m_2}',
+        meaning: 'Bridges perfectly inelastic (e = 0) and perfectly elastic (e = 1) impacts.',
+      },
+      {
+        label: 'Ballistic Pendulum & Rocket Equation',
+        latex: 'v_b = \\frac{m+M}{m}\\sqrt{2gh}, \\qquad \\Delta v = v_{\\text{ex}}\\ln\\!\\left(\\frac{m_0}{m_f}\\right)',
+        meaning: 'Coupled impact-swing calibration and variable-mass logarithmic spacecraft propulsion.',
+      },
+    ],
+    topicIds: MOMENTUM_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'momentum-impulse-conservation',
+      'momentum-center-of-mass',
+      'momentum-collisions-1d2d',
+      'momentum-ballistic-rocket',
+    ],
+    modules: [
+      ...MOMENTUM_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-mom-lab',
+        kind: 'simulation',
+        title: 'Interactive Momentum & Collisions Lab',
+        refId: 'momentum-impulse-conservation',
+      },
+      {
+        id: 'mod-mom-practice',
+        kind: 'exercise-set',
+        title: 'Linear Momentum & Collisions Practice Set',
+        refId: 'momentum',
+      },
+    ],
   },
   {
     id: 'rotational-motion',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 9,
-    title: 'Rotational Motion',
-    summary: 'Torque via cross products, moment of inertia, and angular momentum.',
-    estimatedMinutes: 115,
-    status: 'coming-soon',
-    learningObjectives: [],
-    keyEquations: [],
-    topicIds: [],
-    simulationIds: [],
-    modules: [],
+    title: 'Rotational Kinematics',
+    summary:
+      'Master angular displacement, velocity, and acceleration; constant and calculus rotational kinematics; linear-to-angular coupling; rolling with and without slipping; and relative rotational motion.',
+    estimatedMinutes: 135,
+    status: 'available',
+    learningObjectives: [
+      'Measure angular displacement Δθ in dimensionless radians and relate arc length s = rΔθ.',
+      'Differentiate and integrate angular velocity ω = dθ/dt and angular acceleration α = dω/dt, including constant-α kinematics.',
+      'Connect linear rim speed v = ωr, tangential acceleration at = αr, and centripetal acceleration ac = ω²r across rigid disks and coupled gear trains.',
+      'Analyze rolling motion as translation plus rotation, distinguish pure rolling (vCM = ωR) from slipping transition dynamics, and compare rotating observers via ωrel = ωB − ωA.',
+    ],
+    keyEquations: [
+      {
+        label: 'Rotational Differential & Integral Laws',
+        latex: '\\omega = \\frac{d\\theta}{dt}, \\qquad \\alpha = \\frac{d\\omega}{dt}, \\qquad \\Delta\\theta = \\int_{t_0}^t \\omega\\,dt',
+        meaning: 'Instantaneous angular rate and slope-integral calculus connecting θ(t), ω(t), and α(t).',
+      },
+      {
+        label: 'Constant Angular Acceleration',
+        latex: '\\omega = \\omega_0 + \\alpha t, \\quad \\Delta\\theta = \\omega_0 t + \\tfrac{1}{2}\\alpha t^2, \\quad \\omega^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta',
+        meaning: 'Closed-form rotational kinematic relations whenever angular acceleration α is uniform.',
+      },
+      {
+        label: 'Rigid-Body Linear & Rolling Coupling',
+        latex: 'v_t = \\omega r, \\quad a_t = \\alpha r, \\quad a_c = \\omega^2 r, \\quad v_{\\text{CM}} = \\omega R\\;(\\text{no slip})',
+        meaning: 'Local rim kinematics and the pure rolling contact constraint vbottom = vCM − ωR = 0.',
+      },
+    ],
+    topicIds: ROTATIONAL_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'rotational-angular-kinematics',
+      'rotational-linear-coupling',
+      'rotational-rolling-motion',
+      'rotational-relative-motion',
+    ],
+    modules: [
+      ...ROTATIONAL_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-rot-lab',
+        kind: 'simulation',
+        title: 'Interactive Rotational Kinematics Lab',
+        refId: 'rotational-angular-kinematics',
+      },
+      {
+        id: 'mod-rot-practice',
+        kind: 'exercise-set',
+        title: 'Rotational Kinematics Practice Set',
+        refId: 'rotational-motion',
+      },
+    ],
   },
   {
     id: 'gravitation',
@@ -1710,6 +1836,238 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'When $E = U_{\\text{eff}}(r_0)$, radial kinetic energy $\\tfrac{1}{2}m\\dot{r}^2 = 0$ identically, locking the planet at constant radius $r_0$.',
     },
   },
+  {
+    id: 'momentum-impulse-conservation',
+    chapterId: 'momentum',
+    title: 'Impulse Pulse & Momentum Conservation Lab',
+    shortTitle: 'Impulse & Conservation',
+    summary:
+      'Explore triangular/rectangular/Gaussian F(t) impulse areas J = Δp and live 1D recoil or explosion momentum conservation.',
+    dimension: '1D',
+    learningObjectives: [
+      'Connect the area under F(t) directly to Δp = m(vf − vi) and compare peak vs. average impact force.',
+      'Verify that internal spring or recoil forces keep total system momentum P = p₁ + p₂ constant.',
+    ],
+    relatedTopics: [
+      'Linear momentum',
+      'Impulse',
+      'Impulse-momentum theorem',
+      'Conservation of linear momentum',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\vec{J} &= \\int_{t_i}^{t_f}\\vec{F}(t)\\,dt = \\Delta\\vec{p} \\\\ \\vec{P}_i &= \\vec{P}_f \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'If an airbag doubles the stopping duration Δt of a crash dummy for the same initial velocity, how does the impulse J and peak impact force change?',
+      options: [
+        'J doubles and peak force doubles',
+        'J stays the same and peak/average force halves',
+        'J halves and peak force halves',
+        'Both stay unchanged',
+      ],
+      correctIndex: 1,
+      explanation: 'Total $\\Delta p$ (and thus $J$) depends only on initial and final velocities; doubling $\\Delta t$ cuts $F_{\\text{avg}} = J / \\Delta t$ in half.',
+    },
+  },
+  {
+    id: 'momentum-center-of-mass',
+    chapterId: 'momentum',
+    title: 'Center of Mass & CM Reference Frame Lab',
+    shortTitle: 'Center of Mass & Frame',
+    summary:
+      'Track Xcm and Vcm alongside live Lab-frame vs. CM-frame velocities and König kinetic energy decomposition K = Kcm + Krel.',
+    dimension: '1D',
+    learningObjectives: [
+      'Observe Xcm moving steadily at Vcm = (p₁ + p₂)/(m₁ + m₂) regardless of internal velocity differences.',
+      'Contrast Lab-frame momenta with equal-and-opposite CM-frame momenta p₁* + p₂* = 0.',
+    ],
+    relatedTopics: [
+      'Center of mass',
+      'Motion of the center of mass',
+      'Center-of-mass reference frame',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} X_{\\text{CM}} &= \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} \\\\ K &= \\tfrac{1}{2}M V_{\\text{CM}}^2 + \\tfrac{1}{2}\\mu v_{\\text{rel}}^2 \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'In the center-of-mass reference frame of an isolated two-cart system, what is always true about their individual momenta p₁* and p₂*?',
+      options: [
+        'Both momenta point in the same direction',
+        'They have equal magnitudes and opposite directions (p₁* = −p₂*)',
+        'The heavier cart always has greater momentum magnitude',
+        'Kinetic energy in the CM frame is zero',
+      ],
+      correctIndex: 1,
+      explanation: 'By definition $P^* = p_1^* + p_2^* = 0$ in the CM frame, so $\\vec{p}_1^* = -\\vec{p}_2^*$ at all times.',
+    },
+  },
+  {
+    id: 'momentum-collisions-1d2d',
+    chapterId: 'momentum',
+    title: '1D Restitution & 2D Oblique Collisions Lab',
+    shortTitle: '1D & 2D Collisions',
+    summary:
+      'Sweep the coefficient of restitution e from 0 (sticking) to 1 (elastic) in 1D, or scatter pucks in 2D oblique coordinates to verify px and py conservation.',
+    dimension: '2D',
+    learningObjectives: [
+      'Classify elastic (e = 1), inelastic (0 < e < 1), and perfectly inelastic (e = 0) impacts and inspect ΔK = Kcm? No—ΔK = ½μ(1−e²)vrel².',
+      'Verify vector conservation px,i = px,f and py,i = py,f and the 90° elastic equal-mass separation angle in 2D.',
+    ],
+    relatedTopics: [
+      'Collisions and impact',
+      'Elastic collisions',
+      'Inelastic collisions',
+      'Perfectly inelastic collisions',
+      'Coefficient of restitution',
+      'One-dimensional collisions',
+      'Two-dimensional collisions',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} e &= \\frac{|v_{2f} - v_{1f}|}{|v_{1i} - v_{2i}|} \\\\ \\vec{p}_{1i} + \\vec{p}_{2i} &= \\vec{p}_{1f} + \\vec{p}_{2f} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'Two identical billiard balls (m₁ = m₂) collide elastically in 2D with target initially at rest and nonzero scattering angle. What angle separates their post-collision velocities?',
+      options: ['45°', '60°', '90°', '180°'],
+      correctIndex: 2,
+      explanation: 'With $m_1 = m_2$, momentum conservation $\\vec{v}_{1i} = \\vec{v}_{1f} + \\vec{v}_{2f}$ and kinetic energy conservation $v_{1i}^2 = v_{1f}^2 + v_{2f}^2$ force $\\vec{v}_{1f}\\cdot\\vec{v}_{2f} = 0$, i.e. $90^\\circ$.',
+    },
+  },
+  {
+    id: 'momentum-ballistic-rocket',
+    chapterId: 'momentum',
+    title: 'Ballistic Pendulum & Tsiolkovsky Rocket Lab',
+    shortTitle: 'Pendulum & Rocket',
+    summary:
+      'Switch between two-stage ballistic pendulum capture + swing height h and continuous propellant ejection obeying Δv = vex ln(m₀/mf).',
+    dimension: '2D',
+    learningObjectives: [
+      'Separate non-energy-conserving inelastic projectile capture from energy-conserving pendulum swing.',
+      'Track fuel depletion m(t), rising rocket acceleration a(t) = Fthrust/m(t), and logarithmic Δv curve.',
+    ],
+    relatedTopics: [
+      'Ballistic pendulum',
+      'Variable-mass systems',
+      'Rocket propulsion and the rocket equation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_b &= \\frac{m+M}{m}\\sqrt{2gh} \\\\ \\Delta v &= v_{\\text{ex}}\\ln\\!\\left(\\frac{m_0}{m_f}\\right) \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'In a ballistic pendulum, why is mechanical energy NOT conserved during the initial bullet-block impact, even though it IS conserved during the upward swing?',
+      options: [
+        'Gravity does negative work during the instant of impact',
+        'Internal wood deformation converts most kinetic energy into heat during the inelastic embedment',
+        'Tension performs net positive work during the swing',
+        'Momentum increases during the swing',
+      ],
+      correctIndex: 1,
+      explanation: 'During impact, friction and wood deformation dissipate a fraction $M/(m+M)$ of initial kinetic energy into thermal energy; afterward only conservative gravity acts.',
+    },
+  },
+  {
+    id: 'rotational-angular-kinematics',
+    chapterId: 'rotational-motion',
+    title: 'Angular Kinematics & Constant-α Flywheel Lab',
+    shortTitle: 'Angular Kinematics',
+    summary:
+      'Explore signed angular displacement Δθ in radians, ω(t), and constant or time-varying angular acceleration α(t) on a sweeping flywheel.',
+    dimension: '2D',
+    learningObjectives: [
+      'Track signed angular sweep Δθ and revolutions alongside live ω(t) and α(t) time plots.',
+      'Compare constant angular acceleration reversals against linearly ramping α(t) = α₀ + jθ t.',
+    ],
+    relatedTopics: [
+      'Angular displacement',
+      'Angular velocity',
+      'Angular acceleration',
+      'Rotational equations of motion',
+      'Constant angular acceleration',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\omega(t) &= \\omega_0 + \\alpha t \\\\ \\Delta\\theta(t) &= \\omega_0 t + \\tfrac{1}{2}\\alpha t^2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'A flywheel begins with ω₀ = +6 rad/s and decelerates uniformly at α = −2 rad/s². How long until it instantaneously stops (ω = 0)?',
+      options: ['1.5 s', '2.0 s', '3.0 s', '6.0 s'],
+      correctIndex: 2,
+      explanation: 'Setting $\\omega = \\omega_0 + \\alpha t = 0$ gives $t = -\\omega_0/\\alpha = -6/(-2) = 3.0\\text{ s}$.',
+    },
+  },
+  {
+    id: 'rotational-linear-coupling',
+    chapterId: 'rotational-motion',
+    title: 'Linear–Angular Coupling & Gear Train Lab',
+    shortTitle: 'Coupling & Gears',
+    summary:
+      'Inspect rim tangential vs. centripetal acceleration on a rotating disk, or couple meshing gears and belt drives at shared pitch speed.',
+    dimension: '2D',
+    learningObjectives: [
+      'Decompose total point acceleration a = √(at² + ac²) into tangential and inward radial components at varying radii.',
+      'Contrast opposite-spin meshing gears with same-spin belt drives sharing tangential speed v = ω₁r₁ = ω₂r₂.',
+    ],
+    relatedTopics: [
+      'Linear and angular quantities',
+      'Rotational motion about fixed axes',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_t &= \\omega r, \\quad a_t = \\alpha r \\\\ a_c &= \\omega^2 r, \\quad \\omega_1 r_1 = |\\omega_2| r_2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'Two meshing gears of radii r₁ = 0.25 m and r₂ = 0.50 m spin without tooth slip. If gear 1 turns at +4.0 rad/s CCW, what is ω₂?',
+      options: ['+2.0 rad/s CCW', '−2.0 rad/s CW', '+8.0 rad/s CCW', '−8.0 rad/s CW'],
+      correctIndex: 1,
+      explanation: 'External meshing reverses spin direction and halves angular speed: $\\omega_2 = -(r_1/r_2)\\omega_1 = -(0.25/0.50)(4.0) = -2.0\\text{ rad/s}$.',
+    },
+  },
+  {
+    id: 'rotational-rolling-motion',
+    chapterId: 'rotational-motion',
+    title: 'Rolling Motion, Cycloid & Slipping Lab',
+    shortTitle: 'Rolling & Slipping',
+    summary:
+      'Compare pure rolling (vCM = ωR) rim cycloids and velocity vectors against forward-skid or burnout slipping evolution toward pure rolling.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify vtop = 2vCM, vaxle = vCM, and vbottom = 0 during pure rolling without slipping.',
+      'Observe how kinetic friction drives vCM(t) and ω(t)R together until slip stops at transition time t*.',
+    ],
+    relatedTopics: [
+      'Rolling motion',
+      'Rolling without slipping',
+      'Rolling with slipping',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_{\\text{top}} &= v_{\\text{CM}} + \\omega R \\\\ v_{\\text{bot}} &= v_{\\text{CM}} - \\omega R \\\\ v_{\\text{CM}}(t) &= \\omega(t)R \\;\\;(t \\ge t^*) \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a wheel rolling forward without slipping at center speed vCM = 6 m/s, what is the instantaneous ground-frame speed of its topmost point?',
+      options: ['0 m/s', '6 m/s', '8.5 m/s', '12 m/s'],
+      correctIndex: 3,
+      explanation: 'At the top, translational velocity $+v_{\\text{CM}}$ and rotational rim velocity $+\\omega R = +v_{\\text{CM}}$ add to $2v_{\\text{CM}} = 12\\text{ m/s}$.',
+    },
+  },
+  {
+    id: 'rotational-relative-motion',
+    chapterId: 'rotational-motion',
+    title: 'Relative Rotational Motion & Rotating Frame Lab',
+    shortTitle: 'Relative Rotation',
+    summary:
+      'Contrast ground-frame rotation rates ωA, ωB with relative angular speed ωrel = ωB − ωA and trace apparent Coriolis spirals on a turntable.',
+    dimension: '2D',
+    learningObjectives: [
+      'Compute relative angular velocity ωB/A = ωB − ωA between co-axial rotating arms and rendezvous intervals.',
+      'Compare a straight radial path in the ground frame against its curved spiral track inside a rotating turntable frame.',
+    ],
+    relatedTopics: [
+      'Relative rotational motion',
+      'Angular velocity',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\omega_{B/A} &= \\omega_B - \\omega_A \\\\ \\Delta\\theta_{\\text{rel}}(t) &= (\\omega_B - \\omega_A)t \\end{aligned}',
+    quickCheck: {
+      prompt: 'Arm A rotates at +2 rad/s CCW and arm B at −3 rad/s CW. What is the angular velocity of B relative to A?',
+      options: ['−1 rad/s', '+1 rad/s', '−5 rad/s', '+5 rad/s'],
+      correctIndex: 2,
+      explanation: '$\\omega_{B/A} = \\omega_B - \\omega_A = (-3) - (+2) = -5\\text{ rad/s}$.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -1720,6 +2078,8 @@ export const TOPICS: TopicItem[] = [
   ...NEWTONS_LAWS_TOPICS,
   ...COMMON_FORCES_TOPICS,
   ...WORK_ENERGY_TOPICS,
+  ...MOMENTUM_TOPICS,
+  ...ROTATIONAL_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -1729,6 +2089,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...NEWTONS_LAWS_EXERCISES,
   ...COMMON_FORCES_EXERCISES,
   ...WORK_ENERGY_EXERCISES,
+  ...MOMENTUM_EXERCISES,
+  ...ROTATIONAL_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

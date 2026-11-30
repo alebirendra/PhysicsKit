@@ -9,6 +9,16 @@ import {
   WorkEnergyPracticeSvgContent,
   WorkEnergyTopicSvgContent,
 } from './WorkEnergyDiagrams';
+import {
+  MOMENTUM_DIAGRAM_KINDS,
+  MomentumPracticeSvgContent,
+  MomentumTopicSvgContent,
+} from './MomentumDiagrams';
+import {
+  ROTATIONAL_DIAGRAM_KINDS,
+  RotationalPracticeSvgContent,
+  RotationalTopicSvgContent,
+} from './RotationalDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1171,6 +1181,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isNewton = NEWTON_DIAGRAM_KINDS.has(spec.kind);
   const isCommonForces = COMMON_FORCES_DIAGRAM_KINDS.has(spec.kind);
   const isWorkEnergy = WORK_ENERGY_DIAGRAM_KINDS.has(spec.kind);
+  const isMomentum = MOMENTUM_DIAGRAM_KINDS.has(spec.kind);
+  const isRotational = ROTATIONAL_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1199,6 +1211,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <CommonForcesTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isWorkEnergy ? (
           <WorkEnergyTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isMomentum ? (
+          <MomentumTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isRotational ? (
+          <RotationalTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1553,6 +1569,16 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'energy-pe-well' ||
             diagram.kind === 'energy-ramp-spring') && (
             <WorkEnergyPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'mom-impulse-pulse' ||
+            diagram.kind === 'mom-2d-scatter' ||
+            diagram.kind === 'mom-ballistic-swing') && (
+            <MomentumPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'rot-wheel-kinematics' ||
+            diagram.kind === 'rot-gear-coupling' ||
+            diagram.kind === 'rot-rolling-vectors') && (
+            <RotationalPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

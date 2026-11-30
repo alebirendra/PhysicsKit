@@ -42,7 +42,15 @@ export type SimulationId =
   | 'energy-work-theorem'
   | 'energy-potential-wells'
   | 'energy-conservation-dissipation'
-  | 'energy-power-effective';
+  | 'energy-power-effective'
+  | 'momentum-impulse-conservation'
+  | 'momentum-center-of-mass'
+  | 'momentum-collisions-1d2d'
+  | 'momentum-ballistic-rocket'
+  | 'rotational-angular-kinematics'
+  | 'rotational-linear-coupling'
+  | 'rotational-rolling-motion'
+  | 'rotational-relative-motion';
 
 export interface Vector2D {
   x: number;
@@ -216,7 +224,35 @@ export interface TopicDiagramSpec {
     | 'energy-dissipative-forces'
     | 'energy-power-efficiency'
     | 'energy-methods-mechanics'
-    | 'energy-effective-potential';
+    | 'energy-effective-potential'
+    | 'mom-linear-momentum'
+    | 'mom-impulse'
+    | 'mom-impulse-theorem'
+    | 'mom-conservation'
+    | 'mom-center-of-mass'
+    | 'mom-cm-motion'
+    | 'mom-cm-frame'
+    | 'mom-collisions-impact'
+    | 'mom-elastic-collision'
+    | 'mom-inelastic-collision'
+    | 'mom-perfectly-inelastic'
+    | 'mom-restitution'
+    | 'mom-1d-collisions'
+    | 'mom-2d-collisions'
+    | 'mom-ballistic-pendulum'
+    | 'mom-variable-mass'
+    | 'mom-rocket-equation'
+    | 'rot-angular-displacement'
+    | 'rot-angular-velocity'
+    | 'rot-angular-acceleration'
+    | 'rot-equations-of-motion'
+    | 'rot-constant-alpha'
+    | 'rot-linear-angular'
+    | 'rot-fixed-axis'
+    | 'rot-rolling-motion'
+    | 'rot-rolling-no-slip'
+    | 'rot-rolling-with-slip'
+    | 'rot-relative-rotation';
   caption: string;
 }
 
@@ -309,7 +345,13 @@ export interface PracticeQuestion {
           | 'forces-curved-track'
           | 'energy-force-distance'
           | 'energy-pe-well'
-          | 'energy-ramp-spring';
+          | 'energy-ramp-spring'
+          | 'mom-impulse-pulse'
+          | 'mom-2d-scatter'
+          | 'mom-ballistic-swing'
+          | 'rot-wheel-kinematics'
+          | 'rot-gear-coupling'
+          | 'rot-rolling-vectors';
         title: string;
       };
   options?: string[];

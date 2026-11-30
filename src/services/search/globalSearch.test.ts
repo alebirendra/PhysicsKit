@@ -178,3 +178,81 @@ test('searching "work-energy theorem", "potential-energy diagrams", "effective p
     'should match Section 7.12 Equilibrium and stability topic',
   );
 });
+
+test('searching "impulse-momentum theorem", "ballistic pendulum", "rocket equation", and "8.12" finds Chapter 8 topics and simulations', () => {
+  const impulseResults = searchPhysicsContent('impulse-momentum theorem');
+  assert.ok(
+    impulseResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'impulse-momentum-theorem'),
+    'should find Section 8.3 Impulse-momentum theorem topic',
+  );
+  assert.ok(
+    impulseResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'momentum-impulse-conservation'),
+    'should find momentum-impulse-conservation simulation',
+  );
+
+  const ballisticResults = searchPhysicsContent('ballistic pendulum');
+  assert.ok(
+    ballisticResults.some((r) => r.params?.topicId === 'ballistic-pendulum'),
+    'should find Section 8.15 Ballistic pendulum topic',
+  );
+  assert.ok(
+    ballisticResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'momentum-ballistic-rocket'),
+    'should find momentum-ballistic-rocket simulation',
+  );
+
+  const rocketResults = searchPhysicsContent('rocket equation');
+  assert.ok(
+    rocketResults.some((r) => r.params?.topicId === 'rocket-propulsion-equation'),
+    'should find Section 8.17 Rocket equation topic',
+  );
+
+  const secResults = searchPhysicsContent('8.12');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'coefficient-of-restitution'),
+    'should match Section 8.12 Coefficient of restitution topic',
+  );
+});
+
+test('searching "angular displacement", "rolling without slipping", "rolling with slipping", and "9.11" finds Chapter 9 topics and simulations', () => {
+  const dispResults = searchPhysicsContent('angular displacement');
+  assert.ok(
+    dispResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'angular-displacement'),
+    'should find Section 9.1 Angular displacement topic',
+  );
+  assert.ok(
+    dispResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'rotational-angular-kinematics'),
+    'should find rotational-angular-kinematics simulation',
+  );
+
+  const noSlipResults = searchPhysicsContent('rolling without slipping');
+  assert.ok(
+    noSlipResults.some((r) => r.params?.topicId === 'rolling-without-slipping'),
+    'should find Section 9.9 Rolling without slipping topic',
+  );
+  assert.ok(
+    noSlipResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'rotational-rolling-motion'),
+    'should find rotational-rolling-motion simulation',
+  );
+
+  const slipResults = searchPhysicsContent('rolling with slipping');
+  assert.ok(
+    slipResults.some((r) => r.params?.topicId === 'rolling-with-slipping'),
+    'should find Section 9.10 Rolling with slipping topic',
+  );
+
+  const relResults = searchPhysicsContent('relative rotational motion');
+  assert.ok(
+    relResults.some((r) => r.params?.topicId === 'relative-rotational-motion'),
+    'should find Section 9.11 Relative rotational motion topic',
+  );
+  assert.ok(
+    relResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'rotational-relative-motion'),
+    'should find rotational-relative-motion simulation',
+  );
+
+  const secResults = searchPhysicsContent('9.11');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'relative-rotational-motion'),
+    'should match Section 9.11 Relative rotational motion topic',
+  );
+});
