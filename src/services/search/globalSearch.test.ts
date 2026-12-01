@@ -373,4 +373,98 @@ test('searching "konig", "kater", "dzhanibekov", "euler\'s equations", and "12.1
   );
 });
 
+test('searching "couple", "centroid", "ladders and beams", "trusses", and "13.12" finds Chapter 13 Statics topics and simulations', () => {
+  const coupleResults = searchPhysicsContent('moments and couples');
+  assert.ok(
+    coupleResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'moments-and-couples'),
+    'should find Section 13.6 Moments and couples topic',
+  );
+  assert.ok(
+    coupleResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'statics-concurrent-couples'),
+    'should find statics-concurrent-couples simulation',
+  );
+
+  const centroidResults = searchPhysicsContent('centroid');
+  assert.ok(
+    centroidResults.some((r) => r.params?.topicId === 'center-of-mass-and-centroid'),
+    'should find Section 13.8 Center of mass and centroid topic',
+  );
+  assert.ok(
+    centroidResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'statics-centroid-gravity'),
+    'should find statics-centroid-gravity simulation',
+  );
+
+  const ladderResults = searchPhysicsContent('ladders and beams');
+  assert.ok(
+    ladderResults.some((r) => r.params?.topicId === 'ladders-and-beams'),
+    'should find Section 13.10 Ladders and beams topic',
+  );
+  assert.ok(
+    ladderResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'statics-ladder-beam'),
+    'should find statics-ladder-beam simulation',
+  );
+
+  const trussResults = searchPhysicsContent('trusses and frames');
+  assert.ok(
+    trussResults.some((r) => r.params?.topicId === 'trusses-and-frames'),
+    'should find Section 13.11 Trusses and frames topic',
+  );
+  assert.ok(
+    trussResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'statics-truss-stability'),
+    'should find statics-truss-stability simulation',
+  );
+
+  const secResults = searchPhysicsContent('13.12');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'mechanical-stability'),
+    'should match Section 13.12 Mechanical stability topic',
+  );
+});
+
+test('searching "young\'s modulus", "poisson\'s ratio", "torsion of cylinders", "buckling", and "14.16" finds Chapter 14 Elasticity topics and simulations', () => {
+  const youngResults = searchPhysicsContent("young's modulus");
+  assert.ok(
+    youngResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'youngs-modulus'),
+    'should find Section 14.8 Youngs modulus topic',
+  );
+  assert.ok(
+    youngResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'elasticity-stress-poisson'),
+    'should find elasticity-stress-poisson simulation',
+  );
+
+  const poissonResults = searchPhysicsContent("poisson's ratio");
+  assert.ok(
+    poissonResults.some((r) => r.params?.topicId === 'poissons-ratio'),
+    'should find Section 14.11 Poissons ratio topic',
+  );
+  assert.ok(
+    poissonResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'elasticity-moduli-bulk'),
+    'should find elasticity-moduli-bulk simulation',
+  );
+
+  const torsionResults = searchPhysicsContent('torsion of cylinders');
+  assert.ok(
+    torsionResults.some((r) => r.params?.topicId === 'torsion-of-cylinders'),
+    'should find Section 14.15 Torsion of cylinders topic',
+  );
+  assert.ok(
+    torsionResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'elasticity-beam-torsion'),
+    'should find elasticity-beam-torsion simulation',
+  );
+
+  const buckleResults = searchPhysicsContent('buckling');
+  assert.ok(
+    buckleResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'elasticity-buckling'),
+    'should find elasticity-buckling simulation',
+  );
+
+  const secResults = searchPhysicsContent('14.16');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'elastic-stability-buckling'),
+    'should match Section 14.16 Elastic stability and buckling topic',
+  );
+});
+
+
+
 

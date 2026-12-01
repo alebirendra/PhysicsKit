@@ -13,6 +13,8 @@ import { RotationalLab } from '../../simulations/rotational/RotationalLab';
 import { TorqueAngularLab } from '../../simulations/torqueAngular/TorqueAngularLab';
 import { MomentOfInertiaLab } from '../../simulations/momentOfInertia/MomentOfInertiaLab';
 import { RigidBodyLab } from '../../simulations/rigidBody/RigidBodyLab';
+import { StaticsLab } from '../../simulations/statics/StaticsLab';
+import { ElasticityLab } from '../../simulations/elasticity/ElasticityLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -26,7 +28,11 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'rigid-body-dynamics'
+    simConfig?.chapterId === 'elasticity'
+      ? 'elasticity'
+      : simConfig?.chapterId === 'statics'
+      ? 'statics'
+      : simConfig?.chapterId === 'rigid-body-dynamics'
       ? 'rigid-body-dynamics'
       : simConfig?.chapterId === 'moment-of-inertia'
         ? 'moment-of-inertia'
@@ -51,7 +57,11 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'rigid-body-dynamics'
+    activeChapterId === 'elasticity'
+      ? 'Interactive Elasticity & Deformation Lab'
+      : activeChapterId === 'statics'
+      ? 'Interactive Statics Lab'
+      : activeChapterId === 'rigid-body-dynamics'
       ? 'Interactive Rigid-Body Dynamics Lab'
       : activeChapterId === 'moment-of-inertia'
         ? 'Interactive Moment of Inertia Lab'
@@ -204,6 +214,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 12 · Rigid-Body
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('statics-concurrent-couples')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'statics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 13 · Statics
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('elasticity-stress-poisson')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'elasticity' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 14 · Elasticity
+            </button>
           </div>
 
           <button
@@ -231,7 +259,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'rigid-body-dynamics' ? (
+      {activeChapterId === 'elasticity' ? (
+        <ElasticityLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'statics' ? (
+        <StaticsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'rigid-body-dynamics' ? (
         <RigidBodyLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

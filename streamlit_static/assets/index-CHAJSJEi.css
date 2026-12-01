@@ -89,6 +89,7 @@
     --color-emerald-800: oklch(43.2% .095 166.913);
     --color-emerald-900: oklch(37.8% .077 168.94);
     --color-emerald-950: oklch(26.2% .051 172.552);
+    --color-teal-700: oklch(51.1% .096 186.391);
     --color-blue-50: oklch(97% .014 254.604);
     --color-blue-100: oklch(93.2% .032 255.585);
     --color-blue-200: oklch(88.2% .059 254.128);
@@ -1780,6 +1781,10 @@
     color: var(--color-slate-900);
   }
 
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+
   .text-violet-900 {
     color: var(--color-violet-900);
   }
@@ -2062,6 +2067,10 @@
 
     .sm\:hidden {
       display: none;
+    }
+
+    .sm\:h-\[430px\] {
+      height: 430px;
     }
 
     .sm\:h-\[460px\] {

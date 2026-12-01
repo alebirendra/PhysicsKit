@@ -62,7 +62,15 @@ export type SimulationId =
   | 'rb-translation-rolling'
   | 'rb-pendulums'
   | 'rb-gyroscope-top'
-  | 'rb-euler-dzhanibekov';
+  | 'rb-euler-dzhanibekov'
+  | 'statics-concurrent-couples'
+  | 'statics-centroid-gravity'
+  | 'statics-ladder-beam'
+  | 'statics-truss-stability'
+  | 'elasticity-stress-poisson'
+  | 'elasticity-moduli-bulk'
+  | 'elasticity-beam-torsion'
+  | 'elasticity-buckling';
 
 export interface Vector2D {
   x: number;
@@ -303,7 +311,35 @@ export interface TopicDiagramSpec {
     | 'rb-euler-equations'
     | 'rb-torque-free'
     | 'rb-symmetric-asymmetric'
-    | 'rb-intermediate-axis';
+    | 'rb-intermediate-axis'
+    | 'statics-conditions'
+    | 'statics-translational'
+    | 'statics-rotational'
+    | 'statics-concurrent'
+    | 'statics-nonconcurrent'
+    | 'statics-moments-couples'
+    | 'statics-center-gravity'
+    | 'statics-centroid'
+    | 'statics-limiting-friction'
+    | 'statics-ladder-beam'
+    | 'statics-truss-frame'
+    | 'statics-stability'
+    | 'elast-elastic-plastic'
+    | 'elast-stress-strain'
+    | 'elast-normal-stress'
+    | 'elast-shear-stress'
+    | 'elast-longitudinal-strain'
+    | 'elast-lateral-strain'
+    | 'elast-hookes-law'
+    | 'elast-youngs-modulus'
+    | 'elast-bulk-modulus'
+    | 'elast-shear-modulus'
+    | 'elast-poissons-ratio'
+    | 'elast-constants-relations'
+    | 'elast-potential-energy'
+    | 'elast-bending-beams'
+    | 'elast-torsion-cylinders'
+    | 'elast-stability-buckling';
   caption: string;
 }
 
@@ -411,7 +447,13 @@ export interface PracticeQuestion {
           | 'moi-product-weights'
           | 'rb-rolling-incline'
           | 'rb-physical-pendulum-q'
-          | 'rb-gyroscope-precession';
+          | 'rb-gyroscope-precession'
+          | 'statics-concurrent-rope'
+          | 'statics-ladder-wall'
+          | 'statics-beam-loads'
+          | 'elasticity-tensile-poisson'
+          | 'elasticity-beam-bending'
+          | 'elasticity-column-buckling';
         title: string;
       };
   options?: string[];

@@ -31,6 +31,10 @@ import { MOMENT_INERTIA_TOPICS } from './subjects/classicalMechanics/momentOfIne
 import { MOMENT_INERTIA_EXERCISES } from './subjects/classicalMechanics/momentOfInertia/exercises';
 import { RIGID_BODY_TOPICS } from './subjects/classicalMechanics/rigidBodyDynamics/topics';
 import { RIGID_BODY_EXERCISES } from './subjects/classicalMechanics/rigidBodyDynamics/exercises';
+import { STATICS_TOPICS } from './subjects/classicalMechanics/statics/topics';
+import { STATICS_EXERCISES } from './subjects/classicalMechanics/statics/exercises';
+import { ELASTICITY_TOPICS } from './subjects/classicalMechanics/elasticity/topics';
+import { ELASTICITY_EXERCISES } from './subjects/classicalMechanics/elasticity/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -53,6 +57,8 @@ export const SUBJECTS: SubjectItem[] = [
       'torque-angular-momentum',
       'moment-of-inertia',
       'rigid-body-dynamics',
+      'statics',
+      'elasticity',
       'gravitation',
       'oscillations',
     ],
@@ -70,6 +76,8 @@ export const SUBJECTS: SubjectItem[] = [
       'torque-angular-lab-suite',
       'moment-of-inertia-lab-suite',
       'rigid-body-lab-suite',
+      'statics-lab-suite',
+      'elasticity-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -129,7 +137,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity'],
     status: 'available',
   },
   {
@@ -265,6 +273,28 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'statics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Statics of Particles & Rigid Bodies Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs covering concurrent force polygons and pure couples, composite cutout centroids and gravity gradients, leaning ladder friction and beam shear/moment diagrams, plus Method of Joints trusses and mechanical stability.',
+    chapterIds: ['statics'],
+    status: 'available',
+  },
+  {
+    id: 'elasticity-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Elasticity, Moduli, Bending, Torsion & Buckling Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring axial stress and Poisson necking, elastic-plastic unloading curves, shear and bulk moduli relations, Euler-Bernoulli beam bending, cylindrical shaft torsion, and Euler column buckling.',
+    chapterIds: ['elasticity'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -272,7 +302,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity'],
     status: 'available',
   },
 ];
@@ -1125,10 +1155,142 @@ export const CHAPTERS: ChapterItem[] = [
     ],
   },
   {
-    id: 'gravitation',
+    id: 'statics',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 13,
+    title: 'Statics of Particles and Rigid Bodies',
+    summary:
+      'Master translational and rotational equilibrium, concurrent Lami triangles, nonconcurrent force-couple reductions, moments and pure couples, center of gravity vs. centroid, limiting static friction, ladders and loaded beams, Method-of-Joints trusses and frames, and mechanical stability.',
+    estimatedMinutes: 165,
+    status: 'available',
+    learningObjectives: [
+      'Apply the dual static equilibrium equations $\\sum \\vec{F} = \\vec{0}$ and $\\sum \\vec{\\tau}_O = \\vec{0}$ (plus pivot invariance) across concurrent and nonconcurrent systems.',
+      'Calculate pure force couples $C = F d_\\perp$ and reduce arbitrary coplanar loads to an equivalent force-couple pair at any reference point.',
+      'Locate composite area centroids via negative-cutout superposition and distinguish Center of Gravity from Center of Mass in non-uniform gravity.',
+      'Solve limiting static friction cones, leaning ladders, simply supported beam reactions with shear/moment profiles, Method-of-Joints trusses, and block tipping vs. sliding stability.',
+    ],
+    keyEquations: [
+      {
+        label: 'Planar Equilibrium & Pure Couples',
+        latex: '\\sum \\vec{F} = \\vec{0}, \\quad \\sum \\vec{\\tau}_O = \\vec{0}, \\quad |\\vec{C}| = F d_{\\perp}',
+        meaning: 'Locks translation and rotation simultaneously; pure couples produce identical torque about every pivot.',
+      },
+      {
+        label: 'Centroid & Center of Gravity',
+        latex: '\\bar{x} = \\frac{\\sum s_k A_k x_k}{\\sum s_k A_k}, \\qquad \\vec{R}_{\\text{CG}} = \\frac{\\int \\vec{r}\\,g(\\vec{r})\\,dm}{\\int g(\\vec{r})\\,dm}',
+        meaning: 'Signed-area cutout superposition and weight-averaged spatial position.',
+      },
+      {
+        label: 'Limiting Friction & Leaning Ladder',
+        latex: 'f_s \\le \\mu_s N, \\qquad \\tan\\theta_{\\min} = \\frac{\\tfrac{1}{2}m_L + s\\,m_c}{\\mu_s(m_L + m_c)}',
+        meaning: 'Friction cone boundary and critical inclination angle before a ladder slips.',
+      },
+      {
+        label: 'Trusses & Mechanical Stability',
+        latex: 'm + r = 2j, \\qquad \\tan\\theta_{\\text{tip}} = \\frac{w}{h}, \\qquad \\frac{d^2U}{dq^2} > 0',
+        meaning: 'Static determinacy for pin-jointed trusses and plumb-line / potential-energy stability criteria.',
+      },
+    ],
+    topicIds: STATICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'statics-concurrent-couples',
+      'statics-centroid-gravity',
+      'statics-ladder-beam',
+      'statics-truss-stability',
+    ],
+    modules: [
+      ...STATICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-statics-lab',
+        kind: 'simulation',
+        title: 'Interactive Statics Lab',
+        refId: 'statics-concurrent-couples',
+      },
+      {
+        id: 'mod-statics-practice',
+        kind: 'exercise-set',
+        title: 'Statics Practice Set',
+        refId: 'statics',
+      },
+    ],
+  },
+  {
+    id: 'elasticity',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 14,
+    title: 'Elasticity and Deformation',
+    summary:
+      'Master elastic and plastic deformation, normal and shear stress, longitudinal and lateral strain, Hooke’s law, Young’s, bulk, and shear moduli, Poisson’s ratio, isotropic elastic constant identities, elastic strain energy, beam bending, cylinder torsion, and Euler column buckling.',
+    estimatedMinutes: 175,
+    status: 'available',
+    learningObjectives: [
+      'Distinguish reversible Hookean elasticity below the yield point from permanent plastic set and unloading recovery along slope $E$.',
+      'Compute normal stress ($\\sigma = F_\\perp/A$), shear stress ($\\tau = F_\\parallel/A$), longitudinal strain ($\\varepsilon_\\parallel = \\Delta L/L_0$), lateral strain ($\\varepsilon_\\perp = -\\nu\\varepsilon_\\parallel$), and stored strain energy density ($u = \\frac{1}{2}\\sigma\\varepsilon$).',
+      'Relate Young’s modulus $E$, bulk modulus $K$, shear modulus $G$, and Poisson’s ratio $\\nu$ via $E = 2G(1+\\nu) = 3K(1-2\\nu)$ and $9/E = 3/G + 1/K$.',
+      'Solve Euler-Bernoulli beam bending ($\\sigma = -My/I$, $\\delta_{\\max}$), circular shaft torsion ($\\phi = TL/(GJ)$, $\\tau = Tr/J$), and Euler column buckling ($P_{\\text{cr}} = \\pi^2 E I / (KL)^2$).',
+    ],
+    keyEquations: [
+      {
+        label: "Hooke's Law & Poisson's Ratio",
+        latex: '\\sigma = E\\varepsilon_{\\parallel}, \\quad \\tau = G\\gamma, \\quad \\Delta P = -K\\frac{\\Delta V}{V_0}, \\quad \\nu = -\\frac{\\varepsilon_{\\perp}}{\\varepsilon_{\\parallel}}',
+        meaning: 'Linear constitutive laws connecting stress, strain, and transverse contraction.',
+      },
+      {
+        label: 'Isotropic Moduli Identities & Energy',
+        latex: '\\frac{9}{E} = \\frac{3}{G} + \\frac{1}{K}, \\qquad u = \\frac{1}{2}\\sigma\\varepsilon = \\frac{\\sigma^2}{2E}',
+        meaning: 'Only two elastic constants are independent; stored energy equals area under σ–ε.',
+      },
+      {
+        label: 'Beam Bending & Shaft Torsion',
+        latex: '\\sigma(y) = -\\frac{My}{I}, \\quad \\delta_{\\text{simply}} = \\frac{PL^3}{48EI}, \\quad \\phi = \\frac{TL}{GJ}, \\quad \\tau_{\\max} = \\frac{TR}{J}',
+        meaning: 'Governs flexural fiber stress, deflection, and circular torsional twist.',
+      },
+      {
+        label: 'Euler Column Buckling',
+        latex: 'P_{\\text{cr}} = \\frac{\\pi^2 E I_{\\min}}{(K L)^2}',
+        meaning: 'Predicts critical axial load for sudden lateral elastic instability.',
+      },
+    ],
+    topicIds: ELASTICITY_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'elasticity-stress-poisson',
+      'elasticity-moduli-bulk',
+      'elasticity-beam-torsion',
+      'elasticity-buckling',
+    ],
+    modules: [
+      ...ELASTICITY_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-elasticity-lab',
+        kind: 'simulation',
+        title: 'Interactive Elasticity & Deformation Lab',
+        refId: 'elasticity-stress-poisson',
+      },
+      {
+        id: 'mod-elasticity-practice',
+        kind: 'exercise-set',
+        title: 'Elasticity and Deformation Practice Set',
+        refId: 'elasticity',
+      },
+    ],
+  },
+  {
+    id: 'gravitation',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 15,
     title: 'Gravitation',
     summary: 'Universal gravitation, orbital mechanics, and Kepler’s laws.',
     estimatedMinutes: 90,
@@ -1143,7 +1305,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'oscillations',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 14,
+    number: 16,
     title: 'Oscillations',
     summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
     estimatedMinutes: 95,
@@ -2667,6 +2829,256 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Only the intermediate principal axis ($I_1 < I_2 < I_3$) yields a real positive exponential growth rate $\\sigma$ in linearized Euler equations.',
     },
   },
+  {
+    id: 'statics-concurrent-couples',
+    chapterId: 'statics',
+    title: 'Concurrent Forces, Moments & Pure Couples Lab',
+    shortTitle: 'Concurrent & Couples',
+    summary:
+      'Adjust suspension cable angles α, β to close Lami’s force polygon, or test pivot invariance of a pure force couple (+F, −F) by shifting reference point P.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that concurrent cable tensions close a head-to-tail polygon and satisfy Fx = 0, Fy = 0.',
+      'Observe that shifting pivot P leaves a pure couple’s torque τ = F d_⊥ strictly unchanged.',
+    ],
+    relatedTopics: [
+      'Conditions of equilibrium',
+      'Translational equilibrium',
+      'Rotational equilibrium',
+      'Equilibrium of concurrent forces',
+      'Equilibrium of nonconcurrent forces',
+      'Moments and couples',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\sum \\vec{F} &= \\vec{0}, \\quad \\sum \\vec{\\tau}_O = \\vec{0} \\\\ |\\vec{C}| &= F\\,d_{\\perp} \\end{aligned}',
+    quickCheck: {
+      prompt: 'When you shift your torque reference pivot P across the plane for a pure force couple (+F, −F), what happens to the total torque τ_P?',
+      options: [
+        'It grows linearly with distance from the bar',
+        'It drops to zero at the origin',
+        'It stays strictly constant regardless of where P is placed',
+        'It reverses direction when x_P becomes negative',
+      ],
+      correctIndex: 2,
+      explanation: 'A pure couple produces zero net force, so the pivot-shift cross product $\\vec{r}_P \\times \\sum \\vec{F}$ vanishes identically.',
+    },
+  },
+  {
+    id: 'statics-centroid-gravity',
+    chapterId: 'statics',
+    title: 'Composite Cutout Centroid & Gravity Gradient CG Lab',
+    shortTitle: 'Centroid & CG',
+    summary:
+      'Move and resize a circular hole inside a rectangular plate to track negative-area centroid shifts, or introduce an altitude gravity gradient g(y) separating CG below CM.',
+    dimension: '2D',
+    learningObjectives: [
+      'Apply negative-area superposition (−A_hole) to shift the composite centroid away from cutouts.',
+      'Distinguish Center of Mass from Center of Gravity whenever g(y) varies across a tall structure.',
+    ],
+    relatedTopics: [
+      'Center of gravity',
+      'Center of mass and centroid',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\bar{x} &= \\frac{\\sum s_k A_k x_k}{\\sum s_k A_k} \\\\ y_{\\text{CG}} &= \\frac{\\int y\\,g(y)\\,dm}{\\int g(y)\\,dm} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does a tall uniform tower in a decreasing vertical gravity field g(y) = g₀(1 − αy) have y_CG < y_CM?',
+      options: [
+        'Upper floors have lower mass density',
+        'Lower slices experience stronger gravity and carry larger local weight per unit mass',
+        'Air pressure pushes downward on the roof',
+        'The base has a wider centroid than the roof',
+      ],
+      correctIndex: 1,
+      explanation: 'Because $g(y)$ is larger near the bottom, lower mass elements carry heavier gravitational weights $dm\\,g(y)$, pulling CG down.',
+    },
+  },
+  {
+    id: 'statics-ladder-beam',
+    chapterId: 'statics',
+    title: 'Leaning Ladder Friction & Loaded Beam Diagrams Lab',
+    shortTitle: 'Ladder & Beam',
+    summary:
+      'Climb a ladder to watch required floor friction approach μ_s N_f and find θ_min, or slide point/uniform loads across a simply supported beam to inspect live Shear V(x) and Moment M(x).',
+    dimension: '2D',
+    learningObjectives: [
+      'Predict the exact climbing fraction or tilt angle where a leaning ladder hits limiting static friction.',
+      'Relate concentrated and distributed beam loads to pin/roller reactions and peak bending moment M_max.',
+    ],
+    relatedTopics: [
+      'Static friction and limiting equilibrium',
+      'Ladders and beams',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} f_s &= N_w \\le \\mu_s N_f \\\\ R_B &= \\frac{Pa + \\tfrac{1}{2}wL^2}{L} \\end{aligned}',
+    quickCheck: {
+      prompt: 'On a simply supported beam carrying a single downward load P at distance a = 0.75L from left pin A, which support carries the larger vertical reaction?',
+      options: [
+        'Left pin A (R_A = 0.75 P)',
+        'Right roller B (R_B = 0.75 P)',
+        'Both supports carry 0.50 P equally',
+        'Neither carries vertical reaction',
+      ],
+      correctIndex: 1,
+      explanation: 'Moments about $A$ give $R_B L = P(0.75L) \\implies R_B = 0.75 P$, because the load sits closer to $B$.',
+    },
+  },
+  {
+    id: 'statics-truss-stability',
+    chapterId: 'statics',
+    title: 'Method-of-Joints Truss & Mechanical Stability Lab',
+    shortTitle: 'Truss & Stability',
+    summary:
+      'Solve Tension/Compression/Zero-Force members in a 4-joint triangular truss under apex, bottom, and wind loads, or test sliding vs. tipping stability and U(θ) curvature on a tilted block.',
+    dimension: '2D',
+    learningObjectives: [
+      'Distinguish Tension (blue), Compression (red), and Zero-Force bracing bars via Method of Joints.',
+      'Compare critical sliding angle arctan(μ_s) against tipping angle arctan(w/h) and U″ curvature.',
+    ],
+    relatedTopics: [
+      'Trusses and frames',
+      'Mechanical stability',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} m + r &= 2j \\\\ \\tan\\theta_{\\text{tip}} &= \\frac{w}{h}, \\; \\tan\\theta_{\\text{slide}} = \\mu_s \\end{aligned}',
+    quickCheck: {
+      prompt: 'When an unloaded bottom-chord center joint D connects two horizontal collinear bars AD and DC to one vertical bar BD, what is F_BD?',
+      options: [
+        'Equal to the apex load P_B',
+        'Half the horizontal tension',
+        'Zero (a zero-force member)',
+        'Equal to the wind load H_B',
+      ],
+      correctIndex: 2,
+      explanation: 'Vertical force balance at joint $D$ has only $F_{BD}$ along $y$, so with $P_D = 0$, $F_{BD} = 0$ identically.',
+    },
+  },
+  {
+    id: 'elasticity-stress-poisson',
+    chapterId: 'elasticity',
+    title: "Stress, Hooke's Law & Poisson",
+    shortTitle: 'Stress & Poisson',
+    summary:
+      'Pull an elastic bar to inspect axial elongation, lateral Poisson necking, and strain energy density, or sweep strain along the full ductile elastic–plastic curve.',
+    dimension: '2D',
+    learningObjectives: [
+      'Relate normal stress σ = F/A to axial strain ε∥ = σ/E and transverse contraction ε⊥ = −νε∥.',
+      'Contrast reversible Hookean elasticity and unloading recovery against permanent plastic strain.',
+    ],
+    relatedTopics: [
+      'Elastic and plastic deformation',
+      'Normal stress',
+      "Hooke's law",
+      "Young's modulus",
+      "Poisson's ratio",
+      'Elastic potential energy',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\sigma &= E\\varepsilon_{\\parallel} \\\\ \\varepsilon_{\\perp} &= -\\nu\\varepsilon_{\\parallel}, \\; u = \\tfrac{1}{2}\\sigma\\varepsilon_{\\parallel} \\end{aligned}',
+    quickCheck: {
+      prompt: 'When a metal bar is loaded beyond its yield stress and then unloaded completely, how much strain recovers?',
+      options: [
+        'All of the strain recovers to zero',
+        'None of it recovers',
+        'Only the elastic component σ/E recovers along slope E',
+        'Twice the plastic strain recovers',
+      ],
+      correctIndex: 2,
+      explanation: 'Elastic atomic bond stretching σ/E rebounds along the initial slope E, leaving permanent plastic slip ε_pl.',
+    },
+  },
+  {
+    id: 'elasticity-moduli-bulk',
+    chapterId: 'elasticity',
+    title: 'Shear, Bulk & Moduli Links',
+    shortTitle: 'Shear & Bulk',
+    summary:
+      'Compare tangential shear skew γ = τ/G against isotropic hydrostatic compression ΔV/V = −ΔP/K, and sweep Poisson’s ratio ν to watch G/E and K/E respond.',
+    dimension: '2D',
+    learningObjectives: [
+      'Distinguish constant-volume angular shear distortion (G) from uniform volumetric compression (K).',
+      'Verify why an isotropic elastic material has only two independent constants via 9/E = 3/G + 1/K.',
+    ],
+    relatedTopics: [
+      'Shear stress',
+      'Bulk modulus',
+      'Shear modulus',
+      "Poisson's ratio",
+      'Relations between elastic constants',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} G &= \\frac{E}{2(1+\\nu)}, \\; K = \\frac{E}{3(1-2\\nu)} \\\\ \\frac{9}{E} &= \\frac{3}{G} + \\frac{1}{K} \\end{aligned}',
+    quickCheck: {
+      prompt: 'As Poisson’s ratio ν approaches 0.5 for an elastomer, how do K and G behave for fixed E?',
+      options: [
+        'K → 0 while G → ∞',
+        'K → ∞ (incompressible) while G approaches E/3',
+        'Both K and G approach zero',
+        'K equals G at ν = 0.5',
+      ],
+      correctIndex: 1,
+      explanation: 'Because $K = E/[3(1 - 2\\nu)]$, the denominator vanishes as $\\nu \\to 0.5$ so $K \\to \\infty$, while $G = E/[2(1+\\nu)] \\to E/3$.',
+    },
+  },
+  {
+    id: 'elasticity-beam-torsion',
+    chapterId: 'elasticity',
+    title: 'Beam Bending & Cylinder Torsion',
+    shortTitle: 'Bending & Torsion',
+    summary:
+      'Inspect Euler-Bernoulli deflection profiles, neutral-axis stress distributions σ(y) = −My/I, and twisted solid/hollow drive shafts under torque T.',
+    dimension: '2D/3D',
+    learningObjectives: [
+      'Locate the stress-free neutral axis and see how beam height h³ dominates flexural rigidity EI.',
+      'Compute cylindrical shaft twist φ = TL/(GJ) and radial shear stress τ(r) = Tr/J.',
+    ],
+    relatedTopics: [
+      'Bending of beams',
+      'Torsion of cylinders',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\sigma(y) &= -\\frac{My}{I}, \\; \\delta_{\\text{simply}} = \\frac{PL^3}{48EI} \\\\ \\phi &= \\frac{TL}{GJ}, \\; \\tau_{\\max} = \\frac{TR}{J} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Where in a symmetric rectangular cross-section does bending normal stress equal zero?',
+      options: [
+        'At the top outer fibers',
+        'At the bottom outer fibers',
+        'Along the centroidal neutral axis (y = 0)',
+        'At the pinned supports only',
+      ],
+      correctIndex: 2,
+      explanation: 'Since $\\sigma(y) = -My/I$, normal bending stress passes through zero at the centroidal neutral axis $y = 0$.',
+    },
+  },
+  {
+    id: 'elasticity-buckling',
+    chapterId: 'elasticity',
+    title: 'Elastic Stability & Buckling',
+    shortTitle: 'Euler Buckling',
+    summary:
+      'Test slender column stability against Euler’s critical buckling threshold P_cr = π²EI/(KL)² across pinned, fixed-free, fixed-pinned, and fixed-fixed end supports.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast stable axial compression (P < P_cr) against sudden lateral bifurcation (P ≥ P_cr).',
+      'Compare how boundary condition factor K ∈ {2.0, 1.0, 0.7, 0.5} shifts critical buckling load by up to 16×.',
+    ],
+    relatedTopics: [
+      'Elastic stability and buckling',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} P_{\\text{cr}} &= \\frac{\\pi^2 E I_{\\min}}{(K L)^2} \\\\ \\sigma_{\\text{cr}} &= \\frac{\\pi^2 E}{\\lambda^2} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Which column end condition yields the highest Euler buckling load for fixed length L and cross-section?',
+      options: [
+        'Fixed–free flagpole (K = 2.0)',
+        'Pinned–pinned (K = 1.0)',
+        'Fixed–pinned (K = 0.7)',
+        'Fixed–fixed clamped at both ends (K = 0.5)',
+      ],
+      correctIndex: 3,
+      explanation: 'Clamping both ends halves the effective length ($K = 0.5$), multiplying $P_{\\text{cr}} \\propto 1/K^2$ by $4\\times$ over pinned-pinned.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -2682,6 +3094,8 @@ export const TOPICS: TopicItem[] = [
   ...TORQUE_ANGULAR_TOPICS,
   ...MOMENT_INERTIA_TOPICS,
   ...RIGID_BODY_TOPICS,
+  ...STATICS_TOPICS,
+  ...ELASTICITY_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -2696,6 +3110,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...TORQUE_ANGULAR_EXERCISES,
   ...MOMENT_INERTIA_EXERCISES,
   ...RIGID_BODY_EXERCISES,
+  ...STATICS_EXERCISES,
+  ...ELASTICITY_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {
