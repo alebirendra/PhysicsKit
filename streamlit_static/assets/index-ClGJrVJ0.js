@@ -23165,6 +23165,2278 @@ var TORQUE_ANGULAR_EXERCISES = [
 		explanation: "$L_i = m v_0 d = 0.050(20)(1.0) = 1.00\\text{ kg}\\cdot\\text{m}^2/\\text{s}$, and $I_{\\text{tot}} = \\frac{1}{3}(1.50)(1.0)^2 + 0.050(1.0)^2 = 0.55\\text{ kg}\\cdot\\text{m}^2$, so $\\omega_f = 1.00 / 0.55 \\approx 1.82\\text{ rad/s}$."
 	}
 ];
+// src/content/subjects/classicalMechanics/momentOfInertia/topics.ts
+var MOMENT_INERTIA_TOPICS = [
+	{
+		id: "definition-of-moment-of-inertia",
+		chapterId: "moment-of-inertia",
+		order: 1,
+		sectionNumber: "11.1",
+		title: "Definition of moment of inertia",
+		shortDescription: "Quantify a body’s resistance to angular acceleration about an axis via $I = \\sum_i m_i r_i^2$, where distance $r_i$ enters squared.",
+		conceptIntro: "In linear motion, mass $m$ measures inertia—resistance to a change in linear velocity. In rotation about a fixed axis, however, a given torque $\\tau$ produces very different angular accelerations depending on how far each piece of mass sits from the axis. The moment of inertia (rotational inertia) $I$ plays the exact rotational role of mass in $\\tau_{\\text{net}} = I\\alpha$ and $K_{\\text{rot}} = \\tfrac{1}{2}I\\omega^2$.",
+		physicalInterpretation: "Because each particle’s contribution is weighted by $r_i^2$—the squared perpendicular distance from the rotation axis—mass placed twice as far out counts four times as much toward rotational inertia! Notice also that $I$ is not a single intrinsic property of an object alone: it depends strictly on which rotation axis you choose.",
+		mathematicalFormulation: {
+			summary: "For any discrete system of particles rotating about a chosen axis, sum each mass multiplied by the square of its perpendicular distance to that axis.",
+			equations: [{
+				label: "Discrete Moment of Inertia",
+				latex: "I = \\sum_{i=1}^{N} m_i r_i^2",
+				context: "SI unit is kg·m²; r_i is perpendicular distance from mass m_i to the rotation axis."
+			}, {
+				label: "Rotational Dynamics & Kinetic Energy",
+				latex: "\\begin{aligned} \\tau_{\\text{net}} &= I\\alpha \\\\ K_{\\text{rot}} &= \\tfrac{1}{2}I\\omega^2 \\end{aligned}",
+				context: "Direct rotational analogs of F = ma and K = ½mv²."
+			}]
+		},
+		visualExplanation: {
+			description: "Each point mass $m_i$ orbits at perpendicular radius $r_i$ from the dashed rotation axis, contributing $m_i r_i^2$ to total $I$.",
+			diagram: {
+				kind: "moi-definition",
+				caption: "Discrete particle contributions mᵢrᵢ² summed perpendicular to the rotation axis."
+			}
+		},
+		workedExample: {
+			title: "Dumbbell Rotational Inertia About an Off-Center Pivot",
+			problem: "Two small spheres $m_1 = 2.0\\text{ kg}$ and $m_2 = 4.0\\text{ kg}$ sit at $r_1 = 1.5\\text{ m}$ to the left and $r_2 = 0.50\\text{ m}$ to the right of a light rod’s vertical pivot axis. Find the moment of inertia $I$.",
+			given: [
+				"m_1 = 2.0\\text{ kg}",
+				"r_1 = 1.5\\text{ m}",
+				"m_2 = 4.0\\text{ kg}",
+				"r_2 = 0.50\\text{ m}"
+			],
+			steps: [{
+				explanation: "Compute each particle’s $m_i r_i^2$ term separately.",
+				math: "m_1 r_1^2 = 2.0(1.5)^2 = 4.5\\text{ kg}\\cdot\\text{m}^2, \\quad m_2 r_2^2 = 4.0(0.50)^2 = 1.0\\text{ kg}\\cdot\\text{m}^2"
+			}, {
+				explanation: "Sum both contributions—the lighter mass dominates because of $r_1^2$.",
+				math: "I = 4.5 + 1.0 = 5.5\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I = 5.5\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-discrete-continuous",
+		checkYourUnderstanding: {
+			prompt: "If you triple the perpendicular distance $r$ of a single point mass from the rotation axis while keeping mass $m$ fixed, its moment of inertia:",
+			options: [
+				"Triples (3×)",
+				"Increases by 6×",
+				"Increases by 9×",
+				"Decreases to 1/9"
+			],
+			correctIndex: 2,
+			explanation: "Since $I = m r^2$, tripling $r$ multiplies $I$ by $3^2 = 9$."
+		},
+		keywords: [
+			"11.1",
+			"moment of inertia",
+			"rotational inertia",
+			"discrete masses",
+			"mr^2"
+		]
+	},
+	{
+		id: "continuous-mass-distributions",
+		chapterId: "moment-of-inertia",
+		order: 2,
+		sectionNumber: "11.2",
+		title: "Continuous mass distributions",
+		shortDescription: "Replace discrete summation with integration $I = \\int r^2\\,dm$ using linear ($\\lambda$), surface ($\\sigma$), or volumetric ($\\rho$) mass density.",
+		conceptIntro: "Real bars, flywheels, pipes, and planets consist of continuously distributed matter rather than isolated beads. To compute their moment of inertia, we slice the rigid body into infinitesimal mass elements $dm$, all parts of which share the same perpendicular distance $r$ from the rotation axis, and integrate $r^2\\,dm$ over the entire body.",
+		physicalInterpretation: "Choosing the right differential slice makes every integral clean: straight slices $dx$ for thin rods, concentric annular rings $2\\pi r\\,dr$ for flat disks, and thin cylindrical shells or disks for 3D cylinders and spheres. Whenever density varies with position, write $dm = \\lambda(x)\\,dx$, $\\sigma(r)\\,dA$, or $\\rho(\\vec{r})\\,dV$ directly inside the integral.",
+		mathematicalFormulation: {
+			summary: "Express the infinitesimal mass $dm$ in geometric coordinates suited to the symmetry of the object.",
+			equations: [{
+				label: "General Integral Definition",
+				latex: "I = \\int r_{\\perp}^2\\,dm",
+				context: "Exact continuous limit of Σ mᵢ rᵢ² as Δm → 0."
+			}, {
+				label: "1D, 2D & 3D Density Forms",
+				latex: "\\begin{aligned} dm &= \\lambda\\,dx \\quad (\\text{rod}) \\\\ dm &= \\sigma\\,dA \\quad (\\text{plate/disk}) \\\\ dm &= \\rho\\,dV \\quad (\\text{3D solid}) \\end{aligned}",
+				context: "Allows integration even for non-uniform materials where density varies spatially."
+			}]
+		},
+		visualExplanation: {
+			description: "An infinitesimal volume element $dm = \\rho\\,dV$ located at perpendicular distance $r_{\\perp}$ from the axis adds $r_{\\perp}^2\\,dm$ to the integral.",
+			diagram: {
+				kind: "moi-continuous",
+				caption: "Integrating r⊥² dm across a continuous rigid body."
+			}
+		},
+		workedExample: {
+			title: "Non-Uniform Rod Linear Density Integral",
+			problem: "A $2.0\\text{ m}$ beam lies along $x \\in [0, 2.0\\text{ m}]$ with density $\\lambda(x) = 3.0x\\text{ kg/m}$. Find its moment of inertia about the $x = 0$ end.",
+			given: ["L = 2.0\\text{ m}", "\\lambda(x) = 3.0x\\text{ kg/m}"],
+			steps: [{
+				explanation: "Form the mass slice $dm = \\lambda(x)\\,dx = 3.0x\\,dx$ at distance $r = x$.",
+				math: "I = \\int_0^{2.0} x^2 (3.0x)\\,dx = 3.0\\int_0^{2.0} x^3\\,dx"
+			}, {
+				explanation: "Evaluate the definite integral.",
+				math: "I = 3.0\\left[\\frac{x^4}{4}\\right]_0^{2.0} = 3.0\\left(\\frac{16}{4}\\right) = 12.0\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I = 12.0\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-discrete-continuous",
+		checkYourUnderstanding: {
+			prompt: "Which geometric slice keeps every part of $dm$ at the same distance $r$ from the central axis of a flat uniform circular disk?",
+			options: [
+				"A vertical Cartesian strip dx",
+				"A thin concentric annular ring of radius r and width dr",
+				"A pie-wedge sector dθ",
+				"A square grid cell dx dy"
+			],
+			correctIndex: 1,
+			explanation: "Every point along a thin concentric ring of radius $r$ shares the exact same distance $r$ from the center."
+		},
+		keywords: [
+			"11.2",
+			"continuous mass distribution",
+			"integral",
+			"dm",
+			"density",
+			"Riemann"
+		]
+	},
+	{
+		id: "radius-of-gyration",
+		chapterId: "moment-of-inertia",
+		order: 3,
+		sectionNumber: "11.3",
+		title: "Radius of gyration",
+		shortDescription: "Summarize any body’s rotational inertia about an axis using the effective radius $k = \\sqrt{I/M}$ such that $I = Mk^2$.",
+		conceptIntro: "Engineers frequently summarize a complex rotor, gear, or flywheel by a single effective distance called the radius of gyration $k$. By definition, concentrating the entire mass $M$ into a thin ring at radius $k$ around the chosen axis reproduces the exact same moment of inertia $I$.",
+		physicalInterpretation: "Because $k = \\sqrt{I/M}$, comparing $k$ to an object’s outer radius $R$ reveals how radially spread out the mass is: a thin ring has $k = R$, a solid disk has $k = R/\\sqrt{2} \\approx 0.707R$, and a solid sphere has $k = \\sqrt{2/5}\\,R \\approx 0.632R$. Like $I$, the radius of gyration depends on the chosen axis—it is smallest through the center of mass.",
+		mathematicalFormulation: {
+			summary: "Radius of gyration links total mass $M$ and moment of inertia $I$ via a single equivalent length $k$.",
+			equations: [{
+				label: "Radius of Gyration Definition",
+				latex: "I = M k^2 \\implies k = \\sqrt{\\frac{I}{M}}",
+				context: "Always measured in meters (m) perpendicular to the rotation axis."
+			}, {
+				label: "Parallel-Axis Gyration Shift",
+				latex: "k^2 = k_{\\text{CM}}^2 + d^2",
+				context: "Shifting the axis by d adds d² to k²."
+			}]
+		},
+		visualExplanation: {
+			description: "The dashed orange circle of radius $k = \\sqrt{I/M}$ represents the equivalent thin hoop carrying total mass $M$ with identical rotational inertia.",
+			diagram: {
+				kind: "moi-gyration",
+				caption: "Equivalent ring of mass M at radius of gyration k = √(I/M)."
+			}
+		},
+		workedExample: {
+			title: "Flywheel Radius of Gyration",
+			problem: "A steel flywheel of mass $M = 12.0\\text{ kg}$ has measured rotational inertia $I = 1.08\\text{ kg}\\cdot\\text{m}^2$ about its drive shaft. Determine its radius of gyration $k$.",
+			given: ["M = 12.0\\text{ kg}", "I = 1.08\\text{ kg}\\cdot\\text{m}^2"],
+			steps: [{
+				explanation: "Divide moment of inertia by total mass.",
+				math: "k^2 = \\frac{I}{M} = \\frac{1.08}{12.0} = 0.090\\text{ m}^2"
+			}, {
+				explanation: "Take the positive square root to obtain $k$.",
+				math: "k = \\sqrt{0.090} = 0.30\\text{ m}"
+			}],
+			answer: "$k = 0.30\\text{ m}$."
+		},
+		simulationId: "inertia-discrete-continuous",
+		checkYourUnderstanding: {
+			prompt: "For a uniform solid disk of radius $R$ spinning about its central axis ($I = \\frac{1}{2}MR^2$), what is its radius of gyration $k$?",
+			options: [
+				"$0.50\\,R$",
+				"$R / \\sqrt{2} \\approx 0.707\\,R$",
+				"$R$",
+				"$\\sqrt{2}\\,R$"
+			],
+			correctIndex: 1,
+			explanation: "$k = \\sqrt{(\\frac{1}{2}MR^2)/M} = R/\\sqrt{2} \\approx 0.707\\,R$."
+		},
+		keywords: [
+			"11.3",
+			"radius of gyration",
+			"Mk^2",
+			"equivalent ring",
+			"k = sqrt(I/M)"
+		]
+	},
+	{
+		id: "parallel-axis-theorem",
+		chapterId: "moment-of-inertia",
+		order: 4,
+		sectionNumber: "11.4",
+		title: "Parallel-axis theorem",
+		shortDescription: "Shift any known center-of-mass inertia $I_{\\text{CM}}$ to a parallel axis displaced by distance $d$ via $I = I_{\\text{CM}} + Md^2$.",
+		conceptIntro: "Evaluating a full 3D integral from scratch every time a hinge or pivot moves off-center would be tedious. Fortunately, Steiner’s parallel-axis theorem guarantees that if you already know $I_{\\text{CM}}$ about an axis through the body’s center of mass, the moment of inertia about any parallel axis at perpendicular separation $d$ is simply $I_{\\text{CM}} + Md^2$.",
+		physicalInterpretation: "Because $M d^2 > 0$ whenever $d > 0$, the center-of-mass axis always yields the absolute minimum moment of inertia among every parallel family of axes. Notice the crucial requirement: $I_{\\text{CM}}$ must be taken through the true center of mass! You cannot jump directly between two arbitrary non-CM axes with $I_2 = I_1 + M d_{12}^2$; instead, always step back to the CM first.",
+		mathematicalFormulation: {
+			summary: "Shifting an axis parallel to the CM axis adds the point-mass inertia $Md^2$ of the entire body concentrated at the CM.",
+			equations: [{
+				label: "Parallel-Axis Theorem (Steiner)",
+				latex: "I = I_{\\text{CM}} + M d^2",
+				context: "Requires the two axes to be strictly parallel and the reference axis to pass through CM."
+			}, {
+				label: "Why the Cross Term Vanishes",
+				latex: "\\begin{aligned} I &= \\int (r_{\\text{CM}}^2 + d^2 + 2\\vec{d}\\cdot\\vec{r}_{\\text{CM}})\\,dm \\\\ &= I_{\\text{CM}} + Md^2 \\end{aligned}",
+				context: "Since ∫ r_CM dm = 0 by definition of the center of mass, the cross term cancels."
+			}]
+		},
+		visualExplanation: {
+			description: "A parallel axis offset by perpendicular distance $d$ from the green CM axis increases rotational inertia by $Md^2$.",
+			diagram: {
+				kind: "moi-parallel-axis",
+				caption: "Parallel-axis shift by distance d from CM axis adds Md²."
+			}
+		},
+		workedExample: {
+			title: "Uniform Disk Pivoted at Its Rim",
+			problem: "A uniform disk of mass $M = 4.0\\text{ kg}$ and radius $R = 0.50\\text{ m}$ ($I_{\\text{CM}} = \\frac{1}{2}MR^2$) is mounted on a perpendicular pin passing through its outer edge ($d = R$). Find $I_{\\text{edge}}$.",
+			given: [
+				"M = 4.0\\text{ kg}",
+				"R = 0.50\\text{ m}",
+				"d = R"
+			],
+			steps: [{
+				explanation: "Write $I_{\\text{CM}}$ and apply $I = I_{\\text{CM}} + Md^2$ with $d = R$.",
+				math: "I_{\\text{edge}} = \\tfrac{1}{2}MR^2 + MR^2 = \\tfrac{3}{2}MR^2"
+			}, {
+				explanation: "Substitute numerical values.",
+				math: "I_{\\text{edge}} = 1.5(4.0)(0.50)^2 = 1.50\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I_{\\text{edge}} = 1.50\\text{ kg}\\cdot\\text{m}^2$ ($3\\times$ larger than $I_{\\text{CM}}$)."
+		},
+		simulationId: "inertia-theorems-shapes",
+		checkYourUnderstanding: {
+			prompt: "Among all axes parallel to a given direction passing through a rigid body, which axis has the smallest moment of inertia?",
+			options: [
+				"An axis tangent to the outer surface",
+				"The axis passing through the body’s center of mass",
+				"The axis passing through the heaviest corner",
+				"All parallel axes have the same moment of inertia"
+			],
+			correctIndex: 1,
+			explanation: "Since $I = I_{\\text{CM}} + Md^2$ and $Md^2 \\ge 0$, $I$ attains its unique minimum at $d = 0$ (the center of mass)."
+		},
+		keywords: [
+			"11.4",
+			"parallel-axis theorem",
+			"Steiner",
+			"Icm + Md^2",
+			"offset axis"
+		]
+	},
+	{
+		id: "perpendicular-axis-theorem",
+		chapterId: "moment-of-inertia",
+		order: 5,
+		sectionNumber: "11.5",
+		title: "Perpendicular-axis theorem",
+		shortDescription: "For any flat planar lamina lying in the $xy$-plane, relate the out-of-plane moment $I_z$ to two perpendicular in-plane moments via $I_z = I_x + I_y$.",
+		conceptIntro: "When an object is flat—such as a thin ring, circular disk, square sheet, or triangular plate lying entirely in the $xy$-plane ($z = 0$)—the squared distance of each mass element from the $z$-axis satisfies the Pythagorean identity $r^2 = x^2 + y^2$. Integrating directly gives the perpendicular-axis theorem: $I_z = I_x + I_y$.",
+		physicalInterpretation: "This theorem turns hard edge-on or diameter-axis problems into two-line algebra! For example, once you know $I_z = \\frac{1}{2}MR^2$ for a circular disk, symmetry immediately forces $I_x = I_y = \\frac{1}{2}I_z = \\frac{1}{4}MR^2$. Remember its strict domain: it holds ONLY for flat 2D laminas ($z = 0$), never for thick 3D spheres or long cylinders!",
+		mathematicalFormulation: {
+			summary: "Sum the moments about two orthogonal axes lying inside the lamina plane to obtain the moment about the perpendicular normal axis.",
+			equations: [{
+				label: "Perpendicular-Axis Theorem (Planar Lamina)",
+				latex: "\\begin{aligned} I_z &= \\int (x^2 + y^2)\\,dm \\\\ &= \\int y^2\\,dm + \\int x^2\\,dm = I_x + I_y \\end{aligned}",
+				context: "Valid strictly when the mass lies in the plane z = 0."
+			}, {
+				label: "Axisymmetric Lamina Corollary",
+				latex: "I_x = I_y \\implies I_{\\text{diameter}} = \\tfrac{1}{2} I_z",
+				context: "Applies to thin rings, disks, and regular squares/polygons."
+			}]
+		},
+		visualExplanation: {
+			description: "Orthogonal axes $x$ and $y$ lie inside the flat plate while axis $z$ pierces perpendicularly at their intersection, giving $I_z = I_x + I_y$.",
+			diagram: {
+				kind: "moi-perpendicular-axis",
+				caption: "Planar lamina theorem Iz = Ix + Iy for mutually perpendicular axes."
+			}
+		},
+		workedExample: {
+			title: "Rectangular Plate About Its Normal Center Axis",
+			problem: "A thin rectangular sheet of mass $M$, width $a$, and height $b$ has $I_x = \\frac{1}{12}Mb^2$ and $I_y = \\frac{1}{12}Ma^2$. Find $I_z$ perpendicular to the plate through its center.",
+			given: ["I_x = \\tfrac{1}{12}Mb^2", "I_y = \\tfrac{1}{12}Ma^2"],
+			steps: [{
+				explanation: "Apply $I_z = I_x + I_y$ because the sheet is a flat lamina in the $xy$-plane.",
+				math: "I_z = \\tfrac{1}{12}Mb^2 + \\tfrac{1}{12}Ma^2 = \\tfrac{1}{12}M(a^2 + b^2)"
+			}],
+			answer: "$I_z = \\frac{1}{12}M(a^2 + b^2)$."
+		},
+		simulationId: "inertia-theorems-shapes",
+		checkYourUnderstanding: {
+			prompt: "Can you apply $I_z = I_x + I_y$ directly to a solid sphere ($I = \\frac{2}{5}MR^2$)?",
+			options: [
+				"Yes, giving I_z = (4/5)MR²",
+				"No, because a 3D sphere is not a flat planar lamina (z ≠ 0)",
+				"Yes, only if the sphere is hollow",
+				"Yes, whenever density is constant"
+			],
+			correctIndex: 1,
+			explanation: "For a 3D sphere, $r_z^2 = x^2 + y^2$, whereas $r_x^2 = y^2 + z^2$ and $r_y^2 = x^2 + z^2$, so $I_x + I_y = I_z + 2\\int z^2\\,dm \\neq I_z$."
+		},
+		keywords: [
+			"11.5",
+			"perpendicular-axis theorem",
+			"lamina",
+			"Iz = Ix + Iy",
+			"flat plate"
+		]
+	},
+	{
+		id: "moments-of-inertia-rods",
+		chapterId: "moment-of-inertia",
+		order: 6,
+		sectionNumber: "11.6",
+		title: "Moments of inertia of rods",
+		shortDescription: "Derive $I_{\\text{CM}} = \\frac{1}{12}ML^2$ for a thin uniform rod about its center and $I_{\\text{end}} = \\frac{1}{3}ML^2$ about an end pivot.",
+		conceptIntro: "A slender uniform rod of mass $M$ and length $L$ is the quintessential 1D continuous rigid body. With constant linear density $\\lambda = M/L$, every slice $dx$ carries mass $dm = (M/L)\\,dx$. Integrating $x^2\\,dm$ over $[-L/2, +L/2]$ gives $\\frac{1}{12}ML^2$ about the center, whereas integrating over $[0, L]$ gives $\\frac{1}{3}ML^2$ about either end.",
+		physicalInterpretation: "Shifting the pivot from the center to an end moves the rotation axis by $d = L/2$. By the parallel-axis theorem, $I_{\\text{end}} = \\frac{1}{12}ML^2 + M(L/2)^2 = \\frac{1}{3}ML^2$—exactly four times harder to angularly accelerate than spinning the same rod about its midpoint! Spinning a rod along its own length gives $I \\approx 0$ in the thin-rod limit ($R \\to 0$).",
+		mathematicalFormulation: {
+			summary: "Integrate $\\lambda x^2\\,dx$ across the rod’s span, or shift from center using $d = L/2$.",
+			equations: [{
+				label: "Center Perpendicular Axis",
+				latex: "I_{\\text{CM}} = \\int_{-L/2}^{L/2} x^2 \\frac{M}{L}\\,dx = \\frac{1}{12}ML^2",
+				context: "Minimum transverse rotational inertia of a uniform rod."
+			}, {
+				label: "End Pivot & Shifted Fraction u ∈ [0, 1]",
+				latex: "\\begin{aligned} I_{\\text{end}} &= \\int_0^L x^2 \\frac{M}{L}\\,dx = \\frac{1}{3}ML^2 \\\\ I(u) &= ML^2\\!\\left[\\tfrac{1}{12} + (u - \\tfrac{1}{2})^2\\right] \\end{aligned}",
+				context: "Pivot at fraction u from one end smoothly interpolates between ML²/12 and ML²/3."
+			}]
+		},
+		visualExplanation: {
+			description: "Moving the perpendicular rotation axis from the rod’s midpoint to one end quadruples its moment of inertia from $\\frac{1}{12}ML^2$ to $\\frac{1}{3}ML^2$.",
+			diagram: {
+				kind: "moi-rods",
+				caption: "Uniform slender rod about center (ML²/12) vs. end pivot (ML²/3)."
+			}
+		},
+		workedExample: {
+			title: "Rod Pivoted at One-Quarter Length",
+			problem: "A uniform rod of mass $M = 2.4\\text{ kg}$ and length $L = 2.0\\text{ m}$ is pivoted at $L/4$ from its left end. Find its moment of inertia about the pivot.",
+			given: [
+				"M = 2.4\\text{ kg}",
+				"L = 2.0\\text{ m}",
+				"d = L/4 = 0.50\\text{ m}"
+			],
+			steps: [{
+				explanation: "Compute center inertia $I_{\\text{CM}} = \\frac{1}{12}ML^2$.",
+				math: "I_{\\text{CM}} = \\tfrac{1}{12}(2.4)(2.0)^2 = 0.80\\text{ kg}\\cdot\\text{m}^2"
+			}, {
+				explanation: "Add the parallel-axis shift $Md^2$ with $d = 0.50\\text{ m}$.",
+				math: "I = 0.80 + 2.4(0.50)^2 = 0.80 + 0.60 = 1.40\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I = 1.40\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-discrete-continuous",
+		checkYourUnderstanding: {
+			prompt: "How does $I_{\\text{end}}$ compare to $I_{\\text{CM}}$ for a uniform slender rod?",
+			options: [
+				"2 times larger",
+				"3 times larger",
+				"4 times larger",
+				"12 times larger"
+			],
+			correctIndex: 2,
+			explanation: "$\\frac{1}{3}ML^2 / \\frac{1}{12}ML^2 = 4$."
+		},
+		keywords: [
+			"11.6",
+			"rod",
+			"ML^2/12",
+			"ML^2/3",
+			"slender rod"
+		]
+	},
+	{
+		id: "moments-of-inertia-rings",
+		chapterId: "moment-of-inertia",
+		order: 7,
+		sectionNumber: "11.7",
+		title: "Moments of inertia of rings",
+		shortDescription: "Analyze a thin circular hoop where every element sits at radius $R$: $I_z = MR^2$ about its central axis and $I_{\\text{dia}} = \\frac{1}{2}MR^2$ about a diameter.",
+		conceptIntro: "A thin circular ring (or hoop) of mass $M$ and radius $R$ is the simplest continuous 2D/1D curved shape: every single mass element $dm$ lies at the exact same distance $r = R$ from the central symmetry axis. Pulling constant $R^2$ out of the integral gives $I_z = MR^2$ without needing calculus tricks.",
+		physicalInterpretation: "Because 100% of its mass sits at maximum radius $R$, a thin hoop has the largest rotational inertia per unit mass ($c = 1.0$) of any standard round shape, making hoop wheels slower to accelerate down hills than solid disks. Flipping the spin axis onto a diameter cuts $I$ cleanly in half to $\\frac{1}{2}MR^2$ by the perpendicular-axis theorem; pivoting around a tangent in the plane gives $\\frac{3}{2}MR^2$, and a tangent perpendicular to the plane gives $2MR^2$.",
+		mathematicalFormulation: {
+			summary: "Constant radius $R$ gives $I_z = MR^2$ directly, while symmetry + perpendicular-axis gives diameter and tangent axes.",
+			equations: [{
+				label: "Central Axis vs. Diameter",
+				latex: "\\begin{aligned} I_z &= \\int R^2\\,dm = M R^2 \\\\ I_{\\text{dia}} &= \\tfrac{1}{2} I_z = \\tfrac{1}{2} M R^2 \\end{aligned}",
+				context: "Diameter axis halves rotational inertia relative to the central axis."
+			}, {
+				label: "Rim Tangents (Parallel-Axis Shifts)",
+				latex: "\\begin{aligned} I_{\\text{tan},\\parallel} &= \\tfrac{1}{2}MR^2 + MR^2 = \\tfrac{3}{2}MR^2 \\\\ I_{\\text{tan},\\perp} &= MR^2 + MR^2 = 2MR^2 \\end{aligned}",
+				context: "In-plane rim tangent vs. out-of-plane rim peg."
+			}]
+		},
+		visualExplanation: {
+			description: "Spinning a hoop around its central $z$-axis yields $MR^2$, whereas spinning it like a coin around a diameter yields $\\frac{1}{2}MR^2$.",
+			diagram: {
+				kind: "moi-rings",
+				caption: "Thin ring about symmetry axis (MR²) vs. in-plane diameter (½MR²)."
+			}
+		},
+		workedExample: {
+			title: "Thin Hoop Hung on a Rim Peg",
+			problem: "A bicycle rim of mass $M = 1.5\\text{ kg}$ and radius $R = 0.30\\text{ m}$ hangs on a horizontal wall peg at its rim, swinging in its own plane. Find $I_{\\text{peg}}$.",
+			given: [
+				"M = 1.5\\text{ kg}",
+				"R = 0.30\\text{ m}",
+				"d = R"
+			],
+			steps: [{
+				explanation: "Swing occurs perpendicular to the hoop plane, parallel to the central $z$-axis ($I_{\\text{CM}} = MR^2$).",
+				math: "I_{\\text{peg}} = MR^2 + MR^2 = 2MR^2"
+			}, {
+				explanation: "Evaluate numerically.",
+				math: "I_{\\text{peg}} = 2(1.5)(0.30)^2 = 0.27\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I_{\\text{peg}} = 0.27\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-theorems-shapes",
+		checkYourUnderstanding: {
+			prompt: "If a thin hoop of mass $M$ and radius $R$ is pivoted to oscillate about a tangent line lying IN the plane of the hoop, what is $I$?",
+			options: [
+				"$MR^2$",
+				"$\\frac{3}{2}MR^2$",
+				"$2MR^2$",
+				"$\\frac{1}{2}MR^2$"
+			],
+			correctIndex: 1,
+			explanation: "Parallel to a diameter ($I_{\\text{CM}} = \\frac{1}{2}MR^2$) shifted by $d = R$: $I = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2$."
+		},
+		keywords: [
+			"11.7",
+			"ring",
+			"hoop",
+			"MR^2",
+			"diameter",
+			"tangent"
+		]
+	},
+	{
+		id: "moments-of-inertia-disks",
+		chapterId: "moment-of-inertia",
+		order: 8,
+		sectionNumber: "11.8",
+		title: "Moments of inertia of disks",
+		shortDescription: "Build a solid uniform disk from concentric rings to derive $I_z = \\frac{1}{2}MR^2$ and diameter moment $I_{\\text{dia}} = \\frac{1}{4}MR^2$.",
+		conceptIntro: "A uniform circular disk of mass $M$ and radius $R$ distributes mass evenly across its area with surface density $\\sigma = M / (\\pi R^2)$. Partitioning the disk into thin concentric rings of radius $r$, width $dr$, and area $2\\pi r\\,dr$ lets us integrate $r^2\\,dm$ cleanly from $r = 0$ to $R$.",
+		physicalInterpretation: "Because inner rings lie closer to the center, a solid disk has only half the moment of inertia of an equal-mass hoop of the same outer radius: $I_z = \\frac{1}{2}MR^2$. Applying the perpendicular-axis theorem immediately yields $I_{\\text{dia}} = \\frac{1}{4}MR^2$ when spinning the disk edge-on like a flipped coin.",
+		mathematicalFormulation: {
+			summary: "Integrate annular rings $dm = \\sigma(2\\pi r\\,dr)$ over $[0, R]$, then halve for diameter rotation.",
+			equations: [{
+				label: "Concentric Ring Integral",
+				latex: "\\begin{aligned} I_z &= \\int_0^R r^2 \\left(\\frac{M}{\\pi R^2} 2\\pi r\\,dr\\right) \\\\ &= \\frac{2M}{R^2}\\int_0^R r^3\\,dr = \\frac{1}{2}MR^2 \\end{aligned}",
+				context: "Exact moment about central axis perpendicular to the disk."
+			}, {
+				label: "Diameter & Rim Edge Axes",
+				latex: "\\begin{aligned} I_{\\text{dia}} &= \\tfrac{1}{2}I_z = \\tfrac{1}{4}MR^2 \\\\ I_{\\text{rim},\\perp} &= \\tfrac{1}{2}MR^2 + MR^2 = \\tfrac{3}{2}MR^2 \\end{aligned}",
+				context: "Flipping about a diameter vs. pivoting perpendicularly at the rim."
+			}]
+		},
+		visualExplanation: {
+			description: "Left: adding thin concentric rings $dm$ from $0$ to $R$ gives $I_z = \\frac{1}{2}MR^2$. Right: perpendicular-axis symmetry halves it to $\\frac{1}{4}MR^2$ about a diameter.",
+			diagram: {
+				kind: "moi-disks",
+				caption: "Solid disk central axis (½MR²) via annular rings and diameter axis (¼MR²)."
+			}
+		},
+		workedExample: {
+			title: "Edge-On Spinning Coin (Diameter Axis)",
+			problem: "A uniform circular disc of mass $M = 2.0\\text{ kg}$ and radius $R = 0.40\\text{ m}$ spins rapidly about a vertical diameter. Compute its moment of inertia.",
+			given: ["M = 2.0\\text{ kg}", "R = 0.40\\text{ m}"],
+			steps: [{
+				explanation: "Use the perpendicular-axis result for a solid disk diameter: $I_{\\text{dia}} = \\frac{1}{4}MR^2$.",
+				math: "I_{\\text{dia}} = 0.25(2.0)(0.40)^2 = 0.50(0.16) = 0.080\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I_{\\text{dia}} = 0.080\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-discrete-continuous",
+		checkYourUnderstanding: {
+			prompt: "A thin ring and a solid disk have identical mass $M$ and radius $R$. How does $I_{\\text{disk}}$ compare to $I_{\\text{ring}}$ about the central axis?",
+			options: [
+				"Disk is twice as large",
+				"Disk is half as large (½MR² vs MR²)",
+				"They are equal",
+				"Disk is one-quarter as large"
+			],
+			correctIndex: 1,
+			explanation: "Solid disk mass is distributed across $0 \\le r \\le R$, halving $I$ from $MR^2$ to $\\frac{1}{2}MR^2$."
+		},
+		keywords: [
+			"11.8",
+			"disk",
+			"annular ring",
+			"1/2 MR^2",
+			"diameter",
+			"1/4 MR^2"
+		]
+	},
+	{
+		id: "moments-of-inertia-cylinders",
+		chapterId: "moment-of-inertia",
+		order: 9,
+		sectionNumber: "11.9",
+		title: "Moments of inertia of cylinders",
+		shortDescription: "Extend planar disks along length $L$ to model solid cylinders ($\\frac{1}{2}MR^2$), thick-walled hollow cylinders ($\\frac{1}{2}M(R_1^2+R_2^2)$), and transverse axes.",
+		conceptIntro: "Stacking identical circular disks along the $z$-axis builds a right circular cylinder of length $L$. Because distance $r$ to the central axis is independent of height $z$, a uniform solid cylinder has the exact same central moment of inertia formula as a flat disk: $I_z = \\frac{1}{2}MR^2$. Removing a concentric core of radius $R_1$ leaves a thick-walled annular cylinder.",
+		physicalInterpretation: "Notice the limiting behavior of a hollow thick-walled cylinder $I = \\frac{1}{2}M(R_1^2 + R_2^2)$: as $R_1 \\to 0$, it reduces smoothly to the solid cylinder $\\frac{1}{2}MR_2^2$; as $R_1 \\to R_2$, it reduces smoothly to the thin hoop/tube $MR_2^2$. Warning: when rotating a cylinder transversely about its center perpendicular to its symmetry axis, height $L$ DOES enter via $I_{\\perp} = \\frac{1}{4}MR^2 + \\frac{1}{12}ML^2$!",
+		mathematicalFormulation: {
+			summary: "Cylinder symmetry integrates cylindrical shells $dm = \\rho (2\\pi r L\\,dr)$ between $R_1$ and $R_2$.",
+			equations: [{
+				label: "Solid & Annular Cylinders (Longitudinal Axis)",
+				latex: "\\begin{aligned} I_{\\text{solid}} &= \\tfrac{1}{2} M R^2 \\\\ I_{\\text{annular}} &= \\tfrac{1}{2} M (R_1^2 + R_2^2) \\end{aligned}",
+				context: "Independent of cylinder length L along the symmetry axis."
+			}, {
+				label: "Solid Cylinder Transverse Axis (Through CM)",
+				latex: "I_{\\perp,\\text{CM}} = \\tfrac{1}{4}MR^2 + \\tfrac{1}{12}ML^2",
+				context: "Combines disk diameter term (¼MR²) and rod length term (ML²/12)."
+			}]
+		},
+		visualExplanation: {
+			description: "A solid cylinder (left) concentrates mass closer to the core ($\\frac{1}{2}MR^2$) than a thick-walled hollow pipe (right, $\\frac{1}{2}M(R_1^2 + R_2^2)$).",
+			diagram: {
+				kind: "moi-cylinders",
+				caption: "Solid cylinder vs. thick-walled hollow cylinder about central axis."
+			}
+		},
+		workedExample: {
+			title: "Annular Flywheel Pipe Moment of Inertia",
+			problem: "A cylindrical pipe of mass $M = 6.0\\text{ kg}$ has inner radius $R_1 = 0.20\\text{ m}$ and outer radius $R_2 = 0.40\\text{ m}$. Find $I$ about its central longitudinal axis.",
+			given: [
+				"M = 6.0\\text{ kg}",
+				"R_1 = 0.20\\text{ m}",
+				"R_2 = 0.40\\text{ m}"
+			],
+			steps: [{
+				explanation: "Apply the annular cylinder formula $I = \\frac{1}{2}M(R_1^2 + R_2^2)$.",
+				math: "I = 0.5(6.0)(0.20^2 + 0.40^2) = 3.0(0.04 + 0.16) = 3.0(0.20) = 0.60\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I = 0.60\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-theorems-shapes",
+		checkYourUnderstanding: {
+			prompt: "Does doubling the length $L$ of a solid cylinder while keeping its total mass $M$ and radius $R$ unchanged alter its longitudinal moment of inertia $I_z = \\frac{1}{2}MR^2$?",
+			options: [
+				"Yes, it doubles",
+				"Yes, it quadruples",
+				"No, I_z remains unchanged because distance from the axis depends only on R",
+				"It halves"
+			],
+			correctIndex: 2,
+			explanation: "Stretching mass parallel to the rotation axis does not change any mass element’s perpendicular distance $r$ to the axis."
+		},
+		keywords: [
+			"11.9",
+			"cylinder",
+			"annular cylinder",
+			"hollow cylinder",
+			"1/2 M(R1^2+R2^2)"
+		]
+	},
+	{
+		id: "moments-of-inertia-spheres",
+		chapterId: "moment-of-inertia",
+		order: 10,
+		sectionNumber: "11.10",
+		title: "Moments of inertia of spheres",
+		shortDescription: "Slice a solid uniform sphere into thin circular disks along $z$ to derive $I_{\\text{CM}} = \\frac{2}{5}MR^2$, and shift to a tangent via $I_{\\text{tan}} = \\frac{7}{5}MR^2$.",
+		conceptIntro: "A uniform solid sphere of mass $M$ and radius $R$ packs proportionally more of its mass near its central axis than a cylinder does, because slices near the poles shrink to radius $r(z) = \\sqrt{R^2 - z^2}$. Stacking infinitesimal disks $dI = \\frac{1}{2} r(z)^2\\,dm$ from $z = -R$ to $+R$ yields the classic solid-sphere result $I = \\frac{2}{5}MR^2$.",
+		physicalInterpretation: "Because $2/5 = 0.40 < 1/2 = 0.50 < 2/3 \\approx 0.67 < 1.0$, a solid sphere has the lowest shape factor among standard symmetric rolling shapes—which is why a solid ball always wins a downhill rolling race against a disk, spherical shell, or hoop! Using the parallel-axis theorem, spinning a sphere about a tangent line at its surface gives $\\frac{2}{5}MR^2 + MR^2 = \\frac{7}{5}MR^2$.",
+		mathematicalFormulation: {
+			summary: "Integrate circular slices of radius $\\sqrt{R^2 - z^2}$ and density $\\rho = 3M/(4\\pi R^3)$.",
+			equations: [{
+				label: "Solid Sphere Disk-Stack Integral",
+				latex: "I_{\\text{CM}} = \\int_{-R}^{R} \\tfrac{1}{2}\\rho\\pi(R^2 - z^2)^2\\,dz = \\frac{2}{5} M R^2",
+				context: "Identical about every axis passing through the sphere’s center."
+			}, {
+				label: "Surface-Tangent Axis",
+				latex: "I_{\\text{tan}} = \\tfrac{2}{5}MR^2 + MR^2 = \\frac{7}{5} M R^2",
+				context: "Obtained directly via parallel-axis shift d = R."
+			}]
+		},
+		visualExplanation: {
+			description: "A horizontal circular slice at height $z$ has radius $r = \\sqrt{R^2 - z^2}$, concentrating mass closer to the spin axis and yielding $I = \\frac{2}{5}MR^2$.",
+			diagram: {
+				kind: "moi-spheres",
+				caption: "Disk slicing of a solid uniform sphere yielding I = (2/5)MR²."
+			}
+		},
+		workedExample: {
+			title: "Solid Sphere Spinning About a Tangent",
+			problem: "A solid uniform brass sphere of mass $M = 5.0\\text{ kg}$ and radius $R = 0.20\\text{ m}$ rotates about a line tangent to its surface. Calculate $I_{\\text{tan}}$.",
+			given: ["M = 5.0\\text{ kg}", "R = 0.20\\text{ m}"],
+			steps: [{
+				explanation: "Combine $I_{\\text{CM}} = \\frac{2}{5}MR^2$ with parallel shift $d = R$.",
+				math: "I_{\\text{tan}} = \\frac{7}{5}MR^2 = 1.4(5.0)(0.20)^2 = 7.0(0.04) = 0.28\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I_{\\text{tan}} = 0.28\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-theorems-shapes",
+		checkYourUnderstanding: {
+			prompt: "Which object accelerates fastest when rolling without slipping down a given rough ramp?",
+			options: [
+				"Thin hoop (MR²)",
+				"Hollow spherical shell (⅔MR²)",
+				"Solid disk (½MR²)",
+				"Solid sphere (⅖MR²)"
+			],
+			correctIndex: 3,
+			explanation: "Smaller $c = I/(MR^2)$ minimizes rotational kinetic energy share, giving $a = \\frac{g\\sin\\theta}{1 + c}$ its maximum value for $c = 2/5$."
+		},
+		keywords: [
+			"11.10",
+			"solid sphere",
+			"2/5 MR^2",
+			"7/5 MR^2",
+			"rolling race"
+		]
+	},
+	{
+		id: "moments-of-inertia-spherical-shells",
+		chapterId: "moment-of-inertia",
+		order: 11,
+		sectionNumber: "11.11",
+		title: "Moments of inertia of spherical shells",
+		shortDescription: "Integrate latitude rings on a hollow shell to obtain $I_{\\text{shell}} = \\frac{2}{3}MR^2$, and generalize to thick shells via $I = \\frac{2}{5}M\\frac{R_2^5 - R_1^5}{R_2^3 - R_1^3}$.",
+		conceptIntro: "A thin spherical shell (such as a ping-pong ball or basketball) places all of its mass $M$ on the outer surface $r = R$. Using spherical coordinates, $x^2 + y^2 + z^2 = R^2$ everywhere on the shell, and symmetry requires $\\int x^2\\,dm = \\int y^2\\,dm = \\int z^2\\,dm = \\frac{1}{3}MR^2$. Adding two of them immediately gives $I_z = \\int (x^2 + y^2)\\,dm = \\frac{2}{3}MR^2$!",
+		physicalInterpretation: "A thin spherical shell sits between a solid disk ($0.50$) and a thin hoop ($1.00$) with $c = 2/3 \\approx 0.667$. When a shell has finite thickness between inner radius $R_1$ and outer radius $R_2$, subtracting an inner missing sphere from an outer sphere gives the thick-shell formula $\\frac{2}{5}M(R_2^5 - R_1^5)/(R_2^3 - R_1^3)$, which smoothly bridges $2/5$ ($R_1 \\to 0$) and $2/3$ ($R_1 \\to R_2$).",
+		mathematicalFormulation: {
+			summary: "Exploit 3D spherical symmetry $I_x = I_y = I_z$ or integrate latitude rings $dm = \\sigma(2\\pi R^2\\sin\\theta\\,d\\theta)$.",
+			equations: [{
+				label: "Thin Spherical Shell",
+				latex: "I_{\\text{shell}} = \\frac{2}{3} M R^2",
+				context: "All mass lies at radial distance R from the sphere center."
+			}, {
+				label: "Thick Hollow Spherical Shell",
+				latex: "I_{\\text{thick}} = \\frac{2}{5} M \\left(\\frac{R_2^5 - R_1^5}{R_2^3 - R_1^3}\\right)",
+				context: "Exact formula for hollow planetary interiors or thick-walled spheres."
+			}]
+		},
+		visualExplanation: {
+			description: "Summing red equatorial ring strips at polar angle $\\theta$ over $\\theta \\in [0, \\pi]$ gives $I = \\frac{2}{3}MR^2$.",
+			diagram: {
+				kind: "moi-spherical-shells",
+				caption: "Thin spherical shell integrated from polar ring strips: I = (2/3)MR²."
+			}
+		},
+		workedExample: {
+			title: "Basketball vs. Solid Sphere Inertia Ratio",
+			problem: "A hollow basketball of mass $M = 0.60\\text{ kg}$ and radius $R = 0.12\\text{ m}$ is modeled as a thin spherical shell. Find its moment of inertia about a diameter.",
+			given: ["M = 0.60\\text{ kg}", "R = 0.12\\text{ m}"],
+			steps: [{
+				explanation: "Apply $I_{\\text{shell}} = \\frac{2}{3}MR^2$.",
+				math: "I_{\\text{shell}} = \\frac{2}{3}(0.60)(0.12)^2 = 0.40(0.0144) = 0.00576\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I = 5.76 \\times 10^{-3}\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-theorems-shapes",
+		checkYourUnderstanding: {
+			prompt: "As the inner radius $R_1$ of a thick spherical shell approaches the outer radius $R_2$ at fixed mass $M$, what does $I$ approach?",
+			options: [
+				"$0$",
+				"$\\frac{2}{5}MR_2^2$",
+				"$\\frac{1}{2}MR_2^2$",
+				"$\\frac{2}{3}MR_2^2$"
+			],
+			correctIndex: 3,
+			explanation: "Factoring $R_2 - R_1$ out of $(R_2^5 - R_1^5)/(R_2^3 - R_1^3)$ gives $\\frac{5R^4}{3R^2} = \\frac{5}{3}R^2$, turning $\\frac{2}{5}M(\\frac{5}{3}R^2) = \\frac{2}{3}MR^2$."
+		},
+		keywords: [
+			"11.11",
+			"spherical shell",
+			"hollow sphere",
+			"2/3 MR^2",
+			"thick shell"
+		]
+	},
+	{
+		id: "composite-bodies",
+		chapterId: "moment-of-inertia",
+		order: 12,
+		sectionNumber: "11.12",
+		title: "Composite bodies",
+		shortDescription: "Decompose complex assemblies and machined plates into simple primitives using $I_{\\text{total}} = \\sum_i (I_{\\text{CM},i} + m_i d_i^2)$ with negative masses for cutouts.",
+		conceptIntro: "Real mechanical components—pendulum arms, dumbbells, flywheels with lightening holes, and structural beams—are built from combinations of rods, disks, plates, and cutouts. Because moment of inertia is additive for a shared rotation axis, you can decompose any complex body into standard geometric parts, shift each part to the target axis via the parallel-axis theorem, and sum them.",
+		physicalInterpretation: "Treating drilled holes or cutouts as negative-mass shapes ($m_{\\text{hole}} < 0$, $I_{\\text{CM,hole}} < 0$) makes subtraction completely systematic! Always compute each component’s area or volume ratio carefully when finding $m_{\\text{hole}}$, and remember to shift BOTH the self-inertia $I_{\\text{CM},i}$ AND the $m_i d_i^2$ offset term to the same target axis.",
+		mathematicalFormulation: {
+			summary: "Superpose positive component shapes and negative hole shapes referenced to a single common axis.",
+			equations: [{
+				label: "Composite Superposition Law",
+				latex: "\\begin{aligned} I_{\\text{axis}} &= \\sum_i \\bigl(I_{\\text{CM},i} + m_i d_i^2\\bigr) \\\\ &\\quad - \\sum_j \\bigl(I_{\\text{CM},j}^{\\text{hole}} + m_j^{\\text{hole}} d_j^2\\bigr) \\end{aligned}",
+				context: "Each d is the perpendicular distance from that component’s own CM to the chosen axis."
+			}, {
+				label: "Composite Center of Mass",
+				latex: "\\vec{R}_{\\text{CM}} = \\frac{\\sum m_i \\vec{r}_i - \\sum m_j^{\\text{hole}} \\vec{r}_j}{M_{\\text{net}}}",
+				context: "Cutouts shift the remaining body’s center of mass away from the hole."
+			}]
+		},
+		visualExplanation: {
+			description: "A blue rectangular plate minus a red circular hole computes total inertia by subtracting both the hole’s self-inertia and its parallel-axis $m_h d^2$ term.",
+			diagram: {
+				kind: "moi-composite",
+				caption: "Additive and subtractive superposition for composite plates with holes."
+			}
+		},
+		workedExample: {
+			title: "Baton Made of Rod Plus Two End Spheres",
+			problem: "A uniform rod ($M_r = 1.2\\text{ kg}$, $L = 1.0\\text{ m}$) carries two small solid spheres ($m_s = 0.50\\text{ kg}$, $R = 0.10\\text{ m}$ each) centered at both ends ($d = 0.50\\text{ m}$). Find $I$ about the midpoint.",
+			given: [
+				"M_r = 1.2\\text{ kg}",
+				"L = 1.0\\text{ m}",
+				"m_s = 0.50\\text{ kg}",
+				"R = 0.10\\text{ m}",
+				"d = 0.50\\text{ m}"
+			],
+			steps: [
+				{
+					explanation: "Rod about center gives $I_{\\text{rod}} = \\frac{1}{12}M_r L^2$.",
+					math: "I_{\\text{rod}} = \\tfrac{1}{12}(1.2)(1.0)^2 = 0.100\\text{ kg}\\cdot\\text{m}^2"
+				},
+				{
+					explanation: "Each sphere adds $\\frac{2}{5}m_s R^2 + m_s d^2$.",
+					math: "I_{\\text{sphere}} = 0.4(0.50)(0.01) + 0.50(0.25) = 0.002 + 0.125 = 0.127\\text{ kg}\\cdot\\text{m}^2"
+				},
+				{
+					explanation: "Sum rod and both spheres.",
+					math: "I_{\\text{tot}} = 0.100 + 2(0.127) = 0.354\\text{ kg}\\cdot\\text{m}^2"
+				}
+			],
+			answer: "$I_{\\text{tot}} = 0.354\\text{ kg}\\cdot\\text{m}^2$."
+		},
+		simulationId: "inertia-composite-bodies",
+		checkYourUnderstanding: {
+			prompt: "When subtracting an off-center circular hole of mass $m_h$ located at distance $d$ from the rotation axis, which amount must be subtracted from $I_{\\text{full}}$?",
+			options: [
+				"Only I_cm,hole = ½ m_h r_h²",
+				"Only m_h d²",
+				"Both I_cm,hole + m_h d² together",
+				"Nothing if the hole is small"
+			],
+			correctIndex: 2,
+			explanation: "The missing material originally contributed $I_{\\text{CM,hole}} + m_h d^2$ about the rotation axis, so the full parallel-axis value must be subtracted."
+		},
+		keywords: [
+			"11.12",
+			"composite bodies",
+			"cutout",
+			"hole",
+			"superposition",
+			"negative mass"
+		]
+	},
+	{
+		id: "products-of-inertia",
+		chapterId: "moment-of-inertia",
+		order: 13,
+		sectionNumber: "11.13",
+		title: "Products of inertia",
+		shortDescription: "Measure rotational mass asymmetry across coordinate quadrants via $I_{xy} = -\\int xy\\,dm$ (and $I_{xz}, I_{yz}$), which govern dynamic bearing wobble.",
+		conceptIntro: "Moments of inertia $I_{xx}, I_{yy}, I_{zz}$ are always non-negative because coordinates appear squared. However, describing how an asymmetric 3D body responds to spin about an arbitrary axis also requires cross-coordinate pairings called products of inertia: $I_{xy} = -\\int xy\\,dm$, $I_{xz} = -\\int xz\\,dm$, and $I_{yz} = -\\int yz\\,dm$.",
+		physicalInterpretation: "Unlike $I_{xx}$, products of inertia can be positive, negative, or zero! Mass in Quadrants I and III ($xy > 0$) adds oppositely to mass in Quadrants II and IV ($xy < 0$). Whenever either coordinate axis is a plane of reflection symmetry, every $+xy$ element cancels a $-xy$ mirror element, driving $I_{xy} = 0$. Non-zero $I_{xz}$ or $I_{yz}$ on a car tire causes dynamic imbalance: spinning around $z$ tilts $\\vec{L}$ sideways, shaking the axle bearings even when the tire’s center of mass sits right on the shaft!",
+		mathematicalFormulation: {
+			summary: "Products of inertia pair two perpendicular coordinates and vanish across any plane of symmetry.",
+			equations: [{
+				label: "Off-Diagonal Tensor Products of Inertia",
+				latex: "\\begin{aligned} I_{xy} &= -\\sum m_i x_i y_i = -\\int x y\\,dm \\\\ I_{xz} &= -\\int x z\\,dm, \\quad I_{yz} = -\\int y z\\,dm \\end{aligned}",
+				context: "Tensor convention includes the minus sign so L = I·ω holds as a pure matrix product."
+			}, {
+				label: "Parallel-Axis Theorem for Products of Inertia",
+				latex: "I_{xy} = (I_{xy})_{\\text{CM}} - M x_{\\text{CM}} y_{\\text{CM}}",
+				context: "Shifted origins add −M x_CM y_CM (note sign!)."
+			}]
+		},
+		visualExplanation: {
+			description: "Two equal masses in Quadrants I and III share positive $xy > 0$, producing a non-zero product of inertia that cannot cancel unless rotated to principal axes.",
+			diagram: {
+				kind: "moi-products",
+				caption: "Asymmetric quadrant pairing produces non-zero product of inertia Ixy."
+			}
+		},
+		workedExample: {
+			title: "Two-Mass Rotor Product of Inertia",
+			problem: "Two $3.0\\text{ kg}$ counterweights sit in the $xy$-plane at $(+2.0\\text{ m}, +1.0\\text{ m})$ and $(-2.0\\text{ m}, -1.0\\text{ m})$. Find $I_{xy} = -\\sum m_i x_i y_i$.",
+			given: [
+				"m = 3.0\\text{ kg}",
+				"(x_1,y_1) = (2,1)",
+				"(x_2,y_2) = (-2,-1)"
+			],
+			steps: [{
+				explanation: "Evaluate $m_i x_i y_i$ for each counterweight.",
+				math: "m_1 x_1 y_1 = 3.0(2)(1) = +6.0, \\quad m_2 x_2 y_2 = 3.0(-2)(-1) = +6.0"
+			}, {
+				explanation: "Apply the negative sign in the tensor definition $I_{xy} = -\\sum m_i x_i y_i$.",
+				math: "I_{xy} = -(6.0 + 6.0) = -12.0\\text{ kg}\\cdot\\text{m}^2"
+			}],
+			answer: "$I_{xy} = -12.0\\text{ kg}\\cdot\\text{m}^2$ (even though CM is right at $(0,0)$!)."
+		},
+		simulationId: "inertia-products-tensor",
+		checkYourUnderstanding: {
+			prompt: "When is the product of inertia $I_{xy}$ guaranteed to be zero?",
+			options: [
+				"Whenever total mass is constant",
+				"Whenever the x-axis or y-axis is an axis of reflection symmetry for the mass distribution",
+				"Whenever the body is moving linearly",
+				"Never, for any finite mass"
+			],
+			correctIndex: 1,
+			explanation: "Reflection symmetry about $x=0$ or $y=0$ pairs every $(x, y)$ element with $(-x, y)$ or $(x, -y)$, canceling $\\int xy\\,dm = 0$."
+		},
+		keywords: [
+			"11.13",
+			"products of inertia",
+			"Ixy",
+			"Ixz",
+			"dynamic balance",
+			"symmetry"
+		]
+	},
+	{
+		id: "inertia-tensor",
+		chapterId: "moment-of-inertia",
+		order: 14,
+		sectionNumber: "11.14",
+		title: "Inertia tensor",
+		shortDescription: "Represent full 3D rotational inertia by the symmetric $3\\times 3$ matrix $\\mathbf{I}$ linking $\\vec{L} = \\mathbf{I}\\vec{\\omega}$, $K = \\frac{1}{2}\\vec{\\omega}\\cdot\\mathbf{I}\\vec{\\omega}$, and principal axes.",
+		conceptIntro: "In general 3D motion, angular momentum $\\vec{L}$ does NOT always point in the same direction as angular velocity $\\vec{\\omega}$! Instead, the linear map between $\\vec{\\omega}$ and $\\vec{L}$ is a symmetric $3 \\times 3$ matrix called the inertia tensor $\\mathbf{I}$. Diagonal entries hold moments of inertia ($I_{xx}, I_{yy}, I_{zz}$), while off-diagonal entries hold products of inertia ($I_{xy}, I_{xz}, I_{yz}$).",
+		physicalInterpretation: "Because $\\mathbf{I}$ is real and symmetric, the spectral theorem guarantees that every rigid body possesses three mutually orthogonal principal axes where all products of inertia vanish ($\\mathbf{I} = \\operatorname{diag}(I_1, I_2, I_3)$). Spinning freely along a principal axis keeps $\\vec{L} = I_p\\vec{\\omega}$ parallel to $\\vec{\\omega}$ with zero wobble; spinning off-axis causes $\\vec{L}$ and $\\vec{\\omega}$ to diverge, requiring bearing torques $\\vec{\\tau} = d\\vec{L}/dt$.",
+		mathematicalFormulation: {
+			summary: "Unifies 3D angular momentum, rotational energy, arbitrary-axis moments, and principal-axis diagonalization.",
+			equations: [{
+				label: "3×3 Inertia Tensor & Angular Momentum",
+				latex: "\\vec{L} = \\mathbf{I}\\vec{\\omega} = \\begin{pmatrix} I_{xx} & I_{xy} & I_{xz} \\\\ I_{xy} & I_{yy} & I_{yz} \\\\ I_{xz} & I_{yz} & I_{zz} \\end{pmatrix}\\begin{pmatrix}\\omega_x \\\\ \\omega_y \\\\ \\omega_z\\end{pmatrix}",
+				context: "Diagonal terms give scalar inertia; off-diagonal terms couple perpendicular axes."
+			}, {
+				label: "Kinetic Energy & Arbitrary Axis Moment",
+				latex: "\\begin{aligned} K_{\\text{rot}} &= \\tfrac{1}{2}\\vec{\\omega}^T \\mathbf{I} \\vec{\\omega} \\\\ I_{\\hat{n}} &= \\hat{n}^T \\mathbf{I} \\hat{n} \\end{aligned}",
+				context: "Unit vector n̂ recovers the scalar moment of inertia about any tilted 3D axis."
+			}]
+		},
+		visualExplanation: {
+			description: "A skewed rotor spinning with $\\vec{\\omega}$ along the vertical shaft produces a tilted angular momentum vector $\\vec{L} = \\mathbf{I}\\vec{\\omega}$ due to non-zero off-diagonal entries.",
+			diagram: {
+				kind: "moi-tensor",
+				caption: "3×3 Inertia Tensor generating L = I·ω misaligned from ω when off-diagonal terms are non-zero."
+			}
+		},
+		workedExample: {
+			title: "Computing L = I·ω With Non-Zero Off-Diagonal Entry",
+			problem: "A rotor has inertia tensor entries $I_{xx} = 4, I_{yy} = 5, I_{zz} = 6$, $I_{xz} = -2$, and $I_{xy} = I_{yz} = 0$ (all in $\\text{kg}\\cdot\\text{m}^2$). If $\\vec{\\omega} = (0, 0, 10\\text{ rad/s})$, find $\\vec{L}$ and $K_{\\text{rot}}$.",
+			given: [
+				"I_{zz} = 6",
+				"I_{xz} = -2",
+				"\\vec{\\omega} = (0, 0, 10)\\text{ rad/s}"
+			],
+			steps: [{
+				explanation: "Multiply the $3\\times 3$ matrix by $(0, 0, 10)^T$: only the third column contributes.",
+				math: "\\vec{L} = \\begin{pmatrix} I_{xz}\\omega_z \\\\ I_{yz}\\omega_z \\\\ I_{zz}\\omega_z \\end{pmatrix} = \\begin{pmatrix} -2(10) \\\\ 0 \\\\ 6(10) \\end{pmatrix} = (-20\\hat{i} + 60\\hat{k})\\text{ kg}\\cdot\\text{m}^2/\\text{s}"
+			}, {
+				explanation: "Compute rotational kinetic energy $K_{\\text{rot}} = \\frac{1}{2}\\vec{\\omega}\\cdot\\vec{L}$.",
+				math: "K_{\\text{rot}} = \\tfrac{1}{2}(10)(60) = 300\\text{ J}"
+			}],
+			answer: "$\\vec{L} = (-20\\hat{i} + 60\\hat{k})\\text{ kg}\\cdot\\text{m}^2/\\text{s}$ and $K_{\\text{rot}} = 300\\text{ J}$."
+		},
+		simulationId: "inertia-products-tensor",
+		checkYourUnderstanding: {
+			prompt: "If a rigid body spins purely about the $z$-axis ($\\vec{\\omega} = \\omega_z\\hat{k}$) and both $I_{xz} = 0$ and $I_{yz} = 0$, what direction does $\\vec{L}$ point?",
+			options: [
+				"Along the x-axis",
+				"Strictly parallel to ω along the z-axis (L = I_zz ω_z k̂)",
+				"At 45° in the xy-plane",
+				"Zero"
+			],
+			correctIndex: 1,
+			explanation: "Since $L_x = I_{xz}\\omega_z = 0$ and $L_y = I_{yz}\\omega_z = 0$, only $L_z = I_{zz}\\omega_z$ survives."
+		},
+		keywords: [
+			"11.14",
+			"inertia tensor",
+			"principal axes",
+			"3x3 matrix",
+			"L = I omega",
+			"wobble"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/momentOfInertia/exercises.ts
+var MOMENT_INERTIA_EXERCISES = [
+	{
+		id: "moi-q1",
+		chapterId: "moment-of-inertia",
+		topicId: "definition-of-moment-of-inertia",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Three small beads lie along a light rigid rod: $m_1 = 2.0\\text{ kg}$ at $r_1 = 1.0\\text{ m}$, $m_2 = 1.0\\text{ kg}$ at $r_2 = 2.0\\text{ m}$, and $m_3 = 0.50\\text{ kg}$ at $r_3 = 4.0\\text{ m}$ from the rotation axis. What is the total moment of inertia $I$ (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		numericAnswer: 14,
+		numericTolerance: .1,
+		unit: "kg·m²",
+		explanation: "$I = 2.0(1.0)^2 + 1.0(2.0)^2 + 0.50(4.0)^2 = 2.0 + 4.0 + 8.0 = 14.0\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q2",
+		chapterId: "moment-of-inertia",
+		topicId: "continuous-mass-distributions",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A slender rod of length $L = 2.0\\text{ m}$ lies along $x \\in [0, 2.0\\text{ m}]$ with non-uniform linear mass density $\\lambda(x) = 3.0\\,x$ (in $\\text{kg/m}$). Calculate its moment of inertia $I = \\int_0^L x^2 \\lambda(x)\\,dx$ about the origin $x = 0$ (in $\\text{kg}\\cdot\\text{m}^2$).",
+		numericAnswer: 12,
+		numericTolerance: .1,
+		unit: "kg·m²",
+		explanation: "$I = \\int_0^2 x^2 (3x)\\,dx = 3\\left[\\frac{x^4}{4}\\right]_0^2 = 3(4) = 12.0\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q3",
+		chapterId: "moment-of-inertia",
+		topicId: "radius-of-gyration",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A flywheel of total mass $M = 8.0\\text{ kg}$ has rotational inertia $I = 18.0\\text{ kg}\\cdot\\text{m}^2$ about its shaft. What is its radius of gyration $k$ (in $\\text{m}$)?",
+		numericAnswer: 1.5,
+		numericTolerance: .05,
+		unit: "m",
+		explanation: "$k = \\sqrt{I/M} = \\sqrt{18.0 / 8.0} = \\sqrt{2.25} = 1.50\\text{ m}$."
+	},
+	{
+		id: "moi-q4",
+		chapterId: "moment-of-inertia",
+		topicId: "parallel-axis-theorem",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A uniform solid disk of mass $M = 4.0\\text{ kg}$ and radius $R = 0.50\\text{ m}$ ($I_{\\text{CM}} = \\frac{1}{2}MR^2$) is pivoted about an axis perpendicular to the disk passing through its outer rim ($d = R$). What is its moment of inertia $I$ about this rim axis (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		diagram: {
+			kind: "moi-parallel-shift",
+			title: "Solid disk pivoted about a perpendicular rim axis at distance d = R from CM"
+		},
+		numericAnswer: 1.5,
+		numericTolerance: .05,
+		unit: "kg·m²",
+		explanation: "$I = I_{\\text{CM}} + Md^2 = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2 = 1.5(4.0)(0.50)^2 = 1.50\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q5",
+		chapterId: "moment-of-inertia",
+		topicId: "perpendicular-axis-theorem",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "For a thin uniform square plate of mass $M$ and side $a$ lying in the $xy$-plane centered at the origin, $I_z = \\frac{1}{6}Ma^2$. Using symmetry and the perpendicular-axis theorem, what is $I_x$ about the midplane axis in the plane?",
+		options: [
+			"$\\frac{1}{3}Ma^2$",
+			"$\\frac{1}{6}Ma^2$",
+			"$\\frac{1}{12}Ma^2$",
+			"$\\frac{1}{24}Ma^2$"
+		],
+		correctOptionIndex: 2,
+		explanation: "By symmetry $I_x = I_y$, and by the perpendicular-axis theorem $I_x + I_y = I_z \\implies 2I_x = \\frac{1}{6}Ma^2 \\implies I_x = \\frac{1}{12}Ma^2$."
+	},
+	{
+		id: "moi-q6",
+		chapterId: "moment-of-inertia",
+		topicId: "moments-of-inertia-rods",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A uniform meter stick of mass $M = 0.60\\text{ kg}$ and length $L = 1.0\\text{ m}$ is swung like a pendulum about a perpendicular pivot at one end. What is its moment of inertia $I_{\\text{end}}$ (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		numericAnswer: .2,
+		numericTolerance: .01,
+		unit: "kg·m²",
+		explanation: "$I_{\\text{end}} = \\frac{1}{3}ML^2 = \\frac{1}{3}(0.60)(1.0)^2 = 0.20\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q7",
+		chapterId: "moment-of-inertia",
+		topicId: "moments-of-inertia-rings",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A thin circular hoop of mass $M = 2.0\\text{ kg}$ and radius $R = 0.50\\text{ m}$ spins about an axis lying directly along one of its diameters (not its central $z$-axis). What is its moment of inertia $I_{\\text{dia}}$ (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		numericAnswer: .25,
+		numericTolerance: .02,
+		unit: "kg·m²",
+		explanation: "For a thin ring, $I_z = MR^2$, so by the perpendicular-axis theorem $I_{\\text{dia}} = \\frac{1}{2}MR^2 = 0.5(2.0)(0.50)^2 = 0.25\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q8",
+		chapterId: "moment-of-inertia",
+		topicId: "moments-of-inertia-disks",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A solid circular vinyl turntable platter has mass $M = 1.6\\text{ kg}$ and radius $R = 0.25\\text{ m}$. What is its moment of inertia about its central perpendicular spindle axis (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		numericAnswer: .05,
+		numericTolerance: .005,
+		unit: "kg·m²",
+		explanation: "$I = \\frac{1}{2}MR^2 = 0.5(1.6)(0.25)^2 = 0.8(0.0625) = 0.050\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q9",
+		chapterId: "moment-of-inertia",
+		topicId: "moments-of-inertia-cylinders",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A thick-walled hollow metal cylinder of mass $M = 4.0\\text{ kg}$ has inner radius $R_1 = 0.30\\text{ m}$ and outer radius $R_2 = 0.40\\text{ m}$. What is its moment of inertia about its central longitudinal axis (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		numericAnswer: .5,
+		numericTolerance: .02,
+		unit: "kg·m²",
+		explanation: "$I = \\frac{1}{2}M(R_1^2 + R_2^2) = 0.5(4.0)(0.09 + 0.16) = 2.0(0.25) = 0.50\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q10",
+		chapterId: "moment-of-inertia",
+		topicId: "moments-of-inertia-spheres",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A solid uniform bowling ball of mass $M = 5.0\\text{ kg}$ and radius $R = 0.10\\text{ m}$ rolls smoothly without slipping. What is its moment of inertia about a diameter (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		numericAnswer: .02,
+		numericTolerance: .002,
+		unit: "kg·m²",
+		explanation: "$I = \\frac{2}{5}MR^2 = 0.4(5.0)(0.10)^2 = 2.0(0.01) = 0.020\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q11",
+		chapterId: "moment-of-inertia",
+		topicId: "moments-of-inertia-spherical-shells",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "A solid sphere and a thin hollow spherical shell of identical mass $M$ and radius $R$ are released simultaneously from rest at the top of a rough incline and roll without slipping. Which reaches the bottom first and why?",
+		options: [
+			"Both arrive simultaneously because total mass M and radius R are identical",
+			"The spherical shell arrives first because its larger I stores more rotational energy",
+			"The solid sphere arrives first because its smaller shape factor (2/5 < 2/3) puts more energy into translation",
+			"The heavier one would arrive first if gravity changed"
+		],
+		correctOptionIndex: 2,
+		explanation: "Rolling acceleration scales as $a = \\frac{g\\sin\\theta}{1 + c}$, where $c = I/(MR^2)$. Since $2/5 = 0.40 < 2/3 \\approx 0.67$, the solid sphere accelerates faster and wins."
+	},
+	{
+		id: "moi-q12",
+		chapterId: "moment-of-inertia",
+		topicId: "composite-bodies",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "A uniform disk of radius $R$ originally has moment of inertia $I_{\\text{full}} = 32\\text{ kg}\\cdot\\text{m}^2$ ($\\frac{1}{2}M_{\\text{full}}R^2$) about its center $O$. A circular hole of radius $R/2$ is punched out with its center at $d = R/2$ from $O$. What is the remaining disk’s moment of inertia $I_{\\text{rem}}$ about $O$ (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		diagram: {
+			kind: "moi-composite-cutout",
+			title: "Disk with off-center circular cutout of radius R/2 centered at R/2 from origin O"
+		},
+		numericAnswer: 26,
+		numericTolerance: .2,
+		unit: "kg·m²",
+		explanation: "Area scales as radius squared, so removed mass is $m_h = M_{\\text{full}}/4$. Hole self-inertia is $\\frac{1}{2}m_h(R/2)^2 = I_{\\text{full}}/16 = 2$, plus shift $m_h(R/2)^2 = I_{\\text{full}}/8 = 4$, giving $I_{\\text{hole},O} = 6$. Thus $I_{\\text{rem}} = 32 - 6 = 26\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q13",
+		chapterId: "moment-of-inertia",
+		topicId: "products-of-inertia",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "Two point masses $m = 2.0\\text{ kg}$ each are mounted in the $xy$-plane at $(+1.0\\text{ m}, +2.0\\text{ m})$ and $(-1.0\\text{ m}, -2.0\\text{ m})$. Using the standard inertia-tensor sign convention $I_{xy} = -\\sum m_i x_i y_i$, what is $I_{xy}$ (in $\\text{kg}\\cdot\\text{m}^2$)?",
+		diagram: {
+			kind: "moi-product-weights",
+			title: "Symmetric off-axis mass pair producing non-zero product of inertia I_xy"
+		},
+		numericAnswer: -8,
+		numericTolerance: .1,
+		unit: "kg·m²",
+		explanation: "$I_{xy} = -\\left[2.0(1.0)(2.0) + 2.0(-1.0)(-2.0)\\right] = -(4.0 + 4.0) = -8.0\\text{ kg}\\cdot\\text{m}^2$."
+	},
+	{
+		id: "moi-q14",
+		chapterId: "moment-of-inertia",
+		topicId: "inertia-tensor",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "When a rigid body rotates with angular velocity $\\vec{\\omega}$ strictly along one of its principal axes of inertia, which statement is true?",
+		options: [
+			"The inertia tensor off-diagonal entries $I_{xz}, I_{yz}$ remain large and cause bearing wobble",
+			"Angular momentum $\\vec{L} = \\mathbf{I}\\vec{\\omega}$ is strictly parallel to $\\vec{\\omega}$ ($\\vec{L} = I_p \\vec{\\omega}$)",
+			"Kinetic energy becomes zero",
+			"All three principal moments must be zero"
+		],
+		correctOptionIndex: 1,
+		explanation: "Along a principal axis, the inertia tensor is diagonal in that frame, so $\\vec{L} = I_p\\vec{\\omega}$ aligns cleanly with $\\vec{\\omega}$ and dynamic bearing imbalance vanishes."
+	}
+];
+// src/content/subjects/classicalMechanics/rigidBodyDynamics/topics.ts
+var RIGID_BODY_TOPICS = [
+	{
+		id: "rigid-body-motion",
+		chapterId: "rigid-body-dynamics",
+		order: 1,
+		sectionNumber: "12.1",
+		title: "Rigid-body motion",
+		shortDescription: "Idealized extended bodies with fixed inter-particle distances, six spatial degrees of freedom, and rigid velocity fields.",
+		conceptIntro: "Real macroscopic objects—flywheels, bridges, tops, spacecraft—are not mathematical points. A rigid body is an idealized system of particles in which the Euclidean distance between every pair of material points remains strictly constant regardless of applied forces. Because internal deformations are neglected, an unconstrained body in 3D space needs only six independent coordinates: three for the location of a reference point (almost always the center of mass $\\vec{R}_{\\text{CM}}$) and three angles specifying spatial orientation.",
+		physicalInterpretation: "Rigidity links every particle in the body through a single global angular velocity vector $\\vec{\\omega}$. Two points separated by displacement $\\vec{r}_{ij}$ can never move toward or away from each other along the line joining them, meaning their relative velocity $\\vec{v}_i - \\vec{v}_j$ must always be strictly perpendicular to $\\vec{r}_{ij}$—a pure local rotation $\\vec{\\omega} \\times \\vec{r}_{ij}$.",
+		mathematicalFormulation: {
+			summary: "Constant pairwise distances constrain all internal velocities to share one common angular velocity $\\vec{\\omega}$ across the entire body.",
+			equations: [
+				{
+					label: "Rigidity Distance Constraint",
+					latex: "|\\vec{r}_i(t) - \\vec{r}_j(t)| = d_{ij} = \\text{constant}",
+					context: "Holds for every pair of points i and j inside a rigid solid."
+				},
+				{
+					label: "Rigid-Body Velocity Field",
+					latex: "\\vec{v}_i = \\vec{v}_{\\text{CM}} + \\vec{\\omega} \\times \\vec{r}_i'",
+					context: "Here rᵢ′ = rᵢ − R_CM locates particle i relative to the center of mass."
+				},
+				{
+					label: "Relative Rigidity Condition",
+					latex: "(\\vec{v}_i - \\vec{v}_j)\\cdot (\\vec{r}_i - \\vec{r}_j) = 0",
+					context: "Zero relative velocity component along the connecting segment prevents stretching."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "Every point on a spinning, moving rigid plate carries the same base velocity v_CM plus a tangential swirl ω × r′ perpendicular to its position relative to the center of mass.",
+			diagram: {
+				kind: "rb-motion",
+				caption: "Rigid-body velocity field combining uniform translation v_CM and rigid swirl ω × r′"
+			}
+		},
+		workedExample: {
+			title: "Tip Velocity of a Translating and Spinning Rotor Blade",
+			problem: "A rigid drone propeller of radius $R = 0.50\\text{ m}$ translates forward at $\\vec{v}_{\\text{CM}} = 6.0\\hat{i}\\text{ m/s}$ while spinning in the $xy$-plane at $\\vec{\\omega} = 20\\hat{k}\\text{ rad/s}$. Find the velocity of the blade tip currently at $\\vec{r}' = +0.50\\hat{j}\\text{ m}$.",
+			given: [
+				"\\vec{v}_{\\text{CM}} = 6.0\\hat{i}\\text{ m/s}",
+				"\\vec{\\omega} = 20\\hat{k}\\text{ rad/s}",
+				"\\vec{r}' = 0.50\\hat{j}\\text{ m}"
+			],
+			steps: [{
+				explanation: "Compute the rotational velocity contribution $\\vec{\\omega} \\times \\vec{r}'$:",
+				math: "\\vec{\\omega}\\times\\vec{r}' = (20\\hat{k})\\times(0.50\\hat{j}) = -10.0\\hat{i}\\text{ m/s}"
+			}, {
+				explanation: "Add center-of-mass translation $\\vec{v}_{\\text{CM}}$:",
+				math: "\\vec{v}_{\\text{tip}} = 6.0\\hat{i} + (-10.0\\hat{i}) = -4.0\\hat{i}\\text{ m/s}"
+			}],
+			answer: "$-4.0\\hat{i}\\text{ m/s}$ (the advancing side moves at $+16.0\\text{ m/s}$ while this retreating tip moves backward at $4.0\\text{ m/s}$)."
+		},
+		simulationId: "rb-translation-rolling",
+		checkYourUnderstanding: {
+			prompt: "How many independent degrees of freedom describe an unconstrained rigid body moving freely in 3D space?",
+			options: [
+				"3 (only translation)",
+				"4 (3 position + 1 angle)",
+				"6 (3 CM coordinates + 3 orientation angles)",
+				"9 (all tensor entries)"
+			],
+			correctIndex: 2,
+			explanation: "Three coordinates locate the center of mass and three Euler angles orient the body-fixed axes in 3D space."
+		},
+		keywords: [
+			"rigid body",
+			"degrees of freedom",
+			"velocity field",
+			"rigidity constraint",
+			"12.1"
+		]
+	},
+	{
+		id: "translation-and-rotation",
+		chapterId: "rigid-body-dynamics",
+		order: 2,
+		sectionNumber: "12.2",
+		title: "Translation and rotation",
+		shortDescription: "Mozzi–Chasles decomposition separating center-of-mass translation from rotation about CM, and the instantaneous center of rotation.",
+		conceptIntro: "Any general displacement of a rigid body can be decomposed cleanly into a translation of its center of mass $\\vec{R}_{\\text{CM}}$ plus a rotation around an axis passing through that center of mass. Remarkably, Newton’s equations separate just as cleanly: the total external force drives $\\vec{R}_{\\text{CM}}$ as if all mass lived at a single point, while the net external torque about CM governs the angular momentum $\\vec{L}_{\\text{CM}}$ regardless of whether CM is accelerating.",
+		physicalInterpretation: "In planar motion, you can also view the combination of translation $\\vec{v}_{\\text{CM}}$ and spin $\\vec{\\omega}$ at any single instant as a pure rotation around a unique point called the Instantaneous Center of Zero Velocity (IC). For a wheel rolling without slipping on flat ground, the bottom contact point is the IC at every instant.",
+		mathematicalFormulation: {
+			summary: "Translation of the center of mass and rotation about the center of mass obey independent dynamical equations.",
+			equations: [{
+				label: "Decoupled Translational & Rotational Laws",
+				latex: "\\begin{aligned} \\sum \\vec{F}_{\\text{ext}} &= M\\vec{A}_{\\text{CM}} \\\\ \\sum \\vec{\\tau}_{\\text{CM,ext}} &= \\frac{d\\vec{L}_{\\text{CM}}}{dt} \\end{aligned}",
+				context: "Even when CM accelerates, torque about CM equals dL_CM/dt with zero pseudo-force torque."
+			}, {
+				label: "Instantaneous Center Velocity Field (Planar)",
+				latex: "\\vec{v}(P) = \\vec{\\omega} \\times (\\vec{r}_P - \\vec{r}_{\\text{IC}})",
+				context: "Speed of every point P scales linearly with its distance from the instantaneous center IC."
+			}]
+		},
+		visualExplanation: {
+			description: "Uniform translation plus pure CM rotation add vectorially on a rolling wheel: zero velocity at the bottom IC, v_CM at the hub, and 2v_CM at the top.",
+			diagram: {
+				kind: "rb-translation-rotation",
+				caption: "Superposition of pure translation and pure rotation creating zero contact velocity at IC"
+			}
+		},
+		workedExample: {
+			title: "Top and Side Velocities via the Instantaneous Center",
+			problem: "A bicycle wheel of radius $R = 0.35\\text{ m}$ rolls without slipping at $v_{\\text{CM}} = 8.0\\text{ m/s}$. Using the Instantaneous Center at the road contact point, determine the speed of the top rim and of a point at hub height on the forward edge.",
+			given: [
+				"v_{\\text{CM}} = 8.0\\text{ m/s}",
+				"r_{\\text{top}} = 2R",
+				"r_{\\text{front}} = \\sqrt{R^2 + R^2} = \\sqrt{2}\\,R"
+			],
+			steps: [{
+				explanation: "Since $v_{\\text{CM}} = \\omega R = 8.0\\text{ m/s}$, velocity scales directly with distance from IC:",
+				math: "v_{\\text{top}} = \\omega(2R) = 2v_{\\text{CM}} = 16.0\\text{ m/s}"
+			}, {
+				explanation: "The forward rim point lies at distance $\\sqrt{2}R$ from the bottom contact IC:",
+				math: "v_{\\text{front}} = \\omega(\\sqrt{2}R) = \\sqrt{2}\\,v_{\\text{CM}} \\approx 11.3\\text{ m/s}"
+			}],
+			answer: "$v_{\\text{top}} = 16.0\\text{ m/s}$ horizontally forward; $v_{\\text{front}} \\approx 11.3\\text{ m/s}$ angled $45^\\circ$ downward-forward."
+		},
+		simulationId: "rb-translation-rolling",
+		checkYourUnderstanding: {
+			prompt: "For a rigid body accelerating rapidly under external forces, why can we still write τ_CM = dL_CM/dt without adding a fictitious force torque?",
+			options: [
+				"Because angular momentum is always zero at CM",
+				"Because the uniform inertial pseudo-force −mᵢ A_CM acts effectively through CM, producing zero net torque about CM",
+				"Because external forces cannot exert torque on a moving body",
+				"Only if mass is concentrated at the rim"
+			],
+			correctIndex: 1,
+			explanation: "Since $\\sum m_i \\vec{r}_i' = \\vec{0}$, the fictitious inertial torque $-(\\sum m_i \\vec{r}_i')\\times\\vec{A}_{\\text{CM}}$ vanishes identically about CM."
+		},
+		keywords: [
+			"translation",
+			"rotation",
+			"instantaneous center",
+			"chasles",
+			"12.2"
+		]
+	},
+	{
+		id: "rotational-kinetic-energy",
+		chapterId: "rigid-body-dynamics",
+		order: 3,
+		sectionNumber: "12.3",
+		title: "Rotational kinetic energy",
+		shortDescription: "Kinetic energy of pure fixed-axis rotation K_rot = ½Iω² and the general 3D tensor quadratic form ½ωᵀIω.",
+		conceptIntro: "When a rigid body rotates about a fixed axis (or spins purely about a stationary center of mass), every particle moves in a circle of perpendicular radius $r_i$ with speed $v_i = \\omega r_i$. Summing all individual particle kinetic energies $\\frac{1}{2}m_i v_i^2$ collects every geometric detail of the body into its moment of inertia $I$, yielding the exact rotational counterpart of translational kinetic energy.",
+		physicalInterpretation: "Rotational kinetic energy is not a new fundamental type of energy—it is simply the organized sum of ordinary $\\frac{1}{2}m_i v_i^2$ motion across billions of atoms locked onto circular orbits around the spin axis. In full 3D rotation, $\\vec{\\omega}$ may span multiple principal axes simultaneously, turning $K_{\\text{rot}}$ into an energy ellipsoid in $\\vec{\\omega}$-space.",
+		mathematicalFormulation: {
+			summary: "Fixed-axis rotational energy depends quadratically on angular speed $\\omega$, while 3D arbitrary rotation contracts $\\vec{\\omega}$ with $\\vec{L} = \\mathbf{I}\\vec{\\omega}$.",
+			equations: [{
+				label: "Fixed-Axis Rotational Kinetic Energy",
+				latex: "K_{\\text{rot}} = \\sum_i \\tfrac{1}{2}m_i (\\omega r_i)^2 = \\tfrac{1}{2}I\\omega^2",
+				context: "Direct analog of K_trans = ½mv², with mass m → inertia I and speed v → ω."
+			}, {
+				label: "3D Tensor & Principal-Axis Energy",
+				latex: "\\begin{aligned} K_{\\text{rot}} &= \\tfrac{1}{2}\\vec{\\omega}\\cdot\\vec{L} = \\tfrac{1}{2}\\vec{\\omega}^T\\mathbf{I}\\vec{\\omega} \\\\ &= \\tfrac{1}{2}(I_1\\omega_1^2 + I_2\\omega_2^2 + I_3\\omega_3^2) \\end{aligned}",
+				context: "Diagonalized in the body’s principal-axis frame."
+			}]
+		},
+		visualExplanation: {
+			description: "Energy storage in a flywheel concentrates near the outer rim where both velocity v = ωr and r²-weighted mass elements contribute strongly to ½Iω².",
+			diagram: {
+				kind: "rb-rotational-ke",
+				caption: "Spinning rotor storing energy ½Iω² across concentric rings with speeds v = ωr"
+			}
+		},
+		workedExample: {
+			title: "Flywheel Energy Storage in a Precision Gyro Rotor",
+			problem: "A solid cylindrical flywheel of mass $M = 10\\text{ kg}$ and radius $R = 0.20\\text{ m}$ spins at $1200\\text{ rpm}$. Calculate its rotational kinetic energy $K_{\\text{rot}}$.",
+			given: [
+				"M = 10\\text{ kg}",
+				"R = 0.20\\text{ m}",
+				"N = 1200\\text{ rpm}"
+			],
+			steps: [{
+				explanation: "Convert spin rate to radians per second and compute disk inertia $I = \\frac{1}{2}MR^2$:",
+				math: "\\omega = \\frac{1200 \\times 2\\pi}{60} = 40\\pi\\text{ rad/s}, \\quad I = 0.5(10)(0.20)^2 = 0.20\\text{ kg}\\cdot\\text{m}^2"
+			}, {
+				explanation: "Evaluate rotational kinetic energy $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$:",
+				math: "K_{\\text{rot}} = \\tfrac{1}{2}(0.20)(40\\pi)^2 = 160\\pi^2 \\approx 1579\\text{ J}"
+			}],
+			answer: "$K_{\\text{rot}} \\approx 1.58\\text{ kJ}$."
+		},
+		simulationId: "rb-translation-rolling",
+		checkYourUnderstanding: {
+			prompt: "If a spinning flywheel keeps constant angular momentum L while a clutch cuts its moment of inertia I in half, what happens to its rotational kinetic energy?",
+			options: [
+				"It halves",
+				"It stays constant",
+				"It doubles, because K = L²/(2I)",
+				"It quadruples"
+			],
+			correctIndex: 2,
+			explanation: "Writing $K_{\\text{rot}} = L^2 / (2I)$ shows that halving $I$ at constant $L$ doubles kinetic energy (internal work was done pulling mass inward)."
+		},
+		keywords: [
+			"rotational kinetic energy",
+			"flywheel",
+			"principal axes",
+			"12.3"
+		]
+	},
+	{
+		id: "general-rigid-body-kinetic-energy",
+		chapterId: "rigid-body-dynamics",
+		order: 4,
+		sectionNumber: "12.4",
+		title: "General rigid-body kinetic energy",
+		shortDescription: "König’s theorem splitting total kinetic energy cleanly into CM translation plus rotation about the center of mass.",
+		conceptIntro: "When a body both translates and tumbles through space—such as a thrown wrench, a rolling wheel, or a spinning planet—its total kinetic energy is still the sum $\\sum \\frac{1}{2}m_i v_i^2$. Expanding $\\vec{v}_i = \\vec{v}_{\\text{CM}} + \\vec{\\omega}\\times\\vec{r}_i'$ produces a potential cross term proportional to $\\sum m_i \\vec{r}_i'$. Because the center of mass satisfies $\\sum m_i \\vec{r}_i' = \\vec{0}$ by definition, that cross term vanishes completely!",
+		physicalInterpretation: "König’s theorem proves that total kinetic energy never carries an interference penalty between moving and spinning: it is strictly additive, $K = \\frac{1}{2}Mv_{\\text{CM}}^2 + \\frac{1}{2}I_{\\text{CM}}\\omega^2$. For planar rolling without slipping, you can alternatively evaluate pure rotation about the Instantaneous Center of Zero Velocity: $K = \\frac{1}{2}I_{\\text{IC}}\\omega^2$, and the parallel-axis theorem guarantees both formulas match identically.",
+		mathematicalFormulation: {
+			summary: "Total kinetic energy equals CM translational energy plus rotational energy about CM (or equivalently pure rotation about the IC).",
+			equations: [{
+				label: "König’s Kinetic Energy Theorem",
+				latex: "K = \\tfrac{1}{2}M v_{\\text{CM}}^2 + \\tfrac{1}{2}I_{\\text{CM}}\\omega^2",
+				context: "Cross term vanishes strictly because Σ mᵢ rᵢ′ = 0 relative to CM."
+			}, {
+				label: "Instantaneous-Center Equivalence (Rolling)",
+				latex: "K = \\tfrac{1}{2}I_{\\text{IC}}\\omega^2 = \\tfrac{1}{2}(I_{\\text{CM}} + MR^2)\\omega^2",
+				context: "Parallel-axis theorem confirms equivalence whenever v_CM = ωR."
+			}]
+		},
+		visualExplanation: {
+			description: "Side-by-side energy accounting for a rolling hoop vs. solid sphere: both share translational ½Mv_CM², while shape factor c = I_CM/(MR²) sets the rotational slice.",
+			diagram: {
+				kind: "rb-general-ke",
+				caption: "König decomposition K = K_trans + K_rot and equivalent I_IC rotation about contact point"
+			}
+		},
+		workedExample: {
+			title: "Total Kinetic Energy of a Rolling Solid Cylinder",
+			problem: "A uniform solid cylinder of mass $M = 4.0\\text{ kg}$ and radius $R = 0.25\\text{ m}$ rolls without slipping along a level floor at $v_{\\text{CM}} = 6.0\\text{ m/s}$. Find $K_{\\text{trans}}$, $K_{\\text{rot}}$, and total kinetic energy $K$.",
+			given: [
+				"M = 4.0\\text{ kg}",
+				"v_{\\text{CM}} = 6.0\\text{ m/s}",
+				"I_{\\text{CM}} = \\tfrac{1}{2}MR^2"
+			],
+			steps: [{
+				explanation: "Compute center-of-mass translational kinetic energy:",
+				math: "K_{\\text{trans}} = \\tfrac{1}{2}Mv_{\\text{CM}}^2 = \\tfrac{1}{2}(4.0)(6.0)^2 = 72.0\\text{ J}"
+			}, {
+				explanation: "Substitute $\\omega = v_{\\text{CM}}/R$ and $I_{\\text{CM}} = \\frac{1}{2}MR^2$ into $K_{\\text{rot}}$:",
+				math: "K_{\\text{rot}} = \\tfrac{1}{2}\\left(\\tfrac{1}{2}MR^2\\right)\\left(\\frac{v_{\\text{CM}}}{R}\\right)^2 = \\tfrac{1}{4}Mv_{\\text{CM}}^2 = 36.0\\text{ J}"
+			}],
+			answer: "$K_{\\text{trans}} = 72.0\\text{ J}$, $K_{\\text{rot}} = 36.0\\text{ J}$, and $K_{\\text{total}} = 108.0\\text{ J}$ (two-thirds translational, one-third rotational)."
+		},
+		simulationId: "rb-translation-rolling",
+		checkYourUnderstanding: {
+			prompt: "What percentage of total kinetic energy is rotational for a thin circular ring (I_CM = MR²) rolling without slipping?",
+			options: [
+				"28.6%",
+				"33.3%",
+				"50.0%",
+				"66.7%"
+			],
+			correctIndex: 2,
+			explanation: "Since $K_{\\text{rot}}/K = \\frac{c}{1+c}$ and $c = 1$ for a ring, $1/(1+1) = 50.0\\%$."
+		},
+		keywords: [
+			"konig theorem",
+			"general kinetic energy",
+			"translational and rotational",
+			"12.4"
+		]
+	},
+	{
+		id: "rolling-body-dynamics",
+		chapterId: "rigid-body-dynamics",
+		order: 5,
+		sectionNumber: "12.5",
+		title: "Rolling-body dynamics",
+		shortDescription: "Coupled incline acceleration a = g sin θ / (1 + c), static friction torque, and the critical slip boundary μ_s ≥ [c/(1+c)] tan θ.",
+		conceptIntro: "When a sphere, cylinder, or hoop rolls down a hill of angle $\\theta$, gravity pulls through the center of mass and therefore exerts zero torque about CM. The rolling spin is driven entirely by static friction $f_s$ gripping the ramp upward! Because pure rolling locks $a_{\\text{CM}} = \\alpha R$, Newton’s translational and rotational equations fix both the acceleration and the exact static friction needed.",
+		physicalInterpretation: "Higher shape factor $c = I_{\\text{CM}}/(MR^2)$ means more rotational inertia demands a larger static friction torque, holding back the center of mass. Remarkably, mass $M$ and radius $R$ cancel out completely—a tiny marble and a giant boulder of the same geometry tie in a rolling race, provided $\\mu_s$ exceeds the critical no-slip threshold.",
+		mathematicalFormulation: {
+			summary: "Solving $Mg\\sin\\theta - f_s = Ma_{\\text{CM}}$ with $f_s R = c M R^2 (a_{\\text{CM}}/R)$ yields universal shape-factor scaling.",
+			equations: [{
+				label: "Pure-Rolling Incline Acceleration",
+				latex: "a_{\\text{CM}} = \\frac{g\\sin\\theta}{1 + c}, \\qquad c = \\frac{I_{\\text{CM}}}{MR^2}",
+				context: "Solid sphere (c=2/5) beats disk (1/2), spherical shell (2/3), and ring (1)."
+			}, {
+				label: "Required Friction & Critical Slip Coefficient",
+				latex: "f_s = \\frac{c}{1 + c}Mg\\sin\\theta, \\qquad \\mu_{\\text{crit}} = \\frac{c}{1 + c}\\tan\\theta",
+				context: "If μ_s < μ_crit, the body slides and spins simultaneously with f_k = μ_k N."
+			}]
+		},
+		visualExplanation: {
+			description: "Free-body diagram on an incline showing gravity mg, normal support N, and static friction f_s generating clockwise torque f_s R without dissipating energy.",
+			diagram: {
+				kind: "rb-rolling-dynamics",
+				caption: "Coupled force and torque FBD for a round body rolling without slipping on an incline"
+			}
+		},
+		workedExample: {
+			title: "Critical Static Friction for a Solid Sphere on a Steep Ramp",
+			problem: "A uniform solid sphere ($c = 2/5$) is released from rest on a $37^\\circ$ incline ($\\tan 37^\\circ \\approx 0.750$). What minimum coefficient of static friction $\\mu_s$ prevents slipping, and what is its acceleration ($g = 10\\text{ m/s}^2$, $\\sin 37^\\circ = 0.60$)?",
+			given: [
+				"c = 2/5 = 0.40",
+				"\\sin 37^\\circ = 0.60",
+				"\\tan 37^\\circ = 0.75"
+			],
+			steps: [{
+				explanation: "Evaluate the pure-rolling acceleration $a_{\\text{CM}} = \\frac{g\\sin\\theta}{1 + c}$:",
+				math: "a_{\\text{CM}} = \\frac{10(0.60)}{1 + 0.40} = \\frac{6.0}{1.4} \\approx 4.29\\text{ m/s}^2"
+			}, {
+				explanation: "Find the minimum friction coefficient $\\mu_{\\text{crit}} = \\frac{c}{1 + c}\\tan\\theta$:",
+				math: "\\mu_{\\text{crit}} = \\frac{0.40}{1.40}(0.75) = \\frac{2}{7}(0.75) \\approx 0.214"
+			}],
+			answer: "$a_{\\text{CM}} \\approx 4.29\\text{ m/s}^2$, requiring $\\mu_s \\ge 0.214$ for pure rolling."
+		},
+		simulationId: "rb-translation-rolling",
+		checkYourUnderstanding: {
+			prompt: "During pure rolling down a ramp (static friction, no slipping), how much mechanical energy is dissipated into heat by static friction f_s?",
+			options: [
+				"All of the potential energy mgh",
+				"Zero—the instantaneous velocity of the contact point is zero, so f_s does zero net work",
+				"Half of the rotational kinetic energy",
+				"Equal to μ_s m g h"
+			],
+			correctIndex: 1,
+			explanation: "Static friction acts at the Instantaneous Center where $\\vec{v}_{\\text{contact}} = \\vec{0}$, so $P = \\vec{f}_s\\cdot\\vec{v}_{\\text{contact}} = 0$ and total mechanical energy is conserved."
+		},
+		keywords: [
+			"rolling dynamics",
+			"critical friction",
+			"incline",
+			"shape factor",
+			"12.5"
+		]
+	},
+	{
+		id: "rotational-equations-of-motion",
+		chapterId: "rigid-body-dynamics",
+		order: 6,
+		sectionNumber: "12.6",
+		title: "Rotational equations of motion",
+		shortDescription: "Fixed-axis dynamics τ_net = Iα, coupled spool/pulley tension systems, and rotational work-energy W_rot = ∫τ dθ.",
+		conceptIntro: "To predict the motion of any rigid mechanism—a massive pulley driving an Atwood block, an unwinding yo-yo, or a hinged beam released from horizontal—you combine Newton’s Second Law for each translating mass with the rotational equation of motion $\\tau_{\\text{net}} = I\\alpha$ for each rigid rotor, linked by geometric no-slip rope constraints ($a = \\alpha R$).",
+		physicalInterpretation: "Unlike an idealized massless pulley where rope tension stays equal on both sides, an accelerating massive pulley requires a genuine torque difference $(T_2 - T_1)R = I\\alpha$ to spin up. Equivalently, integrating torque over swept angle yields rotational work $\\int \\tau\\,d\\theta = \\Delta K_{\\text{rot}}$.",
+		mathematicalFormulation: {
+			summary: "Fixed-axis torque drives angular acceleration $\\alpha$ and transfers mechanical work across angular displacements.",
+			equations: [
+				{
+					label: "Fixed-Axis Rotational Equation of Motion",
+					latex: "\\tau_{\\text{net},z} = \\sum_k (\\vec{r}_k \\times \\vec{F}_k)_z = I\\alpha",
+					context: "Applies cleanly about any fixed axis or the body’s CM."
+				},
+				{
+					label: "Unwinding Yo-Yo / Massive Pulley",
+					latex: "\\begin{aligned} Mg - T &= Ma_{\\text{CM}} \\\\ T R &= I_{\\text{CM}}\\alpha, \\quad a_{\\text{CM}} = \\alpha R \\end{aligned}",
+					context: "Eliminating T yields a_CM = g / (1 + I_CM/(MR²))."
+				},
+				{
+					label: "Rotational Work & Power",
+					latex: "W_{\\text{rot}} = \\int_{\\theta_1}^{\\theta_2} \\tau_z\\,d\\theta = \\Delta K_{\\text{rot}}, \\qquad P = \\tau_z \\omega",
+					context: "Instantaneous mechanical power delivered to a rotating shaft."
+				}
+			]
+		},
+		visualExplanation: {
+			description: "Unwinding spool (yo-yo) vs. falling-mass flywheel: rope tension pulls up on CM while simultaneously applying tangential torque TR to spin up I_CM.",
+			diagram: {
+				kind: "rb-equations-motion",
+				caption: "Coupled force and torque balance on an unwinding rigid spool / massive pulley"
+			}
+		},
+		workedExample: {
+			title: "Falling Bucket Spinning a Massive Cylindrical Drum",
+			problem: "A bucket of mass $m = 2.0\\text{ kg}$ hangs from a light cord wrapped around a solid drum of mass $M = 4.0\\text{ kg}$ ($I = \\frac{1}{2}MR^2$) mounted on frictionless axle bearings. Find the downward acceleration $a$ of the bucket ($g = 9.8\\text{ m/s}^2$).",
+			given: [
+				"m = 2.0\\text{ kg}",
+				"M = 4.0\\text{ kg}",
+				"I = \\tfrac{1}{2}MR^2"
+			],
+			steps: [{
+				explanation: "Write Newton II for the bucket and $\\tau = I\\alpha$ for the drum:",
+				math: "mg - T = ma, \\qquad TR = \\left(\\tfrac{1}{2}MR^2\\right)\\frac{a}{R} \\implies T = \\tfrac{1}{2}Ma"
+			}, {
+				explanation: "Substitute $T = \\frac{1}{2}Ma$ into the bucket equation and solve for $a$:",
+				math: "a = \\frac{mg}{m + \\tfrac{1}{2}M} = \\frac{2.0(9.8)}{2.0 + 2.0} = 4.90\\text{ m/s}^2"
+			}],
+			answer: "$a = 4.90\\text{ m/s}^2$ (half of free-fall gravity, with cord tension $T = 9.8\\text{ N}$)."
+		},
+		simulationId: "rb-pendulums",
+		checkYourUnderstanding: {
+			prompt: "A heavy cord unwinds without slipping from a solid disk yo-yo (c = ½) falling straight down. What is the yo-yo’s downward acceleration?",
+			options: [
+				"g",
+				"(2/3) g",
+				"(1/2) g",
+				"(1/3) g"
+			],
+			correctIndex: 1,
+			explanation: "Just like rolling down a vertical $90^\\circ$ incline, $a = \\frac{g}{1 + 1/2} = \\frac{2}{3}g$."
+		},
+		keywords: [
+			"rotational equations of motion",
+			"yo-yo",
+			"massive pulley",
+			"rotational work",
+			"12.6"
+		]
+	},
+	{
+		id: "physical-pendulum",
+		chapterId: "rigid-body-dynamics",
+		order: 7,
+		sectionNumber: "12.7",
+		title: "Physical pendulum",
+		shortDescription: "Small-angle oscillations of an arbitrary rigid body pivoted distance d from CM, reduced length L_eq = I/(Md), and minimum period at d = k_CM.",
+		conceptIntro: "Any rigid body suspended from a horizontal frictionless pivot a distance $d$ from its center of mass oscillates back and forth under gravity as a physical pendulum. Unlike an idealized point bob on a massless string, the body’s extended mass distribution resists angular acceleration through its full pivot inertia $I_{\\text{pivot}} = I_{\\text{CM}} + Md^2$.",
+		physicalInterpretation: "Matching the physical pendulum’s period to a simple pendulum defines the reduced (equivalent) length $L_{\\text{eq}} = \\frac{I_{\\text{pivot}}}{Md} = d + \\frac{k_{\\text{CM}}^2}{d}$. Notice something extraordinary: as you move the pivot closer to the CM ($d \\to 0$), the restoring torque vanishes and $T \\to \\infty$; as $d \\to \\infty$, inertia grows as $Md^2$ and $T$ rises again. Right between them, at $d = k_{\\text{CM}}$, the period reaches a strict global minimum!",
+		mathematicalFormulation: {
+			summary: "Using $\\sin\\theta \\approx \\theta$ turns the exact nonlinear gravity torque into simple harmonic angular motion.",
+			equations: [{
+				label: "Physical Pendulum Equation & Period",
+				latex: "I\\ddot{\\theta} = -Mgd\\sin\\theta \\approx -Mgd\\theta \\implies T = 2\\pi\\sqrt{\\frac{I}{Mgd}}",
+				context: "Here I is the total moment of inertia about the pivot axis."
+			}, {
+				label: "Equivalent Length & Minimum Period",
+				latex: "L_{\\text{eq}} = \\frac{I}{Md} = d + \\frac{k_{\\text{CM}}^2}{d}, \\qquad d_{\\min T} = k_{\\text{CM}}",
+				context: "Period is minimized when pivot offset equals CM radius of gyration k_CM."
+			}]
+		},
+		visualExplanation: {
+			description: "Arbitrary rigid body pivoted at O showing gravity Mg acting at CM (distance d) and the Center of Oscillation / Percussion located at distance L_eq below O.",
+			diagram: {
+				kind: "rb-physical-pendulum",
+				caption: "Physical pendulum pivot O, center of mass CM at offset d, and equivalent length L_eq"
+			}
+		},
+		workedExample: {
+			title: "Uniform Meter Stick Swung from One End vs. Optimal Pivot",
+			problem: "A uniform rigid bar of length $L = 1.20\\text{ m}$ swings as a physical pendulum. Find its equivalent simple-pendulum length $L_{\\text{eq}}$ when pivoted at one end ($d = L/2$), and find the pivot offset $d_{\\min}$ that gives the fastest possible oscillation.",
+			given: [
+				"L = 1.20\\text{ m}",
+				"I_{\\text{CM}} = \\tfrac{1}{12}ML^2",
+				"k_{\\text{CM}} = L/\\sqrt{12}"
+			],
+			steps: [{
+				explanation: "At the end pivot ($d = L/2$), $I_{\\text{end}} = \\frac{1}{3}ML^2$, giving equivalent length:",
+				math: "L_{\\text{eq}} = \\frac{\\frac{1}{3}ML^2}{M(L/2)} = \\frac{2}{3}L = 0.80\\text{ m}"
+			}, {
+				explanation: "The global minimum period occurs where pivot distance equals $k_{\\text{CM}}$:",
+				math: "d_{\\min} = k_{\\text{CM}} = \\frac{1.20}{\\sqrt{12}} \\approx 0.346\\text{ m from CM}"
+			}],
+			answer: "$L_{\\text{eq}} = 0.80\\text{ m}$ at the end; shortest period occurs at $d_{\\min} \\approx 0.346\\text{ m}$ from CM (where $L_{\\text{eq,min}} = 2k_{\\text{CM}} \\approx 0.693\\text{ m}$)."
+		},
+		simulationId: "rb-pendulums",
+		checkYourUnderstanding: {
+			prompt: "For a uniform rod of length L, where should you drill the pivot hole to achieve the shortest possible oscillation period?",
+			options: [
+				"Directly at the center of mass (d = 0)",
+				"At one end (d = L/2)",
+				"At d = k_CM = L/√12 from the center of mass",
+				"As far from the rod as possible"
+			],
+			correctIndex: 2,
+			explanation: "Minimizing $L_{\\text{eq}}(d) = d + k_{\\text{CM}}^2/d$ gives $dL_{\\text{eq}}/dd = 1 - k_{\\text{CM}}^2/d^2 = 0 \\implies d = k_{\\text{CM}}$."
+		},
+		keywords: [
+			"physical pendulum",
+			"equivalent length",
+			"center of percussion",
+			"minimum period",
+			"12.7"
+		]
+	},
+	{
+		id: "compound-pendulum",
+		chapterId: "rigid-body-dynamics",
+		order: 8,
+		sectionNumber: "12.8",
+		title: "Compound pendulum",
+		shortDescription: "Multi-part composite pendulums (rod + bob) and Kater’s reversible pendulum symmetry d₁d₂ = k²_CM.",
+		conceptIntro: "Real precision clocks and mechanical linkages are compound pendulums assembled from multiple rigid components—such as a heavy brass bob clamped onto a slender steel rod, or a disk welded to a hanger bar. Using superposition, you sum the pivot moments of inertia $I_{\\text{total}} = \\sum (I_{\\text{CM},j} + m_j d_j^2)$ and total static gravity moment $\\sum m_j d_j$ around the hinge.",
+		physicalInterpretation: "A classic triumph of compound pendulum symmetry is Kater’s reversible pendulum: because $L_{\\text{eq}} = d + k_{\\text{CM}}^2/d$, any two distinct pivot points on opposite sides of CM satisfying $d_1 d_2 = k_{\\text{CM}}^2$ produce the exact same period $T$ corresponding to $L_{\\text{eq}} = d_1 + d_2$, letting experimentalists measure local gravity $g = 4\\pi^2 (d_1 + d_2)/T^2$ to part-per-million precision without knowing $I_{\\text{CM}}$!",
+		mathematicalFormulation: {
+			summary: "Composite assembly sums component inertias and weights around the pivot, while Kater reciprocity eliminates $I_{\\text{CM}}$.",
+			equations: [{
+				label: "Composite Compound Pendulum Period",
+				latex: "T = 2\\pi\\sqrt{\\frac{\\sum_j (I_{\\text{CM},j} + m_j d_j^2)}{g\\sum_j m_j d_j}}",
+				context: "Each part j has center-of-mass distance dⱼ measured from the common pivot."
+			}, {
+				label: "Kater Reversible Pivot Reciprocity",
+				latex: "T(d_1) = T(d_2) \\quad (d_1 \\ne d_2) \\implies L_{\\text{eq}} = d_1 + d_2, \\quad g = \\frac{4\\pi^2(d_1 + d_2)}{T^2}",
+				context: "Allows precision measurement of g purely from pivot separation d₁ + d₂ and period T."
+			}]
+		},
+		visualExplanation: {
+			description: "Rod-plus-bob compound pendulum juxtaposed with the conjugate Kater pivot point d₂ on the opposite side of CM sharing the exact same period T.",
+			diagram: {
+				kind: "rb-compound-pendulum",
+				caption: "Compound rod-and-bob pendulum with reciprocal Kater pivot d₂ = k²_CM / d₁"
+			}
+		},
+		workedExample: {
+			title: "Period of a Compound Rod-and-Disk Pendulum",
+			problem: "A uniform slender rod ($m_r = 1.0\\text{ kg}$, $L = 1.0\\text{ m}$) is pivoted at its top end, with a small solid sphere ($m_b = 2.0\\text{ kg}$, radius $r = 0.10\\text{ m}$) attached at the bottom ($d_b = 1.0\\text{ m}$). Find the compound pendulum’s equivalent length $L_{\\text{eq}}$.",
+			given: ["m_r = 1.0\\text{ kg},\\; L = 1.0\\text{ m}", "m_b = 2.0\\text{ kg},\\; r = 0.10\\text{ m}"],
+			steps: [{
+				explanation: "Compute total inertia about the top pivot:",
+				math: "I = \\tfrac{1}{3}(1.0)(1.0)^2 + \\left[\\tfrac{2}{5}(2.0)(0.10)^2 + 2.0(1.0)^2\\right] = 0.333 + 2.008 = 2.341\\text{ kg}\\cdot\\text{m}^2"
+			}, {
+				explanation: "Divide by the total static mass-distance moment $\\sum m_j d_j$:",
+				math: "\\sum m_j d_j = 1.0(0.50) + 2.0(1.0) = 2.50\\text{ kg}\\cdot\\text{m} \\implies L_{\\text{eq}} = \\frac{2.341}{2.50} \\approx 0.936\\text{ m}"
+			}],
+			answer: "$L_{\\text{eq}} \\approx 0.936\\text{ m}$ (giving period $T = 2\\pi\\sqrt{0.936/9.81} \\approx 1.94\\text{ s}$)."
+		},
+		simulationId: "rb-pendulums",
+		checkYourUnderstanding: {
+			prompt: "If a reversible Kater pendulum gives the exact same period T when hung from two asymmetric knife-edges separated by D = d₁ + d₂ = 0.994 m, what is its equivalent simple-pendulum length?",
+			options: [
+				"0.497 m",
+				"0.994 m",
+				"1.988 m",
+				"Cannot be found without knowing the total mass"
+			],
+			correctIndex: 1,
+			explanation: "Whenever $d_1 \\ne d_2$ yield equal periods, $d_1 d_2 = k_{\\text{CM}}^2$, so $L_{\\text{eq}} = d_1 + d_2 = 0.994\\text{ m}$ directly."
+		},
+		keywords: [
+			"compound pendulum",
+			"kater pendulum",
+			"composite inertia",
+			"12.8"
+		]
+	},
+	{
+		id: "torsional-pendulum",
+		chapterId: "rigid-body-dynamics",
+		order: 9,
+		sectionNumber: "12.9",
+		title: "Torsional pendulum",
+		shortDescription: "Purely harmonic twisting oscillations τ = −κθ with exact amplitude-independent period T = 2π√(I/κ).",
+		conceptIntro: "Suspend a rigid disk or irregular mechanical component from a thin elastic wire or quartz fiber aligned with its vertical center of mass. Twisting the body through an angle $\\theta$ twists the wire, which exerts an elastic restoring torque $\\tau = -\\kappa\\theta$ proportional to angle—not $\\sin\\theta$. Even for large twist angles within the wire’s elastic limit, the motion is exact simple harmonic motion.",
+		physicalInterpretation: "Because gravity pulls vertically along the suspension axis and creates zero restoring torque, a torsional pendulum works identically inside an orbiting space station! Engineers routinely use torsional pendulums to measure unknown moments of inertia $I_{\\text{obj}}$ of oddly shaped satellites or machine parts simply by timing how much the period increases when the object is placed on a calibrated cradle.",
+		mathematicalFormulation: {
+			summary: "Hookean torsional stiffness $\\kappa$ creates exact linear harmonic oscillation governed by $\\sqrt{\\kappa/I}$.",
+			equations: [{
+				label: "Torsional Equation of Motion & Period",
+				latex: "I\\ddot{\\theta} = -\\kappa\\theta \\implies \\omega_n = \\sqrt{\\frac{\\kappa}{I}}, \\qquad T = 2\\pi\\sqrt{\\frac{I}{\\kappa}}",
+				context: "Period is strictly independent of amplitude (isochronous) without any small-angle approximation."
+			}, {
+				label: "Measuring Unknown Moment of Inertia",
+				latex: "I_{\\text{obj}} = I_{\\text{cradle}}\\left[\\left(\\frac{T_{\\text{loaded}}}{T_0}\\right)^2 - 1\\right]",
+				context: "Ratio of squared periods cancels the wire torsion constant κ completely."
+			}]
+		},
+		visualExplanation: {
+			description: "Disk suspended by a vertical torsion fiber oscillating between −θ₀ and +θ₀ alongside its sinusoidal θ(t) trace and elastic energy exchange ½κθ² ↔ ½Iθ̇².",
+			diagram: {
+				kind: "rb-torsional-pendulum",
+				caption: "Torsional pendulum twisted by angle θ against restoring fiber torque τ = −κθ"
+			}
+		},
+		workedExample: {
+			title: "Calibrating an Irregular Drone Frame on a Torsional Cradle",
+			problem: "An empty calibrated turntable of known inertia $I_0 = 0.040\\text{ kg}\\cdot\\text{m}^2$ oscillates on a torsion wire with period $T_0 = 2.00\\text{ s}$. When a drone chassis is centered on top, the period slows to $T = 3.00\\text{ s}$. Find the wire constant $\\kappa$ and the drone’s moment of inertia $I_{\\text{drone}}$.",
+			given: [
+				"I_0 = 0.040\\text{ kg}\\cdot\\text{m}^2",
+				"T_0 = 2.00\\text{ s}",
+				"T = 3.00\\text{ s}"
+			],
+			steps: [{
+				explanation: "Use the period-squared ratio to isolate $I_{\\text{drone}}$ without needing $\\kappa$ first:",
+				math: "I_{\\text{drone}} = 0.040\\left[\\left(\\frac{3.00}{2.00}\\right)^2 - 1\\right] = 0.040(2.25 - 1) = 0.050\\text{ kg}\\cdot\\text{m}^2"
+			}, {
+				explanation: "Solve $T_0 = 2\\pi\\sqrt{I_0/\\kappa}$ for the torsional stiffness $\\kappa$:",
+				math: "\\kappa = \\frac{4\\pi^2 I_0}{T_0^2} = \\frac{4\\pi^2(0.040)}{4.00} = 0.040\\pi^2 \\approx 0.395\\text{ N}\\cdot\\text{m/rad}"
+			}],
+			answer: "$I_{\\text{drone}} = 0.050\\text{ kg}\\cdot\\text{m}^2$ and $\\kappa \\approx 0.395\\text{ N}\\cdot\\text{m/rad}$."
+		},
+		simulationId: "rb-pendulums",
+		checkYourUnderstanding: {
+			prompt: "If you double the torsion wire’s stiffness κ while keeping the suspended disk unchanged, how does the oscillation period T change?",
+			options: [
+				"Doubles",
+				"Increases by √2",
+				"Decreases by a factor of √2",
+				"Halves"
+			],
+			correctIndex: 2,
+			explanation: "Since $T = 2\\pi\\sqrt{I/\\kappa}$, doubling $\\kappa$ divides the period by $\\sqrt{2}$."
+		},
+		keywords: [
+			"torsional pendulum",
+			"torsion constant",
+			"isochronous",
+			"12.9"
+		]
+	},
+	{
+		id: "gyroscopic-motion",
+		chapterId: "rigid-body-dynamics",
+		order: 10,
+		sectionNumber: "12.10",
+		title: "Gyroscopic motion",
+		shortDescription: "Why a fast-spinning wheel defies gravity by precessing sideways: τ = dL/dt perpendicular to spin angular momentum L_s.",
+		conceptIntro: "Hold a non-spinning bicycle wheel by one end of its axle and let go: gravity exerts a horizontal torque pointing sideways, tipping the wheel downward toward the floor. Spin that wheel rapidly first, however, and something seemingly magical happens—instead of falling, the axle sweeps steadily in a horizontal circle around the support stand!",
+		physicalInterpretation: "There is no anti-gravity magic: gravity’s torque $\\vec{\\tau} = \\vec{r}\\times M\\vec{g}$ is still horizontal and perpendicular to the wheel’s large spin angular momentum $\\vec{L}_s$. Because $\\Delta\\vec{L} = \\vec{\\tau}\\,dt$ pushes the tip of $\\vec{L}$ horizontally sideways rather than downward, the vector $\\vec{L}$ swings around the vertical axis at constant tilt, producing steady gyroscopic precession.",
+		mathematicalFormulation: {
+			summary: "In the fast-spin limit ($L_s \\gg I_1\\Omega_p$), horizontal gravity torque rotates $\\vec{L}_s$ cleanly around the vertical z-axis.",
+			equations: [{
+				label: "Vector Precession Law",
+				latex: "\\vec{\\tau} = \\frac{d\\vec{L}}{dt} = \\vec{\\Omega}_p \\times \\vec{L}",
+				context: "Right-hand rule gives the horizontal precession direction from τ = r × Mg."
+			}, {
+				label: "Steady Precession Angular Speed",
+				latex: "\\Omega_p = \\frac{\\tau}{L_s\\sin\\theta} = \\frac{Mgd}{I_s \\omega_s}",
+				context: "Notice sin θ cancels identically: precession rate is independent of tilt angle θ!"
+			}]
+		},
+		visualExplanation: {
+			description: "Spinning gyroscope wheel at pivot offset d showing horizontal gravity torque τ perpendicular to L_s, sweeping L_s around a horizontal precession circle at Ω_p.",
+			diagram: {
+				kind: "rb-gyroscope",
+				caption: "Horizontal torque τ = r × Mg turning spin angular momentum L_s sideways at Ω_p"
+			}
+		},
+		workedExample: {
+			title: "Steady Precession of a Counterbalanced Flywheel Gyroscope",
+			problem: "A rotor of mass $M = 1.5\\text{ kg}$ and spin inertia $I_s = 3.0\\times 10^{-3}\\text{ kg}\\cdot\\text{m}^2$ is mounted at distance $d = 0.12\\text{ m}$ from a pivot and spun at $\\omega_s = 200\\text{ rad/s}$. Find its steady precession angular velocity $\\Omega_p$ and precession period $T_p$ ($g = 9.81\\text{ m/s}^2$).",
+			given: [
+				"M = 1.5\\text{ kg}",
+				"d = 0.12\\text{ m}",
+				"I_s = 3.0\\times 10^{-3}\\text{ kg}\\cdot\\text{m}^2",
+				"\\omega_s = 200\\text{ rad/s}"
+			],
+			steps: [{
+				explanation: "Compute spin angular momentum $L_s = I_s\\omega_s$:",
+				math: "L_s = (3.0\\times 10^{-3})(200) = 0.60\\text{ kg}\\cdot\\text{m}^2/\\text{s}"
+			}, {
+				explanation: "Evaluate steady precession rate $\\Omega_p = Mgd / L_s$ and period $T_p = 2\\pi/\\Omega_p$:",
+				math: "\\Omega_p = \\frac{1.5(9.81)(0.12)}{0.60} = 2.943\\text{ rad/s}, \\quad T_p = \\frac{2\\pi}{2.943} \\approx 2.13\\text{ s}"
+			}],
+			answer: "$\\Omega_p \\approx 2.94\\text{ rad/s}$ ($T_p \\approx 2.13\\text{ s}$). Spinning faster slows down precession!"
+		},
+		simulationId: "rb-gyroscope-top",
+		checkYourUnderstanding: {
+			prompt: "As friction gradually slows a gyroscope’s spin speed ω_s, what happens to its precession rate Ω_p (before it finally tips over)?",
+			options: [
+				"Precession slows down proportionally",
+				"Precession speeds up (Ω_p = Mgd / I_s ω_s)",
+				"Precession stops immediately",
+				"Precession reverses direction"
+			],
+			correctIndex: 1,
+			explanation: "Because $\\Omega_p = Mgd / (I_s\\omega_s)$ is inversely proportional to spin $\\omega_s$, slowing the flywheel makes the axle precess faster!"
+		},
+		keywords: [
+			"gyroscope",
+			"gyroscopic motion",
+			"steady precession",
+			"angular momentum",
+			"12.10"
+		]
+	},
+	{
+		id: "precession-and-nutation",
+		chapterId: "rigid-body-dynamics",
+		order: 11,
+		sectionNumber: "12.11",
+		title: "Precession and nutation",
+		shortDescription: "Dipping and nodding oscillation (nutation) superimposed on precession, cusped vs. looping trajectories, and sleeping-top stability.",
+		conceptIntro: "Pure circular precession $\\Omega_p$ requires giving the gyroscope axle just the right initial sideways push. If instead you simply release a spinning top from rest at tilt $\\theta_0$, it initially drops slightly under gravity—converting potential energy into kinetic energy and generating an upward gyroscopic reaction that bounces the axle back up! That rhythmic nodding of $\\theta(t)$ superimposed on azimuth precession $\\phi(t)$ is called nutation.",
+		physicalInterpretation: "Because gravity does no work during pure vertical rotation and exerts zero torque around the vertical $z$-axis or symmetry axis $\\hat{e}_3$, three quantities stay strictly conserved: total energy $E$, vertical momentum $L_z$, and spin $L_3$. Reducing the system to a 1D effective potential $U_{\\text{eff}}(\\theta)$ reveals why the top bounces cleanly between $\\theta_{\\min}$ and $\\theta_{\\max}$—and why a vertical \"sleeping\" top stays upright only above the threshold $L_3^2 \\ge 4MgdI_1$.",
+		mathematicalFormulation: {
+			summary: "Effective-potential oscillations in $\\theta(t)$ modulate $\\dot{\\phi}(t)$ at the fast nutation frequency $\\omega_{\\text{nut}} \\approx L_3/I_1$.",
+			equations: [{
+				label: "Conserved Top Constants & Precession Coupling",
+				latex: "L_3 = I_3\\omega_3 = \\text{const}, \\qquad \\dot{\\phi} = \\frac{L_z - L_3\\cos\\theta}{I_1\\sin^2\\theta}",
+				context: "Azimuthal rate ϕ̇ varies smoothly as tilt θ(t) nods up and down."
+			}, {
+				label: "Fast-Spin Nutation Frequency & Sleeping Stability",
+				latex: "\\omega_{\\text{nut}} \\approx \\frac{I_3 \\omega_s}{I_1}, \\qquad L_3^2 \\ge 4 M g d I_1 \\;(\\text{upright stability})",
+				context: "When L_3 falls below √(4MgdI₁), an upright sleeping top tips and begins precessing."
+			}]
+		},
+		visualExplanation: {
+			description: "Unit-sphere trace of the top’s symmetry axis comparing smooth precession (circle) against zero-initial-push nutation cusps and reverse loops.",
+			diagram: {
+				kind: "rb-precession-nutation",
+				caption: "Precession plus nodding nutation loops traced by a spinning top’s symmetry axis"
+			}
+		},
+		workedExample: {
+			title: "Minimum Spin to Keep a Vertical Top \"Sleeping\"",
+			problem: "A symmetric top has $M = 0.50\\text{ kg}$, CM offset $d = 0.060\\text{ m}$, spin inertia $I_3 = 4.0\\times 10^{-4}\\text{ kg}\\cdot\\text{m}^2$, and transverse inertia about its tip $I_1 = 2.0\\times 10^{-3}\\text{ kg}\\cdot\\text{m}^2$. Find the minimum spin speed $\\omega_s$ required for upright sleeping stability ($g = 9.81\\text{ m/s}^2$).",
+			given: [
+				"M = 0.50\\text{ kg},\\; d = 0.060\\text{ m}",
+				"I_3 = 4.0\\times 10^{-4}",
+				"I_1 = 2.0\\times 10^{-3}"
+			],
+			steps: [{
+				explanation: "Apply the critical stability condition $L_3^2 = 4MgdI_1$:",
+				math: "L_{3,\\min} = \\sqrt{4(0.50)(9.81)(0.060)(2.0\\times 10^{-3})} = \\sqrt{2.354\\times 10^{-3}} \\approx 0.0485\\text{ kg}\\cdot\\text{m}^2/\\text{s}"
+			}, {
+				explanation: "Divide by $I_3$ to get minimum angular speed $\\omega_{s,\\min}$:",
+				math: "\\omega_{s,\\min} = \\frac{0.0485}{4.0\\times 10^{-4}} \\approx 121\\text{ rad/s}\\;(\\approx 1160\\text{ rpm})"
+			}],
+			answer: "$\\omega_{s,\\min} \\approx 121\\text{ rad/s}$ (also giving nutation frequency $\\omega_{\\text{nut}} \\approx 24.3\\text{ rad/s}$)."
+		},
+		simulationId: "rb-gyroscope-top",
+		checkYourUnderstanding: {
+			prompt: "When a fast-spinning gyroscope axle is released gently from rest at tilt θ₀ without an initial horizontal push, what path does its tip initially trace?",
+			options: [
+				"A perfectly flat horizontal circle from t = 0",
+				"A straight vertical drop to the floor",
+				"A cusped trajectory: it dips slightly under gravity, swings sideways, and rises back to θ₀ repeatedly",
+				"It accelerates straight upward"
+			],
+			correctIndex: 2,
+			explanation: "At $t = 0$, $\\dot{\\phi} = 0$, so gravity accelerates $\\theta$ downward slightly until gyroscopic coupling builds $\\dot{\\phi}$ and lifts the axle back up to form periodic cusps."
+		},
+		keywords: [
+			"precession",
+			"nutation",
+			"sleeping top",
+			"heavy symmetric top",
+			"12.11"
+		]
+	},
+	{
+		id: "eulers-equations",
+		chapterId: "rigid-body-dynamics",
+		order: 12,
+		sectionNumber: "12.12",
+		title: "Euler's equations of rigid-body motion",
+		shortDescription: "Rotating body-frame equations I₁ω̇₁ − (I₂ − I₃)ω₂ω₃ = τ₁ coupling principal moments of inertia to applied torques.",
+		conceptIntro: "In a fixed inertial lab frame, the inertia tensor $\\mathbf{I}(t)$ changes constantly as an asymmetric rigid body tumbles, making $\\vec{\\tau} = d(\\mathbf{I}\\vec{\\omega})/dt$ cumbersome. Leonhard Euler solved this brilliantly by jumping into a frame glued directly to the body’s three principal axes! In that body-fixed frame, $I_1, I_2, I_3$ are pure constants, and the price of riding a rotating frame is simply the $\\vec{\\omega}\\times\\vec{L}$ transport term.",
+		physicalInterpretation: "Euler’s equations show why spinning a crooked object feels nonlinear gyroscopic kicks even with small torques: the cross-coupling terms $(I_2 - I_3)\\omega_2\\omega_3$ act like internal centrifugal torques twisting angular velocity between principal axes whenever the body has unequal principal moments.",
+		mathematicalFormulation: {
+			summary: "Applying the rotating-frame derivative identity $\\left(\\frac{d\\vec{L}}{dt}\\right)_{\\text{space}} = \\left(\\frac{d\\vec{L}}{dt}\\right)_{\\text{body}} + \\vec{\\omega}\\times\\vec{L}$ in principal coordinates gives three coupled first-order ODEs.",
+			equations: [{
+				label: "Euler's Equations (Principal-Axis Body Frame)",
+				latex: "\\begin{aligned} I_1\\dot{\\omega}_1 - (I_2 - I_3)\\omega_2\\omega_3 &= \\tau_1 \\\\ I_2\\dot{\\omega}_2 - (I_3 - I_1)\\omega_3\\omega_1 &= \\tau_2 \\\\ I_3\\dot{\\omega}_3 - (I_1 - I_2)\\omega_1\\omega_2 &= \\tau_3 \\end{aligned}",
+				context: "Principal moments I₁, I₂, I₃ remain constant in time."
+			}, {
+				label: "Rotating-Frame Transport Identity",
+				latex: "\\left(\\frac{d\\vec{L}}{dt}\\right)_{\\text{space}} = \\left(\\frac{d\\vec{L}}{dt}\\right)_{\\text{body}} + \\vec{\\omega}\\times\\vec{L} = \\vec{\\tau}",
+				context: "Valid for any vector differentiated between inertial and rotating body frames."
+			}]
+		},
+		visualExplanation: {
+			description: "Body-fixed principal frame (e₁, e₂, e₃) rotating at ω relative to inertial space, generating the ω × L cross-coupling torque terms inside Euler’s equations.",
+			diagram: {
+				kind: "rb-euler-equations",
+				caption: "Body-fixed principal axes (I₁, I₂, I₃) coupled by inertial derivative (dL/dt)_body + ω × L = τ"
+			}
+		},
+		workedExample: {
+			title: "Torques Needed for Forced Steady Wobble of an Asymmetric Rotor",
+			problem: "An asymmetric spacecraft module with principal moments $I_1 = 2.0$, $I_2 = 5.0$, $I_3 = 6.0\\text{ kg}\\cdot\\text{m}^2$ is forced by thrusters to hold constant body-frame spin $\\vec{\\omega} = (1.0, 2.0, 0)\\text{ rad/s}$ ($\\dot{\\vec{\\omega}} = \\vec{0}$). What thruster torque $\\vec{\\tau}$ is required?",
+			given: [
+				"I_1 = 2.0, I_2 = 5.0, I_3 = 6.0",
+				"\\omega_1 = 1.0, \\omega_2 = 2.0, \\omega_3 = 0",
+				"\\dot{\\vec{\\omega}} = \\vec{0}"
+			],
+			steps: [{
+				explanation: "Set $\\dot{\\omega}_1 = \\dot{\\omega}_2 = \\dot{\\omega}_3 = 0$ in Euler’s equations:",
+				math: "\\tau_1 = -(I_2 - I_3)\\omega_2(0) = 0, \\qquad \\tau_2 = -(I_3 - I_1)(0)\\omega_1 = 0"
+			}, {
+				explanation: "Evaluate the third component $\\tau_3 = -(I_1 - I_2)\\omega_1\\omega_2$:",
+				math: "\\tau_3 = -(2.0 - 5.0)(1.0)(2.0) = +6.0\\text{ N}\\cdot\\text{m}"
+			}],
+			answer: "$\\vec{\\tau} = (0, 0, +6.0)\\text{ N}\\cdot\\text{m}$ must be supplied continuously just to hold $\\vec{\\omega}$ steady off-axis!"
+		},
+		simulationId: "rb-euler-dzhanibekov",
+		checkYourUnderstanding: {
+			prompt: "If a rigid sphere has identical principal moments (I₁ = I₂ = I₃) and zero external torque, what do Euler’s equations say about ω̇ in the body frame?",
+			options: [
+				"ω oscillates sinusoidally",
+				"ω̇₁ = ω̇₂ = ω̇₃ = 0, so ω stays strictly constant",
+				"ω₂ grows exponentially",
+				"All components decay to zero"
+			],
+			correctIndex: 1,
+			explanation: "Every coupling factor $(I_2 - I_3), (I_3 - I_1), (I_1 - I_2)$ is identically zero, so $\\dot{\\vec{\\omega}} = \\vec{0}$."
+		},
+		keywords: [
+			"euler equations",
+			"body frame",
+			"principal moments",
+			"gyroscopic torque",
+			"12.12"
+		]
+	},
+	{
+		id: "torque-free-rotation",
+		chapterId: "rigid-body-dynamics",
+		order: 13,
+		sectionNumber: "12.13",
+		title: "Torque-free rigid-body rotation",
+		shortDescription: "Dual conservation of kinetic energy K and angular momentum |L|, Poinsot’s energy ellipsoid intersecting the momentum sphere, and polhodes.",
+		conceptIntro: "Toss a book, smartphone, or satellite tumbling through empty space with zero external torque ($\\vec{\\tau} = \\vec{0}$). Even though $\\vec{\\omega}$ continually wanders around the body’s axes, two scalar invariants stay locked in the body frame simultaneously: total rotational kinetic energy $2K = I_1\\omega_1^2 + I_2\\omega_2^2 + I_3\\omega_3^2$ and the squared magnitude of angular momentum $L^2 = I_1^2\\omega_1^2 + I_2^2\\omega_2^2 + I_3^2\\omega_3^2$.",
+		physicalInterpretation: "Louis Poinsot gave this a breathtaking geometric picture: in principal-axis coordinates, constant $K$ defines an inertia ellipsoid and constant $L^2$ defines a concentric momentum sphere (or second ellipsoid in $\\vec{\\omega}$-space). Because $\\vec{\\omega}(t)$ must lie on BOTH surfaces simultaneously, its tip traces closed 3D intersection curves called polhodes—proving that torque-free tumbling is periodic without ever solving an integral!",
+		mathematicalFormulation: {
+			summary: "Intersecting the conserved kinetic-energy and angular-momentum ellipsoids in $\\vec{\\omega}$-space determines every possible torque-free trajectory.",
+			equations: [{
+				label: "Conserved Torque-Free Invariants",
+				latex: "\\begin{aligned} 2K &= I_1\\omega_1^2 + I_2\\omega_2^2 + I_3\\omega_3^2 = \\text{const} \\\\ L^2 &= I_1^2\\omega_1^2 + I_2^2\\omega_2^2 + I_3^2\\omega_3^2 = \\text{const} \\end{aligned}",
+				context: "Together with I₁ ≤ L²/(2K) ≤ I₃ bounding the motion."
+			}, {
+				label: "Poinsot Invariable-Plane Rolling",
+				latex: "\\vec{\\omega}\\cdot\\vec{L} = 2K = \\text{const}",
+				context: "The ellipsoid tangent plane at ω remains fixed in space (the invariable plane) as the body rolls on it without slipping."
+			}]
+		},
+		visualExplanation: {
+			description: "Poinsot polhode loops on the angular-momentum / energy ellipsoid showing small closed circles near I₁ and I₃ separated by figure-eight separatrices crossing I₂.",
+			diagram: {
+				kind: "rb-torque-free",
+				caption: "Poinsot ellipsoid and polhode intersection curves of constant K and constant L²"
+			}
+		},
+		workedExample: {
+			title: "Checking Polhode Bounds from Initial Torque-Free Spin",
+			problem: "A rigid satellite with principal moments $(I_1, I_2, I_3) = (2, 4, 6)\\text{ kg}\\cdot\\text{m}^2$ is released torque-free with $\\vec{\\omega}(0) = (1, 2, 1)\\text{ rad/s}$. Compute the two conserved invariants $2K$ and $L^2$, and find the effective inertia ratio $I_{\\text{eff}} = L^2 / (2K)$.",
+			given: ["(I_1, I_2, I_3) = (2, 4, 6)", "\\vec{\\omega}(0) = (1, 2, 1)"],
+			steps: [{
+				explanation: "Compute $2K = \\sum I_i \\omega_i^2$:",
+				math: "2K = 2(1)^2 + 4(2)^2 + 6(1)^2 = 2 + 16 + 6 = 24\\text{ J}"
+			}, {
+				explanation: "Compute $L^2 = \\sum I_i^2 \\omega_i^2$ and $I_{\\text{eff}} = L^2/(2K)$:",
+				math: "L^2 = 4(1) + 16(4) + 36(1) = 104\\text{ kg}^2\\text{m}^4/\\text{s}^2, \\quad I_{\\text{eff}} = \\frac{104}{24} \\approx 4.33"
+			}],
+			answer: "$2K = 24\\text{ J}$, $L^2 = 104$, and $I_{\\text{eff}} \\approx 4.33$ (satisfying $I_1 < I_{\\text{eff}} < I_3$, here just above $I_2$)."
+		},
+		simulationId: "rb-euler-dzhanibekov",
+		checkYourUnderstanding: {
+			prompt: "For any torque-free rigid body with I₁ < I₂ < I₃, how does L²/(2K) compare to I₁ and I₃?",
+			options: [
+				"It can exceed I₃ arbitrarily",
+				"It is always strictly bounded by I₁ ≤ L²/(2K) ≤ I₃",
+				"It must always equal I₂",
+				"It equals zero when L ≠ 0"
+			],
+			correctIndex: 1,
+			explanation: "Since $I_1 \\le I_k \\le I_3$ for each $k$, $\\sum I_1(I_k\\omega_k^2) \\le \\sum I_k^2\\omega_k^2 \\le \\sum I_3(I_k\\omega_k^2)$, so $I_1 \\le L^2/(2K) \\le I_3$."
+		},
+		keywords: [
+			"torque-free rotation",
+			"poinsot ellipsoid",
+			"polhode",
+			"invariable plane",
+			"12.13"
+		]
+	},
+	{
+		id: "symmetric-asymmetric-tops",
+		chapterId: "rigid-body-dynamics",
+		order: 14,
+		sectionNumber: "12.14",
+		title: "Symmetric and asymmetric tops",
+		shortDescription: "Exact sinusoidal body precession for axisymmetric tops (I₁ = I₂ ≠ I₃), space vs. body cones, and triaxial asymmetric tops.",
+		conceptIntro: "When a body possesses axial symmetry—like a coin, Frisbee, or bullet—two transverse principal moments are equal ($I_1 = I_2 \\ne I_3$). Setting $I_1 = I_2$ in Euler’s third torque-free equation yields $I_3\\dot{\\omega}_3 = 0$, immediately locking spin $\\omega_3 = \\text{const}$! The remaining two equations then collapse into exact harmonic oscillation for $(\\omega_1, \\omega_2)$, causing $\\vec{\\omega}$ to trace a steady circle around the symmetry axis $\\hat{e}_3$.",
+		physicalInterpretation: "Because $\\vec{L}$ stays fixed in space while $\\vec{\\omega}$ revolves around $\\hat{e}_3$ in the body, you can visualize torque-free wobble as a body cone (swept by $\\vec{\\omega}$ around $\\hat{e}_3$) rolling cleanly over a space cone centered on $\\vec{L}$. Oblate disks ($I_3 > I_1$, like Earth or a Frisbee) wobble oppositely to prolate rods ($I_3 < I_1$, like a football). Fully asymmetric tops ($I_1 < I_2 < I_3$) break circular symmetry and follow Jacobian elliptic polhodes.",
+		mathematicalFormulation: {
+			summary: "Axisymmetry simplifies Euler’s equations to linear circular precession in the body frame, whereas triaxial asymmetry couples all three axes.",
+			equations: [{
+				label: "Body-Frame Precession Rate (Symmetric Top)",
+				latex: "\\Omega_{\\text{body}} = \\frac{I_3 - I_1}{I_1}\\omega_3, \\qquad \\omega_1(t) = \\omega_\\perp\\cos(\\Omega_{\\text{body}}t)",
+				context: "Positive for oblate (I₃ > I₁); negative (retrograde) for prolate (I₃ < I₁)."
+			}, {
+				label: "Space-Frame Precession Rate (Zero Torque)",
+				latex: "\\Omega_{\\text{space}} = \\frac{L}{I_1} = \\sqrt{\\omega_\\perp^2 + \\left(\\frac{I_3}{I_1}\\omega_3\\right)^2}",
+				context: "Rate at which the symmetry axis e₃ sweeps around fixed angular momentum L."
+			}]
+		},
+		visualExplanation: {
+			description: "Body cone and space cone sharing the instantaneous rotation vector ω while both L, ω, and symmetry axis e₃ remain coplanar.",
+			diagram: {
+				kind: "rb-symmetric-asymmetric",
+				caption: "Space cone and body cone rolling together around instantaneous ω while conserving L"
+			}
+		},
+		workedExample: {
+			title: "Torque-Free Wobble Frequency of a Tossed Plate vs. Earth",
+			problem: "A thin uniform circular dinner plate ($I_1 = I_2 = \\frac{1}{4}MR^2$, $I_3 = \\frac{1}{2}MR^2 = 2I_1$) spins in the air with small wobble at axial rate $\\omega_3 = 10\\text{ rad/s}$. Find its body-frame wobble rate $\\Omega_{\\text{body}}$ and space precession rate $\\Omega_{\\text{space}}$ (for $\\omega_\\perp \\ll \\omega_3$).",
+			given: [
+				"I_3 = 2I_1",
+				"\\omega_3 = 10\\text{ rad/s}",
+				"\\omega_\\perp \\ll \\omega_3"
+			],
+			steps: [{
+				explanation: "Compute body-frame wobble frequency $\\Omega_{\\text{body}} = \\frac{I_3 - I_1}{I_1}\\omega_3$:",
+				math: "\\Omega_{\\text{body}} = \\frac{2I_1 - I_1}{I_1}(10) = 10\\text{ rad/s}"
+			}, {
+				explanation: "Compute space-frame precession rate $\\Omega_{\\text{space}} \\approx \\frac{I_3}{I_1}\\omega_3$:",
+				math: "\\Omega_{\\text{space}} = 2(10) = 20\\text{ rad/s}\\;\\text{(Feynman’s famous 2:1 wobble-to-spin ratio!)}"
+			}],
+			answer: "$\\Omega_{\\text{body}} = 10\\text{ rad/s}$ and $\\Omega_{\\text{space}} = 20\\text{ rad/s}$ (for small wobbles, a thrown plate wobbles twice as fast in space as it spins!)."
+		},
+		simulationId: "rb-euler-dzhanibekov",
+		checkYourUnderstanding: {
+			prompt: "For a thin flat disk tossed in the air with a slight wobble (Feynman’s cafeteria plate problem), what is the ratio of space wobble rate to spin rate when the wobble angle is small?",
+			options: [
+				"1 : 2 (wobbles half as fast as it spins)",
+				"1 : 1",
+				"2 : 1 (wobbles twice as fast as it spins)",
+				"Zero"
+			],
+			correctIndex: 2,
+			explanation: "By the perpendicular-axis theorem for a thin disk, $I_3 = 2I_1$, so $\\Omega_{\\text{space}} \\approx (I_3/I_1)\\omega_3 = 2\\omega_3$."
+		},
+		keywords: [
+			"symmetric top",
+			"asymmetric top",
+			"space cone",
+			"body cone",
+			"feynman plate",
+			"12.14"
+		]
+	},
+	{
+		id: "intermediate-axis-instability",
+		chapterId: "rigid-body-dynamics",
+		order: 15,
+		sectionNumber: "12.15",
+		title: "Intermediate-axis instability",
+		shortDescription: "The Tennis-Racket / Dzhanibekov theorem: why rotation about I₁ and I₃ is stable while spin about intermediate I₂ flips 180°.",
+		conceptIntro: "Flip a tennis racket, smartphone, or wingnut in zero gravity around its three mutually perpendicular principal axes ($I_1 < I_2 < I_3$). Spins near the smallest inertia axis ($I_1$, the handle/long axis) and the largest inertia axis ($I_3$, flat face axis) hold steady with minor tight wobbles. Spin it around the intermediate axis ($I_2$), however, and the object inevitably executes a dramatic $180^\\circ$ somersault halfway through flight—famously filmed by cosmonaut Vladimir Dzhanibekov aboard Salyut 7!",
+		physicalInterpretation: "Linearizing Euler’s equations around each axis reveals why: near $I_1$ or $I_3$, small transverse perturbations satisfy $\\ddot{\\delta} + \\lambda^2\\delta = 0$ (bounded harmonic oscillations). Near $I_2$, the opposite signs of $(I_2 - I_1) > 0$ and $(I_3 - I_2) > 0$ turn the equation into $\\ddot{\\delta} - \\sigma^2\\delta = 0$, causing exponential growth until conservation laws force $\\omega_2$ along the separatrix to invert completely to $-\\omega_2$ and back again.",
+		mathematicalFormulation: {
+			summary: "Perturbation analysis of Euler’s torque-free equations classifies principal-axis stability by the product sign $(I_j - I_k)(I_l - I_j)$.",
+			equations: [{
+				label: "Linearized Stability Around Minor (I₁) & Major (I₃) Axes",
+				latex: "\\ddot{\\delta} + \\lambda^2 \\delta = 0 \\implies \\text{Stable circular/elliptical wobble}",
+				context: "Restoring sign keeps small perturbations forever small."
+			}, {
+				label: "Intermediate-Axis Instability (I₁ < I₂ < I₃)",
+				latex: "\\ddot{\\omega}_1 = +\\sigma^2 \\omega_1, \\qquad \\sigma = \\omega_0\\sqrt{\\frac{(I_2 - I_1)(I_3 - I_2)}{I_1 I_3}}",
+				context: "Positive growth rate σ > 0 drives exponential escape and periodic 180° flips!"
+			}]
+		},
+		visualExplanation: {
+			description: "Comparison of a perturbed trajectory on the Poinsot ellipsoid: tight stable circles around I₁ and I₃ vs. the saddle separatrix carrying ω₂ across from +I₂ to −I₂.",
+			diagram: {
+				kind: "rb-intermediate-axis",
+				caption: "Saddle instability around I₂ driving periodic 180° Dzhanibekov flips vs. stable I₁/I₃ axes"
+			}
+		},
+		workedExample: {
+			title: "Exponential Growth Rate of the Dzhanibekov Wingnut Flip",
+			problem: "An asymmetric T-handle has principal moments $I_1 = 1.0$, $I_2 = 2.0$, and $I_3 = 4.0\\text{ kg}\\cdot\\text{m}^2$, and is spun at $\\omega_0 = 6.0\\text{ rad/s}$ nearly along its intermediate axis $I_2$. Compute the instability growth rate $\\sigma$ and the perturbation doubling time $t_2 = \\ln 2 / \\sigma$.",
+			given: ["I_1 = 1.0,\\; I_2 = 2.0,\\; I_3 = 4.0", "\\omega_0 = 6.0\\text{ rad/s}"],
+			steps: [{
+				explanation: "Evaluate the positive exponential growth constant $\\sigma$:",
+				math: "\\sigma = 6.0\\sqrt{\\frac{(2.0 - 1.0)(4.0 - 2.0)}{1.0 \\times 4.0}} = 6.0\\sqrt{0.50} \\approx 4.24\\text{ s}^{-1}"
+			}, {
+				explanation: "Compute the initial doubling time $t_2 = \\ln 2 / \\sigma$:",
+				math: "t_2 = \\frac{0.6931}{4.243} \\approx 0.163\\text{ s}"
+			}],
+			answer: "$\\sigma \\approx 4.24\\text{ s}^{-1}$ (any tiny wobble doubles every $0.163\\text{ s}$, producing full $180^\\circ$ flips every couple of seconds!)."
+		},
+		simulationId: "rb-euler-dzhanibekov",
+		checkYourUnderstanding: {
+			prompt: "Why does a spinning Dzhanibekov T-handle eventually flip BACK to its original orientation after flipping 180°?",
+			options: [
+				"Air drag slows it down and resets it",
+				"Total energy K and angular momentum L² stay conserved along a closed saddle-loop polhode that alternates between +ω₂ and −ω₂",
+				"Gravity pulls the heavy handle down",
+				"I₂ dynamically swaps places with I₁"
+			],
+			correctIndex: 1,
+			explanation: "Because $K$ and $L^2$ are strictly conserved, the polhode trajectory cannot escape to infinity; it follows a closed loop linking $+I_2$ and $-I_2$ indefinitely."
+		},
+		keywords: [
+			"intermediate axis theorem",
+			"dzhanibekov effect",
+			"tennis racket theorem",
+			"instability",
+			"12.15"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/rigidBodyDynamics/exercises.ts
+var RIGID_BODY_EXERCISES = [
+	{
+		id: "rb-q1",
+		chapterId: "rigid-body-dynamics",
+		topicId: "rigid-body-motion",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A rigid bar translates horizontally at $v_{\\text{CM}} = 4.0\\text{ m/s}$ while spinning at $\\omega = 6.0\\text{ rad/s}$ about its center. A point on the advancing rim sits at radius $r = 0.50\\text{ m}$ where $\\vec{\\omega}\\times\\vec{r}'$ points in the same direction as $\\vec{v}_{\\text{CM}}$. What is that point’s total speed (in $\\text{m/s}$)?",
+		numericAnswer: 7,
+		numericTolerance: .1,
+		unit: "m/s",
+		explanation: "$v = v_{\\text{CM}} + \\omega r = 4.0 + (6.0)(0.50) = 7.0\\text{ m/s}$."
+	},
+	{
+		id: "rb-q2",
+		chapterId: "rigid-body-dynamics",
+		topicId: "translation-and-rotation",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A wheel of radius $R = 0.40\\text{ m}$ rolls without slipping along a straight track at center speed $v_{\\text{CM}} = 9.0\\text{ m/s}$. What is the instantaneous speed of the topmost point on its rim (in $\\text{m/s}$)?",
+		numericAnswer: 18,
+		numericTolerance: .1,
+		unit: "m/s",
+		explanation: "Measured from the bottom contact Instantaneous Center (IC), the top rim sits at distance $2R$, so $v_{\\text{top}} = 2v_{\\text{CM}} = 18.0\\text{ m/s}$."
+	},
+	{
+		id: "rb-q3",
+		chapterId: "rigid-body-dynamics",
+		topicId: "rotational-kinetic-energy",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A rotor of moment of inertia $I = 0.50\\text{ kg}\\cdot\\text{m}^2$ spins about a fixed axle at $\\omega = 12\\text{ rad/s}$. What is its rotational kinetic energy $K_{\\text{rot}}$ (in $\\text{J}$)?",
+		numericAnswer: 36,
+		numericTolerance: .2,
+		unit: "J",
+		explanation: "$K_{\\text{rot}} = \\frac{1}{2}I\\omega^2 = 0.5(0.50)(12)^2 = 0.25(144) = 36\\text{ J}$."
+	},
+	{
+		id: "rb-q4",
+		chapterId: "rigid-body-dynamics",
+		topicId: "general-rigid-body-kinetic-energy",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A solid bowling ball ($M = 5.0\\text{ kg}$, $I_{\\text{CM}} = \\frac{2}{5}MR^2$) rolls without slipping down an alley at $v_{\\text{CM}} = 4.0\\text{ m/s}$. Using König’s theorem, what is its total kinetic energy $K$ (in $\\text{J}$)?",
+		numericAnswer: 56,
+		numericTolerance: .2,
+		unit: "J",
+		explanation: "$K = \\frac{1}{2}Mv_{\\text{CM}}^2(1 + \\frac{2}{5}) = \\frac{7}{10}(5.0)(16) = 56.0\\text{ J}$."
+	},
+	{
+		id: "rb-q5",
+		chapterId: "rigid-body-dynamics",
+		topicId: "rolling-body-dynamics",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A uniform solid cylinder ($c = 1/2$) of mass $M = 6.0\\text{ kg}$ rolls without slipping down a $30^\\circ$ incline ($\\sin 30^\\circ = 0.50$, $g = 9.81\\text{ m/s}^2$). What is its center-of-mass acceleration $a_{\\text{CM}}$ (in $\\text{m/s}^2$)?",
+		diagram: {
+			kind: "rb-rolling-incline",
+			title: "Solid cylinder rolling without slipping down a 30° incline"
+		},
+		numericAnswer: 3.27,
+		numericTolerance: .05,
+		unit: "m/s²",
+		explanation: "$a_{\\text{CM}} = \\frac{g\\sin 30^\\circ}{1 + 1/2} = \\frac{9.81(0.50)}{1.5} = 3.27\\text{ m/s}^2$."
+	},
+	{
+		id: "rb-q6",
+		chapterId: "rigid-body-dynamics",
+		topicId: "rolling-body-dynamics",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A thin circular hoop ($c = 1$) rolls down a $45^\\circ$ ramp ($\\tan 45^\\circ = 1$). What minimum coefficient of static friction $\\mu_{\\text{crit}}$ is required so it rolls without slipping?",
+		numericAnswer: .5,
+		numericTolerance: .01,
+		unit: "",
+		explanation: "$\\mu_{\\text{crit}} = \\frac{c}{1 + c}\\tan\\theta = \\frac{1}{1 + 1}(1) = 0.50$."
+	},
+	{
+		id: "rb-q7",
+		chapterId: "rigid-body-dynamics",
+		topicId: "rotational-equations-of-motion",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A solid disk yo-yo ($c = 1/2$) unwinds vertically from rest on a light string. Taking $g = 9.81\\text{ m/s}^2$, what is its downward acceleration $a_{\\text{CM}}$ (in $\\text{m/s}^2$)?",
+		numericAnswer: 6.54,
+		numericTolerance: .06,
+		unit: "m/s²",
+		explanation: "$a_{\\text{CM}} = \\frac{g}{1 + c} = \\frac{9.81}{1.5} = 6.54\\text{ m/s}^2$."
+	},
+	{
+		id: "rb-q8",
+		chapterId: "rigid-body-dynamics",
+		topicId: "physical-pendulum",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A uniform slender rod of length $L = 1.50\\text{ m}$ swings as a physical pendulum about a pivot located at one end ($d = L/2$). What is its equivalent simple-pendulum length $L_{\\text{eq}} = I/(Md)$ (in $\\text{m}$)?",
+		diagram: {
+			kind: "rb-physical-pendulum-q",
+			title: "Uniform rod of length L = 1.50 m pivoted at one end"
+		},
+		numericAnswer: 1,
+		numericTolerance: .02,
+		unit: "m",
+		explanation: "$L_{\\text{eq}} = \\frac{\\frac{1}{3}ML^2}{M(L/2)} = \\frac{2}{3}L = \\frac{2}{3}(1.50) = 1.00\\text{ m}$."
+	},
+	{
+		id: "rb-q9",
+		chapterId: "rigid-body-dynamics",
+		topicId: "compound-pendulum",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "On a Kater reversible pendulum, two unequal pivot distances $d_1 \\ne d_2$ on opposite sides of the center of mass yield the exact same oscillation period $T$. What equals $d_1 + d_2$?",
+		options: [
+			"Half of the equivalent simple-pendulum length",
+			"The exact equivalent simple-pendulum length L_eq = gT²/(4π²)",
+			"The radius of gyration k_CM",
+			"Zero"
+		],
+		correctOptionIndex: 1,
+		explanation: "When $T(d_1) = T(d_2)$ with $d_1 \\ne d_2$, $d_1 d_2 = k_{\\text{CM}}^2$, so $L_{\\text{eq}} = d_1 + k_{\\text{CM}}^2/d_1 = d_1 + d_2$."
+	},
+	{
+		id: "rb-q10",
+		chapterId: "rigid-body-dynamics",
+		topicId: "torsional-pendulum",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A torsional pendulum has rotor inertia $I = 0.25\\text{ kg}\\cdot\\text{m}^2$ suspended from a wire with torsion constant $\\kappa = 4.0\\text{ N}\\cdot\\text{m/rad}$. What is its angular oscillation frequency $\\omega_n = \\sqrt{\\kappa/I}$ (in $\\text{rad/s}$)?",
+		numericAnswer: 4,
+		numericTolerance: .05,
+		unit: "rad/s",
+		explanation: "$\\omega_n = \\sqrt{\\kappa/I} = \\sqrt{4.0 / 0.25} = \\sqrt{16} = 4.0\\text{ rad/s}$."
+	},
+	{
+		id: "rb-q11",
+		chapterId: "rigid-body-dynamics",
+		topicId: "gyroscopic-motion",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A gyroscope flywheel of mass $M = 1.0\\text{ kg}$ and spin inertia $I_s = 0.010\\text{ kg}\\cdot\\text{m}^2$ sits at offset $d = 0.20\\text{ m}$ from its pivot and spins at $\\omega_s = 100\\text{ rad/s}$. Taking $g = 9.81\\text{ m/s}^2$, find its steady precession rate $\\Omega_p$ (in $\\text{rad/s}$).",
+		diagram: {
+			kind: "rb-gyroscope-precession",
+			title: "Flywheel gyroscope at pivot offset d = 0.20 m precessing under gravity"
+		},
+		numericAnswer: 1.96,
+		numericTolerance: .04,
+		unit: "rad/s",
+		explanation: "$\\Omega_p = \\frac{Mgd}{I_s\\omega_s} = \\frac{1.0(9.81)(0.20)}{(0.010)(100)} = \\frac{1.962}{1.0} \\approx 1.96\\text{ rad/s}$."
+	},
+	{
+		id: "rb-q12",
+		chapterId: "rigid-body-dynamics",
+		topicId: "precession-and-nutation",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "What condition guarantees that a vertical \"sleeping\" symmetric top ($I_3$ spin, $I_1$ transverse inertia about pivot) remains stably upright against small tilts?",
+		options: [
+			"L₃² ≥ 4 M g d I₁",
+			"L₃ = 0",
+			"I₁ ≥ 4 I₃",
+			"Only when M = 0"
+		],
+		correctOptionIndex: 0,
+		explanation: "Expanding the effective potential $U_{\\text{eff}}(\\theta)$ around $\\theta = 0$ shows positive curvature only when $L_3^2 \\ge 4 M g d I_1$."
+	},
+	{
+		id: "rb-q13",
+		chapterId: "rigid-body-dynamics",
+		topicId: "eulers-equations",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A torque-free body ($I_1 = 2$, $I_2 = 5$, $I_3 = 8\\text{ kg}\\cdot\\text{m}^2$) has instantaneous body angular velocity $\\vec{\\omega} = (0, 2.0, 3.0)\\text{ rad/s}$. Using Euler’s first equation $I_1\\dot{\\omega}_1 = (I_2 - I_3)\\omega_2\\omega_3$, find $\\dot{\\omega}_1$ (in $\\text{rad/s}^2$).",
+		numericAnswer: -9,
+		numericTolerance: .1,
+		unit: "rad/s²",
+		explanation: "$\\dot{\\omega}_1 = \\frac{(5 - 8)(2.0)(3.0)}{2} = \\frac{-18}{2} = -9.0\\text{ rad/s}^2$."
+	},
+	{
+		id: "rb-q14",
+		chapterId: "rigid-body-dynamics",
+		topicId: "symmetric-asymmetric-tops",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A flat symmetric disk ($I_1 = I_2 = 1.0$, $I_3 = 2.0\\text{ kg}\\cdot\\text{m}^2$) is tossed torque-free with axial spin $\\omega_3 = 8.0\\text{ rad/s}$. What is its body-frame precession frequency $\\Omega_{\\text{body}} = \\frac{I_3 - I_1}{I_1}\\omega_3$ (in $\\text{rad/s}$)?",
+		numericAnswer: 8,
+		numericTolerance: .1,
+		unit: "rad/s",
+		explanation: "$\\Omega_{\\text{body}} = \\frac{2.0 - 1.0}{1.0}(8.0) = 8.0\\text{ rad/s}$."
+	},
+	{
+		id: "rb-q15",
+		chapterId: "rigid-body-dynamics",
+		topicId: "intermediate-axis-instability",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "An asymmetric spacecraft has principal moments $I_1 < I_2 < I_3$. If it is spun up torque-free with a slight wobble, rotation about which principal axis exhibits exponential Dzhanibekov flips?",
+		options: [
+			"The minor axis I₁ (smallest moment of inertia)",
+			"The intermediate axis I₂",
+			"The major axis I₃ (largest moment of inertia)",
+			"All three axes are equally unstable"
+		],
+		correctOptionIndex: 1,
+		explanation: "In Euler’s linearized equations, only the intermediate axis $I_2$ yields a positive growth sign $(I_2 - I_1)(I_3 - I_2) > 0$, driving periodic $180^\\circ$ flips."
+	}
+];
 // src/content/registry.ts
 var SUBJECTS = [
 	{
@@ -23184,6 +25456,8 @@ var SUBJECTS = [
 			"momentum",
 			"rotational-motion",
 			"torque-angular-momentum",
+			"moment-of-inertia",
+			"rigid-body-dynamics",
 			"gravitation",
 			"oscillations"
 		],
@@ -23199,6 +25473,8 @@ var SUBJECTS = [
 			"momentum-lab-suite",
 			"rotational-lab-suite",
 			"torque-angular-lab-suite",
+			"moment-of-inertia-lab-suite",
+			"rigid-body-lab-suite",
 			"cm-problem-bank"
 		],
 		accentColor: "#2563EB"
@@ -23262,7 +25538,9 @@ var LEARNING_RESOURCES = [
 			"work-energy",
 			"momentum",
 			"rotational-motion",
-			"torque-angular-momentum"
+			"torque-angular-momentum",
+			"moment-of-inertia",
+			"rigid-body-dynamics"
 		],
 		status: "available"
 	},
@@ -23367,6 +25645,26 @@ var LEARNING_RESOURCES = [
 		status: "available"
 	},
 	{
+		id: "moment-of-inertia-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Moment of Inertia, Theorems & Tensor Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive labs exploring discrete summation and radius of gyration, Riemann mass integrals, parallel/perpendicular axis theorems, standard shape rolling races, composite cutouts, products of inertia, and the 3D inertia tensor.",
+		chapterIds: ["moment-of-inertia"],
+		status: "available"
+	},
+	{
+		id: "rigid-body-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Rigid-Body Dynamics, Pendulums, Gyroscopes & Euler Instability Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive labs covering König kinetic energy and rolling incline dynamics, physical/Kater and torsional pendulums, gyroscopic precession and nutation, and 3D torque-free Euler / Dzhanibekov intermediate-axis flips.",
+		chapterIds: ["rigid-body-dynamics"],
+		status: "available"
+	},
+	{
 		id: "cm-problem-bank",
 		subjectId: "classical-mechanics",
 		title: "Applied Mechanics Problem Companion",
@@ -23383,7 +25681,9 @@ var LEARNING_RESOURCES = [
 			"work-energy",
 			"momentum",
 			"rotational-motion",
-			"torque-angular-momentum"
+			"torque-angular-momentum",
+			"moment-of-inertia",
+			"rigid-body-dynamics"
 		],
 		status: "available"
 	}
@@ -24093,10 +26393,141 @@ var CHAPTERS = [
 		]
 	},
 	{
-		id: "gravitation",
+		id: "moment-of-inertia",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
 		number: 11,
+		title: "Moment of Inertia",
+		summary: "Master discrete and continuous moments of inertia, radius of gyration, the parallel- and perpendicular-axis theorems, standard rigid shapes (rods, rings, disks, cylinders, spheres, shells), composite cutouts, products of inertia, and the 3D inertia tensor.",
+		estimatedMinutes: 155,
+		status: "available",
+		learningObjectives: [
+			"Compute rotational inertia for discrete particles ($I = \\sum m_i r_i^2$), continuous distributions ($I = \\int r^2\\,dm$), and summarize any rotor by its radius of gyration $k = \\sqrt{I/M}$.",
+			"Shift center-of-mass inertias cleanly with the parallel-axis theorem ($I = I_{\\text{CM}} + Md^2$) and relate planar lamina axes via the perpendicular-axis theorem ($I_z = I_x + I_y$).",
+			"Derive and apply moments of inertia for thin rods, hoops, flat disks, solid/annular cylinders, solid spheres, and hollow spherical shells—including rolling incline races.",
+			"Combine positive parts and negative cutouts using composite superposition, evaluate products of inertia $I_{xy}$, and compute $\\vec{L} = \\mathbf{I}\\vec{\\omega}$ from the $3\\times 3$ inertia tensor."
+		],
+		keyEquations: [
+			{
+				label: "Discrete, Continuous & Radius of Gyration",
+				latex: "I = \\sum_i m_i r_i^2 = \\int r_{\\perp}^2\\,dm, \\qquad k = \\sqrt{\\frac{I}{M}}",
+				meaning: "Measures rotational resistance weighted by squared distance to the axis."
+			},
+			{
+				label: "Parallel & Perpendicular Axis Theorems",
+				latex: "I = I_{\\text{CM}} + M d^2, \\qquad I_z = I_x + I_y \\;(\\text{planar lamina})",
+				meaning: "Shifts axes away from CM or sums orthogonal in-plane lamina inertias."
+			},
+			{
+				label: "Standard Symmetric Bodies (CM Axis)",
+				latex: "I_{\\text{rod}} = \\tfrac{1}{12}ML^2, \\quad I_{\\text{disk}} = \\tfrac{1}{2}MR^2, \\quad I_{\\text{sph}} = \\tfrac{2}{5}MR^2, \\quad I_{\\text{shell}} = \\tfrac{2}{3}MR^2",
+				meaning: "Mass concentrated farther out gives a larger dimensionless shape factor."
+			},
+			{
+				label: "Composite Bodies & 3D Inertia Tensor",
+				latex: "I_{\\text{total}} = \\sum_k \\bigl(I_{\\text{CM},k} + m_k d_k^2\\bigr), \\qquad I_{xy} = -\\sum_i m_i x_i y_i, \\qquad \\vec{L} = \\mathbf{I}\\vec{\\omega}",
+				meaning: "Superposes positive/cutout parts and couples angular velocity to off-axis wobble."
+			}
+		],
+		topicIds: MOMENT_INERTIA_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"inertia-discrete-continuous",
+			"inertia-theorems-shapes",
+			"inertia-composite-bodies",
+			"inertia-products-tensor"
+		],
+		modules: [
+			...MOMENT_INERTIA_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-moi-lab",
+				kind: "simulation",
+				title: "Interactive Moment of Inertia Lab",
+				refId: "inertia-discrete-continuous"
+			},
+			{
+				id: "mod-moi-practice",
+				kind: "exercise-set",
+				title: "Moment of Inertia Practice Set",
+				refId: "moment-of-inertia"
+			}
+		]
+	},
+	{
+		id: "rigid-body-dynamics",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 12,
+		title: "Rigid-Body Dynamics",
+		summary: "Master 6-DOF rigid-body motion, translation-rotation decomposition, König kinetic energy, rolling dynamics, rotational equations of motion, physical/compound/torsional pendulums, gyroscopic precession and nutation, Euler’s equations, torque-free Poinsot rotation, symmetric/asymmetric tops, and intermediate-axis (Dzhanibekov) instability.",
+		estimatedMinutes: 170,
+		status: "available",
+		learningObjectives: [
+			"Decompose planar and 3D rigid motion into CM translation plus rotation about CM, and compute total kinetic energy via König’s theorem ($K = \\tfrac{1}{2}Mv_{\\text{CM}}^2 + \\tfrac{1}{2}I_{\\text{CM}}\\omega^2$).",
+			"Solve rolling-body incline accelerations ($a = g\\sin\\theta / (1 + c)$) and verify static friction traction thresholds ($\\mu_s \\ge \\mu_{\\text{crit}}$).",
+			"Derive and apply small-angle periods for physical, Kater compound, and torsional pendulums ($T = 2\\pi\\sqrt{I/(Mgd)}$, $T = 2\\pi\\sqrt{I/\\kappa}$).",
+			"Explain gyroscopic steady precession ($\\Omega_p = Mgd / (I_s\\omega_s)$) and nutation oscillations from gravitational torque $\\vec{\\tau} = d\\vec{L}/dt$.",
+			"Integrate Euler’s equations for torque-free symmetric and asymmetric rotors, predicting stability on $I_1, I_3$ and Dzhanibekov flips on the intermediate axis $I_2$."
+		],
+		keyEquations: [
+			{
+				label: "König's Theorem & Rolling Incline",
+				latex: "K = \\tfrac{1}{2}Mv_{\\text{CM}}^2 + \\tfrac{1}{2}I_{\\text{CM}}\\omega^2, \\qquad a_{\\text{CM}} = \\frac{g\\sin\\theta}{1 + I_{\\text{CM}}/(MR^2)}",
+				meaning: "Splits rigid-body energy cleanly and predicts rolling acceleration down an incline."
+			},
+			{
+				label: "Physical & Torsional Pendulums",
+				latex: "T_{\\text{phys}} = 2\\pi\\sqrt{\\frac{I}{Mgd}}, \\qquad T_{\\text{tors}} = 2\\pi\\sqrt{\\frac{I}{\\kappa}}",
+				meaning: "Governs small-angle oscillations of extended gravitational and twisted-wire oscillators."
+			},
+			{
+				label: "Gyroscopic Steady Precession",
+				latex: "\\Omega_p = \\frac{Mgd}{I_s\\omega_s}, \\qquad \\vec{\\tau}_{\\text{ext}} = \\vec{\\Omega}_p \\times \\vec{L}_s",
+				meaning: "Gravity swings the horizontal tip of spin angular momentum rather than dropping the rotor."
+			},
+			{
+				label: "Euler's Equations & Dzhanibekov Instability",
+				latex: "I_i\\dot{\\omega}_i + (I_k - I_j)\\omega_j\\omega_k = \\tau_i, \\qquad \\sigma = \\Omega_0\\sqrt{\\frac{(I_2 - I_1)(I_3 - I_2)}{I_1 I_3}}",
+				meaning: "Body-frame rotational equations predicting stable minor/major spin and intermediate-axis flips."
+			}
+		],
+		topicIds: RIGID_BODY_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"rb-translation-rolling",
+			"rb-pendulums",
+			"rb-gyroscope-top",
+			"rb-euler-dzhanibekov"
+		],
+		modules: [
+			...RIGID_BODY_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-rb-lab",
+				kind: "simulation",
+				title: "Interactive Rigid-Body Dynamics Lab",
+				refId: "rb-translation-rolling"
+			},
+			{
+				id: "mod-rb-practice",
+				kind: "exercise-set",
+				title: "Rigid-Body Dynamics Practice Set",
+				refId: "rigid-body-dynamics"
+			}
+		]
+	},
+	{
+		id: "gravitation",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 13,
 		title: "Gravitation",
 		summary: "Universal gravitation, orbital mechanics, and Kepler’s laws.",
 		estimatedMinutes: 90,
@@ -24111,7 +26542,7 @@ var CHAPTERS = [
 		id: "oscillations",
 		subjectId: "classical-mechanics",
 		resourceId: "cm-foundations-text",
-		number: 12,
+		number: 14,
 		title: "Oscillations",
 		summary: "Simple harmonic motion, pendulums, damping, and resonance.",
 		estimatedMinutes: 95,
@@ -25251,6 +27682,211 @@ var SIMULATIONS = [
 			correctIndex: 1,
 			explanation: "Because the pin reaction acts directly at the pivot ($r = 0$), it generates zero torque about the pivot while still changing the system’s linear momentum."
 		}
+	},
+	{
+		id: "inertia-discrete-continuous",
+		chapterId: "moment-of-inertia",
+		title: "Discrete Masses, Gyration & Integral Slices Lab",
+		shortTitle: "Discrete & Integral I",
+		summary: "Shift a movable pivot across two adjustable point masses to track I = Σ mᵢrᵢ² and radius of gyration k = √(I/M), or refine N Riemann slices for rods and disks.",
+		dimension: "2D",
+		learningObjectives: ["Observe the minimum rotational inertia at the center of mass and the quadratic rise of mᵢrᵢ² as pivot offset grows.", "Compare midpoint Riemann slice sums for uniform rods and concentric annular disk rings against exact analytic integrals."],
+		relatedTopics: [
+			"Definition of moment of inertia",
+			"Continuous mass distributions",
+			"Radius of gyration"
+		],
+		keyEquationLatex: "\\begin{aligned} I &= \\sum_i m_i r_i^2 = M k^2 \\\\ I_{\\text{cont}} &= \\int r^2\\,dm \\end{aligned}",
+		quickCheck: {
+			prompt: "For two fixed point masses on a light rod, which pivot placement minimizes total moment of inertia I and radius of gyration k?",
+			options: [
+				"At the lighter mass",
+				"At the heavier mass",
+				"At the system center of mass",
+				"At the far end of the rod"
+			],
+			correctIndex: 2,
+			explanation: "By Steiner’s theorem $I = I_{\\text{CM}} + Md^2$, rotational inertia reaches its strict global minimum when the axis passes through the center of mass ($d = 0$)."
+		}
+	},
+	{
+		id: "inertia-theorems-shapes",
+		chapterId: "moment-of-inertia",
+		title: "Parallel/Perpendicular Theorems & Standard Shapes Lab",
+		shortTitle: "Theorems & Shapes",
+		summary: "Inspect the Steiner parabola I(d) = I_CM + Md² alongside the perpendicular-axis identity Iz = Ix + Iy, or race solid spheres, disks, shells, and rings down an incline.",
+		dimension: "2D",
+		learningObjectives: ["Verify how shifting any axis off-center adds Md² quadratically while planar lamina satisfy Iz = Ix + Iy.", "Explain why lower shape factor c = I/(MR²) wins a pure rolling incline race regardless of mass or radius."],
+		relatedTopics: [
+			"Parallel-axis theorem",
+			"Perpendicular-axis theorem",
+			"Moments of inertia of rods",
+			"Moments of inertia of rings",
+			"Moments of inertia of disks",
+			"Moments of inertia of cylinders",
+			"Moments of inertia of spheres",
+			"Moments of inertia of spherical shells"
+		],
+		keyEquationLatex: "\\begin{aligned} I &= I_{\\text{CM}} + Md^2 \\\\ I_z &= I_x + I_y \\\\ a_{\\text{roll}} &= \\frac{g\\sin\\theta}{1 + I/(MR^2)} \\end{aligned}",
+		quickCheck: {
+			prompt: "Released simultaneously from rest at the top of an incline without slipping, which object reaches the bottom first?",
+			options: [
+				"Thin circular ring (c = 1)",
+				"Hollow spherical shell (c = 2/3)",
+				"Uniform solid disk (c = 1/2)",
+				"Uniform solid sphere (c = 2/5)"
+			],
+			correctIndex: 3,
+			explanation: "A solid sphere has the smallest shape factor $c = 2/5$, reserving the smallest share of energy in rotation so $a = \\frac{5}{7}g\\sin\\theta$ is largest."
+		}
+	},
+	{
+		id: "inertia-composite-bodies",
+		chapterId: "moment-of-inertia",
+		title: "Composite Bodies & Negative-Mass Cutout Lab",
+		shortTitle: "Composite Bodies",
+		summary: "Assemble barbells, T-beams, and circular plates with eccentric drilled holes using positive and negative-mass superposition plus parallel-axis shifts.",
+		dimension: "2D",
+		learningObjectives: ["Apply negative-mass superposition to subtract a drilled hole’s inertia and parallel-axis offset accurately.", "Track how asymmetric additions or cutouts shift the composite center of mass and minimum-inertia axis."],
+		relatedTopics: ["Composite bodies", "Parallel-axis theorem"],
+		keyEquationLatex: "\\begin{aligned} I_{\\text{tot}} &= \\sum_k s_k(I_k + m_k d_k^2) \\\\ x_{\\text{CM}} &= \\frac{\\sum s_k m_k x_k}{\\sum s_k m_k} \\end{aligned}",
+		quickCheck: {
+			prompt: "When subtracting an off-center circular hole of mass m_h located at distance d from the disk center, how do you compute I_cutout about the disk center?",
+			options: [
+				"Subtract only ½ m_h r_h²",
+				"Subtract (½ m_h r_h² + m_h d²) using the parallel-axis theorem",
+				"Add m_h d² to the full disk inertia",
+				"Ignore the hole if r_h < d"
+			],
+			correctIndex: 1,
+			explanation: "Both the hole’s own spin inertia $\\tfrac{1}{2}m_h r_h^2$ and its parallel-axis offset term $m_h d^2$ must be evaluated about the common axis before subtracting."
+		}
+	},
+	{
+		id: "inertia-products-tensor",
+		chapterId: "moment-of-inertia",
+		title: "Products of Inertia & 3D Inertia Tensor Lab",
+		shortTitle: "Tensor & Wobble 3D",
+		summary: "Spin balanced and skewed point-mass pairs in 3D about the z-axis to watch off-diagonal products Ixz, Iyz tilt angular momentum L away from ω.",
+		dimension: "3D",
+		learningObjectives: ["Connect off-diagonal products of inertia Ixy = −Σ mᵢxᵢyᵢ to dynamic imbalance and bearing wobble.", "Observe how adding balancing counterweights zeroes Ixz and Iyz so L = Izz ω aligns purely along the spin axis."],
+		relatedTopics: ["Products of inertia", "Inertia tensor"],
+		keyEquationLatex: "\\begin{aligned} I_{ij} &= \\sum m(r^2\\delta_{ij} - x_i x_j) \\\\ \\vec{L} &= \\mathbf{I}\\vec{\\omega} \\end{aligned}",
+		quickCheck: {
+			prompt: "When a rotor spins purely about the z-axis (ω = (0, 0, ωz)), what condition guarantees angular momentum L points strictly parallel to ω with zero bearing wobble?",
+			options: [
+				"Ixx = Iyy = Izz",
+				"Total mass M = 1 kg",
+				"Both products of inertia Ixz = 0 and Iyz = 0",
+				"ωz must be negative"
+			],
+			correctIndex: 2,
+			explanation: "For $\\vec{\\omega} = (0,0,\\omega_z)$, $\\vec{L} = (I_{xz}\\omega_z,\\, I_{yz}\\omega_z,\\, I_{zz}\\omega_z)$, so $\\vec{L}\\parallel\\vec{\\omega}$ requires $I_{xz} = I_{yz} = 0$."
+		}
+	},
+	{
+		id: "rb-translation-rolling",
+		chapterId: "rigid-body-dynamics",
+		title: "Translation, König Kinetic Energy & Rolling Incline Lab",
+		shortTitle: "Rolling & König KE",
+		summary: "Compare pure rolling incline acceleration a = g sin θ / (1 + c) and static friction traction μ_crit across shapes, or inspect Instantaneous Center velocity arrows and König K_trans + K_rot energy split.",
+		dimension: "2D",
+		learningObjectives: ["Observe why rolling shapes divide gravitational energy between K_trans and K_rot according to shape factor c = I_CM/(MR²).", "Verify that the bottom contact point serves as the Instantaneous Center of Zero Velocity during pure rolling."],
+		relatedTopics: [
+			"Rigid-body motion",
+			"Translation and rotation",
+			"Rotational kinetic energy",
+			"General rigid-body kinetic energy",
+			"Rolling-body dynamics"
+		],
+		keyEquationLatex: "\\begin{aligned} K &= \\tfrac{1}{2}Mv_{\\text{CM}}^2 + \\tfrac{1}{2}I_{\\text{CM}}\\omega^2 \\\\ a_{\\text{CM}} &= \\frac{g\\sin\\theta}{1 + c} \\end{aligned}",
+		quickCheck: {
+			prompt: "A uniform solid disk (c = 1/2) rolls without slipping down an incline. What fraction of its total kinetic energy is rotational?",
+			options: [
+				"1/2 (50%)",
+				"1/3 (33.3%)",
+				"2/5 (40%)",
+				"2/7 (28.6%)"
+			],
+			correctIndex: 1,
+			explanation: "The rotational share is $c/(1+c) = (1/2)/(1 + 1/2) = 1/3$ ($33.3\\%$)."
+		}
+	},
+	{
+		id: "rb-pendulums",
+		chapterId: "rigid-body-dynamics",
+		title: "Physical, Compound (Kater) & Torsional Pendulum Lab",
+		shortTitle: "Extended Pendulums",
+		summary: "Explore physical pendulum pivot offset d, Kater conjugate pivot d₂ = k_CM²/d₁, rod-plus-bob compound bodies, and twisted-wire torsional oscillators.",
+		dimension: "2D",
+		learningObjectives: ["Locate the minimum-period pivot d = k_CM and its conjugate Kater partner d₂ = k_CM²/d₁ sharing the exact same period T.", "Measure unknown rigid-body inertia I_test on a torsional pendulum via period shifts T = 2π√(I/κ)."],
+		relatedTopics: [
+			"Rotational equations of motion",
+			"Physical pendulum",
+			"Compound pendulum",
+			"Torsional pendulum"
+		],
+		keyEquationLatex: "\\begin{aligned} T &= 2\\pi\\sqrt{\\frac{I}{Mgd}}, \\; L_{\\text{eq}} = d + \\frac{k_{\\text{CM}}^2}{d} \\\\ T_{\\text{tors}} &= 2\\pi\\sqrt{\\frac{I}{\\kappa}} \\end{aligned}",
+		quickCheck: {
+			prompt: "For a uniform meter stick pivoted at d₁ = 0.25 m from its CM, at what conjugate offset d₂ on the opposite side of CM does it swing with the exact same period?",
+			options: [
+				"d₂ = 0.12 m",
+				"d₂ = 0.25 m",
+				"d₂ = 0.333 m",
+				"d₂ = 0.50 m"
+			],
+			correctIndex: 2,
+			explanation: "Since $k_{\\text{CM}}^2 = L^2/12 = 1/12\\text{ m}^2$, the conjugate Kater offset is $d_2 = k_{\\text{CM}}^2/d_1 = (1/12)/0.25 = 1/3\\text{ m} \\approx 0.333\\text{ m}$."
+		}
+	},
+	{
+		id: "rb-gyroscope-top",
+		chapterId: "rigid-body-dynamics",
+		title: "3D Gyroscope Precession & Nutation Lab",
+		shortTitle: "Gyroscope 3D",
+		summary: "Orbit a spinning 3D gyroscope tilted at angle θ₀ under gravity torque τ = Mgd sin θ to inspect horizontal spin angular momentum L_s, steady precession Ω_p, and bobbing nutation loops.",
+		dimension: "3D",
+		learningObjectives: ["Verify why gravitational torque τ = r × Mg swings L_s sideways along Ω_p rather than tipping the axle straight downward.", "Explore how faster rotor spin ω_s reduces steady precession rate Ω_p = Mgd / (I_s ω_s) and stabilizes tilt."],
+		relatedTopics: ["Gyroscopic motion", "Precession and nutation"],
+		keyEquationLatex: "\\begin{aligned} \\Omega_p &= \\frac{Mgd}{I_s\\omega_s} \\\\ \\vec{\\tau}_{\\text{ext}} &= \\vec{\\Omega}_p \\times \\vec{L}_s \\end{aligned}",
+		quickCheck: {
+			prompt: "If you double the wheel spin speed ω_s of a rapidly spinning gyroscope while keeping mass and pivot distance fixed, how does steady precession rate Ω_p change?",
+			options: [
+				"Doubles",
+				"Quadruples",
+				"Halves",
+				"Stays unchanged"
+			],
+			correctIndex: 2,
+			explanation: "Since $\\Omega_p = Mgd / (I_s \\omega_s)$, doubling $\\omega_s$ cuts the steady precession rate in half."
+		}
+	},
+	{
+		id: "rb-euler-dzhanibekov",
+		chapterId: "rigid-body-dynamics",
+		title: "Euler's Equations & Dzhanibekov Intermediate-Axis Instability",
+		shortTitle: "Euler & Dzhanibekov 3D",
+		summary: "Integrate full 3D torque-free Euler equations on an asymmetric T-handle wingnut and symmetric top, watching ω(t) trace Poinsot intersection curves and triggering periodic 180° Dzhanibekov flips around I₂.",
+		dimension: "3D",
+		learningObjectives: ["Contrast stable wobble around the minor (I₁) and major (I₃) principal axes against exponential 180° flips around the intermediate axis (I₂).", "Verify exact conservation of rotational kinetic energy K and angular momentum magnitude |L| throughout every flip cycle."],
+		relatedTopics: [
+			"Euler's equations of rigid-body motion",
+			"Torque-free rigid-body rotation",
+			"Symmetric and asymmetric tops",
+			"Intermediate-axis instability"
+		],
+		keyEquationLatex: "\\begin{aligned} I_i\\dot{\\omega}_i + (I_k - I_j)\\omega_j\\omega_k &= 0 \\\\ \\sigma &= \\Omega_0\\sqrt{\\frac{(I_2-I_1)(I_3-I_2)}{I_1 I_3}} \\end{aligned}",
+		quickCheck: {
+			prompt: "For an asymmetric rigid spacecraft with principal inertias I₁ < I₂ < I₃ spinning torque-free in orbit, rotation is unstable and flips 180° repeatedly when initiated near:",
+			options: [
+				"The minor inertia axis I₁",
+				"The intermediate inertia axis I₂",
+				"The major inertia axis I₃",
+				"Every principal axis equally"
+			],
+			correctIndex: 1,
+			explanation: "Only the intermediate principal axis ($I_1 < I_2 < I_3$) yields a real positive exponential growth rate $\\sigma$ in linearized Euler equations."
+		}
 	}
 ];
 var TOPICS = [
@@ -25263,7 +27899,9 @@ var TOPICS = [
 	...WORK_ENERGY_TOPICS,
 	...MOMENTUM_TOPICS,
 	...ROTATIONAL_TOPICS,
-	...TORQUE_ANGULAR_TOPICS
+	...TORQUE_ANGULAR_TOPICS,
+	...MOMENT_INERTIA_TOPICS,
+	...RIGID_BODY_TOPICS
 ];
 var PRACTICE_QUESTIONS = [
 	...VECTORS_EXERCISES,
@@ -25275,7 +27913,9 @@ var PRACTICE_QUESTIONS = [
 	...WORK_ENERGY_EXERCISES,
 	...MOMENTUM_EXERCISES,
 	...ROTATIONAL_EXERCISES,
-	...TORQUE_ANGULAR_EXERCISES
+	...TORQUE_ANGULAR_EXERCISES,
+	...MOMENT_INERTIA_EXERCISES,
+	...RIGID_BODY_EXERCISES
 ];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
@@ -25681,6 +28321,30 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 10 · Torque & L"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "moment-of-inertia" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 11 · Moment of Inertia"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "rigid-body-dynamics" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 12 · Rigid-Body"
+							})]
 						})
 					]
 				})
@@ -25936,6 +28600,18 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "moment-of-inertia" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 11 · Moment of Inertia"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "rigid-body-dynamics" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 12 · Rigid-Body"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -25967,11 +28643,13 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const momentumChapter = CHAPTERS.find((c) => c.id === "momentum");
 	const rotationalChapter = CHAPTERS.find((c) => c.id === "rotational-motion");
 	const torqueChapter = CHAPTERS.find((c) => c.id === "torque-angular-momentum");
+	const momentInertiaChapter = CHAPTERS.find((c) => c.id === "moment-of-inertia");
+	const rigidBodyChapter = CHAPTERS.find((c) => c.id === "rigid-body-dynamics");
 	const featuredSims = SIMULATIONS.filter((s) => [
-		"energy-potential-wells",
-		"momentum-collisions-1d2d",
 		"rotational-rolling-motion",
-		"torque-conservation-apps"
+		"torque-conservation-apps",
+		"inertia-products-tensor",
+		"rb-euler-dzhanibekov"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
@@ -25994,6 +28672,10 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const rotProgressPct = rotationalChapter ? Math.round(rotationalDone / Math.max(1, rotationalChapter.topicIds.length) * 100) : 0;
 	const torqueDone = torqueChapter ? torqueChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const torqueProgressPct = torqueChapter ? Math.round(torqueDone / Math.max(1, torqueChapter.topicIds.length) * 100) : 0;
+	const momentInertiaDone = momentInertiaChapter ? momentInertiaChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const moiProgressPct = momentInertiaChapter ? Math.round(momentInertiaDone / Math.max(1, momentInertiaChapter.topicIds.length) * 100) : 0;
+	const rigidBodyDone = rigidBodyChapter ? rigidBodyChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const rbProgressPct = rigidBodyChapter ? Math.round(rigidBodyDone / Math.max(1, rigidBodyChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -26016,7 +28698,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, and Torque & Angular Momentum."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, Torque & Angular Momentum, Moment of Inertia, and Rigid-Body Dynamics."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -26080,9 +28762,9 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onNavigate("chapter", { chapterId: "torque-angular-momentum" }),
+								onClick: () => onNavigate("chapter", { chapterId: "rigid-body-dynamics" }),
 								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 10: Torque & Angular Momentum" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 12: Rigid-Body Dynamics" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-4 h-4 text-blue-600",
 									"aria-hidden": "true"
 								})]
@@ -26149,6 +28831,18 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						{
 							ch: torqueChapter,
 							pct: torqueProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: momentInertiaChapter,
+							pct: moiProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: rigidBodyChapter,
+							pct: rbProgressPct,
 							unit: "sections",
 							featured: true
 						}
@@ -26225,7 +28919,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -26332,7 +29026,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: "Popular Chapters"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "bg-white border border-slate-200 rounded-xl divide-y divide-slate-100",
-						children: CHAPTERS.slice(0, 10).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: CHAPTERS.slice(0, 12).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "p-4 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
@@ -53137,7 +55831,7 @@ function MathText({ text, className = "" }) {
 	});
 }
 // src/components/equations/CommonForcesDiagrams.tsx
-function SvgArrow$5({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+function SvgArrow$7({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -53226,7 +55920,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m₂"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 120,
 			y1: 108,
 			x2: 168,
@@ -53235,7 +55929,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "cfg-f12"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 250,
 			y1: 108,
 			x2: 202,
@@ -53315,7 +56009,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 89,
 			y1: 127,
 			x2: 89,
@@ -53324,7 +56018,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "cfwn-n1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 89,
 			y1: 127,
 			x2: 89,
@@ -53366,7 +56060,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: "1.8",
 			transform: "rotate(-29 267 101)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 267,
 			y1: 101,
 			x2: 240,
@@ -53375,7 +56069,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "cfwn-n2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 267,
 			y1: 101,
 			x2: 267,
@@ -53466,7 +56160,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			r: "4.5",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 178,
 			y1: 108,
 			x2: 112,
@@ -53475,7 +56169,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "cft-t1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 178,
 			y1: 108,
 			x2: 244,
@@ -53484,7 +56178,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "cft-t2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 178,
 			y1: 108,
 			x2: 178,
@@ -53592,7 +56286,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 238,
 			y1: 84,
 			x2: 182,
@@ -53610,7 +56304,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Fₛ = −k Δx"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 176,
 			y1: 134,
 			x2: 260,
@@ -53757,7 +56451,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 208,
 			y1: 120,
 			x2: 290,
@@ -53766,7 +56460,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "cfkf-v"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 132,
 			y1: 136,
 			x2: 58,
@@ -53775,7 +56469,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.8,
 			id: "cfkf-fk"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 170,
 			y1: 96,
 			x2: 170,
@@ -53784,7 +56478,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "cfkf-n"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 170,
 			y1: 146,
 			x2: 170,
@@ -53851,7 +56545,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			r: "6",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 170,
 			y1: 100,
 			x2: 244,
@@ -53860,7 +56554,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "cfrf-v"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 188,
 			y1: 154,
 			x2: 188,
@@ -53869,7 +56563,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "cfrf-n"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 170,
 			y1: 100,
 			x2: 170,
@@ -53878,7 +56572,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "cfrf-mg"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 170,
 			y1: 154,
 			x2: 106,
@@ -53954,7 +56648,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2.4"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 196,
 			y1: 106,
 			x2: 268,
@@ -53963,7 +56657,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "cffd-v"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 148,
 			y1: 106,
 			x2: 76,
@@ -54110,7 +56804,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2.4"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 180,
 			y1: 83,
 			x2: 180,
@@ -54119,7 +56813,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.8,
 			id: "cftv-fd"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 180,
 			y1: 127,
 			x2: 180,
@@ -54179,7 +56873,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: "2",
 			transform: "rotate(-23 187 93)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 187,
 			y1: 93,
 			x2: 164,
@@ -54188,7 +56882,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "cfip-n"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 187,
 			y1: 93,
 			x2: 244,
@@ -54197,7 +56891,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "cfip-f"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 187,
 			y1: 93,
 			x2: 187,
@@ -54310,7 +57004,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m₂"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 140,
 			y1: 84,
 			x2: 194,
@@ -54319,7 +57013,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "cfcb-t1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 270,
 			y1: 136,
 			x2: 270,
@@ -54411,7 +57105,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2.2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 113,
 			y1: 110,
 			x2: 103,
@@ -54543,7 +57237,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m₂"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 124,
 			y1: 144,
 			x2: 124,
@@ -54552,7 +57246,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.2,
 			id: "cfam-a1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 238,
 			y1: 148,
 			x2: 238,
@@ -54601,7 +57295,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 110,
 			y1: 75,
 			x2: 110,
@@ -54610,7 +57304,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.3,
 			id: "cfcs-n1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 110,
 			y1: 93,
 			x2: 110,
@@ -54636,7 +57330,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 256,
 			y1: 131,
 			x2: 256,
@@ -54645,7 +57339,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.8,
 			id: "cfcs-n2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 256,
 			y1: 149,
 			x2: 256,
@@ -54707,7 +57401,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: "1.5",
 			strokeDasharray: "4 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 180,
 			y1: 158,
 			x2: 180,
@@ -54716,7 +57410,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "cfcc-n"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 180,
 			y1: 158,
 			x2: 118,
@@ -54725,7 +57419,7 @@ function CommonForcesTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "cfcc-f"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 180,
 			y1: 158,
 			x2: 118,
@@ -54908,7 +57602,7 @@ function CommonForcesPracticeSvgContent({ diagram }) {
 			textAnchor: "middle",
 			children: "5 kg"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 188,
 			y1: 116,
 			x2: 256,
@@ -54951,7 +57645,7 @@ function CommonForcesPracticeSvgContent({ diagram }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 160,
 			y1: 76,
 			x2: 160,
@@ -54960,7 +57654,7 @@ function CommonForcesPracticeSvgContent({ diagram }) {
 			strokeWidth: 2.3,
 			id: "pq-fct-n"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$7, {
 			x1: 160,
 			y1: 92,
 			x2: 160,
@@ -54997,7 +57691,7 @@ function CommonForcesPracticeSvgContent({ diagram }) {
 	] });
 }
 // src/components/equations/WorkEnergyDiagrams.tsx
-function SvgArrow$4({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+function SvgArrow$6({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -55070,7 +57764,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 116,
 			y1: 132,
 			x2: 268,
@@ -55079,7 +57773,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.8,
 			id: "we-dw-dr"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 90,
 			y1: 114,
 			x2: 182,
@@ -55097,7 +57791,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: "1.5",
 			strokeDasharray: "4 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 90,
 			y1: 132,
 			x2: 182,
@@ -55173,7 +57867,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 122,
 			y1: 128,
 			x2: 252,
@@ -55182,7 +57876,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.8,
 			id: "we-cw-d"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 98,
 			y1: 110,
 			x2: 98,
@@ -55191,7 +57885,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "we-cw-n"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 98,
 			y1: 146,
 			x2: 98,
@@ -55200,7 +57894,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.2,
 			id: "we-cw-mg"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 122,
 			y1: 122,
 			x2: 198,
@@ -55209,7 +57903,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "we-cw-p"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 74,
 			y1: 138,
 			x2: 34,
@@ -55394,7 +58088,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			r: "4",
 			fill: "#2563EB"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 176,
 			y1: 94,
 			x2: 224,
@@ -55403,7 +58097,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "we-li-dr"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 176,
 			y1: 94,
 			x2: 208,
@@ -55596,7 +58290,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "K₁ = ½mv₁²"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 120,
 			y1: 96,
 			x2: 236,
@@ -55818,7 +58512,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 				r: "5",
 				fill: "#0F172A"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 				x1: 206,
 				y1: 85,
 				x2: 156,
@@ -55929,7 +58623,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			fill: "#059669",
 			children: "height y"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 110,
 			y1: 72,
 			x2: 110,
@@ -56120,7 +58814,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 				r: "4",
 				fill: "#DC2626"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 				x1: 184,
 				y1: 76,
 				x2: 184,
@@ -56375,7 +59069,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 134,
 			y1: 124,
 			x2: 212,
@@ -56384,7 +59078,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "we-df-v"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 84,
 			y1: 132,
 			x2: 38,
@@ -56483,7 +59177,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "P in"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 108,
 			y1: 95,
 			x2: 148,
@@ -56520,7 +59214,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "η = Pout/Pin"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 226,
 			y1: 84,
 			x2: 266,
@@ -56557,7 +59251,7 @@ function WorkEnergyTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "P = F · v"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$6, {
 			x1: 188,
 			y1: 136,
 			x2: 188,
@@ -56993,7 +59687,7 @@ function WorkEnergyPracticeSvgContent({ diagram }) {
 	] });
 }
 // src/components/equations/MomentumDiagrams.tsx
-function SvgArrow$3({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+function SvgArrow$5({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -57066,7 +59760,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 102,
 			y1: 72,
 			x2: 182,
@@ -57075,7 +59769,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.5,
 			id: "mlm-v1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 102,
 			y1: 46,
 			x2: 196,
@@ -57129,7 +59823,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "3m"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 112,
 			y1: 136,
 			x2: 166,
@@ -57138,7 +59832,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "mlm-v2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 112,
 			y1: 110,
 			x2: 290,
@@ -57279,7 +59973,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 88,
 			y1: 122,
 			x2: 136,
@@ -57332,7 +60026,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#059669",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 258,
 			y1: 122,
 			x2: 334,
@@ -57397,7 +60091,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m₁"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 114,
 			y1: 64,
 			x2: 170,
@@ -57461,7 +60155,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "1.8"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 84,
 			y1: 148,
 			x2: 46,
@@ -57480,7 +60174,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "1.8"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 262,
 			y1: 147,
 			x2: 326,
@@ -57576,7 +60270,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "CM"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 48,
 			y1: 142,
 			x2: 221,
@@ -57707,7 +60401,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 74,
 			y1: 104,
 			x2: 136,
@@ -57758,7 +60452,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 246,
 			y1: 104,
 			x2: 290,
@@ -57775,7 +60469,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 282,
 			y1: 136,
 			x2: 238,
@@ -57830,7 +60524,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 164,
 			y1: 90,
 			x2: 122,
@@ -57839,7 +60533,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "mci-f21"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 174,
 			y1: 90,
 			x2: 216,
@@ -57902,7 +60596,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 104,
 			y1: 86,
 			x2: 156,
@@ -57959,7 +60653,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 272,
 			y1: 136,
 			x2: 322,
@@ -58086,7 +60780,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m₁"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 90,
 			y1: 69,
 			x2: 146,
@@ -58148,7 +60842,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "m₁ + m₂ (stuck)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 212,
 			y1: 131,
 			x2: 268,
@@ -58201,7 +60895,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 68,
 			y1: 60,
 			x2: 68,
@@ -58310,7 +61004,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "M"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 92,
 			y1: 73,
 			x2: 132,
@@ -58325,7 +61019,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			r: "8",
 			fill: "#059669"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 214,
 			y1: 73,
 			x2: 302,
@@ -58358,7 +61052,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			r: "8",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 104,
 			y1: 137,
 			x2: 52,
@@ -58410,7 +61104,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 52,
 			y1: 104,
 			x2: 140,
@@ -58428,7 +61122,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "p₁ᵢ"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 160,
 			y1: 98,
 			x2: 256,
@@ -58437,7 +61131,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "m2d-p1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 160,
 			y1: 110,
 			x2: 244,
@@ -58526,7 +61220,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 70,
 			y1: 148,
 			x2: 148,
@@ -58619,7 +61313,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "M(t), v(t)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 142,
 			y1: 92,
 			x2: 204,
@@ -58654,7 +61348,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "|dm|"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 230,
 			y1: 126,
 			x2: 166,
@@ -58717,7 +61411,7 @@ function MomentumTopicSvgContent({ kind, w, h }) {
 				})
 			]
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 148,
 			y1: 108,
 			x2: 224,
@@ -58879,7 +61573,7 @@ function MomentumPracticeSvgContent({ diagram }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 48,
 			y1: 104,
 			x2: 132,
@@ -58897,7 +61591,7 @@ function MomentumPracticeSvgContent({ diagram }) {
 			textAnchor: "middle",
 			children: "p₁ᵢ = 10 kg·m/s"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 152,
 			y1: 98,
 			x2: 236,
@@ -58906,7 +61600,7 @@ function MomentumPracticeSvgContent({ diagram }) {
 			strokeWidth: 2.5,
 			id: "pq-m2d-1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 152,
 			y1: 110,
 			x2: 228,
@@ -58972,7 +61666,7 @@ function MomentumPracticeSvgContent({ diagram }) {
 			r: "4.5",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$5, {
 			x1: 62,
 			y1: 146,
 			x2: 134,
@@ -59037,7 +61731,7 @@ function MomentumPracticeSvgContent({ diagram }) {
 	] });
 }
 // src/components/equations/RotationalDiagrams.tsx
-function SvgArrow$2({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+function SvgArrow$4({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -59203,7 +61897,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				stroke: "#2563EB",
 				strokeWidth: "2"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: cx,
 				y1: cy,
 				x2: cx,
@@ -59218,7 +61912,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				stroke: "#059669",
 				strokeWidth: "2.4"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 168,
 				y1: 104,
 				x2: 178,
@@ -59323,7 +62017,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2.4"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 62,
 			y1: 90,
 			x2: 56,
@@ -59338,7 +62032,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "2.4"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 138,
 			y1: 134,
 			x2: 144,
@@ -59395,7 +62089,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2.4"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 222,
 			y1: 90,
 			x2: 216,
@@ -59410,7 +62104,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			stroke: "#DC2626",
 			strokeWidth: "2.4"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 222,
 			y1: 134,
 			x2: 216,
@@ -59536,7 +62230,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Δω = ∫α dt"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 114,
 			y1: 84,
 			x2: 136,
@@ -59554,7 +62248,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "d/dt"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 224,
 			y1: 84,
 			x2: 246,
@@ -59572,7 +62266,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "d/dt"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 246,
 			y1: 124,
 			x2: 224,
@@ -59590,7 +62284,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "∫dt"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: 136,
 			y1: 124,
 			x2: 114,
@@ -59782,7 +62476,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				r: "5",
 				fill: "#2563EB"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: px,
 				y1: py,
 				x2: px - 40 * Math.cos(-.65),
@@ -59791,7 +62485,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.5,
 				id: "rla-ac"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: px,
 				y1: py,
 				x2: px + 38 * Math.sin(-.65),
@@ -59800,7 +62494,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.5,
 				id: "rla-vt"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: px,
 				y1: py,
 				x2: px + 24 * Math.sin(-.65) - 40 * Math.cos(-.65),
@@ -59918,7 +62612,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				r: "4.5",
 				fill: "#DC2626"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 146,
 				y1: cy,
 				x2: 146,
@@ -59927,7 +62621,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.4,
 				id: "rfa-v1"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 180,
 				y1: cy,
 				x2: 180,
@@ -60019,7 +62713,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				stroke: "#2563EB",
 				strokeWidth: "1.8"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 72,
 				y1: 78,
 				x2: 104,
@@ -60028,7 +62722,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.2,
 				id: "rrm-t1"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 72,
 				y1: yC,
 				x2: 104,
@@ -60037,7 +62731,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.2,
 				id: "rrm-t2"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 72,
 				y1: 150,
 				x2: 104,
@@ -60072,7 +62766,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				stroke: "#DC2626",
 				strokeWidth: "1.8"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 176,
 				y1: 78,
 				x2: 208,
@@ -60087,7 +62781,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				r: "3",
 				fill: "#0F172A"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 176,
 				y1: 150,
 				x2: 144,
@@ -60122,7 +62816,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				stroke: "#0F172A",
 				strokeWidth: "2.2"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 282,
 				y1: 78,
 				x2: 336,
@@ -60131,7 +62825,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.6,
 				id: "rrm-c1"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 282,
 				y1: yC,
 				x2: 314,
@@ -60194,7 +62888,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				r: "3.5",
 				fill: "#0F172A"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: cx,
 				y1: 54,
 				x2: 236,
@@ -60203,7 +62897,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.8,
 				id: "rrns-top"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: cx,
 				y1: cy,
 				x2: 192,
@@ -60212,7 +62906,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 				strokeWidth: 2.5,
 				id: "rrns-cm"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 198,
 				y1: cy,
 				x2: 242,
@@ -60375,7 +63069,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			r: "4",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: cx,
 			y1: cy,
 			x2: cx + 58 * Math.cos(-.44),
@@ -60384,7 +63078,7 @@ function RotationalTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.6,
 			id: "rrr-a"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: cx,
 			y1: cy,
 			x2: cx + 62 * Math.cos(-1.31),
@@ -60502,7 +63196,7 @@ function RotationalPracticeSvgContent({ diagram }) {
 				r: "5",
 				fill: "#DC2626"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 196,
 				y1: cy,
 				x2: 196,
@@ -60511,7 +63205,7 @@ function RotationalPracticeSvgContent({ diagram }) {
 				strokeWidth: 2.5,
 				id: "pq-rwk-at"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 				x1: 196,
 				y1: cy,
 				x2: 148,
@@ -60659,7 +63353,7 @@ function RotationalPracticeSvgContent({ diagram }) {
 			stroke: "#2563EB",
 			strokeWidth: "2.2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: cx,
 			y1: cy,
 			x2: 188,
@@ -60668,7 +63362,7 @@ function RotationalPracticeSvgContent({ diagram }) {
 			strokeWidth: 2.5,
 			id: "pq-rrv-cm"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$4, {
 			x1: cx,
 			y1: 56,
 			x2: 232,
@@ -60711,7 +63405,7 @@ function RotationalPracticeSvgContent({ diagram }) {
 	] });
 }
 // src/components/equations/TorqueAngularDiagrams.tsx
-function SvgArrow$1({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+function SvgArrow$3({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -60773,7 +63467,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#0F172A",
 			children: "O (Pivot)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 68,
 			y1: 138,
 			x2: 224,
@@ -60790,7 +63484,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#2563EB",
 			children: "r"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 230,
 			y1: 96,
 			x2: 292,
@@ -60807,7 +63501,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#DC2626",
 			children: "F"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 230,
 			y1: 96,
 			x2: 278,
@@ -60817,7 +63511,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			dashed: true,
 			id: "tmf-fr"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 230,
 			y1: 96,
 			x2: 216,
@@ -60896,7 +63590,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#B91C1C",
 			children: "Line of action"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 72,
 			y1: 138,
 			x2: 228,
@@ -60913,7 +63607,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#2563EB",
 			children: "r"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 232,
 			y1: 96,
 			x2: 290,
@@ -61025,7 +63719,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#059669",
 			children: "r⊥"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 88,
 			y1: 154,
 			x2: 200,
@@ -61040,7 +63734,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			r: "5.5",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 200,
 			y1: 62,
 			x2: 272,
@@ -61123,7 +63817,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			strokeWidth: "1.5",
 			strokeDasharray: "4 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 188,
 			y1: 71,
 			x2: 212,
@@ -61132,7 +63826,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.8,
 			id: "ams-f12"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 260,
 			y1: 83,
 			x2: 236,
@@ -61141,7 +63835,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.8,
 			id: "ams-f21"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 56,
 			y1: 144,
 			x2: 167,
@@ -61151,7 +63845,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			dashed: true,
 			id: "ams-r1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 176,
 			y1: 68,
 			x2: 212,
@@ -61160,7 +63854,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.2,
 			id: "ams-p1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 272,
 			y1: 86,
 			x2: 316,
@@ -61169,7 +63863,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.2,
 			id: "ams-p2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 222,
 			y1: 150,
 			x2: 176,
@@ -61235,7 +63929,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			stroke: "#475569",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 160,
 			y1: 106,
 			x2: 160,
@@ -61375,7 +64069,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "ω₁ small · L = I₁ω₁"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 164,
 			y1: 98,
 			x2: 204,
@@ -61561,7 +64255,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#059669",
 			children: "O′"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 58,
 			y1: 148,
 			x2: 146,
@@ -61587,7 +64281,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 58,
 			y1: 148,
 			x2: 232,
@@ -61596,7 +64290,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.2,
 			id: "ao-r"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 150,
 			y1: 148,
 			x2: 236,
@@ -61606,7 +64300,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			dashed: true,
 			id: "ao-rp"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 240,
 			y1: 64,
 			x2: 316,
@@ -61703,7 +64397,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			stroke: "#64748B",
 			strokeWidth: "1.5"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 72,
 			y1: 112,
 			x2: 236,
@@ -61720,7 +64414,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			fill: "#2563EB",
 			children: "R_CM"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 240,
 			y1: 112,
 			x2: 240,
@@ -61804,7 +64498,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#2563EB"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 36,
 			y1: 108,
 			x2: 36,
@@ -61827,7 +64521,7 @@ function TorqueAngularTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#059669"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 252,
 			y1: 108,
 			x2: 252,
@@ -61880,7 +64574,7 @@ function TorqueAngularPracticeSvgContent({ diagram }) {
 			strokeWidth: "10",
 			strokeLinecap: "round"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 64,
 			y1: 134,
 			x2: 214,
@@ -61889,7 +64583,7 @@ function TorqueAngularPracticeSvgContent({ diagram }) {
 			strokeWidth: 2.3,
 			id: "pq-twa-r"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 220,
 			y1: 134,
 			x2: 266,
@@ -61983,7 +64677,7 @@ function TorqueAngularPracticeSvgContent({ diagram }) {
 			stroke: "#2563EB",
 			strokeWidth: "2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 76,
 			y1: 64,
 			x2: 170,
@@ -62066,7 +64760,7 @@ function TorqueAngularPracticeSvgContent({ diagram }) {
 			r: "5.5",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$3, {
 			x1: 72,
 			y1: 146,
 			x2: 156,
@@ -62091,6 +64785,2664 @@ function TorqueAngularPracticeSvgContent({ diagram }) {
 			fill: "#475569",
 			textAnchor: "middle",
 			children: "Embeds at tip d = L"
+		})
+	] });
+}
+// src/components/equations/MomentOfInertiaDiagrams.tsx
+function SvgArrow$2({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "5 4" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+var MOMENT_INERTIA_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"moi-definition",
+	"moi-continuous",
+	"moi-gyration",
+	"moi-parallel-axis",
+	"moi-perpendicular-axis",
+	"moi-rods",
+	"moi-rings",
+	"moi-disks",
+	"moi-cylinders",
+	"moi-spheres",
+	"moi-spherical-shells",
+	"moi-composite",
+	"moi-products",
+	"moi-tensor"
+]);
+function MomentOfInertiaTopicSvgContent({ kind, w, h }) {
+	if (kind === "moi-definition") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "112",
+			rx: "108",
+			ry: "62",
+			fill: "#F8FAFC",
+			stroke: "#94A3B8",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "22",
+			x2: "176",
+			y2: "190",
+			stroke: "#0F172A",
+			strokeWidth: "2.4",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "112",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "184",
+			y: "34",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Axis"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "248",
+			cy: "84",
+			r: "9",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "262",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "84",
+			x2: "239",
+			y2: "84",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "208",
+			y: "78",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "r₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "104",
+			cy: "134",
+			r: "11",
+			fill: "#DCFCE7",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "82",
+			y: "154",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "134",
+			x2: "115",
+			y2: "134",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "145",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "r₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "196",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "I = Σ mᵢ rᵢ²  (weights far from axis dominate)"
+		})
+	] });
+	if (kind === "moi-continuous") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "180",
+			cy: "108",
+			rx: "108",
+			ry: "60",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "24",
+			x2: "180",
+			y2: "186",
+			stroke: "#0F172A",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "234",
+			y: "88",
+			width: "18",
+			height: "22",
+			rx: "3",
+			fill: "#DC2626",
+			stroke: "#991B1B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "99",
+			x2: "234",
+			y2: "99",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "207",
+			y: "92",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "r⊥"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "102",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "dm = ρ dV"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "194",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "I = ∫ r² dm = ∫ r² ρ dV"
+		})
+	] });
+	if (kind === "moi-gyration") {
+		const cx = 178;
+		const cy = 104;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx,
+				cy,
+				rx: "104",
+				ry: "56",
+				fill: "#F8FAFC",
+				stroke: "#94A3B8",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r: "58",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2.6",
+				strokeDasharray: "6 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+				x1: cx,
+				y1: cy,
+				x2: 236,
+				y2: cy,
+				color: "#D97706",
+				strokeWidth: 2.4,
+				id: "mg-k"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 208,
+				y: 95,
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#B45309",
+				textAnchor: "middle",
+				children: "k = √(I/M)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: cx,
+				y: "34",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#475569",
+				textAnchor: "middle",
+				children: "Extended body (mass M, inertia I)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "188",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#B45309",
+				textAnchor: "middle",
+				children: "Thin ring of mass M at radius k matches I = Mk²"
+			})
+		] });
+	}
+	if (kind === "moi-parallel-axis") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "172",
+			cy: "108",
+			rx: "92",
+			ry: "54",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "172",
+			y1: "30",
+			x2: "172",
+			y2: "180",
+			stroke: "#059669",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "172",
+			cy: "108",
+			r: "5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "166",
+			y: "24",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "end",
+			children: "CM Axis (I_CM)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "252",
+			y1: "30",
+			x2: "252",
+			y2: "180",
+			stroke: "#DC2626",
+			strokeWidth: "2.5",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "252",
+			cy: "108",
+			r: "4.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "24",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Parallel Axis (I)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 174,
+			y1: 108,
+			x2: 249,
+			y2: 108,
+			color: "#0F172A",
+			strokeWidth: 2.2,
+			id: "mpa-d"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "212",
+			y: "99",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "d"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "196",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "I = I_CM + M d²  (I is minimum through CM)"
+		})
+	] });
+	if (kind === "moi-perpendicular-axis") {
+		const ox = 178;
+		const oy = 116;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "82,136 226,154 276,96 132,78",
+				fill: "#EFF6FF",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: ox,
+				cy: oy,
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+				x1: ox,
+				y1: oy,
+				x2: 292,
+				y2: 129,
+				color: "#059669",
+				strokeWidth: 2.2,
+				id: "mpax-x"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+				x1: ox,
+				y1: oy,
+				x2: 220,
+				y2: 66,
+				color: "#D97706",
+				strokeWidth: 2.2,
+				id: "mpax-y"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+				x1: ox,
+				y1: oy,
+				x2: ox,
+				y2: 28,
+				color: "#DC2626",
+				strokeWidth: 2.6,
+				id: "mpax-z"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "296",
+				y: "132",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "x (I_x)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "226",
+				y: "64",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#D97706",
+				children: "y (I_y)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 186,
+				y: "34",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "z (I_z = I_x + I_y)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "188",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: "Valid only for flat planar laminas (z = 0)"
+			})
+		] });
+	}
+	if (kind === "moi-rods") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "54",
+			width: "228",
+			height: "14",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "178",
+			y1: "30",
+			x2: "178",
+			y2: "88",
+			stroke: "#059669",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "186",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Center: I = (1/12)ML²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "128",
+			width: "228",
+			height: "14",
+			rx: "4",
+			fill: "#FEF3C7",
+			stroke: "#D97706",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "64",
+			y1: "104",
+			x2: "64",
+			y2: "162",
+			stroke: "#DC2626",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "74",
+			y: "116",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "End: I = (1/3)ML² (4× center)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "188",
+			fontSize: "10",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "I_end = (1/12)ML² + M(L/2)² = (1/3)ML²"
+		})
+	] });
+	if (kind === "moi-rings") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "102",
+			cy: "102",
+			r: "48",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "9"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "102",
+			cy: "102",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "102",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Symmetry Axis z"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "102",
+			y: "176",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "I_z = MR²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "254",
+			cy: "102",
+			r: "48",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "9"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "194",
+			y1: "102",
+			x2: "314",
+			y2: "102",
+			stroke: "#DC2626",
+			strokeWidth: "2.2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "254",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Diameter Axis"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "254",
+			y: "176",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "I_dia = ½MR²"
+		})
+	] });
+	if (kind === "moi-disks") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "110",
+			cy: "104",
+			r: "54",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "110",
+			cy: "104",
+			r: "36",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "7",
+			strokeOpacity: "0.7"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "110",
+			cy: "104",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 110,
+			y1: 104,
+			x2: 146,
+			y2: 104,
+			color: "#DC2626",
+			strokeWidth: 2,
+			id: "md-r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "110",
+			y: "30",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Annular Slice dm"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "110",
+			y: "182",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "I_z = ½MR²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "256",
+			cy: "104",
+			r: "54",
+			fill: "#DCFCE7",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "192",
+			y1: "104",
+			x2: "320",
+			y2: "104",
+			stroke: "#DC2626",
+			strokeWidth: "2.4",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "30",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Diameter (Perp-Axis)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "182",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "I_dia = ¼MR²"
+		})
+	] });
+	if (kind === "moi-cylinders") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "104",
+			cy: "60",
+			rx: "44",
+			ry: "14",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 60 60 L 60 144 A 44 14 0 0 0 148 144 L 148 60",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "104",
+			y1: "30",
+			x2: "104",
+			y2: "168",
+			stroke: "#0F172A",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "104",
+			y: "188",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Solid: ½MR²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "254",
+			cy: "60",
+			rx: "48",
+			ry: "15",
+			fill: "#FEF3C7",
+			stroke: "#D97706",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "254",
+			cy: "60",
+			rx: "22",
+			ry: "7",
+			fill: "#FFFFFF",
+			stroke: "#D97706",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 206 60 L 206 144 A 48 15 0 0 0 302 144 L 302 60",
+			fill: "#FFFBEB",
+			stroke: "#D97706",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "254",
+			y1: "30",
+			x2: "254",
+			y2: "168",
+			stroke: "#0F172A",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "254",
+			y: "188",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Hollow: ½M(R₁² + R₂²)"
+		})
+	] });
+	if (kind === "moi-spheres") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "102",
+			r: "58",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "76",
+			rx: "51",
+			ry: "12",
+			fill: "#93C5FD",
+			fillOpacity: "0.65",
+			stroke: "#1D4ED8",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "22",
+			x2: "176",
+			y2: "180",
+			stroke: "#0F172A",
+			strokeWidth: "2.2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "102",
+			x2: "227",
+			y2: "76",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "102",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "R"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "78",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "r = √(R² − z²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "196",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Solid Sphere: I = (2/5)MR² = 0.40 MR²"
+		})
+	] });
+	if (kind === "moi-spherical-shells") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "102",
+			r: "58",
+			fill: "#FEF3C7",
+			fillOpacity: "0.55",
+			stroke: "#D97706",
+			strokeWidth: "6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "102",
+			r: "50",
+			fill: "#FFFFFF",
+			stroke: "#F59E0B",
+			strokeWidth: "1.2",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "82",
+			rx: "52",
+			ry: "11",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "3.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "22",
+			x2: "176",
+			y2: "180",
+			stroke: "#0F172A",
+			strokeWidth: "2.2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "238",
+			y: "84",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Ring strip dm"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "196",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Spherical Shell: I = (2/3)MR² ≈ 0.67 MR²"
+		})
+	] });
+	if (kind === "moi-composite") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "74",
+			y: "54",
+			width: "212",
+			height: "96",
+			rx: "6",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "226",
+			cy: "102",
+			r: "28",
+			fill: "#FFFFFF",
+			stroke: "#DC2626",
+			strokeWidth: "2.2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "102",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "30",
+			x2: "180",
+			y2: "172",
+			stroke: "#059669",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "132",
+			y: "80",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "+I_plate"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "226",
+			y: "106",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "−I_hole"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "192",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "I_total = Σ (I_CM,i + mᵢ dᵢ²)  (holes subtract)"
+		})
+	] });
+	if (kind === "moi-products") {
+		const ox = 180;
+		const oy = 104;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "56",
+				y1: oy,
+				x2: w - 46,
+				y2: oy,
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: ox,
+				y1: "22",
+				x2: ox,
+				y2: h - 24,
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: 238,
+				cy: 60,
+				r: "8",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: 122,
+				cy: 148,
+				r: "8",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 252,
+				y: 62,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "(+x, +y): P_xy > 0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 108,
+				y: 152,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				textAnchor: "end",
+				children: "(−x, −y): P_xy > 0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "196",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				textAnchor: "middle",
+				children: "I_xy = −∫ x y dm  (vanishes on symmetry planes)"
+			})
+		] });
+	}
+	const cx = 132;
+	const cy = 110;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: cx,
+			y1: "26",
+			x2: cx,
+			y2: "180",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "74",
+			y1: "68",
+			x2: "190",
+			y2: "152",
+			stroke: "#475569",
+			strokeWidth: "5",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "74",
+			cy: "68",
+			r: "8",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "190",
+			cy: "152",
+			r: "8",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: cx,
+			y1: cy,
+			x2: cx,
+			y2: 38,
+			color: "#059669",
+			strokeWidth: 2.6,
+			id: "mt-w"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: cx,
+			y1: cy,
+			x2: 190,
+			y2: 48,
+			color: "#2563EB",
+			strokeWidth: 2.8,
+			id: "mt-l"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 122,
+			y: "48",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "end",
+			children: "ω"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 196,
+			y: "50",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "L = I·ω"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "218",
+			y: "48",
+			width: "122",
+			height: "106",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "279",
+			y: "68",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "3×3 Inertia Tensor"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "279",
+			y: "92",
+			fontSize: "10",
+			fontFamily: "monospace",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "[ Ixx  Ixy  Ixz ]"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "279",
+			y: "112",
+			fontSize: "10",
+			fontFamily: "monospace",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "[ Iyx  Iyy  Iyz ]"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "279",
+			y: "132",
+			fontSize: "10",
+			fontFamily: "monospace",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "[ Izx  Izy  Izz ]"
+		})
+	] });
+}
+function MomentOfInertiaPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "moi-parallel-shift") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "136",
+			cy: "96",
+			r: "52",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "136",
+			cy: "96",
+			r: "4",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "136",
+			y1: "26",
+			x2: "136",
+			y2: "168",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "132",
+			y: "20",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "end",
+			children: "CM Axis"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "188",
+			y1: "26",
+			x2: "188",
+			y2: "168",
+			stroke: "#DC2626",
+			strokeWidth: "2.4",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "188",
+			cy: "96",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "194",
+			y: "20",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Rim Axis (d = R)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$2, {
+			x1: 138,
+			y1: 96,
+			x2: 184,
+			y2: 96,
+			color: "#0F172A",
+			strokeWidth: 2,
+			id: "pq-mps-d"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "161",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "R"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "92",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "M = 4.0 kg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "108",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "R = 0.50 m"
+		})
+	] });
+	if (diagram.kind === "moi-composite-cutout") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "152",
+			cy: "98",
+			r: "64",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "184",
+			cy: "98",
+			r: "32",
+			fill: "#FFFFFF",
+			stroke: "#DC2626",
+			strokeWidth: "2.2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "152",
+			cy: "98",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "184",
+			cy: "98",
+			r: "3.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "152",
+			y1: "98",
+			x2: "184",
+			y2: "98",
+			stroke: "#DC2626",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "168",
+			y: "90",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "R/2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "152",
+			y: "182",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Disk (R, M_full) with tangent hole (r = R/2) about center O"
+		})
+	] });
+	const ox = 160;
+	const oy = 96;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "40",
+			y1: oy,
+			x2: "280",
+			y2: oy,
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: ox,
+			y1: "20",
+			x2: ox,
+			y2: "172",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: 216,
+			cy: 56,
+			r: "7",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: 104,
+			cy: 136,
+			r: "7",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 226,
+			y: 60,
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "m = 2 kg at (+1, +2)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: 94,
+			y: 140,
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "end",
+			children: "m = 2 kg at (−1, −2)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: ox,
+			y: "186",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Find product of inertia I_xy = −Σ mᵢ xᵢ yᵢ"
+		})
+	] });
+}
+// src/components/equations/RigidBodyDiagrams.tsx
+function SvgArrow$1({ x1, y1, x2, y2, color, strokeWidth = 2.4, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "5 4" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+var RIGID_BODY_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"rb-motion",
+	"rb-translation-rotation",
+	"rb-rotational-ke",
+	"rb-general-ke",
+	"rb-rolling-dynamics",
+	"rb-equations-motion",
+	"rb-physical-pendulum",
+	"rb-compound-pendulum",
+	"rb-torsional-pendulum",
+	"rb-gyroscope",
+	"rb-precession-nutation",
+	"rb-euler-equations",
+	"rb-torque-free",
+	"rb-symmetric-asymmetric",
+	"rb-intermediate-axis"
+]);
+function RigidBodyTopicSvgContent({ kind, w, h }) {
+	if (kind === "rb-motion") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 86 106 Q 112 46 212 60 Q 282 70 264 134 Q 246 176 146 164 Q 72 152 86 106 Z",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "112",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 112,
+			x2: 232,
+			y2: 112,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "rbm-vcm"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v_CM"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "112",
+			x2: "218",
+			y2: "76",
+			stroke: "#64748B",
+			strokeWidth: "1.6",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "218",
+			cy: "76",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 218,
+			y1: 76,
+			x2: 274,
+			y2: 76,
+			color: "#059669",
+			strokeWidth: 1.8,
+			dashed: true,
+			id: "rbm-vcmi"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 218,
+			y1: 76,
+			x2: 188,
+			y2: 42,
+			color: "#D97706",
+			strokeWidth: 2.1,
+			id: "rbm-rot"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 218,
+			y1: 76,
+			x2: 244,
+			y2: 42,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "rbm-vi"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "100",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "rᵢ′"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "248",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "vᵢ = v_CM + ω×rᵢ′"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h - 12,
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Pairwise distance dᵢⱼ stays strictly constant (6 DOF in 3D)"
+		})
+	] });
+	if (kind === "rb-translation-rotation") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "158",
+			x2: w - 28,
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "102",
+			r: "56",
+			fill: "#DBEAFE",
+			fillOpacity: "0.65",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "102",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "158",
+			r: "5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 46,
+			x2: 272,
+			y2: 46,
+			color: "#059669",
+			strokeWidth: 2.6,
+			id: "rbtr-top"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 102,
+			x2: 224,
+			y2: 102,
+			color: "#2563EB",
+			strokeWidth: 2.4,
+			id: "rbtr-cm"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "240",
+			y: "38",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v_top = 2v_CM"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "232",
+			y: "106",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "v_CM = ωR"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "176",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Instantaneous Center (IC): v_contact = 0"
+		})
+	] });
+	if (kind === "rb-rotational-ke") {
+		const cx = 176;
+		const cy = 104;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r: "60",
+				fill: "#EFF6FF",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r: "42",
+				fill: "none",
+				stroke: "#93C5FD",
+				strokeWidth: "7",
+				strokeOpacity: "0.65"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx,
+				cy,
+				r: "5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+				x1: cx,
+				y1: 62,
+				x2: 228,
+				y2: 62,
+				color: "#DC2626",
+				strokeWidth: 2.4,
+				id: "rbrke-v"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 232,
+				y: 66,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "v = ωr"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 136 68 A 52 52 0 0 1 216 68",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: cx,
+				y: 50,
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#059669",
+				textAnchor: "middle",
+				children: "ω"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: h - 14,
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: "K_rot = ½ I ω² = ½ ωᵀ I ω"
+			})
+		] });
+	}
+	if (kind === "rb-general-ke") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "44",
+			y: "42",
+			width: "124",
+			height: "24",
+			rx: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "106",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#FFFFFF",
+			textAnchor: "middle",
+			children: "K_trans = ½Mv_CM²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "172",
+			y: "42",
+			width: "84",
+			height: "24",
+			rx: "4",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "214",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#FFFFFF",
+			textAnchor: "middle",
+			children: "K_rot = ½I_CMω²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "272",
+			y: "58",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "= K_total"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "126",
+			r: "40",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "68",
+			y1: "166",
+			x2: "284",
+			y2: "166",
+			stroke: "#64748B",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "126",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "166",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "190",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Cross term vanishes identically: Σ mᵢ rᵢ′ = 0 ⇒ K = ½ I_IC ω²"
+		})
+	] });
+	if (kind === "rb-rolling-dynamics") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "48,164 294,164 294,64",
+			fill: "#F1F5F9",
+			stroke: "#64748B",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "88",
+			r: "28",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "88",
+			r: "3.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 88,
+			x2: 176,
+			y2: 152,
+			color: "#0F172A",
+			strokeWidth: 2.2,
+			id: "rbrd-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 188,
+			y1: 114,
+			x2: 224,
+			y2: 100,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "rbrd-fs"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 188,
+			y1: 114,
+			x2: 166,
+			y2: 58,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "rbrd-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "184",
+			y: "148",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "98",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "f_s (torque f_s R)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "190",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "a_CM = g sinθ / (1 + c),   μ_crit = [c / (1 + c)] tanθ"
+		})
+	] });
+	if (kind === "rb-equations-motion") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "24",
+			x2: "176",
+			y2: "112",
+			stroke: "#475569",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "152",
+			cy: "112",
+			r: "38",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "152",
+			cy: "112",
+			r: "14",
+			fill: "#93C5FD",
+			stroke: "#1D4ED8",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 112,
+			x2: 176,
+			y2: 62,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "rbem-t"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 152,
+			y1: 112,
+			x2: 152,
+			y2: 172,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "rbem-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "186",
+			y: "72",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Tension T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "170",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "236",
+			y: "102",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "Mg − T = Ma"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "236",
+			y: "122",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "TR = I_CM α"
+		})
+	] });
+	if (kind === "rb-physical-pendulum") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "126",
+			y1: "30",
+			x2: "226",
+			y2: "30",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "30",
+			x2: "176",
+			y2: "180",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4",
+			strokeDasharray: "4 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+			transform: "rotate(-20 176 36)",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+					cx: "176",
+					cy: "108",
+					rx: "34",
+					ry: "82",
+					fill: "#EFF6FF",
+					stroke: "#2563EB",
+					strokeWidth: "2.2"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "176",
+					cy: "36",
+					r: "5",
+					fill: "#0F172A"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "176",
+					cy: "102",
+					r: "5",
+					fill: "#059669"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "176",
+					cy: "146",
+					r: "4.5",
+					fill: "#D97706"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "188",
+					y: "40",
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: "#0F172A",
+					children: "Pivot O"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "188",
+					y: "106",
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: "#059669",
+					children: "CM (d)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "188",
+					y: "150",
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: "#B45309",
+					children: "L_eq = I/(Md)"
+				})
+			]
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "196",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "T = 2π √(I / Mgd) · Minimum period at d = k_CM"
+		})
+	] });
+	if (kind === "rb-compound-pendulum") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "130",
+			y1: "28",
+			x2: "222",
+			y2: "28",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "32",
+			x2: "218",
+			y2: "148",
+			stroke: "#475569",
+			strokeWidth: "5",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "32",
+			r: "4.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "192",
+			cy: "76",
+			r: "4",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "218",
+			cy: "148",
+			r: "16",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "204",
+			cy: "110",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "186",
+			y: "34",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Pivot 1 (d₁)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "216",
+			y: "114",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "System CM"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "202",
+			y: "78",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "Kater Pivot 2 (d₂)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "192",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "T(d₁) = T(d₂) ⇒ d₁ + d₂ = L_eq = gT²/(4π²)"
+		})
+	] });
+	if (kind === "rb-torsional-pendulum") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "120",
+			y1: "26",
+			x2: "232",
+			y2: "26",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "26",
+			x2: "176",
+			y2: "112",
+			stroke: "#D97706",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "118",
+			rx: "76",
+			ry: "24",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "118",
+			x2: "242",
+			y2: "128",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "118",
+			x2: "252",
+			y2: "118",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "68",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "Fiber (τ = −κθ)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "176",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Isochronous harmonic twist: T = 2π √(I / κ)"
+		})
+	] });
+	if (kind === "rb-gyroscope") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "138",
+			x2: "88",
+			y2: "178",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "74,178 102,178 88,162",
+			fill: "#475569"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "138",
+			x2: "250",
+			y2: "86",
+			stroke: "#475569",
+			strokeWidth: "4",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "196",
+			cy: "103",
+			rx: "18",
+			ry: "44",
+			transform: "rotate(-18 196 103)",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 88,
+			y1: 138,
+			x2: 276,
+			y2: 78,
+			color: "#059669",
+			strokeWidth: 2.6,
+			id: "rbg-l"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 196,
+			y1: 103,
+			x2: 196,
+			y2: 156,
+			color: "#0F172A",
+			strokeWidth: 2.2,
+			id: "rbg-mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "196",
+			cy: "70",
+			rx: "68",
+			ry: "18",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "278",
+			y: "80",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "L_s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "204",
+			y: "152",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "44",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Precession circle Ω_p = Mgd / (I_s ω_s)"
+		})
+	] });
+	if (kind === "rb-precession-nutation") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "102",
+			rx: "98",
+			ry: "46",
+			fill: "none",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "120",
+			rx: "98",
+			ry: "46",
+			fill: "none",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 86 102 Q 108 142 132 102 Q 154 142 178 102 Q 202 142 224 102 Q 246 142 268 102",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "θ_min"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "132",
+			y: "156",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "θ_max (nutation dip)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "186",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Zero-push release produces cusped precession + nodding θ(t)"
+		})
+	] });
+	if (kind === "rb-euler-equations") {
+		const ox = 154;
+		const oy = 114;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+				x1: ox,
+				y1: oy,
+				x2: 246,
+				y2: 128,
+				color: "#2563EB",
+				strokeWidth: 2.4,
+				id: "rbe-1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+				x1: ox,
+				y1: oy,
+				x2: 210,
+				y2: 60,
+				color: "#059669",
+				strokeWidth: 2.4,
+				id: "rbe-2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+				x1: ox,
+				y1: oy,
+				x2: 142,
+				y2: 32,
+				color: "#DC2626",
+				strokeWidth: 2.4,
+				id: "rbe-3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 250,
+				y: 132,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "ê₁ (I₁)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 214,
+				y: 60,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "ê₂ (I₂)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 146,
+				y: 30,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "ê₃ (I₃)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "188",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				textAnchor: "middle",
+				children: "I₁ω̇₁ − (I₂ − I₃)ω₂ω₃ = τ₁  (cyclic in 1, 2, 3)"
+			})
+		] });
+	}
+	if (kind === "rb-torque-free") {
+		const cx = 176;
+		const cy = 104;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx,
+				cy,
+				rx: "98",
+				ry: "62",
+				fill: "#EFF6FF",
+				stroke: "#2563EB",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx,
+				cy,
+				rx: "32",
+				ry: "18",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: 244,
+				cy,
+				rx: "14",
+				ry: "26",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 102 68 Q 176 116 250 140",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 102 140 Q 176 92 250 68",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: cx,
+				y: 80,
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				textAnchor: "middle",
+				children: "Stable I₃ polhode"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 246,
+				y: 72,
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "I₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "190",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: "Constant K ellipsoid ∩ Constant L² sphere ⇒ closed polhodes"
+			})
+		] });
+	}
+	if (kind === "rb-symmetric-asymmetric") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "168,144 128,44 208,44",
+			fill: "#EFF6FF",
+			fillOpacity: "0.6",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "168,144 208,44 268,66",
+			fill: "#DCFCE7",
+			fillOpacity: "0.7",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 168,
+			y1: 144,
+			x2: 168,
+			y2: 30,
+			color: "#2563EB",
+			strokeWidth: 2.5,
+			id: "rbsa-l"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 168,
+			y1: 144,
+			x2: 212,
+			y2: 42,
+			color: "#DC2626",
+			strokeWidth: 2.5,
+			id: "rbsa-w"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 168,
+			y1: 144,
+			x2: 244,
+			y2: 58,
+			color: "#059669",
+			strokeWidth: 2.2,
+			id: "rbsa-e3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "156",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "end",
+			children: "L (fixed)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "214",
+			y: "36",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "ω"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "252",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "ê₃"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "188",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Body cone rolls without slipping around space cone along ω"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "92",
+			y1: "104",
+			x2: "260",
+			y2: "104",
+			stroke: "#64748B",
+			strokeWidth: "5",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "176",
+			y1: "104",
+			x2: "176",
+			y2: "52",
+			stroke: "#64748B",
+			strokeWidth: "5",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "104",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 176,
+			y1: 52,
+			x2: 232,
+			y2: 52,
+			color: "#DC2626",
+			strokeWidth: 2.4,
+			id: "rbia-flip"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 140 76 C 110 42, 242 42, 212 76",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "2.2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "34",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Intermediate Axis I₂ flips 180° repeatedly!"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "156",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "σ = ω₀ √[(I₂ − I₁)(I₃ − I₂) / (I₁ I₃)] > 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "178",
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Minor (I₁) & Major (I₃) axes oscillate stably without flipping"
+		})
+	] });
+}
+function RigidBodyPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "rb-rolling-incline") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "40,164 286,164 286,58",
+			fill: "#F1F5F9",
+			stroke: "#64748B",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "172",
+			cy: "82",
+			r: "28",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "172",
+			cy: "82",
+			r: "3.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 184,
+			y1: 108,
+			x2: 220,
+			y2: 93,
+			color: "#DC2626",
+			strokeWidth: 2.4,
+			id: "pq-rbri-fs"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "224",
+			y: "90",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "f_s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "154",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "30°"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "186",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Solid cylinder (c = 1/2), M = 6.0 kg, pure rolling"
+		})
+	] });
+	if (diagram.kind === "rb-physical-pendulum-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "112",
+			y1: "28",
+			x2: "208",
+			y2: "28",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "155",
+			y: "28",
+			width: "10",
+			height: "122",
+			rx: "3",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "160",
+			cy: "30",
+			r: "4.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "160",
+			cy: "89",
+			r: "4",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "172",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "End Pivot O"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "172",
+			y: "92",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "CM (d = L/2 = 0.75 m)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "178",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Uniform rod L = 1.50 m: find L_eq = I/(Md)"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "78",
+			y1: "126",
+			x2: "78",
+			y2: "164",
+			stroke: "#334155",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "78",
+			y1: "126",
+			x2: "236",
+			y2: "86",
+			stroke: "#475569",
+			strokeWidth: "4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "184",
+			cy: "99",
+			rx: "16",
+			ry: "38",
+			transform: "rotate(-14 184 99)",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgArrow$1, {
+			x1: 78,
+			y1: 126,
+			x2: 266,
+			y2: 78,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "pq-rbgp-l"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "74",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "ω_s = 100 rad/s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "134",
+			y: "138",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "d = 0.20 m, M = 1.0 kg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "182",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "I_s = 0.010 kg·m² · Find steady Ω_p"
 		})
 	] });
 }
@@ -66649,6 +72001,8 @@ function TopicDiagramSvg({ spec }) {
 	const isMomentum = MOMENTUM_DIAGRAM_KINDS.has(spec.kind);
 	const isRotational = ROTATIONAL_DIAGRAM_KINDS.has(spec.kind);
 	const isTorqueAngular = TORQUE_ANGULAR_DIAGRAM_KINDS.has(spec.kind);
+	const isMomentInertia = MOMENT_INERTIA_DIAGRAM_KINDS.has(spec.kind);
+	const isRigidBody = RIGID_BODY_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -66708,6 +72062,14 @@ function TopicDiagramSvg({ spec }) {
 					w,
 					h
 				}) : isTorqueAngular ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TorqueAngularTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isMomentInertia ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MomentOfInertiaTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isRigidBody ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RigidBodyTopicSvgContent, {
 					kind: spec.kind,
 					w,
 					h
@@ -68438,7 +73800,9 @@ function PracticeDiagramSvg({ diagram }) {
 					(diagram.kind === "energy-force-distance" || diagram.kind === "energy-pe-well" || diagram.kind === "energy-ramp-spring") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkEnergyPracticeSvgContent, { diagram }),
 					(diagram.kind === "mom-impulse-pulse" || diagram.kind === "mom-2d-scatter" || diagram.kind === "mom-ballistic-swing") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MomentumPracticeSvgContent, { diagram }),
 					(diagram.kind === "rot-wheel-kinematics" || diagram.kind === "rot-gear-coupling" || diagram.kind === "rot-rolling-vectors") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotationalPracticeSvgContent, { diagram }),
-					(diagram.kind === "torque-wrench-arm" || diagram.kind === "angmom-origin-shift" || diagram.kind === "angmom-bullet-rod") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TorqueAngularPracticeSvgContent, { diagram })
+					(diagram.kind === "torque-wrench-arm" || diagram.kind === "angmom-origin-shift" || diagram.kind === "angmom-bullet-rod") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TorqueAngularPracticeSvgContent, { diagram }),
+					(diagram.kind === "moi-parallel-shift" || diagram.kind === "moi-composite-cutout" || diagram.kind === "moi-product-weights") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MomentOfInertiaPracticeSvgContent, { diagram }),
+					(diagram.kind === "rb-rolling-incline" || diagram.kind === "rb-physical-pendulum-q" || diagram.kind === "rb-gyroscope-precession") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RigidBodyPracticeSvgContent, { diagram })
 				]
 			})
 		});
@@ -68553,7 +73917,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const chapter = getChapterById(chapterId) ?? getChapterById("vectors");
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
-	const labName = chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -106486,7 +111850,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$9 = {
+var DEFAULT_DISPLAY$11 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -106496,7 +111860,7 @@ var DEFAULT_DISPLAY$9 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -106555,7 +111919,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$9);
+		setDisplayOptions(DEFAULT_DISPLAY$11);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -108975,7 +114339,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY$8 = {
+var DEFAULT_DISPLAY$10 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -108986,7 +114350,7 @@ var DEFAULT_DISPLAY$8 = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -109024,7 +114388,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$8);
+		setDisplayOptions(DEFAULT_DISPLAY$10);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -110405,7 +115769,7 @@ function Kinematics2DCanvas(props) {
 	});
 }
 // src/simulations/kinematics2d/Kinematics2DLab.tsx
-var DEFAULT_DISPLAY$7 = {
+var DEFAULT_DISPLAY$9 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -110416,7 +115780,7 @@ var DEFAULT_DISPLAY$7 = {
 function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
 	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -110470,7 +115834,7 @@ function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$7);
+		setDisplayOptions(DEFAULT_DISPLAY$9);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "kinematics2d-vectors") {
@@ -111351,7 +116715,7 @@ function conicOrbitRadius(eccentricity, semiLatusRectum, thetaRad) {
 	return semiLatusRectum / denom;
 }
 // src/simulations/circular/CircularMotionCanvas.tsx
-function drawArrow$6(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$8(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -111399,7 +116763,7 @@ function drawBadge$1(ctx, x, y, text, color, align = "left") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawCartesianGrid$1(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels) {
+function drawCartesianGrid$2(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels) {
 	if (showGrid) {
 		const stepPx = Math.max(24, pxPerUnit);
 		ctx.strokeStyle = "#F1F5F9";
@@ -111482,7 +116846,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const ox = plotW * .5;
 			const oy = plotH * .53;
 			const pxPerM = Math.min(plotW, plotH) * .082 * zoom;
-			drawCartesianGrid$1(ctx, plotW, plotH, ox, oy, pxPerM, showGrid, showAxisLabels);
+			drawCartesianGrid$2(ctx, plotW, plotH, ox, oy, pxPerM, showGrid, showAxisLabels);
 			const theta1 = omega * tNow;
 			const theta2 = omega * (tNow + deltaT);
 			const rPx = radius * pxPerM;
@@ -111497,10 +116861,10 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const p1y = oy - rPx * Math.sin(theta1);
 			const p2x = ox + rPx * Math.cos(theta2);
 			const p2y = oy - rPx * Math.sin(theta2);
-			drawArrow$6(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
+			drawArrow$8(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
 			if (showResultant) {
-				drawArrow$6(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
-				drawArrow$6(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
+				drawArrow$8(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
+				drawArrow$8(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
 				if (showLabels) {
 					const midX = (p1x + p2x) / 2;
 					const midY = (p1y + p2y) / 2;
@@ -111513,8 +116877,8 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const { rHat, thetaHat } = polarUnitVectors(theta1);
 			const basisLen = sideBySide ? 44 : 38;
 			if (showComponents) {
-				drawArrow$6(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
-				drawArrow$6(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
+				drawArrow$8(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
+				drawArrow$8(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
 				if (showLabels) {
 					drawBadge$1(ctx, p1x + rHat.x * (basisLen + 14), p1y - rHat.y * (basisLen + 14), "r̂", "#0284C7", "center");
 					drawBadge$1(ctx, p1x + thetaHat.x * (basisLen + 15), p1y - thetaHat.y * (basisLen + 15), "θ̂", "#059669", "center");
@@ -111559,9 +116923,9 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const v1y = vy0 - sign * b1.y * vLen;
 				const v2x = vx0 + sign * b2.x * vLen;
 				const v2y = vy0 - sign * b2.y * vLen;
-				drawArrow$6(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
-				drawArrow$6(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
-				drawArrow$6(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawArrow$8(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$8(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$8(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
 				drawBadge$1(ctx, v1x + sign * b1.x * 12, v1y - sign * b1.y * 12, "v₁", "#059669", "center");
 				drawBadge$1(ctx, v2x + sign * b2.x * 12, v2y - sign * b2.y * 12, "v₂", "#0284C7", "center");
 				drawBadge$1(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv → −r̂", "#DC2626", "center");
@@ -111572,8 +116936,8 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.beginPath();
 				ctx.arc(ux0, uy0, 34, 0, Math.PI * 2);
 				ctx.stroke();
-				drawArrow$6(ctx, ux0, uy0, ux0 + rHat.x * 34, uy0 - rHat.y * 34, "#0284C7", 2.2);
-				drawArrow$6(ctx, ux0, uy0, ux0 + thetaHat.x * 34, uy0 - thetaHat.y * 34, "#059669", 2.2);
+				drawArrow$8(ctx, ux0, uy0, ux0 + rHat.x * 34, uy0 - rHat.y * 34, "#0284C7", 2.2);
+				drawArrow$8(ctx, ux0, uy0, ux0 + thetaHat.x * 34, uy0 - thetaHat.y * 34, "#059669", 2.2);
 				drawBadge$1(ctx, panelX + panelW * .5, h - 28, "dr̂/dt = ω θ̂   ·   dθ̂/dt = −ω r̂", "#334155", "center");
 			} else {
 				const topY = plotH + 8;
@@ -111602,9 +116966,9 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const v1y = vy0 - sign * b1.y * vLen;
 				const v2x = vx0 + sign * b2.x * vLen;
 				const v2y = vy0 - sign * b2.y * vLen;
-				drawArrow$6(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
-				drawArrow$6(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
-				drawArrow$6(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawArrow$8(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$8(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$8(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
 				drawBadge$1(ctx, v1x + sign * b1.x * 13, v1y - sign * b1.y * 13, "v₁", "#059669", "center");
 				drawBadge$1(ctx, v2x + sign * b2.x * 13, v2y - sign * b2.y * 13, "v₂", "#0284C7", "center");
 				drawBadge$1(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv", "#DC2626", "center");
@@ -111630,8 +116994,8 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.beginPath();
 				ctx.arc(ux0, uy0, uRad, 0, Math.PI * 2);
 				ctx.stroke();
-				drawArrow$6(ctx, ux0, uy0, ux0 + rHat.x * uRad, uy0 - rHat.y * uRad, "#0284C7", 2.4);
-				drawArrow$6(ctx, ux0, uy0, ux0 + thetaHat.x * uRad, uy0 - thetaHat.y * uRad, "#059669", 2.4);
+				drawArrow$8(ctx, ux0, uy0, ux0 + rHat.x * uRad, uy0 - rHat.y * uRad, "#0284C7", 2.4);
+				drawArrow$8(ctx, ux0, uy0, ux0 + thetaHat.x * uRad, uy0 - thetaHat.y * uRad, "#059669", 2.4);
 				drawBadge$1(ctx, ux0 + rHat.x * (uRad + 14), uy0 - rHat.y * (uRad + 14), "r̂", "#0284C7", "center");
 				drawBadge$1(ctx, ux0 + thetaHat.x * (uRad + 14), uy0 - thetaHat.y * (uRad + 14), "θ̂", "#059669", "center");
 				drawBadge$1(ctx, rightX + cardW * .5, topY + panelH - 18, "dr̂/dt = ωθ̂ · dθ̂/dt = −ωr̂", "#334155", "center");
@@ -111645,7 +117009,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const ox = plotW * .5;
 			const oy = plotH * .52;
 			const rPx = Math.min(plotW, plotH) * .32 * zoom;
-			drawCartesianGrid$1(ctx, plotW, plotH, ox, oy, rPx / Math.max(1, radius), showGrid, showAxisLabels);
+			drawCartesianGrid$2(ctx, plotW, plotH, ox, oy, rPx / Math.max(1, radius), showGrid, showAxisLabels);
 			const kin = angularKinematicsAtTime(0, omega0, alpha0, gamma, tNow);
 			const comp = circularComponents(radius, kin.theta, kin.omega, kin.alpha);
 			ctx.strokeStyle = "#94A3B8";
@@ -111665,12 +117029,12 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			ctx.stroke();
 			const velScale = sideBySide ? 6.5 : 4.2;
 			const accScale = sideBySide ? 3.2 : 2.1;
-			drawArrow$6(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
+			drawArrow$8(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
 			if (showComponents) {
-				drawArrow$6(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
-				drawArrow$6(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
+				drawArrow$8(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
+				drawArrow$8(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
 			}
-			if (showResultant) drawArrow$6(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
+			if (showResultant) drawArrow$8(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
@@ -111846,7 +117210,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const base3d = rightHandCircular3D(rPerp, theta, omega, alphaZ);
 			const rPt = project(r3.x, r3.y, r3.z);
 			const centerRingPt = project(0, 0, zRing);
-			drawArrow$6(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
+			drawArrow$8(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
 			if (Math.abs(zRing) > .05) {
 				ctx.strokeStyle = "#93C5FD";
 				ctx.lineWidth = 1.4;
@@ -111858,20 +117222,20 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.setLineDash([]);
 			}
 			const omegaTip = project(0, 0, Math.max(-3.2, Math.min(4, omega * .9)));
-			drawArrow$6(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
+			drawArrow$8(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
 			if (Math.abs(alphaZ) > .05) {
 				const aBase = project(.28, 0, 0);
 				const aTip = project(.28, 0, Math.max(-3, Math.min(3.8, alphaZ * .8)));
-				drawArrow$6(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
+				drawArrow$8(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
 				if (showLabels) drawBadge$1(ctx, aTip.x + 10, aTip.y, "α", "#D97706");
 			}
 			const vScale = .36;
 			const vTip = project(r3.x + base3d.v3.x * vScale, r3.y + base3d.v3.y * vScale, r3.z);
-			drawArrow$6(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
+			drawArrow$8(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
 			if (showComponents) {
 				const acScale = .16;
 				const acTip = project(r3.x + base3d.aCentripetal3.x * acScale, r3.y + base3d.aCentripetal3.y * acScale, r3.z);
-				drawArrow$6(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
+				drawArrow$8(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
 				if (showLabels) drawBadge$1(ctx, acTip.x - 14, acTip.y - 12, "ω × v", "#DC2626", "center");
 			}
 			ctx.fillStyle = "#0F172A";
@@ -111889,7 +117253,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 		const ox = w * .5;
 		const oy = h * .52;
 		const pxPerM = Math.min(w, h) * .048 * zoom;
-		drawCartesianGrid$1(ctx, w, h, ox, oy, pxPerM, showGrid, showAxisLabels);
+		drawCartesianGrid$2(ctx, w, h, ox, oy, pxPerM, showGrid, showAxisLabels);
 		if (centralSubMode === "spiral") {
 			ctx.save();
 			ctx.strokeStyle = "#E2E8F0";
@@ -111923,22 +117287,22 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const cur = spiralStateAtTime(spiralType, r0, radialRate, omega, tNow);
 			const px = ox + cur.rVec.x * pxPerM;
 			const py = oy - cur.rVec.y * pxPerM;
-			drawArrow$6(ctx, ox, oy, px, py, "#2563EB", 2.2);
+			drawArrow$8(ctx, ox, oy, px, py, "#2563EB", 2.2);
 			const { rHat, thetaHat } = polarUnitVectors(cur.theta);
 			const vScale = 13;
 			const aScale = 4;
 			if (showComponents) {
-				drawArrow$6(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
-				drawArrow$6(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
+				drawArrow$8(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
+				drawArrow$8(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
 			}
-			drawArrow$6(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
+			drawArrow$8(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
 			const acTipX = px + cur.aCentripetalVec.x * aScale;
 			const acTipY = py - cur.aCentripetalVec.y * aScale;
 			const corTipX = px + cur.aCoriolisVec.x * aScale;
 			const corTipY = py - cur.aCoriolisVec.y * aScale;
-			drawArrow$6(ctx, px, py, acTipX, acTipY, "#DC2626", 2.3);
-			drawArrow$6(ctx, px, py, corTipX, corTipY, "#D97706", 2.8);
-			if (showResultant) drawArrow$6(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
+			drawArrow$8(ctx, px, py, acTipX, acTipY, "#DC2626", 2.3);
+			drawArrow$8(ctx, px, py, corTipX, corTipY, "#D97706", 2.8);
+			if (showResultant) drawArrow$8(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
@@ -111995,7 +117359,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const len = Math.max(20, Math.min(64, 90 / Math.max(.8, curR * curR)));
 			const ux = xP / Math.max(1e-4, Math.hypot(xP, yP));
 			const uy = yP / Math.max(1e-4, Math.hypot(xP, yP));
-			drawArrow$6(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
+			drawArrow$8(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
@@ -112073,7 +117437,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 	});
 }
 // src/simulations/circular/CircularMotionLab.tsx
-var DEFAULT_DISPLAY$6 = {
+var DEFAULT_DISPLAY$8 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -112084,7 +117448,7 @@ var DEFAULT_DISPLAY$6 = {
 function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
 	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -112130,7 +117494,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$6);
+		setDisplayOptions(DEFAULT_DISPLAY$8);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "circular-polar-vectors") {
@@ -113141,7 +118505,7 @@ function twoBodyCoupledSystem(m1, m2, driveForceN, muK = 0, g = 9.8) {
 	};
 }
 // src/simulations/newtonsLaws/NewtonsLawsCanvas.tsx
-function drawArrow$5(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$7(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -113210,7 +118574,7 @@ function drawSpring(ctx, x1, y, x2, coils = 7, amp = 6, color = "#475569") {
 	ctx.stroke();
 	ctx.restore();
 }
-function drawCartesianGrid(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels, xLabel = "x", yLabel = "y") {
+function drawCartesianGrid$1(ctx, w, h, ox, oy, pxPerUnit, showGrid, showAxisLabels, xLabel = "x", yLabel = "y") {
 	if (showGrid) {
 		const stepPx = Math.max(24, pxPerUnit);
 		ctx.strokeStyle = "#F1F5F9";
@@ -113335,10 +118699,10 @@ function NewtonsLawsCanvas(props) {
 					const springEnd = Math.min(w - 30, bx + blockW / 2 + 44);
 					drawSpring(ctx, bx + blockW / 2, trackY - 4, springEnd, 6, 4.5, "#475569");
 					const forceArrowLen = Math.max(24, Math.min(72, appliedForceN * 5));
-					drawArrow$5(ctx, springEnd, trackY - 4, Math.min(w - 14, springEnd + forceArrowLen), trackY - 4, "#DC2626", 2.6);
+					drawArrow$7(ctx, springEnd, trackY - 4, Math.min(w - 14, springEnd + forceArrowLen), trackY - 4, "#DC2626", 2.6);
 					if (showComponents) {
 						const aLen = Math.max(16, Math.min(82, accelVal * 8.5));
-						drawArrow$5(ctx, bx, trackY + 38, Math.min(w - 18, bx + aLen), trackY + 38, color, 2.2);
+						drawArrow$7(ctx, bx, trackY + 38, Math.min(w - 18, bx + aLen), trackY + 38, color, 2.2);
 					}
 					if (showLabels) {
 						drawBadge(ctx, Math.min(w - 64, springEnd + 6), trackY - 22, `F = ${formatNum(appliedForceN, 1)} N`, "#DC2626");
@@ -113400,7 +118764,7 @@ function NewtonsLawsCanvas(props) {
 			const fEq = eqData.equilibrantVec;
 			const maxF = Math.max(f1Mag, f2Mag, eqData.netMag, 40);
 			const pxPerN = Math.min(plotW, plotH) * .34 * zoom / maxF;
-			drawCartesianGrid(ctx, plotW, plotH, ox, oy, Math.max(24, maxF * .25 * pxPerN), showGrid, showAxisLabels, "East (+x)", "North (+y)");
+			drawCartesianGrid$1(ctx, plotW, plotH, ox, oy, Math.max(24, maxF * .25 * pxPerN), showGrid, showAxisLabels, "East (+x)", "North (+y)");
 			const toScreen = (vx, vy) => ({
 				x: ox + vx * pxPerN,
 				y: oy - vy * pxPerN
@@ -113434,11 +118798,11 @@ function NewtonsLawsCanvas(props) {
 				ctx.stroke();
 				ctx.restore();
 			}
-			drawArrow$5(ctx, ox, oy, p1.x, p1.y, "#2563EB", 2.8);
-			drawArrow$5(ctx, ox, oy, p2.x, p2.y, "#059669", 2.8);
-			if (showResultant) drawArrow$5(ctx, ox, oy, pSum.x, pSum.y, "#F59E0B", 2.2, true);
+			drawArrow$7(ctx, ox, oy, p1.x, p1.y, "#2563EB", 2.8);
+			drawArrow$7(ctx, ox, oy, p2.x, p2.y, "#059669", 2.8);
+			if (showResultant) drawArrow$7(ctx, ox, oy, pSum.x, pSum.y, "#F59E0B", 2.2, true);
 			if (equilibriumEnabled) {
-				drawArrow$5(ctx, ox, oy, pEq.x, pEq.y, "#DC2626", 3);
+				drawArrow$7(ctx, ox, oy, pEq.x, pEq.y, "#DC2626", 3);
 				ctx.save();
 				ctx.strokeStyle = "rgba(220, 38, 38, 0.35)";
 				ctx.lineWidth = 2;
@@ -113507,10 +118871,10 @@ function NewtonsLawsCanvas(props) {
 			const s0 = subPt(0, 0);
 			const s1 = subPt(f1.x, f1.y);
 			const s2 = subPt(fNet.x, fNet.y);
-			drawArrow$5(ctx, s0.x, s0.y, s1.x, s1.y, "#2563EB", 2.4);
-			drawArrow$5(ctx, s1.x, s1.y, s2.x, s2.y, "#059669", 2.4);
-			if (equilibriumEnabled) drawArrow$5(ctx, s2.x, s2.y, s0.x, s0.y, "#DC2626", 2.6);
-			else drawArrow$5(ctx, s0.x, s0.y, s2.x, s2.y, "#D97706", 2.6, true);
+			drawArrow$7(ctx, s0.x, s0.y, s1.x, s1.y, "#2563EB", 2.4);
+			drawArrow$7(ctx, s1.x, s1.y, s2.x, s2.y, "#059669", 2.4);
+			if (equilibriumEnabled) drawArrow$7(ctx, s2.x, s2.y, s0.x, s0.y, "#DC2626", 2.6);
+			else drawArrow$7(ctx, s0.x, s0.y, s2.x, s2.y, "#D97706", 2.6, true);
 			if (showLabels) {
 				drawBadge(ctx, (s0.x + s1.x) / 2, (s0.y + s1.y) / 2 - 10, "F₁", "#2563EB", "center");
 				drawBadge(ctx, (s1.x + s2.x) / 2 + 8, (s1.y + s2.y) / 2, "F₂", "#059669", "left");
@@ -113579,7 +118943,7 @@ function NewtonsLawsCanvas(props) {
 			ctx.beginPath();
 			ctx.roundRect(clampedPuckPx - 12, puckY - 12, 24, 16, 4);
 			ctx.fill();
-			drawArrow$5(ctx, clampedPuckPx, puckY - 18, clampedPuckPx + Math.min(48, trainV0 * 6), puckY - 18, "#2563EB", 2.2);
+			drawArrow$7(ctx, clampedPuckPx, puckY - 18, clampedPuckPx + Math.min(48, trainV0 * 6), puckY - 18, "#2563EB", 2.2);
 			if (showLabels) drawBadge(ctx, clampedPuckPx, puckY - 34, `v = ${formatNum(trainV0, 1)} m/s, a = 0`, "#2563EB", "center");
 			ctx.fillStyle = gal.isInertial ? "#F0FDF4" : "#FEF2F2";
 			ctx.strokeStyle = gal.isInertial ? "#BBF7D0" : "#FECACA";
@@ -113621,7 +118985,7 @@ function NewtonsLawsCanvas(props) {
 			if (!gal.isInertial) {
 				const pseudoDir = gal.apparentPseudoForce >= 0 ? 1 : -1;
 				const arrowLen = Math.max(22, Math.min(64, Math.abs(gal.apparentPseudoForce) * 5.5));
-				drawArrow$5(ctx, puckPrimeX, puckPrimeY - 2, puckPrimeX + pseudoDir * arrowLen, puckPrimeY - 2, "#DC2626", 2.6, true);
+				drawArrow$7(ctx, puckPrimeX, puckPrimeY - 2, puckPrimeX + pseudoDir * arrowLen, puckPrimeY - 2, "#DC2626", 2.6, true);
 				if (showLabels) drawBadge(ctx, puckPrimeX + pseudoDir * (arrowLen * .5), puckPrimeY - 22, `F_pseudo = ${formatNum(gal.apparentPseudoForce, 2)} N`, "#DC2626", "center");
 			} else if (showLabels) drawBadge(ctx, cabinCenterX, puckPrimeY - 26, "Inertial Frame (A_frame = 0): Puck stays at x' = 0", "#059669", "center");
 			if (showLabels) drawBadge(ctx, w - 24, botY + 22, gal.isInertial ? "Inertial · Galileo Ship" : `Non-Inertial (a' = ${formatNum(gal.aPrime, 2)} m/s²)`, gal.isInertial ? "#059669" : "#DC2626", "right");
@@ -113715,7 +119079,7 @@ function NewtonsLawsCanvas(props) {
 				ctx.textBaseline = "middle";
 				ctx.fillText(`${formatNum(cartMassKg, 1)} kg`, cartX, trackY);
 				const vLen = Math.max(16, Math.min(72, Math.abs(res.vAtT) * 5));
-				drawArrow$5(ctx, cartX + 26, trackY, cartX + 26 + Math.sign(res.vAtT || 1) * vLen, trackY, "#059669", 2.5);
+				drawArrow$7(ctx, cartX + 26, trackY, cartX + 26 + Math.sign(res.vAtT || 1) * vLen, trackY, "#059669", 2.5);
 				if (showLabels) drawBadge(ctx, cartX, trackY - 30, `v(t) = ${formatNum(res.vAtT, 2)} m/s`, "#059669", "center");
 				const barY = h - 78;
 				ctx.fillStyle = "#F8FAFC";
@@ -113788,8 +119152,8 @@ function NewtonsLawsCanvas(props) {
 						ctx.stroke();
 					}
 				}
-				drawArrow$5(ctx, rightWallX - 4, boxY + boxH * .5, rightWallX - 52, boxY + boxH * .5, "#059669", 2.8);
-				drawArrow$5(ctx, rightWallX + 4, boxY + boxH * .5, rightWallX + 36, boxY + boxH * .5, "#DC2626", 2.6);
+				drawArrow$7(ctx, rightWallX - 4, boxY + boxH * .5, rightWallX - 52, boxY + boxH * .5, "#059669", 2.8);
+				drawArrow$7(ctx, rightWallX + 4, boxY + boxH * .5, rightWallX + 36, boxY + boxH * .5, "#DC2626", 2.6);
 				if (showLabels) {
 					drawBadge(ctx, 44, 26, `Gas Chamber L = ${formatNum(gasBoxLengthM, 2)} m · N = ${gasMoleculeCount}`, "#0F172A");
 					drawBadge(ctx, rightWallX - 10, boxY + boxH * .5 - 24, "Wall Constraint N(t)", "#059669", "right");
@@ -113814,7 +119178,7 @@ function NewtonsLawsCanvas(props) {
 			if (constraintGeometry === "coupled") {
 				const sys = twoBodyCoupledSystem(coupledM1Kg, coupledM2Kg, coupledDriveN, muK);
 				const trackY = h * .44;
-				if (showGrid) drawCartesianGrid(ctx, w, h * .72, w * .5, trackY + 26, 36 * zoom, true, false);
+				if (showGrid) drawCartesianGrid$1(ctx, w, h * .72, w * .5, trackY + 26, 36 * zoom, true, false);
 				ctx.strokeStyle = "#64748B";
 				ctx.lineWidth = 3;
 				ctx.beginPath();
@@ -113850,14 +119214,14 @@ function NewtonsLawsCanvas(props) {
 				const fScale = Math.min(86, 68 * zoom) / Math.max(coupledDriveN, 20);
 				const driveLen = Math.max(24, coupledDriveN * fScale);
 				const tensLen = Math.max(16, sys.internalForce * fScale);
-				drawArrow$5(ctx, b2X + w2 / 2, trackY, Math.min(w - 16, b2X + w2 / 2 + driveLen), trackY, "#DC2626", 2.8);
-				drawArrow$5(ctx, b1X + w1 / 2, trackY - 12, b1X + w1 / 2 + tensLen, trackY - 12, "#059669", 2.4);
-				drawArrow$5(ctx, b2X - w2 / 2, trackY - 12, b2X - w2 / 2 - tensLen, trackY - 12, "#059669", 2.4);
+				drawArrow$7(ctx, b2X + w2 / 2, trackY, Math.min(w - 16, b2X + w2 / 2 + driveLen), trackY, "#DC2626", 2.8);
+				drawArrow$7(ctx, b1X + w1 / 2, trackY - 12, b1X + w1 / 2 + tensLen, trackY - 12, "#059669", 2.4);
+				drawArrow$7(ctx, b2X - w2 / 2, trackY - 12, b2X - w2 / 2 - tensLen, trackY - 12, "#059669", 2.4);
 				if (showComponents && muK > 0) {
 					const fk1Len = Math.max(12, sys.friction1 * fScale);
 					const fk2Len = Math.max(12, sys.friction2 * fScale);
-					drawArrow$5(ctx, b1X - w1 / 2, trackY + 14, b1X - w1 / 2 - fk1Len, trackY + 14, "#D97706", 2.2);
-					drawArrow$5(ctx, b2X - w2 / 2, trackY + 14, b2X - w2 / 2 - fk2Len, trackY + 14, "#D97706", 2.2);
+					drawArrow$7(ctx, b1X - w1 / 2, trackY + 14, b1X - w1 / 2 - fk1Len, trackY + 14, "#D97706", 2.2);
+					drawArrow$7(ctx, b2X - w2 / 2, trackY + 14, b2X - w2 / 2 - fk2Len, trackY + 14, "#D97706", 2.2);
 				}
 				if (showLabels) {
 					drawBadge(ctx, 20, 24, `Coupled Two-Block System (Sec 5.12): a = ${formatNum(sys.accel, 2)} m/s²`, "#0F172A");
@@ -113887,7 +119251,7 @@ function NewtonsLawsCanvas(props) {
 			const fricData = inclineWithFriction(cartMassKg, thetaDeg, muK, muK);
 			const effectiveFk = cData.liftOff ? 0 : muK * cData.normalMag;
 			const accelWithFriction = Math.max(0, cData.parallelForce - effectiveFk) / Math.max(.1, cartMassKg);
-			if (showGrid) drawCartesianGrid(ctx, w, h, w * .5, h * .78, 36 * zoom, true, false);
+			if (showGrid) drawCartesianGrid$1(ctx, w, h, w * .5, h * .78, 36 * zoom, true, false);
 			const baseLeftX = 54;
 			const baseRightX = w - 54;
 			const baseY = h - 78;
@@ -113938,25 +119302,25 @@ function NewtonsLawsCanvas(props) {
 			const fScale = Math.min(110, 92 * zoom) / Math.max(cData.weight, 10);
 			const wLen = cData.weight * fScale;
 			const nLen = cData.normalMag * fScale;
-			drawArrow$5(ctx, bx, by, bx, by + wLen, "#0F172A", 2.8);
+			drawArrow$7(ctx, bx, by, bx, by + wLen, "#0F172A", 2.8);
 			if (showLabels) drawBadge(ctx, bx + 8, by + wLen - 6, `mg = ${formatNum(cData.weight, 1)} N`, "#0F172A");
 			if (nLen > 2) {
-				drawArrow$5(ctx, bx, by, bx + nx * nLen, by + ny * nLen, "#059669", 2.9);
+				drawArrow$7(ctx, bx, by, bx + nx * nLen, by + ny * nLen, "#059669", 2.9);
 				if (showLabels) drawBadge(ctx, bx + nx * nLen + 8, by + ny * nLen, `N = ${formatNum(cData.normalMag, 1)} N`, "#059669");
 			} else if (showLabels) drawBadge(ctx, bx + 28, by - 26, "Lift-off! N = 0", "#DC2626");
 			if (appliedUpForceN > .2) {
 				const upLen = appliedUpForceN * fScale;
-				drawArrow$5(ctx, bx, by, bx + nx * upLen, by + ny * upLen - 4, "#2563EB", 2.2, true);
+				drawArrow$7(ctx, bx, by, bx + nx * upLen, by + ny * upLen - 4, "#2563EB", 2.2, true);
 				if (showLabels) drawBadge(ctx, bx - 8, by - upLen * .6, `F_up = ${formatNum(appliedUpForceN, 1)} N`, "#2563EB", "right");
 			}
 			if (thetaDeg > 0 && showComponents) {
 				const perpLen = cData.weight * Math.cos(thetaRad) * fScale;
 				const parLen = cData.parallelForce * fScale;
-				drawArrow$5(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, "#64748B", 1.9, true);
-				drawArrow$5(ctx, bx, by, bx + tx * parLen, by + ty * parLen, "#DC2626", 2.5);
+				drawArrow$7(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, "#64748B", 1.9, true);
+				drawArrow$7(ctx, bx, by, bx + tx * parLen, by + ty * parLen, "#DC2626", 2.5);
 				if (effectiveFk > .2) {
 					const fkLen = Math.min(parLen * 1.1, effectiveFk * fScale);
-					drawArrow$5(ctx, bx, by, bx - tx * fkLen, by - ty * fkLen, "#D97706", 2.5);
+					drawArrow$7(ctx, bx, by, bx - tx * fkLen, by - ty * fkLen, "#D97706", 2.5);
 					if (showLabels) drawBadge(ctx, bx - tx * fkLen - 6, by - ty * fkLen - 8, `f_k = ${formatNum(effectiveFk, 1)} N`, "#B45309", "right");
 				}
 				if (showLabels) drawBadge(ctx, bx + tx * parLen + 8, by + ty * parLen + 8, `mg sin θ = ${formatNum(cData.parallelForce, 1)} N`, "#DC2626");
@@ -113973,7 +119337,7 @@ function NewtonsLawsCanvas(props) {
 			const isBefore = tNow <= tImpact;
 			const trackY = h * .5;
 			const centerX = w * .5;
-			if (showGrid) drawCartesianGrid(ctx, w, h * .72, centerX, trackY + 26, 36 * zoom, true, false);
+			if (showGrid) drawCartesianGrid$1(ctx, w, h * .72, centerX, trackY + 26, 36 * zoom, true, false);
 			ctx.strokeStyle = "#94A3B8";
 			ctx.lineWidth = 3;
 			ctx.beginPath();
@@ -114005,8 +119369,8 @@ function NewtonsLawsCanvas(props) {
 			ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, trackY);
 			const v1Now = isBefore ? collisionV1i : col.v1f;
 			const v2Now = isBefore ? 0 : col.v2f;
-			if (Math.abs(v1Now) > .05) drawArrow$5(ctx, c1X, trackY - 34, c1X + Math.sign(v1Now) * Math.min(72, Math.abs(v1Now) * 10), trackY - 34, "#2563EB", 2.6);
-			if (Math.abs(v2Now) > .05) drawArrow$5(ctx, c2X, trackY - 34, c2X + Math.sign(v2Now) * Math.min(72, Math.abs(v2Now) * 10), trackY - 34, "#DC2626", 2.6);
+			if (Math.abs(v1Now) > .05) drawArrow$7(ctx, c1X, trackY - 34, c1X + Math.sign(v1Now) * Math.min(72, Math.abs(v1Now) * 10), trackY - 34, "#2563EB", 2.6);
+			if (Math.abs(v2Now) > .05) drawArrow$7(ctx, c2X, trackY - 34, c2X + Math.sign(v2Now) * Math.min(72, Math.abs(v2Now) * 10), trackY - 34, "#DC2626", 2.6);
 			if (showLabels) {
 				drawBadge(ctx, centerX, 24, isBefore ? `Before Collision (t = ${formatNum(tNow, 2)} s): Total Momentum P = ${formatNum(col.pInitial, 1)} kg·m/s` : `After Collision (e = ${formatNum(collisionRestitution, 1)}): Total Momentum P = ${formatNum(col.pFinal, 1)} kg·m/s`, "#0F172A", "center");
 				drawBadge(ctx, c1X, trackY - 52, `v₁ = ${formatNum(v1Now, 2)} m/s`, "#2563EB", "center");
@@ -114062,7 +119426,7 @@ function NewtonsLawsCanvas(props) {
 		const centerX = w * .5;
 		const maxOffset = Math.max(Math.abs(x1M), Math.abs(x2M), 1.6);
 		const pxPerM = Math.min(55, w * .36 / maxOffset) * zoom;
-		if (showGrid) drawCartesianGrid(ctx, w, h * .7, centerX, iceY, 36 * zoom, true, false);
+		if (showGrid) drawCartesianGrid$1(ctx, w, h * .7, centerX, iceY, 36 * zoom, true, false);
 		ctx.strokeStyle = "#94A3B8";
 		ctx.lineWidth = 3;
 		ctx.beginPath();
@@ -114091,8 +119455,8 @@ function NewtonsLawsCanvas(props) {
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, iceY);
 		const fArrowLen = Math.max(34, Math.min(76, pushForceN * .28));
-		drawArrow$5(ctx, c1X, iceY - 36, c1X - fArrowLen, iceY - 36, "#2563EB", isPushing ? 3 : 1.6, !isPushing);
-		drawArrow$5(ctx, c2X, iceY - 36, c2X + fArrowLen, iceY - 36, "#DC2626", isPushing ? 3 : 1.6, !isPushing);
+		drawArrow$7(ctx, c1X, iceY - 36, c1X - fArrowLen, iceY - 36, "#2563EB", isPushing ? 3 : 1.6, !isPushing);
+		drawArrow$7(ctx, c2X, iceY - 36, c2X + fArrowLen, iceY - 36, "#DC2626", isPushing ? 3 : 1.6, !isPushing);
 		if (showLabels) {
 			drawBadge(ctx, c1X - fArrowLen * .5, iceY - 56, `F₁,₂ = −${formatNum(pushForceN, 0)} N`, "#2563EB", "center");
 			drawBadge(ctx, c2X + fArrowLen * .5, iceY - 56, `F₂,₁ = +${formatNum(pushForceN, 0)} N`, "#DC2626", "center");
@@ -114101,8 +119465,8 @@ function NewtonsLawsCanvas(props) {
 			const maxA = Math.max(Math.abs(pair.a1), Math.abs(pair.a2), 1);
 			const a1Len = Math.max(14, Math.abs(pair.a1) / maxA * 62);
 			const a2Len = Math.max(14, Math.abs(pair.a2) / maxA * 62);
-			drawArrow$5(ctx, c1X, iceY + 42, c1X - a1Len, iceY + 42, "#1D4ED8", 2.2);
-			drawArrow$5(ctx, c2X, iceY + 42, c2X + a2Len, iceY + 42, "#B91C1C", 2.2);
+			drawArrow$7(ctx, c1X, iceY + 42, c1X - a1Len, iceY + 42, "#1D4ED8", 2.2);
+			drawArrow$7(ctx, c2X, iceY + 42, c2X + a2Len, iceY + 42, "#B91C1C", 2.2);
 			if (showLabels) {
 				drawBadge(ctx, c1X, iceY + 62, `a₁ = ${formatNum(pair.a1, 2)} m/s²`, "#1D4ED8", "center");
 				drawBadge(ctx, c2X, iceY + 62, `a₂ = +${formatNum(pair.a2, 2)} m/s²`, "#B91C1C", "center");
@@ -114203,7 +119567,7 @@ function NewtonsLawsCanvas(props) {
 	});
 }
 // src/simulations/newtonsLaws/NewtonsLawsLab.tsx
-var DEFAULT_DISPLAY$5 = {
+var DEFAULT_DISPLAY$7 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -114214,7 +119578,7 @@ var DEFAULT_DISPLAY$5 = {
 function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims5 = SIMULATIONS.filter((s) => s.chapterId === "dynamics");
 	const simConfig = sims5.find((s) => s.id === activeSimId) ?? getSimulationById("newton-force-mass") ?? sims5[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -114281,7 +119645,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$5);
+		setDisplayOptions(DEFAULT_DISPLAY$7);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "newton-force-mass") {
@@ -115707,7 +121071,7 @@ function curvedSurfaceDynamics(massKg, speedMs, radiusM, geometry, bankAngleDeg 
 	};
 }
 // src/simulations/commonForces/CommonForcesCanvas.tsx
-function drawArrow$4(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$6(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -115733,7 +121097,7 @@ function drawArrow$4(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false
 	ctx.fill();
 	ctx.restore();
 }
-function drawTag$4(ctx, text, x, y, color, align = "center") {
+function drawTag$6(ctx, text, x, y, color, align = "center") {
 	ctx.save();
 	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
 	const metrics = ctx.measureText(text);
@@ -115872,11 +121236,11 @@ function CommonForcesCanvas(props) {
 					ctx.fillStyle = "#991B1B";
 					ctx.fillText(`m₂ = ${formatNum(props.gravM2Kg, 1)}×10⁶ kg`, x2, cy - r2 - 10);
 				}
-				drawArrow$4(ctx, x1 + r1 + 4, cy, x1 + r1 + 4 + arrowLen, cy, "#2563EB", 3);
-				drawArrow$4(ctx, x2 - r2 - 4, cy, x2 - r2 - 4 - arrowLen, cy, "#DC2626", 3);
+				drawArrow$6(ctx, x1 + r1 + 4, cy, x1 + r1 + 4 + arrowLen, cy, "#2563EB", 3);
+				drawArrow$6(ctx, x2 - r2 - 4, cy, x2 - r2 - 4 - arrowLen, cy, "#DC2626", 3);
 				if (props.showLabels) {
-					drawTag$4(ctx, `F₁₂ = ${formatNum(res.forceMag, 2)} N`, x1 + r1 + 4 + arrowLen / 2, cy - 16, "#1D4ED8");
-					drawTag$4(ctx, `F₂₁ = ${formatNum(res.forceMag, 2)} N`, x2 - r2 - 4 - arrowLen / 2, cy + 28, "#B91C1C");
+					drawTag$6(ctx, `F₁₂ = ${formatNum(res.forceMag, 2)} N`, x1 + r1 + 4 + arrowLen / 2, cy - 16, "#1D4ED8");
+					drawTag$6(ctx, `F₂₁ = ${formatNum(res.forceMag, 2)} N`, x2 - r2 - 4 - arrowLen / 2, cy + 28, "#B91C1C");
 				}
 				const dimY = cy + Math.max(r1, r2) + 42;
 				ctx.strokeStyle = "#475569";
@@ -115889,7 +121253,7 @@ function CommonForcesCanvas(props) {
 				ctx.moveTo(x2, dimY - 6);
 				ctx.lineTo(x2, dimY + 6);
 				ctx.stroke();
-				drawTag$4(ctx, `r = ${formatNum(props.gravDistM, 1)} m`, w / 2, dimY + 24, "#0F172A");
+				drawTag$6(ctx, `r = ${formatNum(props.gravDistM, 1)} m`, w / 2, dimY + 24, "#0F172A");
 				const gx = 36;
 				const gy = h - 98;
 				const gw = w - 72;
@@ -115919,7 +121283,7 @@ function CommonForcesCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(dotX, dotY, 4.5, 0, Math.PI * 2);
 				ctx.fill();
-				drawTag$4(ctx, "Inverse-Square F(r) Curve", 132, gy + 18, "#334155");
+				drawTag$6(ctx, "Inverse-Square F(r) Curve", 132, gy + 18, "#334155");
 				return;
 			}
 			const ceilY = 46;
@@ -115982,19 +121346,19 @@ function CommonForcesCanvas(props) {
 				ctx.stroke();
 				ctx.restore();
 			}
-			drawArrow$4(ctx, knotX, knotY, t1EndX, t1EndY, "#059669", 3);
-			drawArrow$4(ctx, knotX, knotY, t2EndX, t2EndY, "#2563EB", 3);
-			drawArrow$4(ctx, knotX, knotY, knotX, wEndY, "#DC2626", 3);
+			drawArrow$6(ctx, knotX, knotY, t1EndX, t1EndY, "#059669", 3);
+			drawArrow$6(ctx, knotX, knotY, t2EndX, t2EndY, "#2563EB", 3);
+			drawArrow$6(ctx, knotX, knotY, knotX, wEndY, "#DC2626", 3);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(knotX, knotY, 5, 0, Math.PI * 2);
 			ctx.fill();
 			if (props.showLabels) {
-				drawTag$4(ctx, `α = ${props.cableAlphaDeg}°`, leftAnchorX + 30, 66, "#475569");
-				drawTag$4(ctx, `β = ${props.cableBetaDeg}°`, rightAnchorX - 30, 66, "#475569");
-				drawTag$4(ctx, `T₁ = ${formatNum(tRes.tLeft, 1)} N`, t1EndX - 36, t1EndY + 4, "#047857");
-				drawTag$4(ctx, `T₂ = ${formatNum(tRes.tRight, 1)} N`, t2EndX + 38, t2EndY + 4, "#1D4ED8");
-				drawTag$4(ctx, `mg = ${formatNum(tRes.weight, 1)} N`, knotX, wEndY + 20, "#B91C1C");
+				drawTag$6(ctx, `α = ${props.cableAlphaDeg}°`, leftAnchorX + 30, 66, "#475569");
+				drawTag$6(ctx, `β = ${props.cableBetaDeg}°`, rightAnchorX - 30, 66, "#475569");
+				drawTag$6(ctx, `T₁ = ${formatNum(tRes.tLeft, 1)} N`, t1EndX - 36, t1EndY + 4, "#047857");
+				drawTag$6(ctx, `T₂ = ${formatNum(tRes.tRight, 1)} N`, t2EndX + 38, t2EndY + 4, "#1D4ED8");
+				drawTag$6(ctx, `mg = ${formatNum(tRes.weight, 1)} N`, knotX, wEndY + 20, "#B91C1C");
 			}
 			return;
 		}
@@ -116022,7 +121386,7 @@ function CommonForcesCanvas(props) {
 				ctx.lineTo(eqX, floorY + 28);
 				ctx.stroke();
 				ctx.restore();
-				if (props.showAxisLabels) drawTag$4(ctx, "x = 0 (eq)", eqX, floorY - 84, "#475569");
+				if (props.showAxisLabels) drawTag$6(ctx, "x = 0 (eq)", eqX, floorY - 84, "#475569");
 				drawSpringZigzag(ctx, wallX, floorY - 24, blockX - 24, floorY - 24, 10, 10);
 				ctx.fillStyle = "#DBEAFE";
 				ctx.strokeStyle = "#2563EB";
@@ -116037,8 +121401,8 @@ function CommonForcesCanvas(props) {
 				ctx.fillText(`${formatNum(props.springMassKg, 1)} kg`, blockX, floorY - 20);
 				const arrowPx = Math.max(-130, Math.min(130, sp.restoringForce * .85));
 				if (Math.abs(arrowPx) > 4) {
-					drawArrow$4(ctx, blockX, floorY - 24, blockX + arrowPx, floorY - 24, "#DC2626", 3);
-					if (props.showLabels) drawTag$4(ctx, `Fₛ = ${formatNum(sp.restoringForce, 1)} N`, blockX + arrowPx * .6, floorY - 68, "#B91C1C");
+					drawArrow$6(ctx, blockX, floorY - 24, blockX + arrowPx, floorY - 24, "#DC2626", 3);
+					if (props.showLabels) drawTag$6(ctx, `Fₛ = ${formatNum(sp.restoringForce, 1)} N`, blockX + arrowPx * .6, floorY - 68, "#B91C1C");
 				}
 				const gx = w * .14;
 				const gy = h * .58;
@@ -116081,8 +121445,8 @@ function CommonForcesCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
 				ctx.fill();
-				drawTag$4(ctx, `Uₛ = ${formatNum(sp.potentialEnergy, 2)} J`, gx + 88, gy + 24, "#1D4ED8");
-				drawTag$4(ctx, "Fₛ vs Δx (slope = −k)", gx + gw - 90, gy + 24, "#334155");
+				drawTag$6(ctx, `Uₛ = ${formatNum(sp.potentialEnergy, 2)} J`, gx + 88, gy + 24, "#1D4ED8");
+				drawTag$6(ctx, "Fₛ vs Δx (slope = −k)", gx + gw - 90, gy + 24, "#334155");
 				return;
 			}
 			const fRes = frictionForceAnalysis(props.fricMassKg, props.fricPullN, props.fricMuS, props.fricMuK, props.fricMuR, props.fricKind);
@@ -116124,13 +121488,13 @@ function CommonForcesCanvas(props) {
 			const fScale = 1.1;
 			const pullLen = Math.min(140, props.fricPullN * fScale);
 			const fricLen = Math.min(140, fRes.activeFrictionMag * fScale);
-			drawArrow$4(ctx, bodyX + 34, floorY - 25, bodyX + 34 + pullLen, floorY - 25, "#2563EB", 3);
-			drawArrow$4(ctx, bodyX - 34, floorY - 12, bodyX - 34 - fricLen, floorY - 12, "#DC2626", 3);
-			drawArrow$4(ctx, bodyX, floorY - 50, bodyX, floorY - 102, "#059669", 2.4);
+			drawArrow$6(ctx, bodyX + 34, floorY - 25, bodyX + 34 + pullLen, floorY - 25, "#2563EB", 3);
+			drawArrow$6(ctx, bodyX - 34, floorY - 12, bodyX - 34 - fricLen, floorY - 12, "#DC2626", 3);
+			drawArrow$6(ctx, bodyX, floorY - 50, bodyX, floorY - 102, "#059669", 2.4);
 			if (props.showLabels) {
-				drawTag$4(ctx, `Fapp = ${formatNum(props.fricPullN, 1)} N`, bodyX + 44 + pullLen * .5, floorY - 40, "#1D4ED8");
-				drawTag$4(ctx, `f = ${formatNum(fRes.activeFrictionMag, 1)} N`, bodyX - 44 - fricLen * .5, floorY + 24, "#B91C1C");
-				drawTag$4(ctx, `N = ${formatNum(fRes.normalMag, 1)} N`, bodyX, floorY - 110, "#047857");
+				drawTag$6(ctx, `Fapp = ${formatNum(props.fricPullN, 1)} N`, bodyX + 44 + pullLen * .5, floorY - 40, "#1D4ED8");
+				drawTag$6(ctx, `f = ${formatNum(fRes.activeFrictionMag, 1)} N`, bodyX - 44 - fricLen * .5, floorY + 24, "#B91C1C");
+				drawTag$6(ctx, `N = ${formatNum(fRes.normalMag, 1)} N`, bodyX, floorY - 110, "#047857");
 			}
 			const gx = w * .12;
 			const gy = h * .58;
@@ -116190,7 +121554,7 @@ function CommonForcesCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(op.x, op.y, 5, 0, Math.PI * 2);
 			ctx.fill();
-			drawTag$4(ctx, fRes.regime === "static-hold" ? "STATIC HOLD (a = 0)" : fRes.regime === "impending-slip" ? "IMPENDING SLIP" : fRes.regime === "rolling" ? "ROLLING RESISTANCE" : "KINETIC SLIDING", gx + gw - 96, gy + 24, "#0F172A");
+			drawTag$6(ctx, fRes.regime === "static-hold" ? "STATIC HOLD (a = 0)" : fRes.regime === "impending-slip" ? "IMPENDING SLIP" : fRes.regime === "rolling" ? "ROLLING RESISTANCE" : "KINETIC SLIDING", gx + gw - 96, gy + 24, "#0F172A");
 			return;
 		}
 		if (props.mode === "forces-drag-terminal") {
@@ -116220,9 +121584,9 @@ function CommonForcesCanvas(props) {
 				ctx.fill();
 				ctx.stroke();
 				const fdLen = Math.min(48, lin.dragForce / Math.max(1, weight) * 42);
-				drawArrow$4(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
-				drawArrow$4(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
-				if (props.showLabels) drawTag$4(ctx, "Linear", sx, 44, "#1D4ED8");
+				drawArrow$6(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
+				drawArrow$6(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
+				if (props.showLabels) drawTag$6(ctx, "Linear", sx, 44, "#1D4ED8");
 			}
 			if (props.dragLawMode === "both" || props.dragLawMode === "quadratic") {
 				const sx = props.dragLawMode === "both" ? dropX + dropW * .68 : dropX + dropW * .5;
@@ -116235,9 +121599,9 @@ function CommonForcesCanvas(props) {
 				ctx.fill();
 				ctx.stroke();
 				const fdLen = Math.min(48, quad.dragForce / Math.max(1, weight) * 42);
-				drawArrow$4(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
-				drawArrow$4(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
-				if (props.showLabels) drawTag$4(ctx, "Quadratic", sx, 44, "#047857");
+				drawArrow$6(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
+				drawArrow$6(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
+				if (props.showLabels) drawTag$6(ctx, "Quadratic", sx, 44, "#047857");
 			}
 			const gx = dropX + dropW + 24;
 			const gy = 24;
@@ -116321,8 +121685,8 @@ function CommonForcesCanvas(props) {
 				ctx.fill();
 			}
 			if (props.showAxisLabels) {
-				drawTag$4(ctx, "v (m/s)", ox - 6, 46, "#334155");
-				drawTag$4(ctx, "Time t (s)", ox + pw - 30, oy + 22, "#334155");
+				drawTag$6(ctx, "v (m/s)", ox - 6, 46, "#334155");
+				drawTag$6(ctx, "Time t (s)", ox + pw - 30, oy + 22, "#334155");
 			}
 			return;
 		}
@@ -116380,14 +121744,14 @@ function CommonForcesCanvas(props) {
 			ctx.textAlign = "center";
 			ctx.fillText(`m₁=${formatNum(props.atwoodM1Kg, 1)}`, px - pr, y1 + 25);
 			ctx.fillText(`m₂=${formatNum(props.atwoodM2Kg, 1)}`, px + pr, y2 + 25);
-			drawArrow$4(ctx, px - pr, y1, px - pr, y1 - 46, "#059669", 2.6);
-			drawArrow$4(ctx, px + pr, y2, px + pr, y2 - 46, "#059669", 2.6);
-			drawArrow$4(ctx, px - pr, y1 + 42, px - pr, y1 + 42 + props.atwoodM1Kg * 4.5, "#2563EB", 2.6);
-			drawArrow$4(ctx, px + pr, y2 + 42, px + pr, y2 + 42 + props.atwoodM2Kg * 4.5, "#DC2626", 2.6);
+			drawArrow$6(ctx, px - pr, y1, px - pr, y1 - 46, "#059669", 2.6);
+			drawArrow$6(ctx, px + pr, y2, px + pr, y2 - 46, "#059669", 2.6);
+			drawArrow$6(ctx, px - pr, y1 + 42, px - pr, y1 + 42 + props.atwoodM1Kg * 4.5, "#2563EB", 2.6);
+			drawArrow$6(ctx, px + pr, y2 + 42, px + pr, y2 + 42 + props.atwoodM2Kg * 4.5, "#DC2626", 2.6);
 			if (props.showLabels) {
-				drawTag$4(ctx, `T = ${formatNum(res.tension, 1)} N`, px - pr - 54, y1 - 24, "#047857");
-				drawTag$4(ctx, `T = ${formatNum(res.tension, 1)} N`, px + pr + 54, y2 - 24, "#047857");
-				drawTag$4(ctx, `a = ${formatNum(res.accel, 2)} m/s²`, px, h - 26, "#0F172A");
+				drawTag$6(ctx, `T = ${formatNum(res.tension, 1)} N`, px - pr - 54, y1 - 24, "#047857");
+				drawTag$6(ctx, `T = ${formatNum(res.tension, 1)} N`, px + pr + 54, y2 - 24, "#047857");
+				drawTag$6(ctx, `a = ${formatNum(res.accel, 2)} m/s²`, px, h - 26, "#0F172A");
 			}
 			return;
 		}
@@ -116459,7 +121823,7 @@ function CommonForcesCanvas(props) {
 			ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
 			ctx.textAlign = "center";
 			ctx.fillText(`m₂=${formatNum(props.atwoodM2Kg, 1)}`, pulleyX + 13, hangY + 23);
-			drawTag$4(ctx, res.isMoving ? `${res.direction === "m2-down" ? "m₂ descending" : "m₁ sliding down"} · a = ${formatNum(res.accelMag, 2)} m/s²` : "Static Equilibrium (a = 0)", w * .44, 36, "#0F172A");
+			drawTag$6(ctx, res.isMoving ? `${res.direction === "m2-down" ? "m₂ descending" : "m₁ sliding down"} · a = ${formatNum(res.accelMag, 2)} m/s²` : "Static Equilibrium (a = 0)", w * .44, 36, "#0F172A");
 			return;
 		}
 		if (props.mechSubMode === "pulley") {
@@ -116500,7 +121864,7 @@ function CommonForcesCanvas(props) {
 			ctx.moveTo(cx - 26, topY);
 			ctx.lineTo(cx - 76, 184);
 			ctx.stroke();
-			drawArrow$4(ctx, cx - 64, 158, cx - 84, 206, "#2563EB", 3);
+			drawArrow$6(ctx, cx - 64, 158, cx - 84, 206, "#2563EB", 3);
 			ctx.fillStyle = "#DBEAFE";
 			ctx.strokeStyle = "#2563EB";
 			ctx.lineWidth = 2.2;
@@ -116513,8 +121877,8 @@ function CommonForcesCanvas(props) {
 			ctx.textAlign = "center";
 			ctx.fillText(`Load ${formatNum(res.loadWeight, 0)} N`, cx, botY + 64);
 			if (props.showLabels) {
-				drawTag$4(ctx, `Effort F = ${formatNum(res.actualEffort, 1)} N`, cx - 108, 224, "#1D4ED8");
-				drawTag$4(ctx, `${n} supporting strands · IMA = ${n}`, cx + 115, (topY + botY) / 2, "#047857");
+				drawTag$6(ctx, `Effort F = ${formatNum(res.actualEffort, 1)} N`, cx - 108, 224, "#1D4ED8");
+				drawTag$6(ctx, `${n} supporting strands · IMA = ${n}`, cx + 115, (topY + botY) / 2, "#047857");
 			}
 			return;
 		}
@@ -116548,13 +121912,13 @@ function CommonForcesCanvas(props) {
 			const vecScale = 95 / Math.max(cRes.normalMag, cRes.weight);
 			const nx = -Math.sin(rad) * cRes.normalMag * vecScale;
 			const ny = -Math.cos(rad) * cRes.normalMag * vecScale;
-			drawArrow$4(ctx, cx, cy - 12, cx + nx, cy - 12 + ny, "#059669", 3);
-			drawArrow$4(ctx, cx, cy - 12, cx, cy - 12 + cRes.weight * vecScale, "#DC2626", 3);
-			if (props.showComponents) drawArrow$4(ctx, cx, cy - 12, cx + nx, cy - 12, "#2563EB", 2.4, true);
+			drawArrow$6(ctx, cx, cy - 12, cx + nx, cy - 12 + ny, "#059669", 3);
+			drawArrow$6(ctx, cx, cy - 12, cx, cy - 12 + cRes.weight * vecScale, "#DC2626", 3);
+			if (props.showComponents) drawArrow$6(ctx, cx, cy - 12, cx + nx, cy - 12, "#2563EB", 2.4, true);
 			if (props.showLabels) {
-				drawTag$4(ctx, `N = ${formatNum(cRes.normalMag, 0)} N`, cx + nx - 12, cy - 26 + ny, "#047857");
-				drawTag$4(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, cx + 52, cy + cRes.weight * vecScale - 10, "#B91C1C");
-				drawTag$4(ctx, `Ideal Speed: ${formatNum(cRes.criticalSpeed, 1)} m/s`, w / 2, 34, "#0F172A");
+				drawTag$6(ctx, `N = ${formatNum(cRes.normalMag, 0)} N`, cx + nx - 12, cy - 26 + ny, "#047857");
+				drawTag$6(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, cx + 52, cy + cRes.weight * vecScale - 10, "#B91C1C");
+				drawTag$6(ctx, `Ideal Speed: ${formatNum(cRes.criticalSpeed, 1)} m/s`, w / 2, 34, "#0F172A");
 			}
 			return;
 		}
@@ -116579,11 +121943,11 @@ function CommonForcesCanvas(props) {
 		ctx.fill();
 		ctx.stroke();
 		const scale = 88 / Math.max(cRes.weight, cRes.normalMag, 1);
-		drawArrow$4(ctx, carX, carY, carX, carY + cRes.weight * scale, "#DC2626", 3);
-		if (!cRes.isContactLost) drawArrow$4(ctx, carX, carY, carX, carY - cRes.normalMag * scale, "#059669", 3);
+		drawArrow$6(ctx, carX, carY, carX, carY + cRes.weight * scale, "#DC2626", 3);
+		if (!cRes.isContactLost) drawArrow$6(ctx, carX, carY, carX, carY - cRes.normalMag * scale, "#059669", 3);
 		if (props.showLabels) {
-			drawTag$4(ctx, cRes.isContactLost ? "CONTACT LOST (N = 0)" : `N = ${formatNum(cRes.normalMag, 0)} N`, carX, carY - (cRes.isContactLost ? 28 : cRes.normalMag * scale + 18), cRes.isContactLost ? "#B91C1C" : "#047857");
-			drawTag$4(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, carX + 54, carY + cRes.weight * scale, "#B91C1C");
+			drawTag$6(ctx, cRes.isContactLost ? "CONTACT LOST (N = 0)" : `N = ${formatNum(cRes.normalMag, 0)} N`, carX, carY - (cRes.isContactLost ? 28 : cRes.normalMag * scale + 18), cRes.isContactLost ? "#B91C1C" : "#047857");
+			drawTag$6(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, carX + 54, carY + cRes.weight * scale, "#B91C1C");
 		}
 	}, [props, size]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -116603,7 +121967,7 @@ function CommonForcesCanvas(props) {
 	});
 }
 // src/simulations/commonForces/CommonForcesLab.tsx
-var DEFAULT_DISPLAY$4 = {
+var DEFAULT_DISPLAY$6 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -116614,7 +121978,7 @@ var DEFAULT_DISPLAY$4 = {
 function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims6 = SIMULATIONS.filter((s) => s.chapterId === "common-forces");
 	const simConfig = sims6.find((s) => s.id === activeSimId) ?? getSimulationById("forces-gravity-tension") ?? sims6[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -116681,7 +122045,7 @@ function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$4);
+		setDisplayOptions(DEFAULT_DISPLAY$6);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "forces-gravity-tension") {
@@ -117841,7 +123205,7 @@ function effectivePotentialKepler(massKg, kGravityNm2, angMomentumL, rM, totalEn
 	};
 }
 // src/simulations/workEnergy/WorkEnergyCanvas.tsx
-function drawArrow$3(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$5(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -117867,7 +123231,7 @@ function drawArrow$3(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false
 	ctx.fill();
 	ctx.restore();
 }
-function drawTag$3(ctx, text, x, y, color, align = "center") {
+function drawTag$5(ctx, text, x, y, color, align = "center") {
 	ctx.save();
 	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -117987,8 +123351,8 @@ function WorkEnergyCanvas(props) {
 				ctx.strokeRect(trackX0, by, blockW, blockH);
 				ctx.setLineDash([]);
 				if (frac > .04) {
-					drawArrow$3(ctx, 77, trackY + 24, bx + blockW / 2, trackY + 24, "#059669", 2.4);
-					if (props.showLabels) drawTag$3(ctx, `d = ${formatNum(curDisp, 1)} m`, (trackX0 + bx + blockW) / 2, trackY + 42, "#059669");
+					drawArrow$5(ctx, 77, trackY + 24, bx + blockW / 2, trackY + 24, "#059669", 2.4);
+					if (props.showLabels) drawTag$5(ctx, `d = ${formatNum(curDisp, 1)} m`, (trackX0 + bx + blockW) / 2, trackY + 42, "#059669");
 				}
 				ctx.fillStyle = "#DBEAFE";
 				ctx.strokeStyle = "#2563EB";
@@ -118008,17 +123372,17 @@ function WorkEnergyCanvas(props) {
 				const fx1 = fx0 + fLen * Math.cos(rad);
 				const fy1 = fy0 - fLen * Math.sin(rad);
 				if (props.showComponents) {
-					drawArrow$3(ctx, fx0, fy0, fx1, fy0, "#D97706", 2, true);
-					drawArrow$3(ctx, fx0, fy0, fx0, fy1, "#64748B", 1.6, true);
-					if (props.showLabels) drawTag$3(ctx, `F cos θ = ${formatNum(cRes.parallelForceN, 1)} N`, fx0 + (fx1 - fx0) * .6, fy0 + 18, "#B45309");
+					drawArrow$5(ctx, fx0, fy0, fx1, fy0, "#D97706", 2, true);
+					drawArrow$5(ctx, fx0, fy0, fx0, fy1, "#64748B", 1.6, true);
+					if (props.showLabels) drawTag$5(ctx, `F cos θ = ${formatNum(cRes.parallelForceN, 1)} N`, fx0 + (fx1 - fx0) * .6, fy0 + 18, "#B45309");
 				}
-				drawArrow$3(ctx, fx0, fy0, fx1, fy1, "#DC2626", 2.8);
+				drawArrow$5(ctx, fx0, fy0, fx1, fy1, "#DC2626", 2.8);
 				if (props.showLabels) {
 					const fAlign = props.constAngleDeg < 70 && fx1 + 85 < w - 185 ? "left" : "center";
 					const fTagX = fAlign === "left" ? fx1 + 8 : fx1;
 					const fTagY = fAlign === "left" ? fy1 : fy1 - 14;
-					drawTag$3(ctx, `F = ${formatNum(props.constForceN, 0)} N`, fTagX, fTagY, "#DC2626", fAlign);
-					drawTag$3(ctx, `v = ${formatNum(curWet.vFinalMs, 2)} m/s`, bx + blockW / 2, by - 16, "#1D4ED8");
+					drawTag$5(ctx, `F = ${formatNum(props.constForceN, 0)} N`, fTagX, fTagY, "#DC2626", fAlign);
+					drawTag$5(ctx, `v = ${formatNum(curWet.vFinalMs, 2)} m/s`, bx + blockW / 2, by - 16, "#1D4ED8");
 				}
 				const barPanelX = w - 175;
 				ctx.fillStyle = "#F8FAFC";
@@ -118038,7 +123402,7 @@ function WorkEnergyCanvas(props) {
 				drawBar$1(ctx, barPanelX + 18, baseBarY, 30, maxBarH, curWet.kInitialJ, maxE, "#2563EB", "K₁", `${formatNum(curWet.kInitialJ, 0)} J`);
 				drawBar$1(ctx, barPanelX + 63, baseBarY, 30, maxBarH, Math.abs(curWork), maxE, curWork >= 0 ? "#059669" : "#DC2626", curWork >= 0 ? "+W" : "−|W|", `${curWork >= 0 ? "+" : ""}${formatNum(curWork, 0)} J`);
 				drawBar$1(ctx, barPanelX + 108, baseBarY, 30, maxBarH, curWet.kFinalJ, maxE, "#7C3AED", "K₂", `${formatNum(curWet.kFinalJ, 0)} J`);
-				if (props.showAxisLabels) drawTag$3(ctx, "Constant Force Dot Product & Work–Energy Theorem (7.1–7.6)", w * .36, 24, "#0F172A");
+				if (props.showAxisLabels) drawTag$5(ctx, "Constant Force Dot Product & Work–Energy Theorem (7.1–7.6)", w * .36, 24, "#0F172A");
 				ctx.restore();
 			} else {
 				const splitX = w * .49;
@@ -118082,11 +123446,11 @@ function WorkEnergyCanvas(props) {
 				ctx.arc(xEndPx, fEndPx, 4.5, 0, Math.PI * 2);
 				ctx.fill();
 				if (props.showLabels) {
-					drawTag$3(ctx, `Wext = ${formatNum(springRes.workByExternalJ, 1)} J`, Math.max(110, (gx0 + xEndPx) / 2 + 12), gyBase - 24, "#1E40AF");
-					drawTag$3(ctx, `x = ${formatNum(xCur, 2)} m`, Math.max(90, xEndPx), gyBase + 16, "#334155");
+					drawTag$5(ctx, `Wext = ${formatNum(springRes.workByExternalJ, 1)} J`, Math.max(110, (gx0 + xEndPx) / 2 + 12), gyBase - 24, "#1E40AF");
+					drawTag$5(ctx, `x = ${formatNum(xCur, 2)} m`, Math.max(90, xEndPx), gyBase + 16, "#334155");
 				}
 				if (props.showAxisLabels) {
-					drawTag$3(ctx, "Variable Force Area: ∫ kx dx (7.3)", splitX * .5, 24, "#0F172A");
+					drawTag$5(ctx, "Variable Force Area: ∫ kx dx (7.3)", splitX * .5, 24, "#0F172A");
 					ctx.fillStyle = "#475569";
 					ctx.font = "600 10px \"Plus Jakarta Sans\", sans-serif";
 					ctx.fillText("F(x)", 38, 64);
@@ -118110,7 +123474,7 @@ function WorkEnergyCanvas(props) {
 				ctx.moveTo(ox, oy + 12);
 				ctx.lineTo(ox, 48);
 				ctx.stroke();
-				drawArrow$3(ctx, ox, oy, pxEnd, pyEnd, "#2563EB", 2.6);
+				drawArrow$5(ctx, ox, oy, pxEnd, pyEnd, "#2563EB", 2.6);
 				ctx.strokeStyle = "#D97706";
 				ctx.lineWidth = 2.4;
 				ctx.setLineDash([5, 4]);
@@ -118129,11 +123493,11 @@ function WorkEnergyCanvas(props) {
 				ctx.arc(pxEnd, pyEnd, 5, 0, Math.PI * 2);
 				ctx.fill();
 				if (props.showLabels) {
-					drawTag$3(ctx, "Path A (Direct)", (ox + pxEnd) / 2 - 22, (oy + pyEnd) / 2 - 14, "#2563EB");
-					drawTag$3(ctx, "Path B (2-Leg)", pxEnd - 44, oy + 16, "#B45309");
-					drawTag$3(ctx, `Wc = ${formatNum(pathRes.conservativeWorkPathAJ, 1)} J (Both!)`, splitX + (w - splitX) * .5, h - 32, "#059669");
+					drawTag$5(ctx, "Path A (Direct)", (ox + pxEnd) / 2 - 22, (oy + pyEnd) / 2 - 14, "#2563EB");
+					drawTag$5(ctx, "Path B (2-Leg)", pxEnd - 44, oy + 16, "#B45309");
+					drawTag$5(ctx, `Wc = ${formatNum(pathRes.conservativeWorkPathAJ, 1)} J (Both!)`, splitX + (w - splitX) * .5, h - 32, "#059669");
 				}
-				if (props.showAxisLabels) drawTag$3(ctx, "Line Integral: Path A vs B (7.4 & 7.7)", splitX + (w - splitX) * .5, 24, "#0F172A");
+				if (props.showAxisLabels) drawTag$5(ctx, "Line Integral: Path A vs B (7.4 & 7.7)", splitX + (w - splitX) * .5, 24, "#0F172A");
 				ctx.restore();
 			}
 		} else if (props.mode === "energy-potential-wells") {
@@ -118211,8 +123575,8 @@ function WorkEnergyCanvas(props) {
 			});
 			const probePx = toPxX(props.wellProbeX);
 			const probePy = toPxY(Math.max(yMinPlot, Math.min(yMaxPlot, pt.uJ)));
-			if (pt.allowed) drawArrow$3(ctx, probePx, probePy, probePx, energyY, "#D97706", 2.4);
-			if (Math.abs(pt.forceN) > .1) drawArrow$3(ctx, probePx, probePy, probePx + Math.sign(pt.forceN) * Math.min(62, Math.max(18, Math.abs(pt.forceN) * 4)), probePy, "#DC2626", 2.8);
+			if (pt.allowed) drawArrow$5(ctx, probePx, probePy, probePx, energyY, "#D97706", 2.4);
+			if (Math.abs(pt.forceN) > .1) drawArrow$5(ctx, probePx, probePy, probePx + Math.sign(pt.forceN) * Math.min(62, Math.max(18, Math.abs(pt.forceN) * 4)), probePy, "#DC2626", 2.8);
 			ctx.fillStyle = pt.allowed ? "#0F172A" : "#DC2626";
 			ctx.beginPath();
 			ctx.arc(probePx, probePy, 7, 0, Math.PI * 2);
@@ -118221,16 +123585,16 @@ function WorkEnergyCanvas(props) {
 			ctx.lineWidth = 2;
 			ctx.stroke();
 			if (props.showLabels) {
-				drawTag$3(ctx, `E = ${formatNum(props.wellEnergyJ, 1)} J`, w - padR - 6, energyY - 14, "#059669", "right");
-				drawTag$3(ctx, "Unstable Peak", centerX, toPxY(0) - 18, "#DC2626");
-				drawTag$3(ctx, "Stable Min", toPxX(pt.xEqPosM), toPxY(pt.minWellEnergyJ) + 20, "#059669");
+				drawTag$5(ctx, `E = ${formatNum(props.wellEnergyJ, 1)} J`, w - padR - 6, energyY - 14, "#059669", "right");
+				drawTag$5(ctx, "Unstable Peak", centerX, toPxY(0) - 18, "#DC2626");
+				drawTag$5(ctx, "Stable Min", toPxX(pt.xEqPosM), toPxY(pt.minWellEnergyJ) + 20, "#059669");
 				const kAlign = props.wellProbeX >= 0 ? "left" : "right";
 				const kTagX = props.wellProbeX >= 0 ? probePx + 12 : probePx - 12;
 				let kTagY = pt.allowed ? (probePy + energyY) / 2 : probePy - 20;
 				if (Math.abs(props.wellProbeX) < .55 && Math.abs(kTagY - (toPxY(0) - 18)) < 22) kTagY = toPxY(0) + 22;
-				drawTag$3(ctx, pt.allowed ? `K = ${formatNum(pt.kineticJ, 2)} J` : "Forbidden (E < U)", kTagX, Math.max(60, Math.min(h - padB - 12, kTagY)), pt.allowed ? "#B45309" : "#DC2626", kAlign);
+				drawTag$5(ctx, pt.allowed ? `K = ${formatNum(pt.kineticJ, 2)} J` : "Forbidden (E < U)", kTagX, Math.max(60, Math.min(h - padB - 12, kTagY)), pt.allowed ? "#B45309" : "#DC2626", kAlign);
 			}
-			if (props.showAxisLabels) drawTag$3(ctx, "Double-Well Potential Energy U(x) = a x⁴ − b x² (7.11–7.12)", w * .5, 22, "#0F172A");
+			if (props.showAxisLabels) drawTag$5(ctx, "Double-Well Potential Energy U(x) = a x⁴ − b x² (7.11–7.12)", w * .5, 22, "#0F172A");
 			ctx.restore();
 		} else if (props.mode === "energy-conservation-dissipation") {
 			const res = mechanicalEnergyRamp(props.rampMassKg, props.rampHeightM, 0, props.rampAngleDeg, props.rampMuK, props.rampSpringK);
@@ -118326,9 +123690,9 @@ function WorkEnergyCanvas(props) {
 			ctx.fill();
 			ctx.stroke();
 			if (props.showLabels) {
-				drawTag$3(ctx, `h = ${formatNum(props.rampHeightM, 1)} m`, 74, rampTopY - 16, "#2563EB");
-				if (props.rampMuK > 0) drawTag$3(ctx, `μk = ${formatNum(props.rampMuK, 2)}`, (rampBaseX + rampFootX) / 2 - 22, (rampTopY + floorY) / 2 + 16, "#B45309");
-				drawTag$3(ctx, `k = ${formatNum(props.rampSpringK, 0)} N/m`, (springRestX + springWallX) / 2, floorY - 42, "#059669");
+				drawTag$5(ctx, `h = ${formatNum(props.rampHeightM, 1)} m`, 74, rampTopY - 16, "#2563EB");
+				if (props.rampMuK > 0) drawTag$5(ctx, `μk = ${formatNum(props.rampMuK, 2)}`, (rampBaseX + rampFootX) / 2 - 22, (rampTopY + floorY) / 2 + 16, "#B45309");
+				drawTag$5(ctx, `k = ${formatNum(props.rampSpringK, 0)} N/m`, (springRestX + springWallX) / 2, floorY - 42, "#059669");
 			}
 			const barPanelX = w - 185;
 			ctx.fillStyle = "#F8FAFC";
@@ -118349,7 +123713,7 @@ function WorkEnergyCanvas(props) {
 			drawBar$1(ctx, barPanelX + 49, baseBarY, 28, maxBarH, curK, maxE, "#059669", "K", `${formatNum(curK, 0)}`);
 			drawBar$1(ctx, barPanelX + 86, baseBarY, 28, maxBarH, curUs, maxE, "#7C3AED", "Us", `${formatNum(curUs, 0)}`);
 			drawBar$1(ctx, barPanelX + 123, baseBarY, 28, maxBarH, curEth, maxE, "#DC2626", "Eth", `${formatNum(curEth, 0)}`);
-			if (props.showAxisLabels) drawTag$3(ctx, "Conservation of Energy & Dissipative Losses (7.13–7.16)", w * .36, 22, "#0F172A");
+			if (props.showAxisLabels) drawTag$5(ctx, "Conservation of Energy & Dissipative Losses (7.13–7.16)", w * .36, 22, "#0F172A");
 			ctx.restore();
 		} else if (props.powerSubMode === "power") {
 			const pRes = powerAndEfficiency(props.powForceN, props.powVelMs, props.powAngleDeg, props.powEff);
@@ -118380,11 +123744,11 @@ function WorkEnergyCanvas(props) {
 			ctx.fill();
 			const rad = props.powAngleDeg * Math.PI / 180;
 			const fLen = 40 + props.powForceN / 200 * 52;
-			drawArrow$3(ctx, cx + 66, roadY - 24, cx + 66 + fLen * Math.cos(rad), roadY - 24 - fLen * Math.sin(rad), "#DC2626", 2.8);
-			drawArrow$3(ctx, cx + 33, roadY - 54, cx + 33 + 30 + props.powVelMs * 4, roadY - 54, "#059669", 2.5);
+			drawArrow$5(ctx, cx + 66, roadY - 24, cx + 66 + fLen * Math.cos(rad), roadY - 24 - fLen * Math.sin(rad), "#DC2626", 2.8);
+			drawArrow$5(ctx, cx + 33, roadY - 54, cx + 33 + 30 + props.powVelMs * 4, roadY - 54, "#059669", 2.5);
 			if (props.showLabels) {
-				drawTag$3(ctx, `F = ${formatNum(props.powForceN, 0)} N`, cx + 66 + fLen * Math.cos(rad), roadY - 38 - fLen * Math.sin(rad), "#DC2626");
-				drawTag$3(ctx, `v = ${formatNum(props.powVelMs, 1)} m/s`, cx + 48, roadY - 72, "#059669");
+				drawTag$5(ctx, `F = ${formatNum(props.powForceN, 0)} N`, cx + 66 + fLen * Math.cos(rad), roadY - 38 - fLen * Math.sin(rad), "#DC2626");
+				drawTag$5(ctx, `v = ${formatNum(props.powVelMs, 1)} m/s`, cx + 48, roadY - 72, "#059669");
 			}
 			const barX = 60;
 			const barY = h - 98;
@@ -118416,8 +123780,8 @@ function WorkEnergyCanvas(props) {
 				ctx.fillStyle = "#991B1B";
 				ctx.fillText(`Heat ${formatNum(pRes.wasteHeatW, 0)} W`, barX + outW + (barW - outW) / 2, barY + 19);
 			}
-			drawTag$3(ctx, `Total Input Power Pin = ${formatNum(inputW, 0)} W  (η = ${formatNum(pRes.efficiencyPct, 0)}%)`, w / 2, barY + 52, "#0F172A");
-			if (props.showAxisLabels) drawTag$3(ctx, "Instantaneous Power P = F · v & Efficiency η (7.15)", w / 2, 24, "#0F172A");
+			drawTag$5(ctx, `Total Input Power Pin = ${formatNum(inputW, 0)} W  (η = ${formatNum(pRes.efficiencyPct, 0)}%)`, w / 2, barY + 52, "#0F172A");
+			if (props.showAxisLabels) drawTag$5(ctx, "Instantaneous Power P = F · v & Efficiency η (7.15)", w / 2, 24, "#0F172A");
 			ctx.restore();
 		} else {
 			const splitX = w * .56;
@@ -118526,11 +123890,11 @@ function WorkEnergyCanvas(props) {
 				let uLabelY = Math.max(64, Math.min(uZeroY - 18, toPxU(uLabelVal)));
 				const eLabelY = Math.max(60, Math.min(padB - 14, ePy - 12));
 				if (Math.abs(uLabelY - eLabelY) < 20) uLabelY = eLabelY > 86 ? 66 : eLabelY + 24;
-				drawTag$3(ctx, "Ueff(r)", uLabelX, uLabelY, "#2563EB", "left");
-				drawTag$3(ctx, `r₀ = ${formatNum(rEq, 2)} m`, toPxR(rEq), Math.min(padB - 12, toPxU(effRes.uEffMinJ) + 20), "#059669");
-				drawTag$3(ctx, `E = ${formatNum(props.effEnergyJ, 1)} J`, padR - 6, eLabelY, "#059669", "right");
+				drawTag$5(ctx, "Ueff(r)", uLabelX, uLabelY, "#2563EB", "left");
+				drawTag$5(ctx, `r₀ = ${formatNum(rEq, 2)} m`, toPxR(rEq), Math.min(padB - 12, toPxU(effRes.uEffMinJ) + 20), "#059669");
+				drawTag$5(ctx, `E = ${formatNum(props.effEnergyJ, 1)} J`, padR - 6, eLabelY, "#059669", "right");
 			}
-			if (props.showAxisLabels) drawTag$3(ctx, "Effective Potential Ueff(r) (7.17)", splitX * .5, 22, "#0F172A");
+			if (props.showAxisLabels) drawTag$5(ctx, "Effective Potential Ueff(r) (7.17)", splitX * .5, 22, "#0F172A");
 			const ocx = splitX + (w - splitX) * .5;
 			const ocy = h * .52;
 			const orbitScale = Math.min((w - splitX) * .38, h * .34) / Math.max(1.5, rEq * (ecc < .95 ? 1 / (1 - ecc * .65) : 2.2));
@@ -118571,7 +123935,7 @@ function WorkEnergyCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(Math.max(splitX + 16, Math.min(w - 16, bx)), Math.max(44, Math.min(h - 28, by)), 6, 0, Math.PI * 2);
 			ctx.fill();
-			if (props.showAxisLabels) drawTag$3(ctx, effRes.orbitRegime === "circular" ? "Circular Orbit" : effRes.orbitRegime === "bound-elliptical" ? "Bound Elliptical Orbit" : "Unbound Escape Orbit", ocx, 22, "#0F172A");
+			if (props.showAxisLabels) drawTag$5(ctx, effRes.orbitRegime === "circular" ? "Circular Orbit" : effRes.orbitRegime === "bound-elliptical" ? "Bound Elliptical Orbit" : "Unbound Escape Orbit", ocx, 22, "#0F172A");
 			ctx.restore();
 		}
 	}, [props, size]);
@@ -118590,7 +123954,7 @@ function WorkEnergyCanvas(props) {
 	});
 }
 // src/simulations/workEnergy/WorkEnergyLab.tsx
-var DEFAULT_DISPLAY$3 = {
+var DEFAULT_DISPLAY$5 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -118601,7 +123965,7 @@ var DEFAULT_DISPLAY$3 = {
 function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims7 = SIMULATIONS.filter((s) => s.chapterId === "work-energy");
 	const simConfig = sims7.find((s) => s.id === activeSimId) ?? getSimulationById("energy-work-theorem") ?? sims7[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -118661,7 +124025,7 @@ function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return Number((xMid + amp * Math.cos(tNow * 2.6)).toFixed(2));
 	})() : wellProbeX;
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$3);
+		setDisplayOptions(DEFAULT_DISPLAY$5);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "energy-work-theorem") {
@@ -119614,7 +124978,7 @@ function tsiolkovskyRocketState(initialMassKg, finalDryMassKg, exhaustSpeedMs, b
 	};
 }
 // src/simulations/momentum/MomentumCanvas.tsx
-function drawArrow$2(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$4(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -119640,7 +125004,7 @@ function drawArrow$2(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false
 	ctx.fill();
 	ctx.restore();
 }
-function drawTag$2(ctx, text, x, y, color, align = "center") {
+function drawTag$4(ctx, text, x, y, color, align = "center") {
 	ctx.save();
 	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -119788,13 +125152,13 @@ function MomentumCanvas(props) {
 				ctx.stroke();
 				ctx.setLineDash([]);
 				if (props.showLabels) {
-					drawTag$2(ctx, `Favg = ${formatNum(res.fAvgN, 1)} N`, gx1 - 14, fAvgPy - 12, "#DC2626", "right");
-					drawTag$2(ctx, `J = ${formatNum(res.impulseNs, 1)} N·s`, (gx0 + gx1) * .5, gyBase - 24, "#1E40AF");
-					drawTag$2(ctx, `Δt = ${formatNum(props.impDurationS, 2)} s`, gx1 - 18, gyBase + 16, "#475569", "right");
+					drawTag$4(ctx, `Favg = ${formatNum(res.fAvgN, 1)} N`, gx1 - 14, fAvgPy - 12, "#DC2626", "right");
+					drawTag$4(ctx, `J = ${formatNum(res.impulseNs, 1)} N·s`, (gx0 + gx1) * .5, gyBase - 24, "#1E40AF");
+					drawTag$4(ctx, `Δt = ${formatNum(props.impDurationS, 2)} s`, gx1 - 18, gyBase + 16, "#475569", "right");
 				}
 				if (props.showAxisLabels) {
-					drawTag$2(ctx, "Impulse J = ∫ F(t) dt & Momentum Change Δp (8.1–8.3)", leftW * .54, 24, "#0F172A");
-					drawTag$2(ctx, "F(t)", 38, 62, "#334155");
+					drawTag$4(ctx, "Impulse J = ∫ F(t) dt & Momentum Change Δp (8.1–8.3)", leftW * .54, 24, "#0F172A");
+					drawTag$4(ctx, "F(t)", 38, 62, "#334155");
 				}
 				const trackY = h - 62;
 				ctx.strokeStyle = "#64748B";
@@ -119816,10 +125180,10 @@ function MomentumCanvas(props) {
 				ctx.textAlign = "center";
 				ctx.fillText(`${formatNum(props.impMassKg, 1)} kg`, puckX, trackY - 12);
 				const vCur = props.impVInitMs + (res.vFinalMs - props.impVInitMs) * animFrac;
-				drawArrow$2(ctx, puckX + 24, trackY - 16, puckX + 24 + Math.min(72, Math.max(20, Math.abs(vCur) * 4.5)), trackY - 16, "#059669", 2.6);
+				drawArrow$4(ctx, puckX + 24, trackY - 16, puckX + 24 + Math.min(72, Math.max(20, Math.abs(vCur) * 4.5)), trackY - 16, "#059669", 2.6);
 				if (props.showLabels) {
-					drawTag$2(ctx, `v = ${formatNum(vCur, 2)} m/s`, puckX, trackY - 46, "#059669");
-					drawTag$2(ctx, `t = ${formatNum(tPulseCur, 2)} s`, 76, trackY + 18, "#475569", "left");
+					drawTag$4(ctx, `v = ${formatNum(vCur, 2)} m/s`, puckX, trackY - 46, "#059669");
+					drawTag$4(ctx, `t = ${formatNum(tPulseCur, 2)} s`, 76, trackY + 18, "#475569", "left");
 				}
 				const panelX = w - 182;
 				ctx.fillStyle = "#F8FAFC";
@@ -119882,18 +125246,18 @@ function MomentumCanvas(props) {
 				const v2Show = afterImpact ? res.v2Final : props.consV2InitMs;
 				if (Math.abs(v1Show) > .05) {
 					const dir = Math.sign(v1Show);
-					drawArrow$2(ctx, c1x, trackY - 52, c1x + dir * Math.min(60, 18 + Math.abs(v1Show) * 5), trackY - 52, "#2563EB", 2.5);
+					drawArrow$4(ctx, c1x, trackY - 52, c1x + dir * Math.min(60, 18 + Math.abs(v1Show) * 5), trackY - 52, "#2563EB", 2.5);
 				}
 				if (Math.abs(v2Show) > .05) {
 					const dir = Math.sign(v2Show);
-					drawArrow$2(ctx, c2x, trackY - 58, c2x + dir * Math.min(60, 18 + Math.abs(v2Show) * 5), trackY - 58, "#DC2626", 2.5);
+					drawArrow$4(ctx, c2x, trackY - 58, c2x + dir * Math.min(60, 18 + Math.abs(v2Show) * 5), trackY - 58, "#DC2626", 2.5);
 				}
 				if (props.showLabels) {
-					drawTag$2(ctx, `v₁ = ${formatNum(v1Show, 1)} m/s`, c1x, trackY - 72, "#2563EB");
-					drawTag$2(ctx, `v₂ = ${formatNum(v2Show, 1)} m/s`, c2x, trackY + 22, "#DC2626");
-					drawTag$2(ctx, afterImpact ? "After Interaction (Fext = 0)" : "Before Interaction", leftW * .5, 58, "#059669");
+					drawTag$4(ctx, `v₁ = ${formatNum(v1Show, 1)} m/s`, c1x, trackY - 72, "#2563EB");
+					drawTag$4(ctx, `v₂ = ${formatNum(v2Show, 1)} m/s`, c2x, trackY + 22, "#DC2626");
+					drawTag$4(ctx, afterImpact ? "After Interaction (Fext = 0)" : "Before Interaction", leftW * .5, 58, "#059669");
 				}
-				if (props.showAxisLabels) drawTag$2(ctx, "Isolated Momentum Conservation Ptot = p₁ + p₂ (8.4)", leftW * .5, 24, "#0F172A");
+				if (props.showAxisLabels) drawTag$4(ctx, "Isolated Momentum Conservation Ptot = p₁ + p₂ (8.4)", leftW * .5, 24, "#0F172A");
 				const panelX = w - 182;
 				ctx.fillStyle = "#F8FAFC";
 				ctx.strokeStyle = "#E2E8F0";
@@ -119971,14 +125335,14 @@ function MomentumCanvas(props) {
 			ctx.lineTo(pxCm - 9, trackY);
 			ctx.closePath();
 			ctx.fill();
-			if (Math.abs(v1Disp) > .05) drawArrow$2(ctx, px1, trackY - r1 * 2 - 14, px1 + Math.sign(v1Disp) * Math.min(64, 16 + Math.abs(v1Disp) * 6), trackY - r1 * 2 - 14, "#2563EB", 2.4);
-			if (Math.abs(v2Disp) > .05) drawArrow$2(ctx, px2, trackY - r2 * 2 - 34, px2 + Math.sign(v2Disp) * Math.min(64, 16 + Math.abs(v2Disp) * 6), trackY - r2 * 2 - 34, "#DC2626", 2.4);
+			if (Math.abs(v1Disp) > .05) drawArrow$4(ctx, px1, trackY - r1 * 2 - 14, px1 + Math.sign(v1Disp) * Math.min(64, 16 + Math.abs(v1Disp) * 6), trackY - r1 * 2 - 14, "#2563EB", 2.4);
+			if (Math.abs(v2Disp) > .05) drawArrow$4(ctx, px2, trackY - r2 * 2 - 34, px2 + Math.sign(v2Disp) * Math.min(64, 16 + Math.abs(v2Disp) * 6), trackY - r2 * 2 - 34, "#DC2626", 2.4);
 			if (props.showLabels) {
-				drawTag$2(ctx, `m₁ (${formatNum(v1Disp, 1)} m/s)`, px1, trackY - r1 * 2 - 28, "#2563EB");
-				drawTag$2(ctx, `m₂ (${formatNum(v2Disp, 1)} m/s)`, px2, trackY - r2 * 2 - 50, "#DC2626");
-				drawTag$2(ctx, isCmFrame ? "CM Fixed (Vcm′ = 0)" : `CM (Vcm = ${formatNum(cm.vxCmMs, 2)} m/s)`, pxCm, trackY + 26, "#059669");
+				drawTag$4(ctx, `m₁ (${formatNum(v1Disp, 1)} m/s)`, px1, trackY - r1 * 2 - 28, "#2563EB");
+				drawTag$4(ctx, `m₂ (${formatNum(v2Disp, 1)} m/s)`, px2, trackY - r2 * 2 - 50, "#DC2626");
+				drawTag$4(ctx, isCmFrame ? "CM Fixed (Vcm′ = 0)" : `CM (Vcm = ${formatNum(cm.vxCmMs, 2)} m/s)`, pxCm, trackY + 26, "#059669");
 			}
-			if (props.showAxisLabels) drawTag$2(ctx, isCmFrame ? "Center-of-Mass Frame: P′ = 0 (8.7)" : "Lab Frame: Motion of CM (8.5–8.6)", leftW * .5, 24, "#0F172A");
+			if (props.showAxisLabels) drawTag$4(ctx, isCmFrame ? "Center-of-Mass Frame: P′ = 0 (8.7)" : "Lab Frame: Motion of CM (8.5–8.6)", leftW * .5, 24, "#0F172A");
 			const panelX = w - 182;
 			ctx.fillStyle = "#F8FAFC";
 			ctx.strokeStyle = "#E2E8F0";
@@ -120041,15 +125405,15 @@ function MomentumCanvas(props) {
 				ctx.fillText(`${formatNum(props.colM2Kg, 0)} kg`, cx2, trackY - r2 + 3);
 				const v1Now = post ? res.v1FinalMs : props.colV1Ms;
 				const v2Now = post ? res.v2FinalMs : props.colV2Ms;
-				if (Math.abs(v1Now) > .05) drawArrow$2(ctx, cx1, trackY - r1 * 2 - 14, cx1 + Math.sign(v1Now) * Math.min(58, 16 + Math.abs(v1Now) * 5), trackY - r1 * 2 - 14, "#2563EB", 2.4);
-				if (Math.abs(v2Now) > .05) drawArrow$2(ctx, cx2, trackY - r2 * 2 - 14, cx2 + Math.sign(v2Now) * Math.min(58, 16 + Math.abs(v2Now) * 5), trackY - r2 * 2 - 14, "#DC2626", 2.4);
+				if (Math.abs(v1Now) > .05) drawArrow$4(ctx, cx1, trackY - r1 * 2 - 14, cx1 + Math.sign(v1Now) * Math.min(58, 16 + Math.abs(v1Now) * 5), trackY - r1 * 2 - 14, "#2563EB", 2.4);
+				if (Math.abs(v2Now) > .05) drawArrow$4(ctx, cx2, trackY - r2 * 2 - 14, cx2 + Math.sign(v2Now) * Math.min(58, 16 + Math.abs(v2Now) * 5), trackY - r2 * 2 - 14, "#DC2626", 2.4);
 				if (props.showLabels) {
-					drawTag$2(ctx, `v₁ = ${formatNum(v1Now, 1)} m/s`, cx1, trackY - r1 * 2 - 32, "#2563EB");
-					drawTag$2(ctx, `v₂ = ${formatNum(v2Now, 1)} m/s`, cx2, trackY + 22, "#DC2626");
+					drawTag$4(ctx, `v₁ = ${formatNum(v1Now, 1)} m/s`, cx1, trackY - r1 * 2 - 32, "#2563EB");
+					drawTag$4(ctx, `v₂ = ${formatNum(v2Now, 1)} m/s`, cx2, trackY + 22, "#DC2626");
 					const regLabel = res.regime === "elastic" ? "Elastic (e = 1.00)" : res.regime === "perfectly-inelastic" ? "Perfectly Inelastic (e = 0.00)" : `Inelastic (e = ${formatNum(props.colRestitutionE, 2)})`;
-					drawTag$2(ctx, post ? `After Impact · ${regLabel}` : `Approaching · ${regLabel}`, leftW * .5, 58, "#059669");
+					drawTag$4(ctx, post ? `After Impact · ${regLabel}` : `Approaching · ${regLabel}`, leftW * .5, 58, "#059669");
 				}
-				if (props.showAxisLabels) drawTag$2(ctx, "1D Collisions & Restitution Spectrum (8.8–8.13)", leftW * .5, 24, "#0F172A");
+				if (props.showAxisLabels) drawTag$4(ctx, "1D Collisions & Restitution Spectrum (8.8–8.13)", leftW * .5, 24, "#0F172A");
 				const panelX = w - 182;
 				ctx.fillStyle = "#F8FAFC";
 				ctx.strokeStyle = "#E2E8F0";
@@ -120115,15 +125479,15 @@ function MomentumCanvas(props) {
 				ctx.arc(Math.max(40, Math.min(leftW - 24, b2x)), Math.max(44, Math.min(h - 32, b2y)), 13, 0, Math.PI * 2);
 				ctx.fill();
 				ctx.stroke();
-				drawArrow$2(ctx, 42, cy, cx - 14, cy, "#2563EB", 2.4);
-				drawArrow$2(ctx, cx, cy, cx + 88 * Math.cos(th1), cy - 88 * Math.sin(th1), "#059669", 2.6);
-				drawArrow$2(ctx, cx, cy, cx + 88 * Math.cos(th2), cy + 88 * Math.sin(th2), "#DC2626", 2.6);
+				drawArrow$4(ctx, 42, cy, cx - 14, cy, "#2563EB", 2.4);
+				drawArrow$4(ctx, cx, cy, cx + 88 * Math.cos(th1), cy - 88 * Math.sin(th1), "#059669", 2.6);
+				drawArrow$4(ctx, cx, cy, cx + 88 * Math.cos(th2), cy + 88 * Math.sin(th2), "#DC2626", 2.6);
 				if (props.showLabels) {
-					drawTag$2(ctx, `p₁ᵢ`, 82, cy - 16, "#2563EB");
-					drawTag$2(ctx, `θ₁ = ${formatNum(props.col2DTheta1Deg, 0)}°`, cx + 92 * Math.cos(th1), cy - 92 * Math.sin(th1) - 14, "#059669");
-					drawTag$2(ctx, `θ₂ = ${formatNum(res.theta2Deg, 1)}°`, cx + 92 * Math.cos(th2), cy + 92 * Math.sin(th2) + 16, "#DC2626");
+					drawTag$4(ctx, `p₁ᵢ`, 82, cy - 16, "#2563EB");
+					drawTag$4(ctx, `θ₁ = ${formatNum(props.col2DTheta1Deg, 0)}°`, cx + 92 * Math.cos(th1), cy - 92 * Math.sin(th1) - 14, "#059669");
+					drawTag$4(ctx, `θ₂ = ${formatNum(res.theta2Deg, 1)}°`, cx + 92 * Math.cos(th2), cy + 92 * Math.sin(th2) + 16, "#DC2626");
 				}
-				if (props.showAxisLabels) drawTag$2(ctx, "2D Glancing Collision: Σpx = const, Σpy = 0 (8.14)", leftW * .5, 24, "#0F172A");
+				if (props.showAxisLabels) drawTag$4(ctx, "2D Glancing Collision: Σpx = const, Σpy = 0 (8.14)", leftW * .5, 24, "#0F172A");
 				const panelX = w - 182;
 				ctx.fillStyle = "#F8FAFC";
 				ctx.strokeStyle = "#E2E8F0";
@@ -120174,7 +125538,7 @@ function MomentumCanvas(props) {
 				ctx.moveTo(bx + 34, pivotY + cordPx);
 				ctx.lineTo(bx + 34, by);
 				ctx.stroke();
-				if (props.showLabels) drawTag$2(ctx, `h = ${formatNum(res.maxHeightM * swingFrac, 2)} m`, bx + 42, (by + pivotY + cordPx) / 2, "#B45309", "left");
+				if (props.showLabels) drawTag$4(ctx, `h = ${formatNum(res.maxHeightM * swingFrac, 2)} m`, bx + 42, (by + pivotY + cordPx) / 2, "#B45309", "left");
 			}
 			ctx.strokeStyle = "#475569";
 			ctx.lineWidth = 2.4;
@@ -120208,10 +125572,10 @@ function MomentumCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(bulletX, bulletY, 5, 0, Math.PI * 2);
 				ctx.fill();
-				drawArrow$2(ctx, bulletX + 6, bulletY, bulletX + 42, bulletY, "#DC2626", 2.2);
-				if (props.showLabels) drawTag$2(ctx, `${formatNum(props.bpBulletMassG, 0)} g, ${formatNum(props.bpBulletSpeedMs, 0)} m/s`, bulletX, bulletY - 22, "#DC2626");
+				drawArrow$4(ctx, bulletX + 6, bulletY, bulletX + 42, bulletY, "#DC2626", 2.2);
+				if (props.showLabels) drawTag$4(ctx, `${formatNum(props.bpBulletMassG, 0)} g, ${formatNum(props.bpBulletSpeedMs, 0)} m/s`, bulletX, bulletY - 22, "#DC2626");
 			}
-			if (props.showAxisLabels) drawTag$2(ctx, "Ballistic Pendulum: Impact Momentum → Swing Energy (8.15)", leftW * .5, 22, "#0F172A");
+			if (props.showAxisLabels) drawTag$4(ctx, "Ballistic Pendulum: Impact Momentum → Swing Energy (8.15)", leftW * .5, 22, "#0F172A");
 			const panelX = w - 182;
 			ctx.fillStyle = "#F8FAFC";
 			ctx.strokeStyle = "#E2E8F0";
@@ -120268,12 +125632,12 @@ function MomentumCanvas(props) {
 			const fuelFrac = (rkt.massCurrentKg - props.rktDryMassKg) / Math.max(1, props.rktM0Kg - props.rktDryMassKg);
 			ctx.fillStyle = "#059669";
 			ctx.fillRect(rx - 22, ry - 8, 40 * Math.max(0, fuelFrac), 16);
-			drawArrow$2(ctx, rx + 56, ry, rx + 102, ry, "#059669", 2.6);
+			drawArrow$4(ctx, rx + 56, ry, rx + 102, ry, "#059669", 2.6);
 			if (props.showLabels) {
-				drawTag$2(ctx, `m(t) = ${formatNum(rkt.massCurrentKg, 0)} kg`, rx, ry - 34, "#1E40AF");
-				drawTag$2(ctx, `Thrust = ${formatNum(rkt.thrustN / 1e3, 1)} kN`, rx + 54, ry + 32, "#059669");
+				drawTag$4(ctx, `m(t) = ${formatNum(rkt.massCurrentKg, 0)} kg`, rx, ry - 34, "#1E40AF");
+				drawTag$4(ctx, `Thrust = ${formatNum(rkt.thrustN / 1e3, 1)} kN`, rx + 54, ry + 32, "#059669");
 			}
-			if (props.showAxisLabels) drawTag$2(ctx, "Variable-Mass Rocket Thrust (8.16–8.17)", splitX * .5, 24, "#0F172A");
+			if (props.showAxisLabels) drawTag$4(ctx, "Variable-Mass Rocket Thrust (8.16–8.17)", splitX * .5, 24, "#0F172A");
 			ctx.strokeStyle = "#E2E8F0";
 			ctx.lineWidth = 1.4;
 			ctx.beginPath();
@@ -120312,10 +125676,10 @@ function MomentumCanvas(props) {
 			ctx.arc(curPx, curPy, 5.5, 0, Math.PI * 2);
 			ctx.fill();
 			if (props.showLabels) {
-				drawTag$2(ctx, `Δv = ${formatNum(rkt.deltaVMs, 0)} m/s`, Math.max(gx0 + 56, Math.min(gx1 - 44, curPx)), curPy - 18, "#DC2626");
-				drawTag$2(ctx, `m₀/m = ${formatNum(rkt.massRatio, 2)}`, (gx0 + gx1) * .5, gyBase + 18, "#334155");
+				drawTag$4(ctx, `Δv = ${formatNum(rkt.deltaVMs, 0)} m/s`, Math.max(gx0 + 56, Math.min(gx1 - 44, curPx)), curPy - 18, "#DC2626");
+				drawTag$4(ctx, `m₀/m = ${formatNum(rkt.massRatio, 2)}`, (gx0 + gx1) * .5, gyBase + 18, "#334155");
 			}
-			if (props.showAxisLabels) drawTag$2(ctx, "Tsiolkovsky Speed Gain Δv = vex ln(m₀/m)", splitX + (w - splitX) * .5, 24, "#0F172A");
+			if (props.showAxisLabels) drawTag$4(ctx, "Tsiolkovsky Speed Gain Δv = vex ln(m₀/m)", splitX + (w - splitX) * .5, 24, "#0F172A");
 			ctx.restore();
 		}
 	}, [props, size]);
@@ -120334,7 +125698,7 @@ function MomentumCanvas(props) {
 	});
 }
 // src/simulations/momentum/MomentumLab.tsx
-var DEFAULT_DISPLAY$2 = {
+var DEFAULT_DISPLAY$4 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -120345,7 +125709,7 @@ var DEFAULT_DISPLAY$2 = {
 function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims8 = SIMULATIONS.filter((s) => s.chapterId === "momentum");
 	const simConfig = sims8.find((s) => s.id === activeSimId) ?? getSimulationById("momentum-impulse-conservation") ?? sims8[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -120402,7 +125766,7 @@ function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$2);
+		setDisplayOptions(DEFAULT_DISPLAY$4);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "momentum-impulse-conservation") {
@@ -121422,7 +126786,7 @@ function relativeRotationalState(omegaARadS, omegaBRadS, radiusMeters, tSec) {
 	};
 }
 // src/simulations/rotational/RotationalCanvas.tsx
-function drawArrow$1(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$3(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -121448,7 +126812,7 @@ function drawArrow$1(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false
 	ctx.fill();
 	ctx.restore();
 }
-function drawTag$1(ctx, text, x, y, color, align = "center") {
+function drawTag$3(ctx, text, x, y, color, align = "center") {
 	ctx.save();
 	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -121596,9 +126960,9 @@ function RotationalCanvas(props) {
 			if (Math.abs(cur.omega) > .08) drawCurvedSpinArrow$1(ctx, cx, cy, R + 13, cur.omega >= 0, "#059669", 15, 65);
 			if (Math.abs(cur.alpha) > .08) drawCurvedSpinArrow$1(ctx, cx, cy, R + 24, cur.alpha >= 0, "#DC2626", 135, 55);
 			if (props.showLabels) {
-				drawTag$1(ctx, cur.omega * cur.alpha > .05 ? "Speeding Up (ω·α > 0)" : cur.omega * cur.alpha < -.05 ? "Slowing Down (ω·α < 0)" : "Constant Spin Rate", cx, 26, cur.omega * cur.alpha > .05 ? "#059669" : cur.omega * cur.alpha < -.05 ? "#D97706" : "#2563EB");
-				drawTag$1(ctx, `θ = ${formatNum(cur.theta, 2)} rad (${formatNum(cur.revolutions, 2)} rev)`, cx, h - 22, "#1D4ED8");
-				if (props.showAxisLabels) drawTag$1(ctx, "θ=0", cx + R + 22, cy + 12, "#64748B", "left");
+				drawTag$3(ctx, cur.omega * cur.alpha > .05 ? "Speeding Up (ω·α > 0)" : cur.omega * cur.alpha < -.05 ? "Slowing Down (ω·α < 0)" : "Constant Spin Rate", cx, 26, cur.omega * cur.alpha > .05 ? "#059669" : cur.omega * cur.alpha < -.05 ? "#D97706" : "#2563EB");
+				drawTag$3(ctx, `θ = ${formatNum(cur.theta, 2)} rad (${formatNum(cur.revolutions, 2)} rev)`, cx, h - 22, "#1D4ED8");
+				if (props.showAxisLabels) drawTag$3(ctx, "θ=0", cx + R + 22, cy + 12, "#64748B", "left");
 			}
 			const gx0 = w * .56;
 			const gx1 = w - 22;
@@ -121691,8 +127055,8 @@ function RotationalCanvas(props) {
 			ctx.fill();
 			ctx.restore();
 			if (props.showLabels) {
-				drawTag$1(ctx, `ω(t) = ${formatNum(cur.omega, 1)} rad/s (area = Δθ)`, (gx0 + gx1) / 2, 32, "#047857");
-				drawTag$1(ctx, `α(t) = ${formatNum(cur.alpha, 1)} rad/s²`, (gx0 + gx1) / 2, c2Top - 12, "#B91C1C");
+				drawTag$3(ctx, `ω(t) = ${formatNum(cur.omega, 1)} rad/s (area = Δθ)`, (gx0 + gx1) / 2, 32, "#047857");
+				drawTag$3(ctx, `α(t) = ${formatNum(cur.alpha, 1)} rad/s²`, (gx0 + gx1) / 2, c2Top - 12, "#B91C1C");
 			}
 			ctx.restore();
 			return;
@@ -121741,12 +127105,12 @@ function RotationalCanvas(props) {
 				ctx.lineTo(x2, y2);
 				ctx.stroke();
 				const vScale = Math.min(55, 42 / Math.max(.5, Math.abs(p2.vt)));
-				drawArrow$1(ctx, x1, y1, x1 + tx * p1.vt * vScale, y1 + ty * p1.vt * vScale, "#059669", 2.4);
-				drawArrow$1(ctx, x2, y2, x2 + tx * p2.vt * vScale, y2 + ty * p2.vt * vScale, "#2563EB", 2.8);
+				drawArrow$3(ctx, x1, y1, x1 + tx * p1.vt * vScale, y1 + ty * p1.vt * vScale, "#059669", 2.4);
+				drawArrow$3(ctx, x2, y2, x2 + tx * p2.vt * vScale, y2 + ty * p2.vt * vScale, "#2563EB", 2.8);
 				if (props.showComponents) {
 					const aScale = Math.min(50, 40 / Math.max(1, p2.aTotal));
-					drawArrow$1(ctx, x2, y2, x2 - ux * p2.ac * aScale, y2 - uy * p2.ac * aScale, "#DC2626", 2.2);
-					if (Math.abs(p2.at) > .05) drawArrow$1(ctx, x2, y2, x2 + tx * p2.at * aScale, y2 + ty * p2.at * aScale, "#D97706", 2.2);
+					drawArrow$3(ctx, x2, y2, x2 - ux * p2.ac * aScale, y2 - uy * p2.ac * aScale, "#DC2626", 2.2);
+					if (Math.abs(p2.at) > .05) drawArrow$3(ctx, x2, y2, x2 + tx * p2.at * aScale, y2 + ty * p2.at * aScale, "#D97706", 2.2);
 				}
 				ctx.fillStyle = "#0F172A";
 				ctx.beginPath();
@@ -121817,10 +127181,10 @@ function RotationalCanvas(props) {
 				});
 				ctx.restore();
 				if (props.showLabels) {
-					drawTag$1(ctx, "Same ω, α · Linear Scales with r (9.6)", cx, 26, "#1E40AF");
-					drawTag$1(ctx, "Speed & Acceleration Ratio", (px0 + px1) / 2, 26, "#334155");
-					drawTag$1(ctx, "P₁", x1 - 12, y1 + 14, "#059669");
-					drawTag$1(ctx, "P₂", x2 + 12, y2 - 14, "#2563EB");
+					drawTag$3(ctx, "Same ω, α · Linear Scales with r (9.6)", cx, 26, "#1E40AF");
+					drawTag$3(ctx, "Speed & Acceleration Ratio", (px0 + px1) / 2, 26, "#334155");
+					drawTag$3(ctx, "P₁", x1 - 12, y1 + 14, "#059669");
+					drawTag$3(ctx, "P₂", x2 + 12, y2 - 14, "#2563EB");
 				}
 			} else {
 				const gear = gearTrainCoupling(props.cplR1, props.cplOmega1, props.cplAlpha1, props.cplR2, props.cplGearType);
@@ -121881,14 +127245,14 @@ function RotationalCanvas(props) {
 				if (Math.abs(gear.omega2) > .05) drawCurvedSpinArrow$1(ctx, cx2, cy, r2Px + 12, gear.omega2 >= 0, "#DC2626", 20, 60);
 				const vLen = Math.min(52, Math.max(20, Math.abs(gear.vRim) * 14));
 				const vSign = gear.vRim >= 0 ? -1 : 1;
-				if (props.cplGearType === "meshing") drawArrow$1(ctx, cx1 + r1Px, cy, cx1 + r1Px, cy + vSign * vLen, "#059669", 2.8);
-				else drawArrow$1(ctx, (cx1 + cx2) / 2 - 20, cy - (r1Px + r2Px) / 2, (cx1 + cx2) / 2 + 24, cy - (r1Px + r2Px) / 2, "#059669", 2.8);
+				if (props.cplGearType === "meshing") drawArrow$3(ctx, cx1 + r1Px, cy, cx1 + r1Px, cy + vSign * vLen, "#059669", 2.8);
+				else drawArrow$3(ctx, (cx1 + cx2) / 2 - 20, cy - (r1Px + r2Px) / 2, (cx1 + cx2) / 2 + 24, cy - (r1Px + r2Px) / 2, "#059669", 2.8);
 				ctx.restore();
 				if (props.showLabels) {
-					drawTag$1(ctx, props.cplGearType === "meshing" ? "Meshing Gears: Opposite Spin · Equal Rim Speed" : "Belt Drive: Same Spin · Equal Belt Speed", w / 2, 26, "#0F172A");
-					drawTag$1(ctx, `ω₁ = ${formatNum(props.cplOmega1, 1)} rad/s`, cx1, cy + r1Px + 24, "#2563EB");
-					drawTag$1(ctx, `ω₂ = ${formatNum(gear.omega2, 1)} rad/s`, cx2, cy + r2Px + 24, "#DC2626");
-					drawTag$1(ctx, `v_rim = ${formatNum(Math.abs(gear.vRim), 2)} m/s`, w / 2, h - 22, "#059669");
+					drawTag$3(ctx, props.cplGearType === "meshing" ? "Meshing Gears: Opposite Spin · Equal Rim Speed" : "Belt Drive: Same Spin · Equal Belt Speed", w / 2, 26, "#0F172A");
+					drawTag$3(ctx, `ω₁ = ${formatNum(props.cplOmega1, 1)} rad/s`, cx1, cy + r1Px + 24, "#2563EB");
+					drawTag$3(ctx, `ω₂ = ${formatNum(gear.omega2, 1)} rad/s`, cx2, cy + r2Px + 24, "#DC2626");
+					drawTag$3(ctx, `v_rim = ${formatNum(Math.abs(gear.vRim), 2)} m/s`, w / 2, h - 22, "#059669");
 				}
 			}
 			ctx.restore();
@@ -121946,11 +127310,11 @@ function RotationalCanvas(props) {
 					ctx.stroke();
 				}
 				const arrowScale = Math.min(18, 80 / Math.max(4, Math.abs(res.vTop), Math.abs(res.vCm), 1));
-				drawArrow$1(ctx, cx, cy - Rpx, cx + res.vTop * arrowScale, cy - Rpx, "#2563EB", 2.8);
-				drawArrow$1(ctx, cx, cy, cx + res.vAxle * arrowScale, cy, "#059669", 2.6);
+				drawArrow$3(ctx, cx, cy - Rpx, cx + res.vTop * arrowScale, cy - Rpx, "#2563EB", 2.8);
+				drawArrow$3(ctx, cx, cy, cx + res.vAxle * arrowScale, cy, "#059669", 2.6);
 				const frontV = res.sampleRimVelocity(Math.PI / 2);
-				drawArrow$1(ctx, cx + Rpx, cy, cx + Rpx + frontV.vx * arrowScale, cy - frontV.vy * arrowScale, "#D97706", 2.2);
-				if (Math.abs(res.vBottom) > .08) drawArrow$1(ctx, cx, roadY, cx + res.vBottom * arrowScale, roadY, "#DC2626", 2.8);
+				drawArrow$3(ctx, cx + Rpx, cy, cx + Rpx + frontV.vx * arrowScale, cy - frontV.vy * arrowScale, "#D97706", 2.2);
+				if (Math.abs(res.vBottom) > .08) drawArrow$3(ctx, cx, roadY, cx + res.vBottom * arrowScale, roadY, "#DC2626", 2.8);
 				ctx.fillStyle = "#DC2626";
 				ctx.beginPath();
 				ctx.arc(cx, roadY, 5, 0, Math.PI * 2);
@@ -121959,10 +127323,10 @@ function RotationalCanvas(props) {
 				if (props.showLabels) {
 					const headerText = res.isPureRolling ? "Pure Rolling (vcm = ωR · Contact v = 0)" : res.slipStatus === "skidding-forward" ? "Forward Skid (vcm > ωR · Contact slips forward)" : "Spinning Out (ωR > vcm · Contact slips backward)";
 					const headerColor = res.isPureRolling ? "#059669" : "#DC2626";
-					drawTag$1(ctx, headerText, w / 2, 26, headerColor);
-					drawTag$1(ctx, `v_top = ${formatNum(res.vTop, 1)} m/s`, cx + res.vTop * arrowScale + 8, cy - Rpx - 14, "#1D4ED8", "left");
-					drawTag$1(ctx, `vcm = ${formatNum(res.vAxle, 1)} m/s`, cx + res.vAxle * arrowScale + 8, cy - 12, "#059669", "left");
-					drawTag$1(ctx, `v_bot = ${formatNum(res.vBottom, 1)} m/s`, cx, roadY + 20, "#DC2626");
+					drawTag$3(ctx, headerText, w / 2, 26, headerColor);
+					drawTag$3(ctx, `v_top = ${formatNum(res.vTop, 1)} m/s`, cx + res.vTop * arrowScale + 8, cy - Rpx - 14, "#1D4ED8", "left");
+					drawTag$3(ctx, `vcm = ${formatNum(res.vAxle, 1)} m/s`, cx + res.vAxle * arrowScale + 8, cy - 12, "#059669", "left");
+					drawTag$3(ctx, `v_bot = ${formatNum(res.vBottom, 1)} m/s`, cx, roadY + 20, "#DC2626");
 				}
 			} else {
 				const g = 9.81;
@@ -121998,8 +127362,8 @@ function RotationalCanvas(props) {
 					ctx.stroke();
 				}
 				if (st.frictionDir !== 0) {
-					drawArrow$1(ctx, cx, roadY + 6, cx + st.frictionDir * 44, roadY + 6, "#DC2626", 2.8);
-					if (props.showLabels) drawTag$1(ctx, "fk", cx + st.frictionDir * 22, roadY + 22, "#DC2626");
+					drawArrow$3(ctx, cx, roadY + 6, cx + st.frictionDir * 44, roadY + 6, "#DC2626", 2.8);
+					if (props.showLabels) drawTag$3(ctx, "fk", cx + st.frictionDir * 22, roadY + 22, "#DC2626");
 				}
 				ctx.restore();
 				const gx0 = w * .55;
@@ -122066,8 +127430,8 @@ function RotationalCanvas(props) {
 				ctx.fill();
 				ctx.restore();
 				if (props.showLabels) {
-					drawTag$1(ctx, st.isSlipping ? `Slipping Phase (t < t* = ${formatNum(st.tStar, 2)} s)` : `Pure Rolling Locked (v* = ${formatNum(st.vStar, 2)} m/s)`, wheelZoneW / 2, 26, st.isSlipping ? "#D97706" : "#059669");
-					drawTag$1(ctx, "vcm(t) [blue] vs ω(t)R [green]", (gx0 + gx1) / 2, 26, "#0F172A");
+					drawTag$3(ctx, st.isSlipping ? `Slipping Phase (t < t* = ${formatNum(st.tStar, 2)} s)` : `Pure Rolling Locked (v* = ${formatNum(st.vStar, 2)} m/s)`, wheelZoneW / 2, 26, st.isSlipping ? "#D97706" : "#059669");
+					drawTag$3(ctx, "vcm(t) [blue] vs ω(t)R [green]", (gx0 + gx1) / 2, 26, "#0F172A");
 				}
 			}
 			ctx.restore();
@@ -122091,24 +127455,24 @@ function RotationalCanvas(props) {
 				ctx.stroke();
 				const ax = cx + R * .86 * Math.cos(-angA);
 				const ay = cy + R * .86 * Math.sin(-angA);
-				drawArrow$1(ctx, cx, cy, ax, ay, "#2563EB", 2.8);
+				drawArrow$3(ctx, cx, cy, ax, ay, "#2563EB", 2.8);
 				const bx = cx + R * .94 * Math.cos(-angB);
 				const by = cy + R * .94 * Math.sin(-angB);
-				drawArrow$1(ctx, cx, cy, bx, by, "#DC2626", 2.8);
+				drawArrow$3(ctx, cx, cy, bx, by, "#DC2626", 2.8);
 				ctx.fillStyle = "#0F172A";
 				ctx.beginPath();
 				ctx.arc(cx, cy, 4, 0, Math.PI * 2);
 				ctx.fill();
 				ctx.restore();
 				if (props.showLabels) {
-					drawTag$1(ctx, title, cx, 26, "#0F172A");
-					drawTag$1(ctx, "A", ax + 10 * Math.cos(-angA), ay + 10 * Math.sin(-angA), "#2563EB");
-					drawTag$1(ctx, "B", bx + 10 * Math.cos(-angB), by + 10 * Math.sin(-angB), "#DC2626");
+					drawTag$3(ctx, title, cx, 26, "#0F172A");
+					drawTag$3(ctx, "A", ax + 10 * Math.cos(-angA), ay + 10 * Math.sin(-angA), "#2563EB");
+					drawTag$3(ctx, "B", bx + 10 * Math.cos(-angB), by + 10 * Math.sin(-angB), "#DC2626");
 				}
 			};
 			drawDial(cx1, rel.thetaA, rel.thetaB, "Lab Frame (θA & θB)");
 			drawDial(cx2, 0, rel.deltaThetaRel, "Frame A View (A Fixed)");
-			if (props.showLabels) drawTag$1(ctx, `ωB/A = ωB − ωA = ${formatNum(rel.omegaRelBtoA, 2)} rad/s`, w / 2, h - 24, "#059669");
+			if (props.showLabels) drawTag$3(ctx, `ωB/A = ωB − ωA = ${formatNum(rel.omegaRelBtoA, 2)} rad/s`, w / 2, h - 24, "#059669");
 		} else {
 			const cx1 = w * .28;
 			const cx2 = w * .72;
@@ -122157,13 +127521,13 @@ function RotationalCanvas(props) {
 				const vrPx = props.relRadialSpeed * 18;
 				const vx = vrPx * Math.cos(spokeAng) + (rotateSpoke ? props.relOmegaA * (rNow / R) * 28 * Math.sin(spokeAng) : 0);
 				const vy = vrPx * Math.sin(spokeAng) - (rotateSpoke ? props.relOmegaA * (rNow / R) * 28 * Math.cos(spokeAng) : 0);
-				drawArrow$1(ctx, bx, by, bx + vx, by + vy, "#0F172A", 2.4);
+				drawArrow$3(ctx, bx, by, bx + vx, by + vy, "#0F172A", 2.4);
 				ctx.restore();
-				if (props.showLabels) drawTag$1(ctx, title, cx, 26, "#0F172A");
+				if (props.showLabels) drawTag$3(ctx, title, cx, 26, "#0F172A");
 			};
 			drawTable(cx1, true, "Lab Frame (Curved Spiral Path)");
 			drawTable(cx2, false, "Rotating Table Frame (Straight Spoke)");
-			if (props.showLabels) drawTag$1(ctx, "v_lab = v_rot + ω_frame × r", w / 2, h - 24, "#1D4ED8");
+			if (props.showLabels) drawTag$3(ctx, "v_lab = v_rot + ω_frame × r", w / 2, h - 24, "#1D4ED8");
 		}
 		ctx.restore();
 	}, [props, size]);
@@ -122183,7 +127547,7 @@ function RotationalCanvas(props) {
 	});
 }
 // src/simulations/rotational/RotationalLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$3 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -122194,7 +127558,7 @@ var DEFAULT_DISPLAY$1 = {
 function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims9 = SIMULATIONS.filter((s) => s.chapterId === "rotational-motion");
 	const simConfig = sims9.find((s) => s.id === activeSimId) ?? getSimulationById("rotational-angular-kinematics") ?? sims9[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.6);
@@ -122240,7 +127604,7 @@ function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$1);
+		setDisplayOptions(DEFAULT_DISPLAY$3);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "rotational-angular-kinematics") {
@@ -122970,10 +128334,10 @@ function torqueImpulseTheoremStep(inertiaKgM2, omega0RadS, peakTorqueNm, duratio
 	if (uClamped >= 1) impulseFrac = avgFraction;
 	else if (shape === "constant") impulseFrac = uClamped;
 	else if (shape === "triangle") {
-		if (uClamped <= .5) impulseFrac = 2 * uClamped * uClamped;
+		if (uClamped <= .5) impulseFrac = uClamped * uClamped;
 		else {
 			const rem = 1 - uClamped;
-			impulseFrac = .5 - 2 * rem * rem;
+			impulseFrac = .5 - rem * rem;
 		}
 	} else impulseFrac = (1 - Math.cos(Math.PI * uClamped)) / Math.PI;
 	const impulseNow = peakTorqueNm * T * impulseFrac;
@@ -123065,7 +128429,7 @@ function ellipticalOrbitKeplerState(semiMajorA, eccentricity, trueAnomalyRad) {
 	};
 }
 // src/simulations/torqueAngular/TorqueAngularCanvas.tsx
-function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$2(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -123091,7 +128455,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) 
 	ctx.fill();
 	ctx.restore();
 }
-function drawTag(ctx, text, x, y, color, align = "center") {
+function drawTag$2(ctx, text, x, y, color, align = "center") {
 	ctx.save();
 	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -123243,7 +128607,7 @@ function TorqueAngularCanvas(props) {
 				ctx.lineTo(lineB.x, lineB.y);
 				ctx.stroke();
 				ctx.restore();
-				if (showLabels) drawTag(ctx, "Line of action", Math.min(W - 64, Math.max(64, pFEnd.x + ux * 26)), Math.min(H - 22, Math.max(24, pFEnd.y - uy * 26)), "#64748B");
+				if (showLabels) drawTag$2(ctx, "Line of action", Math.min(W - 64, Math.max(64, pFEnd.x + ux * 26)), Math.min(H - 22, Math.max(24, pFEnd.y - uy * 26)), "#64748B");
 			}
 			if (res.momentArm > .05) {
 				ctx.save();
@@ -123264,7 +128628,7 @@ function TorqueAngularCanvas(props) {
 					const uFy = (pFEnd.y - pR.y) / fScreenLen;
 					drawRightAngleMark(ctx, pFoot.x, pFoot.y, uArmX, uArmY, uFx, uFy, 9, "#7C3AED");
 				}
-				if (showLabels) drawTag(ctx, `r⊥ = ${formatNum(res.momentArm, 2)} m`, (pO.x + pFoot.x) / 2, (pO.y + pFoot.y) / 2 - 12, "#7C3AED");
+				if (showLabels) drawTag$2(ctx, `r⊥ = ${formatNum(res.momentArm, 2)} m`, (pO.x + pFoot.x) / 2 - 22, (pO.y + pFoot.y) / 2 - 14, "#7C3AED");
 			}
 			ctx.save();
 			ctx.strokeStyle = "#E2E8F0";
@@ -123275,8 +128639,8 @@ function TorqueAngularCanvas(props) {
 			ctx.lineTo(pR.x, pR.y);
 			ctx.stroke();
 			ctx.restore();
-			drawArrow(ctx, pO.x, pO.y, pR.x, pR.y, "#059669", 3);
-			if (showLabels && res.rMag > .1) drawTag(ctx, `r = ${formatNum(res.rMag, 2)} m`, (pO.x + pR.x) / 2, (pO.y + pR.y) / 2 + 15, "#059669");
+			drawArrow$2(ctx, pO.x, pO.y, pR.x, pR.y, "#059669", 3);
+			if (showLabels && res.rMag > .1) drawTag$2(ctx, `r = ${formatNum(res.rMag, 2)} m`, (pO.x + pR.x) / 2 + 16, (pO.y + pR.y) / 2 + 20, "#059669");
 			if (showComponents && res.rMag > 1e-4 && res.fMag > 1e-4) {
 				const rUx = leverRx / res.rMag;
 				const rUy = leverRy / res.rMag;
@@ -123286,24 +128650,24 @@ function TorqueAngularCanvas(props) {
 				const fPerpSigned = res.tauZ / res.rMag;
 				const pPar = toPx(leverRx + rUx * fRadSigned * forceDrawScale, leverRy + rUy * fRadSigned * forceDrawScale);
 				const pPerp = toPx(leverRx + tUx * fPerpSigned * forceDrawScale, leverRy + tUy * fPerpSigned * forceDrawScale);
-				drawArrow(ctx, pR.x, pR.y, pPar.x, pPar.y, "#94A3B8", 1.8, true);
-				drawArrow(ctx, pR.x, pR.y, pPerp.x, pPerp.y, "#D97706", 2.4, true);
-				if (showLabels && Math.abs(fPerpSigned) > 2) drawTag(ctx, `F⊥ = ${formatNum(Math.abs(fPerpSigned), 1)} N`, pPerp.x, pPerp.y - 12, "#B45309");
+				drawArrow$2(ctx, pR.x, pR.y, pPar.x, pPar.y, "#94A3B8", 1.8, true);
+				drawArrow$2(ctx, pR.x, pR.y, pPerp.x, pPerp.y, "#D97706", 2.4, true);
+				if (showLabels && Math.abs(fPerpSigned) > 2) drawTag$2(ctx, `F⊥ = ${formatNum(Math.abs(fPerpSigned), 1)} N`, pPerp.x, pPerp.y - 12, "#B45309");
 			}
-			drawArrow(ctx, pR.x, pR.y, pFEnd.x, pFEnd.y, "#2563EB", 3.2);
-			if (showLabels) drawTag(ctx, `F = ${formatNum(forceMag, 0)} N`, pFEnd.x + 8, pFEnd.y - 12, "#1D4ED8", "left");
+			drawArrow$2(ctx, pR.x, pR.y, pFEnd.x, pFEnd.y, "#2563EB", 3.2);
+			if (showLabels) drawTag$2(ctx, `F = ${formatNum(forceMag, 0)} N`, pFEnd.x + 8, pFEnd.y - 12, "#1D4ED8", "left");
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(pO.x, pO.y, 6, 0, Math.PI * 2);
 			ctx.fill();
 			ctx.restore();
-			if (showLabels) drawTag(ctx, "Pivot O", pO.x, pO.y + 20, "#0F172A");
+			if (showLabels) drawTag$2(ctx, "Pivot O", pO.x, pO.y + 20, "#0F172A");
 			if (Math.abs(res.tauZ) > .2) {
 				const arcDir = res.tauZ > 0 ? -Math.PI * .72 : Math.PI * .72;
 				drawCurvedSpinArrow(ctx, pO.x, pO.y, 26, Math.PI * .15, arcDir, res.tauZ > 0 ? "#059669" : "#DC2626");
 			}
-			drawTag(ctx, `τz = ${res.tauZ >= 0 ? "+" : ""}${formatNum(res.tauZ, 2)} N·m (${res.sense})  |  φ = ${formatNum(res.phiDeg, 1)}°`, W / 2, 22, res.tauZ >= 0 ? "#065F46" : "#991B1B");
+			drawTag$2(ctx, `τz = ${res.tauZ >= 0 ? "+" : ""}${formatNum(res.tauZ, 2)} N·m (${res.sense})  |  φ = ${formatNum(res.phiDeg, 1)}°`, W / 2, 22, res.tauZ >= 0 ? "#065F46" : "#991B1B");
 			return;
 		}
 		if (mode === "torque-particle-origins") {
@@ -123357,11 +128721,11 @@ function TorqueAngularCanvas(props) {
 				ctx.lineTo(pFoot.x, pFoot.y);
 				ctx.stroke();
 				ctx.restore();
-				if (showLabels && Math.abs(ptY) > .25) drawTag(ctx, `d⊥ = ${formatNum(Math.abs(ptY), 1)} m`, pO.x - 42, (pO.y + pFoot.y) / 2, "#7C3AED");
-				drawArrow(ctx, pO.x, pO.y, pSegB.x, pSegB.y, "#059669", 2.4);
-				drawArrow(ctx, pOPrime.x, pOPrime.y, pSegB.x, pSegB.y, "#D97706", 2.2, true);
+				if (showLabels && Math.abs(ptY) > .25) drawTag$2(ctx, `d⊥ = ${formatNum(Math.abs(ptY), 1)} m`, pO.x - 42, (pO.y + pFoot.y) / 2, "#7C3AED");
+				drawArrow$2(ctx, pO.x, pO.y, pSegB.x, pSegB.y, "#059669", 2.4);
+				drawArrow$2(ctx, pOPrime.x, pOPrime.y, pSegB.x, pSegB.y, "#D97706", 2.2, true);
 				const pVTip = toPx(xNow + Math.max(-2.6, Math.min(2.6, ptVx * .35)), ptY);
-				drawArrow(ctx, pSegB.x, pSegB.y, pVTip.x, pVTip.y, "#2563EB", 3);
+				drawArrow$2(ctx, pSegB.x, pSegB.y, pVTip.x, pVTip.y, "#2563EB", 3);
 				ctx.save();
 				ctx.fillStyle = "#1D4ED8";
 				ctx.beginPath();
@@ -123382,12 +128746,12 @@ function TorqueAngularCanvas(props) {
 				ctx.fill();
 				ctx.restore();
 				if (showLabels) {
-					drawTag(ctx, "O (0,0)", pO.x, pO.y + 16, "#0F172A");
-					drawTag(ctx, `O′ (${formatNum(shiftOx, 1)}, ${formatNum(shiftOy, 1)})`, pOPrime.x, pOPrime.y + 16, "#B45309");
-					drawTag(ctx, `p = ${formatNum(ptMass * ptVx, 1)} kg·m/s`, pVTip.x, pVTip.y - 16, "#1D4ED8");
-					drawTag(ctx, "Equal ΔA = (L/2m)Δt", (pO.x + pSegA.x + pSegB.x) / 3, (pO.y + pSegB.y) / 2, "#2563EB");
+					drawTag$2(ctx, "O (0,0)", pO.x, pO.y + 16, "#0F172A");
+					drawTag$2(ctx, `O′ (${formatNum(shiftOx, 1)}, ${formatNum(shiftOy, 1)})`, pOPrime.x, pOPrime.y + 16, "#B45309");
+					drawTag$2(ctx, `p = ${formatNum(ptMass * ptVx, 1)} kg·m/s`, pVTip.x, pVTip.y - 16, "#1D4ED8");
+					drawTag$2(ctx, "Equal ΔA = (L/2m)Δt", (pO.x + pSegA.x + pSegB.x) / 3, (pO.y + pSegB.y) / 2, "#2563EB");
 				}
-				drawTag(ctx, `L_O,z = ${formatNum(resO.lZ, 1)}  |  L_O′,z = ${formatNum(resOp.lZ, 1)} kg·m²/s`, W / 2, 22, "#0F172A");
+				drawTag$2(ctx, `L_O,z = ${formatNum(resO.lZ, 1)}  |  L_O′,z = ${formatNum(resOp.lZ, 1)} kg·m²/s`, W / 2, 22, "#0F172A");
 			} else {
 				const groundPt = toPx(0, 0);
 				ctx.save();
@@ -123403,7 +128767,7 @@ function TorqueAngularCanvas(props) {
 				const pCm = toPx(xCm, yCm);
 				const rPx = orbRadius * scale;
 				const thetaSpin = orbOmegaSpin * tNow;
-				drawArrow(ctx, pO.x, pO.y, pCm.x, pCm.y, "#059669", 2.4, true);
+				drawArrow$2(ctx, pO.x, pO.y, pCm.x, pCm.y, "#059669", 2.4, true);
 				ctx.save();
 				ctx.fillStyle = "#DBEAFE";
 				ctx.strokeStyle = "#1D4ED8";
@@ -123423,7 +128787,7 @@ function TorqueAngularCanvas(props) {
 				}
 				ctx.restore();
 				const pVcmEnd = toPx(xCm + Math.max(-2.4, Math.min(2.4, orbVCm * .42)), yCm);
-				drawArrow(ctx, pCm.x, pCm.y, pVcmEnd.x, pVcmEnd.y, "#2563EB", 3);
+				drawArrow$2(ctx, pCm.x, pCm.y, pVcmEnd.x, pVcmEnd.y, "#2563EB", 3);
 				if (Math.abs(orbOmegaSpin) > .15) drawCurvedSpinArrow(ctx, pCm.x, pCm.y, rPx + 14, -Math.PI * .75, orbOmegaSpin > 0 ? -Math.PI * .75 : Math.PI * .75, "#7C3AED");
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
@@ -123435,20 +128799,20 @@ function TorqueAngularCanvas(props) {
 				const lSpinZ = .5 * orbMass * orbRadius * orbRadius * orbOmegaSpin;
 				const lTotZ = lOrbZ + lSpinZ;
 				if (showLabels) {
-					drawTag(ctx, "O (0,0)", pO.x, pO.y + 16, "#0F172A");
-					drawTag(ctx, "R_CM", (pO.x + pCm.x) / 2, (pO.y + pCm.y) / 2 + 12, "#059669");
-					drawTag(ctx, `V_CM = ${formatNum(orbVCm, 1)} m/s`, pVcmEnd.x, pVcmEnd.y - 16, "#1D4ED8");
-					drawTag(ctx, `ω_spin = ${formatNum(orbOmegaSpin, 1)} rad/s`, pCm.x, pCm.y - rPx - 24, "#7C3AED");
+					drawTag$2(ctx, "O (0,0)", pO.x, pO.y + 16, "#0F172A");
+					drawTag$2(ctx, "R_CM", (pO.x + pCm.x) / 2, (pO.y + pCm.y) / 2 + 12, "#059669");
+					drawTag$2(ctx, `V_CM = ${formatNum(orbVCm, 1)} m/s`, pVcmEnd.x, pVcmEnd.y - 16, "#1D4ED8");
+					drawTag$2(ctx, `ω_spin = ${formatNum(orbOmegaSpin, 1)} rad/s`, pCm.x, pCm.y - rPx - 24, "#7C3AED");
 				}
-				drawTag(ctx, `L_orb = ${formatNum(lOrbZ, 2)}  +  L_spin = ${formatNum(lSpinZ, 2)}  =  L_tot = ${formatNum(lTotZ, 2)} kg·m²/s`, W / 2, 22, "#0F172A");
+				drawTag$2(ctx, `L_orb = ${formatNum(lOrbZ, 2)}  +  L_spin = ${formatNum(lSpinZ, 2)}  =  L_tot = ${formatNum(lTotZ, 2)} kg·m²/s`, W / 2, 22, "#0F172A");
 			}
 			return;
 		}
 		if (mode === "torque-angular-impulse") {
 			const step = torqueImpulseTheoremStep(impInertia, impOmega0, impPeakTorque, impDuration, tNow, impShape);
-			const wheelCx = W * .24;
+			const wheelCx = W * .22;
 			const wheelCy = H * .52;
-			const wheelR = Math.min(W * .16, H * .28);
+			const wheelR = Math.min(W * .145, H * .27);
 			const nInt = 24;
 			let thetaNow = 0;
 			const dtInt = Math.max(.001, tNow) / nInt;
@@ -123461,8 +128825,8 @@ function TorqueAngularCanvas(props) {
 			ctx.fillStyle = "#F8FAFC";
 			ctx.strokeStyle = "#E2E8F0";
 			ctx.lineWidth = 1.2;
-			ctx.fillRect(16, 16, W * .41, H - 32);
-			ctx.strokeRect(16, 16, W * .41, H - 32);
+			ctx.fillRect(14, 16, W * .39, H - 32);
+			ctx.strokeRect(14, 16, W * .39, H - 32);
 			ctx.fillStyle = "#EFF6FF";
 			ctx.strokeStyle = "#2563EB";
 			ctx.lineWidth = 3;
@@ -123486,13 +128850,13 @@ function TorqueAngularCanvas(props) {
 			ctx.restore();
 			if (Math.abs(step.tauNow) > .2) drawCurvedSpinArrow(ctx, wheelCx, wheelCy, wheelR + 18, -Math.PI * .72, step.tauNow > 0 ? -Math.PI * .7 : Math.PI * .7, "#D97706");
 			if (showLabels) {
-				drawTag(ctx, `Flywheel (I = ${formatNum(impInertia, 1)} kg·m²)`, wheelCx, 36, "#0F172A");
-				drawTag(ctx, `τ(t) = ${formatNum(step.tauNow, 1)} N·m`, wheelCx, wheelCy - wheelR - 28, "#B45309");
-				drawTag(ctx, `ω(t) = ${formatNum(step.omegaNow, 2)} rad/s`, wheelCx, wheelCy + wheelR + 26, "#1D4ED8");
-				drawTag(ctx, `L(t) = ${formatNum(step.lNow, 2)} kg·m²/s`, wheelCx, wheelCy + wheelR + 48, "#059669");
+				drawTag$2(ctx, `Flywheel (I = ${formatNum(impInertia, 1)} kg·m²)`, wheelCx, 36, "#0F172A");
+				drawTag$2(ctx, `τ(t) = ${formatNum(step.tauNow, 1)} N·m`, wheelCx, wheelCy - wheelR - 28, "#B45309");
+				drawTag$2(ctx, `ω(t) = ${formatNum(step.omegaNow, 2)} rad/s`, wheelCx, wheelCy + wheelR + 26, "#1D4ED8");
+				drawTag$2(ctx, `L(t) = ${formatNum(step.lNow, 2)} kg·m²/s`, wheelCx, wheelCy + wheelR + 48, "#059669");
 			}
-			const gx = W * .48;
-			const gw = W * .48;
+			const gx = W * .44;
+			const gw = W * .53;
 			const tMax = Math.max(impDuration * 1.35, 3);
 			const drawPulseGraph = (gy, gh, title, yMin, yMax, fn, lineColor, fillArea) => {
 				ctx.save();
@@ -123559,21 +128923,23 @@ function TorqueAngularCanvas(props) {
 				ctx.fill();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
-				ctx.fillText(title, gx + 12, gy + 16);
+				ctx.textAlign = "left";
+				ctx.fillText(title, gx + 10, gy + 16);
 				ctx.fillStyle = "#64748B";
 				ctx.font = "500 10px \"JetBrains Mono\", monospace";
 				ctx.fillText(formatNum(yMax, 1), gx + 8, gy + padT + 4);
 				ctx.fillText(formatNum(yMin, 1), gx + 8, gy + padT + ph);
-				ctx.fillText(`t = ${formatNum(tNow, 2)} s`, gx + gw - 74, gy + 16);
+				ctx.textAlign = "right";
+				ctx.fillText(`t = ${formatNum(tNow, 2)} s`, gx + gw - 10, gy + 16);
 				ctx.restore();
 			};
 			const tauCeiling = Math.max(4, Math.abs(impPeakTorque) * 1.2);
 			const tauMinPlot = impPeakTorque < 0 ? -tauCeiling : -2;
 			const tauMaxPlot = impPeakTorque >= 0 ? tauCeiling : 2;
-			drawPulseGraph(16, H * .45, `Torque Pulse τ(t) · Area = J_ang = ${formatNum(step.impulseNow, 2)} N·m·s`, tauMinPlot, tauMaxPlot, (t) => instantPulseTorque(impPeakTorque, impDuration, t, impShape), "#D97706", true);
+			drawPulseGraph(16, H * .45, `τ(t) Pulse · J_ang = ${formatNum(step.impulseNow, 2)} N·m·s`, tauMinPlot, tauMaxPlot, (t) => instantPulseTorque(impPeakTorque, impDuration, t, impShape), "#D97706", true);
 			const lLo = Math.min(0, step.l0, step.lFinal) - 2;
 			const lHi = Math.max(4, step.l0, step.lFinal) + 2;
-			drawPulseGraph(H * .52, H * .44, `Angular Momentum L(t) · Slope dL/dt = τ(t)`, lLo, lHi, (t) => torqueImpulseTheoremStep(impInertia, impOmega0, impPeakTorque, impDuration, t, impShape).lNow, "#059669", false);
+			drawPulseGraph(H * .52, H * .44, `L(t) · Slope dL/dt = τ(t)`, lLo, lHi, (t) => torqueImpulseTheoremStep(impInertia, impOmega0, impPeakTorque, impDuration, t, impShape).lNow, "#059669", false);
 			return;
 		}
 		if (appSubMode === "skater") {
@@ -123594,10 +128960,17 @@ function TorqueAngularCanvas(props) {
 				const ii = 1.2 + 2 * rr * rr;
 				theta += sk.lConst / ii * dtSub;
 			}
-			const cx = W * .34;
-			const cy = H * .54;
-			const rScale = 125 * zoom;
+			const cx = W * .31;
+			const cy = H * .55;
+			const rScale = 122 * zoom;
+			const bx = W * .62;
+			const bw = W * .35;
+			ctx.save();
+			ctx.beginPath();
+			ctx.rect(0, 0, bx - 10, H);
+			ctx.clip();
 			drawGridAndAxes(cx, cy, rScale * .6, "m");
+			ctx.restore();
 			ctx.save();
 			ctx.strokeStyle = "#CBD5E1";
 			ctx.setLineDash([4, 4]);
@@ -123634,8 +129007,6 @@ function TorqueAngularCanvas(props) {
 			}
 			ctx.restore();
 			drawCurvedSpinArrow(ctx, cx, cy, rCurrent * rScale + 20, -Math.PI * .7, -Math.PI * .65, "#7C3AED");
-			const bx = W * .64;
-			const bw = W * .32;
 			ctx.save();
 			ctx.fillStyle = "#F8FAFC";
 			ctx.strokeStyle = "#E2E8F0";
@@ -123674,8 +129045,8 @@ function TorqueAngularCanvas(props) {
 			});
 			ctx.restore();
 			if (showLabels) {
-				drawTag(ctx, `r(t) = ${formatNum(rCurrent, 2)} m`, cx, cy - rCurrent * rScale - 34, "#059669");
-				drawTag(ctx, `I₁ω₁ = I₂ω₂ = ${formatNum(sk.lConst, 2)} kg·m²/s`, W / 2, 20, "#0F172A");
+				drawTag$2(ctx, `r(t) = ${formatNum(rCurrent, 2)} m`, cx, cy - rCurrent * rScale - 34, "#059669");
+				drawTag$2(ctx, `I₁ω₁ = I₂ω₂ = ${formatNum(sk.lConst, 2)} kg·m²/s`, bx + bw / 2, 18, "#0F172A");
 			}
 			return;
 		}
@@ -123715,14 +129086,14 @@ function TorqueAngularCanvas(props) {
 			if (tNow <= tImpact) {
 				const bx = pxPivot - (tImpact - tNow) * 210;
 				const by = pyPivot + bulletImpactD * pxPerM;
-				drawArrow(ctx, bx - 44, by, bx - 10, by, "#DC2626", 2.4);
+				drawArrow$2(ctx, bx - 44, by, bx - 10, by, "#DC2626", 2.4);
 				ctx.save();
 				ctx.fillStyle = "#DC2626";
 				ctx.beginPath();
 				ctx.arc(bx, by, 7, 0, Math.PI * 2);
 				ctx.fill();
 				ctx.restore();
-				if (showLabels) drawTag(ctx, `m = ${formatNum(bulletMass, 2)} kg, v₀ = ${formatNum(bulletSpeed, 0)} m/s`, bx - 25, by - 18, "#B91C1C");
+				if (showLabels) drawTag$2(ctx, `m = ${formatNum(bulletMass, 2)} kg, v₀ = ${formatNum(bulletSpeed, 0)} m/s`, bx - 25, by - 18, "#B91C1C");
 			}
 			ctx.save();
 			ctx.strokeStyle = "#7C3AED";
@@ -123732,7 +129103,7 @@ function TorqueAngularCanvas(props) {
 			ctx.lineTo(pxPivot + 24, pyPivot + bulletImpactD * pxPerM);
 			ctx.stroke();
 			ctx.restore();
-			if (showLabels && bulletImpactD > .15) drawTag(ctx, `d = ${formatNum(bulletImpactD, 2)} m`, pxPivot + 64, pyPivot + bulletImpactD * pxPerM * .5, "#7C3AED");
+			if (showLabels && bulletImpactD > .15) drawTag$2(ctx, `d = ${formatNum(bulletImpactD, 2)} m`, pxPivot + 64, pyPivot + bulletImpactD * pxPerM * .5, "#7C3AED");
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
@@ -123740,8 +129111,8 @@ function TorqueAngularCanvas(props) {
 			ctx.fill();
 			ctx.restore();
 			if (showLabels) {
-				drawTag(ctx, "Frictionless Pivot (τ_pin = 0)", pxPivot, pyPivot - 18, "#0F172A");
-				drawTag(ctx, `L_pivot = ${formatNum(cap.lInitial, 2)} kg·m²/s (conserved)  |  ω_f = ${formatNum(cap.omegaFinal, 2)} rad/s  |  ΔK_loss = ${formatNum(cap.fractionLostPct, 1)}%`, W / 2, H - 22, "#059669");
+				drawTag$2(ctx, "Frictionless Pivot (τ_pin = 0)", pxPivot, pyPivot - 18, "#0F172A");
+				drawTag$2(ctx, `L_pivot = ${formatNum(cap.lInitial, 2)} kg·m²/s (conserved)  |  ω_f = ${formatNum(cap.omegaFinal, 2)} rad/s  |  ΔK_loss = ${formatNum(cap.fractionLostPct, 1)}%`, W / 2, H - 22, "#059669");
 			}
 			return;
 		}
@@ -123794,13 +129165,13 @@ function TorqueAngularCanvas(props) {
 		const kep = ellipticalOrbitKeplerState(a, e, nu);
 		const px = sunX + kep.rNow * scale * Math.cos(nu);
 		const py = sunY - kep.rNow * scale * Math.sin(nu);
-		drawArrow(ctx, sunX, sunY, px, py, "#059669", 2.4);
+		drawArrow$2(ctx, sunX, sunY, px, py, "#059669", 2.4);
 		const drDnu = a * (1 - e * e) * e * Math.sin(nu) / Math.pow(1 + e * Math.cos(nu), 2);
 		const txRaw = drDnu * Math.cos(nu) - kep.rNow * Math.sin(nu);
 		const tyRaw = drDnu * Math.sin(nu) + kep.rNow * Math.cos(nu);
 		const tMag = Math.hypot(txRaw, tyRaw) || 1;
 		const vArrowLen = kep.speedFactorNow * 42;
-		drawArrow(ctx, px, py, px + txRaw / tMag * vArrowLen, py - tyRaw / tMag * vArrowLen, "#2563EB", 2.8);
+		drawArrow$2(ctx, px, py, px + txRaw / tMag * vArrowLen, py - tyRaw / tMag * vArrowLen, "#2563EB", 2.8);
 		ctx.save();
 		ctx.fillStyle = "#F59E0B";
 		ctx.beginPath();
@@ -123815,10 +129186,10 @@ function TorqueAngularCanvas(props) {
 		ctx.fill();
 		ctx.restore();
 		if (showLabels) {
-			drawTag(ctx, "Central Mass (τ = 0)", sunX, sunY + 22, "#B45309");
-			drawTag(ctx, `Perihelion (v_p = ${formatNum(kep.vPerihelionFactor, 2)} v₀)`, sunX + rPeri * scale - 22, sunY - 26, "#B91C1C");
-			drawTag(ctx, `Aphelion (v_a = ${formatNum(kep.vAphelionFactor, 2)} v₀)`, sunX - rAph * scale + 28, sunY - 26, "#1D4ED8");
-			drawTag(ctx, `e = ${formatNum(e, 2)}  |  r_p v_p = r_a v_a  |  v_p / v_a = ${formatNum(kep.speedRatioVpOverVa, 2)}`, W / 2, 22, "#0F172A");
+			drawTag$2(ctx, "Central Mass (τ = 0)", sunX, sunY + 22, "#B45309");
+			drawTag$2(ctx, `Perihelion (v_p = ${formatNum(kep.vPerihelionFactor, 2)} v₀)`, sunX + rPeri * scale - 22, sunY - 26, "#B91C1C");
+			drawTag$2(ctx, `Aphelion (v_a = ${formatNum(kep.vAphelionFactor, 2)} v₀)`, sunX - rAph * scale + 28, sunY - 26, "#1D4ED8");
+			drawTag$2(ctx, `e = ${formatNum(e, 2)}  |  r_p v_p = r_a v_a  |  v_p / v_a = ${formatNum(kep.speedRatioVpOverVa, 2)}`, W / 2, 22, "#0F172A");
 		}
 	}, [
 		mode,
@@ -123872,7 +129243,7 @@ function TorqueAngularCanvas(props) {
 	});
 }
 // src/simulations/torqueAngular/TorqueAngularLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$2 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -123883,7 +129254,7 @@ var DEFAULT_DISPLAY = {
 function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims10 = SIMULATIONS.filter((s) => s.chapterId === "torque-angular-momentum");
 	const simConfig = sims10.find((s) => s.id === activeSimId) ?? getSimulationById("torque-moment-arm") ?? sims10[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -123937,7 +129308,7 @@ function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) 
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY);
+		setDisplayOptions(DEFAULT_DISPLAY$2);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "torque-moment-arm") {
@@ -124677,12 +130048,4048 @@ function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) 
 		onNavigateTopic: onNavigateTopicTitle
 	});
 }
+// src/services/physics/momentOfInertiaMath.ts
+function discreteInertiaAndGyration(particles, axisX = 0, axisY = 0) {
+	let totalMass = 0;
+	let inertia = 0;
+	const terms = particles.map((p) => {
+		const r = Math.hypot(p.x - axisX, p.y - axisY);
+		const contribution = p.m * r * r;
+		totalMass += p.m;
+		inertia += contribution;
+		return {
+			m: p.m,
+			r,
+			contribution
+		};
+	});
+	const radiusOfGyration = totalMass > 0 && inertia >= 0 ? Math.sqrt(inertia / totalMass) : 0;
+	return {
+		totalMass,
+		inertia,
+		radiusOfGyration,
+		terms
+	};
+}
+function parallelAxisInertia(iCm, mass, d) {
+	const shiftTerm = mass * d * d;
+	const iParallel = iCm + shiftTerm;
+	return {
+		iParallel,
+		shiftTerm,
+		ratioToCm: iCm > 0 ? iParallel / iCm : 0,
+		radiusOfGyration: mass > 0 && iParallel >= 0 ? Math.sqrt(iParallel / mass) : 0
+	};
+}
+function perpendicularAxisInertia(ix, iy) {
+	return { iz: ix + iy };
+}
+function standardShapeInertia(shape, mass, param1, param2 = .5, axisOffsetD = 0) {
+	let iCm = 0;
+	let shapeFactor = 1;
+	switch (shape) {
+		case "rod-center":
+			shapeFactor = 1 / 12;
+			iCm = shapeFactor * mass * param1 * param1;
+			break;
+		case "rod-end":
+			shapeFactor = 1 / 3;
+			iCm = shapeFactor * mass * param1 * param1;
+			break;
+		case "ring-axis":
+			shapeFactor = 1;
+			iCm = mass * param1 * param1;
+			break;
+		case "ring-diameter":
+			shapeFactor = .5;
+			iCm = .5 * mass * param1 * param1;
+			break;
+		case "disk-axis":
+			shapeFactor = .5;
+			iCm = .5 * mass * param1 * param1;
+			break;
+		case "disk-diameter":
+			shapeFactor = .25;
+			iCm = .25 * mass * param1 * param1;
+			break;
+		case "annular-cylinder": {
+			const rOuter = Math.max(param1, param2);
+			const rInner = Math.min(param1, param2);
+			iCm = .5 * mass * (rInner * rInner + rOuter * rOuter);
+			shapeFactor = rOuter > 0 ? iCm / (mass * rOuter * rOuter) : 0;
+			break;
+		}
+		case "solid-cylinder":
+			shapeFactor = .5;
+			iCm = .5 * mass * param1 * param1;
+			break;
+		case "solid-cylinder-perp-cm":
+			iCm = .25 * mass * param1 * param1 + 1 / 12 * mass * param2 * param2;
+			shapeFactor = param1 > 0 ? iCm / (mass * param1 * param1) : 0;
+			break;
+		case "solid-sphere":
+			shapeFactor = .4;
+			iCm = .4 * mass * param1 * param1;
+			break;
+		case "spherical-shell":
+			shapeFactor = 2 / 3;
+			iCm = 2 / 3 * mass * param1 * param1;
+	}
+	const iShifted = iCm + mass * axisOffsetD * axisOffsetD;
+	const radiusOfGyrationCm = mass > 0 && iCm >= 0 ? Math.sqrt(iCm / mass) : 0;
+	const radiusOfGyrationShifted = mass > 0 && iShifted >= 0 ? Math.sqrt(iShifted / mass) : 0;
+	const inclineAccelFactor = 1 / (1 + shapeFactor);
+	return {
+		iCm,
+		iShifted,
+		shapeFactor,
+		radiusOfGyrationCm,
+		radiusOfGyrationShifted,
+		inclineAccelFactor
+	};
+}
+function rodIntegralApproximation(mass, length, axisFracFromLeft, nBins) {
+	const n = Math.max(1, Math.round(nBins));
+	const dx = length / n;
+	const dm = mass / n;
+	const axisX = axisFracFromLeft * length;
+	let riemannI = 0;
+	const bins = [];
+	for (let i = 0; i < n; i++) {
+		const xMid = (i + .5) * dx;
+		const r = xMid - axisX;
+		const di = dm * r * r;
+		riemannI += di;
+		bins.push({
+			xMid,
+			r,
+			dm,
+			di
+		});
+	}
+	const dFromCm = (axisFracFromLeft - .5) * length;
+	const exactI = 1 / 12 * mass * length * length + mass * dFromCm * dFromCm;
+	const relErrorPct = exactI > 0 ? Math.abs(riemannI - exactI) / exactI * 100 : 0;
+	const radiusOfGyration = mass > 0 ? Math.sqrt(exactI / mass) : 0;
+	return {
+		exactI,
+		riemannI,
+		relErrorPct,
+		radiusOfGyration,
+		bins
+	};
+}
+function diskIntegralApproximation(mass, radius, nRings) {
+	const n = Math.max(1, Math.round(nRings));
+	const dr = radius / n;
+	const sigma = radius > 0 ? mass / (Math.PI * radius * radius) : 0;
+	let riemannI = 0;
+	const rings = [];
+	for (let i = 0; i < n; i++) {
+		const r1 = i * dr;
+		const r2 = (i + 1) * dr;
+		const rMid = .5 * (r1 + r2);
+		const dm = sigma * Math.PI * (r2 * r2 - r1 * r1);
+		const di = dm * rMid * rMid;
+		riemannI += di;
+		rings.push({
+			rMid,
+			dm,
+			di
+		});
+	}
+	const exactI = .5 * mass * radius * radius;
+	const relErrorPct = exactI > 0 ? Math.abs(riemannI - exactI) / exactI * 100 : 0;
+	return {
+		exactI,
+		riemannI,
+		relErrorPct,
+		rings
+	};
+}
+function compositeBodyInertia(parts) {
+	const totalMass = parts.reduce((acc, p) => acc + p.mass, 0);
+	const mx = parts.reduce((acc, p) => acc + p.mass * p.xCm, 0);
+	const my = parts.reduce((acc, p) => acc + p.mass * p.yCm, 0);
+	const xCmSys = Math.abs(totalMass) > 1e-9 ? mx / totalMass : 0;
+	const yCmSys = Math.abs(totalMass) > 1e-9 ? my / totalMass : 0;
+	let iOrigin = 0;
+	let iCmSys = 0;
+	const breakdown = parts.map((p) => {
+		const r0Sq = p.xCm * p.xCm + p.yCm * p.yCm;
+		iOrigin += p.iCm + p.mass * r0Sq;
+		const dToSysCm = Math.hypot(p.xCm - xCmSys, p.yCm - yCmSys);
+		const mD2 = p.mass * dToSysCm * dToSysCm;
+		const contributionCm = p.iCm + mD2;
+		iCmSys += contributionCm;
+		return {
+			label: p.label,
+			mass: p.mass,
+			dToSysCm,
+			iSelf: p.iCm,
+			mD2,
+			contributionCm
+		};
+	});
+	const radiusOfGyrationCm = totalMass > 0 && iCmSys >= 0 ? Math.sqrt(iCmSys / totalMass) : 0;
+	return {
+		totalMass,
+		xCmSys,
+		yCmSys,
+		iOrigin,
+		iCmSys,
+		radiusOfGyrationCm,
+		breakdown
+	};
+}
+function inertiaTensorAndPrincipal(particles, omega = {
+	x: 0,
+	y: 0,
+	z: 1
+}) {
+	let ixx = 0;
+	let iyy = 0;
+	let izz = 0;
+	let pxy = 0;
+	let pxz = 0;
+	let pyz = 0;
+	for (const p of particles) {
+		ixx += p.m * (p.y * p.y + p.z * p.z);
+		iyy += p.m * (p.x * p.x + p.z * p.z);
+		izz += p.m * (p.x * p.x + p.y * p.y);
+		pxy += p.m * p.x * p.y;
+		pxz += p.m * p.x * p.z;
+		pyz += p.m * p.y * p.z;
+	}
+	const ixy = -pxy;
+	const ixz = -pxz;
+	const iyz = -pyz;
+	const lx = ixx * omega.x + ixy * omega.y + ixz * omega.z;
+	const ly = ixy * omega.x + iyy * omega.y + iyz * omega.z;
+	const lz = ixz * omega.x + iyz * omega.y + izz * omega.z;
+	const kineticEnergy = .5 * (omega.x * lx + omega.y * ly + omega.z * lz);
+	const wMag = Math.hypot(omega.x, omega.y, omega.z);
+	const lMag = Math.hypot(lx, ly, lz);
+	const axisInertia = wMag > 1e-9 ? (omega.x * lx + omega.y * ly + omega.z * lz) / (wMag * wMag) : 0;
+	let misalignmentDeg = 0;
+	if (wMag > 1e-9 && lMag > 1e-9) {
+		const cosAngle = Math.max(-1, Math.min(1, (omega.x * lx + omega.y * ly + omega.z * lz) / (wMag * lMag)));
+		misalignmentDeg = Math.acos(cosAngle) * 180 / Math.PI;
+	}
+	const avg = .5 * (ixx + iyy);
+	const diff = .5 * (ixx - iyy);
+	const rad = Math.hypot(diff, pxy);
+	const principalI1 = avg - rad;
+	const principalI2 = avg + rad;
+	const principal2DAngleDeg = (Math.abs(pxy) < 1e-10 && Math.abs(iyy - ixx) < 1e-10 ? 0 : .5 * Math.atan2(2 * pxy, iyy - ixx)) * 180 / Math.PI;
+	return {
+		ixx,
+		iyy,
+		izz,
+		ixy,
+		ixz,
+		iyz,
+		pxy,
+		pxz,
+		pyz,
+		angularMomentum: {
+			x: lx,
+			y: ly,
+			z: lz
+		},
+		kineticEnergy,
+		axisInertia,
+		misalignmentDeg,
+		principal2DAngleDeg,
+		principalI1,
+		principalI2
+	};
+}
+// src/simulations/momentOfInertia/MomentOfInertiaCanvas.tsx
+function drawArrow$1(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const headLen = Math.min(10, Math.max(6, len * .24));
+	const angle = Math.atan2(dy, dx);
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.lineCap = "round";
+	if (dashed) ctx.setLineDash([5, 4]);
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2 - headLen * .65 * Math.cos(angle), y2 - headLen * .65 * Math.sin(angle));
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+	ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function drawTag$1(ctx, text, x, y, color, align = "center") {
+	ctx.save();
+	ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+	ctx.textAlign = align;
+	ctx.textBaseline = "middle";
+	const w = ctx.measureText(text).width + 10;
+	let rx = x - w / 2;
+	if (align === "left") rx = x - 4;
+	if (align === "right") rx = x - w + 4;
+	ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+	ctx.fillRect(rx, y - 9, w, 18);
+	ctx.fillStyle = color;
+	ctx.fillText(text, x, y);
+	ctx.restore();
+}
+function drawCartesianGrid(ctx, w, h, ox, oy, scale, showGrid, showAxisLabels) {
+	if (showGrid) {
+		ctx.save();
+		ctx.strokeStyle = "#E2E8F0";
+		ctx.lineWidth = 1;
+		const step = Math.max(18, scale);
+		for (let x = ox % step; x < w; x += step) {
+			ctx.beginPath();
+			ctx.moveTo(x, 0);
+			ctx.lineTo(x, h);
+			ctx.stroke();
+		}
+		for (let y = oy % step; y < h; y += step) {
+			ctx.beginPath();
+			ctx.moveTo(0, y);
+			ctx.lineTo(w, y);
+			ctx.stroke();
+		}
+		ctx.restore();
+	}
+	ctx.save();
+	ctx.strokeStyle = "#94A3B8";
+	ctx.lineWidth = 1.4;
+	ctx.beginPath();
+	ctx.moveTo(14, oy);
+	ctx.lineTo(w - 14, oy);
+	ctx.moveTo(ox, 14);
+	ctx.lineTo(ox, h - 14);
+	ctx.stroke();
+	if (showAxisLabels) {
+		ctx.fillStyle = "#475569";
+		ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+		ctx.fillText("x (m)", w - 38, oy - 8);
+		ctx.fillText("y (m)", ox + 8, 22);
+	}
+	ctx.restore();
+}
+function MomentOfInertiaCanvas(props) {
+	const { mode, tNow, discSubMode, contShape, mass1, r1, mass2, r2, axisShiftX, contMass, contSpan, rodAxisFrac, nBins, theoremSubMode, parShape, parMass, parRadius, parOffsetD, laminaA, laminaB, raceInclineDeg, compPreset, compMainMass, compMainSize, holeRadiusRatio, holeOffsetRatio, barEndMass, weightMass, weightX, weightY, weightZ, balancedPair, omegaZ, showGrid, showAxisLabels, showLabels, showComponents, zoom, ariaLabel } = props;
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 700,
+		height: 480
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			const rect = entries[0]?.contentRect;
+			if (rect && rect.width > 0 && rect.height > 0) setSize({
+				width: rect.width,
+				height: rect.height
+			});
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		const W = size.width;
+		const H = size.height;
+		canvas.width = Math.round(W * dpr);
+		canvas.height = Math.round(H * dpr);
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.clearRect(0, 0, W, H);
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, W, H);
+		if (mode === "inertia-discrete-continuous") {
+			if (discSubMode === "discrete-gyration") {
+				const plotW = W * .56;
+				const ox = plotW * .5;
+				const oy = H * .52;
+				const scale = 52 * zoom;
+				ctx.save();
+				ctx.beginPath();
+				ctx.rect(0, 0, plotW, H);
+				ctx.clip();
+				drawCartesianGrid(ctx, plotW, H, ox, oy, scale, showGrid, showAxisLabels);
+				const particles = [{
+					m: mass1,
+					x: -r1,
+					y: 0,
+					color: "#2563EB",
+					name: "m₁"
+				}, {
+					m: mass2,
+					x: r2,
+					y: 0,
+					color: "#059669",
+					name: "m₂"
+				}];
+				const res = discreteInertiaAndGyration(particles, axisShiftX, 0);
+				const pivotPx = ox + axisShiftX * scale;
+				const p1Px = ox - r1 * scale;
+				const p2Px = ox + r2 * scale;
+				const kPx = res.radiusOfGyration * scale;
+				if (kPx > 4) {
+					ctx.strokeStyle = "#D97706";
+					ctx.lineWidth = 2.4;
+					ctx.setLineDash([6, 4]);
+					ctx.beginPath();
+					ctx.arc(pivotPx, oy, kPx, 0, Math.PI * 2);
+					ctx.stroke();
+					ctx.setLineDash([]);
+					drawArrow$1(ctx, pivotPx, oy, pivotPx, oy - kPx, "#D97706", 2);
+					if (showLabels) drawTag$1(ctx, `k = ${formatNum(res.radiusOfGyration, 2)} m`, pivotPx + 8, oy - kPx * .55, "#B45309", "left");
+				}
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 6;
+				ctx.lineCap = "round";
+				ctx.beginPath();
+				ctx.moveTo(Math.min(p1Px, pivotPx), oy);
+				ctx.lineTo(Math.max(p2Px, pivotPx), oy);
+				ctx.stroke();
+				const theta = tNow * 1.4;
+				for (let i = 0; i < particles.length; i++) {
+					const p = particles[i];
+					const dxM = p.x - axisShiftX;
+					const px = pivotPx + dxM * scale * Math.cos(theta);
+					const py = oy - dxM * scale * Math.sin(theta);
+					ctx.strokeStyle = i === 0 ? "rgba(37, 99, 235, 0.25)" : "rgba(5, 150, 105, 0.25)";
+					ctx.lineWidth = 1.4;
+					ctx.beginPath();
+					ctx.arc(pivotPx, oy, Math.abs(dxM) * scale, 0, Math.PI * 2);
+					ctx.stroke();
+					ctx.strokeStyle = p.color;
+					ctx.lineWidth = 2.2;
+					ctx.beginPath();
+					ctx.moveTo(pivotPx, oy);
+					ctx.lineTo(px, py);
+					ctx.stroke();
+					const radPx = 8 + Math.sqrt(p.m) * 4;
+					ctx.fillStyle = p.color;
+					ctx.beginPath();
+					ctx.arc(px, py, radPx, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.strokeStyle = "#FFFFFF";
+					ctx.lineWidth = 2;
+					ctx.stroke();
+					if (showLabels) drawTag$1(ctx, `${p.name} = ${formatNum(p.m, 1)} kg`, px, py - radPx - 12, p.color);
+				}
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(pivotPx, oy, 6, 0, Math.PI * 2);
+				ctx.fill();
+				if (showLabels) drawTag$1(ctx, `Axis (${formatNum(axisShiftX, 2)} m)`, pivotPx, oy + 20, "#DC2626");
+				ctx.restore();
+				const rx = plotW + 10;
+				const rw = W - rx - 14;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.roundRect(rx, 16, rw, H - 32, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText("Inertia Breakdown (I = Σ mᵢrᵢ²)", rx + 12, 38);
+				const maxVal = Math.max(.5, res.inertia, res.terms[0].contribution, res.terms[1].contribution);
+				[
+					{
+						label: `m₁ r₁²`,
+						val: res.terms[0].contribution,
+						color: "#2563EB"
+					},
+					{
+						label: `m₂ r₂²`,
+						val: res.terms[1].contribution,
+						color: "#059669"
+					},
+					{
+						label: `Total I = Mk²`,
+						val: res.inertia,
+						color: "#D97706"
+					}
+				].forEach((b, idx) => {
+					const by = 64 + idx * 78;
+					ctx.fillStyle = "#334155";
+					ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+					ctx.fillText(`${b.label}: ${formatNum(b.val, 2)} kg·m²`, rx + 12, by);
+					ctx.fillStyle = "#E2E8F0";
+					ctx.fillRect(rx + 12, by + 10, rw - 24, 18);
+					ctx.fillStyle = b.color;
+					ctx.fillRect(rx + 12, by + 10, (rw - 24) * b.val / maxVal, 18);
+				});
+				ctx.fillStyle = "#475569";
+				ctx.font = "500 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText(`M = ${formatNum(res.totalMass, 1)} kg`, rx + 12, H - 56);
+				ctx.fillText(`k = √(I/M) = ${formatNum(res.radiusOfGyration, 2)} m`, rx + 12, H - 36);
+				return;
+			}
+			if (contShape === "rod") {
+				const res = rodIntegralApproximation(contMass, contSpan, rodAxisFrac, nBins);
+				const padL = 44;
+				const padR = 26;
+				const rodW = W - padL - padR;
+				const rodY = 76;
+				const rodH = 34;
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText(`Continuous Rod Slices (N = ${nBins} elements Δx)`, padL, 26);
+				const maxR2 = Math.max(.01, ...res.bins.map((b) => b.r * b.r));
+				res.bins.forEach((b, i) => {
+					const sx = padL + i / nBins * rodW;
+					const sw = rodW / nBins;
+					const weight = b.r * b.r / maxR2;
+					const red = Math.round(37 + weight * 185);
+					const green = Math.round(99 + (1 - weight) * 80);
+					const blue = Math.round(235 - weight * 190);
+					ctx.fillStyle = `rgb(${red}, ${green}, ${blue})`;
+					ctx.fillRect(sx, rodY, Math.max(1, sw - .8), rodH);
+				});
+				ctx.strokeStyle = "#1E293B";
+				ctx.lineWidth = 1.6;
+				ctx.strokeRect(padL, rodY, rodW, rodH);
+				const axisPx = padL + rodAxisFrac * rodW;
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				ctx.moveTo(axisPx, 54);
+				ctx.lineTo(axisPx, 132);
+				ctx.stroke();
+				drawTag$1(ctx, `Pivot u = ${formatNum(rodAxisFrac, 2)}L`, axisPx, 52, "#DC2626");
+				const gx = padL;
+				const gy = 176;
+				const gw = W - padL - padR;
+				const gh = H - gy - 44;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.fillRect(gx, gy, gw, gh);
+				ctx.strokeRect(gx, gy, gw, gh);
+				const lambda = contMass / contSpan;
+				const maxY = Math.max(.1, lambda * maxR2);
+				res.bins.forEach((b, i) => {
+					const bx = gx + i / nBins * gw;
+					const bw = gw / nBins;
+					const bh = lambda * b.r * b.r / maxY * (gh - 28);
+					ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
+					ctx.strokeStyle = "rgba(37, 99, 235, 0.65)";
+					ctx.lineWidth = 1;
+					ctx.fillRect(bx, gy + gh - 12 - bh, Math.max(1, bw - .5), bh);
+					if (nBins <= 30) ctx.strokeRect(bx, gy + gh - 12 - bh, Math.max(1, bw - .5), bh);
+				});
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				for (let k = 0; k <= 120; k++) {
+					const u = k / 120;
+					const r = (u - rodAxisFrac) * contSpan;
+					const val = lambda * r * r;
+					const px = gx + u * gw;
+					const py = gy + gh - 12 - val / maxY * (gh - 28);
+					if (k === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText("Integrand λ r² (kg·m) — Area under curve = Exact I", 54, 194);
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText(`Riemann Σ rᵢ²Δm = ${formatNum(res.riemannI, 3)} kg·m²  |  Exact ∫ r²dm = ${formatNum(res.exactI, 3)} kg·m²  (Err ${formatNum(res.relErrorPct, 2)}%)`, gx, H - 18);
+				return;
+			}
+			const dRes = diskIntegralApproximation(contMass, contSpan, nBins);
+			const cx = W * .31;
+			const cy = H * .52;
+			const maxPixR = Math.min(W * .24, H * .38) * zoom;
+			for (let i = nBins - 1; i >= 0; i--) {
+				const rOut = (i + 1) / nBins * maxPixR;
+				const w = (i + .5) / nBins;
+				ctx.fillStyle = `rgba(37, 99, 235, ${.14 + .65 * (w * w)})`;
+				ctx.strokeStyle = "rgba(30, 64, 175, 0.55)";
+				ctx.lineWidth = nBins > 24 ? .6 : 1.1;
+				ctx.beginPath();
+				ctx.arc(cx, cy, rOut, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+			}
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) drawTag$1(ctx, `R = ${formatNum(contSpan, 2)} m`, cx + maxPixR * .45, cy - 16, "#1E40AF");
+			const gx = W * .59;
+			const gy = 48;
+			const gw = W * .37;
+			const gh = H - 104;
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.fillRect(gx, gy, gw, gh);
+			ctx.strokeRect(gx, gy, gw, gh);
+			const maxD = Math.max(.1, ...dRes.rings.map((ring) => ring.di));
+			dRes.rings.forEach((ring, i) => {
+				const bx = gx + i / nBins * gw;
+				const bw = gw / nBins;
+				const bh = ring.di / maxD * (gh - 34);
+				ctx.fillStyle = "rgba(37, 99, 235, 0.35)";
+				ctx.fillRect(bx, gy + gh - 12 - bh, Math.max(1, bw - .5), bh);
+			});
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.fillText(`Ring Contributions ΔIᵢ`, gx + 10, 66);
+			ctx.fillStyle = "#334155";
+			ctx.font = "600 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.fillText(`Exact ½MR² = ${formatNum(dRes.exactI, 3)} kg·m²`, gx + 10, H - 28);
+			ctx.fillText(`Riemann Sum = ${formatNum(dRes.riemannI, 3)} kg·m²`, gx + 10, H - 12);
+			return;
+		}
+		if (mode === "inertia-theorems-shapes") {
+			if (theoremSubMode === "parallel-perp") {
+				const parRes = standardShapeInertia(parShape, parMass, parRadius, 0, parOffsetD);
+				const steiner = parallelAxisInertia(parRes.iCm, parMass, parOffsetD);
+				const cx = W * .25;
+				const cy = H * .36;
+				const rPx = Math.min(72, 48 * parRadius) * zoom;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(14, 14, W * .48, H * .62, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText("Parallel-Axis: I = I_CM + M d²", 24, 34);
+				if (parShape === "rod-center") {
+					ctx.fillStyle = "#DBEAFE";
+					ctx.strokeStyle = "#2563EB";
+					ctx.lineWidth = 2;
+					ctx.fillRect(cx - rPx * 1.4, cy - 10, rPx * 2.8, 20);
+					ctx.strokeRect(cx - rPx * 1.4, cy - 10, rPx * 2.8, 20);
+				} else {
+					ctx.fillStyle = parShape === "ring-axis" ? "transparent" : "#DBEAFE";
+					ctx.strokeStyle = "#2563EB";
+					ctx.lineWidth = parShape === "ring-axis" ? 8 : 2.2;
+					ctx.beginPath();
+					ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+					if (parShape !== "ring-axis") ctx.fill();
+					ctx.stroke();
+				}
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				ctx.moveTo(cx, cy - rPx - 20);
+				ctx.lineTo(cx, cy + rPx + 20);
+				ctx.stroke();
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				const shiftPx = parOffsetD / Math.max(.2, parRadius) * rPx;
+				const axPx = cx + shiftPx;
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 2.4;
+				ctx.setLineDash([5, 3]);
+				ctx.beginPath();
+				ctx.moveTo(axPx, cy - rPx - 20);
+				ctx.lineTo(axPx, cy + rPx + 20);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(axPx, cy, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				if (Math.abs(shiftPx) > 8) {
+					drawArrow$1(ctx, cx, cy, axPx, cy, "#0F172A", 2);
+					if (showLabels) drawTag$1(ctx, `d = ${formatNum(parOffsetD, 2)} m`, (cx + axPx) / 2, cy - 14, "#0F172A");
+				}
+				const bx = 14;
+				const by = H * .68;
+				const bw = W * .48;
+				const bh = H * .28;
+				ctx.fillStyle = "#EFF6FF";
+				ctx.strokeStyle = "#93C5FD";
+				ctx.beginPath();
+				ctx.roundRect(bx, by, bw, bh, 10);
+				ctx.fill();
+				ctx.stroke();
+				const ixLam = 1 / 12 * parMass * laminaB * laminaB;
+				const iyLam = 1 / 12 * parMass * laminaA * laminaA;
+				const izLam = ixLam + iyLam;
+				ctx.fillStyle = "#1E40AF";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText("Perpendicular-Axis (Plate a × b)", 26, by + 22);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "600 10.5px monospace";
+				ctx.fillText(`I_x = Mb²/12 = ${formatNum(ixLam, 3)} kg·m²`, 26, by + 46);
+				ctx.fillText(`I_y = Ma²/12 = ${formatNum(iyLam, 3)} kg·m²`, 26, by + 66);
+				ctx.fillStyle = "#DC2626";
+				ctx.fillText(`I_z = I_x + I_y = ${formatNum(izLam, 3)} kg·m²`, 26, by + 88);
+				const gx = W * .52;
+				const gy = 14;
+				const gw = W * .46;
+				const gh = H - 28;
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(gx, gy, gw, gh, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText("Steiner Parabola: I_CM + M d²", gx + 12, 38);
+				const maxD = 2;
+				const maxI = Math.max(.5, parRes.iCm + parMass * maxD * maxD);
+				const px0 = gx + 36;
+				const py0 = gy + gh - 38;
+				const pw = gw - 56;
+				const ph = gh - 84;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(px0, py0);
+				ctx.lineTo(px0 + pw, py0);
+				ctx.moveTo(px0, py0);
+				ctx.lineTo(px0, py0 - ph);
+				ctx.stroke();
+				const cmY = py0 - parRes.iCm / maxI * ph;
+				ctx.strokeStyle = "#059669";
+				ctx.setLineDash([4, 4]);
+				ctx.beginPath();
+				ctx.moveTo(px0, cmY);
+				ctx.lineTo(px0 + pw, cmY);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.6;
+				ctx.beginPath();
+				for (let k = 0; k <= 80; k++) {
+					const dVal = k / 80 * maxD;
+					const iVal = parRes.iCm + parMass * dVal * dVal;
+					const x = px0 + dVal / maxD * pw;
+					const y = py0 - iVal / maxI * ph;
+					if (k === 0) ctx.moveTo(x, y);
+					else ctx.lineTo(x, y);
+				}
+				ctx.stroke();
+				const curX = px0 + Math.min(maxD, parOffsetD) / maxD * pw;
+				const curY = py0 - steiner.iParallel / maxI * ph;
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+				ctx.fill();
+				drawTag$1(ctx, `I = ${formatNum(steiner.iParallel, 2)}`, Math.min(curX, px0 + pw - 36), curY - 16, "#DC2626");
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText("Offset d (m)", px0 + pw * .42, py0 + 20);
+				return;
+			}
+			const racers = [
+				{
+					shape: "solid-sphere",
+					label: "Solid Sphere (2/5)",
+					color: "#059669",
+					c: .4
+				},
+				{
+					shape: "disk-axis",
+					label: "Solid Disk / Cyl (1/2)",
+					color: "#2563EB",
+					c: .5
+				},
+				{
+					shape: "spherical-shell",
+					label: "Spherical Shell (2/3)",
+					color: "#D97706",
+					c: 2 / 3
+				},
+				{
+					shape: "ring-axis",
+					label: "Thin Ring / Hoop (1)",
+					color: "#DC2626",
+					c: 1
+				}
+			];
+			const radTheta = raceInclineDeg * Math.PI / 180;
+			const g = 9.8;
+			const laneH = (H - 48) / racers.length;
+			const trackLenPx = W * .48;
+			const startX = 36;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 11.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.fillText(`Downhill Rolling Race (θ = ${formatNum(raceInclineDeg, 0)}°, a = g sinθ / (1 + c))`, 20, 24);
+			racers.forEach((r, idx) => {
+				const yBase = 48 + idx * laneH;
+				const slopeDrop = Math.tan(radTheta) * trackLenPx * .28;
+				const x1 = startX;
+				const y1 = yBase + 22;
+				const x2 = startX + trackLenPx;
+				const y2 = y1 + slopeDrop;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 2.5;
+				ctx.beginPath();
+				ctx.moveTo(x1, y1);
+				ctx.lineTo(x2, y2);
+				ctx.stroke();
+				const accel = g * Math.sin(radTheta) / (1 + r.c);
+				const sMeters = .5 * accel * tNow * tNow;
+				const sFrac = Math.min(1, sMeters / 10);
+				const radPx = 15;
+				const nx = -Math.sin(radTheta);
+				const ny = -Math.cos(radTheta);
+				const px = x1 + sFrac * (x2 - x1) + nx * radPx;
+				const py = y1 + sFrac * (y2 - y1) + ny * radPx;
+				ctx.save();
+				ctx.translate(px, py);
+				ctx.rotate(sMeters / .25 % (Math.PI * 2));
+				ctx.fillStyle = r.shape === "ring-axis" ? "transparent" : r.color + "26";
+				ctx.strokeStyle = r.color;
+				ctx.lineWidth = r.shape === "ring-axis" ? 4 : 2.2;
+				ctx.beginPath();
+				ctx.arc(0, 0, radPx, 0, Math.PI * 2);
+				if (r.shape !== "ring-axis") ctx.fill();
+				ctx.stroke();
+				ctx.beginPath();
+				ctx.moveTo(0, 0);
+				ctx.lineTo(13, 0);
+				ctx.stroke();
+				ctx.restore();
+				const rx = W * .58;
+				const barW = W * .38;
+				ctx.fillStyle = r.color;
+				ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText(r.label, rx, yBase + 24);
+				ctx.fillStyle = "#E2E8F0";
+				ctx.fillRect(rx, yBase + 32, barW, 12);
+				ctx.fillStyle = r.color;
+				ctx.fillRect(rx, yBase + 32, Math.min(1, sFrac) * barW, 12);
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 10px monospace";
+				ctx.fillText(`a = ${formatNum(accel, 2)} m/s²  d = ${formatNum(Math.min(10, sMeters), 2)} m`, rx, yBase + 58);
+			});
+			return;
+		}
+		if (mode === "inertia-composite-bodies") {
+			const plotW = W * .53;
+			const ox = plotW * .5;
+			const oy = H * .52;
+			const scale = 60 * zoom;
+			ctx.save();
+			ctx.beginPath();
+			ctx.rect(0, 0, plotW, H);
+			ctx.clip();
+			drawCartesianGrid(ctx, plotW, H, ox, oy, scale, showGrid, showAxisLabels);
+			let parts = [];
+			if (compPreset === "plate-hole") {
+				const R = compMainSize;
+				const rHole = R * holeRadiusRatio;
+				const dHole = R * holeOffsetRatio;
+				const mHole = compMainMass * holeRadiusRatio * holeRadiusRatio;
+				parts = [{
+					label: "Full Disk",
+					mass: compMainMass,
+					xCm: 0,
+					yCm: 0,
+					iCm: .5 * compMainMass * R * R
+				}, {
+					label: "Circular Cutout",
+					mass: -mHole,
+					xCm: dHole,
+					yCm: 0,
+					iCm: -.5 * mHole * rHole * rHole
+				}];
+				ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				ctx.arc(ox, oy, R * scale, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#FFFFFF";
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 2.2;
+				ctx.setLineDash([5, 3]);
+				ctx.beginPath();
+				ctx.arc(ox + dHole * scale, oy, rHole * scale, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.setLineDash([]);
+			} else if (compPreset === "barbell") {
+				const L = compMainSize * 1.4;
+				const rSph = .22;
+				const iRod = 1 / 12 * compMainMass * L * L;
+				const iSph = .4 * barEndMass * rSph * rSph;
+				parts = [
+					{
+						label: "Central Rod",
+						mass: compMainMass,
+						xCm: 0,
+						yCm: 0,
+						iCm: iRod
+					},
+					{
+						label: "Left Sphere",
+						mass: barEndMass,
+						xCm: -L / 2,
+						yCm: 0,
+						iCm: iSph
+					},
+					{
+						label: "Right Sphere",
+						mass: barEndMass,
+						xCm: L / 2,
+						yCm: 0,
+						iCm: iSph
+					}
+				];
+				ctx.fillStyle = "#CBD5E1";
+				ctx.strokeStyle = "#475569";
+				ctx.lineWidth = 1.8;
+				ctx.fillRect(ox - L / 2 * scale, oy - 7, L * scale, 14);
+				ctx.strokeRect(ox - L / 2 * scale, oy - 7, L * scale, 14);
+				[-L / 2, L / 2].forEach((sx) => {
+					ctx.fillStyle = "#2563EB";
+					ctx.beginPath();
+					ctx.arc(ox + sx * scale, oy, 14 + barEndMass * 2, 0, Math.PI * 2);
+					ctx.fill();
+				});
+			} else {
+				const wStem = .3;
+				const hStem = compMainSize;
+				const wCap = compMainSize * 1.3;
+				const hCap = .28;
+				const mStem = compMainMass * .55;
+				const mCap = compMainMass * .45;
+				const yStem = -.28 / 2;
+				const yCap = hStem / 2;
+				parts = [{
+					label: "Vertical Web",
+					mass: mStem,
+					xCm: 0,
+					yCm: yStem,
+					iCm: 1 / 12 * mStem * (wStem * wStem + hStem * hStem)
+				}, {
+					label: "Top Flange",
+					mass: mCap,
+					xCm: 0,
+					yCm: yCap,
+					iCm: 1 / 12 * mCap * (wCap * wCap + hCap * hCap)
+				}];
+				ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2;
+				ctx.fillRect(ox - wStem / 2 * scale, oy - (yStem + hStem / 2) * scale, wStem * scale, hStem * scale);
+				ctx.strokeRect(ox - wStem / 2 * scale, oy - (yStem + hStem / 2) * scale, wStem * scale, hStem * scale);
+				ctx.fillStyle = "rgba(5, 150, 105, 0.25)";
+				ctx.strokeStyle = "#059669";
+				ctx.fillRect(ox - wCap / 2 * scale, oy - (yCap + hCap / 2) * scale, wCap * scale, hCap * scale);
+				ctx.strokeRect(ox - wCap / 2 * scale, oy - (yCap + hCap / 2) * scale, wCap * scale, hCap * scale);
+			}
+			const comp = compositeBodyInertia(parts);
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(ox, oy, 4.5, 0, Math.PI * 2);
+			ctx.fill();
+			const cmPxX = ox + comp.xCmSys * scale;
+			const cmPxY = oy - comp.yCmSys * scale;
+			ctx.fillStyle = "#059669";
+			ctx.beginPath();
+			ctx.arc(cmPxX, cmPxY, 6, 0, Math.PI * 2);
+			ctx.fill();
+			if (showLabels) {
+				drawTag$1(ctx, "O (Axis)", ox, oy + 18, "#0F172A");
+				drawTag$1(ctx, "System CM", cmPxX, cmPxY - 16, "#059669");
+			}
+			ctx.restore();
+			const rx = plotW + 10;
+			const rw = W - rx - 14;
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.beginPath();
+			ctx.roundRect(rx, 16, rw, H - 32, 10);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.fillText("Superposition Ledger", rx + 12, 38);
+			parts.forEach((p, idx) => {
+				const y = 66 + idx * 72;
+				const col = p.mass < 0 ? "#DC2626" : "#1D4ED8";
+				const iAxisPart = p.iCm + p.mass * (p.xCm * p.xCm + p.yCm * p.yCm);
+				ctx.fillStyle = col;
+				ctx.font = "700 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
+				ctx.fillText(`${p.label} (m = ${formatNum(p.mass, 2)} kg)`, rx + 12, y);
+				ctx.fillStyle = "#334155";
+				ctx.font = "600 10px monospace";
+				ctx.fillText(`I_CM = ${formatNum(p.iCm, 2)}, md² = ${formatNum(p.mass * (p.xCm * p.xCm + p.yCm * p.yCm), 2)}`, rx + 12, y + 18);
+				ctx.fillText(`Contrib: ${formatNum(iAxisPart, 2)} kg·m²`, rx + 12, y + 36);
+			});
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.beginPath();
+			ctx.moveTo(rx + 12, H - 72);
+			ctx.lineTo(rx + rw - 12, H - 72);
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 11px monospace";
+			ctx.fillText(`I_origin = ${formatNum(comp.iOrigin, 3)} kg·m²`, rx + 12, H - 50);
+			ctx.fillStyle = "#059669";
+			ctx.fillText(`I_CM,sys = ${formatNum(comp.iCmSys, 3)} kg·m²`, rx + 12, H - 30);
+			return;
+		}
+		const weights = [{
+			m: weightMass,
+			x: weightX,
+			y: weightY,
+			z: weightZ
+		}, {
+			m: weightMass,
+			x: -weightX,
+			y: -weightY,
+			z: -weightZ
+		}];
+		if (balancedPair) weights.push({
+			m: weightMass,
+			x: -weightX,
+			y: -weightY,
+			z: weightZ
+		}, {
+			m: weightMass,
+			x: weightX,
+			y: weightY,
+			z: -weightZ
+		});
+		const tensor = inertiaTensorAndPrincipal(weights, {
+			x: 0,
+			y: 0,
+			z: omegaZ
+		});
+		const viewW = W * .52;
+		const cx = viewW * .5;
+		const cy = H * .52;
+		const scale3d = 62 * zoom;
+		const spin = tNow * omegaZ * .35;
+		const project3D = (x, y, z) => {
+			const xr = x * Math.cos(spin) - y * Math.sin(spin);
+			const yr = x * Math.sin(spin) + y * Math.cos(spin);
+			return {
+				sx: cx + (xr * .88 - yr * .42) * scale3d,
+				sy: cy - (z * .92 - yr * .28) * scale3d
+			};
+		};
+		const axX = project3D(1.8, 0, 0);
+		const axY = project3D(0, 1.8, 0);
+		const axZ = project3D(0, 0, 1.8);
+		const negZ = project3D(0, 0, -1.6);
+		ctx.strokeStyle = "#94A3B8";
+		ctx.lineWidth = 1.6;
+		ctx.beginPath();
+		ctx.moveTo(negZ.sx, negZ.sy);
+		ctx.lineTo(axZ.sx, axZ.sy);
+		ctx.stroke();
+		drawArrow$1(ctx, cx, cy, axX.sx, axX.sy, "#94A3B8", 1.5);
+		drawArrow$1(ctx, cx, cy, axY.sx, axY.sy, "#94A3B8", 1.5);
+		if (showAxisLabels) {
+			ctx.fillStyle = "#64748B";
+			ctx.font = "600 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			ctx.fillText("x", axX.sx + 6, axX.sy);
+			ctx.fillText("y", axY.sx + 6, axY.sy);
+			ctx.fillText("z (shaft)", axZ.sx + 8, axZ.sy);
+		}
+		weights.forEach((wPt, idx) => {
+			const p = project3D(wPt.x, wPt.y, wPt.z);
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 3.2;
+			ctx.beginPath();
+			ctx.moveTo(cx, cy);
+			ctx.lineTo(p.sx, p.sy);
+			ctx.stroke();
+			ctx.fillStyle = idx < 2 ? "#DC2626" : "#059669";
+			ctx.beginPath();
+			ctx.arc(p.sx, p.sy, 8 + Math.sqrt(wPt.m) * 2.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = "#FFFFFF";
+			ctx.lineWidth = 1.8;
+			ctx.stroke();
+		});
+		const wEnd = project3D(0, 0, 1.35);
+		drawArrow$1(ctx, cx, cy, wEnd.sx, wEnd.sy, "#059669", 3);
+		if (showLabels) drawTag$1(ctx, `ω = ${formatNum(omegaZ, 1)} k̂`, wEnd.sx - 12, wEnd.sy, "#047857", "right");
+		const lScale = 1.35 / Math.max(.01, Math.hypot(tensor.angularMomentum.x, tensor.angularMomentum.y, tensor.angularMomentum.z));
+		const lEnd = project3D(tensor.angularMomentum.x * lScale, tensor.angularMomentum.y * lScale, tensor.angularMomentum.z * lScale);
+		drawArrow$1(ctx, cx, cy, lEnd.sx, lEnd.sy, "#2563EB", 3.2);
+		if (showLabels) drawTag$1(ctx, `L (tilt ${formatNum(tensor.misalignmentDeg, 1)}°)`, lEnd.sx + 10, lEnd.sy + 14, "#1D4ED8", "left");
+		if (showComponents && tensor.misalignmentDeg > 1) drawArrow$1(ctx, wEnd.sx, wEnd.sy, lEnd.sx, lEnd.sy, "#D97706", 2, true);
+		const rx = viewW + 8;
+		const rw = W - rx - 14;
+		ctx.fillStyle = "#F8FAFC";
+		ctx.strokeStyle = "#CBD5E1";
+		ctx.beginPath();
+		ctx.roundRect(rx, 16, rw, H - 32, 10);
+		ctx.fill();
+		ctx.stroke();
+		ctx.fillStyle = "#0F172A";
+		ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+		ctx.fillText("3×3 Inertia Tensor I (kg·m²)", rx + 12, 38);
+		[
+			[
+				tensor.ixx,
+				tensor.ixy,
+				tensor.ixz
+			],
+			[
+				tensor.ixy,
+				tensor.iyy,
+				tensor.iyz
+			],
+			[
+				tensor.ixz,
+				tensor.iyz,
+				tensor.izz
+			]
+		].forEach((row, rIdx) => {
+			row.forEach((val, cIdx) => {
+				const bx = rx + 12 + cIdx * ((rw - 24) / 3);
+				const by = 54 + rIdx * 44;
+				const bw = (rw - 32) / 3;
+				const isDiag = rIdx === cIdx;
+				const isNonZeroOff = !isDiag && Math.abs(val) > .001;
+				ctx.fillStyle = isDiag ? "#DBEAFE" : isNonZeroOff ? "#FEF3C7" : "#FFFFFF";
+				ctx.strokeStyle = isDiag ? "#93C5FD" : isNonZeroOff ? "#F59E0B" : "#E2E8F0";
+				ctx.fillRect(bx, by, bw, 36);
+				ctx.strokeRect(bx, by, bw, 36);
+				ctx.fillStyle = isDiag ? "#1E40AF" : isNonZeroOff ? "#92400E" : "#64748B";
+				ctx.font = "700 11px monospace";
+				ctx.textAlign = "center";
+				ctx.fillText(formatNum(val, 2), bx + bw / 2, by + 22);
+			});
+		});
+		ctx.textAlign = "left";
+		ctx.fillStyle = tensor.misalignmentDeg < .5 ? "#059669" : "#B45309";
+		ctx.font = "700 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
+		ctx.fillText(tensor.misalignmentDeg < .5 ? "Balanced: Principal Axis (L ∥ ω)" : `Wobble Tilt: θ(L, ω) = ${formatNum(tensor.misalignmentDeg, 1)}°`, rx + 12, 208);
+		ctx.fillStyle = "#334155";
+		ctx.font = "600 10px monospace";
+		ctx.fillText(`L = (${formatNum(tensor.angularMomentum.x, 1)}, ${formatNum(tensor.angularMomentum.y, 1)}, ${formatNum(tensor.angularMomentum.z, 1)})`, rx + 12, 238);
+		ctx.fillText(`K_rot = ½ωᵀIω = ${formatNum(tensor.kineticEnergy, 1)} J`, rx + 12, 260);
+		ctx.fillText(`2D Principal θ_p = ${formatNum(tensor.principal2DAngleDeg, 1)}°`, rx + 12, 282);
+	}, [
+		mode,
+		tNow,
+		discSubMode,
+		contShape,
+		mass1,
+		r1,
+		mass2,
+		r2,
+		axisShiftX,
+		contMass,
+		contSpan,
+		rodAxisFrac,
+		nBins,
+		theoremSubMode,
+		parShape,
+		parMass,
+		parRadius,
+		parOffsetD,
+		laminaA,
+		laminaB,
+		raceInclineDeg,
+		compPreset,
+		compMainMass,
+		compMainSize,
+		holeRadiusRatio,
+		holeOffsetRatio,
+		barEndMass,
+		weightMass,
+		weightX,
+		weightY,
+		weightZ,
+		balancedPair,
+		omegaZ,
+		showGrid,
+		showAxisLabels,
+		showLabels,
+		showComponents,
+		zoom,
+		size
+	]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full h-[460px] sm:h-[500px] bg-white rounded-xl overflow-hidden",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			"data-testid": "inertia-canvas",
+			"aria-label": ariaLabel,
+			className: "w-full h-full block"
+		})
+	});
+}
+// src/simulations/momentOfInertia/MomentOfInertiaLab.tsx
+var DEFAULT_DISPLAY$1 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims11 = SIMULATIONS.filter((s) => s.chapterId === "moment-of-inertia");
+	const simConfig = sims11.find((s) => s.id === activeSimId) ?? getSimulationById("inertia-discrete-continuous") ?? sims11[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [tNow, setTNow] = (0, import_react.useState)(1.2);
+	const [discSubMode, setDiscSubMode] = (0, import_react.useState)("discrete-gyration");
+	const [contShape, setContShape] = (0, import_react.useState)("rod");
+	const [mass1, setMass1] = (0, import_react.useState)(2);
+	const [r1, setR1] = (0, import_react.useState)(1.2);
+	const [mass2, setMass2] = (0, import_react.useState)(4);
+	const [r2, setR2] = (0, import_react.useState)(.8);
+	const [axisShiftX, setAxisShiftX] = (0, import_react.useState)(0);
+	const [contMass, setContMass] = (0, import_react.useState)(3);
+	const [contSpan, setContSpan] = (0, import_react.useState)(2);
+	const [rodAxisFrac, setRodAxisFrac] = (0, import_react.useState)(.5);
+	const [nBins, setNBins] = (0, import_react.useState)(16);
+	const [theoremSubMode, setTheoremSubMode] = (0, import_react.useState)("parallel-perp");
+	const [parShape, setParShape] = (0, import_react.useState)("disk-axis");
+	const [parMass, setParMass] = (0, import_react.useState)(4);
+	const [parRadius, setParRadius] = (0, import_react.useState)(1);
+	const [parOffsetD, setParOffsetD] = (0, import_react.useState)(.8);
+	const [laminaA, setLaminaA] = (0, import_react.useState)(1.6);
+	const [laminaB, setLaminaB] = (0, import_react.useState)(1);
+	const [selectedShape, setSelectedShape] = (0, import_react.useState)("solid-sphere");
+	const [raceInclineDeg, setRaceInclineDeg] = (0, import_react.useState)(25);
+	const [compPreset, setCompPreset] = (0, import_react.useState)("plate-hole");
+	const [compMainMass, setCompMainMass] = (0, import_react.useState)(8);
+	const [compMainSize, setCompMainSize] = (0, import_react.useState)(1.5);
+	const [holeRadiusRatio, setHoleRadiusRatio] = (0, import_react.useState)(.45);
+	const [holeOffsetRatio, setHoleOffsetRatio] = (0, import_react.useState)(.45);
+	const [barEndMass, setBarEndMass] = (0, import_react.useState)(1.5);
+	const [weightMass, setWeightMass] = (0, import_react.useState)(2);
+	const [weightX, setWeightX] = (0, import_react.useState)(1);
+	const [weightY, setWeightY] = (0, import_react.useState)(.6);
+	const [weightZ, setWeightZ] = (0, import_react.useState)(.9);
+	const [balancedPair, setBalancedPair] = (0, import_react.useState)(false);
+	const [omegaZ, setOmegaZ] = (0, import_react.useState)(6);
+	(0, import_react.useEffect)(() => {
+		setIsPlaying(false);
+		setTNow(1.2);
+	}, [simConfig.id]);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			setTNow((prev) => {
+				const next = prev + dt * speed;
+				return next > 4 ? 0 : Number(next.toFixed(3));
+			});
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [isPlaying, speed]);
+	const handleReset = () => {
+		setDisplayOptions(DEFAULT_DISPLAY$1);
+		setIsPlaying(false);
+		setSpeed(1);
+		setTNow(1.2);
+		if (simConfig.id === "inertia-discrete-continuous") {
+			setDiscSubMode("discrete-gyration");
+			setContShape("rod");
+			setMass1(2);
+			setR1(1.2);
+			setMass2(4);
+			setR2(.8);
+			setAxisShiftX(0);
+			setContMass(3);
+			setContSpan(2);
+			setRodAxisFrac(.5);
+			setNBins(16);
+		} else if (simConfig.id === "inertia-theorems-shapes") {
+			setTheoremSubMode("parallel-perp");
+			setParShape("disk-axis");
+			setParMass(4);
+			setParRadius(1);
+			setParOffsetD(.8);
+			setLaminaA(1.6);
+			setLaminaB(1);
+			setSelectedShape("solid-sphere");
+			setRaceInclineDeg(25);
+		} else if (simConfig.id === "inertia-composite-bodies") {
+			setCompPreset("plate-hole");
+			setCompMainMass(8);
+			setCompMainSize(1.5);
+			setHoleRadiusRatio(.45);
+			setHoleOffsetRatio(.45);
+			setBarEndMass(1.5);
+		} else {
+			setWeightMass(2);
+			setWeightX(1);
+			setWeightY(.6);
+			setWeightZ(.9);
+			setBalancedPair(false);
+			setOmegaZ(6);
+		}
+	};
+	const discRes = discreteInertiaAndGyration([{
+		m: mass1,
+		x: -r1,
+		y: 0
+	}, {
+		m: mass2,
+		x: r2,
+		y: 0
+	}], axisShiftX, 0);
+	const rodRes = rodIntegralApproximation(contMass, contSpan, rodAxisFrac, nBins);
+	const diskRes = diskIntegralApproximation(contMass, contSpan, nBins);
+	const parBase = standardShapeInertia(parShape, parMass, parRadius, 0, parOffsetD);
+	const steiner = parallelAxisInertia(parBase.iCm, parMass, parOffsetD);
+	const perpPlate = perpendicularAxisInertia(1 / 12 * parMass * laminaB * laminaB, 1 / 12 * parMass * laminaA * laminaA);
+	const raceStats = standardShapeInertia(selectedShape, parMass, parRadius, .5 * parRadius, 0);
+	let compParts = [];
+	if (compPreset === "plate-hole") {
+		const R = compMainSize;
+		const rH = R * holeRadiusRatio;
+		const dH = R * holeOffsetRatio;
+		const mH = compMainMass * holeRadiusRatio * holeRadiusRatio;
+		compParts = [{
+			label: "Full Disk",
+			mass: compMainMass,
+			xCm: 0,
+			yCm: 0,
+			iCm: .5 * compMainMass * R * R
+		}, {
+			label: "Hole",
+			mass: -mH,
+			xCm: dH,
+			yCm: 0,
+			iCm: -.5 * mH * rH * rH
+		}];
+	} else if (compPreset === "barbell") {
+		const L = compMainSize * 1.4;
+		const rSph = .22;
+		const iSph = .4 * barEndMass * rSph * rSph;
+		compParts = [
+			{
+				label: "Rod",
+				mass: compMainMass,
+				xCm: 0,
+				yCm: 0,
+				iCm: 1 / 12 * compMainMass * L * L
+			},
+			{
+				label: "Left Sphere",
+				mass: barEndMass,
+				xCm: -L / 2,
+				yCm: 0,
+				iCm: iSph
+			},
+			{
+				label: "Right Sphere",
+				mass: barEndMass,
+				xCm: L / 2,
+				yCm: 0,
+				iCm: iSph
+			}
+		];
+	} else {
+		const wStem = .3;
+		const hStem = compMainSize;
+		const wCap = compMainSize * 1.3;
+		const hCap = .28;
+		const mStem = compMainMass * .55;
+		const mCap = compMainMass * .45;
+		compParts = [{
+			label: "Web",
+			mass: mStem,
+			xCm: 0,
+			yCm: -.28 / 2,
+			iCm: 1 / 12 * mStem * (wStem * wStem + hStem * hStem)
+		}, {
+			label: "Flange",
+			mass: mCap,
+			xCm: 0,
+			yCm: hStem / 2,
+			iCm: 1 / 12 * mCap * (wCap * wCap + hCap * hCap)
+		}];
+	}
+	const compRes = compositeBodyInertia(compParts);
+	const weights3D = [{
+		m: weightMass,
+		x: weightX,
+		y: weightY,
+		z: weightZ
+	}, {
+		m: weightMass,
+		x: -weightX,
+		y: -weightY,
+		z: -weightZ
+	}];
+	if (balancedPair) weights3D.push({
+		m: weightMass,
+		x: -weightX,
+		y: -weightY,
+		z: weightZ
+	}, {
+		m: weightMass,
+		x: weightX,
+		y: weightY,
+		z: -weightZ
+	});
+	const tensorRes = inertiaTensorAndPrincipal(weights3D, {
+		x: 0,
+		y: 0,
+		z: omegaZ
+	});
+	const controls = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "inertia-discrete-continuous" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+				role: "group",
+				"aria-label": "Discrete or continuous mode",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setDiscSubMode("discrete-gyration"),
+					className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${discSubMode === "discrete-gyration" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+					children: "Discrete & k"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setDiscSubMode("continuous-riemann"),
+					className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${discSubMode === "continuous-riemann" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+					children: "Integral Slices"
+				})]
+			}), discSubMode === "discrete-gyration" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-m1",
+					label: "Left Mass m₁",
+					value: mass1,
+					min: .5,
+					max: 8,
+					step: .5,
+					unit: "kg",
+					accentColor: "#2563EB",
+					onChange: setMass1
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-r1",
+					label: "Left Distance |x₁|",
+					value: r1,
+					min: .2,
+					max: 2.4,
+					step: .1,
+					unit: "m",
+					accentColor: "#2563EB",
+					onChange: setR1
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-m2",
+					label: "Right Mass m₂",
+					value: mass2,
+					min: .5,
+					max: 8,
+					step: .5,
+					unit: "kg",
+					accentColor: "#059669",
+					onChange: setMass2
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-r2",
+					label: "Right Distance |x₂|",
+					value: r2,
+					min: .2,
+					max: 2.4,
+					step: .1,
+					unit: "m",
+					accentColor: "#059669",
+					onChange: setR2
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-axis",
+					label: "Pivot Axis x_axis",
+					value: axisShiftX,
+					min: -1.8,
+					max: 1.8,
+					step: .1,
+					unit: "m",
+					accentColor: "#DC2626",
+					onChange: setAxisShiftX
+				})
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Continuous shape",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setContShape("rod"),
+						className: `py-1 rounded-md text-xs font-semibold ${contShape === "rod" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Uniform Rod"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setContShape("disk"),
+						className: `py-1 rounded-md text-xs font-semibold ${contShape === "disk" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Solid Disk"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-cmass",
+					label: "Total Mass M",
+					value: contMass,
+					min: 1,
+					max: 10,
+					step: .5,
+					unit: "kg",
+					accentColor: "#2563EB",
+					onChange: setContMass
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-cspan",
+					label: contShape === "rod" ? "Rod Length L" : "Disk Radius R",
+					value: contSpan,
+					min: .5,
+					max: 3.5,
+					step: .1,
+					unit: "m",
+					accentColor: "#2563EB",
+					onChange: setContSpan
+				}),
+				contShape === "rod" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-rod-u",
+					label: "Pivot Fraction u",
+					value: rodAxisFrac,
+					min: 0,
+					max: 1,
+					step: .05,
+					unit: "L",
+					accentColor: "#DC2626",
+					onChange: setRodAxisFrac
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-nbins",
+					label: "Riemann Slices N",
+					value: nBins,
+					min: 4,
+					max: 60,
+					step: 2,
+					unit: "",
+					accentColor: "#D97706",
+					onChange: setNBins
+				})
+			] })] }),
+			simConfig.id === "inertia-theorems-shapes" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+				role: "group",
+				"aria-label": "Theorems or shape race",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setTheoremSubMode("parallel-perp"),
+					className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${theoremSubMode === "parallel-perp" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+					children: "Parallel & Perp"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setTheoremSubMode("shape-library"),
+					className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${theoremSubMode === "shape-library" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+					children: "Shape Race"
+				})]
+			}), theoremSubMode === "parallel-perp" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Parallel axis base shape",
+					children: [
+						{
+							id: "disk-axis",
+							label: "Disk"
+						},
+						{
+							id: "rod-center",
+							label: "Rod"
+						},
+						{
+							id: "solid-sphere",
+							label: "Sphere"
+						},
+						{
+							id: "ring-axis",
+							label: "Ring"
+						}
+					].map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setParShape(s.id),
+						className: `py-1 rounded-md text-xs font-semibold ${parShape === s.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: s.label
+					}, s.id))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-pmass",
+					label: "Body Mass M",
+					value: parMass,
+					min: 1,
+					max: 10,
+					step: .5,
+					unit: "kg",
+					accentColor: "#2563EB",
+					onChange: setParMass
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-prad",
+					label: parShape === "rod-center" ? "Rod Length L" : "Radius R",
+					value: parRadius,
+					min: .4,
+					max: 2,
+					step: .1,
+					unit: "m",
+					accentColor: "#2563EB",
+					onChange: setParRadius
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-pd",
+					label: "Parallel Offset d",
+					value: parOffsetD,
+					min: 0,
+					max: 2,
+					step: .05,
+					unit: "m",
+					accentColor: "#DC2626",
+					onChange: setParOffsetD
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-lama",
+					label: "Lamina Width a",
+					value: laminaA,
+					min: .4,
+					max: 2.4,
+					step: .1,
+					unit: "m",
+					accentColor: "#059669",
+					onChange: setLaminaA
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-lamb",
+					label: "Lamina Height b",
+					value: laminaB,
+					min: .4,
+					max: 2.4,
+					step: .1,
+					unit: "m",
+					accentColor: "#059669",
+					onChange: setLaminaB
+				})
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-race-t",
+					label: "Race Time t",
+					value: tNow,
+					min: 0,
+					max: 3.5,
+					step: .05,
+					unit: "s",
+					accentColor: "#0F172A",
+					onChange: setTNow
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-race-ang",
+					label: "Ramp Angle θ",
+					value: raceInclineDeg,
+					min: 10,
+					max: 45,
+					step: 1,
+					unit: "°",
+					accentColor: "#2563EB",
+					onChange: setRaceInclineDeg
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						htmlFor: "moi-shape-select",
+						className: "block text-xs font-semibold text-slate-600",
+						children: "Inspect Shape Formula"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+						id: "moi-shape-select",
+						value: selectedShape,
+						onChange: (e) => setSelectedShape(e.target.value),
+						className: "w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-800",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "solid-sphere",
+								children: "Solid Sphere (2/5 MR²)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "disk-axis",
+								children: "Solid Disk / Cylinder (1/2 MR²)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "spherical-shell",
+								children: "Spherical Shell (2/3 MR²)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "ring-axis",
+								children: "Thin Ring / Hoop (MR²)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "annular-cylinder",
+								children: "Annular Cylinder ½M(R₁²+R₂²)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "solid-cylinder-perp-cm",
+								children: "Cylinder Transverse Axis"
+							})
+						]
+					})]
+				})
+			] })] }),
+			simConfig.id === "inertia-composite-bodies" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Composite assembly preset",
+					children: [
+						{
+							id: "plate-hole",
+							label: "Cutout"
+						},
+						{
+							id: "barbell",
+							label: "Barbell"
+						},
+						{
+							id: "t-beam",
+							label: "T-Beam"
+						}
+					].map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setCompPreset(opt.id),
+						className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${compPreset === opt.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: opt.label
+					}, opt.id))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-c-mass",
+					label: "Primary Body Mass",
+					value: compMainMass,
+					min: 2,
+					max: 16,
+					step: .5,
+					unit: "kg",
+					accentColor: "#2563EB",
+					onChange: setCompMainMass
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-c-size",
+					label: compPreset === "plate-hole" ? "Outer Disk Radius R" : "Primary Length",
+					value: compMainSize,
+					min: .8,
+					max: 2.2,
+					step: .1,
+					unit: "m",
+					accentColor: "#2563EB",
+					onChange: setCompMainSize
+				}),
+				compPreset === "plate-hole" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-hole-r",
+					label: "Hole Radius Ratio r/R",
+					value: holeRadiusRatio,
+					min: .15,
+					max: .55,
+					step: .05,
+					unit: "",
+					accentColor: "#DC2626",
+					onChange: setHoleRadiusRatio
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-hole-d",
+					label: "Hole Offset d/R",
+					value: holeOffsetRatio,
+					min: 0,
+					max: .55,
+					step: .05,
+					unit: "",
+					accentColor: "#DC2626",
+					onChange: setHoleOffsetRatio
+				})] }),
+				compPreset === "barbell" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-bar-m",
+					label: "Each End Sphere Mass",
+					value: barEndMass,
+					min: .5,
+					max: 6,
+					step: .5,
+					unit: "kg",
+					accentColor: "#059669",
+					onChange: setBarEndMass
+				})
+			] }),
+			simConfig.id === "inertia-products-tensor" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Dynamic balance state",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setBalancedPair(false),
+						className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${!balancedPair ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Skewed Pair (Wobble)"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setBalancedPair(true),
+						className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${balancedPair ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "4-Mass Balanced"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-w-mass",
+					label: "Counterweight Mass m",
+					value: weightMass,
+					min: .5,
+					max: 5,
+					step: .5,
+					unit: "kg",
+					accentColor: "#DC2626",
+					onChange: setWeightMass
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-w-x",
+					label: "x-Offset",
+					value: weightX,
+					min: .2,
+					max: 1.6,
+					step: .1,
+					unit: "m",
+					accentColor: "#2563EB",
+					onChange: setWeightX
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-w-y",
+					label: "y-Offset",
+					value: weightY,
+					min: -1.4,
+					max: 1.4,
+					step: .1,
+					unit: "m",
+					accentColor: "#2563EB",
+					onChange: setWeightY
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-w-z",
+					label: "Axial Height z",
+					value: weightZ,
+					min: -1.2,
+					max: 1.2,
+					step: .1,
+					unit: "m",
+					accentColor: "#D97706",
+					onChange: setWeightZ
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "moi-w-omega",
+					label: "Shaft Spin ω_z",
+					value: omegaZ,
+					min: 1,
+					max: 12,
+					step: .5,
+					unit: "rad/s",
+					accentColor: "#059669",
+					onChange: setOmegaZ
+				})
+			] })
+		]
+	});
+	const liveReadouts = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-2.5 text-sm",
+		children: [
+			simConfig.id === "inertia-discrete-continuous" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: discSubMode === "discrete-gyration" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-blue-700",
+					children: "Discrete Moment of Inertia"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `I = \\sum m_i r_i^2 = ${formatNum(discRes.inertia, 2)}\\text{ kg}\\cdot\\text{m}^2`,
+					displayMode: false
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-amber-50 border border-amber-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-amber-800",
+					children: "Radius of Gyration"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `k = \\sqrt{\\frac{I}{M}} = ${formatNum(discRes.radiusOfGyration, 2)}\\text{ m}`,
+					displayMode: false
+				})]
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-blue-700",
+						children: "Exact vs. Riemann Integral"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+						latex: `I_{\\text{exact}} = ${formatNum(contShape === "rod" ? rodRes.exactI : diskRes.exactI, 3)}\\text{ kg}\\cdot\\text{m}^2`,
+						displayMode: false
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `I_N = ${formatNum(contShape === "rod" ? rodRes.riemannI : diskRes.riemannI, 3)}\\text{ kg}\\cdot\\text{m}^2`,
+							displayMode: false
+						})
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-emerald-700",
+					children: "Radius of Gyration"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `k = ${formatNum(contShape === "rod" ? rodRes.radiusOfGyration : Math.sqrt(diskRes.exactI / contMass), 2)}\\text{ m}`,
+					displayMode: false
+				})]
+			})] }) }),
+			simConfig.id === "inertia-theorems-shapes" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: theoremSubMode === "parallel-perp" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-blue-700",
+						children: "Parallel-Axis Theorem"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+						latex: `I_{\\text{CM}} = ${formatNum(parBase.iCm, 2)}, \\; Md^2 = ${formatNum(steiner.shiftTerm, 2)}`,
+						displayMode: false
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `I = ${formatNum(steiner.iParallel, 2)}\\text{ kg}\\cdot\\text{m}^2 \\; (${formatNum(steiner.ratioToCm, 2)}\\times I_{\\text{CM}})`,
+							displayMode: false
+						})
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-emerald-700",
+					children: "Perpendicular-Axis Lamina"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `I_z = I_x + I_y = ${formatNum(perpPlate.iz, 3)}\\text{ kg}\\cdot\\text{m}^2`,
+					displayMode: false
+				})]
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-emerald-700",
+						children: "Selected Shape Metrics"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+						latex: `c = \\frac{I_{\\text{CM}}}{MR^2} = ${formatNum(raceStats.shapeFactor, 3)}`,
+						displayMode: false
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `I_{\\text{CM}} = ${formatNum(raceStats.iCm, 2)}\\text{ kg}\\cdot\\text{m}^2, \\; k = ${formatNum(raceStats.radiusOfGyrationCm, 2)}\\text{ m}`,
+							displayMode: false
+						})
+					})
+				]
+			}) }),
+			simConfig.id === "inertia-composite-bodies" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-blue-700",
+						children: "Composite Rotational Inertia"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+						latex: `I_O = ${formatNum(compRes.iOrigin, 3)}\\text{ kg}\\cdot\\text{m}^2`,
+						displayMode: false
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `I_{\\text{CM,sys}} = ${formatNum(compRes.iCmSys, 3)}\\text{ kg}\\cdot\\text{m}^2`,
+							displayMode: false
+						})
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-emerald-700",
+					children: "Net Mass & Shifted CM"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `M_{\\text{net}} = ${formatNum(compRes.totalMass, 2)}\\text{ kg}, \\; k_{\\text{CM}} = ${formatNum(compRes.radiusOfGyrationCm, 2)}\\text{ m}`,
+					displayMode: false
+				})]
+			})] }),
+			simConfig.id === "inertia-products-tensor" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-amber-50 border border-amber-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-amber-800",
+					children: "Off-Diagonal Products"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `I_{xy} = ${formatNum(tensorRes.ixy, 2)}, \\; I_{xz} = ${formatNum(tensorRes.ixz, 2)}`,
+					displayMode: false
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-blue-700",
+					children: "3D Tensor Output"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `\\angle(\\vec{L}, \\vec{\\omega}) = ${formatNum(tensorRes.misalignmentDeg, 1)}^\\circ, \\; K = ${formatNum(tensorRes.kineticEnergy, 1)}\\text{ J}`,
+					displayMode: false
+				})]
+			})] })
+		]
+	});
+	const animEnabled = simConfig.id === "inertia-discrete-continuous" && discSubMode === "discrete-gyration" || simConfig.id === "inertia-theorems-shapes" && theoremSubMode === "shape-library" || simConfig.id === "inertia-products-tensor";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims11,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: animEnabled,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsZoom: true,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: simConfig.id === "inertia-products-tensor",
+		leftControls: controls,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MomentOfInertiaCanvas, {
+			mode: simConfig.id,
+			tNow,
+			discSubMode,
+			contShape,
+			mass1,
+			r1,
+			mass2,
+			r2,
+			axisShiftX,
+			contMass,
+			contSpan,
+			rodAxisFrac,
+			nBins,
+			theoremSubMode,
+			parShape,
+			parMass,
+			parRadius,
+			parOffsetD,
+			laminaA,
+			laminaB,
+			selectedShape,
+			raceInclineDeg,
+			compPreset,
+			compMainMass,
+			compMainSize,
+			holeRadiusRatio,
+			holeOffsetRatio,
+			barEndMass,
+			weightMass,
+			weightX,
+			weightY,
+			weightZ,
+			balancedPair,
+			omegaZ,
+			showGrid: displayOptions.showGrid,
+			showAxisLabels: displayOptions.showAxisLabels,
+			showLabels: displayOptions.showVectorLabels,
+			showComponents: displayOptions.showComponents,
+			zoom: displayOptions.zoom,
+			ariaLabel: simConfig.title
+		}),
+		rightCalculations: liveReadouts,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/rigidBodyMath.ts
+function rollingShapeFactor(shape) {
+	switch (shape) {
+		case "solid-sphere": return .4;
+		case "disk": return .5;
+		case "spherical-shell": return 2 / 3;
+		case "ring": return 1;
+	}
+}
+function generalRigidBodyKineticEnergy(mass, vCm, iCm, omega) {
+	const kTrans = .5 * mass * vCm * vCm;
+	const kRot = .5 * iCm * omega * omega;
+	const kTotal = kTrans + kRot;
+	return {
+		kTrans,
+		kRot,
+		kTotal,
+		rotSharePct: kTotal > 1e-12 ? kRot / kTotal * 100 : 0
+	};
+}
+function rollingInclineDynamics(shape, mass, radius, inclineDeg, muStatic, g = 9.81) {
+	const theta = inclineDeg * Math.PI / 180;
+	const sinT = Math.sin(theta);
+	const cosT = Math.cos(theta);
+	const c = rollingShapeFactor(shape);
+	const aPureRoll = g * sinT / (1 + c);
+	const requiredFriction = c / (1 + c) * mass * g * sinT;
+	const maxStaticFriction = muStatic * mass * g * cosT;
+	const muCritical = c / (1 + c) * Math.tan(theta);
+	const isPureRolling = muStatic >= muCritical - 1e-9;
+	let aCmActual = aPureRoll;
+	let alphaActual = radius > 1e-9 ? aPureRoll / radius : 0;
+	if (!isPureRolling) {
+		aCmActual = Math.max(0, g * (sinT - muStatic * cosT));
+		const iCm = c * mass * radius * radius;
+		alphaActual = iCm > 1e-9 ? maxStaticFriction * radius / iCm : 0;
+	}
+	return {
+		shapeFactor: c,
+		aPureRoll,
+		requiredFriction,
+		maxStaticFriction,
+		muCritical,
+		isPureRolling,
+		aCmActual,
+		alphaActual,
+		kRotFraction: c / (1 + c)
+	};
+}
+function physicalPendulumPeriod(iPivot, mass, dPivotToCm, g = 9.81) {
+	const denom = mass * g * Math.abs(dPivotToCm);
+	if (iPivot <= 1e-12 || denom <= 1e-12) return {
+		omegaN: 0,
+		period: Infinity,
+		equivalentLength: Infinity
+	};
+	const omegaN = Math.sqrt(denom / iPivot);
+	return {
+		omegaN,
+		period: 2 * Math.PI / omegaN,
+		equivalentLength: iPivot / (mass * Math.abs(dPivotToCm))
+	};
+}
+function uniformRodPhysicalPendulum(mass, length, dPivotToCm, g = 9.81) {
+	const iCm = 1 / 12 * mass * length * length;
+	const kCm = length / Math.sqrt(12);
+	const d = Math.max(.01, Math.abs(dPivotToCm));
+	const iPivot = iCm + mass * d * d;
+	const base = physicalPendulumPeriod(iPivot, mass, d, g);
+	const conjugateD = kCm * kCm / d;
+	const minPeriodD = kCm;
+	const minPeriod = physicalPendulumPeriod(iCm + mass * minPeriodD * minPeriodD, mass, minPeriodD, g).period;
+	return {
+		iPivot,
+		kCm,
+		...base,
+		conjugateD,
+		minPeriodD,
+		minPeriod
+	};
+}
+function compoundPendulumRodPlusBob(rodMass, rodLength, bobMass, bobRadius, pivotFromTop, g = 9.81) {
+	const totalMass = rodMass + bobMass;
+	const dRod = .5 * rodLength - pivotFromTop;
+	const dBob = rodLength - pivotFromTop;
+	const dCmSystem = totalMass > 1e-9 ? (rodMass * dRod + bobMass * dBob) / totalMass : 0;
+	const iPivot = 1 / 12 * rodMass * rodLength * rodLength + rodMass * dRod * dRod + (.4 * bobMass * bobRadius * bobRadius + bobMass * dBob * dBob);
+	const res = physicalPendulumPeriod(iPivot, totalMass, Math.abs(dCmSystem), g);
+	return {
+		totalMass,
+		dCmSystem,
+		iPivot,
+		period: res.period,
+		equivalentLength: res.equivalentLength
+	};
+}
+function torsionalPendulumDynamics(iRotor, kappa) {
+	if (iRotor <= 1e-12 || kappa <= 0) return {
+		omegaN: 0,
+		frequencyHz: 0,
+		period: Infinity
+	};
+	const omegaN = Math.sqrt(kappa / iRotor);
+	return {
+		omegaN,
+		frequencyHz: omegaN / (2 * Math.PI),
+		period: 2 * Math.PI / omegaN
+	};
+}
+function gyroscopePrecession(mass, pivotOffsetD, spinInertiaIs, spinOmegaS, tiltDeg = 60, g = 9.81) {
+	const theta = tiltDeg * Math.PI / 180;
+	const torqueMag = mass * g * pivotOffsetD * Math.sin(theta);
+	const spinAngularMomentum = spinInertiaIs * Math.abs(spinOmegaS);
+	const omegaPrecession = spinAngularMomentum > 1e-9 ? mass * g * pivotOffsetD / spinAngularMomentum : 0;
+	const precessionPeriod = omegaPrecession > 1e-9 ? 2 * Math.PI / omegaPrecession : Infinity;
+	const iTransverse = .75 * spinInertiaIs + mass * pivotOffsetD * pivotOffsetD;
+	const minStableSpinOmega = spinInertiaIs > 1e-9 ? Math.sqrt(4 * mass * g * pivotOffsetD * iTransverse) / spinInertiaIs : Infinity;
+	return {
+		torqueMag,
+		spinAngularMomentum,
+		omegaPrecession,
+		precessionPeriod,
+		minStableSpinOmega,
+		isSleepingStable: Math.abs(spinOmegaS) >= minStableSpinOmega
+	};
+}
+function symmetricTopNutationCurve(mass, pivotD, iSpin, iTransverse, spinOmega, theta0Deg, nutationAmpDeg, t, g = 9.81) {
+	const omegaP = iSpin * spinOmega > 1e-6 ? mass * g * pivotD / (iSpin * spinOmega) : 0;
+	const omegaNut = iTransverse > 1e-6 ? iSpin * Math.abs(spinOmega) / iTransverse : 0;
+	return {
+		thetaDeg: theta0Deg + nutationAmpDeg * (1 - Math.cos(omegaNut * t)),
+		phiRad: omegaP * t - omegaP / Math.max(.5, omegaNut) * Math.sin(omegaNut * t),
+		omegaPrecessionAvg: omegaP,
+		omegaNutation: omegaNut
+	};
+}
+function eulerEquationsDerivatives(omega, inertiaPrincipal, torqueBody = {
+	x: 0,
+	y: 0,
+	z: 0
+}) {
+	const { x: I1, y: I2, z: I3 } = inertiaPrincipal;
+	const { x: w1, y: w2, z: w3 } = omega;
+	return {
+		x: (torqueBody.x + (I2 - I3) * w2 * w3) / Math.max(1e-6, I1),
+		y: (torqueBody.y + (I3 - I1) * w3 * w1) / Math.max(1e-6, I2),
+		z: (torqueBody.z + (I1 - I2) * w1 * w2) / Math.max(1e-6, I3)
+	};
+}
+function stepEulerRK4(omega, inertiaPrincipal, dt, torqueBody = {
+	x: 0,
+	y: 0,
+	z: 0
+}) {
+	const k1 = eulerEquationsDerivatives(omega, inertiaPrincipal, torqueBody);
+	const k2 = eulerEquationsDerivatives({
+		x: omega.x + .5 * dt * k1.x,
+		y: omega.y + .5 * dt * k1.y,
+		z: omega.z + .5 * dt * k1.z
+	}, inertiaPrincipal, torqueBody);
+	const k3 = eulerEquationsDerivatives({
+		x: omega.x + .5 * dt * k2.x,
+		y: omega.y + .5 * dt * k2.y,
+		z: omega.z + .5 * dt * k2.z
+	}, inertiaPrincipal, torqueBody);
+	const k4 = eulerEquationsDerivatives({
+		x: omega.x + dt * k3.x,
+		y: omega.y + dt * k3.y,
+		z: omega.z + dt * k3.z
+	}, inertiaPrincipal, torqueBody);
+	return {
+		x: omega.x + dt / 6 * (k1.x + 2 * k2.x + 2 * k3.x + k4.x),
+		y: omega.y + dt / 6 * (k1.y + 2 * k2.y + 2 * k3.y + k4.y),
+		z: omega.z + dt / 6 * (k1.z + 2 * k2.z + 2 * k3.z + k4.z)
+	};
+}
+function simulateTorqueFreeEuler(omega0, inertiaPrincipal, duration, dt = .01) {
+	const nSteps = Math.max(1, Math.round(duration / dt));
+	const stepDt = duration / nSteps;
+	let w = { ...omega0 };
+	const samples = [];
+	const calcInvariants = (vec) => {
+		const kineticEnergy = .5 * (inertiaPrincipal.x * vec.x * vec.x + inertiaPrincipal.y * vec.y * vec.y + inertiaPrincipal.z * vec.z * vec.z);
+		const l1 = inertiaPrincipal.x * vec.x;
+		const l2 = inertiaPrincipal.y * vec.y;
+		const l3 = inertiaPrincipal.z * vec.z;
+		return {
+			kineticEnergy,
+			lSquared: l1 * l1 + l2 * l2 + l3 * l3
+		};
+	};
+	const initInv = calcInvariants(w);
+	samples.push({
+		t: 0,
+		omega: { ...w },
+		...initInv
+	});
+	for (let i = 1; i <= nSteps; i++) {
+		w = stepEulerRK4(w, inertiaPrincipal, stepDt);
+		const inv = calcInvariants(w);
+		samples.push({
+			t: i * stepDt,
+			omega: { ...w },
+			...inv
+		});
+	}
+	const last = samples[samples.length - 1];
+	return {
+		samples,
+		finalOmega: last.omega,
+		kineticEnergy: last.kineticEnergy,
+		lSquared: last.lSquared
+	};
+}
+function intermediateAxisGrowthRate(inertiaPrincipal, omega0) {
+	const { x: I1, y: I2, z: I3 } = inertiaPrincipal;
+	const prod = (I2 - I1) * (I3 - I2) / Math.max(1e-9, I1 * I3);
+	if (prod <= 0) return {
+		isIntermediateUnstable: false,
+		growthRateSigma: 0,
+		doublingTime: Infinity
+	};
+	const growthRateSigma = Math.abs(omega0) * Math.sqrt(prod);
+	return {
+		isIntermediateUnstable: true,
+		growthRateSigma,
+		doublingTime: growthRateSigma > 1e-9 ? Math.LN2 / growthRateSigma : Infinity
+	};
+}
+// src/simulations/rigidBody/RigidBodyCanvas.tsx
+function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = false) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const headLen = Math.min(10, Math.max(6, len * .24));
+	const angle = Math.atan2(dy, dx);
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.lineCap = "round";
+	if (dashed) ctx.setLineDash([5, 4]);
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2 - headLen * .65 * Math.cos(angle), y2 - headLen * .65 * Math.sin(angle));
+	ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+	ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function drawTag(ctx, text, x, y, color, bg = "rgba(255,255,255,0.92)", font = "600 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif", align = "left") {
+	ctx.save();
+	ctx.font = font;
+	const pw = ctx.measureText(text).width + 10;
+	const ph = 18;
+	let bx = x;
+	if (align === "center") bx = x - pw / 2;
+	else if (align === "right") bx = x - pw;
+	const by = y - 13;
+	ctx.fillStyle = bg;
+	ctx.strokeStyle = "rgba(148,163,184,0.45)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.roundRect(bx, by, pw, ph, 4);
+	ctx.fill();
+	ctx.stroke();
+	ctx.fillStyle = color;
+	ctx.textAlign = "left";
+	ctx.fillText(text, bx + 5, y);
+	ctx.restore();
+}
+function projectIso(v, cx, cy, scale, yaw, pitch) {
+	const cyaw = Math.cos(yaw);
+	const syaw = Math.sin(yaw);
+	const cpitch = Math.cos(pitch);
+	const spitch = Math.sin(pitch);
+	const x1 = v.x * cyaw - v.y * syaw;
+	const y1 = v.x * syaw + v.y * cyaw;
+	const z1 = v.z;
+	const y2 = y1 * cpitch - z1 * spitch;
+	const z2 = y1 * spitch + z1 * cpitch;
+	return {
+		x: cx + x1 * scale,
+		y: cy - z2 * scale,
+		depth: y2
+	};
+}
+function rotateMatVec(m, v) {
+	return {
+		x: m[0][0] * v.x + m[0][1] * v.y + m[0][2] * v.z,
+		y: m[1][0] * v.x + m[1][1] * v.y + m[1][2] * v.z,
+		z: m[2][0] * v.x + m[2][1] * v.y + m[2][2] * v.z
+	};
+}
+function stepOrientationMatrix(R, wBody, dt) {
+	const wWorld = rotateMatVec(R, wBody);
+	const mag = Math.hypot(wWorld.x, wWorld.y, wWorld.z);
+	const angle = mag * dt;
+	if (angle < 1e-8) return R;
+	const ux = wWorld.x / mag;
+	const uy = wWorld.y / mag;
+	const uz = wWorld.z / mag;
+	const c = Math.cos(angle);
+	const s = Math.sin(angle);
+	const t = 1 - c;
+	const rot = [
+		[
+			t * ux * ux + c,
+			t * ux * uy - s * uz,
+			t * ux * uz + s * uy
+		],
+		[
+			t * ux * uy + s * uz,
+			t * uy * uy + c,
+			t * uy * uz - s * ux
+		],
+		[
+			t * ux * uz - s * uy,
+			t * uy * uz + s * ux,
+			t * uz * uz + c
+		]
+	];
+	const next = [
+		[
+			0,
+			0,
+			0
+		],
+		[
+			0,
+			0,
+			0
+		],
+		[
+			0,
+			0,
+			0
+		]
+	];
+	for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) next[i][j] = rot[i][0] * R[0][j] + rot[i][1] * R[1][j] + rot[i][2] * R[2][j];
+	return next;
+}
+function RigidBodyCanvas(props) {
+	const { mode, tNow, rollSubMode, rollShape, rollMass, rollRadius, inclineDeg, muStatic, vCm, pendSubMode, pendKind, pendLength, pendOffsetD, bobMassRatio, torsionKappa, torsionInertia, torsionAmpDeg, hasTestRing, gyroMass, gyroPivotD, gyroSpinOmega, gyroTiltDeg, nutationAmpDeg, eulerPreset, inertia1, inertia2, inertia3, spinRate, perturbation, showGrid, showAxisLabels, showLabels, showComponents, zoom, ariaLabel } = props;
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		w: 620,
+		h: 430
+	});
+	const [yaw, setYaw] = (0, import_react.useState)(.55);
+	const [pitch, setPitch] = (0, import_react.useState)(.38);
+	const dragRef = (0, import_react.useRef)({
+		active: false,
+		x: 0,
+		y: 0
+	});
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(320, Math.round(entry.contentRect.width));
+				const h = Math.max(320, Math.round(entry.contentRect.height));
+				setSize({
+					w,
+					h
+				});
+			}
+		});
+		if (canvas.parentElement) ro.observe(canvas.parentElement);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = window.devicePixelRatio || 1;
+		canvas.width = size.w * dpr;
+		canvas.height = size.h * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const W = size.w;
+		const H = size.h;
+		ctx.clearRect(0, 0, W, H);
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, W, H);
+		if (showGrid) {
+			ctx.save();
+			ctx.strokeStyle = "#F1F5F9";
+			ctx.lineWidth = 1;
+			for (let x = 24; x < W; x += 24) {
+				ctx.beginPath();
+				ctx.moveTo(x, 0);
+				ctx.lineTo(x, H);
+				ctx.stroke();
+			}
+			for (let y = 24; y < H; y += 24) {
+				ctx.beginPath();
+				ctx.moveTo(0, y);
+				ctx.lineTo(W, y);
+				ctx.stroke();
+			}
+			ctx.restore();
+		}
+		if (mode === "rb-translation-rolling") {
+			if (rollSubMode === "rolling-incline") {
+				const dyn = rollingInclineDynamics(rollShape, rollMass, rollRadius, inclineDeg, muStatic);
+				const thetaRad = inclineDeg * Math.PI / 180;
+				const rampW = W * .62;
+				const xLeft = 34;
+				const yBot = H - 54;
+				const rampH = Math.min(H - 135, rampW * Math.tan(thetaRad));
+				const effAngle = Math.atan2(rampH, rampW);
+				ctx.save();
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.moveTo(xLeft, yBot);
+				ctx.lineTo(xLeft + rampW, yBot);
+				ctx.lineTo(xLeft, yBot - rampH);
+				ctx.closePath();
+				ctx.fill();
+				ctx.stroke();
+				ctx.restore();
+				const sMeters = Math.min(3, .5 * dyn.aCmActual * tNow * tNow);
+				const sFrac = Math.min(.86, .14 + sMeters / 3 * .72);
+				const cxSurface = xLeft + sFrac * rampW;
+				const cySurface = yBot - rampH + sFrac * rampH;
+				const wheelR = Math.max(20, Math.min(34, 26 * zoom));
+				const nx = Math.sin(effAngle);
+				const ny = -Math.cos(effAngle);
+				const wx = cxSurface + nx * wheelR;
+				const wy = cySurface + ny * wheelR;
+				const spinTheta = .5 * dyn.alphaActual * tNow * tNow;
+				ctx.save();
+				ctx.translate(wx, wy);
+				ctx.rotate(spinTheta);
+				if (rollShape === "ring") {
+					ctx.strokeStyle = "#2563EB";
+					ctx.lineWidth = 6;
+					ctx.beginPath();
+					ctx.arc(0, 0, wheelR - 3, 0, Math.PI * 2);
+					ctx.stroke();
+				} else if (rollShape === "spherical-shell") {
+					ctx.fillStyle = "#FEF3C7";
+					ctx.strokeStyle = "#D97706";
+					ctx.lineWidth = 4;
+					ctx.beginPath();
+					ctx.arc(0, 0, wheelR, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.stroke();
+				} else {
+					ctx.fillStyle = rollShape === "solid-sphere" ? "#DBEAFE" : "#DCFCE7";
+					ctx.strokeStyle = rollShape === "solid-sphere" ? "#2563EB" : "#059669";
+					ctx.lineWidth = 2.4;
+					ctx.beginPath();
+					ctx.arc(0, 0, wheelR, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.stroke();
+				}
+				ctx.strokeStyle = "#0F172A";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.moveTo(-wheelR * .7, 0);
+				ctx.lineTo(wheelR * .7, 0);
+				ctx.moveTo(0, -wheelR * .7);
+				ctx.lineTo(0, wheelR * .7);
+				ctx.stroke();
+				ctx.restore();
+				const tx = Math.cos(effAngle);
+				const ty = Math.sin(effAngle);
+				drawArrow(ctx, wx, wy, wx, wy + 52, "#0F172A", 2.2);
+				drawArrow(ctx, cxSurface, cySurface, cxSurface - tx * 34, cySurface - ty * 34, "#DC2626", 2.4);
+				drawArrow(ctx, cxSurface, cySurface, cxSurface + nx * 40, cySurface + ny * 40, "#059669", 2);
+				if (showLabels) {
+					drawTag(ctx, "Mg", wx + 6, wy + 44, "#0F172A");
+					drawTag(ctx, dyn.isPureRolling ? "f_s" : "f_k (slip!)", cxSurface - tx * 36, cySurface - ty * 36 - 8, "#DC2626", "rgba(255,255,255,0.92)", "600 10px sans-serif", "right");
+				}
+				const cardW = Math.min(220, Math.round(W * .36));
+				const cardX = W - cardW - 14;
+				const cardY = 16;
+				const cardH = 192;
+				ctx.save();
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.roundRect(cardX, cardY, cardW, cardH, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+				ctx.fillText("Incline Rolling Metrics", cardX + 12, 38);
+				ctx.font = "600 10.5px \"JetBrains Mono\", monospace";
+				ctx.fillStyle = dyn.isPureRolling ? "#047857" : "#B91C1C";
+				ctx.fillText(dyn.isPureRolling ? "STATUS: PURE ROLLING" : "STATUS: SLIPPING!", cardX + 12, 58);
+				ctx.fillStyle = "#334155";
+				ctx.fillText(`c = I_CM/(MR²) = ${formatNum(dyn.shapeFactor, 3)}`, cardX + 12, 80);
+				ctx.fillText(`a_CM = ${formatNum(dyn.aCmActual, 2)} m/s²`, cardX + 12, 100);
+				ctx.fillText(`μ_crit = ${formatNum(dyn.muCritical, 3)}`, cardX + 12, 120);
+				ctx.fillText(`μ_s = ${formatNum(muStatic, 2)}`, cardX + 12, 140);
+				const barW = cardW - 24;
+				const rotFrac = dyn.kRotFraction;
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 10px sans-serif";
+				ctx.fillText("Pure-Roll Energy Split:", cardX + 12, 162);
+				ctx.fillStyle = "#2563EB";
+				ctx.fillRect(cardX + 12, 170, barW * (1 - rotFrac), 14);
+				ctx.fillStyle = "#059669";
+				ctx.fillRect(cardX + 12 + barW * (1 - rotFrac), 170, barW * rotFrac, 14);
+				ctx.fillStyle = "#1E40AF";
+				ctx.fillText(`Trans ${formatNum((1 - rotFrac) * 100, 0)}%`, cardX + 12, 198);
+				ctx.fillStyle = "#047857";
+				ctx.textAlign = "right";
+				ctx.fillText(`Rot ${formatNum(rotFrac * 100, 0)}%`, cardX + cardW - 12, 198);
+				ctx.restore();
+			} else {
+				const wheelR = Math.min(76, Math.round(Math.min(W, H) * .21)) * zoom;
+				const groundY = H - 78;
+				const omega = vCm / Math.max(.1, rollRadius);
+				const iCm = (rollShape === "solid-sphere" ? .4 : rollShape === "disk" ? .5 : rollShape === "spherical-shell" ? 2 / 3 : 1) * rollMass * rollRadius * rollRadius;
+				const ke = generalRigidBodyKineticEnergy(rollMass, vCm, iCm, omega);
+				const cx = W * .22 + vCm * 24 * tNow % (W * .46);
+				const cy = groundY - wheelR;
+				const angle = omega * tNow;
+				ctx.save();
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				ctx.moveTo(24, groundY);
+				ctx.lineTo(W - 24, groundY);
+				ctx.stroke();
+				ctx.translate(cx, cy);
+				ctx.rotate(angle);
+				ctx.fillStyle = "#EFF6FF";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.arc(0, 0, wheelR, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				for (let k = 0; k < 6; k++) {
+					const a = k * Math.PI / 3;
+					ctx.strokeStyle = k === 0 ? "#DC2626" : "#94A3B8";
+					ctx.lineWidth = k === 0 ? 2.4 : 1.4;
+					ctx.beginPath();
+					ctx.moveTo(0, 0);
+					ctx.lineTo(Math.cos(a) * wheelR, Math.sin(a) * wheelR);
+					ctx.stroke();
+				}
+				ctx.restore();
+				const arrowLen = Math.min(96, 22 + vCm * 7.5);
+				drawArrow(ctx, cx, cy, cx + arrowLen, cy, "#2563EB", 2.6);
+				drawArrow(ctx, cx, cy - wheelR, cx + 2 * arrowLen, cy - wheelR, "#059669", 2.8);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(cx, groundY, 5.5, 0, Math.PI * 2);
+				ctx.fill();
+				if (showLabels) {
+					drawTag(ctx, `v_top = ${formatNum(2 * vCm, 1)} m/s`, cx, cy - wheelR - 14, "#047857", "rgba(255,255,255,0.92)", "600 10.5px sans-serif", "center");
+					drawTag(ctx, `v_CM = ${formatNum(vCm, 1)} m/s`, cx + arrowLen + 8, cy + 4, "#1D4ED8");
+					drawTag(ctx, "IC (v_contact = 0)", cx, groundY + 22, "#DC2626", "rgba(255,255,255,0.92)", "600 10.5px sans-serif", "center");
+				}
+				const boxW = Math.min(W - 36, 440);
+				ctx.save();
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(18, 16, boxW, 56, 8);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+				ctx.fillText("König's Theorem: K = ½Mv_CM² + ½I_CMω² = ½I_ICω²", 28, 36);
+				ctx.font = "600 10.5px \"JetBrains Mono\", monospace";
+				ctx.fillStyle = "#2563EB";
+				ctx.fillText(`K_trans = ${formatNum(ke.kTrans, 1)} J`, 28, 56);
+				ctx.fillStyle = "#059669";
+				ctx.fillText(`K_rot = ${formatNum(ke.kRot, 1)} J (${formatNum(ke.rotSharePct, 0)}%)`, 190, 56);
+				ctx.restore();
+			}
+			return;
+		}
+		if (mode === "rb-pendulums") {
+			if (pendSubMode === "physical-compound") {
+				const rodMass = 2;
+				const bobMass = pendKind === "rod-bob" ? rodMass * bobMassRatio : 0;
+				const bobR = .1;
+				const resRod = uniformRodPhysicalPendulum(rodMass, pendLength, pendOffsetD);
+				const pivotFromTop = Math.max(0, .5 * pendLength - pendOffsetD);
+				const resComp = compoundPendulumRodPlusBob(rodMass, pendLength, bobMass, bobR, pivotFromTop);
+				const period = pendKind === "uniform-rod" ? resRod.period : resComp.period;
+				const eqLen = pendKind === "uniform-rod" ? resRod.equivalentLength : resComp.equivalentLength;
+				const omegaN = Number.isFinite(period) ? 2 * Math.PI / period : 0;
+				const theta = .28 * Math.cos(omegaN * tNow);
+				const pivX = Math.round(W * .26);
+				const pivY = 66;
+				const pxPerM = Math.min(130, (H - 135) / Math.max(1.2, pendLength)) * zoom;
+				ctx.save();
+				ctx.strokeStyle = "#334155";
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.moveTo(pivX - 44, pivY);
+				ctx.lineTo(pivX + 44, pivY);
+				ctx.stroke();
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.setLineDash([4, 4]);
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(pivX, pivY);
+				ctx.lineTo(pivX, pivY + pendLength * pxPerM + 20);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.translate(pivX, pivY);
+				ctx.rotate(-theta);
+				const topOffsetPx = -pivotFromTop * pxPerM;
+				const rodLenPx = pendLength * pxPerM;
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.roundRect(-7, topOffsetPx, 14, rodLenPx, 4);
+				ctx.fill();
+				ctx.stroke();
+				if (pendKind === "rod-bob") {
+					ctx.fillStyle = "#FEF3C7";
+					ctx.strokeStyle = "#D97706";
+					ctx.lineWidth = 2.2;
+					ctx.beginPath();
+					ctx.arc(0, topOffsetPx + rodLenPx, 16, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.stroke();
+				}
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				const dCmPx = (pendKind === "uniform-rod" ? pendOffsetD : resComp.dCmSystem) * pxPerM;
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(0, dCmPx, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				if (Number.isFinite(eqLen) && eqLen * pxPerM < rodLenPx + 40) {
+					ctx.fillStyle = "#DC2626";
+					ctx.beginPath();
+					ctx.arc(0, eqLen * pxPerM, 4.5, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				ctx.restore();
+				if (showLabels) drawTag(ctx, `T = ${Number.isFinite(period) ? formatNum(period, 3) : "∞"} s`, pivX, H - 24, "#1E40AF", "rgba(255,255,255,0.92)", "600 10.5px sans-serif", "center");
+				const gx = Math.round(W * .49);
+				const gy = 38;
+				const gw = W - gx - 20;
+				const gh = H - 92;
+				ctx.save();
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(gx, gy, gw, gh, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+				ctx.fillText("Period T(d) vs. Pivot Offset d", gx + 12, 58);
+				const px0 = gx + 36;
+				const px1 = gx + gw - 16;
+				const py0 = 74;
+				const py1 = gy + gh - 30;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(px0, py0);
+				ctx.lineTo(px0, py1);
+				ctx.lineTo(px1, py1);
+				ctx.stroke();
+				const dMax = Math.max(1.2, pendLength * .8);
+				const tMax = 4.2;
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				let started = false;
+				for (let i = 1; i <= 70; i++) {
+					const dVal = i / 70 * dMax;
+					const pFromTop = .5 * pendLength - dVal;
+					const pT = pendKind === "uniform-rod" ? uniformRodPhysicalPendulum(rodMass, pendLength, dVal).period : compoundPendulumRodPlusBob(rodMass, pendLength, bobMass, bobR, pFromTop).period;
+					if (!Number.isFinite(pT) || pT > tMax) {
+						started = false;
+						continue;
+					}
+					const cxp = px0 + dVal / dMax * (px1 - px0);
+					const cyp = py1 - pT / tMax * (py1 - py0);
+					if (!started) {
+						ctx.moveTo(cxp, cyp);
+						started = true;
+					} else ctx.lineTo(cxp, cyp);
+				}
+				ctx.stroke();
+				const curD = pendKind === "uniform-rod" ? pendOffsetD : Math.abs(resComp.dCmSystem);
+				if (Number.isFinite(period) && period <= tMax) {
+					const mx = px0 + Math.min(1, curD / dMax) * (px1 - px0);
+					const my = py1 - period / tMax * (py1 - py0);
+					ctx.strokeStyle = "#D97706";
+					ctx.setLineDash([4, 3]);
+					ctx.beginPath();
+					ctx.moveTo(px0, my);
+					ctx.lineTo(px1, my);
+					ctx.stroke();
+					ctx.setLineDash([]);
+					ctx.fillStyle = "#DC2626";
+					ctx.beginPath();
+					ctx.arc(mx, my, 5, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 9.5px sans-serif";
+				ctx.fillText("d (m)", px1 - 28, py1 + 16);
+				ctx.fillText(`Min T at k_CM = ${formatNum(resRod.kCm, 2)} m`, gx + 12, gy + gh - 8);
+				ctx.restore();
+			} else {
+				const dyn = torsionalPendulumDynamics(torsionInertia + (hasTestRing ? .16 : 0), torsionKappa);
+				const thetaNow = torsionAmpDeg * Math.PI / 180 * Math.cos(dyn.omegaN * tNow);
+				const cx = Math.round(W * .28);
+				const cy = Math.round(H * .56);
+				ctx.save();
+				ctx.strokeStyle = "#334155";
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.moveTo(cx - 46, 36);
+				ctx.lineTo(cx + 46, 36);
+				ctx.stroke();
+				ctx.strokeStyle = "#D97706";
+				ctx.lineWidth = 3.2;
+				ctx.beginPath();
+				ctx.moveTo(cx, 36);
+				ctx.lineTo(cx, cy - 10);
+				ctx.stroke();
+				const rx = 74 * zoom;
+				const ry = 28 * zoom;
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				if (hasTestRing) {
+					ctx.strokeStyle = "#059669";
+					ctx.lineWidth = 6;
+					ctx.beginPath();
+					ctx.ellipse(cx, cy - 4, rx * .86, ry * .86, 0, 0, Math.PI * 2);
+					ctx.stroke();
+				}
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([4, 3]);
+				ctx.lineWidth = 1.5;
+				ctx.beginPath();
+				ctx.moveTo(cx, cy);
+				ctx.lineTo(cx + rx, cy);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 2.8;
+				ctx.beginPath();
+				ctx.moveTo(cx, cy);
+				ctx.lineTo(cx + rx * Math.cos(thetaNow), cy + ry * Math.sin(thetaNow));
+				ctx.stroke();
+				if (showLabels) {
+					drawTag(ctx, `θ = ${formatNum(thetaNow * 180 / Math.PI, 1)}°`, cx, cy + ry + 30, "#DC2626", "rgba(255,255,255,0.92)", "600 10.5px sans-serif", "center");
+					drawTag(ctx, hasTestRing ? "Disk + Test Ring" : "Empty Disk", cx, cy - ry - 18, "#1E40AF", "rgba(255,255,255,0.92)", "600 10.5px sans-serif", "center");
+				}
+				ctx.restore();
+				const gx = Math.round(W * .52);
+				const gy = 38;
+				const gw = W - gx - 20;
+				const gh = H - 86;
+				ctx.save();
+				ctx.fillStyle = "#F8FAFC";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(gx, gy, gw, gh, 10);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+				ctx.fillText("Isochronous Twist θ(t)", gx + 12, 60);
+				const midY = gy + Math.round(gh * .48);
+				const px0 = gx + 16;
+				const px1 = gx + gw - 16;
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.moveTo(px0, midY);
+				ctx.lineTo(px1, midY);
+				ctx.stroke();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.3;
+				ctx.beginPath();
+				const tWin = 6;
+				for (let i = 0; i <= 80; i++) {
+					const ti = i / 80 * tWin;
+					const th = Math.cos(dyn.omegaN * ti);
+					const xp = px0 + i / 80 * (px1 - px0);
+					const yp = midY - th * 52;
+					if (i === 0) ctx.moveTo(xp, yp);
+					else ctx.lineTo(xp, yp);
+				}
+				ctx.stroke();
+				const dotX = px0 + tNow % tWin / tWin * (px1 - px0);
+				const dotY = midY - Math.cos(dyn.omegaN * tNow) * 52;
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.font = "600 10.5px \"JetBrains Mono\", monospace";
+				ctx.fillStyle = "#1E40AF";
+				ctx.fillText(`T = ${formatNum(dyn.period, 3)} s`, gx + 12, gy + gh - 32);
+				ctx.fillStyle = "#047857";
+				ctx.fillText(`ω_n = ${formatNum(dyn.omegaN, 2)} rad/s`, gx + 12, gy + gh - 12);
+				ctx.restore();
+			}
+			return;
+		}
+		if (mode === "rb-gyroscope-top") {
+			const iSpin = .008;
+			const iTrans = .75 * iSpin + gyroMass * gyroPivotD * gyroPivotD;
+			const gyro = gyroscopePrecession(gyroMass, gyroPivotD, iSpin, gyroSpinOmega, gyroTiltDeg);
+			const nutState = symmetricTopNutationCurve(gyroMass, gyroPivotD, iSpin, iTrans, gyroSpinOmega, gyroTiltDeg, nutationAmpDeg, tNow);
+			const cx = Math.round(W * .42);
+			const cy = Math.round(H * .62);
+			const scale = Math.min(W, H) * .34 * zoom;
+			const pO = projectIso({
+				x: 0,
+				y: 0,
+				z: 0
+			}, cx, cy, scale, yaw, pitch);
+			const pBase = projectIso({
+				x: 0,
+				y: 0,
+				z: -.55
+			}, cx, cy, scale, yaw, pitch);
+			ctx.save();
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 4;
+			ctx.beginPath();
+			ctx.moveTo(pBase.x, pBase.y);
+			ctx.lineTo(pO.x, pO.y);
+			ctx.stroke();
+			ctx.strokeStyle = nutationAmpDeg > .5 ? "#D97706" : "#0284C7";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			for (let i = 0; i <= 140; i++) {
+				const ti = i / 140 * Math.max(2.5, Math.min(8, gyro.precessionPeriod));
+				const st = symmetricTopNutationCurve(gyroMass, gyroPivotD, iSpin, iTrans, gyroSpinOmega, gyroTiltDeg, nutationAmpDeg, ti);
+				const thR = st.thetaDeg * Math.PI / 180;
+				const pt = projectIso({
+					x: Math.sin(thR) * Math.cos(st.phiRad),
+					y: Math.sin(thR) * Math.sin(st.phiRad),
+					z: Math.cos(thR)
+				}, cx, cy, scale, yaw, pitch);
+				if (i === 0) ctx.moveTo(pt.x, pt.y);
+				else ctx.lineTo(pt.x, pt.y);
+			}
+			ctx.stroke();
+			const thNow = nutState.thetaDeg * Math.PI / 180;
+			const phiNow = nutState.phiRad;
+			const axisDir = {
+				x: Math.sin(thNow) * Math.cos(phiNow),
+				y: Math.sin(thNow) * Math.sin(phiNow),
+				z: Math.cos(thNow)
+			};
+			const tipPos = projectIso(axisDir, cx, cy, scale, yaw, pitch);
+			const cmVec = {
+				x: axisDir.x * .65,
+				y: axisDir.y * .65,
+				z: axisDir.z * .65
+			};
+			const cmPos = projectIso(cmVec, cx, cy, scale, yaw, pitch);
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 4.5;
+			ctx.beginPath();
+			ctx.moveTo(pO.x, pO.y);
+			ctx.lineTo(tipPos.x, tipPos.y);
+			ctx.stroke();
+			const upRef = Math.abs(axisDir.z) < .9 ? {
+				x: 0,
+				y: 0,
+				z: 1
+			} : {
+				x: 1,
+				y: 0,
+				z: 0
+			};
+			const u1Raw = {
+				x: axisDir.y * upRef.z - axisDir.z * upRef.y,
+				y: axisDir.z * upRef.x - axisDir.x * upRef.z,
+				z: axisDir.x * upRef.y - axisDir.y * upRef.x
+			};
+			const u1Mag = Math.hypot(u1Raw.x, u1Raw.y, u1Raw.z) || 1;
+			const u1 = {
+				x: u1Raw.x / u1Mag,
+				y: u1Raw.y / u1Mag,
+				z: u1Raw.z / u1Mag
+			};
+			const u2 = {
+				x: axisDir.y * u1.z - axisDir.z * u1.y,
+				y: axisDir.z * u1.x - axisDir.x * u1.z,
+				z: axisDir.x * u1.y - axisDir.y * u1.x
+			};
+			const rimR = .34;
+			ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.6;
+			ctx.beginPath();
+			for (let i = 0; i <= 32; i++) {
+				const a = i / 32 * Math.PI * 2;
+				const pp = projectIso({
+					x: cmVec.x + rimR * (Math.cos(a) * u1.x + Math.sin(a) * u2.x),
+					y: cmVec.y + rimR * (Math.cos(a) * u1.y + Math.sin(a) * u2.y),
+					z: cmVec.z + rimR * (Math.cos(a) * u1.z + Math.sin(a) * u2.z)
+				}, cx, cy, scale, yaw, pitch);
+				if (i === 0) ctx.moveTo(pp.x, pp.y);
+				else ctx.lineTo(pp.x, pp.y);
+			}
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			const lTip = projectIso({
+				x: axisDir.x * 1.28,
+				y: axisDir.y * 1.28,
+				z: axisDir.z * 1.28
+			}, cx, cy, scale, yaw, pitch);
+			drawArrow(ctx, pO.x, pO.y, lTip.x, lTip.y, "#059669", 2.6);
+			drawArrow(ctx, cmPos.x, cmPos.y, cmPos.x, cmPos.y + 42, "#0F172A", 2);
+			if (showComponents) {
+				const tauVec = {
+					x: -axisDir.y * .42,
+					y: axisDir.x * .42,
+					z: 0
+				};
+				const tauTip = projectIso({
+					x: cmVec.x + tauVec.x,
+					y: cmVec.y + tauVec.y,
+					z: cmVec.z
+				}, cx, cy, scale, yaw, pitch);
+				drawArrow(ctx, cmPos.x, cmPos.y, tauTip.x, tauTip.y, "#DC2626", 2.4);
+				if (showLabels) drawTag(ctx, "τ = r×Mg", tauTip.x + 4, tauTip.y, "#DC2626");
+			}
+			if (showLabels) {
+				drawTag(ctx, "L_s", lTip.x + 6, lTip.y, "#059669");
+				drawTag(ctx, "Mg", cmPos.x + 6, cmPos.y + 38, "#0F172A");
+			}
+			ctx.restore();
+			const panelW = Math.min(210, Math.round(W * .36));
+			const px = W - panelW - 14;
+			ctx.save();
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.beginPath();
+			ctx.roundRect(px, 16, panelW, 134, 10);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+			ctx.fillText("Gyroscopic Telemetry", px + 12, 36);
+			ctx.font = "600 10.5px \"JetBrains Mono\", monospace";
+			ctx.fillStyle = "#1D4ED8";
+			ctx.fillText(`Ω_p = ${formatNum(gyro.omegaPrecession, 2)} rad/s`, px + 12, 58);
+			ctx.fillStyle = "#B45309";
+			ctx.fillText(`ω_nut = ${formatNum(nutState.omegaNutation, 1)} rad/s`, px + 12, 78);
+			ctx.fillStyle = "#334155";
+			ctx.fillText(`L_s = ${formatNum(gyro.spinAngularMomentum, 2)} J·s`, px + 12, 98);
+			ctx.fillStyle = gyro.isSleepingStable ? "#047857" : "#B45309";
+			ctx.fillText(gyro.isSleepingStable ? "Upright: Stable" : "Upright: Tips", px + 12, 118);
+			ctx.fillStyle = "#64748B";
+			ctx.font = "500 9.5px sans-serif";
+			ctx.fillText("Drag canvas to orbit 3D view", px + 12, 138);
+			ctx.restore();
+			return;
+		}
+		const ip = eulerPreset === "symmetric-top" ? {
+			x: inertia1,
+			y: inertia1,
+			z: inertia3
+		} : {
+			x: inertia1,
+			y: inertia2,
+			z: inertia3
+		};
+		const eps = perturbation;
+		const w0 = eulerPreset === "minor-stable" ? {
+			x: spinRate,
+			y: eps,
+			z: eps
+		} : eulerPreset === "intermediate-flip" ? {
+			x: eps,
+			y: spinRate,
+			z: eps
+		} : eulerPreset === "major-stable" ? {
+			x: eps,
+			y: eps,
+			z: spinRate
+		} : {
+			x: eps * 4.5,
+			y: 0,
+			z: spinRate
+		};
+		const tHorizon = 6;
+		const dtSim = .015;
+		const sim = simulateTorqueFreeEuler(w0, ip, tHorizon, dtSim);
+		const targetSteps = Math.min(sim.samples.length - 1, Math.round(tNow / dtSim));
+		let R = [
+			[
+				1,
+				0,
+				0
+			],
+			[
+				0,
+				1,
+				0
+			],
+			[
+				0,
+				0,
+				1
+			]
+		];
+		let wCurr = w0;
+		for (let s = 0; s < targetSteps; s++) {
+			wCurr = stepEulerRK4(wCurr, ip, dtSim);
+			R = stepOrientationMatrix(R, wCurr, dtSim);
+		}
+		const cx3 = Math.round(W * .28);
+		const cy3 = Math.round(H * .54);
+		const sc3 = Math.min(W * .45, H * .72) * .42 * zoom;
+		const e1W = rotateMatVec(R, {
+			x: 1,
+			y: 0,
+			z: 0
+		});
+		const e2W = rotateMatVec(R, {
+			x: 0,
+			y: 1,
+			z: 0
+		});
+		rotateMatVec(R, {
+			x: 0,
+			y: 0,
+			z: 1
+		});
+		const barL = projectIso({
+			x: -.95 * e1W.x,
+			y: -.95 * e1W.y,
+			z: -.95 * e1W.z
+		}, cx3, cy3, sc3, yaw, pitch);
+		const barR = projectIso({
+			x: .95 * e1W.x,
+			y: .95 * e1W.y,
+			z: .95 * e1W.z
+		}, cx3, cy3, sc3, yaw, pitch);
+		const stemTip = projectIso({
+			x: .85 * e2W.x,
+			y: .85 * e2W.y,
+			z: .85 * e2W.z
+		}, cx3, cy3, sc3, yaw, pitch);
+		const originP = {
+			x: cx3,
+			y: cy3
+		};
+		ctx.save();
+		ctx.strokeStyle = "#334155";
+		ctx.lineWidth = 7;
+		ctx.lineCap = "round";
+		ctx.beginPath();
+		ctx.moveTo(barL.x, barL.y);
+		ctx.lineTo(barR.x, barR.y);
+		ctx.stroke();
+		ctx.strokeStyle = "#D97706";
+		ctx.lineWidth = 6;
+		ctx.beginPath();
+		ctx.moveTo(originP.x, originP.y);
+		ctx.lineTo(stemTip.x, stemTip.y);
+		ctx.stroke();
+		ctx.fillStyle = "#0F172A";
+		ctx.beginPath();
+		ctx.arc(originP.x, originP.y, 5, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.fillStyle = "#B45309";
+		ctx.beginPath();
+		ctx.arc(stemTip.x, stemTip.y, 6, 0, Math.PI * 2);
+		ctx.fill();
+		const lBody = {
+			x: ip.x * wCurr.x,
+			y: ip.y * wCurr.y,
+			z: ip.z * wCurr.z
+		};
+		const lWorld = rotateMatVec(R, lBody);
+		const lMag = Math.hypot(lWorld.x, lWorld.y, lWorld.z) || 1;
+		const lEnd = projectIso({
+			x: lWorld.x / lMag * 1.15,
+			y: lWorld.y / lMag * 1.15,
+			z: lWorld.z / lMag * 1.15
+		}, cx3, cy3, sc3, yaw, pitch);
+		drawArrow(ctx, originP.x, originP.y, lEnd.x, lEnd.y, "#2563EB", 2.4);
+		const wWorld = rotateMatVec(R, wCurr);
+		const wMag = Math.hypot(wWorld.x, wWorld.y, wWorld.z) || 1;
+		const wEnd = projectIso({
+			x: wWorld.x / wMag * 1.05,
+			y: wWorld.y / wMag * 1.05,
+			z: wWorld.z / wMag * 1.05
+		}, cx3, cy3, sc3, yaw, pitch);
+		drawArrow(ctx, originP.x, originP.y, wEnd.x, wEnd.y, "#DC2626", 2.4);
+		if (showLabels) {
+			drawTag(ctx, "L (conserved)", lEnd.x + 6, lEnd.y, "#1D4ED8");
+			drawTag(ctx, "ω(t)", wEnd.x + 6, wEnd.y, "#DC2626");
+			drawTag(ctx, "Stem (+ê₂)", stemTip.x + 6, stemTip.y, "#B45309");
+		}
+		if (showAxisLabels) drawTag(ctx, "Drag 3D view", cx3, H - 16, "#64748B", "rgba(248,250,252,0.9)", "500 10px sans-serif", "center");
+		ctx.restore();
+		const gx = Math.round(W * .53);
+		const gy = 18;
+		const gw = W - gx - 14;
+		const gh = H - 36;
+		ctx.save();
+		ctx.fillStyle = "#F8FAFC";
+		ctx.strokeStyle = "#CBD5E1";
+		ctx.beginPath();
+		ctx.roundRect(gx, gy, gw, gh, 10);
+		ctx.fill();
+		ctx.stroke();
+		ctx.fillStyle = "#0F172A";
+		ctx.font = "700 11px \"Plus Jakarta Sans\", sans-serif";
+		ctx.fillText("Body-Frame Angular Velocity ωᵢ(t)", gx + 12, 40);
+		const growth = intermediateAxisGrowthRate(ip, spinRate);
+		ctx.font = "600 10px \"JetBrains Mono\", monospace";
+		ctx.fillStyle = eulerPreset === "intermediate-flip" && growth.isIntermediateUnstable ? "#DC2626" : "#047857";
+		ctx.fillText(eulerPreset === "intermediate-flip" ? `UNSTABLE I₂ FLIP · σ = ${formatNum(growth.growthRateSigma, 2)} s⁻¹` : eulerPreset === "symmetric-top" ? "AXISYMMETRIC CONE PRECESSION" : "STABLE PRINCIPAL AXIS", gx + 12, 58);
+		const px0 = gx + 28;
+		const px1 = gx + gw - 14;
+		const py0 = 74;
+		const py1 = gy + gh - 64;
+		const midY = .5 * (py0 + py1);
+		ctx.strokeStyle = "#94A3B8";
+		ctx.lineWidth = 1.2;
+		ctx.beginPath();
+		ctx.moveTo(px0, py0);
+		ctx.lineTo(px0, py1);
+		ctx.moveTo(px0, midY);
+		ctx.lineTo(px1, midY);
+		ctx.stroke();
+		const maxW = Math.max(2, spinRate * 1.25);
+		const drawCurve = (extract, color) => {
+			ctx.strokeStyle = color;
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			sim.samples.forEach((s, idx) => {
+				const xp = px0 + s.t / tHorizon * (px1 - px0);
+				const yp = midY - extract(s.omega) / maxW * ((py1 - py0) * .45);
+				if (idx === 0) ctx.moveTo(xp, yp);
+				else ctx.lineTo(xp, yp);
+			});
+			ctx.stroke();
+		};
+		drawCurve((w) => w.x, "#2563EB");
+		drawCurve((w) => w.y, "#DC2626");
+		drawCurve((w) => w.z, "#059669");
+		const curX = px0 + Math.min(tHorizon, tNow) / tHorizon * (px1 - px0);
+		ctx.strokeStyle = "#0F172A";
+		ctx.setLineDash([4, 3]);
+		ctx.beginPath();
+		ctx.moveTo(curX, py0);
+		ctx.lineTo(curX, py1);
+		ctx.stroke();
+		ctx.setLineDash([]);
+		ctx.font = "600 10px \"JetBrains Mono\", monospace";
+		ctx.fillStyle = "#2563EB";
+		ctx.fillText(`ω₁=${formatNum(wCurr.x, 1)}`, gx + 12, gy + gh - 34);
+		ctx.fillStyle = "#DC2626";
+		ctx.fillText(`ω₂=${formatNum(wCurr.y, 1)}`, gx + 92, gy + gh - 34);
+		ctx.fillStyle = "#059669";
+		ctx.fillText(`ω₃=${formatNum(wCurr.z, 1)}`, gx + 172, gy + gh - 34);
+		ctx.fillStyle = "#334155";
+		ctx.fillText(`K = ${formatNum(sim.kineticEnergy, 1)} J (const) · |L| = ${formatNum(Math.sqrt(sim.lSquared), 1)} (const)`, gx + 12, gy + gh - 14);
+		ctx.restore();
+	}, [
+		mode,
+		size,
+		tNow,
+		rollSubMode,
+		rollShape,
+		rollMass,
+		rollRadius,
+		inclineDeg,
+		muStatic,
+		vCm,
+		pendSubMode,
+		pendKind,
+		pendLength,
+		pendOffsetD,
+		bobMassRatio,
+		torsionKappa,
+		torsionInertia,
+		torsionAmpDeg,
+		hasTestRing,
+		gyroMass,
+		gyroPivotD,
+		gyroSpinOmega,
+		gyroTiltDeg,
+		nutationAmpDeg,
+		eulerPreset,
+		inertia1,
+		inertia2,
+		inertia3,
+		spinRate,
+		perturbation,
+		showGrid,
+		showAxisLabels,
+		showLabels,
+		showComponents,
+		zoom,
+		yaw,
+		pitch
+	]);
+	const is3D = mode === "rb-gyroscope-top" || mode === "rb-euler-dzhanibekov";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+		ref: canvasRef,
+		"data-testid": "rigid-body-canvas",
+		"aria-label": ariaLabel,
+		className: `w-full h-full block ${is3D ? "cursor-grab active:cursor-grabbing" : ""}`,
+		onPointerDown: (e) => {
+			if (!is3D) return;
+			dragRef.current = {
+				active: true,
+				x: e.clientX,
+				y: e.clientY
+			};
+			e.currentTarget.setPointerCapture(e.pointerId);
+		},
+		onPointerMove: (e) => {
+			if (!is3D || !dragRef.current.active) return;
+			const dx = e.clientX - dragRef.current.x;
+			const dy = e.clientY - dragRef.current.y;
+			dragRef.current = {
+				active: true,
+				x: e.clientX,
+				y: e.clientY
+			};
+			setYaw((y) => y + dx * .01);
+			setPitch((p) => Math.max(-1.2, Math.min(1.2, p + dy * .01)));
+		},
+		onPointerUp: (e) => {
+			if (!is3D) return;
+			dragRef.current.active = false;
+			if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+		}
+	});
+}
+// src/simulations/rigidBody/RigidBodyLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims12 = SIMULATIONS.filter((s) => s.chapterId === "rigid-body-dynamics");
+	const simConfig = sims12.find((s) => s.id === activeSimId) ?? getSimulationById("rb-translation-rolling") ?? sims12[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [tNow, setTNow] = (0, import_react.useState)(.8);
+	const [rollSubMode, setRollSubMode] = (0, import_react.useState)("rolling-incline");
+	const [rollShape, setRollShape] = (0, import_react.useState)("solid-sphere");
+	const [rollMass, setRollMass] = (0, import_react.useState)(4);
+	const [rollRadius, setRollRadius] = (0, import_react.useState)(.3);
+	const [inclineDeg, setInclineDeg] = (0, import_react.useState)(30);
+	const [muStatic, setMuStatic] = (0, import_react.useState)(.35);
+	const [vCm, setVCm] = (0, import_react.useState)(6);
+	const [pendSubMode, setPendSubMode] = (0, import_react.useState)("physical-compound");
+	const [pendKind, setPendKind] = (0, import_react.useState)("uniform-rod");
+	const [pendLength, setPendLength] = (0, import_react.useState)(1.2);
+	const [pendOffsetD, setPendOffsetD] = (0, import_react.useState)(.45);
+	const [bobMassRatio, setBobMassRatio] = (0, import_react.useState)(1.5);
+	const [torsionKappa, setTorsionKappa] = (0, import_react.useState)(4);
+	const [torsionInertia, setTorsionInertia] = (0, import_react.useState)(.25);
+	const [torsionAmpDeg, setTorsionAmpDeg] = (0, import_react.useState)(35);
+	const [hasTestRing, setHasTestRing] = (0, import_react.useState)(false);
+	const [gyroMass, setGyroMass] = (0, import_react.useState)(1.5);
+	const [gyroPivotD, setGyroPivotD] = (0, import_react.useState)(.2);
+	const [gyroSpinOmega, setGyroSpinOmega] = (0, import_react.useState)(120);
+	const [gyroTiltDeg, setGyroTiltDeg] = (0, import_react.useState)(60);
+	const [nutationAmpDeg, setNutationAmpDeg] = (0, import_react.useState)(4);
+	const [eulerPreset, setEulerPreset] = (0, import_react.useState)("intermediate-flip");
+	const [inertia1, setInertia1] = (0, import_react.useState)(1);
+	const [inertia2, setInertia2] = (0, import_react.useState)(2);
+	const [inertia3, setInertia3] = (0, import_react.useState)(4);
+	const [spinRate, setSpinRate] = (0, import_react.useState)(6);
+	const [perturbation, setPerturbation] = (0, import_react.useState)(.15);
+	(0, import_react.useEffect)(() => {
+		setIsPlaying(false);
+		setTNow(simConfig.id === "rb-euler-dzhanibekov" ? 1.6 : .8);
+	}, [simConfig.id]);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			setTNow((prev) => {
+				const next = prev + dt * speed;
+				return next > (simConfig.id === "rb-euler-dzhanibekov" ? 6 : 4) ? 0 : Number(next.toFixed(3));
+			});
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [
+		isPlaying,
+		speed,
+		simConfig.id
+	]);
+	const handleReset = () => {
+		setDisplayOptions(DEFAULT_DISPLAY);
+		setIsPlaying(false);
+		setSpeed(1);
+		setTNow(simConfig.id === "rb-euler-dzhanibekov" ? 1.6 : .8);
+		if (simConfig.id === "rb-translation-rolling") {
+			setRollSubMode("rolling-incline");
+			setRollShape("solid-sphere");
+			setRollMass(4);
+			setRollRadius(.3);
+			setInclineDeg(30);
+			setMuStatic(.35);
+			setVCm(6);
+		} else if (simConfig.id === "rb-pendulums") {
+			setPendSubMode("physical-compound");
+			setPendKind("uniform-rod");
+			setPendLength(1.2);
+			setPendOffsetD(.45);
+			setBobMassRatio(1.5);
+			setTorsionKappa(4);
+			setTorsionInertia(.25);
+			setTorsionAmpDeg(35);
+			setHasTestRing(false);
+		} else if (simConfig.id === "rb-gyroscope-top") {
+			setGyroMass(1.5);
+			setGyroPivotD(.2);
+			setGyroSpinOmega(120);
+			setGyroTiltDeg(60);
+			setNutationAmpDeg(4);
+		} else {
+			setEulerPreset("intermediate-flip");
+			setInertia1(1);
+			setInertia2(2);
+			setInertia3(4);
+			setSpinRate(6);
+			setPerturbation(.15);
+		}
+	};
+	const rollDyn = rollingInclineDynamics(rollShape, rollMass, rollRadius, inclineDeg, muStatic);
+	const konig = generalRigidBodyKineticEnergy(rollMass, vCm, rollDyn.shapeFactor * rollMass * rollRadius * rollRadius, vCm / Math.max(.05, rollRadius));
+	const rodPend = uniformRodPhysicalPendulum(2, pendLength, pendOffsetD);
+	const compPend = compoundPendulumRodPlusBob(2, pendLength, pendKind === "rod-bob" ? 2 * bobMassRatio : 0, .1, Math.max(0, .5 * pendLength - pendOffsetD));
+	const torDyn = torsionalPendulumDynamics(torsionInertia + (hasTestRing ? .16 : 0), torsionKappa);
+	const gyroStats = gyroscopePrecession(gyroMass, gyroPivotD, .008, gyroSpinOmega, gyroTiltDeg);
+	const ip = eulerPreset === "symmetric-top" ? {
+		x: inertia1,
+		y: inertia1,
+		z: inertia3
+	} : {
+		x: inertia1,
+		y: inertia2,
+		z: inertia3
+	};
+	const eulerOut = simulateTorqueFreeEuler(eulerPreset === "minor-stable" ? {
+		x: spinRate,
+		y: perturbation,
+		z: perturbation
+	} : eulerPreset === "intermediate-flip" ? {
+		x: perturbation,
+		y: spinRate,
+		z: perturbation
+	} : eulerPreset === "major-stable" ? {
+		x: perturbation,
+		y: perturbation,
+		z: spinRate
+	} : {
+		x: perturbation * 4.5,
+		y: 0,
+		z: spinRate
+	}, ip, Math.max(.02, tNow), .02);
+	const growth = intermediateAxisGrowthRate(ip, spinRate);
+	const controls = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "rb-translation-rolling" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Rolling mode",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setRollSubMode("rolling-incline"),
+						className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${rollSubMode === "rolling-incline" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Rolling Incline"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setRollSubMode("translation-rotation"),
+						className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${rollSubMode === "translation-rotation" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "IC & König KE"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Rolling shape",
+					children: [
+						{
+							id: "solid-sphere",
+							label: "Sphere (2/5)"
+						},
+						{
+							id: "disk",
+							label: "Disk (1/2)"
+						},
+						{
+							id: "spherical-shell",
+							label: "Shell (2/3)"
+						},
+						{
+							id: "ring",
+							label: "Ring (1)"
+						}
+					].map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setRollShape(s.id),
+						className: `py-1 rounded-md text-xs font-semibold ${rollShape === s.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: s.label
+					}, s.id))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-tnow",
+					label: "Elapsed Time t",
+					value: tNow,
+					min: 0,
+					max: 4,
+					step: .05,
+					unit: "s",
+					accentColor: "#0F172A",
+					onChange: setTNow
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-mass",
+					label: "Body Mass M",
+					value: rollMass,
+					min: 1,
+					max: 12,
+					step: .5,
+					unit: "kg",
+					accentColor: "#2563EB",
+					onChange: setRollMass
+				}),
+				rollSubMode === "rolling-incline" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-inc",
+					label: "Incline Angle θ",
+					value: inclineDeg,
+					min: 10,
+					max: 60,
+					step: 1,
+					unit: "°",
+					accentColor: "#2563EB",
+					onChange: setInclineDeg
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-mu",
+					label: "Static Friction μ_s",
+					value: muStatic,
+					min: .05,
+					max: .8,
+					step: .05,
+					unit: "",
+					accentColor: "#DC2626",
+					onChange: setMuStatic
+				})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-vcm",
+					label: "Center Speed v_CM",
+					value: vCm,
+					min: 1,
+					max: 12,
+					step: .5,
+					unit: "m/s",
+					accentColor: "#2563EB",
+					onChange: setVCm
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-rad",
+					label: "Wheel Radius R",
+					value: rollRadius,
+					min: .15,
+					max: .6,
+					step: .05,
+					unit: "m",
+					accentColor: "#059669",
+					onChange: setRollRadius
+				})] })
+			] }),
+			simConfig.id === "rb-pendulums" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+				role: "group",
+				"aria-label": "Pendulum family",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setPendSubMode("physical-compound"),
+					className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${pendSubMode === "physical-compound" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+					children: "Physical & Kater"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setPendSubMode("torsional"),
+					className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${pendSubMode === "torsional" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+					children: "Torsional"
+				})]
+			}), pendSubMode === "physical-compound" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Pendulum geometry",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setPendKind("uniform-rod"),
+						className: `py-1 rounded-md text-xs font-semibold ${pendKind === "uniform-rod" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Uniform Rod"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setPendKind("rod-bob"),
+						className: `py-1 rounded-md text-xs font-semibold ${pendKind === "rod-bob" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Rod + Bob"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-plen",
+					label: "Rod Length L",
+					value: pendLength,
+					min: .6,
+					max: 2.2,
+					step: .1,
+					unit: "m",
+					accentColor: "#2563EB",
+					onChange: setPendLength
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-poff",
+					label: "Pivot Offset d from CM",
+					value: pendOffsetD,
+					min: .05,
+					max: Number((pendLength * .5).toFixed(2)),
+					step: .05,
+					unit: "m",
+					accentColor: "#DC2626",
+					onChange: setPendOffsetD
+				}),
+				pendKind === "rod-bob" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-bobm",
+					label: "Bob / Rod Mass Ratio",
+					value: bobMassRatio,
+					min: .25,
+					max: 4,
+					step: .25,
+					unit: "×",
+					accentColor: "#D97706",
+					onChange: setBobMassRatio
+				})
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Test ring load",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setHasTestRing(false),
+						className: `py-1 rounded-md text-xs font-semibold ${!hasTestRing ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "Empty Cradle"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setHasTestRing(true),
+						className: `py-1 rounded-md text-xs font-semibold ${hasTestRing ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: "+ Test Ring"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-kappa",
+					label: "Torsion Stiffness κ",
+					value: torsionKappa,
+					min: 1,
+					max: 12,
+					step: .5,
+					unit: "N·m/rad",
+					accentColor: "#D97706",
+					onChange: setTorsionKappa
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-ti",
+					label: "Cradle Inertia I₀",
+					value: torsionInertia,
+					min: .1,
+					max: 1,
+					step: .05,
+					unit: "kg·m²",
+					accentColor: "#2563EB",
+					onChange: setTorsionInertia
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-tamp",
+					label: "Twist Amplitude θ₀",
+					value: torsionAmpDeg,
+					min: 10,
+					max: 75,
+					step: 5,
+					unit: "°",
+					accentColor: "#DC2626",
+					onChange: setTorsionAmpDeg
+				})
+			] })] }),
+			simConfig.id === "rb-gyroscope-top" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-gmass",
+					label: "Rotor Mass M",
+					value: gyroMass,
+					min: .5,
+					max: 4,
+					step: .25,
+					unit: "kg",
+					accentColor: "#2563EB",
+					onChange: setGyroMass
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-gpiv",
+					label: "Pivot Offset d",
+					value: gyroPivotD,
+					min: .05,
+					max: .4,
+					step: .05,
+					unit: "m",
+					accentColor: "#DC2626",
+					onChange: setGyroPivotD
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-gspin",
+					label: "Wheel Spin ω_s",
+					value: gyroSpinOmega,
+					min: 40,
+					max: 260,
+					step: 10,
+					unit: "rad/s",
+					accentColor: "#059669",
+					onChange: setGyroSpinOmega
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-gtilt",
+					label: "Tilt Angle θ₀",
+					value: gyroTiltDeg,
+					min: 20,
+					max: 85,
+					step: 5,
+					unit: "°",
+					accentColor: "#2563EB",
+					onChange: setGyroTiltDeg
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-gnut",
+					label: "Nutation Dip Δθ",
+					value: nutationAmpDeg,
+					min: 0,
+					max: 12,
+					step: 1,
+					unit: "°",
+					accentColor: "#D97706",
+					onChange: setNutationAmpDeg
+				})
+			] }),
+			simConfig.id === "rb-euler-dzhanibekov" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg",
+					role: "group",
+					"aria-label": "Principal spin axis preset",
+					children: [
+						{
+							id: "minor-stable",
+							label: "Minor I₁ (Stable)"
+						},
+						{
+							id: "intermediate-flip",
+							label: "Interm. I₂ (Flip!)"
+						},
+						{
+							id: "major-stable",
+							label: "Major I₃ (Stable)"
+						},
+						{
+							id: "symmetric-top",
+							label: "Symmetric Top"
+						}
+					].map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setEulerPreset(opt.id),
+						className: `py-1.5 rounded-md text-xs font-semibold transition-colors ${eulerPreset === opt.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`,
+						children: opt.label
+					}, opt.id))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-e-t",
+					label: "Simulation Time t",
+					value: tNow,
+					min: 0,
+					max: 6,
+					step: .05,
+					unit: "s",
+					accentColor: "#0F172A",
+					onChange: setTNow
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-e-spin",
+					label: "Primary Spin ω₀",
+					value: spinRate,
+					min: 2,
+					max: 10,
+					step: .5,
+					unit: "rad/s",
+					accentColor: "#DC2626",
+					onChange: setSpinRate
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-e-pert",
+					label: "Seed Wobble ε",
+					value: perturbation,
+					min: .02,
+					max: .5,
+					step: .02,
+					unit: "rad/s",
+					accentColor: "#2563EB",
+					onChange: setPerturbation
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "rb-e-i2",
+					label: "Intermediate I₂",
+					value: inertia2,
+					min: 1.2,
+					max: 3.6,
+					step: .2,
+					unit: "kg·m²",
+					accentColor: "#059669",
+					onChange: setInertia2
+				})
+			] })
+		]
+	});
+	const liveReadouts = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-2.5 text-sm",
+		children: [
+			simConfig.id === "rb-translation-rolling" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: rollSubMode === "rolling-incline" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-blue-700",
+						children: "Center-of-Mass Acceleration"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+						latex: `a_{\\text{CM}} = ${formatNum(rollDyn.aCmActual, 2)}\\text{ m/s}^2`,
+						displayMode: false
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `\\mu_{\\text{crit}} = ${formatNum(rollDyn.muCritical, 3)}`,
+							displayMode: false
+						})
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-emerald-700",
+					children: "Rotational Share K_rot / K"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `\\frac{c}{1 + c} = ${formatNum(rollDyn.kRotFraction * 100, 1)}\\%`,
+					displayMode: false
+				})]
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-blue-700",
+					children: "König Energy Breakdown"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `K_{\\text{trans}} = ${formatNum(konig.kTrans, 1)}\\text{ J}, \\; K_{\\text{rot}} = ${formatNum(konig.kRot, 1)}\\text{ J}`,
+					displayMode: false
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-emerald-700",
+					children: "Total Kinetic Energy"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `K_{\\text{tot}} = ${formatNum(konig.kTotal, 1)}\\text{ J}`,
+					displayMode: false
+				})]
+			})] }) }),
+			simConfig.id === "rb-pendulums" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: pendSubMode === "physical-compound" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-blue-700",
+						children: "Oscillation Period & Equivalent Length"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+						latex: `T = ${formatNum(pendKind === "uniform-rod" ? rodPend.period : compPend.period, 3)}\\text{ s}`,
+						displayMode: false
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `L_{\\text{eq}} = ${formatNum(pendKind === "uniform-rod" ? rodPend.equivalentLength : compPend.equivalentLength, 3)}\\text{ m}`,
+							displayMode: false
+						})
+					})
+				]
+			}), pendKind === "uniform-rod" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-amber-50 border border-amber-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-amber-800",
+					children: "Kater Conjugate Pivot"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `d_2 = \\frac{k_{\\text{CM}}^2}{d_1} = ${formatNum(rodPend.conjugateD, 3)}\\text{ m}`,
+					displayMode: false
+				})]
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-blue-700",
+						children: "Torsional Oscillation"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+						latex: `I_{\\text{tot}} = ${formatNum(torsionInertia + (hasTestRing ? .16 : 0), 3)}\\text{ kg}\\cdot\\text{m}^2`,
+						displayMode: false
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-0.5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+							latex: `T = 2\\pi\\sqrt{\\frac{I}{\\kappa}} = ${formatNum(torDyn.period, 3)}\\text{ s}`,
+							displayMode: false
+						})
+					})
+				]
+			}) }),
+			simConfig.id === "rb-gyroscope-top" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-blue-700",
+					children: "Steady Precession Rate"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `\\Omega_p = \\frac{Mgd}{I_s\\omega_s} = ${formatNum(gyroStats.omegaPrecession, 2)}\\text{ rad/s}`,
+					displayMode: false
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-amber-50 border border-amber-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-amber-800",
+					children: "Gravity Torque & Period"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `\\tau = ${formatNum(gyroStats.torqueMag, 2)}\\text{ N}\\cdot\\text{m}, \\; T_p = ${formatNum(gyroStats.precessionPeriod, 2)}\\text{ s}`,
+					displayMode: false
+				})]
+			})] }),
+			simConfig.id === "rb-euler-dzhanibekov" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-blue-50 border border-blue-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-blue-700",
+					children: "Conserved Euler Invariants"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `K = ${formatNum(eulerOut.kineticEnergy, 2)}\\text{ J}, \\; |\\vec{L}| = ${formatNum(Math.sqrt(eulerOut.lSquared), 2)}`,
+					displayMode: false
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-3 rounded-lg bg-amber-50 border border-amber-200 space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-xs font-semibold text-amber-800",
+					children: "Intermediate-Axis Instability"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: `\\sigma = ${formatNum(growth.growthRateSigma, 2)}\\text{ s}^{-1}, \\; t_2 = ${formatNum(growth.doublingTime, 2)}\\text{ s}`,
+					displayMode: false
+				})]
+			})] })
+		]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims12,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsZoom: true,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: simConfig.id === "rb-gyroscope-top",
+		leftControls: controls,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RigidBodyCanvas, {
+			mode: simConfig.id,
+			tNow,
+			rollSubMode,
+			rollShape,
+			rollMass,
+			rollRadius,
+			inclineDeg,
+			muStatic,
+			vCm,
+			pendSubMode,
+			pendKind,
+			pendLength,
+			pendOffsetD,
+			bobMassRatio,
+			torsionKappa,
+			torsionInertia,
+			torsionAmpDeg,
+			hasTestRing,
+			gyroMass,
+			gyroPivotD,
+			gyroSpinOmega,
+			gyroTiltDeg,
+			nutationAmpDeg,
+			eulerPreset,
+			inertia1,
+			inertia2,
+			inertia3,
+			spinRate,
+			perturbation,
+			showGrid: displayOptions.showGrid,
+			showAxisLabels: displayOptions.showAxisLabels,
+			showLabels: displayOptions.showVectorLabels,
+			showComponents: displayOptions.showComponents,
+			zoom: displayOptions.zoom,
+			ariaLabel: simConfig.title
+		}),
+		rightCalculations: liveReadouts,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const activeChapterId = simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
-	const labHeading = activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
+	const labHeading = activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -124773,6 +134180,18 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 								onClick: () => onChangeSimId("torque-moment-arm"),
 								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "torque-angular-momentum" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
 								children: "Ch. 10 · Torque & L"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("inertia-discrete-continuous"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "moment-of-inertia" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 11 · Moment of Inertia"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("rb-translation-rolling"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "rigid-body-dynamics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 12 · Rigid-Body"
 							})
 						]
 					}),
@@ -124800,7 +134219,15 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), activeChapterId === "torque-angular-momentum" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TorqueAngularLab, {
+		}), activeChapterId === "rigid-body-dynamics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RigidBodyLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "moment-of-inertia" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MomentOfInertiaLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "torque-angular-momentum" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TorqueAngularLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -124922,7 +134349,9 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "torque-angular-lab-suite") onNavigate("simulations", { simId: "torque-moment-arm" });
+							if (res.id === "rigid-body-lab-suite") onNavigate("simulations", { simId: "rb-translation-rolling" });
+							else if (res.id === "moment-of-inertia-lab-suite") onNavigate("simulations", { simId: "inertia-discrete-continuous" });
+							else if (res.id === "torque-angular-lab-suite") onNavigate("simulations", { simId: "torque-moment-arm" });
 							else if (res.id === "rotational-lab-suite") onNavigate("simulations", { simId: "rotational-angular-kinematics" });
 							else if (res.id === "momentum-lab-suite") onNavigate("simulations", { simId: "momentum-impulse-conservation" });
 							else if (res.id === "work-energy-lab-suite") onNavigate("simulations", { simId: "energy-work-theorem" });
@@ -125126,6 +134555,14 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "torque-angular-momentum",
 								label: "Ch. 10 · Torque & L"
+							},
+							{
+								id: "moment-of-inertia",
+								label: "Ch. 11 · Moment of Inertia"
+							},
+							{
+								id: "rigid-body-dynamics",
+								label: "Ch. 12 · Rigid-Body"
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

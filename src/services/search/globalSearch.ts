@@ -7,15 +7,21 @@ import {
 } from '../../content/registry';
 import type { SearchResultItem } from '../../types/physics';
 
+const normalizeSearchText = (text: string): string =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
 export function searchPhysicsContent(rawQuery: string, limit = 16): SearchResultItem[] {
-  const query = rawQuery.trim().toLowerCase();
+  const query = normalizeSearchText(rawQuery.trim());
   if (!query) return [];
 
   const tokens = query.split(/\s+/).filter(Boolean);
   const scored: { score: number; item: SearchResultItem }[] = [];
 
   const scoreText = (haystack: string, boost = 1): number => {
-    const lower = haystack.toLowerCase();
+    const lower = normalizeSearchText(haystack);
     let score = 0;
     if (lower === query) score += 100 * boost;
     else if (lower.startsWith(query)) score += 60 * boost;

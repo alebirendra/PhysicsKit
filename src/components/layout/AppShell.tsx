@@ -220,6 +220,14 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               <div className="text-[11px] text-slate-500">Classical Mechanics</div>
               <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 11 · Moment of Inertia</div>
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'rigid-body-dynamics' })}
+              className="w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+            >
+              <div className="text-[11px] text-slate-500">Classical Mechanics</div>
+              <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 12 · Rigid-Body</div>
+            </button>
           </div>
         )}
       </aside>
@@ -487,6 +495,13 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               className="hover:text-slate-900 transition-colors"
             >
               Ch. 11 · Moment of Inertia
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'rigid-body-dynamics' })}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Ch. 12 · Rigid-Body
             </button>
             <button
               type="button"

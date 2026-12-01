@@ -29,6 +29,11 @@ import {
   MomentOfInertiaPracticeSvgContent,
   MomentOfInertiaTopicSvgContent,
 } from './MomentOfInertiaDiagrams';
+import {
+  RIGID_BODY_DIAGRAM_KINDS,
+  RigidBodyPracticeSvgContent,
+  RigidBodyTopicSvgContent,
+} from './RigidBodyDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1195,6 +1200,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isRotational = ROTATIONAL_DIAGRAM_KINDS.has(spec.kind);
   const isTorqueAngular = TORQUE_ANGULAR_DIAGRAM_KINDS.has(spec.kind);
   const isMomentInertia = MOMENT_INERTIA_DIAGRAM_KINDS.has(spec.kind);
+  const isRigidBody = RIGID_BODY_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1231,6 +1237,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <TorqueAngularTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isMomentInertia ? (
           <MomentOfInertiaTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isRigidBody ? (
+          <RigidBodyTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1605,6 +1613,11 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'moi-composite-cutout' ||
             diagram.kind === 'moi-product-weights') && (
             <MomentOfInertiaPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'rb-rolling-incline' ||
+            diagram.kind === 'rb-physical-pendulum-q' ||
+            diagram.kind === 'rb-gyroscope-precession') && (
+            <RigidBodyPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

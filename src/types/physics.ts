@@ -58,7 +58,11 @@ export type SimulationId =
   | 'inertia-discrete-continuous'
   | 'inertia-theorems-shapes'
   | 'inertia-composite-bodies'
-  | 'inertia-products-tensor';
+  | 'inertia-products-tensor'
+  | 'rb-translation-rolling'
+  | 'rb-pendulums'
+  | 'rb-gyroscope-top'
+  | 'rb-euler-dzhanibekov';
 
 export interface Vector2D {
   x: number;
@@ -284,7 +288,22 @@ export interface TopicDiagramSpec {
     | 'moi-spherical-shells'
     | 'moi-composite'
     | 'moi-products'
-    | 'moi-tensor';
+    | 'moi-tensor'
+    | 'rb-motion'
+    | 'rb-translation-rotation'
+    | 'rb-rotational-ke'
+    | 'rb-general-ke'
+    | 'rb-rolling-dynamics'
+    | 'rb-equations-motion'
+    | 'rb-physical-pendulum'
+    | 'rb-compound-pendulum'
+    | 'rb-torsional-pendulum'
+    | 'rb-gyroscope'
+    | 'rb-precession-nutation'
+    | 'rb-euler-equations'
+    | 'rb-torque-free'
+    | 'rb-symmetric-asymmetric'
+    | 'rb-intermediate-axis';
   caption: string;
 }
 
@@ -389,7 +408,10 @@ export interface PracticeQuestion {
           | 'angmom-bullet-rod'
           | 'moi-parallel-shift'
           | 'moi-composite-cutout'
-          | 'moi-product-weights';
+          | 'moi-product-weights'
+          | 'rb-rolling-incline'
+          | 'rb-physical-pendulum-q'
+          | 'rb-gyroscope-precession';
         title: string;
       };
   options?: string[];

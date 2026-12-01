@@ -29,6 +29,8 @@ import { TORQUE_ANGULAR_TOPICS } from './subjects/classicalMechanics/torqueAngul
 import { TORQUE_ANGULAR_EXERCISES } from './subjects/classicalMechanics/torqueAngularMomentum/exercises';
 import { MOMENT_INERTIA_TOPICS } from './subjects/classicalMechanics/momentOfInertia/topics';
 import { MOMENT_INERTIA_EXERCISES } from './subjects/classicalMechanics/momentOfInertia/exercises';
+import { RIGID_BODY_TOPICS } from './subjects/classicalMechanics/rigidBodyDynamics/topics';
+import { RIGID_BODY_EXERCISES } from './subjects/classicalMechanics/rigidBodyDynamics/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -50,6 +52,7 @@ export const SUBJECTS: SubjectItem[] = [
       'rotational-motion',
       'torque-angular-momentum',
       'moment-of-inertia',
+      'rigid-body-dynamics',
       'gravitation',
       'oscillations',
     ],
@@ -66,6 +69,7 @@ export const SUBJECTS: SubjectItem[] = [
       'rotational-lab-suite',
       'torque-angular-lab-suite',
       'moment-of-inertia-lab-suite',
+      'rigid-body-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -125,7 +129,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics'],
     status: 'available',
   },
   {
@@ -250,6 +254,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'rigid-body-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Rigid-Body Dynamics, Pendulums, Gyroscopes & Euler Instability Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs covering König kinetic energy and rolling incline dynamics, physical/Kater and torsional pendulums, gyroscopic precession and nutation, and 3D torque-free Euler / Dzhanibekov intermediate-axis flips.',
+    chapterIds: ['rigid-body-dynamics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -257,7 +272,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics'],
     status: 'available',
   },
 ];
@@ -1043,10 +1058,77 @@ export const CHAPTERS: ChapterItem[] = [
     ],
   },
   {
-    id: 'gravitation',
+    id: 'rigid-body-dynamics',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 12,
+    title: 'Rigid-Body Dynamics',
+    summary:
+      'Master 6-DOF rigid-body motion, translation-rotation decomposition, König kinetic energy, rolling dynamics, rotational equations of motion, physical/compound/torsional pendulums, gyroscopic precession and nutation, Euler’s equations, torque-free Poinsot rotation, symmetric/asymmetric tops, and intermediate-axis (Dzhanibekov) instability.',
+    estimatedMinutes: 170,
+    status: 'available',
+    learningObjectives: [
+      'Decompose planar and 3D rigid motion into CM translation plus rotation about CM, and compute total kinetic energy via König’s theorem ($K = \\tfrac{1}{2}Mv_{\\text{CM}}^2 + \\tfrac{1}{2}I_{\\text{CM}}\\omega^2$).',
+      'Solve rolling-body incline accelerations ($a = g\\sin\\theta / (1 + c)$) and verify static friction traction thresholds ($\\mu_s \\ge \\mu_{\\text{crit}}$).',
+      'Derive and apply small-angle periods for physical, Kater compound, and torsional pendulums ($T = 2\\pi\\sqrt{I/(Mgd)}$, $T = 2\\pi\\sqrt{I/\\kappa}$).',
+      'Explain gyroscopic steady precession ($\\Omega_p = Mgd / (I_s\\omega_s)$) and nutation oscillations from gravitational torque $\\vec{\\tau} = d\\vec{L}/dt$.',
+      'Integrate Euler’s equations for torque-free symmetric and asymmetric rotors, predicting stability on $I_1, I_3$ and Dzhanibekov flips on the intermediate axis $I_2$.',
+    ],
+    keyEquations: [
+      {
+        label: "König's Theorem & Rolling Incline",
+        latex: 'K = \\tfrac{1}{2}Mv_{\\text{CM}}^2 + \\tfrac{1}{2}I_{\\text{CM}}\\omega^2, \\qquad a_{\\text{CM}} = \\frac{g\\sin\\theta}{1 + I_{\\text{CM}}/(MR^2)}',
+        meaning: 'Splits rigid-body energy cleanly and predicts rolling acceleration down an incline.',
+      },
+      {
+        label: 'Physical & Torsional Pendulums',
+        latex: 'T_{\\text{phys}} = 2\\pi\\sqrt{\\frac{I}{Mgd}}, \\qquad T_{\\text{tors}} = 2\\pi\\sqrt{\\frac{I}{\\kappa}}',
+        meaning: 'Governs small-angle oscillations of extended gravitational and twisted-wire oscillators.',
+      },
+      {
+        label: 'Gyroscopic Steady Precession',
+        latex: '\\Omega_p = \\frac{Mgd}{I_s\\omega_s}, \\qquad \\vec{\\tau}_{\\text{ext}} = \\vec{\\Omega}_p \\times \\vec{L}_s',
+        meaning: 'Gravity swings the horizontal tip of spin angular momentum rather than dropping the rotor.',
+      },
+      {
+        label: "Euler's Equations & Dzhanibekov Instability",
+        latex: 'I_i\\dot{\\omega}_i + (I_k - I_j)\\omega_j\\omega_k = \\tau_i, \\qquad \\sigma = \\Omega_0\\sqrt{\\frac{(I_2 - I_1)(I_3 - I_2)}{I_1 I_3}}',
+        meaning: 'Body-frame rotational equations predicting stable minor/major spin and intermediate-axis flips.',
+      },
+    ],
+    topicIds: RIGID_BODY_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'rb-translation-rolling',
+      'rb-pendulums',
+      'rb-gyroscope-top',
+      'rb-euler-dzhanibekov',
+    ],
+    modules: [
+      ...RIGID_BODY_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-rb-lab',
+        kind: 'simulation',
+        title: 'Interactive Rigid-Body Dynamics Lab',
+        refId: 'rb-translation-rolling',
+      },
+      {
+        id: 'mod-rb-practice',
+        kind: 'exercise-set',
+        title: 'Rigid-Body Dynamics Practice Set',
+        refId: 'rigid-body-dynamics',
+      },
+    ],
+  },
+  {
+    id: 'gravitation',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 13,
     title: 'Gravitation',
     summary: 'Universal gravitation, orbital mechanics, and Kepler’s laws.',
     estimatedMinutes: 90,
@@ -1061,7 +1143,7 @@ export const CHAPTERS: ChapterItem[] = [
     id: 'oscillations',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 13,
+    number: 14,
     title: 'Oscillations',
     summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
     estimatedMinutes: 95,
@@ -2469,6 +2551,122 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'For $\\vec{\\omega} = (0,0,\\omega_z)$, $\\vec{L} = (I_{xz}\\omega_z,\\, I_{yz}\\omega_z,\\, I_{zz}\\omega_z)$, so $\\vec{L}\\parallel\\vec{\\omega}$ requires $I_{xz} = I_{yz} = 0$.',
     },
   },
+  {
+    id: 'rb-translation-rolling',
+    chapterId: 'rigid-body-dynamics',
+    title: 'Translation, König Kinetic Energy & Rolling Incline Lab',
+    shortTitle: 'Rolling & König KE',
+    summary:
+      'Compare pure rolling incline acceleration a = g sin θ / (1 + c) and static friction traction μ_crit across shapes, or inspect Instantaneous Center velocity arrows and König K_trans + K_rot energy split.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe why rolling shapes divide gravitational energy between K_trans and K_rot according to shape factor c = I_CM/(MR²).',
+      'Verify that the bottom contact point serves as the Instantaneous Center of Zero Velocity during pure rolling.',
+    ],
+    relatedTopics: [
+      'Rigid-body motion',
+      'Translation and rotation',
+      'Rotational kinetic energy',
+      'General rigid-body kinetic energy',
+      'Rolling-body dynamics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} K &= \\tfrac{1}{2}Mv_{\\text{CM}}^2 + \\tfrac{1}{2}I_{\\text{CM}}\\omega^2 \\\\ a_{\\text{CM}} &= \\frac{g\\sin\\theta}{1 + c} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'A uniform solid disk (c = 1/2) rolls without slipping down an incline. What fraction of its total kinetic energy is rotational?',
+      options: ['1/2 (50%)', '1/3 (33.3%)', '2/5 (40%)', '2/7 (28.6%)'],
+      correctIndex: 1,
+      explanation: 'The rotational share is $c/(1+c) = (1/2)/(1 + 1/2) = 1/3$ ($33.3\\%$).',
+    },
+  },
+  {
+    id: 'rb-pendulums',
+    chapterId: 'rigid-body-dynamics',
+    title: 'Physical, Compound (Kater) & Torsional Pendulum Lab',
+    shortTitle: 'Extended Pendulums',
+    summary:
+      'Explore physical pendulum pivot offset d, Kater conjugate pivot d₂ = k_CM²/d₁, rod-plus-bob compound bodies, and twisted-wire torsional oscillators.',
+    dimension: '2D',
+    learningObjectives: [
+      'Locate the minimum-period pivot d = k_CM and its conjugate Kater partner d₂ = k_CM²/d₁ sharing the exact same period T.',
+      'Measure unknown rigid-body inertia I_test on a torsional pendulum via period shifts T = 2π√(I/κ).',
+    ],
+    relatedTopics: [
+      'Rotational equations of motion',
+      'Physical pendulum',
+      'Compound pendulum',
+      'Torsional pendulum',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} T &= 2\\pi\\sqrt{\\frac{I}{Mgd}} \\\\ L_{\\text{eq}} &= d + \\frac{k_{\\text{CM}}^2}{d} \\\\ T_{\\text{tors}} &= 2\\pi\\sqrt{\\frac{I}{\\kappa}} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'For a uniform meter stick pivoted at d₁ = 0.25 m from its CM, at what conjugate offset d₂ on the opposite side of CM does it swing with the exact same period?',
+      options: ['d₂ = 0.12 m', 'd₂ = 0.25 m', 'd₂ = 0.333 m', 'd₂ = 0.50 m'],
+      correctIndex: 2,
+      explanation: 'Since $k_{\\text{CM}}^2 = L^2/12 = 1/12\\text{ m}^2$, the conjugate Kater offset is $d_2 = k_{\\text{CM}}^2/d_1 = (1/12)/0.25 = 1/3\\text{ m} \\approx 0.333\\text{ m}$.',
+    },
+  },
+  {
+    id: 'rb-gyroscope-top',
+    chapterId: 'rigid-body-dynamics',
+    title: '3D Gyroscope Precession & Nutation Lab',
+    shortTitle: 'Gyroscope 3D',
+    summary:
+      'Orbit a spinning 3D gyroscope tilted at angle θ₀ under gravity torque τ = Mgd sin θ to inspect horizontal spin angular momentum L_s, steady precession Ω_p, and bobbing nutation loops.',
+    dimension: '3D',
+    learningObjectives: [
+      'Verify why gravitational torque τ = r × Mg swings L_s sideways along Ω_p rather than tipping the axle straight downward.',
+      'Explore how faster rotor spin ω_s reduces steady precession rate Ω_p = Mgd / (I_s ω_s) and stabilizes tilt.',
+    ],
+    relatedTopics: [
+      'Gyroscopic motion',
+      'Precession and nutation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\Omega_p &= \\frac{Mgd}{I_s\\omega_s} \\\\ \\vec{\\tau}_{\\text{ext}} &= \\vec{\\Omega}_p \\times \\vec{L}_s \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'If you double the wheel spin speed ω_s of a rapidly spinning gyroscope while keeping mass and pivot distance fixed, how does steady precession rate Ω_p change?',
+      options: ['Doubles', 'Quadruples', 'Halves', 'Stays unchanged'],
+      correctIndex: 2,
+      explanation: 'Since $\\Omega_p = Mgd / (I_s \\omega_s)$, doubling $\\omega_s$ cuts the steady precession rate in half.',
+    },
+  },
+  {
+    id: 'rb-euler-dzhanibekov',
+    chapterId: 'rigid-body-dynamics',
+    title: "Euler's Equations & Dzhanibekov Intermediate-Axis Instability",
+    shortTitle: 'Euler & Dzhanibekov 3D',
+    summary:
+      'Integrate full 3D torque-free Euler equations on an asymmetric T-handle wingnut and symmetric top, watching ω(t) trace Poinsot intersection curves and triggering periodic 180° Dzhanibekov flips around I₂.',
+    dimension: '3D',
+    learningObjectives: [
+      'Contrast stable wobble around the minor (I₁) and major (I₃) principal axes against exponential 180° flips around the intermediate axis (I₂).',
+      'Verify exact conservation of rotational kinetic energy K and angular momentum magnitude |L| throughout every flip cycle.',
+    ],
+    relatedTopics: [
+      "Euler's equations of rigid-body motion",
+      'Torque-free rigid-body rotation',
+      'Symmetric and asymmetric tops',
+      'Intermediate-axis instability',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I_i\\dot{\\omega}_i &= (I_j - I_k)\\omega_j\\omega_k \\\\ \\sigma &= \\Omega_0\\sqrt{\\tfrac{(I_2-I_1)(I_3-I_2)}{I_1 I_3}} \\end{aligned}',
+    quickCheck: {
+      prompt:
+        'For an asymmetric rigid spacecraft with principal inertias I₁ < I₂ < I₃ spinning torque-free in orbit, rotation is unstable and flips 180° repeatedly when initiated near:',
+      options: [
+        'The minor inertia axis I₁',
+        'The intermediate inertia axis I₂',
+        'The major inertia axis I₃',
+        'Every principal axis equally',
+      ],
+      correctIndex: 1,
+      explanation: 'Only the intermediate principal axis ($I_1 < I_2 < I_3$) yields a real positive exponential growth rate $\\sigma$ in linearized Euler equations.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -2483,6 +2681,7 @@ export const TOPICS: TopicItem[] = [
   ...ROTATIONAL_TOPICS,
   ...TORQUE_ANGULAR_TOPICS,
   ...MOMENT_INERTIA_TOPICS,
+  ...RIGID_BODY_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -2496,6 +2695,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...ROTATIONAL_EXERCISES,
   ...TORQUE_ANGULAR_EXERCISES,
   ...MOMENT_INERTIA_EXERCISES,
+  ...RIGID_BODY_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

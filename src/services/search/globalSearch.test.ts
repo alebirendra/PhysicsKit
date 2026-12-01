@@ -329,3 +329,48 @@ test('searching "radius of gyration", "parallel-axis theorem", "inertia tensor",
   );
 });
 
+test('searching "konig", "kater", "dzhanibekov", "euler\'s equations", and "12.15" finds Chapter 12 topics and simulations', () => {
+  const konigResults = searchPhysicsContent('konig');
+  assert.ok(
+    konigResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'general-rigid-body-kinetic-energy'),
+    'should find Section 12.4 General rigid-body kinetic energy (Konig) topic',
+  );
+  assert.ok(
+    konigResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'rb-translation-rolling'),
+    'should find rb-translation-rolling simulation',
+  );
+
+  const katerResults = searchPhysicsContent('kater');
+  assert.ok(
+    katerResults.some((r) => r.params?.topicId === 'compound-pendulum'),
+    'should find Section 12.8 Compound pendulum (Kater) topic',
+  );
+  assert.ok(
+    katerResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'rb-pendulums'),
+    'should find rb-pendulums simulation',
+  );
+
+  const eulerResults = searchPhysicsContent("euler's equations");
+  assert.ok(
+    eulerResults.some((r) => r.params?.topicId === 'eulers-equations'),
+    'should find Section 12.12 Eulers equations topic',
+  );
+  assert.ok(
+    eulerResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'rb-euler-dzhanibekov'),
+    'should find rb-euler-dzhanibekov simulation',
+  );
+
+  const dzhResults = searchPhysicsContent('dzhanibekov');
+  assert.ok(
+    dzhResults.some((r) => r.params?.topicId === 'intermediate-axis-instability'),
+    'should find Section 12.15 Intermediate-axis instability topic via dzhanibekov',
+  );
+
+  const secResults = searchPhysicsContent('12.15');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'intermediate-axis-instability'),
+    'should match Section 12.15 Intermediate-axis instability topic',
+  );
+});
+
+
