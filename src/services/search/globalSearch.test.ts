@@ -465,6 +465,86 @@ test('searching "young\'s modulus", "poisson\'s ratio", "torsion of cylinders", 
   );
 });
 
+test('searching "shell theorem", "gauss\'s law for gravitation", "poisson\'s equation", "binding energy", and "15.12" finds Chapter 15 Gravitation topics and simulations', () => {
+  const shellResults = searchPhysicsContent('shell theorem');
+  assert.ok(
+    shellResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'shell-theorem'),
+    'should find Section 15.7 Shell theorem topic',
+  );
+  assert.ok(
+    shellResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'grav-shell-gauss'),
+    'should find grav-shell-gauss simulation',
+  );
+
+  const gaussResults = searchPhysicsContent("gauss's law for gravitation");
+  assert.ok(
+    gaussResults.some((r) => r.params?.topicId === 'gauss-law-gravitation'),
+    'should find Section 15.8 Gauss law topic',
+  );
+
+  const poissonResults = searchPhysicsContent("poisson's equation");
+  assert.ok(
+    poissonResults.some((r) => r.params?.topicId === 'gravitational-poisson-equation'),
+    'should find Section 15.9 Poisson equation topic',
+  );
+  assert.ok(
+    poissonResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'grav-poisson-binding'),
+    'should find grav-poisson-binding simulation',
+  );
+
+  const bindingResults = searchPhysicsContent('gravitational binding energy');
+  assert.ok(
+    bindingResults.some((r) => r.params?.topicId === 'gravitational-binding-energy'),
+    'should find Section 15.12 Gravitational binding energy topic',
+  );
+
+  const secResults = searchPhysicsContent('15.12');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'gravitational-binding-energy'),
+    'should match Section 15.12 topic',
+  );
+});
+
+test('searching "areal velocity", "binet\'s equation", "bertrand\'s theorem", "scattering", and "16.15" finds Chapter 16 Central-Force topics and simulations', () => {
+  const arealResults = searchPhysicsContent('areal velocity');
+  assert.ok(
+    arealResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'areal-velocity-kepler'),
+    'should find Section 16.5 Areal velocity topic',
+  );
+  assert.ok(
+    arealResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cf-areal-effective'),
+    'should find cf-areal-effective simulation',
+  );
+
+  const binetResults = searchPhysicsContent("binet's equation");
+  assert.ok(
+    binetResults.some((r) => r.params?.topicId === 'binets-equation'),
+    'should find Section 16.8 Binets equation topic',
+  );
+  assert.ok(
+    binetResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cf-binet-laws'),
+    'should find cf-binet-laws simulation',
+  );
+
+  const bertrandResults = searchPhysicsContent("bertrand's theorem");
+  assert.ok(
+    bertrandResults.some((r) => r.params?.topicId === 'bertrands-theorem'),
+    'should find Section 16.14 Bertrands theorem topic',
+  );
+  assert.ok(
+    bertrandResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cf-bertrand-scattering'),
+    'should find cf-bertrand-scattering simulation',
+  );
+
+  const secResults = searchPhysicsContent('16.15');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'scattering-in-central-potentials'),
+    'should match Section 16.15 Scattering in central potentials topic',
+  );
+});
+
+
+
 
 
 

@@ -45,7 +45,11 @@ export function VectorsChapterPage({
   const topics = getTopicsForChapter(chapter.id);
   const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
   const labName =
-    chapter.id === 'elasticity'
+    chapter.id === 'central-force-motion'
+      ? 'Central-Force Lab'
+      : chapter.id === 'gravitation'
+      ? 'Gravitation Lab'
+      : chapter.id === 'elasticity'
       ? 'Elasticity Lab'
       : chapter.id === 'statics'
       ? 'Statics Lab'
@@ -258,7 +262,7 @@ export function VectorsChapterPage({
                 <span className="font-semibold text-slate-800">Given:</span>
                 {activeTopic.workedExample.given.map((g, i) => (
                   <span key={i}>
-                    <MathBlock latex={g} displayMode={false} />
+                    {g.includes('$') ? <MathText text={g} /> : <MathBlock latex={g} displayMode={false} />}
                     {i < activeTopic.workedExample.given.length - 1 ? ' , ' : ''}
                   </span>
                 ))}

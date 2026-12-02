@@ -164,6 +164,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'rigid-body-dynamics', label: 'Ch. 12 · Rigid-Body' },
               { id: 'statics', label: 'Ch. 13 · Statics' },
               { id: 'elasticity', label: 'Ch. 14 · Elasticity' },
+              { id: 'gravitation', label: 'Ch. 15 · Gravitation' },
+              { id: 'central-force-motion', label: 'Ch. 16 · Central Force' },
             ].map((ch) => (
               <button
                 key={ch.id}
@@ -246,7 +248,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
                 </div>
               )}
 
-              {q.type === 'numerical' && q.numericAnswer !== undefined ? (
+              {q.numericAnswer !== undefined && !q.options?.length ? (
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <label htmlFor={`num-${q.id}`} className="sr-only">
@@ -327,7 +329,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
                         <XCircle className="w-4 h-4 text-red-700" aria-hidden="true" />
                         <span>
                           Incorrect
-                          {q.type === 'numerical' && q.numericAnswer !== undefined
+                          {q.numericAnswer !== undefined && !q.options?.length
                             ? ` · Expected ${q.numericAnswer}${q.unit ? ` ${q.unit}` : ''}`
                             : ''}
                         </span>

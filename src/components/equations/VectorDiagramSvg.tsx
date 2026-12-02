@@ -44,6 +44,16 @@ import {
   ElasticityPracticeSvgContent,
   ElasticityTopicSvgContent,
 } from './ElasticityDiagrams';
+import {
+  GRAVITATION_DIAGRAM_KINDS,
+  GravitationPracticeSvgContent,
+  GravitationTopicSvgContent,
+} from './GravitationDiagrams';
+import {
+  CENTRAL_FORCE_DIAGRAM_KINDS,
+  CentralForcePracticeSvgContent,
+  CentralForceTopicSvgContent,
+} from './CentralForceDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1213,6 +1223,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isRigidBody = RIGID_BODY_DIAGRAM_KINDS.has(spec.kind);
   const isStatics = STATICS_DIAGRAM_KINDS.has(spec.kind);
   const isElasticity = ELASTICITY_DIAGRAM_KINDS.has(spec.kind);
+  const isGravitation = GRAVITATION_DIAGRAM_KINDS.has(spec.kind);
+  const isCentralForce = CENTRAL_FORCE_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1255,6 +1267,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <StaticsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isElasticity ? (
           <ElasticityTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isGravitation ? (
+          <GravitationTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isCentralForce ? (
+          <CentralForceTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1644,6 +1660,16 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'elasticity-beam-bending' ||
             diagram.kind === 'elasticity-column-buckling') && (
             <ElasticityPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'grav-inverse-square-pair' ||
+            diagram.kind === 'grav-shell-gauss-profile' ||
+            diagram.kind === 'grav-self-binding-layers') && (
+            <GravitationPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'cf-areal-sweep' ||
+            diagram.kind === 'cf-ueff-stability-curve' ||
+            diagram.kind === 'cf-rutherford-impact') && (
+            <CentralForcePracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

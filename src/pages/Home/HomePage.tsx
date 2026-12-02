@@ -40,8 +40,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const rigidBodyChapter = CHAPTERS.find((c) => c.id === 'rigid-body-dynamics');
   const staticsChapter = CHAPTERS.find((c) => c.id === 'statics');
   const elasticityChapter = CHAPTERS.find((c) => c.id === 'elasticity');
+  const gravitationChapter = CHAPTERS.find((c) => c.id === 'gravitation');
+  const centralForceChapter = CHAPTERS.find((c) => c.id === 'central-force-motion');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['inertia-products-tensor', 'rb-euler-dzhanibekov', 'statics-ladder-beam', 'elasticity-beam-torsion'].includes(s.id),
+    ['statics-ladder-beam', 'elasticity-beam-torsion', 'grav-shell-gauss', 'cf-bertrand-scattering'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -131,6 +133,18 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const elastProgressPct = elasticityChapter
     ? Math.round((elasticityDone / Math.max(1, elasticityChapter.topicIds.length)) * 100)
     : 0;
+  const gravitationDone = gravitationChapter
+    ? gravitationChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const gravProgressPct = gravitationChapter
+    ? Math.round((gravitationDone / Math.max(1, gravitationChapter.topicIds.length)) * 100)
+    : 0;
+  const centralForceDone = centralForceChapter
+    ? centralForceChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const cfMotionProgressPct = centralForceChapter
+    ? Math.round((centralForceDone / Math.max(1, centralForceChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -149,7 +163,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, and Elasticity.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, and Central-Force Motion.
           </p>
 
           {/* Hero Search Bar */}
@@ -207,10 +221,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'elasticity' })}
+              onClick={() => onNavigate('chapter', { chapterId: 'central-force-motion' })}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>Ch. 14: Elasticity</span>
+              <span>Ch. 16: Central-Force Motion</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
           </div>
@@ -232,7 +246,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: momentInertiaChapter, pct: moiProgressPct, unit: 'sections', featured: false },
             { ch: rigidBodyChapter, pct: rbProgressPct, unit: 'sections', featured: false },
             { ch: staticsChapter, pct: statProgressPct, unit: 'sections', featured: false },
-            { ch: elasticityChapter, pct: elastProgressPct, unit: 'sections', featured: true },
+            { ch: elasticityChapter, pct: elastProgressPct, unit: 'sections', featured: false },
+            { ch: gravitationChapter, pct: gravProgressPct, unit: 'sections', featured: false },
+            { ch: centralForceChapter, pct: cfMotionProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -301,7 +317,11 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'elasticity'
+                    {sim.chapterId === 'central-force-motion'
+                      ? 'Central-Force Lab'
+                      : sim.chapterId === 'gravitation'
+                      ? 'Gravitation Lab'
+                      : sim.chapterId === 'elasticity'
                       ? 'Elasticity Lab'
                       : sim.chapterId === 'statics'
                       ? 'Statics Lab'
@@ -419,7 +439,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
         <div className="lg:col-span-5 space-y-4">
           <h2 className="text-xl font-bold text-slate-900">Popular Chapters</h2>
           <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
-            {CHAPTERS.slice(0, 14).map((ch) => (
+            {CHAPTERS.slice(0, 16).map((ch) => (
               <div key={ch.id} className="p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs text-slate-500">

@@ -64,7 +64,11 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'elasticity-lab-suite') {
+                  if (res.id === 'central-force-lab-suite') {
+                    onNavigate('simulations', { simId: 'cf-areal-effective' });
+                  } else if (res.id === 'gravitation-lab-suite') {
+                    onNavigate('simulations', { simId: 'grav-universal-field' });
+                  } else if (res.id === 'elasticity-lab-suite') {
                     onNavigate('simulations', { simId: 'elasticity-stress-poisson' });
                   } else if (res.id === 'statics-lab-suite') {
                     onNavigate('simulations', { simId: 'statics-concurrent-couples' });

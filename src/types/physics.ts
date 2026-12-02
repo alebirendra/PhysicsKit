@@ -70,7 +70,15 @@ export type SimulationId =
   | 'elasticity-stress-poisson'
   | 'elasticity-moduli-bulk'
   | 'elasticity-beam-torsion'
-  | 'elasticity-buckling';
+  | 'elasticity-buckling'
+  | 'grav-universal-field'
+  | 'grav-continuous-shapes'
+  | 'grav-shell-gauss'
+  | 'grav-poisson-binding'
+  | 'cf-areal-effective'
+  | 'cf-circular-stability'
+  | 'cf-binet-laws'
+  | 'cf-bertrand-scattering';
 
 export interface Vector2D {
   x: number;
@@ -339,7 +347,34 @@ export interface TopicDiagramSpec {
     | 'elast-potential-energy'
     | 'elast-bending-beams'
     | 'elast-torsion-cylinders'
-    | 'elast-stability-buckling';
+    | 'elast-stability-buckling'
+    | 'grav-universal-law'
+    | 'grav-field-lines'
+    | 'grav-potential-well'
+    | 'grav-potential-energy'
+    | 'grav-continuous-dist'
+    | 'grav-spherical-bodies'
+    | 'grav-shell-theorem'
+    | 'grav-gauss-law'
+    | 'grav-poisson-eq'
+    | 'grav-laplace-eq'
+    | 'grav-self-energy'
+    | 'grav-binding-energy'
+    | 'cf-definition'
+    | 'cf-properties'
+    | 'cf-angular-momentum'
+    | 'cf-planar-motion'
+    | 'cf-areal-velocity'
+    | 'cf-effective-potential'
+    | 'cf-radial-eq'
+    | 'cf-binet-eq'
+    | 'cf-circular-orbits'
+    | 'cf-orbit-stability'
+    | 'cf-inverse-square'
+    | 'cf-inverse-cube'
+    | 'cf-harmonic-potential'
+    | 'cf-bertrand-theorem'
+    | 'cf-scattering';
   caption: string;
 }
 
@@ -453,7 +488,13 @@ export interface PracticeQuestion {
           | 'statics-beam-loads'
           | 'elasticity-tensile-poisson'
           | 'elasticity-beam-bending'
-          | 'elasticity-column-buckling';
+          | 'elasticity-column-buckling'
+          | 'grav-inverse-square-pair'
+          | 'grav-shell-gauss-profile'
+          | 'grav-self-binding-layers'
+          | 'cf-areal-sweep'
+          | 'cf-ueff-stability-curve'
+          | 'cf-rutherford-impact';
         title: string;
       };
   options?: string[];

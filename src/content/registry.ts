@@ -35,6 +35,10 @@ import { STATICS_TOPICS } from './subjects/classicalMechanics/statics/topics';
 import { STATICS_EXERCISES } from './subjects/classicalMechanics/statics/exercises';
 import { ELASTICITY_TOPICS } from './subjects/classicalMechanics/elasticity/topics';
 import { ELASTICITY_EXERCISES } from './subjects/classicalMechanics/elasticity/exercises';
+import { GRAVITATION_TOPICS } from './subjects/classicalMechanics/gravitation/topics';
+import { GRAVITATION_EXERCISES } from './subjects/classicalMechanics/gravitation/exercises';
+import { CENTRAL_FORCE_TOPICS } from './subjects/classicalMechanics/centralForce/topics';
+import { CENTRAL_FORCE_EXERCISES } from './subjects/classicalMechanics/centralForce/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -60,6 +64,7 @@ export const SUBJECTS: SubjectItem[] = [
       'statics',
       'elasticity',
       'gravitation',
+      'central-force-motion',
       'oscillations',
     ],
     resourceIds: [
@@ -78,6 +83,8 @@ export const SUBJECTS: SubjectItem[] = [
       'rigid-body-lab-suite',
       'statics-lab-suite',
       'elasticity-lab-suite',
+      'gravitation-lab-suite',
+      'central-force-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -137,7 +144,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion'],
     status: 'available',
   },
   {
@@ -295,6 +302,28 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'gravitation-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Newtonian Gravitation, Shell Theorem, Gauss & Binding Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring inverse-square gravity and escape energy wells, continuous rings/disks/rods, Newton’s Shell Theorem and Gauss’s law, Poisson vs. Laplace potential curvature, and planetary gravitational self/binding energy.',
+    chapterIds: ['gravitation'],
+    status: 'available',
+  },
+  {
+    id: 'central-force-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Central-Force Orbits, Binet, Bertrand & Scattering Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring angular momentum conservation and areal sweep, effective potential energy wells, circular orbit stability vs. power exponent n, Binet conics/spirals/harmonic ellipses, Bertrand closure, and Rutherford scattering cross sections.',
+    chapterIds: ['central-force-motion'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -302,7 +331,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion'],
     status: 'available',
   },
 ];
@@ -1291,21 +1320,137 @@ export const CHAPTERS: ChapterItem[] = [
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 15,
-    title: 'Gravitation',
-    summary: 'Universal gravitation, orbital mechanics, and Kepler’s laws.',
-    estimatedMinutes: 90,
-    status: 'coming-soon',
-    learningObjectives: [],
-    keyEquations: [],
-    topicIds: [],
-    simulationIds: [],
-    modules: [],
+    title: 'Newtonian Gravitation',
+    summary:
+      'Master universal inverse-square gravitation, vector field g(r), scalar potential Φ(r), orbital/escape potential energy, continuous mass distributions, spherical bodies and the Shell Theorem, Gauss’s law, Poisson’s and Laplace’s equations, and gravitational self/binding energy.',
+    estimatedMinutes: 155,
+    status: 'available',
+    learningObjectives: [
+      'Apply Newton’s universal law of gravitation, local field superposition g = Σ(−Gmᵢr̂ᵢ/rᵢ²), and scalar potential Φ(r) = −GM/r with escape criteria.',
+      'Integrate continuous rings, disks, and rods, and determine interior vs. exterior spherical fields via Newton’s Shell Theorem and Gauss’s law ∮ g · dA = −4πG M_enc.',
+      'Distinguish Poisson’s equation ∇²Φ = 4πGρ inside matter from Laplace’s equation ∇²Φ = 0 in vacuum, and evaluate planetary self-energy U_self = −k_g GM²/R and binding energy E_b.',
+    ],
+    keyEquations: [
+      {
+        label: 'Universal Force, Field & Potential',
+        latex: '\\mathbf{g}(\\mathbf{r}) = -\\frac{GM}{r^2}\\hat{\\mathbf{r}}, \\qquad \\Phi(r) = -\\frac{GM}{r}, \\qquad U(r) = m\\Phi(r)',
+        meaning: 'Vector field is the negative gradient of scalar potential; bound orbits satisfy E = K + U < 0.',
+      },
+      {
+        label: 'Gauss’s Law & Shell Theorem',
+        latex: '\\oint_{S} \\mathbf{g}\\cdot d\\mathbf{A} = -4\\pi G M_{\\text{enc}}, \\qquad g_{\\text{shell}}(r < R) = 0',
+        meaning: 'Only enclosed concentric mass contributes radially inward; hollow spherical cavities are force-free.',
+      },
+      {
+        label: 'Poisson & Laplace Equations',
+        latex: '\\nabla^2 \\Phi = 4\\pi G \\rho(\\mathbf{r}) \\quad (\\text{matter}), \\qquad \\nabla^2 \\Phi = 0 \\quad (\\text{vacuum})',
+        meaning: 'Relates local potential curvature directly to mass density and guarantees smoothness in empty space.',
+      },
+      {
+        label: 'Gravitational Self & Binding Energy',
+        latex: 'U_{\\text{self}} = -k_g\\frac{GM^2}{R}, \\qquad E_b = -U_{\\text{self}} = \\frac{3GM^2}{5R}\\;(\\text{uniform})',
+        meaning: 'Total energy released in assembling a self-gravitating body or needed to disperse it to infinity.',
+      },
+    ],
+    topicIds: GRAVITATION_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'grav-universal-field',
+      'grav-continuous-shapes',
+      'grav-shell-gauss',
+      'grav-poisson-binding',
+    ],
+    modules: [
+      ...GRAVITATION_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-gravitation-lab',
+        kind: 'simulation',
+        title: 'Interactive Newtonian Gravitation Lab',
+        refId: 'grav-universal-field',
+      },
+      {
+        id: 'mod-gravitation-practice',
+        kind: 'exercise-set',
+        title: 'Newtonian Gravitation Practice Set',
+        refId: 'gravitation',
+      },
+    ],
+  },
+  {
+    id: 'central-force-motion',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 16,
+    title: 'Central-Force Motion',
+    summary:
+      'Master central forces, angular momentum conservation, planar orbital reduction, Kepler’s equal-areas law, effective potential energy wells, the radial equation of motion, Binet’s equation, circular orbits and stability, inverse-square/inverse-cube/harmonic potentials, Bertrand’s theorem, and central-potential scattering.',
+    estimatedMinutes: 175,
+    status: 'available',
+    learningObjectives: [
+      'Derive conservation of vector angular momentum, planar confinement (r · L = 0), and constant areal velocity dA/dt = L/(2m) for any central force F(r) = f(r)r̂.',
+      'Formulate 1D radial dynamics via effective potential U_eff(r) = U(r) + L²/(2mr²) and transform orbital geometry using Binet’s equation u″ + u = −(m/L²u²)f(1/u).',
+      'Determine circular orbit existence and curvature stability criteria (n > −3, ω_r/ω_θ = √(n + 3)), and contrast inverse-square conics, inverse-cube Cotes spirals, and origin-centered harmonic ellipses.',
+      'Explain Bertrand’s uniqueness theorem for closed orbits (n = −2 and n = +1) and calculate Rutherford hyperbolic deflection angles and differential cross sections dσ/dΩ.',
+    ],
+    keyEquations: [
+      {
+        label: 'Central Force, Areal Velocity & Effective Potential',
+        latex: '\\vec{F} = f(r)\\hat{\\mathbf{r}}, \\qquad \\frac{dA}{dt} = \\frac{L}{2m}, \\qquad U_{\\text{eff}}(r) = U(r) + \\frac{L^2}{2mr^2}',
+        meaning: 'Zero central torque locks motion to a fixed plane and creates a centrifugal barrier.',
+      },
+      {
+        label: "Radial ODE & Binet's Orbit Equation",
+        latex: 'm\\ddot{r} = f(r) + \\frac{L^2}{mr^3}, \\qquad \\frac{d^2 u}{d\\theta^2} + u = -\\frac{m}{L^2 u^2}f\\!\\left(\\frac{1}{u}\\right)\\;\\left(u = \\frac{1}{r}\\right)',
+        meaning: 'Separates radial acceleration and maps force laws directly into polar trajectory geometry.',
+      },
+      {
+        label: 'Circular Stability & Bertrand Closure',
+        latex: 'U_{\\text{eff}}\'\'(r_0) = \\frac{L^2}{mr_0^4}(n + 3) > 0, \\qquad \\frac{\\omega_r}{\\omega_\\theta} = \\sqrt{n + 3}',
+        meaning: 'Only n = −2 (−k/r) and n = +1 (½kr²) guarantee closed bounded orbits for all eccentricities.',
+      },
+      {
+        label: 'Central-Potential Scattering (Rutherford)',
+        latex: 'b = \\frac{k}{2E}\\cot\\!\\left(\\frac{\\theta_{\\text{scat}}}{2}\\right), \\qquad \\frac{d\\sigma}{d\\Omega} = \\left(\\frac{k}{4E}\\right)^{\\!2}\\frac{1}{\\sin^4(\\theta/2)}',
+        meaning: 'Links impact parameter b to hyperbolic deflection angle and differential cross section.',
+      },
+    ],
+    topicIds: CENTRAL_FORCE_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'cf-areal-effective',
+      'cf-circular-stability',
+      'cf-binet-laws',
+      'cf-bertrand-scattering',
+    ],
+    modules: [
+      ...CENTRAL_FORCE_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-central-force-lab',
+        kind: 'simulation',
+        title: 'Interactive Central-Force Motion Lab',
+        refId: 'cf-areal-effective',
+      },
+      {
+        id: 'mod-central-force-practice',
+        kind: 'exercise-set',
+        title: 'Central-Force Motion Practice Set',
+        refId: 'central-force-motion',
+      },
+    ],
   },
   {
     id: 'oscillations',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
-    number: 16,
+    number: 17,
     title: 'Oscillations',
     summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
     estimatedMinutes: 95,
@@ -3079,6 +3224,218 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Clamping both ends halves the effective length ($K = 0.5$), multiplying $P_{\\text{cr}} \\propto 1/K^2$ by $4\\times$ over pinned-pinned.',
     },
   },
+  {
+    id: 'grav-universal-field',
+    chapterId: 'gravitation',
+    title: 'Universal Law, Field & Potential Energy',
+    shortTitle: 'Field & Potential',
+    summary:
+      'Vary source mass M₁, probe mass m₂, and separation r to explore inverse-square gravitational attraction, circular/escape speeds, and negative U(r) energy wells.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify inverse-square scaling g ∝ 1/r² and mutual action-reaction symmetry F₁₂ = −F₂₁.',
+      'Contrast bound states (E = K + U < 0) against the escape threshold E ≥ 0 (v_esc = √2 v_circ).',
+    ],
+    relatedTopics: [
+      "Newton's universal law of gravitation",
+      'Gravitational field',
+      'Gravitational potential',
+      'Gravitational potential energy',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{g} &= -\\frac{GM}{r^2}\\hat{\\mathbf{r}}, \\; \\Phi = -\\frac{GM}{r} \\\\ E &= \\frac{1}{2}mv^2 - \\frac{GMm}{r} \\end{aligned}',
+    quickCheck: {
+      prompt: 'If a spacecraft doubles its orbital distance r from Earth’s center, by what factor does Earth’s gravitational field g(r) change?',
+      options: ['1/2', '1/4', '1/8', '2'],
+      correctIndex: 1,
+      explanation: 'Since $g(r) = GM/r^2$, doubling $r$ reduces the field by $1/2^2 = 1/4$.',
+    },
+  },
+  {
+    id: 'grav-continuous-shapes',
+    chapterId: 'gravitation',
+    title: 'Continuous Mass Distributions',
+    shortTitle: 'Ring, Disk & Rod',
+    summary:
+      'Compare exact integrated axial fields of rings, disks, and finite rods against the point-mass 1/z² asymptote and locate the ring peak at z = a/√2.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe transverse symmetry cancellation leaving axial pull g_z along the symmetry axis.',
+      'Compare near-field finiteness (ring zero at center, disk limit 2πGσ) against far-field point-mass recovery.',
+    ],
+    relatedTopics: [
+      'Gravitational field of continuous distributions',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} g_{\\text{ring}} &= \\frac{GMz}{(z^2+a^2)^{3/2}} \\\\ g_{\\text{rod}} &= \\frac{GM}{d(d+L)} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Where along the central axis z ≥ 0 does the gravitational field of a uniform thin ring of radius a reach its maximum?',
+      options: ['At z = 0', 'At z = a/√2', 'At z = a', 'At z → ∞'],
+      correctIndex: 1,
+      explanation: 'Differentiating $z(z^2+a^2)^{-3/2}$ sets $a^2 - 2z^2 = 0$, giving maximum axial gravity at $z = a/\\sqrt{2}$.',
+    },
+  },
+  {
+    id: 'grav-shell-gauss',
+    chapterId: 'gravitation',
+    title: "Shell Theorem & Gauss's Law",
+    shortTitle: 'Shell & Gauss',
+    summary:
+      'Sweep a spherical Gaussian surface S(r) inside cavities, solid walls, and exterior space to verify M_enc(r), flux Φ_g = −4πG M_enc, and constant cavity potential.',
+    dimension: '2D',
+    learningObjectives: [
+      'Confirm that g(r) = 0 and Φ(r) is flat inside hollow spherical shells regardless of position.',
+      'Watch g(r) rise linearly inside uniform spheres before decaying as 1/r² outside.',
+    ],
+    relatedTopics: [
+      'Gravitational field of spherical bodies',
+      'Shell theorem',
+      "Gauss's law for gravitation",
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\oint \\mathbf{g}\\cdot d\\mathbf{A} &= -4\\pi G M_{\\text{enc}} \\\\ g_{\\text{shell}}(r < R) &= 0 \\end{aligned}',
+    quickCheck: {
+      prompt: 'Inside a uniform spherical planet of radius R, how does gravitational field magnitude g(r) vary with distance r from the center?',
+      options: ['Constant g₀', 'Proportional to r', 'Proportional to 1/r²', 'Zero everywhere inside'],
+      correctIndex: 1,
+      explanation: 'Enclosed mass scales as $r^3$ while inverse-square area scales as $1/r^2$, leaving $g(r) \\propto r$.',
+    },
+  },
+  {
+    id: 'grav-poisson-binding',
+    chapterId: 'gravitation',
+    title: 'Poisson, Laplace & Binding Energy',
+    shortTitle: 'Poisson & Binding',
+    summary:
+      'Contrast Poisson’s interior curvature ∇²Φ = 4πGρ against Laplace’s vacuum cancellation ∇²Φ = 0, and compare planetary binding energy E_b = k_g GM²/R across density profiles.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify the radial Laplacian identity Φ\'\' + (2/r)Φ\' = 4πGρ inside matter vs. 0 in cavities and vacuum.',
+      'Compare structural factor k_g across uniform spheres (3/5), differentiated core-mantle models, and n=1 polytropes (3/4).',
+    ],
+    relatedTopics: [
+      "Poisson's equation",
+      "Laplace's equation",
+      'Gravitational self-energy',
+      'Gravitational binding energy',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\nabla^2\\Phi &= 4\\pi G\\rho \\;\\;(\\text{vacuum: } 0) \\\\ E_b &= -U_{\\text{self}} = k_g\\frac{GM^2}{R} \\end{aligned}',
+    quickCheck: {
+      prompt: 'How does central concentration (higher density toward the core) affect gravitational binding energy E_b for fixed total mass M and radius R?',
+      options: [
+        'It lowers E_b below (3/5)GM²/R.',
+        'It leaves E_b identical to a uniform sphere.',
+        'It increases factor k_g and raises E_b.',
+        'It makes U_self positive.',
+      ],
+      correctIndex: 2,
+      explanation: 'Packing mass deeper inside the potential well releases more assembly energy, increasing $k_g$ above $0.60$.',
+    },
+  },
+  {
+    id: 'cf-areal-effective',
+    chapterId: 'central-force-motion',
+    title: 'Areal Velocity & Effective Potential',
+    shortTitle: 'Areal & U_eff',
+    summary:
+      'Explore angular momentum conservation L = mrv sin φ, equal swept areas dA/dt = L/(2m), and the 1D centrifugal-barrier effective potential well U_eff(r).',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that areal velocity dA/dt = L/(2m) remains strictly invariant around eccentric orbits.',
+      'Locate radial turning points r_min and r_max where horizontal energy E intersects U_eff(r).',
+    ],
+    relatedTopics: [
+      'Definition of central forces',
+      'Conservation of angular momentum',
+      'Areal velocity',
+      'Effective potential',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\frac{dA}{dt} &= \\frac{L}{2m} = \\text{const} \\\\ U_{\\text{eff}}(r) &= U(r) + \\frac{L^2}{2mr^2} \\end{aligned}',
+    quickCheck: {
+      prompt: 'At a radial turning point (periapsis r_min or apoapsis r_max) on an effective potential diagram, which quantity vanishes?',
+      options: ['Angular momentum L', 'Radial velocity ṙ', 'Transverse speed v_⊥', 'Centrifugal barrier'],
+      correctIndex: 1,
+      explanation: 'At E = U_eff(r), radial kinetic energy ½mṙ² = 0 so radial speed ṙ stops while transverse motion L/(mr) continues.',
+    },
+  },
+  {
+    id: 'cf-circular-stability',
+    chapterId: 'central-force-motion',
+    title: 'Circular Orbits & Curvature Stability',
+    shortTitle: 'Circular Stability',
+    summary:
+      'Vary power exponent n in f(r) = −k rⁿ and radial perturbation δr to test the U_eff″(r₀) > 0 stability threshold (n > −3) and inspect precessing rosettes.',
+    dimension: '2D',
+    learningObjectives: [
+      'Confirm that circular orbits collapse or run away whenever attractive force exponent n ≤ −3.',
+      'Connect radial-to-orbital frequency ratio √(n + 3) directly to apsidal angle Δθ_aps = π/√(n + 3).',
+    ],
+    relatedTopics: ['Circular orbits', 'Stability of circular orbits'],
+    keyEquationLatex:
+      '\\begin{aligned} U_{\\text{eff}}\'\'(r_0) &= \\frac{L^2}{mr_0^4}(n + 3) > 0 \\\\ \\frac{\\omega_r}{\\omega_\\theta} &= \\sqrt{n + 3} \\end{aligned}',
+    quickCheck: {
+      prompt: 'For attractive power-law forces f(r) = −k rⁿ, what is the stability boundary separating oscillating rosettes from unstable collapse?',
+      options: ['n > −1', 'n > −2', 'n > −3', 'n > 0'],
+      correctIndex: 2,
+      explanation: 'Second derivative U_eff″(r₀) is proportional to (n + 3), turning positive strictly when n > −3.',
+    },
+  },
+  {
+    id: 'cf-binet-laws',
+    chapterId: 'central-force-motion',
+    title: "Binet's Equation & Force Laws",
+    shortTitle: 'Binet & Conics',
+    summary:
+      'Compare inverse-square conics (−k/r²), inverse-cube Cotes spirals (−k/r³), and origin-centered harmonic ellipses (−kr) alongside reciprocal waveform u(θ) = 1/r.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast focus-centered Kepler conics against center-symmetric isotropic harmonic ellipses.',
+      'Observe the critical L² = mk boundary separating inverse-cube scattering from inward plunge.',
+    ],
+    relatedTopics: [
+      "Binet's equation",
+      'Inverse-square force',
+      'Inverse-cube force',
+      'Harmonic central-force potential',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\frac{d^2u}{d\\theta^2} + u &= -\\frac{m}{L^2u^2}f\\!\\left(\\frac{1}{u}\\right) \\\\ r(\\theta) &= \\frac{p}{1 + e\\cos\\theta} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Under an attractive inverse-cube force f(r) = −k/r³, when does a particle plunge endlessly inward to r = 0?',
+      options: ['Whenever E > 0', 'Whenever L² < mk (β² < 0)', 'Whenever L² > mk', 'Never; centrifugal barrier always stops it'],
+      correctIndex: 1,
+      explanation: 'For U_eff(r) = (L² − mk)/(2mr²), L² < mk makes the net coefficient negative all the way down to r → 0.',
+    },
+  },
+  {
+    id: 'cf-bertrand-scattering',
+    chapterId: 'central-force-motion',
+    title: "Bertrand's Theorem & Scattering",
+    shortTitle: 'Bertrand & Scattering',
+    summary:
+      'Verify why only n = −2 and n = +1 guarantee closed bounded orbits, and explore repulsive/attractive hyperbolic scattering deflection θ_scat and Rutherford cross section dσ/dΩ.',
+    dimension: '2D',
+    learningObjectives: [
+      'Test bound trajectories across exponents n to isolate the two unique closed Bertrand potentials.',
+      'Tune impact parameter b and energy E to measure hyperbolic deflection angle θ_scat and r_min.',
+    ],
+    relatedTopics: ["Bertrand's theorem", 'Scattering in central potentials'],
+    keyEquationLatex:
+      '\\begin{aligned} n \\in \\{-2, +1\\} &: \\text{Closed Orbits} \\\\ \\tan\\!\\left(\\frac{\\theta_{\\text{scat}}}{2}\\right) &= \\frac{k}{2Eb} \\end{aligned}',
+    quickCheck: {
+      prompt: 'If a particle enters a repulsive 1/r² scatterer with smaller impact parameter b (more head-on aim), how do θ_scat and r_min respond?',
+      options: [
+        'θ_scat increases and r_min decreases',
+        'θ_scat decreases and r_min increases',
+        'Both increase',
+        'Both decrease',
+      ],
+      correctIndex: 0,
+      explanation: 'Smaller impact parameter passes closer to target O (smaller r_min) where the repulsive force is stronger, producing a larger deflection angle θ_scat.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -3096,6 +3453,8 @@ export const TOPICS: TopicItem[] = [
   ...RIGID_BODY_TOPICS,
   ...STATICS_TOPICS,
   ...ELASTICITY_TOPICS,
+  ...GRAVITATION_TOPICS,
+  ...CENTRAL_FORCE_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -3112,6 +3471,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...RIGID_BODY_EXERCISES,
   ...STATICS_EXERCISES,
   ...ELASTICITY_EXERCISES,
+  ...GRAVITATION_EXERCISES,
+  ...CENTRAL_FORCE_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

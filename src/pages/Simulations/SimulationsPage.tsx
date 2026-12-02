@@ -15,6 +15,8 @@ import { MomentOfInertiaLab } from '../../simulations/momentOfInertia/MomentOfIn
 import { RigidBodyLab } from '../../simulations/rigidBody/RigidBodyLab';
 import { StaticsLab } from '../../simulations/statics/StaticsLab';
 import { ElasticityLab } from '../../simulations/elasticity/ElasticityLab';
+import { GravitationLab } from '../../simulations/gravitation/GravitationLab';
+import { CentralForceLab } from '../../simulations/centralForce/CentralForceLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -28,7 +30,11 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'elasticity'
+    simConfig?.chapterId === 'central-force-motion'
+      ? 'central-force-motion'
+      : simConfig?.chapterId === 'gravitation'
+      ? 'gravitation'
+      : simConfig?.chapterId === 'elasticity'
       ? 'elasticity'
       : simConfig?.chapterId === 'statics'
       ? 'statics'
@@ -57,7 +63,11 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'elasticity'
+    activeChapterId === 'central-force-motion'
+      ? 'Interactive Central-Force Motion Lab'
+      : activeChapterId === 'gravitation'
+      ? 'Interactive Newtonian Gravitation Lab'
+      : activeChapterId === 'elasticity'
       ? 'Interactive Elasticity & Deformation Lab'
       : activeChapterId === 'statics'
       ? 'Interactive Statics Lab'
@@ -232,6 +242,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 14 · Elasticity
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('grav-universal-field')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'gravitation' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 15 · Gravitation
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('cf-areal-effective')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'central-force-motion' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 16 · Central Force
+            </button>
           </div>
 
           <button
@@ -259,7 +287,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'elasticity' ? (
+      {activeChapterId === 'central-force-motion' ? (
+        <CentralForceLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'gravitation' ? (
+        <GravitationLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'elasticity' ? (
         <ElasticityLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}
