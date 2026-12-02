@@ -64,7 +64,11 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'shm-lab-suite') {
+                  if (res.id === 'coupled-oscillations-lab-suite') {
+                    onNavigate('simulations', { simId: 'co-two-spring-modes' });
+                  } else if (res.id === 'damped-forced-lab-suite') {
+                    onNavigate('simulations', { simId: 'df-damped-regimes' });
+                  } else if (res.id === 'shm-lab-suite') {
                     onNavigate('simulations', { simId: 'shm-kinematics-energy' });
                   } else if (res.id === 'orbital-mechanics-lab-suite') {
                     onNavigate('simulations', { simId: 'orb-two-body-kepler' });

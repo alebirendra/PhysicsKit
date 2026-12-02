@@ -43,6 +43,10 @@ import { ORBITAL_MECHANICS_TOPICS } from './subjects/classicalMechanics/orbitalM
 import { ORBITAL_MECHANICS_EXERCISES } from './subjects/classicalMechanics/orbitalMechanics/exercises';
 import { SHM_TOPICS } from './subjects/classicalMechanics/shm/topics';
 import { SHM_EXERCISES } from './subjects/classicalMechanics/shm/exercises';
+import { DAMPED_FORCED_TOPICS } from './subjects/classicalMechanics/dampedForced/topics';
+import { DAMPED_FORCED_EXERCISES } from './subjects/classicalMechanics/dampedForced/exercises';
+import { COUPLED_OSCILLATIONS_TOPICS } from './subjects/classicalMechanics/coupledOscillations/topics';
+import { COUPLED_OSCILLATIONS_EXERCISES } from './subjects/classicalMechanics/coupledOscillations/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -71,6 +75,8 @@ export const SUBJECTS: SubjectItem[] = [
       'central-force-motion',
       'orbital-mechanics',
       'oscillations',
+      'damped-forced-oscillations',
+      'coupled-oscillations',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -92,6 +98,8 @@ export const SUBJECTS: SubjectItem[] = [
       'central-force-lab-suite',
       'orbital-mechanics-lab-suite',
       'shm-lab-suite',
+      'damped-forced-lab-suite',
+      'coupled-oscillations-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -151,7 +159,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations'],
     status: 'available',
   },
   {
@@ -353,6 +361,28 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'damped-forced-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Damped, Resonance & Mechanical Impedance Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring underdamped, critically damped, and overdamped motion, logarithmic decrement and Q-factor ringdown, transient + steady forced oscillations, amplitude/phase resonance, absorbed power bandwidth, and complex mechanical impedance.',
+    chapterIds: ['damped-forced-oscillations'],
+    status: 'available',
+  },
+  {
+    id: 'coupled-oscillations-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Coupled Oscillations, Normal Modes & Dispersion Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring two-mass coupled springs and normal coordinates, eigenvalue formulation and M-orthogonality, coupled pendulums, weak-coupling energy beats, and N-particle lattice chains converging toward continuous string harmonics.',
+    chapterIds: ['coupled-oscillations'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -360,7 +390,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations'],
     status: 'available',
   },
 ];
@@ -1604,6 +1634,138 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Simple Harmonic Motion Practice Set',
         refId: 'oscillations',
+      },
+    ],
+  },
+  {
+    id: 'damped-forced-oscillations',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 19,
+    title: 'Damped and Forced Oscillations',
+    summary:
+      'Analyze linear viscous damping across underdamped, critically damped, and overdamped regimes, logarithmic decrement, quality factor Q, transient and steady forced response, amplitude/phase resonance, power absorption, and complex mechanical impedance.',
+    estimatedMinutes: 170,
+    status: 'available',
+    learningObjectives: [
+      'Solve ẍ + 2γẋ + ω₀²x = 0 and classify underdamped (ζ < 1), critically damped (ζ = 1), and overdamped (ζ > 1) dynamics.',
+      'Quantify ringdown decay via logarithmic decrement δ = γ T_d and quality factor Q = ω₀/(2γ) = 2πE/ΔE.',
+      'Decompose forced oscillations x(t) = x_tr(t) + x_ss(t) and compute steady amplitude A(ω), phase lag φ(ω), and resonance peaks.',
+      'Calculate average power absorbed ⟨P(ω)⟩, FWHM bandwidth Δω = 2γ, frequency response |H(u)|, and complex mechanical impedance Z_m.',
+    ],
+    keyEquations: [
+      {
+        label: 'Damped Oscillator & Regimes',
+        latex: '\\begin{aligned} \\ddot{x} + 2\\gamma\\dot{x} + \\omega_0^2 x &= 0 \\\\ \\omega_d = \\sqrt{\\omega_0^2 - \\gamma^2}, \\quad \\zeta &= \\frac{\\gamma}{\\omega_0} \\end{aligned}',
+        meaning: 'Viscous drag −bv sets γ = b/(2m); ζ < 1 oscillates, ζ = 1 returns fastest from rest, ζ > 1 creeps slowly.',
+      },
+      {
+        label: 'Logarithmic Decrement & Quality Factor',
+        latex: '\\begin{aligned} \\delta &= \\ln\\!\\left(\\frac{x_n}{x_{n+1}}\\right) = \\gamma T_d \\\\ Q &= \\frac{\\omega_0}{2\\gamma} = \\frac{1}{2\\zeta} \\approx \\frac{\\pi}{\\delta} \\end{aligned}',
+        meaning: 'Measures cycle-by-cycle amplitude decay and sharpness of energy storage.',
+      },
+      {
+        label: 'Steady Forced Amplitude & Phase Lag',
+        latex: '\\begin{aligned} A(\\omega) &= \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + (2\\gamma\\omega)^2}} \\\\ \\tan\\phi &= \\frac{2\\gamma\\omega}{\\omega_0^2 - \\omega^2} \\end{aligned}',
+        meaning: 'Steady oscillation locks to driving frequency ω with phase lag crossing 90° at ω = ω₀.',
+      },
+      {
+        label: 'Power Absorption & Mechanical Impedance',
+        latex: '\\begin{aligned} \\langle P\\rangle &= \\frac{1}{2}F_0 v_{\\max}\\cos\\theta_v \\\\ Z_m &= b + i\\!\\left(\\omega m - \\frac{k}{\\omega}\\right) \\end{aligned}',
+        meaning: 'Resonance cancels reactive terms (ωm = k/ω), maximizing power transfer ⟨P⟩_max = F₀²/(2b).',
+      },
+    ],
+    topicIds: DAMPED_FORCED_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'df-damped-regimes',
+      'df-decrement-q',
+      'df-forced-resonance',
+      'df-power-impedance',
+    ],
+    modules: [
+      ...DAMPED_FORCED_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-df-lab',
+        kind: 'simulation',
+        title: 'Interactive Damped & Forced Oscillations Lab',
+        refId: 'df-damped-regimes',
+      },
+      {
+        id: 'mod-df-practice',
+        kind: 'exercise-set',
+        title: 'Damped & Forced Oscillations Practice Set',
+        refId: 'damped-forced-oscillations',
+      },
+    ],
+  },
+  {
+    id: 'coupled-oscillations',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 20,
+    title: 'Coupled Oscillations and Normal Modes',
+    summary:
+      'Master coupled linear oscillators, normal coordinates and normal modes, characteristic normal frequencies, matrix eigenvalue formulation, M-orthogonality, coupled pendulums and spring topologies, energy transfer and beating phenomena, N-particle chains, and the continuous string limit.',
+    estimatedMinutes: 165,
+    status: 'available',
+    learningObjectives: [
+      'Formulate coupled equations of motion M ẍ + K x = 0 and decouple symmetric two-oscillator systems via sum and difference coordinates.',
+      'Solve the generalized eigenvalue problem K v = ω² M v, verify mass-weighted orthogonality vᵢᵀ M vⱼ = δᵢⱼ, and project initial conditions onto normal coordinates qᵢ.',
+      'Analyze coupled pendulums and anchored vs. free diatomic spring systems, plus track weak-coupling beat energy transfer t_transfer = π / (ω₂ − ω₁).',
+      'Compute normal frequencies of an N-particle lattice chain and take the continuum limit N → ∞ to recover continuous string standing-wave harmonics.',
+    ],
+    keyEquations: [
+      {
+        label: 'Matrix Eigenvalue & M-Orthogonality',
+        latex: '\\begin{aligned} \\mathbf{K}\\mathbf{v}_n &= \\omega_n^2\\mathbf{M}\\mathbf{v}_n \\\\ \\mathbf{v}_i^T\\mathbf{M}\\mathbf{v}_j &= \\delta_{ij} \\end{aligned}',
+        meaning: 'Reduces arbitrary coupled linear systems into mutually M-orthogonal normal modes.',
+      },
+      {
+        label: 'Normal Coordinate Superposition',
+        latex: '\\begin{aligned} \\mathbf{x}(t) &= \\sum_{n=1}^N q_n(t)\\mathbf{v}_n \\\\ \\ddot{q}_n + \\omega_n^2 q_n &= 0 \\end{aligned}',
+        meaning: 'Each normal coordinate oscillates independently with conserved modal energy.',
+      },
+      {
+        label: 'Weak-Coupling Beats & Energy Transfer',
+        latex: '\\begin{aligned} x_1(t) &= x_0\\cos(\\omega_{\\text{mod}} t)\\cos(\\omega_{\\text{avg}} t) \\\\ t_{\\text{transfer}} &= \\frac{\\pi}{\\omega_2 - \\omega_1} \\end{aligned}',
+        meaning: 'Phase drift between nearly degenerate modes transfers mechanical energy smoothly between oscillators.',
+      },
+      {
+        label: 'N-Particle Chain & Continuous Limit',
+        latex: '\\begin{aligned} \\omega_n &= 2\\sqrt{\\frac{k}{m}}\\sin\\!\\left(\\frac{n\\pi}{2(N + 1)}\\right) \\\\ \\omega_n^{\\text{str}} &= \\frac{n\\pi c}{L} \\end{aligned}',
+        meaning: 'Discrete lattice dispersion curves flatten at 2√(k/m) and linearize to string harmonics as N → ∞.',
+      },
+    ],
+    topicIds: COUPLED_OSCILLATIONS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'co-two-spring-modes',
+      'co-eigen-orthogonality',
+      'co-beats-energy',
+      'co-chain-continuous',
+    ],
+    modules: [
+      ...COUPLED_OSCILLATIONS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-co-lab',
+        kind: 'simulation',
+        title: 'Interactive Coupled Oscillations Lab',
+        refId: 'co-two-spring-modes',
+      },
+      {
+        id: 'mod-co-practice',
+        kind: 'exercise-set',
+        title: 'Coupled Oscillations Practice Set',
+        refId: 'coupled-oscillations',
       },
     ],
   },
@@ -3773,6 +3935,231 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'With rational 2:1 frequency ratio and zero relative phase offset, the trajectory doubles vertically per horizontal cycle, tracing a symmetric figure-eight.',
     },
   },
+  {
+    id: 'df-damped-regimes',
+    chapterId: 'damped-forced-oscillations',
+    title: 'Damped Regimes: Under, Critical & Overdamped',
+    shortTitle: 'Damping Regimes',
+    summary:
+      'Explore linear viscous damping F_d = −bv across underdamped (ζ < 1), critically damped (ζ = 1), and overdamped (ζ > 1) motion with live energy decay.',
+    dimension: '1D',
+    learningObjectives: [
+      'Compare oscillatory envelope decay against fastest non-oscillatory critical return and sluggish overdamped creep.',
+      'Observe how initial velocity v₀ toward equilibrium can trigger a single zero crossing even at critical damping.',
+    ],
+    relatedTopics: [
+      'Damped harmonic motion',
+      'Linear damping',
+      'Underdamped oscillations',
+      'Critically damped oscillations',
+      'Overdamped oscillations',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\ddot{x} + 2\\gamma\\dot{x} + \\omega_0^2 x &= 0 \\\\ \\zeta &= \\frac{b}{2\\sqrt{km}} \\\\ \\omega_d &= \\sqrt{\\omega_0^2 - \\gamma^2} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Which damping ratio ζ returns a mass released from rest at x₀ to equilibrium fastest without oscillating?',
+      options: ['ζ = 1 (critically damped)', 'ζ = 0.2 (underdamped)', 'ζ = 3.0 (overdamped)', 'ζ = 0 (undamped)'],
+      correctIndex: 0,
+      explanation: 'Critical damping (b = 2√(km), ζ = 1) eliminates ringing while avoiding the slow creeping tail r₁ ≈ −k/b of heavy overdamping.',
+    },
+  },
+  {
+    id: 'df-decrement-q',
+    chapterId: 'damped-forced-oscillations',
+    title: 'Logarithmic Decrement & Quality Factor Q',
+    shortTitle: 'Decrement & Q',
+    summary:
+      'Measure successive ringdown crests x₀, x₁, x₂ to extract logarithmic decrement δ = γ T_d, quality factor Q = ω₀/(2γ), and energy decay constant τ.',
+    dimension: '1D',
+    learningObjectives: [
+      'Extract δ = (1/N) ln(x₀/x_N) from decaying peaks and verify δ ≈ 2πζ at weak damping.',
+      'Relate quality factor Q = 2πE/ΔE_cycle directly to energy relaxation time τ = Q/ω₀.',
+    ],
+    relatedTopics: ['Logarithmic decrement', 'Quality factor'],
+    keyEquationLatex:
+      '\\begin{aligned} \\delta &= \\ln\\!\\left(\\frac{x_n}{x_{n+1}}\\right) = \\gamma T_d \\\\ Q &= \\frac{\\omega_0}{2\\gamma} = \\omega_0\\tau \\end{aligned}',
+    quickCheck: {
+      prompt: 'Doubling viscous damping b in a lightly damped oscillator causes its quality factor Q to:',
+      options: ['Halve', 'Double', 'Quadruple', 'Remain unchanged'],
+      correctIndex: 0,
+      explanation: 'Since γ = b/(2m) and Q = ω₀/(2γ), doubling b doubles γ and cuts Q in half.',
+    },
+  },
+  {
+    id: 'df-forced-resonance',
+    chapterId: 'damped-forced-oscillations',
+    title: 'Forced Oscillations, Transients & Resonance',
+    shortTitle: 'Forced & Resonance',
+    summary:
+      'Watch startup transients x_tr(t) merge onto steady-state vibration x_ss(t) while sweeping driving frequency ω across amplitude and phase resonance.',
+    dimension: '2D',
+    learningObjectives: [
+      'Distinguish the decaying homogeneous transient at ω_d from the persistent steady state locked to driving frequency ω.',
+      'Locate amplitude resonance ω_res = √(ω₀² − 2γ²) and track phase lag φ crossing 90° at ω = ω₀.',
+    ],
+    relatedTopics: [
+      'Forced harmonic oscillations',
+      'Steady-state response',
+      'Transient response',
+      'Resonance',
+      'Phase difference',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} x(t) &= x_{\\text{tr}}(t) + A\\cos(\\omega t - \\phi) \\\\ \\omega_{\\text{res}} &= \\sqrt{\\omega_0^2 - 2\\gamma^2} \\\\ \\tan\\phi &= \\frac{2\\gamma\\omega}{\\omega_0^2 - \\omega^2} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Right at ω = ω₀, what is the steady-state phase lag φ of displacement behind driving force F₀ cos(ωt)?',
+      options: ['90° (π/2 rad)', '0°', '45°', '180°'],
+      correctIndex: 0,
+      explanation: 'When ω = ω₀, ω₀² − ω² = 0 so tan φ → +∞ and displacement lags force by 90°, putting velocity in phase with force.',
+    },
+  },
+  {
+    id: 'df-power-impedance',
+    chapterId: 'damped-forced-oscillations',
+    title: 'Power Absorption, Bandwidth & Mechanical Impedance',
+    shortTitle: 'Power & Impedance',
+    summary:
+      'Inspect the Lorentzian power spectrum ⟨P(ω)⟩, FWHM bandwidth Δω = 2γ, and complex mechanical impedance phasor triangle Z_m = R_m + i X_m.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that absorbed power peaks at ⟨P⟩_max = F₀²/(2b) when ω = ω₀ and reactive impedance vanishes (X_m = 0).',
+      'Relate power factor cos θ_v = R_m/|Z_m| and half-power bandwidth Δω = ω₀/Q to system damping.',
+    ],
+    relatedTopics: ['Power absorption', 'Frequency response', 'Mechanical impedance'],
+    keyEquationLatex:
+      '\\begin{aligned} Z_m &= b + i\\!\\left(\\omega m - \\frac{k}{\\omega}\\right) \\\\ v_{\\max} &= \\frac{F_0}{|Z_m|} \\\\ \\langle P\\rangle &= \\frac{1}{2}F_0 v_{\\max}\\cos\\theta_v \\\\ \\Delta\\omega &= 2\\gamma \\end{aligned}',
+    quickCheck: {
+      prompt: 'When driving frequency matches ω = √(k/m), what happens to the net mechanical reactance X_m = ωm − k/ω?',
+      options: [
+        'It vanishes (X_m = 0), minimizing |Z_m| = b and maximizing velocity and power',
+        'It becomes infinite',
+        'It equals R_m = b',
+        'It turns mechanical resistance negative',
+      ],
+      correctIndex: 0,
+      explanation: 'At ω = ω₀, mass reactance ωm balances stiffness reactance k/ω, so X_m = 0, power factor equals 1, and velocity peaks at F₀/b.',
+    },
+  },
+  {
+    id: 'co-two-spring-modes',
+    chapterId: 'coupled-oscillations',
+    title: 'Two-Mass Coupled Springs & Normal Modes',
+    shortTitle: 'Two Coupled Modes',
+    summary:
+      'Adjust masses m₁, m₂ and springs k₁, k₂, k_c to watch two coupled blocks evolve via decoupled normal coordinates q₁(t) and q₂(t) with live modal energy decomposition.',
+    dimension: '2D',
+    learningObjectives: [
+      'Isolate pure symmetric (+,+) and antisymmetric (+,−) normal modes where both blocks cross zero simultaneously.',
+      'Compare conserved modal energies E_mode,1, E_mode,2 against oscillating local block energies E₁(t), E₂(t).',
+    ],
+    relatedTopics: [
+      'Coupled oscillators',
+      'Two coupled oscillators',
+      'Normal coordinates',
+      'Normal modes',
+      'Normal frequencies',
+      'Coupled spring systems',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{M}\\ddot{\\mathbf{x}} + \\mathbf{K}\\mathbf{x} &= \\mathbf{0} \\\\ \\mathbf{x}(t) &= q_1(t)\\mathbf{v}_1 + q_2(t)\\mathbf{v}_2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'For identical outer springs k₁ = k₂ = k and masses m₁ = m₂ = m, which normal mode leaves the central coupling spring k_c completely unstretched?',
+      options: [
+        'In-phase Mode 1 (x₁ = +x₂)',
+        'Antisymmetric Mode 2 (x₁ = −x₂)',
+        'Only when x₁ = 0 and x₂ = A',
+        'Neither mode leaves k_c unstretched',
+      ],
+      correctIndex: 0,
+      explanation: 'When x₁ = x₂ at all instants, spring extension x₂ − x₁ = 0 identically, so ω₁ = √(k/m) is independent of k_c.',
+    },
+  },
+  {
+    id: 'co-eigen-orthogonality',
+    chapterId: 'coupled-oscillations',
+    title: 'Eigenvalue Modes, M-Orthogonality & Coupled Pendulums',
+    shortTitle: 'Eigen & Pendulums',
+    summary:
+      'Animate two spring-coupled pendulums alongside physical vs. mass-weighted eigenvector space to verify M-orthogonality v₁ᵀ M v₂ = 0 even when m₁ ≠ m₂.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe how spring attachment ratio ℓ_c/L tunes antisymmetric frequency ω₂ without shifting in-phase frequency ω₁ = √(g/L).',
+      'Verify that unequal masses tilt eigenvectors away from 90° in Euclidean space while keeping exact orthogonality in M-weighted coordinates.',
+    ],
+    relatedTopics: [
+      'Eigenvalue formulation',
+      'Mode orthogonality',
+      'Coupled pendulums',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{K}\\mathbf{v}_n &= \\omega_n^2\\mathbf{M}\\mathbf{v}_n \\\\ \\mathbf{v}_1^T\\mathbf{M}\\mathbf{v}_2 &= 0 \\\\ \\omega_{2,\\text{pend}}^2 &= \\frac{g}{L} + \\frac{2k_c}{m}\\!\\left(\\frac{\\ell_c}{L}\\right)^2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'When m₁ ≠ m₂, why is the Euclidean dot product v₁ · v₂ generally nonzero while v₁ᵀ M v₂ = 0 holds exactly?',
+      options: [
+        'D = M⁻¹K is symmetric only under the kinetic-energy mass inner product M',
+        'Because potential energy depends only on velocities',
+        'Because eigenvalues become complex when m₁ ≠ m₂',
+        'Because coupling stiffness vanishes',
+      ],
+      correctIndex: 0,
+      explanation: 'Mass-weighted coordinates transform K v = ω² M v into a symmetric matrix problem, guaranteeing M-orthogonality rather than Euclidean orthogonality.',
+    },
+  },
+  {
+    id: 'co-beats-energy',
+    chapterId: 'coupled-oscillations',
+    title: 'Weak-Coupling Beats & Energy Transfer',
+    shortTitle: 'Beats & Energy',
+    summary:
+      'Release mass 1 from rest with mass 2 at equilibrium under weak coupling k_c ≪ k to watch fast carrier waves inside slow modulation envelopes and full energy handover at t_transfer.',
+    dimension: '2D',
+    learningObjectives: [
+      'Measure carrier frequency ω_avg = ½(ω₁ + ω₂) and modulation envelope rate ω_mod = ½(ω₂ − ω₁).',
+      'Confirm that mass 1 comes momentarily to rest at t_transfer = π/(ω₂ − ω₁) as energy shifts to mass 2.',
+    ],
+    relatedTopics: [
+      'Energy transfer between oscillators',
+      'Beating phenomena',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} x_1(t) &= x_0\\cos(\\omega_{\\text{mod}} t)\\cos(\\omega_{\\text{avg}} t) \\\\ x_2(t) &= x_0\\sin(\\omega_{\\text{mod}} t)\\sin(\\omega_{\\text{avg}} t) \\\\ t_{\\text{transfer}} &= \\frac{\\pi}{\\omega_2 - \\omega_1} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Starting with x₁(0) = x₀ and x₂(0) = 0 from rest, what fraction of total energy resides in each normal mode?',
+      options: [
+        '50% in Mode 1 and 50% in Mode 2',
+        '100% in Mode 1 and 0% in Mode 2',
+        '75% in Mode 1 and 25% in Mode 2',
+        'Depends on k_c/k',
+      ],
+      correctIndex: 0,
+      explanation: 'Since (x₀, 0) = ½x₀(1, 1) + ½x₀(1, −1), equal amplitudes excite both normal modes equally.',
+    },
+  },
+  {
+    id: 'co-chain-continuous',
+    chapterId: 'coupled-oscillations',
+    title: 'Many-Particle Chains & Continuous String Modes',
+    shortTitle: 'Chain & Continuous',
+    summary:
+      'Explore normal modes n = 1…N of an N-bead fixed-end chain and compare its sinusoidal lattice dispersion curve against the continuous wave equation limit ω = cκ.',
+    dimension: '2D',
+    learningObjectives: [
+      'Inspect standing mode shapes u_j,n = sin(jnπ/(N+1)) and verify the lattice cutoff frequency ω_max = 2√(k/m).',
+      'Observe how discrete frequencies bend below the continuous harmonic line at short wavelengths yet converge as N grows.',
+    ],
+    relatedTopics: [
+      'Many-particle oscillations',
+      'Continuous systems and normal modes',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\omega_n &= 2\\sqrt{\\frac{k}{m}}\\sin\\!\\left(\\frac{n\\pi}{2(N+1)}\\right) \\\\ \\frac{\\partial^2 u}{\\partial t^2} &= c^2\\frac{\\partial^2 u}{\\partial x^2} \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a fixed-end chain of N = 7 beads oscillating in mode n = 4, which bead sits at a stationary center node with zero displacement?',
+      options: ['Bead j = 4', 'Bead j = 1', 'Bead j = 2', 'No bead is stationary'],
+      correctIndex: 0,
+      explanation: 'For N = 7, n = 4, u₄ ∝ sin(4 · 4π / 8) = sin(2π) = 0, placing a stationary node at the center bead j = 4.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -3794,6 +4181,8 @@ export const TOPICS: TopicItem[] = [
   ...CENTRAL_FORCE_TOPICS,
   ...ORBITAL_MECHANICS_TOPICS,
   ...SHM_TOPICS,
+  ...DAMPED_FORCED_TOPICS,
+  ...COUPLED_OSCILLATIONS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -3814,6 +4203,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...CENTRAL_FORCE_EXERCISES,
   ...ORBITAL_MECHANICS_EXERCISES,
   ...SHM_EXERCISES,
+  ...DAMPED_FORCED_EXERCISES,
+  ...COUPLED_OSCILLATIONS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

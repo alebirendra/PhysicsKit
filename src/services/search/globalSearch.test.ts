@@ -621,3 +621,105 @@ test('searching "vertical spring", "physical pendulum", "torsional pendulum", "l
   );
 });
 
+test('searching "logarithmic decrement", "quality factor", "mechanical impedance", "resonance", and "19.15" finds Chapter 19 topics and simulations', () => {
+  const decResults = searchPhysicsContent('logarithmic decrement');
+  assert.ok(
+    decResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'df-logarithmic-decrement'),
+    'should find Section 19.6 Logarithmic decrement topic',
+  );
+  assert.ok(
+    decResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'df-decrement-q'),
+    'should find df-decrement-q simulation',
+  );
+
+  const qResults = searchPhysicsContent('quality factor');
+  assert.ok(
+    qResults.some((r) => r.params?.topicId === 'df-quality-factor'),
+    'should find Section 19.7 Quality factor topic',
+  );
+
+  const resResults = searchPhysicsContent('resonance');
+  assert.ok(
+    resResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'df-resonance'),
+    'should find Section 19.11 Resonance topic',
+  );
+  assert.ok(
+    resResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'df-forced-resonance'),
+    'should find df-forced-resonance simulation',
+  );
+
+  const impResults = searchPhysicsContent('mechanical impedance');
+  assert.ok(
+    impResults.some((r) => r.params?.topicId === 'df-mechanical-impedance'),
+    'should find Section 19.15 Mechanical impedance topic',
+  );
+  assert.ok(
+    impResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'df-power-impedance'),
+    'should find df-power-impedance simulation',
+  );
+
+  const secResults = searchPhysicsContent('19.15');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'df-mechanical-impedance'),
+    'should match Section 19.15 Mechanical impedance topic',
+  );
+});
+
+test('searching "normal modes", "eigenvalue formulation", "mode orthogonality", "coupled pendulums", "beating", and "20.13" finds Chapter 20 topics and simulations', () => {
+  const modeResults = searchPhysicsContent('normal modes');
+  assert.ok(
+    modeResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'co-normal-modes'),
+    'should find Section 20.4 Normal modes topic',
+  );
+  assert.ok(
+    modeResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'co-two-spring-modes'),
+    'should find co-two-spring-modes simulation',
+  );
+
+  const eigResults = searchPhysicsContent('eigenvalue formulation');
+  assert.ok(
+    eigResults.some((r) => r.params?.topicId === 'co-eigenvalue'),
+    'should find Section 20.6 Eigenvalue formulation topic',
+  );
+  assert.ok(
+    eigResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'co-eigen-orthogonality'),
+    'should find co-eigen-orthogonality simulation',
+  );
+
+  const orthResults = searchPhysicsContent('mode orthogonality');
+  assert.ok(
+    orthResults.some((r) => r.params?.topicId === 'co-orthogonality'),
+    'should find Section 20.7 Mode orthogonality topic',
+  );
+
+  const pendResults = searchPhysicsContent('coupled pendulums');
+  assert.ok(
+    pendResults.some((r) => r.params?.topicId === 'co-coupled-pendulums'),
+    'should find Section 20.8 Coupled pendulums topic',
+  );
+
+  const beatResults = searchPhysicsContent('beating phenomena');
+  assert.ok(
+    beatResults.some((r) => r.params?.topicId === 'co-beating'),
+    'should find Section 20.11 Beating phenomena topic',
+  );
+  assert.ok(
+    beatResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'co-beats-energy'),
+    'should find co-beats-energy simulation',
+  );
+
+  const secResults = searchPhysicsContent('20.13');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'co-continuous-modes'),
+    'should match Section 20.13 Continuous systems and normal modes topic',
+  );
+
+  const contResults = searchPhysicsContent('continuous string');
+  assert.ok(
+    contResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'co-chain-continuous'),
+    'should find co-chain-continuous simulation',
+  );
+});
+
+
+

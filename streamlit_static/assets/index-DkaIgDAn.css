@@ -976,10 +976,6 @@
     align-items: flex-start;
   }
 
-  .items-stretch {
-    align-items: stretch;
-  }
-
   .justify-between {
     justify-content: space-between;
   }
@@ -1968,6 +1964,10 @@
       border-color: var(--color-blue-400);
     }
 
+    .hover\:bg-amber-50:hover {
+      background-color: var(--color-amber-50);
+    }
+
     .hover\:bg-blue-50:hover {
       background-color: var(--color-blue-50);
     }
@@ -1988,6 +1988,10 @@
 
     .hover\:bg-blue-700:hover {
       background-color: var(--color-blue-700);
+    }
+
+    .hover\:bg-emerald-50:hover {
+      background-color: var(--color-emerald-50);
     }
 
     .hover\:bg-emerald-100:hover {
@@ -2037,6 +2041,10 @@
 
   .focus\:bg-white:focus {
     background-color: var(--color-white);
+  }
+
+  .focus\:ring-blue-500:focus {
+    --tw-ring-color: var(--color-blue-500);
   }
 
   .focus\:outline-none:focus {
@@ -2100,6 +2108,10 @@
 
     .sm\:h-\[500px\] {
       height: 500px;
+    }
+
+    .sm\:h-\[520px\] {
+      height: 520px;
     }
 
     .sm\:grid-cols-2 {

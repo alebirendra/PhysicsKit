@@ -19,6 +19,8 @@ import { GravitationLab } from '../../simulations/gravitation/GravitationLab';
 import { CentralForceLab } from '../../simulations/centralForce/CentralForceLab';
 import { OrbitalMechanicsLab } from '../../simulations/orbitalMechanics/OrbitalMechanicsLab';
 import { ShmLab } from '../../simulations/shm/ShmLab';
+import { DampedForcedLab } from '../../simulations/dampedForced/DampedForcedLab';
+import { CoupledOscillationsLab } from '../../simulations/coupledOscillations/CoupledOscillationsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -32,7 +34,11 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'oscillations'
+    simConfig?.chapterId === 'coupled-oscillations'
+      ? 'coupled-oscillations'
+      : simConfig?.chapterId === 'damped-forced-oscillations'
+      ? 'damped-forced-oscillations'
+      : simConfig?.chapterId === 'oscillations'
       ? 'oscillations'
       : simConfig?.chapterId === 'orbital-mechanics'
       ? 'orbital-mechanics'
@@ -69,7 +75,11 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'oscillations'
+    activeChapterId === 'coupled-oscillations'
+      ? 'Interactive Coupled Oscillations & Normal Modes Lab'
+      : activeChapterId === 'damped-forced-oscillations'
+      ? 'Interactive Damped & Forced Oscillations Lab'
+      : activeChapterId === 'oscillations'
       ? 'Interactive Simple Harmonic Motion Lab'
       : activeChapterId === 'orbital-mechanics'
       ? 'Interactive Keplerian & Orbital Mechanics Lab'
@@ -288,6 +298,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 18 · SHM
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('df-damped-regimes')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'damped-forced-oscillations' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 19 · Damped &amp; Forced
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('co-two-spring-modes')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'coupled-oscillations' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 20 · Coupled
+            </button>
           </div>
 
           <button
@@ -315,7 +343,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'oscillations' ? (
+      {activeChapterId === 'coupled-oscillations' ? (
+        <CoupledOscillationsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'damped-forced-oscillations' ? (
+        <DampedForcedLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'oscillations' ? (
         <ShmLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

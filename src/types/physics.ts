@@ -86,7 +86,15 @@ export type SimulationId =
   | 'shm-kinematics-energy'
   | 'shm-springs-vertical'
   | 'shm-pendulums-coords'
-  | 'shm-superposition-lissajous';
+  | 'shm-superposition-lissajous'
+  | 'df-damped-regimes'
+  | 'df-decrement-q'
+  | 'df-forced-resonance'
+  | 'df-power-impedance'
+  | 'co-two-spring-modes'
+  | 'co-eigen-orthogonality'
+  | 'co-beats-energy'
+  | 'co-chain-continuous';
 
 export interface Vector2D {
   x: number;
@@ -414,7 +422,35 @@ export interface TopicDiagramSpec {
     | 'shm-physical-pendulum'
     | 'shm-torsional-pendulum'
     | 'shm-coordinate-systems'
-    | 'shm-superposition';
+    | 'shm-superposition'
+    | 'df-damped-motion'
+    | 'df-linear-damping'
+    | 'df-underdamped'
+    | 'df-critical-damping'
+    | 'df-overdamped'
+    | 'df-log-decrement'
+    | 'df-quality-factor'
+    | 'df-forced-oscillations'
+    | 'df-steady-state'
+    | 'df-transient-response'
+    | 'df-resonance'
+    | 'df-phase-difference'
+    | 'df-power-absorption'
+    | 'df-frequency-response'
+    | 'df-mechanical-impedance'
+    | 'co-coupled-oscillators'
+    | 'co-two-coupled'
+    | 'co-normal-coords'
+    | 'co-normal-modes'
+    | 'co-normal-frequencies'
+    | 'co-eigenvalue'
+    | 'co-orthogonality'
+    | 'co-coupled-pendulums'
+    | 'co-coupled-springs'
+    | 'co-energy-transfer'
+    | 'co-beating'
+    | 'co-many-particle'
+    | 'co-continuous-modes';
   caption: string;
 }
 
@@ -540,7 +576,13 @@ export interface PracticeQuestion {
           | 'orb-lagrange-points-map'
           | 'shm-vt-energy-graph'
           | 'shm-vertical-spring-eq'
-          | 'shm-pendulum-compound';
+          | 'shm-pendulum-compound'
+          | 'df-underdamped-peaks'
+          | 'df-resonance-bandwidth'
+          | 'df-impedance-phasor'
+          | 'co-two-oscillator-modes'
+          | 'co-beating-energy-transfer'
+          | 'co-chain-dispersion';
         title: string;
       };
   options?: string[];

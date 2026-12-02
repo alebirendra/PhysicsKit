@@ -64,6 +64,16 @@ import {
   ShmPracticeSvgContent,
   ShmTopicSvgContent,
 } from './ShmDiagrams';
+import {
+  DAMPED_FORCED_DIAGRAM_KINDS,
+  DampedForcedPracticeSvgContent,
+  DampedForcedTopicSvgContent,
+} from './DampedForcedDiagrams';
+import {
+  COUPLED_OSCILLATIONS_DIAGRAM_KINDS,
+  CoupledOscillationsPracticeSvgContent,
+  CoupledOscillationsTopicSvgContent,
+} from './CoupledOscillationsDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1237,6 +1247,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isCentralForce = CENTRAL_FORCE_DIAGRAM_KINDS.has(spec.kind);
   const isOrbitalMechanics = ORBITAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
   const isShm = SHM_DIAGRAM_KINDS.has(spec.kind);
+  const isDampedForced = DAMPED_FORCED_DIAGRAM_KINDS.has(spec.kind);
+  const isCoupledOscillations = COUPLED_OSCILLATIONS_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1287,6 +1299,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <OrbitalMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isShm ? (
           <ShmTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isDampedForced ? (
+          <DampedForcedTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isCoupledOscillations ? (
+          <CoupledOscillationsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1696,6 +1712,16 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'shm-vertical-spring-eq' ||
             diagram.kind === 'shm-pendulum-compound') && (
             <ShmPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'df-underdamped-peaks' ||
+            diagram.kind === 'df-resonance-bandwidth' ||
+            diagram.kind === 'df-impedance-phasor') && (
+            <DampedForcedPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'co-two-oscillator-modes' ||
+            diagram.kind === 'co-beating-energy-transfer' ||
+            diagram.kind === 'co-chain-dispersion') && (
+            <CoupledOscillationsPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

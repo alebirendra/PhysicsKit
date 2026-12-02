@@ -44,8 +44,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const centralForceChapter = CHAPTERS.find((c) => c.id === 'central-force-motion');
   const orbitalChapter = CHAPTERS.find((c) => c.id === 'orbital-mechanics');
   const shmChapter = CHAPTERS.find((c) => c.id === 'oscillations');
+  const dampedForcedChapter = CHAPTERS.find((c) => c.id === 'damped-forced-oscillations');
+  const coupledChapter = CHAPTERS.find((c) => c.id === 'coupled-oscillations');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['grav-shell-gauss', 'cf-bertrand-scattering', 'orb-hohmann-transfer', 'shm-superposition-lissajous'].includes(s.id),
+    ['orb-hohmann-transfer', 'shm-superposition-lissajous', 'df-forced-resonance', 'co-beats-energy'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -159,6 +161,18 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const shmProgressPct = shmChapter
     ? Math.round((shmDone / Math.max(1, shmChapter.topicIds.length)) * 100)
     : 0;
+  const dampedForcedDone = dampedForcedChapter
+    ? dampedForcedChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const dfProgressPct = dampedForcedChapter
+    ? Math.round((dampedForcedDone / Math.max(1, dampedForcedChapter.topicIds.length)) * 100)
+    : 0;
+  const coupledDone = coupledChapter
+    ? coupledChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const coProgressPct = coupledChapter
+    ? Math.round((coupledDone / Math.max(1, coupledChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -177,7 +191,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian &amp; Orbital Mechanics, and Simple Harmonic Motion.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian &amp; Orbital Mechanics, Simple Harmonic Motion, Damped &amp; Forced Oscillations, and Coupled Oscillations &amp; Normal Modes.
           </p>
 
           {/* Hero Search Bar */}
@@ -235,10 +249,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'oscillations' })}
+              onClick={() => onNavigate('chapter', { chapterId: 'coupled-oscillations' })}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>Ch. 18: Simple Harmonic Motion</span>
+              <span>Ch. 20: Coupled Oscillations</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
           </div>
@@ -264,7 +278,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: gravitationChapter, pct: gravProgressPct, unit: 'sections', featured: false },
             { ch: centralForceChapter, pct: cfMotionProgressPct, unit: 'sections', featured: false },
             { ch: orbitalChapter, pct: orbitalProgressPct, unit: 'sections', featured: false },
-            { ch: shmChapter, pct: shmProgressPct, unit: 'sections', featured: true },
+            { ch: shmChapter, pct: shmProgressPct, unit: 'sections', featured: false },
+            { ch: dampedForcedChapter, pct: dfProgressPct, unit: 'sections', featured: false },
+            { ch: coupledChapter, pct: coProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -333,7 +349,11 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'oscillations'
+                    {sim.chapterId === 'coupled-oscillations'
+                      ? 'Coupled Oscillations Lab'
+                      : sim.chapterId === 'damped-forced-oscillations'
+                      ? 'Damped & Forced Oscillations Lab'
+                      : sim.chapterId === 'oscillations'
                       ? 'Simple Harmonic Motion Lab'
                       : sim.chapterId === 'orbital-mechanics'
                       ? 'Orbital Mechanics Lab'
@@ -459,7 +479,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
         <div className="lg:col-span-5 space-y-4">
           <h2 className="text-xl font-bold text-slate-900">Popular Chapters</h2>
           <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
-            {CHAPTERS.slice(0, 18).map((ch) => (
+            {CHAPTERS.slice(0, 20).map((ch) => (
               <div key={ch.id} className="p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs text-slate-500">

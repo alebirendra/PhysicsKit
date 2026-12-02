@@ -168,6 +168,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'central-force-motion', label: 'Ch. 16 · Central Force' },
               { id: 'orbital-mechanics', label: 'Ch. 17 · Orbital Mechanics' },
               { id: 'oscillations', label: 'Ch. 18 · Simple Harmonic Motion' },
+              { id: 'damped-forced-oscillations', label: 'Ch. 19 · Damped & Forced' },
+              { id: 'coupled-oscillations', label: 'Ch. 20 · Coupled' },
             ].map((ch) => (
               <button
                 key={ch.id}
