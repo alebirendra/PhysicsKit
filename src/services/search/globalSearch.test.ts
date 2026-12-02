@@ -543,8 +543,81 @@ test('searching "areal velocity", "binet\'s equation", "bertrand\'s theorem", "s
   );
 });
 
+test('searching "vis-viva", "hohmann", "lagrange points", "roche", and "17.20" finds Chapter 17 Orbital Mechanics topics and simulations', () => {
+  const visResults = searchPhysicsContent('vis-viva');
+  assert.ok(
+    visResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'kepler-vis-viva-equation'),
+    'should find Section 17.13 Vis-viva equation topic',
+  );
+  assert.ok(
+    visResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'orb-vis-viva-satellites'),
+    'should find orb-vis-viva-satellites simulation',
+  );
 
+  const hohResults = searchPhysicsContent('hohmann');
+  assert.ok(
+    hohResults.some((r) => r.params?.topicId === 'kepler-orbital-transfer'),
+    'should find Section 17.16 Orbital transfer topic',
+  );
+  assert.ok(
+    hohResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'orb-hohmann-transfer'),
+    'should find orb-hohmann-transfer simulation',
+  );
 
+  const lagResults = searchPhysicsContent('lagrange points');
+  assert.ok(
+    lagResults.some((r) => r.params?.topicId === 'kepler-lagrange-points'),
+    'should find Section 17.18 Lagrange points topic',
+  );
+  assert.ok(
+    lagResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'orb-lagrange-tidal'),
+    'should find orb-lagrange-tidal simulation',
+  );
 
+  const secResults = searchPhysicsContent('17.20');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'kepler-orbital-precession'),
+    'should match Section 17.20 Precession of orbits topic',
+  );
+});
 
+test('searching "vertical spring", "physical pendulum", "torsional pendulum", "lissajous", and "18.12" finds Chapter 18 SHM topics and simulations', () => {
+  const vertResults = searchPhysicsContent('vertical spring');
+  assert.ok(
+    vertResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'shm-vertical-spring-oscillations'),
+    'should find Section 18.7 Vertical spring oscillations topic',
+  );
+  assert.ok(
+    vertResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'shm-springs-vertical'),
+    'should find shm-springs-vertical simulation',
+  );
+
+  const physResults = searchPhysicsContent('physical pendulum');
+  assert.ok(
+    physResults.some((r) => r.params?.topicId === 'shm-physical-pendulum'),
+    'should find Section 18.9 Physical pendulum topic',
+  );
+  assert.ok(
+    physResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'shm-pendulums-coords'),
+    'should find shm-pendulums-coords simulation',
+  );
+
+  const torsResults = searchPhysicsContent('torsional pendulum');
+  assert.ok(
+    torsResults.some((r) => r.params?.topicId === 'shm-torsional-pendulum'),
+    'should find Section 18.10 Torsional pendulum topic',
+  );
+
+  const lissResults = searchPhysicsContent('lissajous');
+  assert.ok(
+    lissResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'shm-superposition-lissajous'),
+    'should find shm-superposition-lissajous simulation',
+  );
+
+  const secResults = searchPhysicsContent('18.12');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'shm-superposition-oscillations'),
+    'should match Section 18.12 Superposition of oscillations topic',
+  );
+});
 

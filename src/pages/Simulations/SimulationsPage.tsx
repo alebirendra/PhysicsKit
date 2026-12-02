@@ -17,6 +17,8 @@ import { StaticsLab } from '../../simulations/statics/StaticsLab';
 import { ElasticityLab } from '../../simulations/elasticity/ElasticityLab';
 import { GravitationLab } from '../../simulations/gravitation/GravitationLab';
 import { CentralForceLab } from '../../simulations/centralForce/CentralForceLab';
+import { OrbitalMechanicsLab } from '../../simulations/orbitalMechanics/OrbitalMechanicsLab';
+import { ShmLab } from '../../simulations/shm/ShmLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -30,7 +32,11 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'central-force-motion'
+    simConfig?.chapterId === 'oscillations'
+      ? 'oscillations'
+      : simConfig?.chapterId === 'orbital-mechanics'
+      ? 'orbital-mechanics'
+      : simConfig?.chapterId === 'central-force-motion'
       ? 'central-force-motion'
       : simConfig?.chapterId === 'gravitation'
       ? 'gravitation'
@@ -63,7 +69,11 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'central-force-motion'
+    activeChapterId === 'oscillations'
+      ? 'Interactive Simple Harmonic Motion Lab'
+      : activeChapterId === 'orbital-mechanics'
+      ? 'Interactive Keplerian & Orbital Mechanics Lab'
+      : activeChapterId === 'central-force-motion'
       ? 'Interactive Central-Force Motion Lab'
       : activeChapterId === 'gravitation'
       ? 'Interactive Newtonian Gravitation Lab'
@@ -260,6 +270,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 16 · Central Force
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('orb-two-body-kepler')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'orbital-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 17 · Orbital Mechanics
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('shm-kinematics-energy')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'oscillations' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 18 · SHM
+            </button>
           </div>
 
           <button
@@ -287,7 +315,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'central-force-motion' ? (
+      {activeChapterId === 'oscillations' ? (
+        <ShmLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'orbital-mechanics' ? (
+        <OrbitalMechanicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'central-force-motion' ? (
         <CentralForceLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

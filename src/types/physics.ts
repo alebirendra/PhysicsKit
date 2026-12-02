@@ -78,7 +78,15 @@ export type SimulationId =
   | 'cf-areal-effective'
   | 'cf-circular-stability'
   | 'cf-binet-laws'
-  | 'cf-bertrand-scattering';
+  | 'cf-bertrand-scattering'
+  | 'orb-two-body-kepler'
+  | 'orb-vis-viva-satellites'
+  | 'orb-hohmann-transfer'
+  | 'orb-lagrange-tidal'
+  | 'shm-kinematics-energy'
+  | 'shm-springs-vertical'
+  | 'shm-pendulums-coords'
+  | 'shm-superposition-lissajous';
 
 export interface Vector2D {
   x: number;
@@ -374,7 +382,39 @@ export interface TopicDiagramSpec {
     | 'cf-inverse-cube'
     | 'cf-harmonic-potential'
     | 'cf-bertrand-theorem'
-    | 'cf-scattering';
+    | 'cf-scattering'
+    | 'orb-two-body'
+    | 'orb-one-body-reduction'
+    | 'orb-kepler-first'
+    | 'orb-kepler-second'
+    | 'orb-kepler-third'
+    | 'orb-elliptical'
+    | 'orb-parabolic'
+    | 'orb-hyperbolic'
+    | 'orb-energy'
+    | 'orb-escape-velocity'
+    | 'orb-circular-velocity'
+    | 'orb-orbital-period'
+    | 'orb-vis-viva'
+    | 'orb-geostationary'
+    | 'orb-satellite-motion'
+    | 'orb-hohmann-transfer'
+    | 'orb-restricted-3body'
+    | 'orb-lagrange-points'
+    | 'orb-tidal-forces'
+    | 'orb-precession'
+    | 'shm-periodic-motion'
+    | 'shm-phase-phasor'
+    | 'shm-differential-eq'
+    | 'shm-amplitude-freq-phase'
+    | 'shm-energy-well'
+    | 'shm-spring-mass'
+    | 'shm-vertical-spring'
+    | 'shm-simple-pendulum'
+    | 'shm-physical-pendulum'
+    | 'shm-torsional-pendulum'
+    | 'shm-coordinate-systems'
+    | 'shm-superposition';
   caption: string;
 }
 
@@ -494,7 +534,13 @@ export interface PracticeQuestion {
           | 'grav-self-binding-layers'
           | 'cf-areal-sweep'
           | 'cf-ueff-stability-curve'
-          | 'cf-rutherford-impact';
+          | 'cf-rutherford-impact'
+          | 'orb-two-body-barycenter'
+          | 'orb-hohmann-transfer'
+          | 'orb-lagrange-points-map'
+          | 'shm-vt-energy-graph'
+          | 'shm-vertical-spring-eq'
+          | 'shm-pendulum-compound';
         title: string;
       };
   options?: string[];

@@ -166,6 +166,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'elasticity', label: 'Ch. 14 · Elasticity' },
               { id: 'gravitation', label: 'Ch. 15 · Gravitation' },
               { id: 'central-force-motion', label: 'Ch. 16 · Central Force' },
+              { id: 'orbital-mechanics', label: 'Ch. 17 · Orbital Mechanics' },
+              { id: 'oscillations', label: 'Ch. 18 · Simple Harmonic Motion' },
             ].map((ch) => (
               <button
                 key={ch.id}

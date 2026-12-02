@@ -39,6 +39,10 @@ import { GRAVITATION_TOPICS } from './subjects/classicalMechanics/gravitation/to
 import { GRAVITATION_EXERCISES } from './subjects/classicalMechanics/gravitation/exercises';
 import { CENTRAL_FORCE_TOPICS } from './subjects/classicalMechanics/centralForce/topics';
 import { CENTRAL_FORCE_EXERCISES } from './subjects/classicalMechanics/centralForce/exercises';
+import { ORBITAL_MECHANICS_TOPICS } from './subjects/classicalMechanics/orbitalMechanics/topics';
+import { ORBITAL_MECHANICS_EXERCISES } from './subjects/classicalMechanics/orbitalMechanics/exercises';
+import { SHM_TOPICS } from './subjects/classicalMechanics/shm/topics';
+import { SHM_EXERCISES } from './subjects/classicalMechanics/shm/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -65,6 +69,7 @@ export const SUBJECTS: SubjectItem[] = [
       'elasticity',
       'gravitation',
       'central-force-motion',
+      'orbital-mechanics',
       'oscillations',
     ],
     resourceIds: [
@@ -85,6 +90,8 @@ export const SUBJECTS: SubjectItem[] = [
       'elasticity-lab-suite',
       'gravitation-lab-suite',
       'central-force-lab-suite',
+      'orbital-mechanics-lab-suite',
+      'shm-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -144,7 +151,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations'],
     status: 'available',
   },
   {
@@ -324,6 +331,28 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'orbital-mechanics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Keplerian Orbits, Hohmann Transfers & Three-Body Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring two-body barycentric reduction, Keplerian conic trajectories and energy, vis-viva and geostationary satellites, Hohmann orbital transfers, restricted three-body Lagrange points L₁–L₅, tidal Roche limits, and apsidal precession.',
+    chapterIds: ['orbital-mechanics'],
+    status: 'available',
+  },
+  {
+    id: 'shm-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Simple Harmonic Motion, Pendulums & Lissajous Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive labs exploring reference phasor projection and parabolic energy wells, series/parallel and vertical spring systems, simple, physical, and torsional pendulums, generalized SHM coordinates, and collinear beats vs. 2D Lissajous superposition.',
+    chapterIds: ['oscillations'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -331,7 +360,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations'],
     status: 'available',
   },
 ];
@@ -1447,19 +1476,136 @@ export const CHAPTERS: ChapterItem[] = [
     ],
   },
   {
-    id: 'oscillations',
+    id: 'orbital-mechanics',
     subjectId: 'classical-mechanics',
     resourceId: 'cm-foundations-text',
     number: 17,
-    title: 'Oscillations',
-    summary: 'Simple harmonic motion, pendulums, damping, and resonance.',
-    estimatedMinutes: 95,
-    status: 'coming-soon',
-    learningObjectives: [],
-    keyEquations: [],
-    topicIds: [],
-    simulationIds: [],
-    modules: [],
+    title: 'Keplerian and Orbital Mechanics',
+    summary:
+      'Master two-body reduction, Kepler’s three laws, elliptical/parabolic/hyperbolic trajectories, orbital energy, escape and circular speeds, vis-viva calculations, geostationary satellites, Hohmann transfers, the restricted three-body problem, Lagrange points, tidal forces, and orbital precession.',
+    estimatedMinutes: 195,
+    status: 'available',
+    learningObjectives: [
+      'Reduce the isolated two-body gravitational system into stationary barycentric motion plus an equivalent one-body equation with reduced mass μ = m₁m₂/(m₁ + m₂).',
+      'Apply Kepler’s three laws, conic geometry, orbital energy, circular/escape speeds, and the vis-viva equation v² = μ(2/r − 1/a) across elliptical, parabolic, and hyperbolic flights.',
+      'Engineer synchronous geostationary orbits, calculate satellite ground tracks, and optimize two-impulse Hohmann transfer Δv budgets and phase leads.',
+      'Analyze the circular restricted three-body Jacobi integral, locate and classify collinear (L₁–L₃) and triangular (L₄, L₅) Lagrange points, and compute tidal Roche limits and apsidal precession.',
+    ],
+    keyEquations: [
+      {
+        label: 'Two-Body Reduction & Kepler Third Law',
+        latex: '\\mu = \\frac{m_1 m_2}{m_1 + m_2}, \\qquad T^2 = \\frac{4\\pi^2}{G(m_1 + m_2)}a^3',
+        meaning: 'Reduces mutual binary attraction to an exact one-body problem with total mass M = m₁ + m₂.',
+      },
+      {
+        label: 'Conic Orbit & Vis-Viva Equation',
+        latex: 'r(\\theta) = \\frac{p}{1 + e\\cos\\theta}, \\qquad v^2 = GM\\left(\\frac{2}{r} - \\frac{1}{a}\\right)',
+        meaning: 'Connects eccentricity e and orbital energy ε = −GM/(2a) to local speed at every radius r.',
+      },
+      {
+        label: 'Hohmann Transfer & Geostationary Radius',
+        latex: 'a_{\\text{tx}} = \\frac{r_1 + r_2}{2}, \\qquad r_{\\text{GEO}} = \\left(\\frac{GM T_{\\text{sid}}^2}{4\\pi^2}\\right)^{\\!1/3}',
+        meaning: 'Minimizes two-impulse transfer fuel and locks equatorial satellite period to planetary rotation.',
+      },
+      {
+        label: 'Tidal Gradient, Roche Limit & GR Precession',
+        latex: '\\Delta g_{\\text{tidal}} = \\frac{2GMR_m}{r^3}, \\qquad \\Delta\\varphi_{\\text{GR}} = \\frac{6\\pi GM}{c^2 a(1-e^2)}',
+        meaning: 'Governs tidal disruption inside d_R and relativistic prograde advance of planetary perihelia.',
+      },
+    ],
+    topicIds: ORBITAL_MECHANICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'orb-two-body-kepler',
+      'orb-vis-viva-satellites',
+      'orb-hohmann-transfer',
+      'orb-lagrange-tidal',
+    ],
+    modules: [
+      ...ORBITAL_MECHANICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-orbital-mechanics-lab',
+        kind: 'simulation',
+        title: 'Interactive Orbital Mechanics Lab',
+        refId: 'orb-two-body-kepler',
+      },
+      {
+        id: 'mod-orbital-mechanics-practice',
+        kind: 'exercise-set',
+        title: 'Keplerian & Orbital Mechanics Practice Set',
+        refId: 'orbital-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'oscillations',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 18,
+    title: 'Simple Harmonic Motion',
+    summary:
+      'Master periodic motion, the harmonic oscillator equation ẍ + ω²x = 0, phase circles, energy conservation, horizontal and vertical spring systems, simple/physical/torsional pendulums, generalized SHM coordinates, beats, and 2D Lissajous superposition.',
+    estimatedMinutes: 155,
+    status: 'available',
+    learningObjectives: [
+      'Derive and solve ẍ + ω²x = 0 in both quadrature and amplitude-phase forms from initial conditions (x₀, v₀).',
+      'Track energy exchange K(t) + U(t) = ½kA² across a full cycle and explain why gravity shifts vertical spring equilibrium without changing ω.',
+      'Compare simple, physical (T = 2π√(I/mgd), minimum at d = k_g), and torsional (T = 2π√(I/κ)) pendulums.',
+      'Unify SHM across Cartesian, arc-length, angular, and complex phasor coordinates and analyze collinear beats and 2D Lissajous curves.',
+    ],
+    keyEquations: [
+      {
+        label: 'SHM Equation & General Solution',
+        latex: '\\frac{d^2 x}{dt^2} + \\omega^2 x = 0 \\implies x(t) = A\\cos(\\omega t + \\phi), \\qquad v(t) = -\\omega A\\sin(\\omega t + \\phi)',
+        meaning: 'Governs any linear restoring force around a stable equilibrium minimum.',
+      },
+      {
+        label: 'Energy & Vertical Spring Equivalence',
+        latex: 'E = \\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 = \\frac{1}{2}kA^2, \\qquad \\Delta y_{\\text{eq}} = \\frac{mg}{k}',
+        meaning: 'Total energy scales with A²; gravity shifts equilibrium length without altering ω = √(k/m).',
+      },
+      {
+        label: 'Simple, Physical & Torsional Periods',
+        latex: 'T_{\\text{simple}} = 2\\pi\\sqrt{\\frac{L}{g}}, \\qquad T_{\\text{phys}} = 2\\pi\\sqrt{\\frac{I}{mgd}}, \\qquad T_{\\text{tors}} = 2\\pi\\sqrt{\\frac{I}{\\kappa}}',
+        meaning: 'Three realizations of rotational harmonic motion sharing an effective restoring stiffness.',
+      },
+      {
+        label: 'Phasor Resultant & Beat Rate',
+        latex: 'A_{\\text{res}} = \\sqrt{A_1^2 + A_2^2 + 2A_1 A_2\\cos\\delta}, \\qquad f_{\\text{beat}} = |f_1 - f_2|',
+        meaning: 'Describes constructive/destructive interference and slow beat modulation of collinear waves.',
+      },
+    ],
+    topicIds: SHM_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'shm-kinematics-energy',
+      'shm-springs-vertical',
+      'shm-pendulums-coords',
+      'shm-superposition-lissajous',
+    ],
+    modules: [
+      ...SHM_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-shm-lab',
+        kind: 'simulation',
+        title: 'Interactive Simple Harmonic Motion Lab',
+        refId: 'shm-kinematics-energy',
+      },
+      {
+        id: 'mod-shm-practice',
+        kind: 'exercise-set',
+        title: 'Simple Harmonic Motion Practice Set',
+        refId: 'oscillations',
+      },
+    ],
   },
 ];
 
@@ -3436,6 +3582,197 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Smaller impact parameter passes closer to target O (smaller r_min) where the repulsive force is stronger, producing a larger deflection angle θ_scat.',
     },
   },
+  {
+    id: 'orb-two-body-kepler',
+    chapterId: 'orbital-mechanics',
+    title: 'Two-Body Reduction & Kepler Conics',
+    shortTitle: 'Two-Body & Kepler',
+    summary:
+      'Switch between barycentric two-body orbits (m₁, m₂ around CM) with equivalent reduced mass μ and interactive Keplerian conics (circle, ellipse, parabola, hyperbola) with specific energy.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify the barycentric lever identity m₁r₁ = m₂r₂ and reduced-mass equivalence μ = m₁m₂/(m₁+m₂).',
+      'Morph eccentricity e across bound ellipses (e < 1), escape parabolas (e = 1), and hyperbolic flybys (e > 1).',
+    ],
+    relatedTopics: ['Two-body problem', 'Reduction to an equivalent one-body problem', "Kepler's first law", 'Orbital energy'],
+    keyEquationLatex:
+      '\\begin{aligned} \\mu &= \\frac{m_1 m_2}{m_1 + m_2} \\\\ r(\\theta) &= \\frac{p}{1 + e\\cos\\theta} \\end{aligned}',
+    quickCheck: {
+      prompt: 'If star 1 has three times the mass of star 2 (m₁ = 3 m₂), how does its orbital radius r₁ around the barycenter compare to r₂?',
+      options: ['r₁ = r₂ / 3', 'r₁ = 3 r₂', 'r₁ = r₂', 'r₁ = 9 r₂'],
+      correctIndex: 0,
+      explanation: 'Because m₁ r₁ = m₂ r₂ around the center of mass, the more massive star orbits closer to the CM by r₁ = (m₂/m₁) r₂ = r₂/3.',
+    },
+  },
+  {
+    id: 'orb-vis-viva-satellites',
+    chapterId: 'orbital-mechanics',
+    title: 'Vis-Viva, Circular & Geostationary Orbits',
+    shortTitle: 'Vis-Viva & Satellites',
+    summary:
+      'Compare circular velocity v_c(r) and escape velocity v_esc(r) = √2 v_c across planetary altitudes, and lock a satellite onto the synchronous geostationary radius r_GEO.',
+    dimension: '2D',
+    learningObjectives: [
+      'Inspect how circular speed and orbital period vary with planetary mass M, radius R, and altitude h.',
+      'Solve the geostationary synchronization condition T_orb = T_rot to locate Earth’s 35,786 km ring.',
+    ],
+    relatedTopics: ['Circular orbital velocity', 'Escape velocity', 'Vis-viva equation', 'Geostationary orbits', 'Satellite motion'],
+    keyEquationLatex:
+      '\\begin{aligned} v^2 &= GM\\left(\\frac{2}{r} - \\frac{1}{a}\\right) \\\\ r_{\\text{GEO}} &= \\left(\\frac{GM T_{\\text{rot}}^2}{4\\pi^2}\\right)^{1/3} \\end{aligned}',
+    quickCheck: {
+      prompt: 'At any circular orbit radius r, what ratio relates local escape speed v_esc to circular orbital speed v_c?',
+      options: ['v_esc = √2 v_c', 'v_esc = 2 v_c', 'v_esc = v_c / √2', 'v_esc = 4 v_c'],
+      correctIndex: 0,
+      explanation: 'Since v_c = √(GM/r) and v_esc = √(2GM/r), escape requires exactly √2 times the local circular speed.',
+    },
+  },
+  {
+    id: 'orb-hohmann-transfer',
+    chapterId: 'orbital-mechanics',
+    title: 'Hohmann Orbital Transfers',
+    shortTitle: 'Hohmann Transfer',
+    summary:
+      'Design minimum-energy two-impulse coplanar transfers between circular radii r₁ and r₂, tracking periapsis Δv₁, apoapsis Δv₂, transfer time, and rendezvous phase lead.',
+    dimension: '2D',
+    learningObjectives: [
+      'Compute both prograde impulses Δv₁ and Δv₂ using the vis-viva equation on transfer ellipse a_tx = (r₁ + r₂)/2.',
+      'Track target satellite angular advance and launch phase lead φ_lead across the half-ellipse flight.',
+    ],
+    relatedTopics: ['Orbital transfer', 'Vis-viva equation', 'Orbital period'],
+    keyEquationLatex:
+      '\\begin{aligned} a_{\\text{tx}} &= \\frac{r_1 + r_2}{2} \\\\ t_{\\text{tx}} &= \\pi\\sqrt{\\frac{a_{\\text{tx}}^3}{\\mu}} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Along an outward Hohmann transfer from r₁ to r₂ > r₁, where is the spacecraft moving faster than a circular orbit at the same radius?',
+      options: [
+        'At departure periapsis r₁ (v_p > v_c1)',
+        'At arrival apoapsis r₂ (v_a > v_c2)',
+        'Nowhere along the transfer',
+        'At both endpoints equally',
+      ],
+      correctIndex: 0,
+      explanation: 'Raising apoapsis requires boosting speed above v_c1 at r₁; by apoapsis r₂, the probe lags behind v_c2 and needs a second Δv₂ boost.',
+    },
+  },
+  {
+    id: 'orb-lagrange-tidal',
+    chapterId: 'orbital-mechanics',
+    title: 'Lagrange Points, Tides & Precession',
+    shortTitle: 'Lagrange & Tides',
+    summary:
+      'Explore CR3BP equilibrium points L₁–L₅ and the Gascheau stability threshold, quadrupolar tidal forces inside the Roche limit, and relativistic/oblateness apsidal precession rosettes.',
+    dimension: '2D',
+    learningObjectives: [
+      'Locate collinear saddles L₁–L₃ and test the triangular stability criterion 27μ(1−μ) < 1 for L₄ and L₅.',
+      'Visualize tidal elongation Δg ∝ 1/r³ relative to the Roche limit and prograde periapsis precession.',
+    ],
+    relatedTopics: ['Restricted three-body problem', 'Lagrange points', 'Tidal forces', 'Precession of orbits'],
+    keyEquationLatex:
+      '\\begin{aligned} 27\\mu(1-\\mu) &< 1 \\;\\;(L_{4,5}\\text{ stable}) \\\\ \\Delta g_{\\text{tidal}} &= \\frac{2GMR_m}{r^3} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Which two Lagrange points can trap spacecraft or Trojan asteroids stably without active propulsion when 27μ(1−μ) < 1?',
+      options: ['L₄ and L₅', 'L₁ and L₂', 'L₂ and L₃', 'L₁ and L₃'],
+      correctIndex: 0,
+      explanation: 'Collinear points L₁–L₃ are always unstable saddles; Coriolis deflection stabilizes L₄ and L₅ for small mass ratios μ < 0.0385.',
+    },
+  },
+  {
+    id: 'shm-kinematics-energy',
+    chapterId: 'oscillations',
+    title: 'SHM Kinematics, Phasor Circle & Energy Well',
+    shortTitle: 'SHM & Energy',
+    summary:
+      'Synchronize a rotating reference phasor circle with a horizontal oscillator, inspect x(t), v(t), and a(t) phase shifts, and watch kinetic and potential energy exchange inside U(x) = ½kx².',
+    dimension: '2D',
+    learningObjectives: [
+      'Relate uniform circular phasor projection directly to x(t) = A cos(ωt + φ), v(t), and a(t).',
+      'Verify energy conservation K(t) + U(t) = ½kA² across turning points and equilibrium crossings.',
+    ],
+    relatedTopics: ['Periodic motion', 'Simple harmonic motion', 'Differential equation of SHM', 'Amplitude, frequency, and phase', 'Energy of SHM'],
+    keyEquationLatex:
+      '\\begin{aligned} x(t) &= A\\cos(\\omega t + \\phi) \\\\ E &= \\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 = \\frac{1}{2}kA^2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'At displacement x = +A/√2 in SHM, what fraction of total mechanical energy E is kinetic energy K?',
+      options: ['50% (E/2)', '25% (E/4)', '75% (3E/4)', '0%'],
+      correctIndex: 0,
+      explanation: 'At x = ±A/√2, U = ½k(A²/2) = E/2, leaving K = E − U = E/2 (equal 50%–50% split).',
+    },
+  },
+  {
+    id: 'shm-springs-vertical',
+    chapterId: 'oscillations',
+    title: 'Horizontal, Series/Parallel & Vertical Springs',
+    shortTitle: 'Springs & Vertical',
+    summary:
+      'Switch between single, parallel, series, and vertical gravity-loaded springs to compare effective stiffness k_eff, static stretch Δy_eq = mg/k, and equilibrium-centered SHM energy.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast parallel stiffness k_eff = k₁ + k₂ against series stiffness k_eff = k₁k₂/(k₁ + k₂).',
+      'Observe that gravity shifts vertical equilibrium downward by mg/k without changing ω = √(k/m).',
+    ],
+    relatedTopics: ['Spring-mass systems', 'Vertical spring oscillations'],
+    keyEquationLatex:
+      '\\begin{aligned} k_{\\parallel} &= k_1 + k_2 \\\\ \\frac{1}{k_{\\text{ser}}} &= \\frac{1}{k_1} + \\frac{1}{k_2} \\\\ \\Delta y_{\\text{eq}} &= \\frac{mg}{k}, \\; \\omega = \\sqrt{\\frac{k}{m}} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Hanging twice the mass on a vertical spring changes its static equilibrium extension Δy_eq and period T by what factors?',
+      options: [
+        'Δy_eq doubles; T increases by √2',
+        'Both Δy_eq and T double',
+        'Δy_eq stays same; T doubles',
+        'Both increase by √2',
+      ],
+      correctIndex: 0,
+      explanation: 'Since Δy_eq = mg/k ∝ m and T = 2π√(m/k) ∝ √m, doubling mass doubles static stretch and scales period by √2.',
+    },
+  },
+  {
+    id: 'shm-pendulums-coords',
+    chapterId: 'oscillations',
+    title: 'Simple, Physical, Torsional Pendulums & Coordinates',
+    shortTitle: 'Pendulums & Coords',
+    summary:
+      'Compare simple pendulums (with large-angle correction), physical pendulums showing the minimum-period pivot d = k_g, torsional wire oscillators, and curved/phasor coordinate SHM.',
+    dimension: '2D',
+    learningObjectives: [
+      'Identify the physical pendulum minimum period at pivot offset d = k_g = √(I_cm/m).',
+      'Verify that Cartesian x, arc length s = Rθ, and complex phasors obey the identical equation q̈ + ω²q = 0.',
+    ],
+    relatedTopics: ['Simple pendulum', 'Physical pendulum', 'Torsional pendulum', 'SHM in different coordinate systems'],
+    keyEquationLatex:
+      '\\begin{aligned} T_{\\text{phys}} &= 2\\pi\\sqrt{\\frac{I_{\\text{cm}} + md^2}{mgd}} \\\\ T_{\\text{tors}} &= 2\\pi\\sqrt{\\frac{I}{\\kappa}} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why is the physical pendulum period curve T(d) U-shaped, diverging as d → 0 and as d → ∞?',
+      options: [
+        'Torque vanishes as d → 0 while inertia I ~ md² dominates as d → ∞',
+        'Gravity reverses sign at d = k_g',
+        'Mass cancels only at d = k_g',
+        'Damping diverges at d = 0',
+      ],
+      correctIndex: 0,
+      explanation: 'From L_eq = d + k_g²/d, the k_g²/d term diverges near the CM (no gravity lever arm) and d dominates far away, giving a minimum at d = k_g.',
+    },
+  },
+  {
+    id: 'shm-superposition-lissajous',
+    chapterId: 'oscillations',
+    title: 'Superposition, Beats & 2D Lissajous Figures',
+    shortTitle: 'Superposition & Lissajous',
+    summary:
+      'Combine two harmonic oscillations either collinearly (to visualize phasor vector sum and beat envelopes f_beat = |f₁ − f₂|) or perpendicularly (to trace 2D Lissajous curves).',
+    dimension: '2D',
+    learningObjectives: [
+      'Measure beat modulation frequency f_beat = |f₁ − f₂| as two collinear frequencies diverge.',
+      'Construct ellipses, circles, and figure-eight Lissajous curves by tuning frequency ratios ω_y:ω_x and phase δ.',
+    ],
+    relatedTopics: ['Superposition of oscillations'],
+    keyEquationLatex:
+      '\\begin{aligned} A_{\\text{res}}^2 &= A_1^2 + A_2^2 + 2A_1 A_2\\cos\\delta \\\\ x(t) &= A_x\\cos(\\omega_x t) \\\\ y(t) &= A_y\\cos(\\omega_y t + \\delta) \\end{aligned}',
+    quickCheck: {
+      prompt: 'When two perpendicular oscillations satisfy ω_y = 2 ω_x and δ = 0°, what characteristic closed Lissajous curve appears?',
+      options: ['A figure-eight curve', 'A circle', 'A diagonal straight line', 'An unclosed spiral'],
+      correctIndex: 0,
+      explanation: 'With rational 2:1 frequency ratio and zero relative phase offset, the trajectory doubles vertically per horizontal cycle, tracing a symmetric figure-eight.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -3455,6 +3792,8 @@ export const TOPICS: TopicItem[] = [
   ...ELASTICITY_TOPICS,
   ...GRAVITATION_TOPICS,
   ...CENTRAL_FORCE_TOPICS,
+  ...ORBITAL_MECHANICS_TOPICS,
+  ...SHM_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -3473,6 +3812,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...ELASTICITY_EXERCISES,
   ...GRAVITATION_EXERCISES,
   ...CENTRAL_FORCE_EXERCISES,
+  ...ORBITAL_MECHANICS_EXERCISES,
+  ...SHM_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

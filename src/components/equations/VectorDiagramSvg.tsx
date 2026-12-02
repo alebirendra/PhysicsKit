@@ -54,6 +54,16 @@ import {
   CentralForcePracticeSvgContent,
   CentralForceTopicSvgContent,
 } from './CentralForceDiagrams';
+import {
+  ORBITAL_MECHANICS_DIAGRAM_KINDS,
+  OrbitalMechanicsPracticeSvgContent,
+  OrbitalMechanicsTopicSvgContent,
+} from './OrbitalMechanicsDiagrams';
+import {
+  SHM_DIAGRAM_KINDS,
+  ShmPracticeSvgContent,
+  ShmTopicSvgContent,
+} from './ShmDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1225,6 +1235,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isElasticity = ELASTICITY_DIAGRAM_KINDS.has(spec.kind);
   const isGravitation = GRAVITATION_DIAGRAM_KINDS.has(spec.kind);
   const isCentralForce = CENTRAL_FORCE_DIAGRAM_KINDS.has(spec.kind);
+  const isOrbitalMechanics = ORBITAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
+  const isShm = SHM_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1271,6 +1283,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <GravitationTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isCentralForce ? (
           <CentralForceTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isOrbitalMechanics ? (
+          <OrbitalMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isShm ? (
+          <ShmTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1670,6 +1686,16 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'cf-ueff-stability-curve' ||
             diagram.kind === 'cf-rutherford-impact') && (
             <CentralForcePracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'orb-two-body-barycenter' ||
+            diagram.kind === 'orb-hohmann-transfer' ||
+            diagram.kind === 'orb-lagrange-points-map') && (
+            <OrbitalMechanicsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'shm-vt-energy-graph' ||
+            diagram.kind === 'shm-vertical-spring-eq' ||
+            diagram.kind === 'shm-pendulum-compound') && (
+            <ShmPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

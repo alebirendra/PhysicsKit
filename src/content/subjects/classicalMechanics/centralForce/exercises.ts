@@ -2,7 +2,7 @@ import type { PracticeQuestion } from '../../../../types/physics';
 
 export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
   {
-    id: 'cf-q1',
+    id: 'cforce-q1',
     chapterId: 'central-force-motion',
     topicId: 'definition-of-central-forces',
     difficulty: 'Easy',
@@ -20,7 +20,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'By definition, $\\vec{F}(\\vec{r}) = f(r)\\,\\hat{\\mathbf{r}}$: the force vector is strictly radial and spherically symmetric.',
   },
   {
-    id: 'cf-q2',
+    id: 'cforce-q2',
     chapterId: 'central-force-motion',
     topicId: 'properties-of-central-force-motion',
     difficulty: 'Easy',
@@ -34,7 +34,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'Reduced mass is $\\mu = \\frac{m_1 m_2}{m_1 + m_2} = \\frac{(3.0)(6.0)}{3.0 + 6.0} = \\frac{18}{9} = 2.0\\text{ kg}$.',
   },
   {
-    id: 'cf-q3',
+    id: 'cforce-q3',
     chapterId: 'central-force-motion',
     topicId: 'planar-nature-central-motion',
     difficulty: 'Easy',
@@ -47,7 +47,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'True. Since $\\vec{r} \\cdot (\\vec{r} \\times \\vec{p}) = 0$ identically and $\\vec{L}$ never changes direction, $\\vec{r}(t)$ stays forever perpendicular to $\\vec{L}$.',
   },
   {
-    id: 'cf-q4',
+    id: 'cforce-q4',
     chapterId: 'central-force-motion',
     topicId: 'areal-velocity-kepler',
     difficulty: 'Easy',
@@ -65,7 +65,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'Equal areas in equal times relies purely on conservation of angular momentum $L$, which holds for every central force regardless of the radial exponent.',
   },
   {
-    id: 'cf-q5',
+    id: 'cforce-q5',
     chapterId: 'central-force-motion',
     topicId: 'areal-velocity-kepler',
     difficulty: 'Medium',
@@ -83,7 +83,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'Angular momentum is $L = m r_p v_p = (2.0)(2.0)(9.0) = 36\\text{ kg}\\cdot\\text{m}^2/\\text{s}$, so $dA/dt = L/(2m) = 36 / 4.0 = 9.0\\text{ m}^2/\\text{s}$.',
   },
   {
-    id: 'cf-q6',
+    id: 'cforce-q6',
     chapterId: 'central-force-motion',
     topicId: 'central-conservation-angular-momentum',
     difficulty: 'Medium',
@@ -97,7 +97,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'At both apsides velocity is purely transverse, so $r_p v_p = r_a v_a \\implies v_a = (1.2 / 3.6)\\times 45 = 15.0\\text{ km/s}$.',
   },
   {
-    id: 'cf-q7',
+    id: 'cforce-q7',
     chapterId: 'central-force-motion',
     topicId: 'central-effective-potential',
     difficulty: 'Medium',
@@ -111,7 +111,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       '$U_{\\text{eff}}(1.0) = -9.0/1.0 + \\frac{3.0^2}{2(1.0)(1.0)^2} = -9.0 + 4.5 = -4.5\\text{ J}$.',
   },
   {
-    id: 'cf-q8',
+    id: 'cforce-q8',
     chapterId: 'central-force-motion',
     topicId: 'radial-equation-of-motion',
     difficulty: 'Medium',
@@ -129,7 +129,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'Since $f(r) < 0$ and $|f(r)| < L^2/(mr^3)$, the net sum $f(r) + L^2/(mr^3)$ is positive, producing outward radial acceleration $\\ddot{r} > 0$.',
   },
   {
-    id: 'cf-q9',
+    id: 'cforce-q9',
     chapterId: 'central-force-motion',
     topicId: 'circular-orbits-central',
     difficulty: 'Medium',
@@ -143,7 +143,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'Balancing inward pull and centrifugal term gives $k/r_0^2 = L^2/(m r_0^3) \\implies r_0 = L^2/(mk) = 36 / (1.0 \\times 12) = 3.0\\text{ m}$.',
   },
   {
-    id: 'cf-q10',
+    id: 'cforce-q10',
     chapterId: 'central-force-motion',
     topicId: 'stability-of-circular-orbits',
     difficulty: 'Medium',
@@ -161,7 +161,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'For $n = -2$, $\\omega_r/\\omega_\\theta = \\sqrt{-2 + 3} = \\sqrt{1} = 1.0$, confirming that one radial oscillation matches one full angular orbit.',
   },
   {
-    id: 'cf-q11',
+    id: 'cforce-q11',
     chapterId: 'central-force-motion',
     topicId: 'binets-equation',
     difficulty: 'Hard',
@@ -179,7 +179,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'For $u = \\sec\\theta / D$, $u\'\' + u = 2\\sec^3\\theta / D = 2 D^2 u^3$, so $f(1/u) = -(L^2 u^2/m)(2 D^2 u^3) \\propto -u^5 = -1/r^5$.',
   },
   {
-    id: 'cf-q12',
+    id: 'cforce-q12',
     chapterId: 'central-force-motion',
     topicId: 'inverse-square-central-force',
     difficulty: 'Hard',
@@ -193,7 +193,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'With $r(\\theta) = p/(1 + e\\cos\\theta)$, maximum radius occurs at $\\theta = \\pi$: $r_a = 3.0 / (1 - 0.50) = 6.0\\text{ m}$.',
   },
   {
-    id: 'cf-q13',
+    id: 'cforce-q13',
     chapterId: 'central-force-motion',
     topicId: 'inverse-cube-central-force',
     difficulty: 'Hard',
@@ -207,7 +207,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'Inward plunge occurs whenever $\\beta^2 = 1 - mk/L^2 < 0$, so the threshold is $L_{\\text{crit}} = \\sqrt{(2.0)(32.0)} = \\sqrt{64} = 8.0\\text{ kg}\\cdot\\text{m}^2/\\text{s}$.',
   },
   {
-    id: 'cf-q14',
+    id: 'cforce-q14',
     chapterId: 'central-force-motion',
     topicId: 'bertrands-theorem',
     difficulty: 'Hard',
@@ -225,7 +225,7 @@ export const CENTRAL_FORCE_EXERCISES: PracticeQuestion[] = [
       'By Bertrand’s theorem, only pure $-k/r^2$ ($n=-2$) and $-kr$ ($n=+1$) force laws yield strictly closed bound orbits; any precession signals a different radial potential.',
   },
   {
-    id: 'cf-q15',
+    id: 'cforce-q15',
     chapterId: 'central-force-motion',
     topicId: 'scattering-in-central-potentials',
     difficulty: 'Hard',
