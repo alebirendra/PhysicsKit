@@ -170,6 +170,9 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'oscillations', label: 'Ch. 18 · Simple Harmonic Motion' },
               { id: 'damped-forced-oscillations', label: 'Ch. 19 · Damped & Forced' },
               { id: 'coupled-oscillations', label: 'Ch. 20 · Coupled' },
+              { id: 'mechanical-waves', label: 'Ch. 21 · Waves' },
+              { id: 'accelerating-frames', label: 'Ch. 22 · Accel. Frames' },
+              { id: 'calculus-of-variations', label: 'Ch. 23 · Calc. Variations' },
             ].map((ch) => (
               <button
                 key={ch.id}

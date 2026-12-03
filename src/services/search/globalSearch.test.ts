@@ -721,5 +721,144 @@ test('searching "normal modes", "eigenvalue formulation", "mode orthogonality", 
   );
 });
 
+test('searching "wave equation", "standing waves", "group velocity", "doppler effect", and "21.18" finds Chapter 21 topics and simulations', () => {
+  const waveEqResults = searchPhysicsContent('wave equation');
+  assert.ok(
+    waveEqResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'mw-wave-equation'),
+    'should find Section 21.4 Wave equation topic',
+  );
+  assert.ok(
+    waveEqResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'mw-traveling-string'),
+    'should find mw-traveling-string simulation',
+  );
+
+  const standResults = searchPhysicsContent('standing waves');
+  assert.ok(
+    standResults.some((r) => r.params?.topicId === 'mw-standing-waves'),
+    'should find Section 21.13 Standing waves topic',
+  );
+  assert.ok(
+    standResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'mw-reflection-superposition'),
+    'should find mw-reflection-superposition simulation',
+  );
+
+  const groupResults = searchPhysicsContent('group velocity');
+  assert.ok(
+    groupResults.some((r) => r.params?.topicId === 'mw-dispersion-group'),
+    'should find Section 21.16 Dispersion and group velocity topic',
+  );
+  assert.ok(
+    groupResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'mw-dispersion-doppler-modes'),
+    'should find mw-dispersion-doppler-modes simulation',
+  );
+
+  const doppResults = searchPhysicsContent('doppler effect');
+  assert.ok(
+    doppResults.some((r) => r.params?.topicId === 'mw-doppler'),
+    'should find Section 21.17 Doppler effect topic',
+  );
+
+  const soundResults = searchPhysicsContent('acoustic intensity');
+  assert.ok(
+    soundResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'mw-longitudinal-sound-rods'),
+    'should find mw-longitudinal-sound-rods simulation',
+  );
+
+  const secResults = searchPhysicsContent('21.18');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'mw-continuous-modes'),
+    'should match Section 21.18 Normal modes of continuous systems topic',
+  );
+});
+
+test('searching "coriolis force", "euler force", "foucault pendulum", "falling bodies", and "22.15" finds Chapter 22 topics and simulations', () => {
+  const corResults = searchPhysicsContent('coriolis force');
+  assert.ok(
+    corResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'af-coriolis-force'),
+    'should find Section 22.8 Coriolis force topic',
+  );
+  assert.ok(
+    corResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'af-platform-puck-fictitious'),
+    'should find af-platform-puck-fictitious simulation',
+  );
+
+  const eulerResults = searchPhysicsContent('euler force');
+  assert.ok(
+    eulerResults.some((r) => r.params?.topicId === 'af-euler-force'),
+    'should find Section 22.9 Euler force topic',
+  );
+  assert.ok(
+    eulerResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'af-rotating-frame-kinematics'),
+    'should find af-rotating-frame-kinematics simulation',
+  );
+
+  const foucaultResults = searchPhysicsContent('foucault pendulum');
+  assert.ok(
+    foucaultResults.some((r) => r.params?.topicId === 'af-foucault-pendulum'),
+    'should find Section 22.14 Foucault pendulum topic',
+  );
+  assert.ok(
+    foucaultResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'af-earth-foucault-cyclone'),
+    'should find af-earth-foucault-cyclone simulation',
+  );
+
+  const fallResults = searchPhysicsContent('deflection of falling bodies');
+  assert.ok(
+    fallResults.some((r) => r.params?.topicId === 'af-falling-deflection'),
+    'should find Section 22.13 Deflection of falling bodies topic',
+  );
+
+  const secResults = searchPhysicsContent('22.15');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'af-atmospheric-oceanic'),
+    'should match Section 22.15 Atmospheric and oceanic circulation topic',
+  );
+});
+
+test('searching "first variation", "brachistochrone", "isoperimetric", "euler-lagrange", and "23.10" finds Chapter 23 topics and simulations', () => {
+  const fvResults = searchPhysicsContent('first variation');
+  assert.ok(
+    fvResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'cv-first-variation'),
+    'should find Section 23.3 First variation topic',
+  );
+  assert.ok(
+    fvResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cv-functionals-variation'),
+    'should find cv-functionals-variation simulation',
+  );
+
+  const brachResults = searchPhysicsContent('brachistochrone');
+  assert.ok(
+    brachResults.some((r) => r.params?.topicId === 'cv-variational-principles'),
+    'should find Section 23.2 Variational principles topic via brachistochrone',
+  );
+  assert.ok(
+    brachResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cv-stationary-action-euler'),
+    'should find cv-stationary-action-euler simulation',
+  );
+
+  const isoResults = searchPhysicsContent('isoperimetric');
+  assert.ok(
+    isoResults.some((r) => r.params?.topicId === 'cv-isoperimetric-problems'),
+    'should find Section 23.9 Isoperimetric problems topic',
+  );
+  assert.ok(
+    isoResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cv-constraints-isoperimetric'),
+    'should find cv-constraints-isoperimetric simulation',
+  );
+
+  const elResults = searchPhysicsContent('euler-lagrange');
+  assert.ok(
+    elResults.some((r) => r.params?.topicId === 'cv-euler-lagrange'),
+    'should find Section 23.5 Euler-Lagrange equation topic',
+  );
+
+  const secResults = searchPhysicsContent('23.10');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'cv-mechanical-applications'),
+    'should match Section 23.10 Applications to mechanical systems topic',
+  );
+});
+
+
 
 

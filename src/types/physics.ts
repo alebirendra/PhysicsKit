@@ -94,7 +94,19 @@ export type SimulationId =
   | 'co-two-spring-modes'
   | 'co-eigen-orthogonality'
   | 'co-beats-energy'
-  | 'co-chain-continuous';
+  | 'co-chain-continuous'
+  | 'mw-traveling-string'
+  | 'mw-longitudinal-sound-rods'
+  | 'mw-reflection-superposition'
+  | 'mw-dispersion-doppler-modes'
+  | 'af-translating-elevator'
+  | 'af-rotating-frame-kinematics'
+  | 'af-platform-puck-fictitious'
+  | 'af-earth-foucault-cyclone'
+  | 'cv-functionals-variation'
+  | 'cv-stationary-action-euler'
+  | 'cv-constraints-isoperimetric'
+  | 'cv-mechanical-applications';
 
 export interface Vector2D {
   x: number;
@@ -450,7 +462,50 @@ export interface TopicDiagramSpec {
     | 'co-energy-transfer'
     | 'co-beating'
     | 'co-many-particle'
-    | 'co-continuous-modes';
+    | 'co-continuous-modes'
+    | 'mw-wave-motion'
+    | 'mw-wave-types'
+    | 'mw-traveling-waves'
+    | 'mw-wave-equation'
+    | 'mw-wave-speed'
+    | 'mw-string-transverse'
+    | 'mw-longitudinal'
+    | 'mw-sound-waves'
+    | 'mw-energy-power'
+    | 'mw-intensity'
+    | 'mw-reflection-transmission'
+    | 'mw-superposition'
+    | 'mw-standing-waves'
+    | 'mw-string-resonance'
+    | 'mw-rods-fluids'
+    | 'mw-dispersion-group'
+    | 'mw-doppler'
+    | 'mw-continuous-modes'
+    | 'af-inertial-noninertial'
+    | 'af-translating-frames'
+    | 'af-accelerating-frames'
+    | 'af-rotating-frames'
+    | 'af-relative-velocity'
+    | 'af-relative-acceleration'
+    | 'af-centrifugal-force'
+    | 'af-coriolis-force'
+    | 'af-euler-force'
+    | 'af-fictitious-forces'
+    | 'af-rotating-platforms'
+    | 'af-earth-applications'
+    | 'af-falling-deflection'
+    | 'af-foucault-pendulum'
+    | 'af-atmospheric-oceanic'
+    | 'cv-functionals'
+    | 'cv-variational-principles'
+    | 'cv-first-variation'
+    | 'cv-stationary-action'
+    | 'cv-euler-lagrange'
+    | 'cv-boundary-conditions'
+    | 'cv-variational-constraints'
+    | 'cv-lagrange-multipliers'
+    | 'cv-isoperimetric-problems'
+    | 'cv-mechanical-applications';
   caption: string;
 }
 
@@ -582,7 +637,16 @@ export interface PracticeQuestion {
           | 'df-impedance-phasor'
           | 'co-two-oscillator-modes'
           | 'co-beating-energy-transfer'
-          | 'co-chain-dispersion';
+          | 'co-chain-dispersion'
+          | 'mw-traveling-snapshot'
+          | 'mw-string-boundary-reflection'
+          | 'mw-standing-doppler-profile'
+          | 'af-elevator-scale'
+          | 'af-rotating-coriolis-vector'
+          | 'af-foucault-falling-body'
+          | 'cv-variation-curve'
+          | 'cv-catenary-dido'
+          | 'cv-hoop-equilibrium';
         title: string;
       };
   options?: string[];

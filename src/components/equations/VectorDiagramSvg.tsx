@@ -74,6 +74,21 @@ import {
   CoupledOscillationsPracticeSvgContent,
   CoupledOscillationsTopicSvgContent,
 } from './CoupledOscillationsDiagrams';
+import {
+  MECHANICAL_WAVES_DIAGRAM_KINDS,
+  MechanicalWavesPracticeSvgContent,
+  MechanicalWavesTopicSvgContent,
+} from './MechanicalWavesDiagrams';
+import {
+  ACCELERATING_FRAMES_DIAGRAM_KINDS,
+  AcceleratingFramesPracticeSvgContent,
+  AcceleratingFramesTopicSvgContent,
+} from './AcceleratingFramesDiagrams';
+import {
+  CALCULUS_VARIATIONS_DIAGRAM_KINDS,
+  CalculusVariationsPracticeSvgContent,
+  CalculusVariationsTopicSvgContent,
+} from './CalculusVariationsDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1249,6 +1264,9 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isShm = SHM_DIAGRAM_KINDS.has(spec.kind);
   const isDampedForced = DAMPED_FORCED_DIAGRAM_KINDS.has(spec.kind);
   const isCoupledOscillations = COUPLED_OSCILLATIONS_DIAGRAM_KINDS.has(spec.kind);
+  const isMechanicalWaves = MECHANICAL_WAVES_DIAGRAM_KINDS.has(spec.kind);
+  const isAcceleratingFrames = ACCELERATING_FRAMES_DIAGRAM_KINDS.has(spec.kind);
+  const isCalculusVariations = CALCULUS_VARIATIONS_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1303,6 +1321,12 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <DampedForcedTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isCoupledOscillations ? (
           <CoupledOscillationsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isMechanicalWaves ? (
+          <MechanicalWavesTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isAcceleratingFrames ? (
+          <AcceleratingFramesTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isCalculusVariations ? (
+          <CalculusVariationsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1722,6 +1746,21 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'co-beating-energy-transfer' ||
             diagram.kind === 'co-chain-dispersion') && (
             <CoupledOscillationsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'mw-traveling-snapshot' ||
+            diagram.kind === 'mw-string-boundary-reflection' ||
+            diagram.kind === 'mw-standing-doppler-profile') && (
+            <MechanicalWavesPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'af-elevator-scale' ||
+            diagram.kind === 'af-rotating-coriolis-vector' ||
+            diagram.kind === 'af-foucault-falling-body') && (
+            <AcceleratingFramesPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'cv-variation-curve' ||
+            diagram.kind === 'cv-catenary-dido' ||
+            diagram.kind === 'cv-hoop-equilibrium') && (
+            <CalculusVariationsPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

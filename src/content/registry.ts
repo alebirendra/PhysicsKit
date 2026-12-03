@@ -47,6 +47,12 @@ import { DAMPED_FORCED_TOPICS } from './subjects/classicalMechanics/dampedForced
 import { DAMPED_FORCED_EXERCISES } from './subjects/classicalMechanics/dampedForced/exercises';
 import { COUPLED_OSCILLATIONS_TOPICS } from './subjects/classicalMechanics/coupledOscillations/topics';
 import { COUPLED_OSCILLATIONS_EXERCISES } from './subjects/classicalMechanics/coupledOscillations/exercises';
+import { MECHANICAL_WAVES_TOPICS } from './subjects/classicalMechanics/mechanicalWaves/topics';
+import { MECHANICAL_WAVES_EXERCISES } from './subjects/classicalMechanics/mechanicalWaves/exercises';
+import { ACCELERATING_FRAMES_TOPICS } from './subjects/classicalMechanics/acceleratingFrames/topics';
+import { ACCELERATING_FRAMES_EXERCISES } from './subjects/classicalMechanics/acceleratingFrames/exercises';
+import { CALCULUS_VARIATIONS_TOPICS } from './subjects/classicalMechanics/calculusVariations/topics';
+import { CALCULUS_VARIATIONS_EXERCISES } from './subjects/classicalMechanics/calculusVariations/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -77,6 +83,9 @@ export const SUBJECTS: SubjectItem[] = [
       'oscillations',
       'damped-forced-oscillations',
       'coupled-oscillations',
+      'mechanical-waves',
+      'accelerating-frames',
+      'calculus-of-variations',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -100,6 +109,9 @@ export const SUBJECTS: SubjectItem[] = [
       'shm-lab-suite',
       'damped-forced-lab-suite',
       'coupled-oscillations-lab-suite',
+      'mechanical-waves-lab-suite',
+      'accelerating-frames-lab-suite',
+      'calculus-variations-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -159,7 +171,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations'],
     status: 'available',
   },
   {
@@ -383,6 +395,39 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'mechanical-waves-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Mechanical Waves, Acoustics & Dispersion Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive wave laboratories covering traveling string waves and energy flux, longitudinal sound and rod acoustics, boundary reflection and standing resonance, and dispersive wave packets, Doppler shifts, and continuous Fourier normal modes.',
+    chapterIds: ['mechanical-waves'],
+    status: 'available',
+  },
+  {
+    id: 'accelerating-frames-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Non-Inertial Frames, Coriolis & Foucault Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive reference-frame laboratories exploring accelerating elevators and plumb-bob tilts, rotating transport kinematics (centrifugal, Coriolis, and Euler forces), dual-view turntable puck trajectories, and terrestrial Foucault precession, falling-body drift, and cyclones.',
+    chapterIds: ['accelerating-frames'],
+    status: 'available',
+  },
+  {
+    id: 'calculus-variations-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Calculus of Variations & Stationary Action Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive variational laboratories exploring functional perturbations and the first variation δJ = 0, Bernoulli’s brachistochrone race and Hamilton’s action principle, Dido’s isoperimetric arc and the hanging catenary, and transversality conditions alongside rotating-hoop Lagrangian bifurcations.',
+    chapterIds: ['calculus-of-variations'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -390,7 +435,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations'],
     status: 'available',
   },
 ];
@@ -1766,6 +1811,204 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Coupled Oscillations Practice Set',
         refId: 'coupled-oscillations',
+      },
+    ],
+  },
+  {
+    id: 'mechanical-waves',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 21,
+    title: 'Mechanical Waves',
+    summary:
+      'Explore wave propagation, transverse vs. longitudinal modes, the 1D wave equation, wave speed across strings, fluids, and solid rods, energy flux and acoustic intensity, reflection and interference, standing resonance, dispersion and group velocity, the Doppler effect, and continuous normal modes.',
+    estimatedMinutes: 185,
+    status: 'available',
+    learningObjectives: [
+      'Derive and interpret the 1D linear wave equation ∂²y/∂t² = v² ∂²y/∂x² alongside wave speeds v = √(T/μ), √(Y/ρ), √(B/ρ), and √(γRT/M).',
+      'Quantify wave energy density, average string power ⟨P⟩ = ½ μ ω² A² v, acoustic pressure ΔP_max = ρ v ω s_max, and inverse-square decibel levels.',
+      'Analyze impedance boundary reflection/transmission (r, τ), coherent interference, standing wave nodes, and quantized string harmonics f_n = nv/(2L).',
+      'Distinguish phase velocity ω/k from group velocity dω/dk in dispersive media, compute acoustic Doppler shifts, and project initial conditions onto Fourier normal modes.',
+    ],
+    keyEquations: [
+      {
+        label: '1D Wave Equation & String Speed',
+        latex: '\\begin{aligned} \\frac{\\partial^2 y}{\\partial t^2} &= v^2 \\frac{\\partial^2 y}{\\partial x^2} \\\\ v &= \\sqrt{\\frac{T}{\\mu}} = \\lambda f \\end{aligned}',
+        meaning: 'Links local acceleration to spatial curvature; medium stiffness and inertia fix wave speed v.',
+      },
+      {
+        label: 'String Power & Spherical Sound Intensity',
+        latex: '\\begin{aligned} \\langle P\\rangle &= \\frac{1}{2}\\mu\\omega^2 A^2 v \\\\ I &= \\frac{\\langle P\\rangle}{4\\pi r^2}, \\quad \\beta = 10\\log_{10}\\!\\left(\\frac{I}{I_0}\\right) \\end{aligned}',
+        meaning: 'Energy transmission scales with ω²A²v in 1D strings and dilutes geometrically as 1/r² in 3D.',
+      },
+      {
+        label: 'Boundary Coefficients & String Harmonics',
+        latex: '\\begin{aligned} r &= \\frac{Z_1 - Z_2}{Z_1 + Z_2}, \\quad \\tau = \\frac{2Z_1}{Z_1 + Z_2} \\\\ f_n &= \\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}} \\end{aligned}',
+        meaning: 'Governs pulse reflection/inversion at junctions and discrete standing resonances on clamped strings.',
+      },
+      {
+        label: 'Group Velocity, Doppler Shift & Normal Modes',
+        latex: '\\begin{aligned} v_g &= \\frac{d\\omega}{dk}, \\quad f\' = f\\frac{v \\pm v_o}{v \\mp v_s} \\\\ y(x,t) &= \\sum_{n=1}^{\\infty} A_n\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\cos(\\omega_n t) \\end{aligned}',
+        meaning: 'Tracks dispersive energy transport, moving-source pitch shifts, and orthogonal continuous modal expansions.',
+      },
+    ],
+    topicIds: MECHANICAL_WAVES_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'mw-traveling-string',
+      'mw-longitudinal-sound-rods',
+      'mw-reflection-superposition',
+      'mw-dispersion-doppler-modes',
+    ],
+    modules: [
+      ...MECHANICAL_WAVES_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-mw-lab',
+        kind: 'simulation',
+        title: 'Interactive Mechanical Waves Lab',
+        refId: 'mw-traveling-string',
+      },
+      {
+        id: 'mod-mw-practice',
+        kind: 'exercise-set',
+        title: 'Mechanical Waves Practice Set',
+        refId: 'mechanical-waves',
+      },
+    ],
+  },
+  {
+    id: 'accelerating-frames',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 22,
+    title: 'Dynamics in Accelerating Frames',
+    summary:
+      'Analyze inertial vs. non-inertial frames, Galilean translation, linearly accelerating effective gravity g_eff = g − a₀, rotating transport kinematics, centrifugal, Coriolis, and Euler fictitious forces, turntable motion, falling-body eastward drift, Foucault pendulums, and geophysical cyclones.',
+    estimatedMinutes: 170,
+    status: 'available',
+    learningObjectives: [
+      'Distinguish Galilean uniformly translating frames (a′ = a) from linearly accelerating frames exhibiting effective gravity g_eff = g − a₀.',
+      'Derive and apply the rotating transport theorem (dQ/dt)_I = (dQ/dt)_R + ω × Q to recover velocity and acceleration transformations.',
+      'Decompose fictitious forces into centrifugal −m ω×(ω×r), zero-work Coriolis −2m(ω×v_R), and angular-acceleration Euler −m(ω̇×r) terms.',
+      'Explain Earth-frame phenomena including plumb-line tilt, eastward falling deflection Δx_east, Foucault pendulum precession Ω = −ω sin λ, and cyclone rotation.',
+    ],
+    keyEquations: [
+      {
+        label: 'Linear Acceleration & Effective Gravity',
+        latex: '\\begin{aligned} m\\mathbf{a}\' &= \\mathbf{F}_{\\text{real}} - m\\mathbf{a}_0 \\\\ \\mathbf{g}_{\\text{eff}} &= \\mathbf{g} - \\mathbf{a}_0 \\end{aligned}',
+        meaning: 'Uniform frame acceleration acts locally like an opposing gravitational field.',
+      },
+      {
+        label: 'Rotating Transport & Acceleration',
+        latex: '\\begin{aligned} \\mathbf{v}_I &= \\mathbf{v}_R + \\boldsymbol{\\omega}\\times\\mathbf{r} \\\\ \\mathbf{a}_I &= \\mathbf{a}_R + 2\\boldsymbol{\\omega}\\times\\mathbf{v}_R + \\boldsymbol{\\omega}\\times(\\boldsymbol{\\omega}\\times\\mathbf{r}) + \\dot{\\boldsymbol{\\omega}}\\times\\mathbf{r} \\end{aligned}',
+        meaning: 'Relates inertial and rotating-frame derivatives via frame angular velocity ω.',
+      },
+      {
+        label: 'Centrifugal, Coriolis & Euler Forces',
+        latex: '\\begin{aligned} \\mathbf{F}_{\\text{cf}} &= -m\\boldsymbol{\\omega}\\times(\\boldsymbol{\\omega}\\times\\mathbf{r}), \\quad \\mathbf{F}_{\\text{cor}} = -2m(\\boldsymbol{\\omega}\\times\\mathbf{v}_R) \\\\ \\mathbf{F}_{\\text{Euler}} &= -m(\\dot{\\boldsymbol{\\omega}}\\times\\mathbf{r}) \\end{aligned}',
+        meaning: 'Three rotational fictitious forces appearing inside spinning reference frames.',
+      },
+      {
+        label: 'Terrestrial Drift, Foucault & Geostrophy',
+        latex: '\\begin{aligned} \\Delta x_{\\text{east}} &= \\frac{1}{3}\\omega\\cos\\lambda\\sqrt{\\frac{8h^3}{g}} \\\\ \\Omega_{\\text{prec}} &= -\\omega\\sin\\lambda, \\quad v_{\\text{geo}} = \\frac{1}{\\rho|f|}\\left|\\frac{\\partial P}{\\partial n}\\right| \\end{aligned}',
+        meaning: 'Quantifies falling-body deflection, Foucault plane rotation, and large-scale weather winds.',
+      },
+    ],
+    topicIds: ACCELERATING_FRAMES_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'af-translating-elevator',
+      'af-rotating-frame-kinematics',
+      'af-platform-puck-fictitious',
+      'af-earth-foucault-cyclone',
+    ],
+    modules: [
+      ...ACCELERATING_FRAMES_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-af-lab',
+        kind: 'simulation',
+        title: 'Interactive Accelerating Frames Lab',
+        refId: 'af-translating-elevator',
+      },
+      {
+        id: 'mod-af-practice',
+        kind: 'exercise-set',
+        title: 'Accelerating Frames Practice Set',
+        refId: 'accelerating-frames',
+      },
+    ],
+  },
+  {
+    id: 'calculus-of-variations',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 23,
+    title: 'Calculus of Variations',
+    summary:
+      'Master functionals, variational principles, the first variation δJ = 0, Hamilton’s stationary action, the Euler-Lagrange equation and Beltrami identity, Dirichlet vs. natural and transversality boundary conditions, holonomic and integral constraints with Lagrange multipliers, Dido’s isoperimetric arc, catenaries, and Lagrangian mechanics.',
+    estimatedMinutes: 165,
+    status: 'available',
+    learningObjectives: [
+      'Contrast ordinary functions with functionals J[y] = ∫ F(x, y, y′) dx and compute the first variation δJ around trial curves y + εη.',
+      'Derive the Euler-Lagrange ODE and Beltrami first integral from δJ = 0, including Hamilton’s stationary action δS = 0 for L = T − U.',
+      'Distinguish clamped Dirichlet boundaries from free natural boundaries and sliding-curve transversality conditions.',
+      'Enforce pointwise and global isoperimetric constraints via Lagrange multipliers to solve Dido’s problem, catenary cables, and generalized mechanical systems.',
+    ],
+    keyEquations: [
+      {
+        label: 'Functional & First Variation',
+        latex: '\\begin{aligned} J[y] &= \\int_{x_1}^{x_2} F(x, y, y\')\\,dx \\\\ \\delta J &= \\varepsilon\\left.\\frac{dJ[y + \\varepsilon\\eta]}{d\\varepsilon}\\right|_0 = 0 \\end{aligned}',
+        meaning: 'Stationarity requires zero linear sensitivity to every admissible virtual curve shift.',
+      },
+      {
+        label: 'Euler-Lagrange & Beltrami Identity',
+        latex: '\\begin{aligned} \\frac{\\partial F}{\\partial y} - \\frac{d}{dx}\\left(\\frac{\\partial F}{\\partial y\'}\\right) &= 0 \\\\ F - y\'\\frac{\\partial F}{\\partial y\'} &= C \\quad (\\partial F/\\partial x = 0) \\end{aligned}',
+        meaning: 'Turns global path optimization into a local second-order ODE (or conserved first integral).',
+      },
+      {
+        label: 'Hamilton’s Stationary Action',
+        latex: '\\begin{aligned} S[q] &= \\int_{t_1}^{t_2} L(q, \\dot{q}, t)\\,dt, \\quad L = T - U \\\\ \\delta S &= 0 \\implies \\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}_i}\\right) - \\frac{\\partial L}{\\partial q_i} = 0 \\end{aligned}',
+        meaning: 'Physical dynamics in any generalized coordinates follow directly from δS = 0.',
+      },
+      {
+        label: 'Lagrange Multipliers & Transversality',
+        latex: '\\begin{aligned} F^* &= F + \\lambda G \\quad (\\text{when } \\textstyle\\int G\\,dx = C) \\\\ \\Bigl[F &+ (\\psi\' - y\')\\frac{\\partial F}{\\partial y\'}\\Bigr]_{x_2} = 0 \\end{aligned}',
+        meaning: 'Enforces isoperimetric side constraints and determines free or gliding endpoint slopes.',
+      },
+    ],
+    topicIds: CALCULUS_VARIATIONS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'cv-functionals-variation',
+      'cv-stationary-action-euler',
+      'cv-constraints-isoperimetric',
+      'cv-mechanical-applications',
+    ],
+    modules: [
+      ...CALCULUS_VARIATIONS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-cv-lab',
+        kind: 'simulation',
+        title: 'Interactive Calculus of Variations Lab',
+        refId: 'cv-functionals-variation',
+      },
+      {
+        id: 'mod-cv-practice',
+        kind: 'exercise-set',
+        title: 'Calculus of Variations Practice Set',
+        refId: 'calculus-of-variations',
       },
     ],
   },
@@ -4160,6 +4403,336 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'For N = 7, n = 4, u₄ ∝ sin(4 · 4π / 8) = sin(2π) = 0, placing a stationary node at the center bead j = 4.',
     },
   },
+  {
+    id: 'mw-traveling-string',
+    chapterId: 'mechanical-waves',
+    title: 'Traveling Waves, Wave Equation & String Power',
+    shortTitle: 'Traveling String & Power',
+    summary:
+      'Manipulate tension T, linear density μ, frequency f, and amplitude A to observe wave speed v = √(T/μ), local particle SHM v_y, and spatial energy density u(x,t).',
+    dimension: '1D',
+    learningObjectives: [
+      'Distinguish horizontal wave propagation speed v = ω/k from vertical particle SHM velocity v_y = ∂y/∂t.',
+      'Observe how linear energy density u(x,t) pulses at 2ω and averages to ⟨P⟩ = ½ μ ω² A² v.',
+    ],
+    relatedTopics: [
+      'Wave motion',
+      'Traveling waves',
+      'Wave equation',
+      'Wave speed',
+      'Transverse waves on strings',
+      'Energy and power transmission',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v &= \\sqrt{\\frac{T}{\\mu}} = \\frac{\\omega}{k} \\\\ \\langle P\\rangle &= \\frac{1}{2}\\mu\\omega^2 A^2 v \\end{aligned}',
+    quickCheck: {
+      prompt: 'Doubling both amplitude A and frequency f on a tensioned string multiplies average transmitted power ⟨P⟩ by:',
+      options: ['4', '8', '16', '2'],
+      correctIndex: 2,
+      explanation: 'Because ⟨P⟩ ∝ f² A², doubling both multiplies average power by 2² × 2² = 16.',
+    },
+  },
+  {
+    id: 'mw-longitudinal-sound-rods',
+    chapterId: 'mechanical-waves',
+    title: 'Longitudinal Sound Waves, Rods & Acoustic Intensity',
+    shortTitle: 'Sound, Rods & Decibels',
+    summary:
+      'Compare longitudinal compressions across ideal gas, liquid fluids, and elastic rods alongside 90°-shifted pressure ΔP(x,t) and inverse-square decibel levels.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify quadrature between particle displacement s(x,t) and acoustic gauge pressure ΔP = −B ∂s/∂x.',
+      'Compare longitudinal wave speeds √(γRT/M), √(B/ρ), and √(Y/ρ) and spherical decibel attenuation.',
+    ],
+    relatedTopics: [
+      'Types of mechanical waves',
+      'Longitudinal waves',
+      'Sound waves',
+      'Wave intensity',
+      'Waves in rods and fluids',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_{\\text{rod}} &= \\sqrt{Y/\\rho} \\\\ v_{\\text{sound}} &= \\sqrt{\\gamma RT/M} \\\\ \\Delta P_{\\max} &= \\rho v\\omega s_{\\max} \\end{aligned}',
+    quickCheck: {
+      prompt: 'At a displacement node (s = 0) of a longitudinal sound wave, the instantaneous pressure deviation ΔP is:',
+      options: ['At maximum compression or rarefaction magnitude', 'Identically zero', 'Half maximum', 'Undefined'],
+      correctIndex: 0,
+      explanation: 'Since ΔP = −B ∂s/∂x is shifted 90° from s, spatial slope and pressure amplitude peak at displacement zeros.',
+    },
+  },
+  {
+    id: 'mw-reflection-superposition',
+    chapterId: 'mechanical-waves',
+    title: 'Boundary Reflection, Interference & Standing Resonance',
+    shortTitle: 'Reflection & Standing',
+    summary:
+      'Explore pulse inversion and transmission across impedance steps Z₁ → Z₂ alongside quantized fixed-string standing harmonics f_n = n v/(2L).',
+    dimension: '1D',
+    learningObjectives: [
+      'Observe phase inversion (r < 0) when entering a denser string (Z₂ > Z₁) versus upright reflection at free ends.',
+      'Match harmonic index n to node count n + 1 and standing resonance frequency f_n = n v / (2L).',
+    ],
+    relatedTopics: [
+      'Reflection and transmission',
+      'Superposition and interference',
+      'Standing waves',
+      'Resonance in strings',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} r &= \\frac{Z_1 - Z_2}{Z_1 + Z_2} \\\\ \\tau &= \\frac{2Z_1}{Z_1 + Z_2} \\\\ f_n &= \\frac{n v}{2L} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Across an impedance junction where Z₂ = 3 Z₁, what fraction of incident wave energy reflects back?',
+      options: ['25%', '50%', '75%', '100%'],
+      correctIndex: 0,
+      explanation: 'Amplitude reflection coefficient r = (1 − 3)/(1 + 3) = −0.5, so reflected power fraction is r² = 0.25 (25%).',
+    },
+  },
+  {
+    id: 'mw-dispersion-doppler-modes',
+    chapterId: 'mechanical-waves',
+    title: 'Dispersion (v_p vs v_g), Doppler Effect & Normal Modes',
+    shortTitle: 'Dispersion, Doppler & Modes',
+    summary:
+      'Switch between dispersive wave packets separating phase speed v_p from group speed v_g, moving-source Doppler wavefronts, and continuous Fourier string mode synthesis.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast deep-water normal dispersion (v_g = ½ v_p) against waveguide/stiff-string anomalous dispersion (v_g > v_p).',
+      'Track asymmetric Doppler wavefront compression and Fourier Parseval energy shares across continuous string normal modes.',
+    ],
+    relatedTopics: [
+      'Dispersion and group velocity',
+      'Doppler effect',
+      'Normal modes of continuous systems',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_p &= \\frac{\\omega}{k}, \\quad v_g = \\frac{d\\omega}{dk} \\\\ f\' &= f\\frac{v \\pm v_o}{v \\mp v_s} \\end{aligned}',
+    quickCheck: {
+      prompt: 'For deep-water gravity waves (ω = √(gk)), how does packet group velocity v_g compare to crest phase velocity v_p?',
+      options: ['v_g = ½ v_p', 'v_g = v_p', 'v_g = 2 v_p', 'v_g = 0'],
+      correctIndex: 0,
+      explanation: 'Differentiating ω = g¹/² k¹/² gives dω/dk = ½ √(g/k) = ½ (ω/k) = ½ v_p.',
+    },
+  },
+  {
+    id: 'af-translating-elevator',
+    chapterId: 'accelerating-frames',
+    title: 'Translating & Accelerating Cabin (g_eff = g − a₀)',
+    shortTitle: 'Accelerating Cabin',
+    summary:
+      'Adjust horizontal railcar and vertical elevator accelerations to observe plumb-bob tilt, floor scale weight N, and free-fall weightlessness.',
+    dimension: '2D',
+    learningObjectives: [
+      'Relate apparent weight N = m(g + a₀y) and free-fall weightlessness directly to g_eff = g − a₀.',
+      'Verify that horizontal frame acceleration tilts any hanging plumb bob backward by tan θ = a₀x / (g + a₀y).',
+    ],
+    relatedTopics: [
+      'Inertial and non-inertial frames',
+      'Translating reference frames',
+      'Accelerating reference frames',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{g}_{\\text{eff}} &= \\mathbf{g} - \\mathbf{a}_0 \\\\ \\tan\\theta &= \\frac{a_{0x}}{g + a_{0y}} \\\\ N &= m(g + a_{0y}) \\end{aligned}',
+    quickCheck: {
+      prompt: 'When an elevator accelerates downward freely at a₀ᵧ = −g with zero horizontal acceleration, what happens to the apparent gravity g_eff?',
+      options: ['g_eff = 0 (complete local weightlessness)', 'g_eff doubles to 2g', 'g_eff tilts 45° sideways', 'g_eff remains unchanged at 9.81 m/s²'],
+      correctIndex: 0,
+      explanation: 'Subtracting a₀ = −g ĵ from g = −g ĵ gives g_eff = g − a₀ = 0 identically inside the cabin.',
+    },
+  },
+  {
+    id: 'af-rotating-frame-kinematics',
+    chapterId: 'accelerating-frames',
+    title: 'Rotating Transport: Centrifugal, Coriolis & Euler',
+    shortTitle: 'Rotating Transport',
+    summary:
+      'Inspect live vector decomposition of inertial velocity, centrifugal acceleration, Coriolis force, and angular-acceleration Euler force inside a spinning frame.',
+    dimension: '2D',
+    learningObjectives: [
+      'Apply the transport theorem v_I = v_R + ω × r and verify F_cor ⊥ v_R performs zero work.',
+      'Separate steady-spin centrifugal forces from azimuthal Euler forces appearing when α = dω/dt ≠ 0.',
+    ],
+    relatedTopics: [
+      'Rotating reference frames',
+      'Relative velocity in rotating frames',
+      'Relative acceleration in rotating frames',
+      'Euler force',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{F}_{\\text{fict}} &= -m\\boldsymbol{\\omega}\\times(\\boldsymbol{\\omega}\\times\\mathbf{r}) \\\\ &\\quad - 2m(\\boldsymbol{\\omega}\\times\\mathbf{v}_R) \\\\ &\\quad - m(\\dot{\\boldsymbol{\\omega}}\\times\\mathbf{r}) \\end{aligned}',
+    quickCheck: {
+      prompt: 'Which fictitious force disappears immediately when angular velocity ω becomes constant (dω/dt = 0)?',
+      options: ['The Euler force −m(ω̇ × r)', 'The centrifugal force', 'The Coriolis force', 'All fictitious forces disappear'],
+      correctIndex: 0,
+      explanation: 'Only the Euler force depends on angular acceleration ω̇ = dω/dt; centrifugal and Coriolis forces persist at constant ω.',
+    },
+  },
+  {
+    id: 'af-platform-puck-fictitious',
+    chapterId: 'accelerating-frames',
+    title: 'Turntable Puck Motion & Centrifugal Slip Threshold',
+    shortTitle: 'Rotating Platform',
+    summary:
+      'Compare a free puck’s straight inertial path side-by-side against its curved rotating-deck Coriolis spiral and check the coin slip limit ω_crit.',
+    dimension: '2D',
+    learningObjectives: [
+      'Reconcile straight zero-force inertial motion with curved trajectories observed by riders on a spinning turntable.',
+      'Compute the static friction threshold ω_crit = √(μ_s g / r₀) beyond which centrifugal force overcomes friction.',
+    ],
+    relatedTopics: [
+      'Centrifugal force',
+      'Coriolis force',
+      'Fictitious forces',
+      'Motion on rotating platforms',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} r_R(t) &= r_I(t) \\\\ \\omega_{\\text{crit}} &= \\sqrt{\\frac{\\mu_s g}{r_0}} \\\\ U_{\\text{cf}} &= -\\frac{1}{2}m\\omega^2 r^2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a frictionless puck gliding straight across a spinning carousel in the inertial lab frame, how does its distance r(t) from the center compare between frames?',
+      options: ['Identical at every instant t in both frames', 'Larger in the rotating frame', 'Zero in the inertial frame', 'Oscillates twice per rotation only in the rotating frame'],
+      correctIndex: 0,
+      explanation: 'Pure frame rotation is orthogonal and preserves Euclidean radius r = √(x² + y²) identically across frames.',
+    },
+  },
+  {
+    id: 'af-earth-foucault-cyclone',
+    chapterId: 'accelerating-frames',
+    title: 'Earth Frame: Foucault Pendulum, Falling Drift & Cyclones',
+    shortTitle: 'Earth & Foucault',
+    summary:
+      'Switch between Foucault pendulum rosette precession, eastward deflection of falling bodies, and geostrophic cyclone winds across Earth latitudes.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe Foucault precession Ω_prec = −ω sin λ reversing sense between Northern and Southern Hemispheres and halting at the Equator.',
+      'Contrast equator-peaking falling-body eastward drift (∝ cos λ) against pole-peaking cyclone Coriolis parameter f = 2ω sin λ.',
+    ],
+    relatedTopics: [
+      'Applications to Earth',
+      'Deflection of falling bodies',
+      'Foucault pendulum',
+      'Atmospheric and oceanic circulation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\Omega_{\\text{prec}} &= -\\omega\\sin\\lambda \\\\ \\Delta x_{\\text{east}} &= \\frac{1}{3}\\omega\\cos\\lambda\\sqrt{\\frac{8h^3}{g}} \\\\ v_{\\text{geo}} &= \\frac{1}{\\rho|f|}\\left|\\frac{\\partial P}{\\partial n}\\right| \\end{aligned}',
+    quickCheck: {
+      prompt: 'Where on Earth does a freely falling body experience the LARGEST eastward Coriolis deflection for a fixed drop height h?',
+      options: ['At the Equator (λ = 0°)', 'At the North Pole (λ = +90°)', 'At 45° N latitude', 'Deflection is identical at every latitude'],
+      correctIndex: 0,
+      explanation: 'Falling eastward deflection scales with cos λ, reaching its maximum at λ = 0° and vanishing at the poles.',
+    },
+  },
+  {
+    id: 'cv-functionals-variation',
+    chapterId: 'calculus-of-variations',
+    title: 'Functionals & First Variation Sensitivity (δJ = 0)',
+    shortTitle: 'First Variation',
+    summary:
+      'Perturb extremal curves y*(x) with ε sin(mπx/X) to inspect arc-length and harmonic functionals alongside the live sensitivity curve J(ε).',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe dJ/dε|_0 = 0 at the Euler-Lagrange extremal despite varying amplitude ε or harmonic mode m.',
+      'Compare Euclidean arc length against harmonic Dirichlet functionals with positive second variation.',
+    ],
+    relatedTopics: [
+      'Functionals',
+      'First variation',
+      'Euler-Lagrange equation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} J[y] &= \\int_0^X F\\,dx \\\\ y_\\varepsilon &= y^* + \\varepsilon\\eta \\\\ \\left.\\frac{dJ}{d\\varepsilon}\\right|_0 &= 0 \\end{aligned}',
+    quickCheck: {
+      prompt: 'At a smooth stationary curve y*(x) of J[y], what is the value of the first derivative dJ(y* + εη)/dε evaluated at ε = 0?',
+      options: ['Exactly 0 for every admissible variation η(x)', 'Equal to J[y*]', 'Strictly positive for sin(πx/X)', 'Equal to η′(X) − η′(0)'],
+      correctIndex: 0,
+      explanation: 'Stationarity means the linear first-order response δJ vanishes identically for every smooth endpoint-preserving variation η.',
+    },
+  },
+  {
+    id: 'cv-stationary-action-euler',
+    chapterId: 'calculus-of-variations',
+    title: 'Brachistochrone Race & Stationary Action (δS = 0)',
+    shortTitle: 'Brachistochrone & Action',
+    summary:
+      'Race frictionless beads down the cycloid brachistochrone, straight ramp, and power curves, or perturb Hamilton’s action S = ∫(T − U) dt.',
+    dimension: '2D',
+    learningObjectives: [
+      'See why dipping steeply on the inverted cycloid beats the shorter straight-line path in total descent time.',
+      'Verify that any short-time fixed-endpoint virtual path perturbation raises Hamilton’s action S[x].',
+    ],
+    relatedTopics: [
+      'Variational principles',
+      'Stationary action',
+      'Euler-Lagrange equation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} T[y] &= \\int \\sqrt{\\frac{1+y\'^2}{2gy}}\\,dx \\\\ S[q] &= \\int_{t_1}^{t_2} (T - U)\\,dt \\\\ \\delta S &= 0 \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does the inverted cycloid beat the straight inclined ramp in the brachistochrone race?',
+      options: [
+        'Its steep initial drop accelerates the bead earlier, raising speed v = √(2gy) across the middle span',
+        'Its geometric arc length is shorter than a straight line',
+        'Gravity does greater total work along a curved ramp',
+        'Kinetic friction disappears only on cycloids',
+      ],
+      correctIndex: 0,
+      explanation: 'Total work and final speed depend only on drop height y_f, so gaining speed earlier via a steeper descent reduces integral ∫ ds/v.',
+    },
+  },
+  {
+    id: 'cv-constraints-isoperimetric',
+    chapterId: 'calculus-of-variations',
+    title: 'Dido’s Isoperimetric Arc & Hanging Catenary Rope',
+    shortTitle: 'Dido & Catenary',
+    summary:
+      'Explore integral constraints with Lagrange multipliers: compare Dido’s maximum-area circular arc against a parabola and trace hanging catenaries.',
+    dimension: '2D',
+    learningObjectives: [
+      'Compare enclosed area of a constant-curvature circular arc against a parabola of identical perimeter L.',
+      'Observe how cable length L controls catenary sag, parameter a = H/(μg), and gravitational energy.',
+    ],
+    relatedTopics: [
+      'Variational problems with constraints',
+      'Lagrange multipliers',
+      'Isoperimetric problems',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} F^* &= F + \\lambda G \\\\ \\kappa &= \\lambda = \\frac{1}{R} \\\\ y(x) &= a\\cosh\\!\\left(\\frac{x}{a}\\right) \\end{aligned}',
+    quickCheck: {
+      prompt: 'In Dido’s coastline fence problem, what geometric meaning does the Lagrange multiplier λ carry in F* = y + λ√(1 + y′²)?',
+      options: [
+        'Constant curvature κ = 1/R along the circular arc',
+        'Slope of the coastline baseline',
+        'Total enclosed area divided by L²',
+        'Zero everywhere along a semicircle',
+      ],
+      correctIndex: 0,
+      explanation: 'Beltrami’s identity applied to F* forces radius R = |λ|, making curvature κ = 1/R constant everywhere.',
+    },
+  },
+  {
+    id: 'cv-mechanical-applications',
+    chapterId: 'calculus-of-variations',
+    title: 'Transversality Boundaries & Rotating Hoop Lagrangian',
+    shortTitle: 'Boundaries & Hoop',
+    summary:
+      'Inspect pitchfork symmetry breaking of a bead on a spinning vertical hoop and verify 90° transversality for sliding-wall shortest paths.',
+    dimension: '2D',
+    learningObjectives: [
+      'Identify the critical hoop spin ω_c = √(g/R) where θ₀ = 0 splits into symmetric equilibria cos θ₀ = g/(ω²R).',
+      'Verify that free endpoints along target curves y = ψ(x) satisfy orthogonal transversality 1 + y′ψ′ = 0.',
+    ],
+    relatedTopics: [
+      'Boundary conditions',
+      'Applications to mechanical systems',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\omega_c &= \\sqrt{g/R} \\\\ \\cos\\theta_0 &= \\frac{g}{\\omega^2 R} \\\\ 1 + y\'\\psi\' &= 0 \\end{aligned}',
+    quickCheck: {
+      prompt: 'When a hoop of radius R spins below ω_c = √(g/R), where does the stable equilibrium of the bead lie?',
+      options: ['At the bottom θ₀ = 0', 'At θ₀ = 90°', 'At cos θ₀ = g/(ω²R)', 'At the top θ₀ = 180°'],
+      correctIndex: 0,
+      explanation: 'Below ω_c = √(g/R), the effective potential has a single stable minimum at θ₀ = 0; bifurcation begins only above ω_c.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -4183,6 +4756,9 @@ export const TOPICS: TopicItem[] = [
   ...SHM_TOPICS,
   ...DAMPED_FORCED_TOPICS,
   ...COUPLED_OSCILLATIONS_TOPICS,
+  ...MECHANICAL_WAVES_TOPICS,
+  ...ACCELERATING_FRAMES_TOPICS,
+  ...CALCULUS_VARIATIONS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -4205,6 +4781,9 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...SHM_EXERCISES,
   ...DAMPED_FORCED_EXERCISES,
   ...COUPLED_OSCILLATIONS_EXERCISES,
+  ...MECHANICAL_WAVES_EXERCISES,
+  ...ACCELERATING_FRAMES_EXERCISES,
+  ...CALCULUS_VARIATIONS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

@@ -21,6 +21,9 @@ import { OrbitalMechanicsLab } from '../../simulations/orbitalMechanics/OrbitalM
 import { ShmLab } from '../../simulations/shm/ShmLab';
 import { DampedForcedLab } from '../../simulations/dampedForced/DampedForcedLab';
 import { CoupledOscillationsLab } from '../../simulations/coupledOscillations/CoupledOscillationsLab';
+import { MechanicalWavesLab } from '../../simulations/mechanicalWaves/MechanicalWavesLab';
+import { AcceleratingFramesLab } from '../../simulations/acceleratingFrames/AcceleratingFramesLab';
+import { CalculusVariationsLab } from '../../simulations/calculusVariations/CalculusVariationsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -34,7 +37,13 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'coupled-oscillations'
+    simConfig?.chapterId === 'calculus-of-variations'
+      ? 'calculus-of-variations'
+      : simConfig?.chapterId === 'accelerating-frames'
+      ? 'accelerating-frames'
+      : simConfig?.chapterId === 'mechanical-waves'
+      ? 'mechanical-waves'
+      : simConfig?.chapterId === 'coupled-oscillations'
       ? 'coupled-oscillations'
       : simConfig?.chapterId === 'damped-forced-oscillations'
       ? 'damped-forced-oscillations'
@@ -75,7 +84,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'coupled-oscillations'
+    activeChapterId === 'calculus-of-variations'
+      ? 'Interactive Calculus of Variations Lab'
+      : activeChapterId === 'accelerating-frames'
+      ? 'Interactive Dynamics in Accelerating Frames Lab'
+      : activeChapterId === 'mechanical-waves'
+      ? 'Interactive Mechanical Waves Lab'
+      : activeChapterId === 'coupled-oscillations'
       ? 'Interactive Coupled Oscillations & Normal Modes Lab'
       : activeChapterId === 'damped-forced-oscillations'
       ? 'Interactive Damped & Forced Oscillations Lab'
@@ -316,6 +331,33 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 20 · Coupled
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('mw-traveling-string')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'mechanical-waves' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 21 · Waves
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('af-translating-elevator')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'accelerating-frames' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 22 · Accel. Frames
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('cv-functionals-variation')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'calculus-of-variations' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 23 · Calc. Variations
+            </button>
           </div>
 
           <button
@@ -343,7 +385,25 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'coupled-oscillations' ? (
+      {activeChapterId === 'calculus-of-variations' ? (
+        <CalculusVariationsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'accelerating-frames' ? (
+        <AcceleratingFramesLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'mechanical-waves' ? (
+        <MechanicalWavesLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'coupled-oscillations' ? (
         <CoupledOscillationsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

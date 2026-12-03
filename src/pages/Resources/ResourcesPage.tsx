@@ -64,7 +64,13 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'coupled-oscillations-lab-suite') {
+                  if (res.id === 'calculus-variations-lab-suite') {
+                    onNavigate('simulations', { simId: 'cv-functionals-variation' });
+                  } else if (res.id === 'accelerating-frames-lab-suite') {
+                    onNavigate('simulations', { simId: 'af-translating-elevator' });
+                  } else if (res.id === 'mechanical-waves-lab-suite') {
+                    onNavigate('simulations', { simId: 'mw-traveling-string' });
+                  } else if (res.id === 'coupled-oscillations-lab-suite') {
                     onNavigate('simulations', { simId: 'co-two-spring-modes' });
                   } else if (res.id === 'damped-forced-lab-suite') {
                     onNavigate('simulations', { simId: 'df-damped-regimes' });
