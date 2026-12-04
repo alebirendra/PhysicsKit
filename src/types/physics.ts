@@ -106,7 +106,11 @@ export type SimulationId =
   | 'cv-functionals-variation'
   | 'cv-stationary-action-euler'
   | 'cv-constraints-isoperimetric'
-  | 'cv-mechanical-applications';
+  | 'cv-mechanical-applications'
+  | 'lm-coords-virtual-work'
+  | 'lm-constraints-multipliers'
+  | 'lm-cyclic-energy-em'
+  | 'lm-pendulums-coupled';
 
 export interface Vector2D {
   x: number;
@@ -505,7 +509,29 @@ export interface TopicDiagramSpec {
     | 'cv-variational-constraints'
     | 'cv-lagrange-multipliers'
     | 'cv-isoperimetric-problems'
-    | 'cv-mechanical-applications';
+    | 'cv-mechanical-applications'
+    | 'lm-generalized-coordinates'
+    | 'lm-degrees-of-freedom'
+    | 'lm-configuration-space'
+    | 'lm-generalized-velocities'
+    | 'lm-generalized-momentum'
+    | 'lm-generalized-forces'
+    | 'lm-virtual-displacement'
+    | 'lm-virtual-work'
+    | 'lm-principle-virtual-work'
+    | 'lm-dalemberts-principle'
+    | 'lm-lagrangian-function'
+    | 'lm-lagrange-equations'
+    | 'lm-holonomic-constraints'
+    | 'lm-nonholonomic-constraints'
+    | 'lm-lagrange-multipliers'
+    | 'lm-cyclic-coordinates'
+    | 'lm-generalized-momentum-conservation'
+    | 'lm-energy-function'
+    | 'lm-velocity-potentials'
+    | 'lm-electromagnetic-lagrangian'
+    | 'lm-pendulum-coupled-apps'
+    | 'lm-advantages';
   caption: string;
 }
 
@@ -646,7 +672,10 @@ export interface PracticeQuestion {
           | 'af-foucault-falling-body'
           | 'cv-variation-curve'
           | 'cv-catenary-dido'
-          | 'cv-hoop-equilibrium';
+          | 'cv-hoop-equilibrium'
+          | 'lm-wedge-block'
+          | 'lm-sphere-detach'
+          | 'lm-em-potential-diagram';
         title: string;
       };
   options?: string[];

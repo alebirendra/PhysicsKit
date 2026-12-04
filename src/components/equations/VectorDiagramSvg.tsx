@@ -89,6 +89,11 @@ import {
   CalculusVariationsPracticeSvgContent,
   CalculusVariationsTopicSvgContent,
 } from './CalculusVariationsDiagrams';
+import {
+  LAGRANGIAN_MECHANICS_DIAGRAM_KINDS,
+  LagrangianMechanicsPracticeSvgContent,
+  LagrangianMechanicsTopicSvgContent,
+} from './LagrangianMechanicsDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1267,6 +1272,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isMechanicalWaves = MECHANICAL_WAVES_DIAGRAM_KINDS.has(spec.kind);
   const isAcceleratingFrames = ACCELERATING_FRAMES_DIAGRAM_KINDS.has(spec.kind);
   const isCalculusVariations = CALCULUS_VARIATIONS_DIAGRAM_KINDS.has(spec.kind);
+  const isLagrangianMechanics = LAGRANGIAN_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1327,6 +1333,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <AcceleratingFramesTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isCalculusVariations ? (
           <CalculusVariationsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isLagrangianMechanics ? (
+          <LagrangianMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1761,6 +1769,11 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'cv-catenary-dido' ||
             diagram.kind === 'cv-hoop-equilibrium') && (
             <CalculusVariationsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'lm-wedge-block' ||
+            diagram.kind === 'lm-sphere-detach' ||
+            diagram.kind === 'lm-em-potential-diagram') && (
+            <LagrangianMechanicsPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

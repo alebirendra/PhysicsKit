@@ -64,7 +64,9 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'calculus-variations-lab-suite') {
+                  if (res.id === 'lagrangian-mechanics-lab-suite') {
+                    onNavigate('simulations', { simId: 'lm-coords-virtual-work' });
+                  } else if (res.id === 'calculus-variations-lab-suite') {
                     onNavigate('simulations', { simId: 'cv-functionals-variation' });
                   } else if (res.id === 'accelerating-frames-lab-suite') {
                     onNavigate('simulations', { simId: 'af-translating-elevator' });

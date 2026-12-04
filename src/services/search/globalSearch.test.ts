@@ -859,6 +859,47 @@ test('searching "first variation", "brachistochrone", "isoperimetric", "euler-la
   );
 });
 
+test('searching "generalized coordinates", "d\'alembert", "nonholonomic", "cyclic coordinates", and "24.22" finds Chapter 24 topics and simulations', () => {
+  const genResults = searchPhysicsContent('generalized coordinates');
+  assert.ok(
+    genResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'lm-generalized-coordinates'),
+    'should find Section 24.1 Generalized coordinates topic',
+  );
+  assert.ok(
+    genResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'lm-coords-virtual-work'),
+    'should find lm-coords-virtual-work simulation',
+  );
+
+  const dalResults = searchPhysicsContent("d'alembert's principle");
+  assert.ok(
+    dalResults.some((r) => r.params?.topicId === 'lm-dalemberts-principle'),
+    'should find Section 24.10 DAlemberts principle topic',
+  );
+
+  const nonholResults = searchPhysicsContent('nonholonomic');
+  assert.ok(
+    nonholResults.some((r) => r.params?.topicId === 'lm-nonholonomic-constraints'),
+    'should find Section 24.14 Nonholonomic constraints topic',
+  );
+
+  const cycResults = searchPhysicsContent('cyclic coordinates');
+  assert.ok(
+    cycResults.some((r) => r.params?.topicId === 'lm-cyclic-coordinates'),
+    'should find Section 24.16 Cyclic coordinates topic',
+  );
+  assert.ok(
+    cycResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'lm-cyclic-energy-em'),
+    'should find lm-cyclic-energy-em simulation',
+  );
+
+  const secResults = searchPhysicsContent('24.22');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'lm-advantages'),
+    'should match Section 24.22 Advantages of Lagrangian mechanics topic',
+  );
+});
+
+
 
 
 

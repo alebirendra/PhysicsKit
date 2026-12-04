@@ -53,6 +53,8 @@ import { ACCELERATING_FRAMES_TOPICS } from './subjects/classicalMechanics/accele
 import { ACCELERATING_FRAMES_EXERCISES } from './subjects/classicalMechanics/acceleratingFrames/exercises';
 import { CALCULUS_VARIATIONS_TOPICS } from './subjects/classicalMechanics/calculusVariations/topics';
 import { CALCULUS_VARIATIONS_EXERCISES } from './subjects/classicalMechanics/calculusVariations/exercises';
+import { LAGRANGIAN_MECHANICS_TOPICS } from './subjects/classicalMechanics/lagrangianMechanics/topics';
+import { LAGRANGIAN_MECHANICS_EXERCISES } from './subjects/classicalMechanics/lagrangianMechanics/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -86,6 +88,7 @@ export const SUBJECTS: SubjectItem[] = [
       'mechanical-waves',
       'accelerating-frames',
       'calculus-of-variations',
+      'lagrangian-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -112,6 +115,7 @@ export const SUBJECTS: SubjectItem[] = [
       'mechanical-waves-lab-suite',
       'accelerating-frames-lab-suite',
       'calculus-variations-lab-suite',
+      'lagrangian-mechanics-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -171,7 +175,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics'],
     status: 'available',
   },
   {
@@ -428,6 +432,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'lagrangian-mechanics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Lagrangian Mechanics & Analytical Dynamics Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive analytical-mechanics laboratories exploring generalized coordinates, virtual work and D’Alembert’s principle, holonomic constraints with Lagrange multipliers, cyclic coordinates and electromagnetic velocity potentials, and coupled spring & double pendulums.',
+    chapterIds: ['lagrangian-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -435,7 +450,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics'],
     status: 'available',
   },
 ];
@@ -2009,6 +2024,72 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Calculus of Variations Practice Set',
         refId: 'calculus-of-variations',
+      },
+    ],
+  },
+  {
+    id: 'lagrangian-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 24,
+    title: 'Lagrangian Mechanics',
+    summary:
+      'Formulate dynamics in arbitrary generalized coordinates across configuration space using virtual displacements, D’Alembert’s principle, Euler-Lagrange equations, holonomic vs. nonholonomic constraints with Lagrange multipliers, cyclic coordinates, Jacobi’s energy function, electromagnetic velocity-dependent potentials, and coupled pendulum systems.',
+    estimatedMinutes: 210,
+    status: 'available',
+    learningObjectives: [
+      'Select minimal generalized coordinates q_i and measure configuration-space dimension n = 3N − k under holonomic constraints.',
+      'Derive Lagrange’s equations cleanly from virtual work and D’Alembert’s principle without calculating idle constraint reactions.',
+      'Reintroduce constraint forces λ_α(t) via Lagrange multipliers and contrast holonomic constraints with Pfaffian nonholonomic rolling conditions.',
+      'Exploit cyclic coordinates (Noether momenta), Jacobi’s energy function h, velocity-dependent electromagnetic Lagrangians, and coupled multi-DOF pendulums.',
+    ],
+    keyEquations: [
+      {
+        label: 'D’Alembert & Virtual Work',
+        latex: '\\sum_{i=1}^N (\\mathbf{F}_i^{(a)} - \\dot{\\mathbf{p}}_i)\\cdot\\delta\\mathbf{r}_i = 0, \\quad Q_j = \\sum_i \\mathbf{F}_i^{(a)}\\cdot\\frac{\\partial\\mathbf{r}_i}{\\partial q_j}',
+        meaning: 'Eliminates ideal constraint forces orthogonal to every virtual displacement δr_i.',
+      },
+      {
+        label: 'Euler-Lagrange Equations',
+        latex: 'L(q, \\dot{q}, t) = T - U, \\quad \\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}_j}\\right) - \\frac{\\partial L}{\\partial q_j} = Q_j^{\\text{nc}} + \\sum_\\alpha \\lambda_\\alpha a_{\\alpha j}',
+        meaning: 'Governs motion in any curvilinear coordinates while recovering constraint forces via λ_α.',
+      },
+      {
+        label: 'Cyclic Momenta & Energy Function',
+        latex: '\\frac{\\partial L}{\\partial q_j} = 0 \\implies p_j = \\frac{\\partial L}{\\partial \\dot{q}_j} = \\text{const}, \\quad h = \\sum_j \\dot{q}_j p_j - L',
+        meaning: 'Symmetry generates conserved canonical momentum; time-translation invariance conserves h.',
+      },
+      {
+        label: 'Electromagnetic Lagrangian',
+        latex: 'L = \\frac{1}{2}m\\dot{\\mathbf{r}}^2 + q\\dot{\\mathbf{r}}\\cdot\\mathbf{A}(\\mathbf{r},t) - q\\phi(\\mathbf{r},t), \\quad \\mathbf{p} = m\\mathbf{v} + q\\mathbf{A}',
+        meaning: 'Reproduces the full Lorentz force using a velocity-dependent generalized potential U = q(φ − v·A).',
+      },
+    ],
+    topicIds: LAGRANGIAN_MECHANICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'lm-coords-virtual-work',
+      'lm-constraints-multipliers',
+      'lm-cyclic-energy-em',
+      'lm-pendulums-coupled',
+    ],
+    modules: [
+      ...LAGRANGIAN_MECHANICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-lm-lab',
+        kind: 'simulation',
+        title: 'Interactive Lagrangian Mechanics Lab',
+        refId: 'lm-coords-virtual-work',
+      },
+      {
+        id: 'mod-lm-practice',
+        kind: 'exercise-set',
+        title: 'Lagrangian Mechanics Practice Set',
+        refId: 'lagrangian-mechanics',
       },
     ],
   },
@@ -4733,6 +4814,122 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Below ω_c = √(g/R), the effective potential has a single stable minimum at θ₀ = 0; bifurcation begins only above ω_c.',
     },
   },
+  {
+    id: 'lm-coords-virtual-work',
+    chapterId: 'lagrangian-mechanics',
+    title: 'Generalized Coordinates, Virtual Work & D’Alembert Principle',
+    shortTitle: 'Coords & Virtual Work',
+    summary:
+      'Manipulate a slider-crank linkage and pivoted D’Alembert lever to observe Jacobians ∂x/∂θ₁, generalized torques Q_θ, and zero constraint virtual work.',
+    dimension: '2D',
+    learningObjectives: [
+      'Compute generalized torque Q_θ = F · (∂x/∂θ₁) directly from kinematic coordinate transformations.',
+      'Verify why ideal fulcrum reactions do zero virtual work under δθ while unbalanced moments create inertial torque −Iθ̈.',
+    ],
+    relatedTopics: [
+      'Generalized coordinates',
+      'Generalized forces',
+      'Principle of virtual work',
+      "D'Alembert's principle",
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} Q_j &= \\sum_i \\mathbf{F}_i\\cdot\\frac{\\partial\\mathbf{r}_i}{\\partial q_j} \\\\ \\delta W &= (F_1 l_1 - F_2 l_2)\\,\\delta\\theta = I\\ddot{\\theta}\\,\\delta\\theta \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does the fulcrum reaction force R disappear from the virtual work equation δW = 0 of an ideal balanced lever?',
+      options: [
+        'Its point of application undergoes zero virtual displacement (δr_pivot = 0)',
+        'Gravity cancels the normal reaction before taking derivatives',
+        'Virtual displacements violate Newton’s third law',
+        'R points parallel to the lever arm',
+      ],
+      correctIndex: 0,
+      explanation: 'Ideal pivot supports stay fixed during admissible virtual rotations, so δr_pivot = 0 and R · δr_pivot = 0 identically.',
+    },
+  },
+  {
+    id: 'lm-constraints-multipliers',
+    chapterId: 'lagrangian-mechanics',
+    title: 'Holonomic Constraints & Lagrange Multipliers',
+    shortTitle: 'Constraints & λ',
+    summary:
+      'Track normal reaction λ(θ) = N on a smooth hemispherical dome until detachment and inspect recoil coupled dynamics on a frictionless sliding wedge.',
+    dimension: '2D',
+    learningObjectives: [
+      'Use an undetermined Lagrange multiplier λ to compute the exact normal contact force N(θ) along a spherical constraint.',
+      'Write the two-DOF Lagrangian L(X, s, Ẋ, ṡ) of a block sliding on a free wedge and confirm conserved horizontal momentum.',
+    ],
+    relatedTopics: [
+      'Holonomic constraints',
+      'Nonholonomic constraints',
+      'Lagrange multipliers',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} N(\\theta) &= mg(3\\cos\\theta - 2\\cos\\theta_0) \\\\ \\ddot{X} &= -\\frac{mg\\sin\\alpha\\cos\\alpha}{M + m\\sin^2\\alpha} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Starting from rest near the top (θ₀ ≈ 0°) of a frictionless dome, at what angle does the Lagrange multiplier λ = N drop to zero?',
+      options: ['θ_c = arccos(2/3) ≈ 48.2°', 'θ_c = 45.0°', 'θ_c = 60.0°', 'θ_c = 90.0°'],
+      correctIndex: 0,
+      explanation: 'Setting λ = mg(3 cos θ − 2) = 0 yields cos θ_c = 2/3, giving θ_c ≈ 48.19° independent of mass m and radius R.',
+    },
+  },
+  {
+    id: 'lm-cyclic-energy-em',
+    chapterId: 'lagrangian-mechanics',
+    title: 'Cyclic Coordinates, Energy Function & Electromagnetic Lagrangian',
+    shortTitle: 'Cyclic & E×B Lab',
+    summary:
+      'Watch angular momentum p_θ stay flat as r(t) oscillates on a table-hole system, and contrast conserved canonical p_x with oscillating mv_x in crossed E×B fields.',
+    dimension: '2D',
+    learningObjectives: [
+      'Identify ignorable cyclic coordinates (∂L/∂q = 0) and confirm exact conservation of conjugate momentum p = ∂L/∂q̇.',
+      'Explain why Landau-gauge canonical momentum p_x = mv_x − qBy stays strictly constant during E×B cycloidal motion.',
+    ],
+    relatedTopics: [
+      'Cyclic coordinates',
+      'Conservation of generalized momentum',
+      'Energy function',
+      'Electromagnetic Lagrangian',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} p_\\theta &= mr^2\\dot{\\theta} = \\text{const} \\\\ p_x &= mv_x - qB_z y = \\text{const} \\end{aligned}',
+    quickCheck: {
+      prompt: 'In crossed fields E_y ĵ and B_z k̂ with Landau vector potential A = (−B_z y, 0, 0), why is canonical momentum p_x conserved while kinetic mv_x oscillates?',
+      options: [
+        'L does not depend explicitly on x (∂L/∂x = 0), so p_x = mv_x − qB_z y is invariant',
+        'Magnetic forces perform work along the y-axis',
+        'Electric field E_y equals zero along cycloid cusps',
+        'Kinetic momentum mv_x equals canonical momentum in all gauges',
+      ],
+      correctIndex: 0,
+      explanation: 'Because x is cyclic in L = ½mv² − qB_z y v_x + qE_y y, Lagrange’s equation gives dp_x/dt = 0 while −qB_z y compensates changes in mv_x.',
+    },
+  },
+  {
+    id: 'lm-pendulums-coupled',
+    chapterId: 'lagrangian-mechanics',
+    title: 'Elastic Spring Pendulum & Coupled Double Pendulum',
+    shortTitle: 'Coupled Pendulums',
+    summary:
+      'Explore parametric bounce-swing energy transfer in a 2-DOF elastic spring pendulum and RK4 energy-conserving chaos in a double pendulum.',
+    dimension: '2D',
+    learningObjectives: [
+      'Formulate coupled Euler-Lagrange equations directly in polar (r, θ) and angular (θ₁, θ₂) coordinates without resolving tension forces.',
+      'Observe Coriolis-like 2ṙθ̇ coupling in the spring pendulum and sensitive dependence alongside E = T + U conservation in the double pendulum.',
+    ],
+    relatedTopics: [
+      'Lagrange\'s equations of motion',
+      'Applications to pendulums and coupled systems',
+      'Advantages of Lagrangian mechanics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} m\\ddot{r} &= mr\\dot{\\theta}^2 + mg\\cos\\theta - k(r - l_0) \\\\ L &= T(\\theta_1,\\theta_2,\\dot{\\theta}_1,\\dot{\\theta}_2) - U(\\theta_1,\\theta_2) \\end{aligned}',
+    quickCheck: {
+      prompt: 'When formulating the double pendulum with inextensible rods l₁ and l₂, how many generalized coordinates are needed?',
+      options: ['Two coordinates (θ₁, θ₂)', 'Four Cartesian coordinates (x₁, y₁, x₂, y₂)', 'Six generalized coordinates', 'One radial coordinate r'],
+      correctIndex: 0,
+      explanation: 'Two masses in a plane start with 4 coordinates, and two rigid-rod holonomic constraints leave 4 − 2 = 2 independent generalized coordinates (θ₁, θ₂).',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -4759,6 +4956,7 @@ export const TOPICS: TopicItem[] = [
   ...MECHANICAL_WAVES_TOPICS,
   ...ACCELERATING_FRAMES_TOPICS,
   ...CALCULUS_VARIATIONS_TOPICS,
+  ...LAGRANGIAN_MECHANICS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -4784,6 +4982,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...MECHANICAL_WAVES_EXERCISES,
   ...ACCELERATING_FRAMES_EXERCISES,
   ...CALCULUS_VARIATIONS_EXERCISES,
+  ...LAGRANGIAN_MECHANICS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

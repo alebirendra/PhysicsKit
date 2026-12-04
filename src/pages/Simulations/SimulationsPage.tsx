@@ -24,6 +24,7 @@ import { CoupledOscillationsLab } from '../../simulations/coupledOscillations/Co
 import { MechanicalWavesLab } from '../../simulations/mechanicalWaves/MechanicalWavesLab';
 import { AcceleratingFramesLab } from '../../simulations/acceleratingFrames/AcceleratingFramesLab';
 import { CalculusVariationsLab } from '../../simulations/calculusVariations/CalculusVariationsLab';
+import { LagrangianMechanicsLab } from '../../simulations/lagrangianMechanics/LagrangianMechanicsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -37,7 +38,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'calculus-of-variations'
+    simConfig?.chapterId === 'lagrangian-mechanics'
+      ? 'lagrangian-mechanics'
+      : simConfig?.chapterId === 'calculus-of-variations'
       ? 'calculus-of-variations'
       : simConfig?.chapterId === 'accelerating-frames'
       ? 'accelerating-frames'
@@ -84,7 +87,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'calculus-of-variations'
+    activeChapterId === 'lagrangian-mechanics'
+      ? 'Interactive Lagrangian Mechanics Lab'
+      : activeChapterId === 'calculus-of-variations'
       ? 'Interactive Calculus of Variations Lab'
       : activeChapterId === 'accelerating-frames'
       ? 'Interactive Dynamics in Accelerating Frames Lab'
@@ -358,6 +363,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 23 · Calc. Variations
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('lm-coords-virtual-work')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'lagrangian-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 24 · Lagrangian
+            </button>
           </div>
 
           <button
@@ -385,7 +399,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'calculus-of-variations' ? (
+      {activeChapterId === 'lagrangian-mechanics' ? (
+        <LagrangianMechanicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'calculus-of-variations' ? (
         <CalculusVariationsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

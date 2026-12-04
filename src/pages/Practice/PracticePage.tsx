@@ -173,6 +173,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'mechanical-waves', label: 'Ch. 21 · Waves' },
               { id: 'accelerating-frames', label: 'Ch. 22 · Accel. Frames' },
               { id: 'calculus-of-variations', label: 'Ch. 23 · Calc. Variations' },
+              { id: 'lagrangian-mechanics', label: 'Ch. 24 · Lagrangian' },
             ].map((ch) => (
               <button
                 key={ch.id}
