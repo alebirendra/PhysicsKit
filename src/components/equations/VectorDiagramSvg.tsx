@@ -94,6 +94,16 @@ import {
   LagrangianMechanicsPracticeSvgContent,
   LagrangianMechanicsTopicSvgContent,
 } from './LagrangianMechanicsDiagrams';
+import {
+  SYMMETRY_CONSERVATION_DIAGRAM_KINDS,
+  SymmetryConservationPracticeSvgContent,
+  SymmetryConservationTopicSvgContent,
+} from './SymmetryConservationDiagrams';
+import {
+  HAMILTONIAN_MECHANICS_DIAGRAM_KINDS,
+  HamiltonianMechanicsPracticeSvgContent,
+  HamiltonianMechanicsTopicSvgContent,
+} from './HamiltonianMechanicsDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1273,6 +1283,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isAcceleratingFrames = ACCELERATING_FRAMES_DIAGRAM_KINDS.has(spec.kind);
   const isCalculusVariations = CALCULUS_VARIATIONS_DIAGRAM_KINDS.has(spec.kind);
   const isLagrangianMechanics = LAGRANGIAN_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
+  const isSymmetryConservation = SYMMETRY_CONSERVATION_DIAGRAM_KINDS.has(spec.kind);
+  const isHamiltonianMechanics = HAMILTONIAN_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1335,6 +1347,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <CalculusVariationsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isLagrangianMechanics ? (
           <LagrangianMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isSymmetryConservation ? (
+          <SymmetryConservationTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isHamiltonianMechanics ? (
+          <HamiltonianMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1774,6 +1790,16 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'lm-sphere-detach' ||
             diagram.kind === 'lm-em-potential-diagram') && (
             <LagrangianMechanicsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'sc-noether-shift' ||
+            diagram.kind === 'sc-gauge-orbit' ||
+            diagram.kind === 'sc-lrl-ellipse') && (
+            <SymmetryConservationPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'hm-phase-separatrix' ||
+            diagram.kind === 'hm-liouville-patch' ||
+            diagram.kind === 'hm-canonical-action') && (
+            <HamiltonianMechanicsPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

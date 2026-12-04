@@ -64,7 +64,11 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'lagrangian-mechanics-lab-suite') {
+                  if (res.id === 'hamiltonian-mechanics-lab-suite') {
+                    onNavigate('simulations', { simId: 'hm-phase-portrait' });
+                  } else if (res.id === 'symmetry-conservation-lab-suite') {
+                    onNavigate('simulations', { simId: 'sc-continuous-noether' });
+                  } else if (res.id === 'lagrangian-mechanics-lab-suite') {
                     onNavigate('simulations', { simId: 'lm-coords-virtual-work' });
                   } else if (res.id === 'calculus-variations-lab-suite') {
                     onNavigate('simulations', { simId: 'cv-functionals-variation' });

@@ -55,6 +55,10 @@ import { CALCULUS_VARIATIONS_TOPICS } from './subjects/classicalMechanics/calcul
 import { CALCULUS_VARIATIONS_EXERCISES } from './subjects/classicalMechanics/calculusVariations/exercises';
 import { LAGRANGIAN_MECHANICS_TOPICS } from './subjects/classicalMechanics/lagrangianMechanics/topics';
 import { LAGRANGIAN_MECHANICS_EXERCISES } from './subjects/classicalMechanics/lagrangianMechanics/exercises';
+import { SYMMETRY_CONSERVATION_TOPICS } from './subjects/classicalMechanics/symmetryConservation/topics';
+import { SYMMETRY_CONSERVATION_EXERCISES } from './subjects/classicalMechanics/symmetryConservation/exercises';
+import { HAMILTONIAN_MECHANICS_TOPICS } from './subjects/classicalMechanics/hamiltonianMechanics/topics';
+import { HAMILTONIAN_MECHANICS_EXERCISES } from './subjects/classicalMechanics/hamiltonianMechanics/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -89,6 +93,8 @@ export const SUBJECTS: SubjectItem[] = [
       'accelerating-frames',
       'calculus-of-variations',
       'lagrangian-mechanics',
+      'symmetry-conservation',
+      'hamiltonian-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -116,6 +122,8 @@ export const SUBJECTS: SubjectItem[] = [
       'accelerating-frames-lab-suite',
       'calculus-variations-lab-suite',
       'lagrangian-mechanics-lab-suite',
+      'symmetry-conservation-lab-suite',
+      'hamiltonian-mechanics-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -175,7 +183,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics'],
     status: 'available',
   },
   {
@@ -443,6 +451,28 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'symmetry-conservation-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Symmetry, Noether’s Theorem & Gauge Invariance Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories connecting continuous transformations and Noether’s theorem, time/space/rotational symmetry breaking, electromagnetic gauge invariance, and generalized conservation laws including the Laplace–Runge–Lenz vector and helical screw charges.',
+    chapterIds: ['symmetry-conservation'],
+    status: 'available',
+  },
+  {
+    id: 'hamiltonian-mechanics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Hamiltonian Phase Space, Poisson & Symplectic Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring Legendre transformations and phase portraits, Liouville phase-area conservation under symplectic Verlet integration, canonical transformations and action-angle variables, plus Hamilton–Jacobi wavefronts and Poisson brackets.',
+    chapterIds: ['hamiltonian-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -450,7 +480,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics'],
     status: 'available',
   },
 ];
@@ -2090,6 +2120,138 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Lagrangian Mechanics Practice Set',
         refId: 'lagrangian-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'symmetry-conservation',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 25,
+    title: 'Symmetry and Conservation Laws',
+    summary:
+      'Discover how continuous symmetries generate exact conservation laws via Noether’s theorem: unify time-translation invariance with energy, spatial homogeneity with linear momentum, isotropy with angular momentum, electromagnetic gauge transformations, and hidden dynamical symmetries such as the Laplace–Runge–Lenz vector.',
+    estimatedMinutes: 150,
+    status: 'available',
+    learningObjectives: [
+      'Distinguish discrete symmetries from smooth one-parameter continuous transformations and extract infinitesimal generators (ξᵢ, τ).',
+      'Apply Noether’s master identity δ(L dt) = d(εF) to derive conserved charges Q = Σ pᵢξᵢ − hτ − F including Galilean boost invariants.',
+      'Connect spacetime symmetries (time translation, spatial translation, and rotation) to energy, linear momentum, and angular momentum—and diagnose partial symmetry breaking.',
+      'Analyze Lagrangian total-derivative shifts, electromagnetic gauge transformations (A + ∇χ, φ − ∂ₜχ), and generalized invariants like the Laplace–Runge–Lenz vector and helical screw charges.',
+    ],
+    keyEquations: [
+      {
+        label: 'Noether’s Theorem & Conserved Charge',
+        latex: '\\delta(L\\,dt) = \\epsilon\\frac{dF}{dt}dt \\implies Q = \\sum_i p_i\\xi_i - h\\tau - F = \\text{const}',
+        meaning: 'Every differentiable continuous symmetry up to a boundary derivative generates an exact constant of motion.',
+      },
+      {
+        label: 'Spacetime Conservation Pillars',
+        latex: '\\frac{dh}{dt} = -\\frac{\\partial L}{\\partial t}, \\quad \\dot{\\mathbf{P}} = \\sum_a \\frac{\\partial L}{\\partial \\mathbf{r}_a}, \\quad \\dot{\\mathbf{L}} = \\sum_a \\mathbf{r}_a \\times \\mathbf{F}_a',
+        meaning: 'Homogeneity of time, homogeneity of space, and isotropy of space directly produce E, P, and L conservation.',
+      },
+      {
+        label: 'Electromagnetic Gauge Invariance',
+        latex: '\\mathbf{A}\' = \\mathbf{A} + \\nabla\\chi, \\quad \\phi\' = \\phi - \\frac{\\partial\\chi}{\\partial t} \\implies L\' = L + q\\frac{d\\chi}{dt}',
+        meaning: 'Shifts canonical momentum p′ = p + q∇χ while leaving E, B, and trajectories r(t) strictly invariant.',
+      },
+      {
+        label: 'Laplace–Runge–Lenz (LRL) Vector',
+        latex: '\\mathbf{A} = \\mathbf{p}\\times\\mathbf{L} - mk\\hat{\\mathbf{r}}, \\quad |\\mathbf{A}| = mke',
+        meaning: 'Hidden SO(4) symmetry invariant locking orbital orientation for pure 1/r potentials.',
+      },
+    ],
+    topicIds: SYMMETRY_CONSERVATION_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'sc-continuous-noether',
+      'sc-spacetime-conservations',
+      'sc-gauge-invariance',
+      'sc-generalized-invariants',
+    ],
+    modules: [
+      ...SYMMETRY_CONSERVATION_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-sc-lab',
+        kind: 'simulation',
+        title: 'Interactive Symmetry & Conservation Lab',
+        refId: 'sc-continuous-noether',
+      },
+      {
+        id: 'mod-sc-practice',
+        kind: 'exercise-set',
+        title: 'Symmetry & Conservation Practice Set',
+        refId: 'symmetry-conservation',
+      },
+    ],
+  },
+  {
+    id: 'hamiltonian-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 26,
+    title: 'Hamiltonian Mechanics',
+    summary:
+      'Transition from tangent velocity configuration space to phase space via Legendre transformations: formulate Hamilton’s canonical equations, explore phase portraits and separatrices, compute Poisson brackets, design canonical transformations with generating functions, verify Liouville’s symplectic volume theorem, and solve integrable systems using Hamilton–Jacobi theory and action-angle variables.',
+    estimatedMinutes: 185,
+    status: 'available',
+    learningObjectives: [
+      'Convert Lagrangians into Hamiltonians H(q, p, t) via Legendre transformations and derive Hamilton’s symmetric first-order equations in canonical phase space.',
+      'Sketch and interpret phase trajectories, elliptic centers, hyperbolic saddle points, and separatrices across harmonic, pendulum, and double-well systems.',
+      'Apply Hamilton–Jacobi equations using principal function S(q, α, t) and characteristic function W(q, α), and solve integrable dynamics with action-angle variables (θ, I).',
+      'Compute Poisson brackets {f, g}, verify fundamental bracket relations {qᵢ, pⱼ} = δᵢⱼ, generate canonical transformations via F₁–F₄, and explain Liouville’s symplectic phase-volume theorem.',
+    ],
+    keyEquations: [
+      {
+        label: 'Legendre Transform & Hamiltonian',
+        latex: 'H(q,p,t) = \\sum_i p_i\\dot{q}_i - L(q,\\dot{q},t), \\quad p_i = \\frac{\\partial L}{\\partial\\dot{q}_i}',
+        meaning: 'Trades velocity variables for canonical momenta while preserving full dynamical equivalence.',
+      },
+      {
+        label: "Hamilton's Canonical Equations",
+        latex: '\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\quad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}, \\quad \\frac{dH}{dt} = \\frac{\\partial H}{\\partial t}',
+        meaning: 'Doubles the coordinate count to 2n symmetric first-order flow equations in phase space.',
+      },
+      {
+        label: 'Poisson Brackets & Symplectic J',
+        latex: '\\{f,g\\} = \\sum_i \\left(\\frac{\\partial f}{\\partial q_i}\\frac{\\partial g}{\\partial p_i} - \\frac{\\partial f}{\\partial p_i}\\frac{\\partial g}{\\partial q_i}\\right), \\quad \\dot{z} = J\\nabla H',
+        meaning: 'Algebraic commutator governing time evolution df/dt = {f,H} + ∂_t f and Hamiltonian vector fields.',
+      },
+      {
+        label: 'Hamilton–Jacobi & Action-Angle',
+        latex: 'H\\!\\left(q, \\frac{\\partial S}{\\partial q}, t\\right) + \\frac{\\partial S}{\\partial t} = 0, \\quad I = \\frac{1}{2\\pi}\\oint p\\,dq, \\quad \\omega(I) = \\frac{\\partial H}{\\partial I}',
+        meaning: 'Maps dynamics to trivial coordinates via S and yields exact frequencies on invariant tori directly from H(I).',
+      },
+    ],
+    topicIds: HAMILTONIAN_MECHANICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'hm-phase-portrait',
+      'hm-liouville-symplectic',
+      'hm-canonical-action-angle',
+      'hm-hamilton-jacobi-poisson',
+    ],
+    modules: [
+      ...HAMILTONIAN_MECHANICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-hm-lab',
+        kind: 'simulation',
+        title: 'Interactive Hamiltonian Mechanics Lab',
+        refId: 'hm-phase-portrait',
+      },
+      {
+        id: 'mod-hm-practice',
+        kind: 'exercise-set',
+        title: 'Hamiltonian Mechanics Practice Set',
+        refId: 'hamiltonian-mechanics',
       },
     ],
   },
@@ -4930,6 +5092,244 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Two masses in a plane start with 4 coordinates, and two rigid-rod holonomic constraints leave 4 − 2 = 2 independent generalized coordinates (θ₁, θ₂).',
     },
   },
+  {
+    id: 'sc-continuous-noether',
+    chapterId: 'symmetry-conservation',
+    title: 'Continuous Symmetries & Noether’s Theorem',
+    shortTitle: 'Noether & Boosts',
+    summary:
+      'Compare Galilean boost quasi-symmetry (conserving Q = p t − m x via F = m x) with space-translation symmetry breaking in an origin-pinned trap.',
+    dimension: '1D',
+    learningObjectives: [
+      'Verify δL = d(εF)/dt directly for a Galilean boost and confirm invariance of Q = pt − mx.',
+      'Observe how turning on spring stiffness k > 0 breaks spatial translation symmetry and makes δL/ε = −kx nonzero.',
+    ],
+    relatedTopics: ['Symmetry in physical systems', 'Continuous transformations', "Noether's theorem"],
+    keyEquationLatex:
+      '\\begin{aligned} Q &= p\\xi - h\\tau - F \\\\ Q_{\\text{boost}} &= pt - mx = \\text{const} \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a free particle undergoing a Galilean boost x′ = x + εt, what boundary term F makes δL = ε dF/dt?',
+      options: ['F = m x', 'F = 0', 'F = ½ k x²', 'F = −E t'],
+      correctIndex: 0,
+      explanation: 'Expanding L(ẋ + ε) gives δL = m ẋ ε = ε d(m x)/dt, identifying F = m x.',
+    },
+  },
+  {
+    id: 'sc-spacetime-conservations',
+    chapterId: 'symmetry-conservation',
+    title: 'Spacetime Symmetries: Energy, Momentum & Rotation',
+    shortTitle: 'Spacetime Symmetries',
+    summary:
+      'Test time-translation modulation k(t) against energy drift −∂L/∂t and contrast free, isotropic, and anisotropic traps in a two-body planar system.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify dE/dt = −∂L/∂t when external spring stiffness varies with time.',
+      'Distinguish isotropic traps (which break P but preserve L_z) from anisotropic traps (which break both P and L_z while preserving E).',
+    ],
+    relatedTopics: [
+      'Time-translation symmetry',
+      'Space-translation symmetry',
+      'Rotational symmetry',
+      'Conservation of energy',
+      'Conservation of linear momentum',
+      'Conservation of angular momentum',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\frac{dh}{dt} &= -\\frac{\\partial L}{\\partial t} \\\\ \\mathbf{L} &= \\sum \\mathbf{r}_a\\times\\mathbf{p}_a \\end{aligned}',
+    quickCheck: {
+      prompt: 'Which symmetry survives when two interacting bodies sit in an origin-centered isotropic trap U_ext = ½k(r₁² + r₂²)?',
+      options: [
+        'Rotational and time-translation symmetries (conserving L_z and E while P oscillates)',
+        'Space-translation symmetry (conserving P)',
+        'Only space-translation symmetry',
+        'No continuous symmetries remain',
+      ],
+      correctIndex: 0,
+      explanation: 'An isotropic origin-centered trap singles out the origin (breaking P) yet stays invariant under rotations about O (conserving L_z) and time shifts (conserving E).',
+    },
+  },
+  {
+    id: 'sc-gauge-invariance',
+    chapterId: 'symmetry-conservation',
+    title: 'Gauge Transformations & Invariant Dynamics',
+    shortTitle: 'Gauge Invariance',
+    summary:
+      'Mix electromagnetic potentials smoothly between Landau and symmetric gauges (χ = ½γB_z x y − Δφ t) or add d(½cx²)/dt to verify identical trajectories r(t).',
+    dimension: '2D',
+    learningObjectives: [
+      'See canonical momentum p′ and Lagrangian L′ shift smoothly with gauge parameter γ while physical orbit r(t) stays frozen.',
+      'Confirm the exact gauge shift identity L′ − L = q dχ/dt numerically along cycloidal orbits.',
+    ],
+    relatedTopics: ['Gauge transformations', 'Symmetry in physical systems'],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{A}\' &= \\mathbf{A} + \\nabla\\chi, \\quad \\phi\' = \\phi - \\partial_t\\chi \\\\ L\' &= L + q\\frac{d\\chi}{dt} \\end{aligned}',
+    quickCheck: {
+      prompt: 'When switching from Landau gauge to symmetric gauge in uniform B_z, what happens to the particle’s physical trajectory r(t)?',
+      options: [
+        'It remains strictly unchanged because E, B, and the Lorentz force are gauge-invariant',
+        'Its cyclotron radius doubles',
+        'It drifts perpendicular to E×B',
+        'Its kinetic speed v(t) changes sign',
+      ],
+      correctIndex: 0,
+      explanation: 'Gauge transformations re-parameterize potentials without changing electric/magnetic fields or Euler–Lagrange equations.',
+    },
+  },
+  {
+    id: 'sc-generalized-invariants',
+    chapterId: 'symmetry-conservation',
+    title: 'Generalized Conservation Laws: LRL Vector & Helical Screw',
+    shortTitle: 'LRL & Helical',
+    summary:
+      'Observe the Laplace–Runge–Lenz vector A stay locked for 1/r orbits or precess under δ/r² perturbations, alongside conserved helical charge Q_helix = p_φ + α p_z.',
+    dimension: '2D',
+    learningObjectives: [
+      'Connect closed non-precessing Kepler ellipses to hidden SO(4) symmetry conserving the LRL vector A.',
+      'Verify that coupled helical symmetry conserves Q_helix = p_φ + α p_z even though p_φ and p_z individually vary.',
+    ],
+    relatedTopics: ['Generalized conservation laws', "Noether's theorem"],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{A} &= \\mathbf{p}\\times\\mathbf{L} - mk\\hat{\\mathbf{r}} \\\\ Q_{\\text{helix}} &= p_\\phi + \\alpha p_z \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a bead moving in helical potential U(φ − z/α), why is Q_helix = p_φ + α p_z conserved while p_φ and p_z vary?',
+      options: [
+        'The combined screw shift (δφ = ε, δz = αε) leaves U invariant even though pure φ and z shifts do not',
+        'Gravity cancels along the cylinder',
+        'The cylinder radius R shrinks to zero',
+        'Helical motion forbids kinetic energy changes',
+      ],
+      correctIndex: 0,
+      explanation: 'Under the coupled generator ξ_φ = 1, ξ_z = α, the phase φ − z/α is unchanged, giving conserved Noether charge p_φ + α p_z.',
+    },
+  },
+  {
+    id: 'hm-phase-portrait',
+    chapterId: 'hamiltonian-mechanics',
+    title: 'Phase Space, Separatrix & Legendre Duality Lab',
+    shortTitle: 'Phase & Legendre',
+    summary:
+      'Compare harmonic ellipses, pendulum libration vs. rotation across the separatrix, and double-well homoclinic loops while verifying Legendre duality H + L = p q̇.',
+    dimension: '2D',
+    learningObjectives: [
+      'Trace first-order Hamiltonian flow vectors (q̇, ṗ) tangent to constant-H contours across centers, saddles, and separatrices.',
+      'Verify exact Legendre transformation identity H(q, p) + L(q, q̇) = p q̇ at every instant along the orbit.',
+    ],
+    relatedTopics: [
+      'Hamiltonian formulation',
+      'Legendre transformations',
+      'Canonical momentum',
+      'Hamiltonian function',
+      "Hamilton's equations",
+      'Phase space',
+      'Phase trajectories',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} H(q,p) &= p\\dot{q} - L(q,\\dot{q}) \\\\ \\dot{q} &= \\frac{\\partial H}{\\partial p}, \\quad \\dot{p} = -\\frac{\\partial H}{\\partial q} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Across an autonomous Hamiltonian contour plot H(q, p) = E, how is the phase flow velocity vector (q̇, ṗ) oriented relative to level curves of H?',
+      options: [
+        'Strictly tangent to the constant-energy contour everywhere',
+        'Strictly perpendicular pointing toward higher H',
+        'Spiral inward toward fixed-point centers',
+        'Constant in magnitude and direction everywhere',
+      ],
+      correctIndex: 0,
+      explanation: 'Because ∇H · (q̇, ṗ) = (∂H/∂q)(∂H/∂p) + (∂H/∂p)(−∂H/∂q) = 0, the Hamiltonian flow is always orthogonal to ∇H and tangent to constant-H contours.',
+    },
+  },
+  {
+    id: 'hm-liouville-symplectic',
+    chapterId: 'hamiltonian-mechanics',
+    title: 'Liouville Theorem & Symplectic Verlet Flow Lab',
+    shortTitle: 'Liouville & Verlet',
+    summary:
+      'Advect a multi-point cloud of initial conditions through phase space to watch symplectic Velocity-Verlet preserve area identically while explicit Euler artificially inflates energy and area.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify Liouville’s theorem div(q̇, ṗ) = 0 as an initial phase patch stretches into filaments yet preserves exact area A(t) = A(0).',
+      'Contrast symplectic Jacobian det(M) = 1 stability against non-symplectic Euler spiral blow-up at finite step Δt.',
+    ],
+    relatedTopics: ["Liouville's theorem", 'Symplectic structure'],
+    keyEquationLatex:
+      '\\begin{aligned} \\nabla\\cdot\\dot{\\mathbf{z}} &= \\frac{\\partial^2 H}{\\partial q\\partial p} - \\frac{\\partial^2 H}{\\partial p\\partial q} = 0 \\\\ M^T J M &= J \\implies \\det(M) = 1 \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does a symplectic integrator preserve long-term orbital stability far better than explicit Euler integration?',
+      options: [
+        'Each discrete step is a canonical map preserving the symplectic 2-form dp ∧ dq and exact phase area',
+        'Symplectic steps enforce Δt = 0 automatically',
+        'Explicit Euler sets gravitational acceleration to zero',
+        'Symplectic integrators add artificial friction to damp errors',
+      ],
+      correctIndex: 0,
+      explanation: 'Velocity-Verlet composes shear maps whose Jacobian satisfies MᵀJM = J (det M = 1), preventing artificial secular growth of phase area or energy.',
+    },
+  },
+  {
+    id: 'hm-canonical-action-angle',
+    chapterId: 'hamiltonian-mechanics',
+    title: 'Canonical Transforms & Action-Angle Invariant Tori',
+    shortTitle: 'Action-Angle',
+    summary:
+      'Verify area-preserving canonical shear maps (Q = q, P = p − αq) and map anharmonic phase loops onto uniform-speed action-angle circles where I = (1/2π)∮p dq and θ̇ = ω(I).',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe a canonical transformation preserve enclosed phase loop area ∮ P dQ = ∮ p dq with fundamental bracket {Q, P} = 1.',
+      'Compare amplitude-independent SHO frequency against nonlinear hardening ω(I) growth in a quartic anharmonic oscillator.',
+    ],
+    relatedTopics: [
+      'Canonical transformations',
+      'Generating functions',
+      'Action-angle variables',
+      'Integrable systems',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I &= \\frac{1}{2\\pi}\\oint p\\,dq \\\\ \\omega(I) &= \\frac{\\partial H}{\\partial I}, \\; \\{Q, P\\} = 1 \\end{aligned}',
+    quickCheck: {
+      prompt: 'In an integrable 1-DOF system written in action-angle variables (θ, I) where H = H(I) alone, how does angle θ(t) evolve?',
+      options: [
+        'Linearly in time at constant frequency θ̇ = ∂H/∂I = ω(I)',
+        'Sinusoidally with frequency varying inside each cycle',
+        'Exponentially toward a saddle point',
+        'Action I oscillates while θ stays fixed',
+      ],
+      correctIndex: 0,
+      explanation: 'Since I is constant (İ = −∂H/∂θ = 0), θ̇ = ∂H/∂I depends only on the conserved value of I, making angle progression strictly linear.',
+    },
+  },
+  {
+    id: 'hm-hamilton-jacobi-poisson',
+    chapterId: 'hamiltonian-mechanics',
+    title: 'Hamilton–Jacobi Wavefronts & Poisson Brackets Lab',
+    shortTitle: 'HJ & Poisson',
+    summary:
+      'Inspect moving constant-S action wavefronts orthogonal to trajectories alongside characteristic function W = S + Et, or test Poisson bracket invariants {Lz, H} in 2D oscillators.',
+    dimension: '2D',
+    learningObjectives: [
+      'Connect constant-S wavefront evolution S(q, t) = W(q) − Et to classical trajectories traveling along p = ∇S.',
+      'Confirm numerically that Poisson bracket {Lz, H} = (kx − ky)xy vanishes for isotropic symmetry and predicts dLz/dt when anisotropic.',
+    ],
+    relatedTopics: [
+      'Hamilton-Jacobi theory',
+      "Hamilton's principal function",
+      "Hamilton's characteristic function",
+      'Poisson brackets',
+      'Fundamental Poisson bracket relations',
+      'Applications of Hamiltonian mechanics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} S(q,t) &= W(q) - E t \\\\ \\{L_z, H\\} &= (k_x - k_y)\\,x y \\end{aligned}',
+    quickCheck: {
+      prompt: 'When does the 2D oscillator angular momentum Lz satisfy {Lz, H} = 0 identically along every orbit?',
+      options: [
+        'Only when the oscillator is isotropic (kx = ky)',
+        'Whenever kx ≠ ky',
+        'Only when the orbit passes through the origin',
+        'Never, because Lz depends on velocities',
+      ],
+      correctIndex: 0,
+      explanation: 'From {Lz, H} = (kx − ky)xy, rotational symmetry requires kx = ky so H depends only on x² + y² and {Lz, H} vanishes everywhere.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -4957,6 +5357,8 @@ export const TOPICS: TopicItem[] = [
   ...ACCELERATING_FRAMES_TOPICS,
   ...CALCULUS_VARIATIONS_TOPICS,
   ...LAGRANGIAN_MECHANICS_TOPICS,
+  ...SYMMETRY_CONSERVATION_TOPICS,
+  ...HAMILTONIAN_MECHANICS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -4983,6 +5385,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...ACCELERATING_FRAMES_EXERCISES,
   ...CALCULUS_VARIATIONS_EXERCISES,
   ...LAGRANGIAN_MECHANICS_EXERCISES,
+  ...SYMMETRY_CONSERVATION_EXERCISES,
+  ...HAMILTONIAN_MECHANICS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

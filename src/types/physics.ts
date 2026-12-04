@@ -110,7 +110,15 @@ export type SimulationId =
   | 'lm-coords-virtual-work'
   | 'lm-constraints-multipliers'
   | 'lm-cyclic-energy-em'
-  | 'lm-pendulums-coupled';
+  | 'lm-pendulums-coupled'
+  | 'sc-continuous-noether'
+  | 'sc-spacetime-conservations'
+  | 'sc-gauge-invariance'
+  | 'sc-generalized-invariants'
+  | 'hm-phase-portrait'
+  | 'hm-liouville-symplectic'
+  | 'hm-canonical-action-angle'
+  | 'hm-hamilton-jacobi-poisson';
 
 export interface Vector2D {
   x: number;
@@ -531,7 +539,37 @@ export interface TopicDiagramSpec {
     | 'lm-velocity-potentials'
     | 'lm-electromagnetic-lagrangian'
     | 'lm-pendulum-coupled-apps'
-    | 'lm-advantages';
+    | 'lm-advantages'
+    | 'sc-symmetry-systems'
+    | 'sc-continuous-transforms'
+    | 'sc-time-translation'
+    | 'sc-space-translation'
+    | 'sc-rotational-symmetry'
+    | 'sc-noethers-theorem'
+    | 'sc-energy-conservation'
+    | 'sc-linear-momentum'
+    | 'sc-angular-momentum'
+    | 'sc-gauge-transformations'
+    | 'sc-generalized-conservation'
+    | 'hm-formulation'
+    | 'hm-legendre-transforms'
+    | 'hm-canonical-momentum'
+    | 'hm-hamiltonian-function'
+    | 'hm-hamiltons-equations'
+    | 'hm-phase-space'
+    | 'hm-phase-trajectories'
+    | 'hm-hamilton-jacobi'
+    | 'hm-principal-function'
+    | 'hm-characteristic-function'
+    | 'hm-poisson-brackets'
+    | 'hm-fundamental-brackets'
+    | 'hm-canonical-transforms'
+    | 'hm-generating-functions'
+    | 'hm-liouville-theorem'
+    | 'hm-symplectic-structure'
+    | 'hm-action-angle'
+    | 'hm-integrable-systems'
+    | 'hm-applications';
   caption: string;
 }
 
@@ -675,7 +713,13 @@ export interface PracticeQuestion {
           | 'cv-hoop-equilibrium'
           | 'lm-wedge-block'
           | 'lm-sphere-detach'
-          | 'lm-em-potential-diagram';
+          | 'lm-em-potential-diagram'
+          | 'sc-noether-shift'
+          | 'sc-gauge-orbit'
+          | 'sc-lrl-ellipse'
+          | 'hm-phase-separatrix'
+          | 'hm-liouville-patch'
+          | 'hm-canonical-action';
         title: string;
       };
   options?: string[];

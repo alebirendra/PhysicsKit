@@ -861,8 +861,8 @@ export function LagrangianMechanicsCanvas(props: LagrangianMechanicsCanvasProps)
         ctx.stroke();
         ctx.setLineDash([]);
 
-        const animFrac = props.isPlaying ? (props.timeS % 8) / 8 : 0.25;
-        const idx = Math.min(res.points.length - 1, Math.floor(animFrac * (res.points.length - 1)));
+        const animFrac = props.isPlaying ? ((((props.timeS % 8) + 8) % 8) / 8) : 0.25;
+        const idx = Math.max(0, Math.min(res.points.length - 1, Math.floor((Number.isFinite(animFrac) ? animFrac : 0) * (res.points.length - 1))));
         const cur = res.points[idx];
         const px = cx + cur.r * rScale * Math.cos(cur.theta);
         const py = cy - cur.r * rScale * Math.sin(cur.theta);
@@ -1006,8 +1006,8 @@ export function LagrangianMechanicsCanvas(props: LagrangianMechanicsCanvasProps)
         });
         ctx.stroke();
 
-        const animFrac = props.isPlaying ? (props.timeS % 6) / 6 : 0.4;
-        const idx = Math.min(res.points.length - 1, Math.floor(animFrac * (res.points.length - 1)));
+        const animFrac = props.isPlaying ? ((((props.timeS % 6) + 6) % 6) / 6) : 0.4;
+        const idx = Math.max(0, Math.min(res.points.length - 1, Math.floor((Number.isFinite(animFrac) ? animFrac : 0) * (res.points.length - 1))));
         const cur = res.points[idx];
         ctx.fillStyle = '#DC2626';
         ctx.beginPath();
@@ -1088,8 +1088,8 @@ export function LagrangianMechanicsCanvas(props: LagrangianMechanicsCanvasProps)
         const scale = (h - pivotY - 56) / maxExtent;
 
         // Trail
-        const frac = props.isPlaying ? (props.timeS % 10) / 10 : 0.45;
-        const curIdx = Math.min(res.points.length - 1, Math.floor(frac * (res.points.length - 1)));
+        const frac = props.isPlaying ? ((((props.timeS % 10) + 10) % 10) / 10) : 0.45;
+        const curIdx = Math.max(0, Math.min(res.points.length - 1, Math.floor((Number.isFinite(frac) ? frac : 0) * (res.points.length - 1))));
         const startTrail = Math.max(0, curIdx - 110);
 
         ctx.strokeStyle = 'rgba(37, 99, 235, 0.42)';
@@ -1190,8 +1190,8 @@ export function LagrangianMechanicsCanvas(props: LagrangianMechanicsCanvasProps)
         const totalL = props.dpL1M + props.dpL2M;
         const scale = Math.min(w * 0.25, h * 0.42) / totalL;
 
-        const frac = props.isPlaying ? (props.timeS % 10) / 10 : 0.32;
-        const curIdx = Math.min(res.points.length - 1, Math.floor(frac * (res.points.length - 1)));
+        const frac = props.isPlaying ? ((((props.timeS % 10) + 10) % 10) / 10) : 0.32;
+        const curIdx = Math.max(0, Math.min(res.points.length - 1, Math.floor((Number.isFinite(frac) ? frac : 0) * (res.points.length - 1))));
         const startTrail = Math.max(0, curIdx - 140);
 
         // Chaotic trail of bob 2

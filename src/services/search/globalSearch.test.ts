@@ -899,7 +899,89 @@ test('searching "generalized coordinates", "d\'alembert", "nonholonomic", "cycli
   );
 });
 
+test('searching "noether", "gauge transformations", "laplace-runge-lenz", and "25.11" finds Chapter 25 topics and simulations', () => {
+  const noetherResults = searchPhysicsContent("noether's theorem");
+  assert.ok(
+    noetherResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'sc-noethers-theorem'),
+    'should find Section 25.6 Noethers theorem topic',
+  );
+  assert.ok(
+    noetherResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sc-continuous-noether'),
+    'should find sc-continuous-noether simulation',
+  );
 
+  const gaugeResults = searchPhysicsContent('gauge transformations');
+  assert.ok(
+    gaugeResults.some((r) => r.params?.topicId === 'sc-gauge-transformations'),
+    'should find Section 25.10 Gauge transformations topic',
+  );
+  assert.ok(
+    gaugeResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sc-gauge-invariance'),
+    'should find sc-gauge-invariance simulation',
+  );
 
+  const lrlResults = searchPhysicsContent('laplace-runge-lenz');
+  assert.ok(
+    lrlResults.some((r) => r.params?.topicId === 'sc-generalized-conservation'),
+    'should find Section 25.11 Generalized conservation laws via LRL',
+  );
+  assert.ok(
+    lrlResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sc-generalized-invariants'),
+    'should find sc-generalized-invariants simulation',
+  );
 
+  const secResults = searchPhysicsContent('25.11');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'sc-generalized-conservation'),
+    'should match Section 25.11 Generalized conservation laws topic',
+  );
+});
+
+test('searching "legendre", "poisson brackets", "liouville", "action-angle", and "26.19" finds Chapter 26 topics and simulations', () => {
+  const legResults = searchPhysicsContent('legendre transformations');
+  assert.ok(
+    legResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'hm-legendre-transforms'),
+    'should find Section 26.2 Legendre transformations topic',
+  );
+  assert.ok(
+    legResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'hm-phase-portrait'),
+    'should find hm-phase-portrait simulation',
+  );
+
+  const liouvilleResults = searchPhysicsContent("liouville's theorem");
+  assert.ok(
+    liouvilleResults.some((r) => r.params?.topicId === 'hm-liouville-theorem'),
+    'should find Section 26.15 Liouville theorem topic',
+  );
+  assert.ok(
+    liouvilleResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'hm-liouville-symplectic'),
+    'should find hm-liouville-symplectic simulation',
+  );
+
+  const aaResults = searchPhysicsContent('action-angle');
+  assert.ok(
+    aaResults.some((r) => r.params?.topicId === 'hm-action-angle'),
+    'should find Section 26.17 Action-angle variables topic',
+  );
+  assert.ok(
+    aaResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'hm-canonical-action-angle'),
+    'should find hm-canonical-action-angle simulation',
+  );
+
+  const pbResults = searchPhysicsContent('poisson brackets');
+  assert.ok(
+    pbResults.some((r) => r.params?.topicId === 'hm-poisson-brackets'),
+    'should find Section 26.11 Poisson brackets topic',
+  );
+  assert.ok(
+    pbResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'hm-hamilton-jacobi-poisson'),
+    'should find hm-hamilton-jacobi-poisson simulation',
+  );
+
+  const secResults = searchPhysicsContent('26.19');
+  assert.ok(
+    secResults.some((r) => r.params?.topicId === 'hm-applications'),
+    'should match Section 26.19 Applications of Hamiltonian mechanics topic',
+  );
+});
 

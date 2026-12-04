@@ -473,8 +473,8 @@ export function CalculusVariationsCanvas(props: CalculusVariationsCanvasProps) {
         ctx.setLineDash([]);
 
         // Animated physical vs virtual particle markers
-        const frac = (props.timeS * 0.45) % 1;
-        const idx = Math.min(res.samples.length - 1, Math.floor(frac * (res.samples.length - 1)));
+        const frac = Number.isFinite(props.timeS) ? ((((props.timeS * 0.45) % 1) + 1) % 1) : 0;
+        const idx = Math.max(0, Math.min(res.samples.length - 1, Math.floor(frac * (res.samples.length - 1))));
         const curS = res.samples[idx];
         ctx.fillStyle = '#059669';
         ctx.beginPath();

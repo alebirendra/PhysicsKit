@@ -25,6 +25,8 @@ import { MechanicalWavesLab } from '../../simulations/mechanicalWaves/Mechanical
 import { AcceleratingFramesLab } from '../../simulations/acceleratingFrames/AcceleratingFramesLab';
 import { CalculusVariationsLab } from '../../simulations/calculusVariations/CalculusVariationsLab';
 import { LagrangianMechanicsLab } from '../../simulations/lagrangianMechanics/LagrangianMechanicsLab';
+import { SymmetryConservationLab } from '../../simulations/symmetryConservation/SymmetryConservationLab';
+import { HamiltonianMechanicsLab } from '../../simulations/hamiltonianMechanics/HamiltonianMechanicsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -38,7 +40,11 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'lagrangian-mechanics'
+    simConfig?.chapterId === 'hamiltonian-mechanics'
+      ? 'hamiltonian-mechanics'
+      : simConfig?.chapterId === 'symmetry-conservation'
+      ? 'symmetry-conservation'
+      : simConfig?.chapterId === 'lagrangian-mechanics'
       ? 'lagrangian-mechanics'
       : simConfig?.chapterId === 'calculus-of-variations'
       ? 'calculus-of-variations'
@@ -87,7 +93,11 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'lagrangian-mechanics'
+    activeChapterId === 'hamiltonian-mechanics'
+      ? 'Interactive Hamiltonian Mechanics Lab'
+      : activeChapterId === 'symmetry-conservation'
+      ? 'Interactive Symmetry & Conservation Laws Lab'
+      : activeChapterId === 'lagrangian-mechanics'
       ? 'Interactive Lagrangian Mechanics Lab'
       : activeChapterId === 'calculus-of-variations'
       ? 'Interactive Calculus of Variations Lab'
@@ -372,6 +382,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 24 · Lagrangian
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('sc-continuous-noether')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'symmetry-conservation' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 25 · Symmetry
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('hm-phase-portrait')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'hamiltonian-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 26 · Hamiltonian
+            </button>
           </div>
 
           <button
@@ -399,7 +427,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'lagrangian-mechanics' ? (
+      {activeChapterId === 'hamiltonian-mechanics' ? (
+        <HamiltonianMechanicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'symmetry-conservation' ? (
+        <SymmetryConservationLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'lagrangian-mechanics' ? (
         <LagrangianMechanicsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

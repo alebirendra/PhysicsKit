@@ -174,6 +174,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'accelerating-frames', label: 'Ch. 22 · Accel. Frames' },
               { id: 'calculus-of-variations', label: 'Ch. 23 · Calc. Variations' },
               { id: 'lagrangian-mechanics', label: 'Ch. 24 · Lagrangian' },
+              { id: 'symmetry-conservation', label: 'Ch. 25 · Symmetry' },
+              { id: 'hamiltonian-mechanics', label: 'Ch. 26 · Hamiltonian' },
             ].map((ch) => (
               <button
                 key={ch.id}

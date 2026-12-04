@@ -11,6 +11,7 @@ const normalizeSearchText = (text: string): string =>
   text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2013\u2014]/g, '-')
     .toLowerCase();
 
 export function searchPhysicsContent(rawQuery: string, limit = 16): SearchResultItem[] {
