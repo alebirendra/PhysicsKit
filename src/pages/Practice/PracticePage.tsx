@@ -176,6 +176,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'lagrangian-mechanics', label: 'Ch. 24 · Lagrangian' },
               { id: 'symmetry-conservation', label: 'Ch. 25 · Symmetry' },
               { id: 'hamiltonian-mechanics', label: 'Ch. 26 · Hamiltonian' },
+              { id: 'perturbation-theory', label: 'Ch. 27 · Perturbation' },
+              { id: 'nonlinear-dynamics-chaos', label: 'Ch. 28 · Nonlinear & Chaos' },
             ].map((ch) => (
               <button
                 key={ch.id}

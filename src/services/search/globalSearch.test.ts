@@ -985,3 +985,101 @@ test('searching "legendre", "poisson brackets", "liouville", "action-angle", and
   );
 });
 
+test('searching "secular terms", "lindstedt", "adiabatic invariants", "nonlinear response", and "27.12" finds Chapter 27 topics and simulations', () => {
+  const secTermsResults = searchPhysicsContent('secular terms');
+  assert.ok(
+    secTermsResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'pt-secular-terms'),
+    'should find Section 27.6 Secular terms topic',
+  );
+  assert.ok(
+    secTermsResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'pt-regular-secular'),
+    'should find pt-regular-secular simulation',
+  );
+
+  const lpResults = searchPhysicsContent('lindstedt');
+  assert.ok(
+    lpResults.some((r) => r.params?.topicId === 'pt-lindstedt-poincare'),
+    'should find Section 27.7 Lindstedt-Poincaré method topic',
+  );
+  assert.ok(
+    lpResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'pt-lindstedt-multiscale'),
+    'should find pt-lindstedt-multiscale simulation',
+  );
+
+  const adResults = searchPhysicsContent('adiabatic invariants');
+  assert.ok(
+    adResults.some((r) => r.params?.topicId === 'pt-adiabatic-invariants'),
+    'should find Section 27.11 Adiabatic invariants topic',
+  );
+  assert.ok(
+    adResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'pt-canonical-adiabatic'),
+    'should find pt-canonical-adiabatic simulation',
+  );
+
+  const resResults = searchPhysicsContent('nonlinear response');
+  assert.ok(
+    resResults.some((r) => r.params?.topicId === 'pt-resonance-nonlinear'),
+    'should find Section 27.12 Resonance and nonlinear response topic',
+  );
+  assert.ok(
+    resResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'pt-nonlinear-resonance'),
+    'should find pt-nonlinear-resonance simulation',
+  );
+
+  const sec27Results = searchPhysicsContent('27.12');
+  assert.ok(
+    sec27Results.some((r) => r.params?.topicId === 'pt-resonance-nonlinear'),
+    'should match Section 27.12 Resonance and nonlinear response topic',
+  );
+});
+
+test('searching "limit cycles", "hopf bifurcation", "lyapunov exponents", "logistic map", and "28.22" finds Chapter 28 topics and simulations', () => {
+  const lcResults = searchPhysicsContent('limit cycles');
+  assert.ok(
+    lcResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'nd-limit-cycles'),
+    'should find Section 28.8 Limit cycles topic',
+  );
+  assert.ok(
+    lcResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'nd-phase-stability'),
+    'should find nd-phase-stability simulation',
+  );
+
+  const hopfResults = searchPhysicsContent('hopf bifurcation');
+  assert.ok(
+    hopfResults.some((r) => r.params?.topicId === 'nd-hopf-bifurcation'),
+    'should find Section 28.12 Hopf bifurcation topic',
+  );
+  assert.ok(
+    hopfResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'nd-bifurcations'),
+    'should find nd-bifurcations simulation',
+  );
+
+  const logResults = searchPhysicsContent('logistic map');
+  assert.ok(
+    logResults.some((r) => r.params?.topicId === 'nd-logistic-map'),
+    'should find Section 28.18 Logistic map topic',
+  );
+  assert.ok(
+    logResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'nd-maps-chaos-lorenz'),
+    'should find nd-maps-chaos-lorenz simulation',
+  );
+
+  const kamResults = searchPhysicsContent('kam theory');
+  assert.ok(
+    kamResults.some((r) => r.params?.topicId === 'nd-kam-theory'),
+    'should find Section 28.22 KAM theory topic',
+  );
+  assert.ok(
+    kamResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'nd-pendulum-kam'),
+    'should find nd-pendulum-kam simulation',
+  );
+
+  const sec28Results = searchPhysicsContent('28.22');
+  assert.ok(
+    sec28Results.some((r) => r.params?.topicId === 'nd-kam-theory'),
+    'should match Section 28.22 KAM theory topic',
+  );
+});
+
+
+

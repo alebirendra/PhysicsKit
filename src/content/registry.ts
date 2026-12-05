@@ -59,6 +59,10 @@ import { SYMMETRY_CONSERVATION_TOPICS } from './subjects/classicalMechanics/symm
 import { SYMMETRY_CONSERVATION_EXERCISES } from './subjects/classicalMechanics/symmetryConservation/exercises';
 import { HAMILTONIAN_MECHANICS_TOPICS } from './subjects/classicalMechanics/hamiltonianMechanics/topics';
 import { HAMILTONIAN_MECHANICS_EXERCISES } from './subjects/classicalMechanics/hamiltonianMechanics/exercises';
+import { PERTURBATION_THEORY_TOPICS } from './subjects/classicalMechanics/perturbationTheory/topics';
+import { PERTURBATION_THEORY_EXERCISES } from './subjects/classicalMechanics/perturbationTheory/exercises';
+import { NONLINEAR_DYNAMICS_TOPICS } from './subjects/classicalMechanics/nonlinearDynamics/topics';
+import { NONLINEAR_DYNAMICS_EXERCISES } from './subjects/classicalMechanics/nonlinearDynamics/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -95,6 +99,8 @@ export const SUBJECTS: SubjectItem[] = [
       'lagrangian-mechanics',
       'symmetry-conservation',
       'hamiltonian-mechanics',
+      'perturbation-theory',
+      'nonlinear-dynamics-chaos',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -124,6 +130,8 @@ export const SUBJECTS: SubjectItem[] = [
       'lagrangian-mechanics-lab-suite',
       'symmetry-conservation-lab-suite',
       'hamiltonian-mechanics-lab-suite',
+      'perturbation-theory-lab-suite',
+      'nonlinear-dynamics-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -183,7 +191,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory'],
     status: 'available',
   },
   {
@@ -473,6 +481,28 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'perturbation-theory-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Asymptotic, Lindstedt & Nonlinear Resonance Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring regular vs. secular divergence, Lindstedt–Poincaré strained time and two-timing Van der Pol envelopes, canonical perturbation S₁ and adiabatic action invariants, plus driven Duffing resonance hysteresis.',
+    chapterIds: ['perturbation-theory'],
+    status: 'available',
+  },
+  {
+    id: 'nonlinear-dynamics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Phase Space, Bifurcation & Chaos Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring Jacobian stability and limit cycles, saddle-node/pitchfork/Hopf bifurcations, Lorenz butterfly divergence and Feigenbaum logistic cobwebs, plus driven pendulums, double pendulums, and KAM tori.',
+    chapterIds: ['nonlinear-dynamics-chaos'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -480,7 +510,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos'],
     status: 'available',
   },
 ];
@@ -2252,6 +2282,128 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Hamiltonian Mechanics Practice Set',
         refId: 'hamiltonian-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'perturbation-theory',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 27,
+    title: 'Perturbation Theory',
+    summary:
+      'Approximate nearly solvable nonlinear systems systematically using small-parameter expansions, Lindstedt–Poincaré strained time, multiple-scale envelopes, Krylov–Bogoliubov averaging, canonical perturbation, adiabatic invariants, and nonlinear resonance.',
+    estimatedMinutes: 95,
+    status: 'available',
+    learningObjectives: [
+      'Nondimensionalize mechanical equations to isolate the dimensionless small parameter ε ≪ 1 and diagnose regular vs. secular breakdown.',
+      'Eliminate secular t sin(ω₀t) terms with Lindstedt–Poincaré frequency shifts, two-timing slow envelopes, and Krylov–Bogoliubov averaging.',
+      'Construct first-order canonical generating functions S₁(J′, θ) and determine when slow parameter ramps preserve adiabatic action I = E/ω.',
+      'Analyze backbone curvature, bistable 3-root overhangs, and hysteresis jumps in driven nonlinear Duffing resonators.',
+    ],
+    keyEquations: [
+      {
+        label: 'Asymptotic Expansion & Secular Breakdown',
+        latex: 'x(t;\\varepsilon) = x_0(t) + \\varepsilon x_1(t) + \\dots, \\qquad t_{\\text{break}} \\sim \\frac{8\\omega_0}{3|\\varepsilon|A^2}',
+        meaning: 'Naive regular series capture short-time distortions but fail when resonant forcing drives secular O(εt) growth.',
+      },
+      {
+        label: 'Lindstedt–Poincaré & Multiple-Scale Flow',
+        latex: '\\omega(\\varepsilon) = \\omega_0 + \\frac{3\\varepsilon A^2}{8\\omega_0}, \\qquad \\frac{d}{dt} = \\partial_{T_0} + \\varepsilon\\partial_{T_1}',
+        meaning: 'Absorbing period shifts into τ = ωt or slow time T₁ = εt restores uniform long-time validity.',
+      },
+      {
+        label: 'Canonical Perturbation & Adiabatic Action',
+        latex: '\\omega_0 \\frac{\\partial S_1}{\\partial \\theta} = \\langle H_1 \\rangle_\\theta - H_1, \\qquad I = \\frac{1}{2\\pi}\\oint p\\,dq = \\frac{E(t)}{\\omega(t)}',
+        meaning: 'Near-identity generating functions flatten bare action ripples while slow ramps conserve phase-space area 2πI.',
+      },
+    ],
+    topicIds: PERTURBATION_THEORY_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'pt-regular-secular',
+      'pt-lindstedt-multiscale',
+      'pt-canonical-adiabatic',
+      'pt-nonlinear-resonance',
+    ],
+    modules: [
+      ...PERTURBATION_THEORY_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-pt-lab',
+        kind: 'simulation',
+        title: 'Interactive Perturbation Theory Lab',
+        refId: 'pt-regular-secular',
+      },
+      {
+        id: 'mod-pt-practice',
+        kind: 'exercise-set',
+        title: 'Perturbation Theory Practice Set',
+        refId: 'perturbation-theory',
+      },
+    ],
+  },
+  {
+    id: 'nonlinear-dynamics-chaos',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 28,
+    title: 'Nonlinear Dynamics and Chaos',
+    summary:
+      'Master phase-plane geometry, Jacobian stability, limit cycles, local bifurcations, Poincaré sections, strange attractors, Lyapunov exponents, the logistic map, chaotic pendulums, and Hamiltonian KAM theory.',
+    estimatedMinutes: 130,
+    status: 'available',
+    learningObjectives: [
+      'Locate equilibria via nullclines and classify fixed points using Jacobian trace-determinant invariants.',
+      'Analyze saddle-node, pitchfork, and Hopf bifurcations as control parameters cross stability thresholds.',
+      'Quantify deterministic chaos on Lorenz attractors and logistic maps using Lyapunov exponents and Feigenbaum cascades.',
+      'Contrast dissipative chaotic attractors with area-preserving Hamiltonian chaos and surviving KAM tori.',
+    ],
+    keyEquations: [
+      {
+        label: 'Jacobian Linearization & Divergence',
+        latex: '\\dot{\\boldsymbol{\\eta}} = J(\\mathbf{x}^*)\\boldsymbol{\\eta}, \\qquad \\lambda_{\\pm} = \\frac{\\tau \\pm \\sqrt{\\tau^2 - 4\\Delta}}{2}',
+        meaning: 'Trace τ = tr(J) and determinant Δ = det(J) classify every non-degenerate 2D equilibrium.',
+      },
+      {
+        label: 'Lyapunov Divergence & Predictability Horizon',
+        latex: '\\|\\delta(t)\\| \\approx \\delta_0 e^{\\lambda_1 t}, \\qquad t_p = \\frac{1}{\\lambda_1}\\ln\\!\\left(\\frac{\\delta_{\\text{tol}}}{\\delta_0}\\right)',
+        meaning: 'Positive maximal Lyapunov exponent λ₁ > 0 bounds reliable forecasting logarithmically in precision.',
+      },
+      {
+        label: 'Chirikov Standard Map (KAM Torus)',
+        latex: 'p_{n+1} = p_n + K\\sin\\theta_n, \\qquad \\theta_{n+1} = \\theta_n + p_{n+1} \\pmod{2\\pi}',
+        meaning: 'Area-preserving det(J)=1 map exhibiting invariant KAM curves below Greene’s threshold Kc ≈ 0.9716.',
+      },
+    ],
+    topicIds: NONLINEAR_DYNAMICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'nd-phase-stability',
+      'nd-bifurcations',
+      'nd-maps-chaos-lorenz',
+      'nd-pendulum-kam',
+    ],
+    modules: [
+      ...NONLINEAR_DYNAMICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-nd-lab',
+        kind: 'simulation',
+        title: 'Interactive Nonlinear Dynamics & Chaos Lab',
+        refId: 'nd-phase-stability',
+      },
+      {
+        id: 'mod-nd-practice',
+        kind: 'exercise-set',
+        title: 'Nonlinear Dynamics & Chaos Practice Set',
+        refId: 'nonlinear-dynamics-chaos',
       },
     ],
   },
@@ -5330,6 +5482,250 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'From {Lz, H} = (kx − ky)xy, rotational symmetry requires kx = ky so H depends only on x² + y² and {Lz, H} vanishes everywhere.',
     },
   },
+  {
+    id: 'pt-regular-secular',
+    chapterId: 'perturbation-theory',
+    title: 'Regular Perturbation & Secular Drift',
+    shortTitle: 'Regular & Secular',
+    summary:
+      'Compare exact Duffing numerical dynamics against 0th-order x₀ and naive 1st-order x₀ + εx₁ series to watch secular t sin(ω₀t) terms grow past breakdown time t_break.',
+    dimension: '1D',
+    learningObjectives: [
+      'Observe how a bounded conservative anharmonic orbit triggers unbounded secular growth in fixed-frequency Taylor series.',
+      'Estimate breakdown time t_break = 8ω₀/(3|ε|A²) cleanly from the secular coefficient.',
+    ],
+    relatedTopics: [
+      'Introduction to perturbation methods',
+      'Small parameters',
+      'Regular perturbation theory',
+      'First-order perturbation',
+      'Higher-order perturbation',
+      'Secular terms',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} x_1(t) &= -\\frac{3A^3}{8\\omega_0} t\\sin(\\omega_0 t) \\\\ &\\quad + \\frac{A^3}{32\\omega_0^2}\\big(\\cos 3\\omega_0 t \\\\ &\\qquad\\qquad - \\cos\\omega_0 t\\big) \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does x_reg(t) = x₀ + εx₁ blow up linearly even though exact Duffing motion stays strictly bounded?',
+      options: [
+        'Resonant cos(ω₀t) forcing inside −x₀³ drives secular amplitude growth ∝ ε t sin(ω₀t)',
+        'Because RK4 adds artificial energy every cycle',
+        'Because ω₀ vanishes at t_break',
+        'Because A cannot exceed 1 m',
+      ],
+      correctIndex: 0,
+      explanation: 'Expanding a frequency-shifted cosine in fixed ω₀ creates a spurious linear-in-t term that grows without bound.',
+    },
+  },
+  {
+    id: 'pt-lindstedt-multiscale',
+    chapterId: 'perturbation-theory',
+    title: 'Lindstedt–Poincaré & Multiple Scales',
+    shortTitle: 'Lindstedt & Scales',
+    summary:
+      'Eliminate secular drift on conservative Duffing orbits via strained time τ = ω(ε)t, or track transient self-excited Van der Pol trajectories inside two-timing slow envelopes.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that Lindstedt strained frequency ω = ω₀ + εω₁ + ε²ω₂ removes phase drift across many cycles.',
+      'Explore slow envelope relaxation dA/dT₁ = ½A(1 − A²/4) onto the r = 2 Van der Pol limit cycle.',
+    ],
+    relatedTopics: [
+      'Lindstedt-Poincaré method',
+      'Multiple-scale analysis',
+      'Averaging methods',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\omega &= \\omega_0 + \\tfrac{3\\varepsilon A^2}{8\\omega_0} - \\tfrac{21\\varepsilon^2 A^4}{256\\omega_0^3} \\\\ A(t) &= \\frac{2}{\\sqrt{1 + (4/A_0^2 - 1)e^{-\\varepsilon t}}} \\end{aligned}',
+    quickCheck: {
+      prompt: 'What universal limit-cycle radius does the Van der Pol amplitude A(εt) approach regardless of initial A₀ > 0?',
+      options: ['A* = 2', 'A* = 1', 'A* = 4', 'A* = 0'],
+      correctIndex: 0,
+      explanation: 'At A* = 2 the linear anti-damping gain matches cubic saturation per cycle, giving dA/dT₁ = 0.',
+    },
+  },
+  {
+    id: 'pt-canonical-adiabatic',
+    chapterId: 'perturbation-theory',
+    title: 'Canonical PT & Adiabatic Invariants',
+    shortTitle: 'Canonical & Adiabatic',
+    summary:
+      'Measure adiabatic invariance I = E/ω across slow vs. abrupt frequency ramps, or verify how a canonical generating function S₁ flattens bare action ripples.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast slow adiabatic ramps (ε_ad ≪ 1, constant I) with sudden jumps where I changes.',
+      'See how J′ = J − ε ∂S₁/∂θ removes θ-dependent oscillations from the bare harmonic action.',
+    ],
+    relatedTopics: [
+      'Canonical perturbation theory',
+      'Adiabatic invariants',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I(t) &= \\frac{E(t)}{\\omega(t)} \\approx \\text{const} \\\\ J\' &= J - \\varepsilon\\frac{\\partial S_1}{\\partial \\theta} \\\\ K_1(J\') &= \\langle H_1 \\rangle_\\theta \\end{aligned}',
+    quickCheck: {
+      prompt: 'When an oscillator frequency is slowly doubled (ω₂ = 2ω₁), how does its energy E₂ compare to E₁?',
+      options: ['E₂ = 2 E₁ (action I = E/ω stays fixed)', 'E₂ = E₁', 'E₂ = ½ E₁', 'E₂ = 4 E₁'],
+      correctIndex: 0,
+      explanation: 'Slow ramps preserve I = E/ω, forcing E to scale directly in proportion to ω.',
+    },
+  },
+  {
+    id: 'pt-nonlinear-resonance',
+    chapterId: 'perturbation-theory',
+    title: 'Nonlinear Duffing Resonance & Hysteresis',
+    shortTitle: 'Nonlinear Resonance',
+    summary:
+      'Trace bent frequency-response curves A(Ω) with stable/unstable overhang branches, backbone tuning, and upward vs. downward jump hysteresis.',
+    dimension: '2D',
+    learningObjectives: [
+      'Visualize how cubic nonlinearity bends resonance along Ω_bb(A) = √(ω₀² + ¾εA²).',
+      'Test bistability by switching between upper and lower initial seed states inside the 3-root fold.',
+    ],
+    relatedTopics: [
+      'Resonance and nonlinear response',
+      'Secular terms',
+      'Multiple-scale analysis',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} &\\big[(\\omega_0^2 - \\Omega^2 + \\tfrac{3}{4}\\varepsilon A^2)^2 \\\\ &\\quad + (\\gamma\\Omega)^2\\big] A^2 = F_0^2 \\\\ &\\Omega_{\\text{bb}} = \\sqrt{\\omega_0^2 + \\tfrac{3}{4}\\varepsilon A^2} \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a hardening spring (ε > 0), which direction does the Duffing resonance peak bend?',
+      options: [
+        'Toward higher frequencies (Ω > ω₀)',
+        'Toward lower frequencies (Ω < ω₀)',
+        'Remains strictly vertical at Ω = ω₀',
+        'Splits symmetrically to both 0 and 2ω₀',
+      ],
+      correctIndex: 0,
+      explanation: 'A hardening spring stiffens at large amplitude, raising its effective resonant frequency along Ω_bb > ω₀.',
+    },
+  },
+  {
+    id: 'nd-phase-stability',
+    chapterId: 'nonlinear-dynamics-chaos',
+    title: 'Phase Portraits, Jacobians & Limit Cycles',
+    shortTitle: 'Phase & Limit Cycles',
+    summary:
+      'Explore 2D nonlinear phase portraits, nullcline intersections, trace-determinant Jacobian classification, double-well separatrices, and Van der Pol limit cycles.',
+    dimension: '2D',
+    learningObjectives: [
+      'Inspect how vector fields and nullclines organize global phase trajectories.',
+      'Observe how negative vs. positive nonlinearity μ turns the origin into a spiral source feeding a robust limit cycle.',
+    ],
+    relatedTopics: [
+      'Linearization and Jacobian matrix',
+      'Phase portraits',
+      'Limit cycles',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\dot{x} &= v \\\\ \\dot{v} &= \\mu(1 - x^2)v - x \\\\ \\lambda &= \\tfrac{1}{2}(\\tau \\pm \\sqrt{\\tau^2 - 4\\Delta}) \\end{aligned}',
+    quickCheck: {
+      prompt: 'In the Van der Pol oscillator with μ > 0, what happens to trajectories started very close to the origin (0, 0)?',
+      options: [
+        'They spiral outward onto the attracting limit cycle of amplitude ~2',
+        'They collapse directly into (0, 0)',
+        'They escape monotonically to infinity',
+        'They oscillate with fixed small initial radius forever',
+      ],
+      correctIndex: 0,
+      explanation: 'At μ > 0, tr(J) = μ > 0 makes the origin an unstable spiral, pumping amplitude up until cubic damping saturates at the limit cycle.',
+    },
+  },
+  {
+    id: 'nd-bifurcations',
+    chapterId: 'nonlinear-dynamics-chaos',
+    title: 'Saddle-Node, Pitchfork & Hopf Bifurcations',
+    shortTitle: 'Bifurcation Trees',
+    summary:
+      'Sweep the control parameter r across critical thresholds to trigger equilibrium annihilation, pitchfork symmetry breaking, and Hopf limit-cycle birth.',
+    dimension: '2D',
+    learningObjectives: [
+      'Distinguish fold creation/annihilation (saddle-node) from mirror symmetry breaking (pitchfork).',
+      'Observe continuous amplitude growth ρ* = √r following a supercritical Hopf transition.',
+    ],
+    relatedTopics: [
+      'Bifurcations',
+      'Saddle-node bifurcation',
+      'Pitchfork bifurcation',
+      'Hopf bifurcation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\dot{x} &= r - x^2 \\quad (\\text{Saddle}) \\\\ \\dot{x} &= rx - x^3 \\quad (\\text{Pitchfork}) \\\\ \\dot{\\rho} &= r\\rho - \\rho^3 \\quad (\\text{Hopf}) \\end{aligned}',
+    quickCheck: {
+      prompt: 'For the supercritical pitchfork dx/dt = rx - x³ at r > 0, what are the stable equilibrium points?',
+      options: [
+        'Two symmetric branches x* = ±√r',
+        'Only the origin x* = 0',
+        'No real equilibrium points exist',
+        'A periodic orbit of radius r',
+      ],
+      correctIndex: 0,
+      explanation: 'At r > 0, x*=0 turns unstable (λ = r > 0) while the twin branches x* = ±√r satisfy λ = -2r < 0.',
+    },
+  },
+  {
+    id: 'nd-maps-chaos-lorenz',
+    chapterId: 'nonlinear-dynamics-chaos',
+    title: 'Lorenz Chaos, Logistic Map & Lyapunov Growth',
+    shortTitle: 'Lorenz & Logistic Map',
+    summary:
+      'Measure sensitive dependence and finite-time Lyapunov exponents on the Lorenz strange attractor, or trace Feigenbaum period doubling in the logistic cobweb map.',
+    dimension: '2D/3D',
+    learningObjectives: [
+      'Visualize twin Lorenz trajectories diverging exponentially across butterfly lobes above ρ > 24.74.',
+      'Connect Feigenbaum period doublings in the logistic map to sign flips of the 1D Lyapunov exponent λ(r).',
+    ],
+    relatedTopics: [
+      'Strange attractors',
+      'Sensitive dependence on initial conditions',
+      'Lyapunov exponents',
+      'Logistic map',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} x_{n+1} &= r x_n (1 - x_n) \\\\ \\lambda_1 &= \\lim_{t\\to\\infty}\\frac{1}{t}\\ln\\frac{\\|\\delta(t)\\|}{\\delta_0} \\\\ \\delta_{\\text{F}} &\\approx 4.6692 \\end{aligned}',
+    quickCheck: {
+      prompt: 'What does a positive Lyapunov exponent λ₁ > 0 signify for nearby trajectories on a bounded attractor?',
+      options: [
+        'Exponential divergence of nearby orbits (deterministic chaos)',
+        'Exponential convergence onto a periodic orbit',
+        'Strict phase-space volume expansion to infinity',
+        'Exact time-periodicity',
+      ],
+      correctIndex: 0,
+      explanation: 'Positive λ₁ means initial separation δ₀ multiplies as δ₀ exp(λ₁t), erasing predictability beyond horizon t_p.',
+    },
+  },
+  {
+    id: 'nd-pendulum-kam',
+    chapterId: 'nonlinear-dynamics-chaos',
+    title: 'Driven Pendulum, Double Pendulum & KAM Tori',
+    shortTitle: 'Pendulums & KAM Chaos',
+    summary:
+      'Compare dissipative stroboscopic Poincaré chaos in the driven pendulum, energy-conserving twin double-pendulum divergence, and Chirikov standard-map KAM breakup.',
+    dimension: '2D/3D',
+    learningObjectives: [
+      'Identify periodic vs. chaotic transitions on stroboscopic Poincaré maps.',
+      'Observe how surviving golden KAM curves block global momentum diffusion until K crosses Kc ≈ 0.9716.',
+    ],
+    relatedTopics: [
+      'Poincaré maps',
+      'Driven damped pendulum',
+      'Double pendulum',
+      'Hamiltonian chaos',
+      'KAM theory',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\ddot{\\theta} &+ \\gamma\\dot{\\theta} + \\sin\\theta = F\\cos(\\Omega t) \\\\ p_{n+1} &= p_n + K\\sin\\theta_n \\\\ \\theta_{n+1} &= \\theta_n + p_{n+1} \\pmod{2\\pi} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does the Chirikov standard map exhibit mixed regular curves and chaotic seas instead of collapsing onto a point attractor?',
+      options: [
+        'Its Jacobian determinant is 1 everywhere, preserving phase-space area (Liouville’s theorem)',
+        'Its forcing amplitude F is always zero',
+        'It has negative trace everywhere',
+        'It violates uniqueness of trajectories',
+      ],
+      correctIndex: 0,
+      explanation: 'Area preservation forbids attracting fixed points or strange attractors, leaving invariant KAM curves beside chaotic webs.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -5359,6 +5755,8 @@ export const TOPICS: TopicItem[] = [
   ...LAGRANGIAN_MECHANICS_TOPICS,
   ...SYMMETRY_CONSERVATION_TOPICS,
   ...HAMILTONIAN_MECHANICS_TOPICS,
+  ...PERTURBATION_THEORY_TOPICS,
+  ...NONLINEAR_DYNAMICS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -5387,6 +5785,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...LAGRANGIAN_MECHANICS_EXERCISES,
   ...SYMMETRY_CONSERVATION_EXERCISES,
   ...HAMILTONIAN_MECHANICS_EXERCISES,
+  ...PERTURBATION_THEORY_EXERCISES,
+  ...NONLINEAR_DYNAMICS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

@@ -41689,6 +41689,2307 @@ var HAMILTONIAN_MECHANICS_EXERCISES = [
 		explanation: "Since $\\det J = +1 \\neq 0$, $\\det(M^T J M) = (\\det M)^2 = 1$, and connectedness to the identity ensures $\\det M = +1$ (Pfaffian invariance)."
 	}
 ];
+// src/content/subjects/classicalMechanics/perturbationTheory/topics.ts
+var PERTURBATION_THEORY_TOPICS = [
+	{
+		id: "pt-intro-methods",
+		chapterId: "perturbation-theory",
+		order: 1,
+		sectionNumber: "27.1",
+		title: "Introduction to perturbation methods",
+		shortDescription: "Constructing systematic approximate solutions to nonlinear or unsolvable mechanical problems as power series around an exactly solvable base system.",
+		conceptIntro: "Outside a handful of textbook potentials—the harmonic oscillator, Kepler problem, and free rigid rotor—nearly every equation of motion in physics defies closed-form analytical solution. Perturbation theory bridges this gap by splitting a difficult system $H = H_0 + \\varepsilon H_1$ into an exactly solvable unperturbed problem $H_0$ and a small disturbance $\\varepsilon H_1$, expanding observables in powers of $\\varepsilon$.",
+		physicalInterpretation: "Planetary orbits in the solar system are almost pure Kepler ellipses ($H_0$) gently tugged by Jupiter’s gravity ($\\varepsilon H_1$), and slightly anharmonic crystals behave almost like harmonic springs. Perturbation theory turns these small physical departures into quantitative orbital precessions, frequency shifts, and stability criteria.",
+		mathematicalFormulation: {
+			summary: "An exact problem $L_0(x) + \\varepsilon N(x) = 0$ is mapped into an ordered hierarchy of linear problems $L_0(x_n) = \\text{known}(x_0,\\dots,x_{n-1})$ by matching equal powers of $\\varepsilon$.",
+			equations: [{
+				label: "Perturbative Decomposition & Ansatz",
+				latex: "\\begin{aligned} H &= H_0 + \\varepsilon H_1 \\\\ x(t;\\varepsilon) &= x_0(t) + \\varepsilon x_1(t) + \\varepsilon^2 x_2(t) + \\dots \\end{aligned}",
+				context: "Each coefficient xₙ(t) solves a linear inhomogeneous problem forced only by lower orders."
+			}]
+		},
+		visualExplanation: {
+			description: "Starting from the unperturbed orbit $x_0(t)$ of $H_0$, successive corrections $\\varepsilon x_1 + \\varepsilon^2 x_2$ pull the curve toward the true nonlinear solution.",
+			diagram: {
+				kind: "pt-intro-methods",
+				caption: "Perturbation theory adds systematic linear corrections around an exactly solvable base solution."
+			}
+		},
+		workedExample: {
+			title: "Perturbative Splitting of a Slightly Relativistic Oscillator",
+			problem: "Write the Hamiltonian of a 1D harmonic oscillator with small quartic relativistic kinetic correction $T(p) \\approx \\frac{p^2}{2m} - \\frac{p^4}{8m^3 c^2}$ as $H_0 + \\varepsilon H_1$.",
+			given: ["H(q, p) = \\frac{p^2}{2m} + \\frac{1}{2}m\\omega_0^2 q^2 - \\frac{p^4}{8m^3 c^2}"],
+			steps: [{
+				explanation: "Identify the exactly solvable simple harmonic oscillator part as $H_0$.",
+				math: "H_0(q, p) = \\frac{p^2}{2m} + \\frac{1}{2}m\\omega_0^2 q^2"
+			}, {
+				explanation: "Factor out the small dimensionless ratio $\\varepsilon \\sim \\frac{E_0}{m c^2}$ into $\\varepsilon H_1$.",
+				math: "\\varepsilon H_1(p) = -\\frac{p^4}{8m^3 c^2}"
+			}],
+			answer: "H = (p²/2m + ½mω₀²q²) − p⁴/(8m³c²) splits cleanly into harmonic H₀ plus weak quartic momentum perturbation εH₁."
+		},
+		simulationId: "pt-regular-secular",
+		checkYourUnderstanding: {
+			prompt: "What makes a perturbation hierarchy computationally tractable compared with the original nonlinear ODE?",
+			options: [
+				"Each order solves a linear equation forced only by already-known lower-order solutions",
+				"Every nonlinear term disappears completely from all orders",
+				"Higher orders require no initial or boundary conditions",
+				"The small parameter ε must always exceed unity"
+			],
+			correctIndex: 0,
+			explanation: "Matching powers of ε decouples nonlinear products into linear inhomogeneous ODEs driven solely by lower-order solutions."
+		},
+		keywords: [
+			"perturbation methods",
+			"solvable base",
+			"hamiltonian splitting",
+			"27.1"
+		]
+	},
+	{
+		id: "pt-small-parameters",
+		chapterId: "perturbation-theory",
+		order: 2,
+		sectionNumber: "27.2",
+		title: "Small parameters",
+		shortDescription: "Nondimensionalizing equations of motion to uncover the true dimensionless expansion parameter ε ≪ 1.",
+		conceptIntro: "Whether a force or term is “small” cannot be judged from dimensional coefficients alone: a spring constant $\\beta = 0.01\\text{ N/m}^3$ can dominate at large displacements or vanish at microscopic ones. Before expanding, you must rescale coordinates and time by natural problem scales ($x = A\\tilde{x}$, $t = \\omega_0^{-1}\\tilde{t}$) so every remaining parameter is dimensionless.",
+		physicalInterpretation: "For the Duffing oscillator $\\ddot{x} + \\omega_0^2 x + \\beta x^3 = 0$ with initial amplitude $A$, the true small parameter is $\\varepsilon = \\frac{\\beta A^2}{\\omega_0^2}$, the ratio of maximum cubic restoring force to maximum linear restoring force. Doubling the amplitude quadruples the effective nonlinearity.",
+		mathematicalFormulation: {
+			summary: "Rescaling dependent and independent variables strips units away and identifies $\\varepsilon$ as a ratio of competing energies, timescales, or forces.",
+			equations: [{
+				label: "Duffing Dimensionless Reduction",
+				latex: "\\begin{aligned} x &= A\\tilde{x}, \\quad \\tilde{t} = \\omega_0 t, \\quad \\varepsilon = \\frac{\\beta A^2}{\\omega_0^2} \\\\ &\\implies \\frac{d^2\\tilde{x}}{d\\tilde{t}^2} + \\tilde{x} + \\varepsilon \\tilde{x}^3 = 0 \\end{aligned}",
+				context: "Valid whenever nonlinear force |β A³| ≪ linear restoring force mω₀²A."
+			}, {
+				label: "Asymptotic Ordering Gauge",
+				latex: "f(\\varepsilon) = O(\\varepsilon^n) \\iff \\lim_{\\varepsilon\\to 0} \\left|\\frac{f(\\varepsilon)}{\\varepsilon^n}\\right| < \\infty",
+				context: "Landau big-O notation defines the asymptotic hierarchy as ε → 0."
+			}]
+		},
+		visualExplanation: {
+			description: "Only inside the dimensionless regime $\\varepsilon \\ll 1$ does a low-order truncation closely hug the exact response.",
+			diagram: {
+				kind: "pt-small-parameters",
+				caption: "Nondimensionalization isolates ε ≪ 1 as the ratio of competing physical scales."
+			}
+		},
+		workedExample: {
+			title: "Dimensionless Small Parameter for a Pendulum",
+			problem: "A simple pendulum satisfies $\\ddot{\\theta} + \\frac{g}{\\ell}\\sin\\theta = 0$ with amplitude $\\theta_0 \\ll 1$. Identify the dimensionless small parameter $\\varepsilon$ entering the cubic correction.",
+			given: ["\\theta = \\theta_0 \\tilde{\\theta}, \\quad \\sin\\theta \\approx \\theta - \\frac{1}{6}\\theta^3"],
+			steps: [{
+				explanation: "Set natural frequency $\\omega_0 = \\sqrt{g/\\ell}$ and dimensionless time $\\tilde{t} = \\omega_0 t$.",
+				math: "\\frac{d^2\\tilde{\\theta}}{d\\tilde{t}^2} + \\tilde{\\theta} - \\frac{\\theta_0^2}{6}\\tilde{\\theta}^3 = 0"
+			}, {
+				explanation: "Read off the dimensionless parameter measuring nonlinearity.",
+				math: "\\varepsilon = \\frac{\\theta_0^2}{6} \\quad (\\text{or } \\varepsilon = \\theta_0^2)"
+			}],
+			answer: "Rescaling by θ₀ yields dimensionless parameter ε = θ₀²/6, showing finite-amplitude effects scale quadratically with θ₀."
+		},
+		simulationId: "pt-regular-secular",
+		checkYourUnderstanding: {
+			prompt: "For the oscillator ẍ + ω₀²x + βx³ = 0 started from rest at x(0) = A, what is the dimensionless small parameter controlling nonlinearity?",
+			options: [
+				"ε = β A² / ω₀²",
+				"ε = β alone",
+				"ε = ω₀ / A",
+				"ε = A / β"
+			],
+			correctIndex: 0,
+			explanation: "Comparing the cubic acceleration βA³ to the linear acceleration ω₀²A gives the dimensionless ratio ε = βA²/ω₀²."
+		},
+		keywords: [
+			"small parameter",
+			"nondimensionalization",
+			"scaling",
+			"27.2"
+		]
+	},
+	{
+		id: "pt-regular-perturbation",
+		chapterId: "perturbation-theory",
+		order: 3,
+		sectionNumber: "27.3",
+		title: "Regular perturbation theory",
+		shortDescription: "Power-series expansions that converge smoothly onto the unperturbed root or trajectory as ε → 0 without boundary layers.",
+		conceptIntro: "A perturbation problem is called regular when the $\\varepsilon = 0$ limit retains the full algebraic degree or differential order of the problem, so solutions deform smoothly with $\\varepsilon$. Substituting a straightforward Taylor ansatz $x(\\varepsilon) = x_0 + \\varepsilon x_1 + \\varepsilon^2 x_2 + \\dots$ and equating coefficients of $\\varepsilon^n$ directly yields each correction.",
+		physicalInterpretation: "Regular perturbations behave like nudging a marble resting at the bottom of a smooth bowl: a tiny sideways tilt shifts the equilibrium slightly without creating sudden jumps or missing solutions. Singular perturbations, by contrast, multiply the highest derivative or degree by $\\varepsilon$, destroying roots when $\\varepsilon \\to 0$.",
+		mathematicalFormulation: {
+			summary: "Expanding an algebraic root or finite-time ODE trajectory in powers of $\\varepsilon$ produces a sequence of solvable linear relations.",
+			equations: [{
+				label: "Regular Algebraic Root Expansion",
+				latex: "\\begin{aligned} F(x, \\varepsilon) &= 0, \\quad x = x_0 + \\varepsilon x_1 + \\dots \\\\ x_1 &= -\\frac{(\\partial F/\\partial \\varepsilon)_0}{(\\partial F/\\partial x)_0} \\end{aligned}",
+				context: "Valid whenever (∂F/∂x)₀ ≠ 0 at the unperturbed root x₀."
+			}]
+		},
+		visualExplanation: {
+			description: "Each added term in a regular series hugs the true curve $x(\\varepsilon)$ closer across the regular domain near $\\varepsilon = 0$.",
+			diagram: {
+				kind: "pt-regular-perturbation",
+				caption: "Regular perturbation series converge smoothly around ε = 0 when the highest order/degree does not vanish."
+			}
+		},
+		workedExample: {
+			title: "Regular Expansion of a Perturbed Polynomial Root",
+			problem: "Find the regular two-term expansion near $x_0 = 1$ for $x^2 + \\varepsilon x - 1 = 0$.",
+			given: ["x(\\varepsilon) = x_0 + \\varepsilon x_1 + O(\\varepsilon^2), \\quad x_0 = 1"],
+			steps: [{
+				explanation: "Substitute $x = 1 + \\varepsilon x_1$ and discard $O(\\varepsilon^2)$ terms.",
+				math: "(1 + 2\\varepsilon x_1) + \\varepsilon(1) - 1 + O(\\varepsilon^2) = 0"
+			}, {
+				explanation: "Equate the $O(\\varepsilon)$ coefficient to zero.",
+				math: "2x_1 + 1 = 0 \\implies x_1 = -\\frac{1}{2}"
+			}],
+			answer: "x(ε) = 1 − ½ε + O(ε²), matching the exact root ½(−ε + √(4 + ε²)) to first order."
+		},
+		simulationId: "pt-regular-secular",
+		checkYourUnderstanding: {
+			prompt: "Which equation is a SINGULAR rather than regular perturbation problem as ε → 0?",
+			options: [
+				"ε x² + x − 1 = 0",
+				"x² + ε x − 1 = 0",
+				"x² + x − 2 + ε = 0",
+				"ẍ + x + ε x³ = 0 on 0 ≤ t ≤ 1"
+			],
+			correctIndex: 0,
+			explanation: "In εx² + x − 1 = 0, setting ε = 0 drops the degree from 2 to 1, sending the second root off to −1/ε → −∞."
+		},
+		keywords: [
+			"regular perturbation",
+			"taylor expansion",
+			"implicit function",
+			"27.3"
+		]
+	},
+	{
+		id: "pt-first-order",
+		chapterId: "perturbation-theory",
+		order: 4,
+		sectionNumber: "27.4",
+		title: "First-order perturbation",
+		shortDescription: "Deriving the O(ε) trajectory, frequency, or energy shift by integrating the linear variational equation forced by x₀(t).",
+		conceptIntro: "At order $\\varepsilon^1$, the unknown correction $x_1(t)$ obeys the linearized unperturbed operator evaluated along $x_0(t)$ and driven by $-H_1$ or $-N(x_0)$. Initial conditions belong entirely to $x_0$ unless specified otherwise, leaving homogeneous initial conditions $x_1(0) = \\dot{x}_1(0) = 0$ (or matching adjusted boundary values).",
+		physicalInterpretation: "First-order perturbation acts like computing the response of a linear spring when pushed by a force whose profile is evaluated along the unperturbed oscillation $x_0(t)$. Over short intervals $t \\ll 1/\\varepsilon$, $x_0 + \\varepsilon x_1$ captures the dominant waveform distortion.",
+		mathematicalFormulation: {
+			summary: "For $\\ddot{x} + \\omega_0^2 x + \\varepsilon f(x, \\dot{x}) = 0$, the $O(\\varepsilon)$ ODE is a driven simple harmonic oscillator with $x_1(0) = \\dot{x}_1(0) = 0$.",
+			equations: [{
+				label: "First-Order Driven Equation",
+				latex: "\\begin{aligned} \\ddot{x}_0 + \\omega_0^2 x_0 &= 0 \\\\ \\ddot{x}_1 + \\omega_0^2 x_1 &= -f(x_0, \\dot{x}_0) \\end{aligned}",
+				context: "Initial conditions: x₀(0) = x(0), ẋ₀(0) = ẋ(0), and x₁(0) = ẋ₁(0) = 0."
+			}, {
+				label: "Harmonic First-Order Energy Shift",
+				latex: "\\begin{aligned} \\Delta E_1 &= \\langle \\varepsilon H_1 \\rangle_{x_0} \\\\ &= \\frac{1}{T_0}\\int_0^{T_0} \\varepsilon H_1(q_0, p_0)\\,dt \\end{aligned}",
+				context: "Time-averaging the perturbing Hamiltonian over the unperturbed cycle yields the O(ε) energy shift."
+			}]
+		},
+		visualExplanation: {
+			description: "At early times, adding $\\varepsilon x_1(t)$ tilts the amplitude and introduces harmonic overtones toward the exact nonlinear curve.",
+			diagram: {
+				kind: "pt-first-order",
+				caption: "First-order perturbation solves a linear harmonic oscillator driven by the zeroth-order trajectory."
+			}
+		},
+		workedExample: {
+			title: "First-Order Energy Shift of a Soft Quartic Perturbation",
+			problem: "A harmonic oscillator $H_0 = \\frac{p^2}{2m} + \\frac{1}{2}m\\omega_0^2 q^2$ with energy $E_0 = \\frac{1}{2}m\\omega_0^2 A^2$ experiences $\\varepsilon H_1 = \\frac{1}{4}\\varepsilon q^4$. Compute its first-order average perturbation energy $\\langle \\varepsilon H_1 \\rangle$.",
+			given: ["q_0(t) = A\\cos(\\omega_0 t), \\quad \\langle \\cos^4(\\omega_0 t) \\rangle = \\frac{3}{8}"],
+			steps: [{
+				explanation: "Evaluate $\\varepsilon H_1$ along the unperturbed trajectory $q_0(t) = A\\cos(\\omega_0 t)$.",
+				math: "\\varepsilon H_1(q_0(t)) = \\frac{1}{4}\\varepsilon A^4 \\cos^4(\\omega_0 t)"
+			}, {
+				explanation: "Average over one unperturbed period using $\\langle \\cos^4 \\theta \\rangle = 3/8$.",
+				math: "\\Delta E_1 = \\frac{1}{4}\\varepsilon A^4 \\cdot \\frac{3}{8} = \\frac{3}{32}\\varepsilon A^4"
+			}],
+			answer: "The first-order energy shift is ΔE₁ = (3/32) ε A⁴."
+		},
+		simulationId: "pt-regular-secular",
+		checkYourUnderstanding: {
+			prompt: "When applying regular perturbation x = x₀ + εx₁ with exact initial position x(0) = A, what initial condition does x₁(0) satisfy?",
+			options: [
+				"x₁(0) = 0",
+				"x₁(0) = A",
+				"x₁(0) = ε A",
+				"x₁(0) = −A"
+			],
+			correctIndex: 0,
+			explanation: "Because x₀(0) = A already matches the full initial condition independent of ε, every higher term satisfies xₙ(0) = 0 for n ≥ 1."
+		},
+		keywords: [
+			"first-order perturbation",
+			"linearized equation",
+			"energy shift",
+			"27.4"
+		]
+	},
+	{
+		id: "pt-higher-order",
+		chapterId: "perturbation-theory",
+		order: 5,
+		sectionNumber: "27.5",
+		title: "Higher-order perturbation",
+		shortDescription: "Iterating to O(ε²) and beyond, and why physical perturbation expansions are typically asymptotic rather than convergent.",
+		conceptIntro: "Carrying an expansion to second or third order refines frequency shifts, nonlinear overtones, and level curves. Crucially, however, most perturbation series in mechanics and quantum field theory have zero radius of convergence: terms initially shrink like $\\varepsilon^n$, hit a minimum near $N^* \\sim 1/\\varepsilon$, and then grow factorially ($n!\\,\\varepsilon^n$).",
+		physicalInterpretation: "An asymptotic series resembles approaching a horizon carefully: the first few steps bring you extraordinarily close to the exact answer, whereas adding infinitely many terms eventually overshoots because a negative $\\varepsilon$ changes stability (such as turning a stable $x^4$ well upside down into an unstable $-\varepsilon x^4$ hill).",
+		mathematicalFormulation: {
+			summary: "A Poincaré asymptotic expansion satisfies $|x(\\varepsilon) - \\sum_{n=0}^N \\varepsilon^n x_n| = O(\\varepsilon^{N+1})$ for fixed $N$ as $\\varepsilon \\to 0$, even when the $N \\to \\infty$ sum diverges.",
+			equations: [{
+				label: "Second-Order Recursive Equation",
+				latex: "\\begin{aligned} \\ddot{x}_2 + \\omega_0^2 x_2 &= -3 x_0^2 x_1 \\\\ &\\quad\\text{(for Duffing }+\\varepsilon x^3\\text{)} \\end{aligned}",
+				context: "At O(ε²), x₁ feeds nonlinearly with x₀ to generate 5ω harmonics and frequency curvature ω₂."
+			}, {
+				label: "Asymptotic Truncation Condition",
+				latex: "\\begin{aligned} \\left| f(\\varepsilon) - \\sum_{n=0}^{N} a_n \\varepsilon^n \\right| &\\ll |a_N \\varepsilon^N| \\\\ N_{\\text{opt}} &\\approx \\frac{c}{\\varepsilon} \\end{aligned}",
+				context: "Optimal accuracy is achieved by truncating right before terms start growing."
+			}]
+		},
+		visualExplanation: {
+			description: "The error of an asymptotic perturbation series decreases steeply up to an optimal order $N^* \\sim 1/\\varepsilon$ before turning upward.",
+			diagram: {
+				kind: "pt-higher-order",
+				caption: "Asymptotic series reach peak accuracy at optimal truncation N* ~ 1/ε rather than N → ∞."
+			}
+		},
+		workedExample: {
+			title: "Dyson-Argument Optimal Truncation Order",
+			problem: "A perturbation series has term magnitudes $|a_n \\varepsilon^n| \\approx n!\\,(0.05)^n$. Estimate the optimal truncation order $N^*$ that minimizes the remainder.",
+			given: ["|t_n| = n!\\,(0.05)^n"],
+			steps: [{
+				explanation: "Successive terms shrink while the ratio $|t_{n+1}/t_n| < 1$ and grow once $|t_{n+1}/t_n| > 1$.",
+				math: "\\frac{|t_{n+1}|}{|t_n|} = (n + 1)\\varepsilon = 0.05(n+1) \\approx 1"
+			}, {
+				explanation: "Solve for the crossover index $N^*$.",
+				math: "N^* \\approx \\frac{1}{0.05} = 20"
+			}],
+			answer: "Truncating near N* ≈ 20 terms gives minimum error (~ e⁻²⁰ ≈ 2×10⁻⁹); adding further terms degrades accuracy."
+		},
+		simulationId: "pt-regular-secular",
+		checkYourUnderstanding: {
+			prompt: "Why do anharmonic oscillator series such as x₀ + εx₁ + ε²x₂ + … typically diverge as N → ∞ even though low-order truncations are highly accurate?",
+			options: [
+				"Changing the sign of ε flips a confining well into an unstable runaway potential, forcing the radius of convergence at ε = 0 to be zero",
+				"Because computers run out of floating-point precision after n = 2",
+				"Because Newton’s laws cease to apply at second order",
+				"Because ω₀ vanishes at O(ε²)"
+			],
+			correctIndex: 0,
+			explanation: "Dyson’s analyticity argument shows that any instability at negative ε precludes Taylor convergence in a disk around ε = 0, making the series asymptotic."
+		},
+		keywords: [
+			"higher-order perturbation",
+			"asymptotic series",
+			"optimal truncation",
+			"27.5"
+		]
+	},
+	{
+		id: "pt-secular-terms",
+		chapterId: "perturbation-theory",
+		order: 6,
+		sectionNumber: "27.6",
+		title: "Secular terms",
+		shortDescription: "Resonant forcing at ω₀ inside O(ε) equations produces spurious t sin(ω₀t) terms that destroy long-time regular approximations.",
+		conceptIntro: "When solving the Duffing oscillator $\\ddot{x} + \\omega_0^2 x + \\varepsilon x^3 = 0$ via naive regular perturbation, the cubic forcing $-x_0^3 = -A^3\\cos^3(\\omega_0 t)$ splits into $-\\frac{3}{4}A^3\\cos(\\omega_0 t) - \\frac{1}{4}A^3\\cos(3\\omega_0 t)$. Because $\\cos(\\omega_0 t)$ matches the natural frequency $\\omega_0$ of the left-hand side, its particular solution grows linearly with time: $x_1 \\propto t\\sin(\\omega_0 t)$.",
+		physicalInterpretation: "Physically, a conservative Duffing oscillator conserves energy $E = \\frac{1}{2}\\dot{x}^2 + \\frac{1}{2}\\omega_0^2 x^2 + \\frac{1}{4}\\varepsilon x^4$, so its true amplitude stays strictly bounded forever. The secular growth happens solely because the nonlinearity shifts the oscillation frequency from $\\omega_0$ to $\\omega(\\varepsilon)$, and a fixed-frequency cosine series tries to expand $\\cos(\\omega_0 t + \\varepsilon\\omega_1 t) \\approx \\cos(\\omega_0 t) - \\varepsilon \\omega_1 t \\sin(\\omega_0 t)$!",
+		mathematicalFormulation: {
+			summary: "Resonant driving on the homogeneous solution produces a secular term $\\varepsilon t \\sin(\\omega_0 t)$ that violates ordering once $\\varepsilon t \\sim O(1)$.",
+			equations: [{
+				label: "Duffing Regular First-Order Solution",
+				latex: "\\begin{aligned} x_{\\text{reg}}(t) &= A\\cos(\\omega_0 t) - \\frac{3\\varepsilon A^3}{8\\omega_0} t\\sin(\\omega_0 t) \\\\ &\\quad + \\frac{\\varepsilon A^3}{32\\omega_0^2}(\\cos 3\\omega_0 t - \\cos\\omega_0 t) \\end{aligned}",
+				context: "Breaks down completely at breakdown time t_break ~ 8ω₀ / (3 ε A²)."
+			}, {
+				label: "Origin via Phase Expansion",
+				latex: "\\begin{aligned} \\cos\\big((\\omega_0 + \\varepsilon\\omega_1)t\\big) &= \\cos(\\omega_0 t) \\\\ &\\quad - \\varepsilon\\omega_1 t\\sin(\\omega_0 t) + O(\\varepsilon^2 t^2) \\end{aligned}",
+				context: "A harmless frequency shift masquerades as unbounded amplitude growth when expanded in ε at fixed t."
+			}]
+		},
+		visualExplanation: {
+			description: "The red naive series grows linearly without bound along an expanding cone $\\propto \\varepsilon t$, diverging sharply from the bounded blue exact orbit.",
+			diagram: {
+				kind: "pt-secular-terms",
+				caption: "Secular terms grow linearly with time and ruin regular perturbation past t ~ 1/ε."
+			}
+		},
+		workedExample: {
+			title: "Computing the Breakdown Timescale of Naive Perturbation",
+			problem: "For $\\ddot{x} + 4x + 0.1 x^3 = 0$ with $x(0) = 1, \\dot{x}(0) = 0$, find the time $t_{\\text{break}}$ at which the secular correction $\\varepsilon |x_{1,\\text{sec}}|$ reaches the zeroth-order amplitude $A = 1$.",
+			given: ["\\omega_0 = 2.0\\text{ rad/s}, \\quad \\varepsilon = 0.1, \\quad A = 1.0"],
+			steps: [{
+				explanation: "Write the secular amplitude envelope from $x_{1,\\text{sec}}(t) = -\\frac{3A^3}{8\\omega_0} t \\sin(\\omega_0 t)$.",
+				math: "\\text{Envelope}(t) = \\varepsilon \\frac{3 A^3}{8\\omega_0} t"
+			}, {
+				explanation: "Set $\\text{Envelope}(t_{\\text{break}}) = A$ and solve for $t_{\\text{break}}$.",
+				math: "t_{\\text{break}} = \\frac{8\\omega_0}{3\\varepsilon A^2} = \\frac{8(2.0)}{3(0.1)(1)^2} \\approx 53.3\\text{ s}"
+			}],
+			answer: "The regular perturbation breaks down completely by t_break ≈ 53.3 s (and already loses phase accuracy well before then)."
+		},
+		simulationId: "pt-regular-secular",
+		checkYourUnderstanding: {
+			prompt: "Why does the secular term −(3εA³/8ω₀) t sin(ω₀t) appear in regular perturbation of the conservative Duffing oscillator?",
+			options: [
+				"Because expanding a shifted frequency cos((ω₀ + εω₁)t) at fixed ω₀ turns a bounded phase shift into unbounded t sin(ω₀t)",
+				"Because a quartic potential injects continuous energy into the oscillator",
+				"Because sin(ω₀t) is zero at t = 0",
+				"Because 3ω₀ is smaller than ω₀"
+			],
+			correctIndex: 0,
+			explanation: "A nonlinear spring shifts the period rather than pumping energy; forcing an unshifted ω₀ series produces spurious secular terms."
+		},
+		keywords: [
+			"secular terms",
+			"nonuniform validity",
+			"duffing breakdown",
+			"27.6"
+		]
+	},
+	{
+		id: "pt-lindstedt-poincare",
+		chapterId: "perturbation-theory",
+		order: 7,
+		sectionNumber: "27.7",
+		title: "Lindstedt-Poincaré method",
+		shortDescription: "Straining the time coordinate τ = ω(ε)t to eliminate secular terms order by order and obtain uniformly periodic orbits.",
+		conceptIntro: "To cure secular divergence on periodic conservative oscillators, Poincaré and Lindstedt allowed the oscillation frequency itself to vary with $\\varepsilon$: introduce a strained time variable $\\tau = \\omega t$ with $\\omega(\\varepsilon) = \\omega_0 + \\varepsilon\\omega_1 + \\varepsilon^2\\omega_2 + \\dots$. Demanding that every $x_n(\\tau)$ stay purely periodic in $\\tau$ fixes $\\omega_1, \\omega_2$ uniquely.",
+		physicalInterpretation: "A hardening cubic spring ($\\varepsilon > 0$) becomes stiffer at large amplitude, snapping the mass back faster and raising the oscillation frequency by $\\varepsilon\\omega_1 = \\frac{3\\varepsilon A^2}{8\\omega_0}$. Once the clock runs at this corrected frequency $\\omega(\\varepsilon)$, the expansion stays locked in phase for hundreds of cycles.",
+		mathematicalFormulation: {
+			summary: "Transforming $d^2/dt^2 \\to \\omega^2 d^2/d\\tau^2$ exposes free coefficients $\\omega_1, \\omega_2$ that cancel the resonant $\\cos\\tau$ source at each order.",
+			equations: [{
+				label: "Strained-Time Duffing Equation",
+				latex: "\\begin{aligned} \\omega^2 \\frac{d^2 x}{d\\tau^2} + \\omega_0^2 x + \\varepsilon x^3 &= 0 \\\\ \\omega &= \\omega_0 + \\varepsilon\\omega_1 + \\varepsilon^2\\omega_2 + \\dots \\end{aligned}",
+				context: "Requiring no τ sin τ secular term at O(ε) and O(ε²) determines ω₁ and ω₂."
+			}, {
+				label: "Lindstedt–Poincaré Frequency Shift",
+				latex: "\\omega(\\varepsilon) = \\omega_0 + \\frac{3\\varepsilon A^2}{8\\omega_0} - \\frac{21\\varepsilon^2 A^4}{256\\omega_0^3} + O(\\varepsilon^3)",
+				context: "Uniformly valid periodic solution: x(t) = A cos(ωt) + (εA³/32ω₀²)(cos 3ωt − cos ωt)."
+			}]
+		},
+		visualExplanation: {
+			description: "Running on strained time $\\tau = \\omega(\\varepsilon)t$ keeps the amplitude strictly bounded while accurately advancing the oscillation phase ahead of $\\omega_0 t$.",
+			diagram: {
+				kind: "pt-lindstedt-poincare",
+				caption: "Lindstedt–Poincaré removes secular growth by absorbing the nonlinear period shift into τ = ω(ε)t."
+			}
+		},
+		workedExample: {
+			title: "Frequency Shift of a Hardening Duffing Oscillator",
+			problem: "An oscillator satisfies $\\ddot{x} + 4x + 0.2 x^3 = 0$ with $x(0) = 1.5, \\dot{x}(0) = 0$. Compute the first-order Lindstedt frequency $\\omega_0 + \\varepsilon\\omega_1$.",
+			given: ["\\omega_0 = 2.0\\text{ rad/s}, \\quad \\varepsilon = 0.2, \\quad A = 1.5"],
+			steps: [{
+				explanation: "Apply the secular-cancellation formula $\\omega_1 = \\frac{3A^2}{8\\omega_0}$.",
+				math: "\\varepsilon\\omega_1 = \\frac{3(0.2)(1.5)^2}{8(2.0)} = \\frac{1.35}{16} \\approx 0.0844\\text{ rad/s}"
+			}, {
+				explanation: "Add to $\\omega_0$ to obtain the corrected frequency.",
+				math: "\\omega \\approx 2.0 + 0.0844 = 2.0844\\text{ rad/s}"
+			}],
+			answer: "The corrected nonlinear frequency is approximately 2.084 rad/s (with O(ε²) correction shifting it to 2.082 rad/s)."
+		},
+		simulationId: "pt-lindstedt-multiscale",
+		checkYourUnderstanding: {
+			prompt: "How does the Lindstedt–Poincaré method select the values of ω₁, ω₂, … in ω = ω₀ + εω₁ + ε²ω₂ + …?",
+			options: [
+				"By setting the coefficients of resonant cos τ and sin τ terms to zero at each order so secular terms never appear",
+				"By minimizing the kinetic energy at t = 0",
+				"By forcing x₁(t) to grow linearly with time",
+				"By setting ω₀ equal to zero"
+			],
+			correctIndex: 0,
+			explanation: "Zeroing the resonant driving harmonic at each perturbation order removes t sin τ / t cos τ blow-up and uniquely determines ωₙ."
+		},
+		keywords: [
+			"lindstedt-poincare",
+			"strained coordinate",
+			"frequency shift",
+			"27.7"
+		]
+	},
+	{
+		id: "pt-multiple-scale",
+		chapterId: "perturbation-theory",
+		order: 8,
+		sectionNumber: "27.8",
+		title: "Multiple-scale analysis",
+		shortDescription: "Separating fast oscillation time T₀ = t from slow modulation time T₁ = εt to capture transient damping, growth, and limit cycles.",
+		conceptIntro: "Lindstedt–Poincaré works only for purely periodic orbits whose amplitude never changes. Whenever an oscillator slowly damps out, grows toward a self-sustained limit cycle (such as the Van der Pol oscillator), or exchanges energy via slow beating, amplitude and phase evolve on a slow timescale $T_1 = \\varepsilon t$ alongside the fast carrier $T_0 = t$.",
+		physicalInterpretation: "Treating $T_0 = t$ and $T_1 = \\varepsilon t$ as independent variables splits derivatives via the chain rule $\\frac{d}{dt} = \\partial_{T_0} + \\varepsilon\\partial_{T_1}$. Eliminating secular growth in the fast variable $T_0$ yields an exact slow-flow differential equation governing the amplitude envelope $A(T_1)$ and phase $\\phi(T_1)$.",
+		mathematicalFormulation: {
+			summary: "Promoting $A$ and $\\phi$ to functions of slow time $T_1 = \\varepsilon t$ converts solvability (secularity) conditions into first-order slow evolution ODEs.",
+			equations: [{
+				label: "Two-Timing Derivative Expansion",
+				latex: "\\begin{aligned} \\frac{d}{dt} &= \\partial_{T_0} + \\varepsilon\\partial_{T_1} \\\\ \\frac{d^2}{dt^2} &= \\partial_{T_0}^2 + 2\\varepsilon\\partial_{T_0}\\partial_{T_1} + O(\\varepsilon^2) \\end{aligned}",
+				context: "Fast oscillations occur in T₀ = t while envelope evolution occurs in T₁ = εt."
+			}, {
+				label: "Van der Pol Slow Amplitude Flow",
+				latex: "\\begin{aligned} \\frac{dA}{dT_1} &= \\frac{1}{2}A\\left(1 - \\frac{A^2}{4}\\right) \\\\ A(t) &= \\frac{2}{\\sqrt{1 + (4/A_0^2 - 1)e^{-\\varepsilon t}}} \\end{aligned}",
+				context: "Predicts universal convergence from any A₀ > 0 onto the limit cycle A = 2."
+			}]
+		},
+		visualExplanation: {
+			description: "The dashed gold envelope $A(\\varepsilon t)$ varies smoothly over long timescales while bounding the rapid blue carrier oscillations on timescale $T_0 = t$.",
+			diagram: {
+				kind: "pt-multiple-scale",
+				caption: "Multiple-scale analysis separates fast oscillation T₀ = t from slow amplitude modulation T₁ = εt."
+			}
+		},
+		workedExample: {
+			title: "Two-Timing Solution of Weak Linear Damping",
+			problem: "Use multiple scales ($T_0 = t$, $T_1 = \\varepsilon t$) on $\\ddot{x} + 2\\varepsilon\\dot{x} + x = 0$ with $x(0) = A_0, \\dot{x}(0) = 0$ to derive the slow decay envelope.",
+			given: ["x_0(T_0, T_1) = A(T_1)\\cos(T_0 + \\phi(T_1))"],
+			steps: [{
+				explanation: "Write the $O(\\varepsilon)$ equation after applying $\\frac{d}{dt} = \\partial_{T_0} + \\varepsilon\\partial_{T_1}$.",
+				math: "\\partial_{T_0}^2 x_1 + x_1 = -2\\partial_{T_0}\\partial_{T_1} x_0 - 2\\partial_{T_0} x_0 = 2(A' + A)\\sin\\theta + 2A\\phi'\\cos\\theta"
+			}, {
+				explanation: "Set both resonant coefficients to zero to eliminate secular growth in $T_0$.",
+				math: "\\frac{dA}{dT_1} = -A, \\quad \\frac{d\\phi}{dT_1} = 0 \\implies A(t) = A_0 e^{-\\varepsilon t}"
+			}],
+			answer: "x(t) ≈ A₀ e^(−εt) cos(t), reproducing the exact exponential damping envelope cleanly."
+		},
+		simulationId: "pt-lindstedt-multiscale",
+		checkYourUnderstanding: {
+			prompt: "For the Van der Pol oscillator ẍ − ε(1 − x²)ẋ + x = 0, what limit-cycle amplitude A* satisfies dA/dT₁ = 0?",
+			options: [
+				"A* = 2",
+				"A* = 1",
+				"A* = 4",
+				"A* = √2"
+			],
+			correctIndex: 0,
+			explanation: "Setting ½A(1 − A²/4) = 0 for A > 0 gives A² = 4, so the stable self-sustained limit cycle has amplitude A* = 2."
+		},
+		keywords: [
+			"multiple-scale analysis",
+			"two-timing",
+			"van der pol",
+			"slow envelope",
+			"27.8"
+		]
+	},
+	{
+		id: "pt-averaging-methods",
+		chapterId: "perturbation-theory",
+		order: 9,
+		sectionNumber: "27.9",
+		title: "Averaging methods",
+		shortDescription: "Krylov–Bogoliubov averaging replaces rapidly oscillating forcing terms by their cycle-averaged drift over the fast phase φ.",
+		conceptIntro: "Instead of solving PDE-like derivative chains in multiple variables, Krylov–Bogoliubov averaging rewrites $\\ddot{x} + \\omega_0^2 x = \\varepsilon F(x, \\dot{x})$ in polar amplitude-phase coordinates $(a(t), \\psi(t))$ with $x = a\\cos(\\omega_0 t + \\psi)$ and $\\dot{x} = -a\\omega_0\\sin(\\omega_0 t + \\psi)$. Because $a$ and $\\psi$ vary slowly at rate $O(\\varepsilon)$, fast zero-mean oscillations cancel over one period $2\\pi$.",
+		physicalInterpretation: "If a small breeze pushes a heavy swing both slightly forward and slightly backward within each cycle, only the net cycle-averaged work and impulse accumulate over many periods. Averaging strips away the jittery micro-wobbles to expose the smooth secular drift.",
+		mathematicalFormulation: {
+			summary: "Averaging the slow variation equations over one fast phase cycle $\\theta = \\omega_0 t + \\psi \\in [0, 2\\pi)$ yields closed ODEs for the mean amplitude $\\bar{a}$ and phase $\\bar{\\psi}$.",
+			equations: [{
+				label: "Krylov–Bogoliubov Polar Equations",
+				latex: "\\begin{aligned} \\dot{a} &= -\\frac{\\varepsilon}{\\omega_0} F(a\\cos\\theta, -a\\omega_0\\sin\\theta)\\sin\\theta \\\\ \\dot{\\psi} &= -\\frac{\\varepsilon}{a\\omega_0} F(a\\cos\\theta, -a\\omega_0\\sin\\theta)\\cos\\theta \\end{aligned}",
+				context: "Exact Lagrange variation-of-parameters form prior to averaging over θ."
+			}, {
+				label: "Cycle-Averaged Drift Approximation",
+				latex: "\\dot{\\bar{a}} = -\\frac{\\varepsilon}{2\\pi\\omega_0}\\int_0^{2\\pi} F(\\bar{a}\\cos\\theta, -\\bar{a}\\omega_0\\sin\\theta)\\sin\\theta\\,d\\theta",
+				context: "Tracks the exact trajectory within O(ε) over long intervals t ~ O(1/ε)."
+			}]
+		},
+		visualExplanation: {
+			description: "The smooth green averaged amplitude $\\bar{a}(t)$ passes right down the centerline of the fast oscillating blue trajectory $a(t)$.",
+			diagram: {
+				kind: "pt-averaging-methods",
+				caption: "Krylov–Bogoliubov averaging smooths out high-frequency O(ε) ripples to reveal secular amplitude and phase drift."
+			}
+		},
+		workedExample: {
+			title: "Averaged Frequency Drift of Duffing via Krylov–Bogoliubov",
+			problem: "Apply the averaged phase formula to $F(x, \\dot{x}) = -x^3$ with $\\omega_0 = 1$ to recover the frequency shift $\\dot{\\bar{\\psi}}$.",
+			given: ["F = -\\bar{a}^3 \\cos^3\\theta, \\quad \\frac{1}{2\\pi}\\int_0^{2\\pi} \\cos^4\\theta\\,d\\theta = \\frac{3}{8}"],
+			steps: [{
+				explanation: "Insert $F = -\\bar{a}^3\\cos^3\\theta$ into the averaged $\\dot{\\bar{\\psi}}$ equation with $\\omega_0 = 1$.",
+				math: "\\dot{\\bar{\\psi}} = -\\frac{\\varepsilon}{2\\pi \\bar{a}}\\int_0^{2\\pi} (-\\bar{a}^3\\cos^3\\theta)\\cos\\theta\\,d\\theta"
+			}, {
+				explanation: "Evaluate the cycle average of $\\cos^4\\theta$.",
+				math: "\\dot{\\bar{\\psi}} = \\varepsilon \\bar{a}^2 \\left(\\frac{3}{8}\\right) = \\frac{3}{8}\\varepsilon \\bar{a}^2"
+			}],
+			answer: "The effective oscillation frequency is ω_eff = 1 + ψ̇ = 1 + (3/8) ε ā², matching Lindstedt–Poincaré identically."
+		},
+		simulationId: "pt-lindstedt-multiscale",
+		checkYourUnderstanding: {
+			prompt: "For a conservative restoring perturbation F(x) = −f(x) that depends only on position x = a cos θ, what does the averaged amplitude drift ā̇ equal?",
+			options: [
+				"Zero, because f(a cos θ) sin θ is an odd periodic integrand whose cycle average vanishes",
+				"A constant proportional to a²",
+				"Always positive so amplitude grows indefinitely",
+				"Equal to ω₀"
+			],
+			correctIndex: 0,
+			explanation: "Conservative forces f(a cos θ) are even in θ while sin θ is odd, so ∫₀^{2π} f(a cos θ) sin θ dθ = 0—amplitude never drifts on average."
+		},
+		keywords: [
+			"averaging methods",
+			"krylov-bogoliubov",
+			"secular drift",
+			"27.9"
+		]
+	},
+	{
+		id: "pt-canonical-perturbation",
+		chapterId: "perturbation-theory",
+		order: 10,
+		sectionNumber: "27.10",
+		title: "Canonical perturbation theory",
+		shortDescription: "Using near-identity canonical generating functions S(J′, θ) = J′θ + ε S₁(J′, θ) to eliminate angle dependence from H₀ + εH₁.",
+		conceptIntro: "Rather than solving perturbed trajectories directly, canonical perturbation theory transforms action-angle variables $(J, \\theta)$ into new coordinates $(J', \\theta')$ via a Type-2 generating function $S(J', \\theta) = J'\\theta + \\varepsilon S_1(J', \\theta) + \\dots$ tailored so that the new Hamiltonian $K(J')$ becomes cyclic in $\\theta'$ up to higher order.",
+		physicalInterpretation: "A weak anharmonicity $\\varepsilon H_1(J, \\theta)$ causes the unperturbed action $J(t)$ to ripple periodically during each cycle. Choosing $S_1$ cleanly subtracts out that reversible angle ripple, yielding a flatter perturbed invariant $J'$ and a Hamiltonian frequency $\\omega(J') = \\partial K/\\partial J'$ that automatically preserves symplectic structure.",
+		mathematicalFormulation: {
+			summary: "Matching powers in $K(J') = H_0\\big(J' + \\varepsilon \\partial_\\theta S_1\\big) + \\varepsilon H_1(J', \\theta)$ splits $H_1$ into its angle average $\\langle H_1 \\rangle_\\theta$ and a zero-mean oscillating part absorbed into $S_1$.",
+			equations: [{
+				label: "Homological Equation for Generating Function S₁",
+				latex: "\\begin{aligned} \\omega_0(J') \\frac{\\partial S_1}{\\partial \\theta} &= \\langle H_1 \\rangle_\\theta - H_1(J', \\theta) \\\\ K_1(J') &= \\langle H_1(J', \\theta) \\rangle_\\theta \\end{aligned}",
+				context: "Angle-averaging yields K₁(J′) directly without computing S₁, while solving for S₁ supplies the corrected action J′."
+			}, {
+				label: "Transformed Action & Perturbed Frequency",
+				latex: "\\begin{aligned} J &= J' + \\varepsilon\\frac{\\partial S_1}{\\partial \\theta} \\\\ \\omega(J') &= \\omega_0(J') + \\varepsilon\\frac{\\partial \\langle H_1 \\rangle}{\\partial J'} + O(\\varepsilon^2) \\end{aligned}",
+				context: "Preserves exact canonical Poisson brackets {θ′, J′} = 1."
+			}]
+		},
+		visualExplanation: {
+			description: "Removing the oscillating angle part of $\\varepsilon H_1$ cancels the red ripple in bare $J(t)$, revealing the nearly constant green invariant $J'$.",
+			diagram: {
+				kind: "pt-canonical-perturbation",
+				caption: "Near-identity canonical transformations flatten the fluctuating action J into the perturbed constant J′."
+			}
+		},
+		workedExample: {
+			title: "Action-Angle Frequency Shift of a Quartic Perturbation",
+			problem: "Given $H_0 = \\omega_0 J$ ($m = 1$) and $\\varepsilon H_1 = \\frac{\\varepsilon}{4}q^4$ with $q = \\sqrt{\\frac{2J}{\\omega_0}}\\sin\\theta$, find $K_1(J')$ and the first-order frequency $\\omega(J')$.",
+			given: ["\\langle \\sin^4\\theta \\rangle_\\theta = \\frac{3}{8}"],
+			steps: [{
+				explanation: "Express $H_1(J', \\theta)$ and average over $\\theta \\in [0, 2\\pi)$ to get $K_1(J')$.",
+				math: "K_1(J') = \\frac{1}{4}\\left(\\frac{2J'}{\\omega_0}\\right)^2 \\langle \\sin^4\\theta \\rangle = \\frac{(J')^2}{\\omega_0^2} \\cdot \\frac{3}{8} = \\frac{3(J')^2}{8\\omega_0^2}"
+			}, {
+				explanation: "Differentiate $K(J') = \\omega_0 J' + \\varepsilon K_1(J')$ with respect to $J'$.",
+				math: "\\omega(J') = \\omega_0 + \\frac{3\\varepsilon J'}{4\\omega_0^2}"
+			}],
+			answer: "K₁(J′) = 3(J′)²/(8ω₀²) and ω(J′) = ω₀ + 3εJ′/(4ω₀²), matching the Lindstedt frequency when J′ ≈ ½ω₀A²."
+		},
+		simulationId: "pt-canonical-adiabatic",
+		checkYourUnderstanding: {
+			prompt: "In first-order canonical perturbation theory, what determines the O(ε) term K₁(J′) of the new cyclic Hamiltonian K(J′)?",
+			options: [
+				"The cycle average ⟨H₁(J′, θ)⟩_θ of the perturbing Hamiltonian over the unperturbed angle θ",
+				"The instantaneous value of H₁ at θ = 0",
+				"Only the kinetic energy of H₀",
+				"The time derivative ∂H₀/∂t"
+			],
+			correctIndex: 0,
+			explanation: "Because ∂S₁/∂θ must be periodic with zero angle mean, averaging the homological equation forces K₁(J′) = ⟨H₁⟩_θ."
+		},
+		keywords: [
+			"canonical perturbation",
+			"generating function",
+			"homological equation",
+			"27.10"
+		]
+	},
+	{
+		id: "pt-adiabatic-invariants",
+		chapterId: "perturbation-theory",
+		order: 11,
+		sectionNumber: "27.11",
+		title: "Adiabatic invariants",
+		shortDescription: "Quantities such as the phase-space action I = ∮ p dq / (2π) = E/ω that remain conserved when parameters vary slowly compared to the oscillation period.",
+		conceptIntro: "When a pendulum’s string is slowly shortened or a magnetic field slowly compresses a cyclotron orbit, energy $E(t)$ is definitely not conserved because the external agent performs work. Yet if the parameter $\\lambda(t)$ changes over a timescale much slower than one oscillation period ($\\epsilon_{\\text{ad}} = |\\dot{\\omega}|/\\omega^2 \\ll 1$), the phase-space area enclosed by one cycle remains conserved to all polynomial orders!",
+		physicalInterpretation: "Imagine pulling a swinging pendulum string upward very gently: its frequency rises from $\\omega_1$ to $\\omega_2$ and its energy $E$ increases in exact proportion so that $I = E/\\omega$ stays fixed. Snap the string upward abruptly ($\\epsilon_{\\text{ad}} \\sim 1$), however, and the phase ellipse cannot track the change, breaking adiabatic invariance.",
+		mathematicalFormulation: {
+			summary: "Averaging $\\dot{I}$ over fast oscillation phases cancels the linear drift $\\langle dI/dt \\rangle = 0$, conserving $I$ up to $O(\\epsilon_{\\text{ad}})$ oscillations and exponentially small net shift.",
+			equations: [{
+				label: "Harmonic Oscillator Action Invariant",
+				latex: "\\begin{aligned} I(t) &= \\frac{1}{2\\pi}\\oint p\\,dq = \\frac{E(t)}{\\omega(t)} \\approx \\text{const} \\\\ \\epsilon_{\\text{ad}} &= \\frac{|\\dot{\\omega}|}{\\omega^2} \\ll 1 \\end{aligned}",
+				context: "Energy scales linearly with frequency E₂/E₁ = ω₂/ω₁ during a slow parameter ramp."
+			}]
+		},
+		visualExplanation: {
+			description: "As frequency increases slowly from $\\omega_1$ to $\\omega_2$, the phase ellipse squeezes in $q$ and stretches in $p$, keeping its enclosed area $2\\pi I$ invariant.",
+			diagram: {
+				kind: "pt-adiabatic-invariants",
+				caption: "Slow parameter changes deform the phase ellipse while conserving its enclosed action area 2πI."
+			}
+		},
+		workedExample: {
+			title: "Energy Gain of a Slowly Stiffened Oscillator",
+			problem: "A harmonic oscillator initially has energy $E_1 = 5.0\\text{ J}$ and frequency $\\omega_1 = 2.0\\text{ rad/s}$. If the spring constant is slowly increased until $\\omega_2 = 6.0\\text{ rad/s}$, find its final energy $E_2$.",
+			given: ["E_1 = 5.0\\text{ J}, \\quad \\omega_1 = 2.0\\text{ rad/s}, \\quad \\omega_2 = 6.0\\text{ rad/s}"],
+			steps: [{
+				explanation: "Equate the adiabatic invariant $I = E/\\omega$ before and after the slow ramp.",
+				math: "\\frac{E_2}{\\omega_2} = \\frac{E_1}{\\omega_1}"
+			}, {
+				explanation: "Solve for $E_2$.",
+				math: "E_2 = E_1 \\frac{\\omega_2}{\\omega_1} = 5.0 \\times \\frac{6.0}{2.0} = 15.0\\text{ J}"
+			}],
+			answer: "The final energy triples to E₂ = 15.0 J while the action I = E/ω remains fixed at 2.5 J·s."
+		},
+		simulationId: "pt-canonical-adiabatic",
+		checkYourUnderstanding: {
+			prompt: "When does a slowly varied harmonic oscillator maintain I = E(t)/ω(t) ≈ const?",
+			options: [
+				"When the dimensionless adiabaticity parameter |ω̇|/ω² ≪ 1 throughout the change",
+				"Only when the total mechanical energy E(t) stays constant",
+				"Only when the change happens instantaneously (t_ramp → 0)",
+				"When the damping coefficient exceeds ω"
+			],
+			correctIndex: 0,
+			explanation: "Adiabatic invariance holds whenever the fractional change in frequency per oscillation period (2π |ω̇|/ω²) is small."
+		},
+		keywords: [
+			"adiabatic invariants",
+			"action area",
+			"slow ramp",
+			"27.11"
+		]
+	},
+	{
+		id: "pt-resonance-nonlinear",
+		chapterId: "perturbation-theory",
+		order: 12,
+		sectionNumber: "27.12",
+		title: "Resonance and nonlinear response",
+		shortDescription: "Frequency-amplitude bending along the backbone curve, bistable steady-state branches, and hysteresis jumps in driven Duffing oscillators.",
+		conceptIntro: "In a driven damped linear oscillator, the resonance peak stays upright at $\\Omega = \\omega_0$ regardless of driving amplitude. Adding cubic nonlinearity ($\\ddot{x} + \\gamma\\dot{x} + \\omega_0^2 x + \\varepsilon x^3 = F_0\\cos\\Omega t$) bends the resonance peak along the amplitude-dependent backbone curve $\\Omega_{\\text{bb}}(A) \\approx \\sqrt{\\omega_0^2 + \\frac{3}{4}\\varepsilon A^2}$, creating a multi-valued bistable overhang above critical forcing.",
+		physicalInterpretation: "Inside the bistable overhang, two distinct stable oscillation amplitudes coexist at the exact same driving frequency $\\Omega$—separated by an unstable saddle branch. Sweeping $\\Omega$ upward carries the system along the high-amplitude curve until a sudden downward jump cliff, whereas sweeping downward follows the low-amplitude branch until jumping up, producing classic nonlinear hysteresis.",
+		mathematicalFormulation: {
+			summary: "Harmonic balance / multiple-scale analysis near primary resonance yields a cubic polynomial in $A^2$ whose roots trace upper, unstable middle, and lower response branches.",
+			equations: [{
+				label: "Duffing Nonlinear Frequency-Response Equation",
+				latex: "\\left[\\left(\\omega_0^2 - \\Omega^2 + \\frac{3}{4}\\varepsilon A^2\\right)^2 + (\\gamma\\Omega)^2\\right] A^2 = F_0^2",
+				context: "At strong forcing F₀, this equation yields 3 real positive roots A inside the fold region."
+			}, {
+				label: "Nonlinear Backbone Curve",
+				latex: "\\Omega_{\\text{bb}}(A) = \\sqrt{\\omega_0^2 + \\frac{3}{4}\\varepsilon A^2}",
+				context: "Bends right for hardening springs (ε > 0) and left for softening springs (ε < 0)."
+			}]
+		},
+		visualExplanation: {
+			description: "For hardening nonlinearity ($\\varepsilon > 0$), the resonance curve leans right along the dashed backbone, leaving two stable solid blue branches and an unstable dashed red middle branch.",
+			diagram: {
+				kind: "pt-resonance-nonlinear",
+				caption: "Nonlinear Duffing resonance leans along the backbone curve and creates bistable hysteresis jumps."
+			}
+		},
+		workedExample: {
+			title: "Locating the Backbone Frequency at Large Amplitude",
+			problem: "A driven Duffing MEMS resonator has $\\omega_0 = 2.0\\text{ rad/s}$ and hardening nonlinearity $\\varepsilon = 0.8\\text{ m}^{-2}\\text{s}^{-2}$. At what driving frequency does the backbone curve reach amplitude $A = 2.5\\text{ m}$?",
+			given: ["\\omega_0 = 2.0, \\quad \\varepsilon = 0.8, \\quad A = 2.5"],
+			steps: [{
+				explanation: "Evaluate the amplitude-dependent natural frequency along the backbone curve.",
+				math: "\\Omega_{\\text{bb}}^2 = \\omega_0^2 + \\frac{3}{4}\\varepsilon A^2 = 4.0 + 0.75(0.8)(6.25) = 4.0 + 3.75 = 7.75"
+			}, {
+				explanation: "Take the square root to obtain $\\Omega_{\\text{bb}}$.",
+				math: "\\Omega_{\\text{bb}} = \\sqrt{7.75} \\approx 2.78\\text{ rad/s}"
+			}],
+			answer: "The nonlinear resonance peak leans up to Ω_bb ≈ 2.78 rad/s at A = 2.5 m."
+		},
+		simulationId: "pt-nonlinear-resonance",
+		checkYourUnderstanding: {
+			prompt: "Inside the overhang region of a driven Duffing oscillator with 3 steady-state amplitude roots A₁ < A₂ < A₃, which branches are physically observable in steady state?",
+			options: [
+				"The lowest branch A₁ and the highest branch A₃ (while the middle root A₂ is unstable)",
+				"Only the middle branch A₂",
+				"All three branches are unstable and diverge",
+				"Only A₁ can ever be reached regardless of frequency sweep direction"
+			],
+			correctIndex: 0,
+			explanation: "A₁ and A₃ are stable attractors reached depending on initial history (sweep direction), separated by the unstable saddle branch A₂."
+		},
+		keywords: [
+			"nonlinear resonance",
+			"duffing hysteresis",
+			"backbone curve",
+			"bistability",
+			"27.12"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/perturbationTheory/exercises.ts
+var PERTURBATION_THEORY_EXERCISES = [
+	{
+		id: "pt-q1",
+		chapterId: "perturbation-theory",
+		topicId: "pt-regular-perturbation",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Use regular perturbation $x(\\varepsilon) = x_0 + \\varepsilon x_1 + O(\\varepsilon^2)$ near $x_0 = 2.0$ for $x^2 + \\varepsilon x - 4 = 0$ with $\\varepsilon = 0.20$. Compute the two-term approximation $x(0.20)$.",
+		numericAnswer: 1.9,
+		numericTolerance: .01,
+		unit: "",
+		explanation: "Expanding $(2 + \\varepsilon x_1)^2 + \\varepsilon(2) - 4 = 0$ gives $4x_1 + 2 = 0 \\implies x_1 = -0.5$. Thus $x(0.20) \\approx 2.0 + 0.20(-0.5) = 1.90$."
+	},
+	{
+		id: "pt-q2",
+		chapterId: "perturbation-theory",
+		topicId: "pt-small-parameters",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A nonlinear oscillator obeys $\\ddot{x} + \\omega_0^2 x + \\beta x^3 = 0$ starting from rest at $x(0) = A = 2.0\\text{ m}$ with $\\omega_0 = 4.0\\text{ rad/s}$ and $\\beta = 0.60\\text{ m}^{-2}\\text{s}^{-2}$. Calculate the dimensionless small parameter $\\varepsilon = \\frac{\\beta A^2}{\\omega_0^2}$.",
+		numericAnswer: .15,
+		numericTolerance: .005,
+		unit: "",
+		explanation: "$\\varepsilon = \\frac{0.60 \\times 2.0^2}{4.0^2} = \\frac{2.4}{16} = 0.15$."
+	},
+	{
+		id: "pt-q3",
+		chapterId: "perturbation-theory",
+		topicId: "pt-first-order",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "A 1D harmonic oscillator $x_0(t) = A\\cos(\\omega_0 t)$ is perturbed by $\\varepsilon H_1 = \\frac{1}{4}\\varepsilon x^4$. What is its first-order average energy shift $\\Delta E_1 = \\langle \\varepsilon H_1 \\rangle$?",
+		options: [
+			"$\\frac{3}{32}\\varepsilon A^4$",
+			"$\\frac{1}{4}\\varepsilon A^4$",
+			"$\\frac{1}{8}\\varepsilon A^4$",
+			"$\\frac{3}{8}\\varepsilon A^4$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Since $\\langle \\cos^4(\\omega_0 t) \\rangle = \\frac{3}{8}$, averaging $\\frac{1}{4}\\varepsilon A^4 \\cos^4(\\omega_0 t)$ gives $\\frac{3}{32}\\varepsilon A^4$."
+	},
+	{
+		id: "pt-q4",
+		chapterId: "perturbation-theory",
+		topicId: "pt-higher-order",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "Why does optimal asymptotic truncation stop at finite order $N^* \\sim 1/\\varepsilon$ instead of summing infinitely many perturbation terms?",
+		options: [
+			"Because asymptotic terms shrink up to $N^*$ and then grow factorially due to zero radius of convergence around $\\varepsilon = 0$",
+			"Because all perturbation terms past order 2 are identically zero",
+			"Because the unperturbed Hamiltonian changes sign at $N^*$",
+			"Because $\\varepsilon$ must become negative past order $N^*$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Divergent asymptotic series approach the true solution tightly around order $N^* \\sim 1/\\varepsilon$ before factorial coefficient growth causes subsequent terms to diverge."
+	},
+	{
+		id: "pt-q5",
+		chapterId: "perturbation-theory",
+		topicId: "pt-secular-terms",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "Inspect the comparison between regular perturbation (red) and Lindstedt–Poincaré (green) for $\\ddot{x} + \\omega_0^2 x + \\varepsilon x^3 = 0$ with $\\omega_0 = 3.0\\text{ rad/s}$, $\\varepsilon = 0.20$, and $A = 2.0$. Calculate the secular breakdown time $t_{\\text{break}} = \\frac{8\\omega_0}{3\\varepsilon A^2}$ (in s).",
+		diagram: {
+			kind: "pt-secular-lindstedt",
+			title: "Secular divergence of regular perturbation vs bounded Lindstedt orbit"
+		},
+		numericAnswer: 10,
+		numericTolerance: .1,
+		unit: "s",
+		explanation: "Setting the secular term magnitude $\\varepsilon \\frac{3A^3}{8\\omega_0} t = A$ yields $t_{\\text{break}} = \\frac{8(3.0)}{3(0.20)(4.0)} = \\frac{24}{2.4} = 10.0\\text{ s}$."
+	},
+	{
+		id: "pt-q6",
+		chapterId: "perturbation-theory",
+		topicId: "pt-lindstedt-poincare",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "For the Duffing oscillator $\\ddot{x} + \\omega_0^2 x + \\varepsilon x^3 = 0$ with $\\omega_0 = 2.5\\text{ rad/s}$, $\\varepsilon = 0.40$, and $A = 2.0$, compute the first-order Lindstedt frequency shift $\\Delta\\omega = \\varepsilon\\omega_1 = \\frac{3\\varepsilon A^2}{8\\omega_0}$ (in rad/s).",
+		numericAnswer: .24,
+		numericTolerance: .01,
+		unit: "rad/s",
+		explanation: "$\\Delta\\omega = \\frac{3(0.40)(2.0^2)}{8(2.5)} = \\frac{4.8}{20} = 0.24\\text{ rad/s}$."
+	},
+	{
+		id: "pt-q7",
+		chapterId: "perturbation-theory",
+		topicId: "pt-multiple-scale",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "Using two-timing ($T_0 = t$, $T_1 = \\varepsilon t$), a Rayleigh/Van der Pol self-excited oscillator has slow amplitude equation $\\frac{dA}{dT_1} = \\frac{1}{2}A\\left(1 - \\frac{A^2}{4}\\right)$. If started at $A_0 = 0.8$, what happens to $A(t)$ as $t \\to \\infty$?",
+		options: [
+			"It grows monotonically toward the stable limit-cycle amplitude $A^* = 2.0$",
+			"It decays monotonically to $A = 0$",
+			"It grows without bound to $+\\infty$",
+			"It stays permanently at $A = 0.8$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Since $1 - 0.8^2/4 > 0$, $dA/dT_1 > 0$ and the envelope converges smoothly onto the fixed point $A^* = 2$."
+	},
+	{
+		id: "pt-q8",
+		chapterId: "perturbation-theory",
+		topicId: "pt-averaging-methods",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: When applying Krylov–Bogoliubov averaging to $\\ddot{x} + \\omega_0^2 x + \\varepsilon x^3 = 0$, the cycle-averaged amplitude drift $\\dot{\\bar{a}}$ vanishes identically while the phase drift $\\dot{\\bar{\\psi}}$ shifts the frequency.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True: $F(x) = -x^3$ is conservative, so $\\int_0^{2\\pi} \\cos^3\\theta\\sin\\theta\\,d\\theta = 0$ (no net amplitude growth), whereas $\\int_0^{2\\pi}\\cos^4\\theta\\,d\\theta \\neq 0$ produces the frequency shift."
+	},
+	{
+		id: "pt-q9",
+		chapterId: "perturbation-theory",
+		topicId: "pt-canonical-perturbation",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "In canonical perturbation theory with Type-2 generating function $S(J', \\theta) = J'\\theta + \\varepsilon S_1(J', \\theta)$, which relation determines $S_1(J', \\theta)$ from $H_1(J', \\theta)$?",
+		options: [
+			"$\\omega_0(J') \\frac{\\partial S_1}{\\partial \\theta} = \\langle H_1 \\rangle_\\theta - H_1(J', \\theta)$",
+			"$\\frac{\\partial S_1}{\\partial J'} = H_0 + H_1$",
+			"$\\omega_0(J') S_1 = \\langle H_1 \\rangle_\\theta$",
+			"$\\frac{\\partial^2 S_1}{\\partial t^2} = -H_1$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Choosing $K_1(J') = \\langle H_1 \\rangle_\\theta$ eliminates secular growth in $S_1$ and yields the homological PDE $\\omega_0 \\partial_\\theta S_1 = \\langle H_1 \\rangle_\\theta - H_1$."
+	},
+	{
+		id: "pt-q10",
+		chapterId: "perturbation-theory",
+		topicId: "pt-adiabatic-invariants",
+		difficulty: "Easy",
+		type: "diagram",
+		prompt: "Inspect the adiabatic phase-area diagram. A harmonic oscillator starts with energy $E_1 = 5.0\\text{ J}$ at $\\omega_1 = 2.0\\text{ rad/s}$. Its frequency is ramped very slowly ($|\\dot{\\omega}|/\\omega^2 \\ll 1$) to $\\omega_2 = 6.0\\text{ rad/s}$. Calculate the final energy $E_2$ (in J).",
+		diagram: {
+			kind: "pt-adiabatic-phase-area",
+			title: "Adiabatic deformation of phase ellipse conserving action I = E/ω"
+		},
+		numericAnswer: 15,
+		numericTolerance: .1,
+		unit: "J",
+		explanation: "By adiabatic invariance of $I = E/\\omega$, $E_2 = E_1(\\omega_2/\\omega_1) = 5.0\\times(6.0/2.0) = 15.0\\text{ J}$."
+	},
+	{
+		id: "pt-q11",
+		chapterId: "perturbation-theory",
+		topicId: "pt-resonance-nonlinear",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "Inspect the bent nonlinear Duffing resonance diagram with $\\omega_0 = 3.0\\text{ rad/s}$ and hardening parameter $\\varepsilon = 1.0$. Along the backbone curve $\\Omega_{\\text{bb}}(A) = \\sqrt{\\omega_0^2 + \\frac{3}{4}\\varepsilon A^2}$, calculate $\\Omega_{\\text{bb}}$ (in rad/s) when $A = 4.0$.",
+		diagram: {
+			kind: "pt-duffing-resonance-bend",
+			title: "Bent hardening Duffing resonance curve and 3-root overhang"
+		},
+		numericAnswer: 4.583,
+		numericTolerance: .05,
+		unit: "rad/s",
+		explanation: "$\\Omega_{\\text{bb}} = \\sqrt{3.0^2 + \\frac{3}{4}(1.0)(4.0^2)} = \\sqrt{9 + 12} = \\sqrt{21} \\approx 4.583\\text{ rad/s}$."
+	},
+	{
+		id: "pt-q12",
+		chapterId: "perturbation-theory",
+		topicId: "pt-intro-methods",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A canonical oscillator has unperturbed action $J' = 2.0\\text{ J}\\cdot\\text{s}$, $m = 1.0\\text{ kg}$, $\\omega_0 = 2.0\\text{ rad/s}$, and new Hamiltonian $K(J') = \\omega_0 J' + \\frac{3\\varepsilon (J')^2}{8 m^2 \\omega_0^2}$ with $\\varepsilon = 0.25$. Compute the perturbed angular frequency $\\omega(J') = \\frac{\\partial K}{\\partial J'}$ (in rad/s).",
+		numericAnswer: 2.094,
+		numericTolerance: .01,
+		unit: "rad/s",
+		explanation: "Differentiating $K(J')$ gives $\\omega(J') = \\omega_0 + \\frac{3\\varepsilon J'}{4 m^2 \\omega_0^2} = 2.0 + \\frac{3(0.25)(2.0)}{4(1)(4.0)} = 2.0 + \\frac{1.5}{16} = 2.09375\\text{ rad/s}$."
+	}
+];
+// src/content/subjects/classicalMechanics/nonlinearDynamics/topics.ts
+var NONLINEAR_DYNAMICS_TOPICS = [
+	{
+		id: "nd-linear-nonlinear",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 1,
+		sectionNumber: "28.1",
+		title: "Linear and nonlinear systems",
+		shortDescription: "Why superposition fails in nonlinear dynamics and how mode coupling creates frequency shifts, harmonics, and multi-stability.",
+		conceptIntro: "In a linear dynamical system $\\dot{\\mathbf{x}} = A\\mathbf{x}$, any linear combination $c_1\\mathbf{x}_1(t) + c_2\\mathbf{x}_2(t)$ of solutions is again a solution, allowing complex motions to be broken cleanly into independent normal modes or Fourier waves. Real mechanical, biological, and geophysical systems break this rule: once amplitudes grow, forces depend nonlinearly on state variables, coupling modes together and invalidating superposition.",
+		physicalInterpretation: "Because responses no longer scale proportionally with inputs, nonlinear systems exhibit hallmarks impossible in linear mechanics: oscillation frequencies depend on amplitude, two completely different steady states can coexist for the same forcing, and tiny pushes can switch a system permanently between distinct attractors.",
+		mathematicalFormulation: {
+			summary: "Linearity requires additivity and homogeneity under $L$; any quadratic, cubic, or trigonometric term in the state $\\mathbf{x}$ violates this identity.",
+			equations: [{
+				label: "Superposition Criterion vs. Nonlinearity",
+				latex: "\\begin{aligned} L(a\\mathbf{x}_1 + b\\mathbf{x}_2) &= a L(\\mathbf{x}_1) + b L(\\mathbf{x}_2) \\\\ f(a\\mathbf{x}_1 + b\\mathbf{x}_2) &\\neq a f(\\mathbf{x}_1) + b f(\\mathbf{x}_2) \\end{aligned}",
+				context: "Superposition holds only for linear operators; nonlinear flows generate harmonics and intermodulation."
+			}, {
+				label: "General Autonomous Flow",
+				latex: "\\dot{\\mathbf{x}} = \\mathbf{f}(\\mathbf{x}; \\mu), \\quad \\mathbf{x} \\in \\mathbb{R}^n",
+				context: "Autonomous state velocity depends nonlinearly on x and control parameters μ."
+			}]
+		},
+		visualExplanation: {
+			description: "A linear restoring force produces proportional scaling and fixed periods, whereas a nonlinear restoring force bends response curves and generates higher harmonics.",
+			diagram: {
+				kind: "nd-linear-nonlinear",
+				caption: "Linear operators obey superposition; nonlinear terms couple amplitudes and break proportional scaling."
+			}
+		},
+		workedExample: {
+			title: "Harmonic Generation from a Quadratic Nonlinearity",
+			problem: "Suppose a displacement $x(t) = A\\cos(\\omega t)$ passes through a quadratic nonlinear force $f(x) = \\alpha x^2$. What frequencies appear in $f(x(t))$?",
+			given: ["x(t) = A\\cos(\\omega t)", "f(x) = \\alpha x^2"],
+			steps: [{
+				explanation: "Substitute $x(t)$ into $f(x)$ and apply the double-angle identity.",
+				math: "f(x) = \\alpha A^2 \\cos^2(\\omega t) = \\frac{\\alpha A^2}{2}\\bigl(1 + \\cos(2\\omega t)\\bigr)"
+			}],
+			answer: "Both a DC offset (0 Hz) and a second harmonic (2ω) appear—breaking linear single-frequency response."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "Which feature is strictly impossible in an autonomous linear ODE $\\dot{\\mathbf{x}} = A\\mathbf{x}$ with constant $A$?",
+			options: [
+				"Multiple isolated equilibrium points with different stability types",
+				"Exponential decay to the origin",
+				"Pure harmonic circular trajectories",
+				"Real distinct eigenvalues"
+			],
+			correctIndex: 0,
+			explanation: "A non-singular linear system has only one equilibrium at the origin; nonlinearities are required for multiple isolated fixed points or limit cycles."
+		},
+		keywords: [
+			"linear vs nonlinear",
+			"superposition",
+			"harmonics",
+			"28.1"
+		]
+	},
+	{
+		id: "nd-nonlinear-eom",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 2,
+		sectionNumber: "28.2",
+		title: "Nonlinear equations of motion",
+		shortDescription: "Converting higher-order Newtonian and Lagrangian ODEs into canonical first-order vector fields on phase space.",
+		conceptIntro: "Nonlinear equations of motion arise whenever geometry, material elasticity, or drag departs from ideal Hookean proportionality—examples include the large-angle pendulum ($\\sin\\theta$), the double-well Duffing oscillator ($x - x^3$), and the self-excited Van der Pol oscillator. To analyze any $n$-th order ODE geometrically, we rewrite it as a first-order system $\\dot{\\mathbf{x}} = \\mathbf{f}(\\mathbf{x})$.",
+		physicalInterpretation: "Casting $\\ddot{x} = g(x, \\dot{x})$ into the pair $\\dot{x} = v,\\ \\dot{v} = g(x, v)$ reveals that the instantaneous state of the mechanical system is completely specified by position and velocity $(x, v)$, and the equations of motion simply define a velocity arrow at every point of that plane.",
+		mathematicalFormulation: {
+			summary: "A second-order mechanical law reduces immediately to a 2D autonomous system, while time-dependent forcing adds a cyclic phase variable $\\phi = \\Omega t$.",
+			equations: [{
+				label: "State-Space Reduction",
+				latex: "\\begin{aligned} \\dot{x} &= v \\\\ \\dot{v} &= -\\frac{1}{m}\\frac{\\partial V}{\\partial x} - \\gamma(x, v)v \\end{aligned}",
+				context: "Rewrites conservative plus nonlinearly damped 1-DOF mechanics into a 2D vector field."
+			}, {
+				label: "Double-Well Duffing Example",
+				latex: "\\dot{x} = v, \\quad \\dot{v} = x - x^3 - \\gamma v",
+				context: "Potential V(x) = -x²/2 + x⁴/4 gives two symmetric wells separated by an unstable barrier."
+			}]
+		},
+		visualExplanation: {
+			description: "Comparing a parabolic harmonic well with a quartic double-well Duffing potential shows how cubic restoring terms create multiple minima and a central barrier.",
+			diagram: {
+				kind: "nd-nonlinear-eom",
+				caption: "Nonlinear potentials V(x) produce multiple equilibria and amplitude-dependent oscillation speeds."
+			}
+		},
+		workedExample: {
+			title: "State-Space Form of the Pendulum",
+			problem: "Rewrite the damped nonlinear pendulum equation $\\ddot{\\theta} + \\gamma \\dot{\\theta} + \\omega_0^2 \\sin\\theta = 0$ as a first-order system.",
+			given: ["\\ddot{\\theta} + \\gamma \\dot{\\theta} + \\omega_0^2 \\sin\\theta = 0"],
+			steps: [{
+				explanation: "Define $x_1 = \\theta$ and $x_2 = \\dot{\\theta}$.",
+				math: "\\dot{x}_1 = x_2, \\quad \\dot{x}_2 = -\\omega_0^2 \\sin x_1 - \\gamma x_2"
+			}],
+			answer: "The 2D autonomous vector field is (ẋ₁, ẋ₂) = (x₂, -ω₀² sin x₁ - γ x₂)."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "How many first-order scalar ODEs are needed to represent a 2-DOF autonomous mechanical system (like the double pendulum) in state space?",
+			options: [
+				"4 first-order ODEs",
+				"2 first-order ODEs",
+				"3 first-order ODEs",
+				"6 first-order ODEs"
+			],
+			correctIndex: 0,
+			explanation: "Two generalized coordinates and two generalized velocities/momenta form a 4-dimensional phase space (θ₁, θ₂, p₁, p₂)."
+		},
+		keywords: [
+			"nonlinear ODE",
+			"state space",
+			"vector field",
+			"duffing",
+			"28.2"
+		]
+	},
+	{
+		id: "nd-equilibrium-points",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 3,
+		sectionNumber: "28.3",
+		title: "Equilibrium points",
+		shortDescription: "Locating fixed points via simultaneous zeros of the phase velocity and geometric intersections of nullclines.",
+		conceptIntro: "Equilibrium points (or fixed points) $\\mathbf{x}^*$ are states where all time derivatives vanish identically: $\\mathbf{f}(\\mathbf{x}^*) = \\mathbf{0}$. Once placed exactly at $\\mathbf{x}^*$, a system remains stationary forever. Geometrically in 2D, equilibria lie where the $x$-nullcline ($\\dot{x}=0$) crosses the $v$-nullcline ($\\dot{v}=0$).",
+		physicalInterpretation: "Nullclines partition the phase plane into distinct sign sectors where flow points solely up-right, up-left, down-right, or down-left. Finding every equilibrium first gives the skeleton around which all trajectories organize.",
+		mathematicalFormulation: {
+			summary: "Fixed points solve a coupled algebraic system $\\mathbf{f}(\\mathbf{x}^*) = \\mathbf{0}$; in mechanical systems with $\\dot{x}=v$, equilibria always lie on the zero-velocity axis $v=0$.",
+			equations: [{
+				label: "Fixed-Point Condition",
+				latex: "\\begin{aligned} f_1(x^*, v^*) &= 0 \\\\ f_2(x^*, v^*) &= 0 \\end{aligned}",
+				context: "Simultaneous intersection of both nullcline curves defines every equilibrium."
+			}]
+		},
+		visualExplanation: {
+			description: "Plotting the curves where $\\dot{x}=0$ and $\\dot{y}=0$ reveals every equilibrium as a clean crossing point between nullclines.",
+			diagram: {
+				kind: "nd-equilibrium-points",
+				caption: "Equilibria occur exclusively at the intersections of the x-nullcline and y-nullcline."
+			}
+		},
+		workedExample: {
+			title: "Equilibria of the Double-Well Oscillator",
+			problem: "Find all equilibrium points $(x^*, v^*)$ of $\\dot{x} = v$, $\\dot{v} = x - x^3 - \\gamma v$.",
+			given: ["\\dot{x} = v", "\\dot{v} = x - x^3 - \\gamma v"],
+			steps: [{
+				explanation: "Setting $\\dot{x} = 0$ enforces $v^* = 0$.",
+				math: "v^* = 0"
+			}, {
+				explanation: "Substitute $v^*=0$ into $\\dot{v}=0$ to find $x^*$.",
+				math: "x^* - (x^*)^3 = x^*(1 - (x^*)^2) = 0 \\implies x^* \\in \\{-1, 0, +1\\}"
+			}],
+			answer: "There are three equilibria: (-1, 0), (0, 0), and (+1, 0)."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "For any damped mechanical system obeying $\\dot{x} = v$ and $\\dot{v} = F(x)/m - \\gamma v$, where must every equilibrium point lie?",
+			options: [
+				"On the horizontal axis v = 0 where net static force F(x*) = 0",
+				"Anywhere on the curve v = F(x)/(mγ)",
+				"Only at the origin (0, 0)",
+				"Where velocity reaches its local maximum"
+			],
+			correctIndex: 0,
+			explanation: "Since dx/dt = v must vanish at an equilibrium, every fixed point has v* = 0, leaving F(x*) = 0."
+		},
+		keywords: [
+			"equilibrium points",
+			"fixed points",
+			"nullclines",
+			"28.3"
+		]
+	},
+	{
+		id: "nd-stability-analysis",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 4,
+		sectionNumber: "28.4",
+		title: "Stability analysis",
+		shortDescription: "Distinguishing Lyapunov stability, asymptotic attraction, and instability via perturbations and Lyapunov functions.",
+		conceptIntro: "Knowing where a system can rest tells us nothing about whether nature will ever keep it there. An equilibrium $\\mathbf{x}^*$ is **Lyapunov stable** if trajectories starting close enough to $\\mathbf{x}^*$ stay close for all future time, and **asymptotically stable** if they also converge back to $\\mathbf{x}^*$ as $t \\to \\infty$.",
+		physicalInterpretation: "A frictionless marble at the bottom of a bowl is Lyapunov stable (neutral oscillations stay nearby), a damped marble at the bottom is asymptotically stable (returns to rest), and a marble balanced at the peak of an inverted bowl is unstable because arbitrary microscopic gusts send it away.",
+		mathematicalFormulation: {
+			summary: "Even without solving the ODE, if a positive-definite Lyapunov function $V(\\mathbf{x})$ decreases monotonically along trajectories ($\\dot{V} \\le 0$), the minimum at $\\mathbf{x}^*$ is stable.",
+			equations: [{
+				label: "Lyapunov Direct Stability Test",
+				latex: "\\begin{aligned} V(\\mathbf{x}^*) = 0, \\quad &V(\\mathbf{x}) > 0 \\text{ near } \\mathbf{x}^* \\\\ \\dot{V}(\\mathbf{x}) = \\nabla V \\cdot \\mathbf{f}(\\mathbf{x}) &\\le 0 \\end{aligned}",
+				context: "Strict inequality dV/dt < 0 guarantees asymptotic attraction to x*."
+			}]
+		},
+		visualExplanation: {
+			description: "Asymptotically stable equilibria act as sinks pulling nearby trajectories inward, while saddles or sources deflect trajectories outward.",
+			diagram: {
+				kind: "nd-stability-analysis",
+				caption: "Asymptotic stability pulls perturbations back to x*, whereas instability amplifies tiny offsets."
+			}
+		},
+		workedExample: {
+			title: "Energy as a Lyapunov Function for Damped Oscillations",
+			problem: "Show that total mechanical energy $E(x, v) = \\frac{1}{2}v^2 + U(x)$ guarantees stability of a local potential minimum $U(x^*) = 0$ under linear damping $\\dot{v} = -U'(x) - \\gamma v$ ($\\gamma > 0$).",
+			given: ["E = \\frac{1}{2}v^2 + U(x)", "\\dot{x} = v, \\quad \\dot{v} = -U'(x) - \\gamma v"],
+			steps: [{
+				explanation: "Compute the time derivative $\\dot{E}$ along any trajectory.",
+				math: "\\dot{E} = v\\dot{v} + U'(x)\\dot{x} = v(-U'(x)-\\gamma v) + U'(x)v = -\\gamma v^2 \\le 0"
+			}],
+			answer: "Since E > 0 away from (x*, 0) and dE/dt = -γv² ≤ 0 (vanishing only on v=0, where U'(x)≠0 prevents lingering), (x*, 0) is asymptotically stable."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "An undamped simple harmonic oscillator origin (0, 0) has closed elliptical orbits around it. How is (0, 0) classified?",
+			options: [
+				"Lyapunov stable (neutrally stable), but not asymptotically stable",
+				"Asymptotically stable",
+				"Unstable saddle",
+				"Strange attractor"
+			],
+			correctIndex: 0,
+			explanation: "Orbits remain bounded near (0, 0) forever (Lyapunov stable), yet they never shrink down onto the origin."
+		},
+		keywords: [
+			"stability analysis",
+			"lyapunov stability",
+			"asymptotic stability",
+			"28.4"
+		]
+	},
+	{
+		id: "nd-jacobian-linearization",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 5,
+		sectionNumber: "28.5",
+		title: "Linearization and Jacobian matrix",
+		shortDescription: "Computing the Jacobian matrix at fixed points and classifying saddles, nodes, spirals, and centers via trace and determinant.",
+		conceptIntro: "Near an isolated fixed point $\\mathbf{x}^*$, writing $\\mathbf{x} = \\mathbf{x}^* + \\boldsymbol{\\eta}$ and keeping first-order Taylor terms yields the linear system $\\dot{\\boldsymbol{\\eta}} = J(\\mathbf{x}^*)\\boldsymbol{\\eta}$, where $J_{ij} = \\partial f_i / \\partial x_j$ is the **Jacobian matrix**. By the Hartman–Grobman theorem, whenever all eigenvalues have nonzero real part (hyperbolic fixed point), the true nonlinear portrait locally mirrors this linear flow.",
+		physicalInterpretation: "In 2D, stability needs no explicit quadratic formula solves: the trace $\\tau = \\text{tr}(J)$ measures local divergence rate (damping vs. pumping), while the determinant $\\Delta = \\det(J)$ separates hyperbolic saddles ($\\Delta < 0$) from restoring/repelling foci and nodes ($\\Delta > 0$).",
+		mathematicalFormulation: {
+			summary: "Eigenvalues solve $\\lambda^2 - \\tau\\lambda + \\Delta = 0$, neatly organizing every non-degenerate 2D equilibrium on the $(\\tau, \\Delta)$ plane.",
+			equations: [{
+				label: "2D Jacobian & Characteristic Equation",
+				latex: "\\begin{aligned} J &= \\begin{pmatrix} \\partial_x f_1 & \\partial_v f_1 \\\\ \\partial_x f_2 & \\partial_v f_2 \\end{pmatrix}_{\\mathbf{x}^*} \\\\ \\lambda_{\\pm} &= \\frac{\\tau \\pm \\sqrt{\\tau^2 - 4\\Delta}}{2} \\end{aligned}",
+				context: "τ = tr(J) and Δ = det(J); non-hyperbolic centers (τ=0, Δ>0) can be broken by higher-order nonlinearities."
+			}]
+		},
+		visualExplanation: {
+			description: "The trace-determinant Poincaré plane divides 2D fixed points into saddles (Δ < 0), nodes (τ² > 4Δ), spirals (τ² < 4Δ), and the borderline centers (τ = 0).",
+			diagram: {
+				kind: "nd-jacobian-linearization",
+				caption: "Trace τ vs. determinant Δ completely classifies every generic 2D equilibrium."
+			}
+		},
+		workedExample: {
+			title: "Classifying the Van der Pol Origin",
+			problem: "Compute the Jacobian and classify the origin $(0,0)$ of $\\dot{x} = v$, $\\dot{v} = \\mu(1-x^2)v - x$ for $\\mu = 0.8$.",
+			given: ["\\mu = 0.8", "(x^*, v^*) = (0, 0)"],
+			steps: [{
+				explanation: "Evaluate partial derivatives at $(0, 0)$.",
+				math: "J(0,0) = \\begin{pmatrix} 0 & 1 \\\\ -1 & \\mu \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0.8 \\end{pmatrix}"
+			}, {
+				explanation: "Compute $\\tau$, $\\Delta$, and discriminant $\\tau^2 - 4\\Delta$.",
+				math: "\\tau = 0.8 > 0, \\quad \\Delta = 1 > 0, \\quad \\tau^2 - 4\\Delta = 0.64 - 4 = -3.36 < 0"
+			}],
+			answer: "Since τ > 0, Δ > 0, and τ² - 4Δ < 0, the origin is an unstable spiral with eigenvalues 0.4 ± 0.917i."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "If a 2D equilibrium has trace τ = -3 and determinant Δ = -2, what type of fixed point is it?",
+			options: [
+				"Saddle point",
+				"Stable node",
+				"Stable spiral",
+				"Unstable spiral"
+			],
+			correctIndex: 0,
+			explanation: "Because det(J) = λ₁λ₂ = -2 < 0, the two eigenvalues are real with opposite signs—always a saddle."
+		},
+		keywords: [
+			"jacobian matrix",
+			"linearization",
+			"trace determinant",
+			"hartman-grobman",
+			"28.5"
+		]
+	},
+	{
+		id: "nd-phase-space",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 6,
+		sectionNumber: "28.6",
+		title: "Phase-space analysis",
+		shortDescription: "Viewing dynamics globally as geometric vector-field flows governed by existence, uniqueness, and phase-volume divergence.",
+		conceptIntro: "Rather than chasing explicit formulas $x(t)$—which rarely exist for nonlinear systems—**phase-space analysis** studies the geometry of all solutions simultaneously. Each point in state space represents a complete instantaneous configuration, and the differential equation assigns a unique tangent vector $\\mathbf{f}(\\mathbf{x})$ telling that state where to move next.",
+		physicalInterpretation: "By Picard–Lindelöf uniqueness for smooth flows, two distinct phase trajectories can **never intersect** in finite time! This single topological constraint forbids trajectories in a 2D plane from twisting into knots or crossing barriers—which is why chaos requires at least 3 continuous dimensions (or a discrete map).",
+		mathematicalFormulation: {
+			summary: "Liouville’s divergence formula $\\dot{\\mathcal{V}} = \\int (\\nabla\\cdot\\mathbf{f})\\,d\\mathcal{V}$ tells immediately whether a phase-space ensemble preserves volume (conservative) or shrinks onto lower-dimensional attractors (dissipative).",
+			equations: [{
+				label: "Phase-Space Divergence Rate",
+				latex: "\\begin{aligned} \\nabla \\cdot \\mathbf{f} &= \\sum_{i=1}^n \\frac{\\partial f_i}{\\partial x_i} \\\\ \\frac{1}{\\mathcal{V}}\\frac{d\\mathcal{V}}{dt} &= \\nabla \\cdot \\mathbf{f} \\end{aligned}",
+				context: "Negative divergence shrinks phase volumes onto attractors; zero divergence preserves Hamiltonian volume."
+			}]
+		},
+		visualExplanation: {
+			description: "Smooth vector-field arrows weave nested non-crossing solution curves through the 2D phase plane.",
+			diagram: {
+				kind: "nd-phase-space",
+				caption: "Uniqueness prevents autonomous phase trajectories from ever crossing one another."
+			}
+		},
+		workedExample: {
+			title: "Dissipative Contraction in Damped Mechanics",
+			problem: "Compute the phase-space divergence $\\nabla\\cdot\\mathbf{f}$ for $\\dot{x}=v$, $\\dot{v} = -U'(x) - \\gamma v$.",
+			given: ["f_1 = v", "f_2 = -U'(x) - \\gamma v"],
+			steps: [{
+				explanation: "Sum partial derivatives with respect to $x$ and $v$.",
+				math: "\\nabla \\cdot \\mathbf{f} = \\frac{\\partial v}{\\partial x} + \\frac{\\partial}{\\partial v}(-U'(x)-\\gamma v) = -\\gamma"
+			}],
+			answer: "Phase areas shrink exponentially as A(t) = A(0) exp(-γt) whenever γ > 0."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "Why is deterministic chaos impossible in any smooth 2D autonomous ODE $\\dot{x} = f_1(x,y),\\ \\dot{y} = f_2(x,y)$?",
+			options: [
+				"Non-crossing trajectories in 2D can only approach fixed points, limit cycles, or infinity (Poincaré–Bendixson theorem)",
+				"2D systems always conserve mechanical energy",
+				"Every 2D ODE has an exact trigonometric closed-form solution",
+				"Jacobians do not exist in two dimensions"
+			],
+			correctIndex: 0,
+			explanation: "In 2D, non-intersecting curves partition the plane cleanly; stretching and folding into a strange attractor requires at least 3 dimensions."
+		},
+		keywords: [
+			"phase space",
+			"uniqueness",
+			"divergence",
+			"poincare-bendixson",
+			"28.6"
+		]
+	},
+	{
+		id: "nd-phase-portraits",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 7,
+		sectionNumber: "28.7",
+		title: "Phase portraits",
+		shortDescription: "Constructing global phase portraits from local Jacobians, stable/unstable manifolds, separatrices, and basins of attraction.",
+		conceptIntro: "A **phase portrait** stitches together local equilibrium behaviors, nullcline flow directions, and global invariant curves—especially the stable and unstable manifolds of saddle points—into one complete qualitative map. Special trajectories called **separatrices** slice phase space into separate basins of attraction.",
+		physicalInterpretation: "In a double-well potential with light damping, the two valleys $(-1,0)$ and $(+1,0)$ act as competing attractors. Starting on one side of the swirling separatrix settles into the left well, while shifting the initial position across that thin boundary swaps the final resting state to the right well.",
+		mathematicalFormulation: {
+			summary: "A basin of attraction $\\mathcal{B}(A)$ is the set of all initial states converging to attractor $A$, bounded topologically by saddle separatrices.",
+			equations: [{
+				label: "Double-Well Lyapunov & Basin Boundary",
+				latex: "\\begin{aligned} E(x,v) &= \\frac{1}{2}v^2 - \\frac{1}{2}x^2 + \\frac{1}{4}x^4 \\\\ \\mathcal{B}(x^*) &= \\{\\mathbf{x}_0 : \\lim_{t\\to\\infty}\\mathbf{x}(t;\\mathbf{x}_0) = \\mathbf{x}^*\\} \\end{aligned}",
+				context: "Without damping, E=0 forms the figure-8 homoclinic separatrix; damping turns it into spiraling basin boundaries."
+			}]
+		},
+		visualExplanation: {
+			description: "A figure-8 separatrix through the central saddle divides trapped oscillations inside each well from large-amplitude orbits spanning both wells.",
+			diagram: {
+				kind: "nd-phase-portraits",
+				caption: "Separatrices organize global phase portraits into distinct dynamical regimes and basins of attraction."
+			}
+		},
+		workedExample: {
+			title: "Separating Bounded and Unbounded Pendulum Orbits",
+			problem: "For the undamped pendulum $\\ddot{\\theta} + \\omega_0^2 \\sin\\theta = 0$, at what threshold energy $E_c$ does libration transition into continuous rotation?",
+			given: ["E = \\frac{1}{2}mL^2\\dot{\\theta}^2 + mgL(1 - \\cos\\theta)", "\\omega_0^2 = g/L"],
+			steps: [{
+				explanation: "Evaluate the potential energy at the inverted saddle equilibrium $\\theta = \\pi$, $\\dot{\\theta} = 0$.",
+				math: "E_c = mgL(1 - \\cos\\pi) = 2mgL"
+			}],
+			answer: "E = 2mgL defines the pendulum separatrix: E < 2mgL oscillates back and forth, while E > 2mgL rotates over the top."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "What geometric curve separates two competing basins of attraction in a damped bistable oscillator?",
+			options: [
+				"The stable manifold (separatrix) entering an intermediate saddle equilibrium",
+				"The horizontal axis v = 0",
+				"A circle of constant kinetic energy",
+				"The x-nullcline curve"
+			],
+			correctIndex: 0,
+			explanation: "Trajectories on the saddle’s stable manifold flow into the saddle point itself, cleanly dividing initial conditions on either side."
+		},
+		keywords: [
+			"phase portrait",
+			"separatrix",
+			"basins of attraction",
+			"manifolds",
+			"28.7"
+		]
+	},
+	{
+		id: "nd-limit-cycles",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 8,
+		sectionNumber: "28.8",
+		title: "Limit cycles",
+		shortDescription: "Self-sustained isolated periodic attractors born from nonlinear amplitude-dependent damping, independent of initial conditions.",
+		conceptIntro: "Conservative harmonic oscillators admit continuous families of closed orbits whose amplitude depends on initial energy. A **limit cycle**, by contrast, is an *isolated* closed trajectory: nearby paths spiral inward from outside or outward from inside, locking onto a single robust amplitude and frequency regardless of how the oscillator was started.",
+		physicalInterpretation: "Limit cycles power nearly every self-sustaining rhythm in physics and biology: bowed violin strings, escapement clocks, vacuum-tube circuits, beating hearts, and aeroelastic wing flutter. Energy is pumped in at small amplitudes and dissipated at large amplitudes until net cycle work balances to zero.",
+		mathematicalFormulation: {
+			summary: "The Van der Pol equation models negative damping inside $|x|<1$ and positive damping outside $|x|>1$, producing a unique attracting cycle of amplitude $A \\approx 2$.",
+			equations: [{
+				label: "Van der Pol Limit-Cycle Oscillator",
+				latex: "\\begin{aligned} \\ddot{x} - \\mu(1 - x^2)\\dot{x} + x &= 0 \\\\ \\oint_{\\Gamma} \\mu(1 - x^2)\\dot{x}^2\\,dt &= 0 \\end{aligned}",
+				context: "Average power injected over one cycle Γ vanishes exactly on the limit cycle."
+			}]
+		},
+		visualExplanation: {
+			description: "Trajectories starting inside spiral outward while trajectories starting outside spiral inward, both collapsing onto the closed loop Γ.",
+			diagram: {
+				kind: "nd-limit-cycles",
+				caption: "An attracting limit cycle draws in trajectories from both inside and outside."
+			}
+		},
+		workedExample: {
+			title: "Amplitude of a Rayleigh–Stuart Oscillator",
+			problem: "An oscillator obeys polar equations $\\dot{\\rho} = \\rho(4 - \\rho^2)$, $\\dot{\\theta} = 3$. Find the attracting limit-cycle radius and period.",
+			given: ["\\dot{\\rho} = \\rho(4 - \\rho^2)", "\\dot{\\theta} = 3"],
+			steps: [{
+				explanation: "Set $\\dot{\\rho} = 0$ for $\\rho > 0$ to find the periodic orbit radius.",
+				math: "\\rho^* = 2"
+			}, {
+				explanation: "Verify stability from $d\\dot{\\rho}/d\\rho$ at $\\rho^*=2$ and compute period $T = 2\\pi/\\dot{\\theta}$.",
+				math: "\\frac{d\\dot{\\rho}}{d\\rho}\\Big|_2 = 4 - 3(4) = -8 < 0, \\quad T = \\frac{2\\pi}{3}"
+			}],
+			answer: "All nonzero initial states converge onto a stable circular limit cycle of radius ρ* = 2 and period 2π/3."
+		},
+		simulationId: "nd-phase-stability",
+		checkYourUnderstanding: {
+			prompt: "How does an attracting limit cycle differ fundamentally from an undamped harmonic oscillator’s periodic orbit?",
+			options: [
+				"Its amplitude is fixed internally by energy balance rather than set by initial conditions",
+				"It exists only in conservative Hamiltonian systems",
+				"Its trajectory crosses itself twice per cycle",
+				"It decays asymptotically to the origin (0, 0)"
+			],
+			correctIndex: 0,
+			explanation: "Any tiny kick off a limit cycle decays right back to the same isolated closed curve Γ."
+		},
+		keywords: [
+			"limit cycle",
+			"van der pol",
+			"self-oscillation",
+			"attractor",
+			"28.8"
+		]
+	},
+	{
+		id: "nd-bifurcations-overview",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 9,
+		sectionNumber: "28.9",
+		title: "Bifurcations",
+		shortDescription: "Sudden qualitative reorganizations of phase portraits as a smooth control parameter crosses a non-hyperbolic threshold.",
+		conceptIntro: "As an external control knob $\\mu$ (such as load, drive power, Reynolds number, or temperature gradient) varies smoothly, a system’s phase portrait usually deforms gently without changing topology. Yet at critical values $\\mu = \\mu_c$, fixed points can collide, swap stability, split into new branches, or spawn oscillations—a qualitative jump called a **bifurcation**.",
+		physicalInterpretation: "Bifurcations explain how continuous parameter drift triggers abrupt physical transitions: a ruler snapping sideways under compression, smooth fluid flow breaking into oscillating eddies, or laser emission switching on above a pumping threshold.",
+		mathematicalFormulation: {
+			summary: "A local bifurcation requires hyperbolicity to fail at $\\mu_c$ so at least one Jacobian eigenvalue has zero real part.",
+			equations: [{
+				label: "Non-Hyperbolic Criticality Condition",
+				latex: "\\begin{aligned} \\mathbf{f}(\\mathbf{x}^*, \\mu_c) &= \\mathbf{0} \\\\ \\text{Re}\\,\\lambda_k\\bigl(J(\\mathbf{x}^*, \\mu_c)\\bigr) &= 0 \\end{aligned}",
+				context: "Zero real eigenvalue triggers saddle-node/pitchfork; pure imaginary pair triggers Hopf oscillation."
+			}]
+		},
+		visualExplanation: {
+			description: "Crossing a critical parameter r_c restructures the equilibrium landscape, trading one branch for multiple or oscillatory attractors.",
+			diagram: {
+				kind: "nd-bifurcations-overview",
+				caption: "At r = r_c, structural stability breaks and the steady-state diagram branches qualitatively."
+			}
+		},
+		workedExample: {
+			title: "Identifying a Bifurcation Parameter Value",
+			problem: "Find the critical value $r_c$ at which the equilibrium $x^*=0$ of $\\dot{x} = (r - 3)x - x^3$ loses stability.",
+			given: ["\\dot{x} = (r - 3)x - x^3"],
+			steps: [{
+				explanation: "Evaluate the derivative $f'(0) = \\lambda$ at $x^* = 0$ and set it to zero.",
+				math: "\\lambda(0) = r - 3 = 0 \\implies r_c = 3"
+			}],
+			answer: "At r_c = 3, the origin crosses from stable (r < 3) to unstable (r > 3)."
+		},
+		simulationId: "nd-bifurcations",
+		checkYourUnderstanding: {
+			prompt: "What mathematical event signals a local bifurcation of an equilibrium point x*(μ) at μ = μ_c?",
+			options: [
+				"At least one eigenvalue of the Jacobian crosses the imaginary axis (Re λ = 0)",
+				"All eigenvalues become purely negative and real",
+				"The control parameter μ equals zero",
+				"Total energy equals infinity"
+			],
+			correctIndex: 0,
+			explanation: "By Hartman–Grobman, hyperbolic equilibria cannot change qualitative type until an eigenvalue hits Re(λ) = 0."
+		},
+		keywords: [
+			"bifurcations",
+			"control parameter",
+			"structural stability",
+			"28.9"
+		]
+	},
+	{
+		id: "nd-saddle-node",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 10,
+		sectionNumber: "28.10",
+		title: "Saddle-node bifurcation",
+		shortDescription: "Creation or annihilation of a stable-unstable equilibrium pair at a fold point, accompanied by slow critical bottlenecks.",
+		conceptIntro: "The **saddle-node bifurcation** is the universal mechanism by which equilibrium points are created or destroyed. Near the fold threshold $r = 0$, the generic normal form is $\\dot{x} = r - x^2$: for $r < 0$ no equilibria exist, at $r = 0$ a half-stable fixed point appears, and for $r > 0$ it splits into one stable node ($+\\sqrt{r}$) and one unstable saddle/repeller ($-\\sqrt{r}$).",
+		physicalInterpretation: "Running $r$ backward past $0$ annihilates the stable operating state completely, causing the system to collapse discontinuously elsewhere—known as a tipping point. Just past annihilation ($r \\lesssim 0$), trajectories linger inside a narrow “ghost bottleneck” for time $T \\propto |r|^{-1/2}$.",
+		mathematicalFormulation: {
+			summary: "Equilibria exist solely on one side of the critical parameter, forming a parabolic fold curve $r = x^2$.",
+			equations: [{
+				label: "Saddle-Node Normal Form & Branches",
+				latex: "\\begin{aligned} \\dot{x} &= r - x^2 \\\\ x^*_{\\pm} &= \\pm\\sqrt{r} \\quad (r \\ge 0) \\end{aligned}",
+				context: "Upper branch +√r has eigenvalue -2√r < 0 (stable); lower branch -√r has +2√r > 0 (unstable)."
+			}]
+		},
+		visualExplanation: {
+			description: "No fixed points exist for r < 0; at r = 0 a parabola folds open into stable (+√r) and unstable (-√r) equilibrium branches.",
+			diagram: {
+				kind: "nd-saddle-node",
+				caption: "Saddle-node fold: two opposite-stability fixed points are born together at r = 0."
+			}
+		},
+		workedExample: {
+			title: "Overdamped Josephson / Pendulum Tipping Point",
+			problem: "A strongly damped pendulum driven by constant torque obeys $\\dot{\\theta} = \\Gamma - \\sin\\theta$. At what torque $\\Gamma_c$ do equilibria disappear via a saddle-node bifurcation?",
+			given: ["\\dot{\\theta} = \\Gamma - \\sin\\theta"],
+			steps: [{
+				explanation: "Equilibria satisfy $\\sin\\theta^* = \\Gamma$, and fold tangency requires $\\frac{d}{d\\theta}(\\Gamma - \\sin\\theta) = -\\cos\\theta^* = 0$.",
+				math: "\\theta^* = \\frac{\\pi}{2} \\implies \\Gamma_c = \\sin(\\pi/2) = 1"
+			}],
+			answer: "At Γ_c = 1, the stable rest angle and unstable top angle collide at θ = π/2 and annihilate, triggering continuous rotation for Γ > 1."
+		},
+		simulationId: "nd-bifurcations",
+		checkYourUnderstanding: {
+			prompt: "For dx/dt = r - x², how does the bottleneck passage time T across the narrow gap near x = 0 scale when r = -ε (0 < ε ≪ 1)?",
+			options: [
+				"T ∝ ε⁻¹/²",
+				"T ∝ ε",
+				"T is independent of ε",
+				"T ∝ ln(1/ε)"
+			],
+			correctIndex: 0,
+			explanation: "Integrating dx/(r - x²) from -∞ to +∞ for r = -ε yields T = π/√ε ∝ ε⁻¹/² (critical slowing down)."
+		},
+		keywords: [
+			"saddle-node bifurcation",
+			"fold",
+			"tipping point",
+			"ghost bottleneck",
+			"28.10"
+		]
+	},
+	{
+		id: "nd-pitchfork-bifurcation",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 11,
+		sectionNumber: "28.11",
+		title: "Pitchfork bifurcation",
+		shortDescription: "Spontaneous symmetry breaking in reflection-invariant systems as an origin loses stability to twin symmetric equilibria.",
+		conceptIntro: "Physical laws with left-right mirror symmetry ($x \\mapsto -x$) forbid odd quadratic terms and instead undergo **pitchfork bifurcations** governed by $\\dot{x} = rx - x^3$ (supercritical) or $\\dot{x} = rx + x^3$ (subcritical). In the supercritical case, the symmetric state $x^*=0$ turns unstable at $r=0$ while two mirror-image stable states $x^* = \\pm\\sqrt{r}$ emerge.",
+		physicalInterpretation: "Buckling of an elastic beam, magnetization of an Ising ferromagnet below the Curie temperature, and bead rotation inside a spinning hoop all exemplify pitchfork symmetry breaking: the equations remain perfectly symmetric, yet the system must choose either $+\\sqrt{r}$ or $-\\sqrt{r}$.",
+		mathematicalFormulation: {
+			summary: "Mirror symmetry forces odd polynomials in $x$; cubic saturation stabilizes the newborn asymmetric branches.",
+			equations: [{
+				label: "Supercritical Pitchfork & Quartic Potential",
+				latex: "\\begin{aligned} \\dot{x} &= r x - x^3 = -\\frac{dV}{dx} \\\\ V(x) &= -\\frac{1}{2}r x^2 + \\frac{1}{4}x^4 \\end{aligned}",
+				context: "Single well V(x) at r < 0 splits smoothly into symmetric double wells at x* = ±√r for r > 0."
+			}]
+		},
+		visualExplanation: {
+			description: "The central branch $x^*=0$ changes from solid stable to dashed unstable at $r=0$, spawning upper and lower stable prongs.",
+			diagram: {
+				kind: "nd-pitchfork-bifurcation",
+				caption: "Supercritical pitchfork: symmetry breaking yields twin symmetric stable branches ±√r."
+			}
+		},
+		workedExample: {
+			title: "Stability of Symmetric vs. Asymmetric Branches",
+			problem: "Evaluate the eigenvalue $\\lambda = f'(x^*)$ on the twin branches $x^* = \\pm\\sqrt{r}$ of $\\dot{x} = rx - x^3$ for $r > 0$.",
+			given: ["f(x) = r x - x^3", "x^* = \\pm\\sqrt{r}"],
+			steps: [{
+				explanation: "Differentiate $f(x)$ and substitute $(x^*)^2 = r$.",
+				math: "f'(x^*) = r - 3(x^*)^2 = r - 3r = -2r < 0"
+			}],
+			answer: "Both symmetry-broken branches x* = ±√r are linearly stable with eigenvalue λ = -2r, twice the instability rate λ = +r of the origin."
+		},
+		simulationId: "nd-bifurcations",
+		checkYourUnderstanding: {
+			prompt: "What symmetry property of the ODE dx/dt = f(x) typically produces a pitchfork bifurcation rather than a saddle-node or transcritical bifurcation?",
+			options: [
+				"Odd reflection symmetry f(-x) = -f(x)",
+				"Pure time-translation symmetry only",
+				"Even parity f(-x) = +f(x)",
+				"Constant positive divergence"
+			],
+			correctIndex: 0,
+			explanation: "Odd symmetry eliminates x² terms, forcing the Taylor expansion to start with rx ± x³."
+		},
+		keywords: [
+			"pitchfork bifurcation",
+			"symmetry breaking",
+			"buckling",
+			"28.11"
+		]
+	},
+	{
+		id: "nd-hopf-bifurcation",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 12,
+		sectionNumber: "28.12",
+		title: "Hopf bifurcation",
+		shortDescription: "Birth of a periodic limit cycle when a complex-conjugate pair of eigenvalues crosses the imaginary axis.",
+		conceptIntro: "Unlike saddle-node and pitchfork transitions—where a single real eigenvalue hits zero—a **Hopf bifurcation** occurs in dimensions $n \\ge 2$ when a complex-conjugate eigenvalue pair $\\lambda = \\mu \\pm i\\omega$ ($omega \\neq 0$) crosses the imaginary axis cleanly from $\\mu < 0$ to $\\mu > 0$. The resting spiral loses stability and gives birth to a self-sustained oscillation.",
+		physicalInterpretation: "Hopf bifurcations explain how steady systems suddenly start humming or oscillating: aeroelastic flutter of bridges above a critical wind speed, self-excited laser pulsing, Bénard convection rolls oscillating, and neuronal firing onset.",
+		mathematicalFormulation: {
+			summary: "In polar coordinates around the fixed point, the supercritical Hopf normal form separates amplitude growth from angular rotation.",
+			equations: [{
+				label: "Hopf Normal Form (Polar)",
+				latex: "\\begin{aligned} \\dot{\\rho} &= \\mu\\rho - \\rho^3 \\\\ \\dot{\\theta} &= \\omega + b\\rho^2 \\end{aligned}",
+				context: "At μ > 0, radius grows to ρ* = √μ while phase advances steadily near frequency ω."
+			}]
+		},
+		visualExplanation: {
+			description: "Left: conjugate eigenvalues cross from the left half-plane into the right half-plane. Right: a stable circular limit cycle of radius √μ emerges.",
+			diagram: {
+				kind: "nd-hopf-bifurcation",
+				caption: "Supercritical Hopf bifurcation turns a stable spiral into an unstable core encircled by a limit cycle."
+			}
+		},
+		workedExample: {
+			title: "Birth Radius of a Hopf Limit Cycle",
+			problem: "In the system $\\dot{x} = \\mu x - 4y - (x^2+y^2)x$, $\\dot{y} = 4x + \\mu y - (x^2+y^2)y$, find the limit-cycle radius and period for $\\mu = 0.25$.",
+			given: ["\\mu = 0.25", "\\omega = 4"],
+			steps: [{
+				explanation: "Convert to polar coordinates $\\rho^2 = x^2+y^2$ so $\\dot{\\rho} = \\mu\\rho - \\rho^3$ and $\\dot{\\theta} = 4$.",
+				math: "\\rho^* = \\sqrt{\\mu} = \\sqrt{0.25} = 0.5, \\quad T = \\frac{2\\pi}{4} = \\frac{\\pi}{2}"
+			}],
+			answer: "At μ = 0.25, trajectories spiral onto a circular limit cycle of radius ρ* = 0.5 and period π/2."
+		},
+		simulationId: "nd-bifurcations",
+		checkYourUnderstanding: {
+			prompt: "Near a supercritical Hopf bifurcation at μ > 0, how does the oscillation amplitude ρ* scale with control parameter excess μ?",
+			options: [
+				"ρ* ∝ √μ",
+				"ρ* ∝ μ",
+				"ρ* ∝ μ²",
+				"ρ* jumps immediately to a fixed nonzero value independent of μ"
+			],
+			correctIndex: 0,
+			explanation: "Balancing μρ - ρ³ = 0 gives ρ* = √μ, growing continuously from zero as a square root."
+		},
+		keywords: [
+			"hopf bifurcation",
+			"limit cycle birth",
+			"complex eigenvalues",
+			"28.12"
+		]
+	},
+	{
+		id: "nd-poincare-maps",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 13,
+		sectionNumber: "28.13",
+		title: "Poincaré maps",
+		shortDescription: "Slicing continuous flows with a transverse surface of section (or stroboscopic drive clock) to reduce trajectories to discrete iterations.",
+		conceptIntro: "Visualizing tangled 3D or 4D trajectories directly is difficult. Henri Poincaré showed that choosing an $(n-1)$-dimensional surface of section $\\Sigma$ transverse to the flow turns continuous differential evolution into a discrete **Poincaré map** $\\mathbf{x}_{k+1} = \\mathbf{P}(\\mathbf{x}_k)$ recording consecutive directed crossings.",
+		physicalInterpretation: "For periodically driven oscillators, stroboscopically flashing a camera once per drive period $T_D = 2\\pi/\\Omega$ creates an effortless Poincaré section: a period-1 orbit prints 1 stationary dot, a period-2 orbit prints 2 alternating dots, quasiperiodic motion traces a smooth closed loop, and chaos paints an intricate fractal cloud.",
+		mathematicalFormulation: {
+			summary: "Stability of a periodic orbit $\\Gamma$ in continuous time reduces exactly to fixed-point stability of $\\mathbf{P}$ via Floquet multipliers inside the unit circle.",
+			equations: [{
+				label: "First-Return Map & Stability Criterion",
+				latex: "\\begin{aligned} \\mathbf{x}_{k+1} &= \\mathbf{P}(\\mathbf{x}_k) \\\\ |\\nu_j(D\\mathbf{P})| &< 1 \\quad (\\text{stable cycle}) \\end{aligned}",
+				context: "Period-1 fixed points satisfy P(x*) = x*; multipliers ν_j leaving the unit circle trigger bifurcations."
+			}]
+		},
+		visualExplanation: {
+			description: "A continuous 3D orbit pierces the transverse plane $\\Sigma$ sequentially at points $x_0, x_1 = P(x_0), \\dots$.",
+			diagram: {
+				kind: "nd-poincare-maps",
+				caption: "Poincaré sections compress continuous periodic orbits into discrete fixed points or low-period cycles."
+			}
+		},
+		workedExample: {
+			title: "Interpreting a Stroboscopic Poincaré Section",
+			problem: "A driven damped pendulum forced at $\\Omega = \\frac{2}{3}\\text{ rad/s}$ is sampled every $T_D = 2\\pi/\\Omega$ seconds after transients settle. You observe exactly 3 repeating points in $(\\theta, \\dot{\\theta})$. What motion is the pendulum executing?",
+			given: ["\\text{Sample interval } T_D = 2\\pi/\\Omega", "3 \\text{ distinct repeating points}"],
+			steps: [{
+				explanation: "Three distinct crossings before returning to the first point indicate the true oscillation period is $3T_D$.",
+				math: "T_{\\text{orbit}} = 3 T_D = \\frac{6\\pi}{\\Omega}"
+			}],
+			answer: "The pendulum is locked into a subharmonic period-3 cycle oscillating at one-third of the driving frequency."
+		},
+		simulationId: "nd-pendulum-kam",
+		checkYourUnderstanding: {
+			prompt: "What appears in a stroboscopic Poincaré section if a driven oscillator settles into a purely period-1 steady state locked to the drive?",
+			options: [
+				"A single isolated fixed point",
+				"A dense solid disk",
+				"Two horizontal parallel lines",
+				"A filled torus cross-section"
+			],
+			correctIndex: 0,
+			explanation: "At every drive period T_D, the trajectory returns to the exact same phase-space point (θ*, ω*)."
+		},
+		keywords: [
+			"poincare map",
+			"surface of section",
+			"stroboscopic",
+			"floquet multipliers",
+			"28.13"
+		]
+	},
+	{
+		id: "nd-strange-attractors",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 14,
+		sectionNumber: "28.14",
+		title: "Strange attractors",
+		shortDescription: "Dissipative invariant sets with zero volume, infinite fractal folding, and sensitive trajectories trapped within a bounded region.",
+		conceptIntro: "Fixed points (dimension 0), limit cycles (dimension 1), and quasiperiodic tori (dimension 2) are smooth geometric manifolds. Yet 3D dissipative flows like the Lorenz atmospheric convection equations collapse zero-volume sheets onto **strange attractors**—bounded invariant sets possessing fractal self-similar layers and non-integer Hausdorff dimension.",
+		physicalInterpretation: "Think of baker’s dough: dissipation squeezes phase-space volume to zero ($\\nabla\\cdot\\mathbf{f} < 0$), while chaos stretches trajectories horizontally along the attractor and folds them back inside the bounded butterfly lobes so they never escape to infinity and never repeat.",
+		mathematicalFormulation: {
+			summary: "Edward Lorenz’s simplified Rayleigh–Bénard thermal convection model exhibits a famous two-wing strange attractor for $\\sigma=10,\\ \\beta=8/3,\\ \\rho > 24.74$.",
+			equations: [{
+				label: "Lorenz Equations & Volume Contraction",
+				latex: "\\begin{aligned} \\dot{x} &= \\sigma(y - x) \\\\ \\dot{y} &= x(\\rho - z) - y \\\\ \\dot{z} &= x y - \\beta z \\\\ \\nabla \\cdot \\mathbf{f} &= -(\\sigma + 1 + \\beta) < 0 \\end{aligned}",
+				context: "At standard values (σ=10, β=8/3), phase volumes shrink at rate -13.67 while attractor dimension is D ≈ 2.06."
+			}]
+		},
+		visualExplanation: {
+			description: "Trajectories spiral unpredictably around one convective wing before flipping cleanly across to the opposite wing without ever intersecting.",
+			diagram: {
+				kind: "nd-strange-attractors",
+				caption: "Lorenz strange attractor: zero volume in 3D, yet infinitely folded fractal leaves of dimension ~2.06."
+			}
+		},
+		workedExample: {
+			title: "Phase-Volume Collapse Rate in the Lorenz Flow",
+			problem: "For Lorenz parameters $\\sigma = 10$, $\\rho = 28$, $\\beta = 8/3$, how rapidly does an initial unit phase-space cube shrink in volume?",
+			given: ["\\sigma = 10", "\\beta = 8/3"],
+			steps: [{
+				explanation: "Compute the constant divergence $\\nabla\\cdot\\mathbf{f} = -(\\sigma + 1 + \\beta)$.",
+				math: "\\nabla \\cdot \\mathbf{f} = -(10 + 1 + 8/3) = -\\frac{41}{3} \\approx -13.67\\text{ s}^{-1}"
+			}],
+			answer: "Any 3D ellipsoid shrinks exponentially as V(t) = V(0) exp(-13.67 t), collapsing by 10⁶ in just 1 second onto the fractal attractor."
+		},
+		simulationId: "nd-maps-chaos-lorenz",
+		checkYourUnderstanding: {
+			prompt: "How can trajectories on a Lorenz attractor diverge from each other exponentially while remaining trapped inside a bounded volume that shrinks to zero?",
+			options: [
+				"Volumes shrink along one contracting direction while trajectories stretch along another direction and repeatedly fold back",
+				"Total divergence changes sign randomly every second",
+				"Trajectories cross themselves in 3D phase space",
+				"Phase-space volume expands to infinity"
+			],
+			correctIndex: 0,
+			explanation: "Stretching plus folding within a contracting 3D flow creates infinitely thin fractal sheets (one positive, two negative Lyapunov directions whose sum is negative)."
+		},
+		keywords: [
+			"strange attractor",
+			"lorenz attractor",
+			"fractal dimension",
+			"28.14"
+		]
+	},
+	{
+		id: "nd-deterministic-chaos",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 15,
+		sectionNumber: "28.15",
+		title: "Deterministic chaos",
+		shortDescription: "Bounded, sustained aperiodic behavior emerging purely from exact noise-free differential or difference equations.",
+		conceptIntro: "Before the 1960s, erratic time series were assumed to stem either from external random noise or from interactions among thousands of independent degrees of freedom. **Deterministic chaos** shatters that view: even a low-dimensional system with just three state variables and zero stochastic noise can evolve in a completely bounded, forever aperiodic, apparently random manner.",
+		physicalInterpretation: "“Deterministic” means the governing rule uniquely determines future states from exact initial data; “chaotic” means long-term orbits never settle into periodic repetition and exhibit broad continuous Fourier power spectra indistinguishable from white or colored noise.",
+		mathematicalFormulation: {
+			summary: "Chaos is mathematically characterized by three ingredients (Devaney / Strogatz): bounded aperiodic long-term orbits, deterministic dynamics, and sensitive dependence on initial conditions.",
+			equations: [{
+				label: "Three Hallmarks of Chaos",
+				latex: "\\begin{aligned} &\\text{1. Deterministic: } \\dot{\\mathbf{x}} = \\mathbf{f}(\\mathbf{x}) \\\\ &\\text{2. Bounded & aperiodic as } t\\to\\infty \\\\ &\\text{3. } \\lambda_{\\max} > 0 \\text{ (exponential sensitivity)} \\end{aligned}",
+				context: "All three hold simultaneously without any random forcing term."
+			}]
+		},
+		visualExplanation: {
+			description: "An erratic time signal bounces indefinitely between fixed upper and lower bounds without settling into a repeating wave.",
+			diagram: {
+				kind: "nd-deterministic-chaos",
+				caption: "Chaotic time series: strictly bounded and deterministic, yet aperiodic for all t > 0."
+			}
+		},
+		workedExample: {
+			title: "Distinguishing Quasiperiodicity from Chaos",
+			problem: "An orbit $x(t) = \\cos(t) + \\cos(\\sqrt{2}\\,t)$ never repeats identically. Why is it *not* chaotic?",
+			given: ["x(t) = \\cos(t) + \\cos(\\sqrt{2}\\,t)"],
+			steps: [{
+				explanation: "Inspect its power spectrum and response to a tiny shift in initial phase $\\delta_0$.",
+				math: "|\\Delta x(t)| \\le |\\Delta\\phi_1| + |\\Delta\\phi_2| = \\text{const (no } e^{\\lambda t}\\text{ growth)}"
+			}],
+			answer: "Although aperiodic (quasiperiodic on a 2-torus), nearby trajectories stay within δ₀ forever (λ = 0) rather than diverging exponentially."
+		},
+		simulationId: "nd-maps-chaos-lorenz",
+		checkYourUnderstanding: {
+			prompt: "Which observable distinguishes true deterministic chaos from quasiperiodic multi-frequency oscillation?",
+			options: [
+				"Positive maximal Lyapunov exponent (exponential separation of nearby orbits)",
+				"Absence of an exact repeating period",
+				"Bounded displacement amplitude",
+				"Two non-commensurate oscillation frequencies"
+			],
+			correctIndex: 0,
+			explanation: "Quasiperiodic orbits never repeat either, but their separation grows at most linearly or stays bounded (λ_max = 0), whereas chaos has λ_max > 0."
+		},
+		keywords: [
+			"deterministic chaos",
+			"aperiodic",
+			"continuous spectrum",
+			"28.15"
+		]
+	},
+	{
+		id: "nd-sensitive-dependence",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 16,
+		sectionNumber: "28.16",
+		title: "Sensitive dependence on initial conditions",
+		shortDescription: "How exponential amplification of initial measurement errors imposes a fundamental logarithmic horizon on practical prediction.",
+		conceptIntro: "If two nearly identical chaotic trajectories begin separated by a microscopic uncertainty $\\delta_0 = \\|\\Delta\\mathbf{x}(0)\\|$, their separation grows exponentially as $\\|\\Delta\\mathbf{x}(t)\\| \\approx \\delta_0 e^{\\lambda t}$ until reaching the attractor’s global size. Beyond this **predictability horizon** $t_p$, the trajectories become completely uncorrelated.",
+		physicalInterpretation: "Lorenz’s famous “butterfly effect” highlights the brutal tyranny of logarithms: reducing your initial weather measurement error by a factor of $1{,}000$ only buys an extra $\\Delta t_p = \\lambda^{-1}\\ln(1000)$ days of reliable forecast—not a thousandfold longer forecast!",
+		mathematicalFormulation: {
+			summary: "A tolerance limit $\\delta_{\\text{tol}}$ defines the practical predictability time $t_p$ logarithmically in terms of initial precision $\\delta_0$.",
+			equations: [{
+				label: "Predictability Horizon Formula",
+				latex: "\\begin{aligned} \\|\\delta(t)\\| &\\approx \\delta_0 e^{\\lambda t} \\\\ t_p &= \\frac{1}{\\lambda}\\ln\\!\\left(\\frac{\\delta_{\\text{tol}}}{\\delta_0}\\right) \\end{aligned}",
+				context: "Improving initial precision by 10× extends the forecast horizon only by ln(10)/λ."
+			}]
+		},
+		visualExplanation: {
+			description: "Two twin trajectories start virtually overlapping, track identically up to horizon t_p, and then diverge onto totally unrelated attractor wings.",
+			diagram: {
+				kind: "nd-sensitive-dependence",
+				caption: "Twin orbits stay synchronized up to predictability horizon t_p before diverging macroscopically."
+			}
+		},
+		workedExample: {
+			title: "Extending a Chaotic Forecast Horizon",
+			problem: "A chaotic fluid flow has $\\lambda = 0.5\\text{ day}^{-1}$ and loses usefulness when error hits $\\delta_{\\text{tol}} = 10^{-1}$. If initial uncertainty $\\delta_0 = 10^{-4}$ is improved to $10^{-7}$, how many extra forecast days are gained?",
+			given: ["\\lambda = 0.5\\text{ day}^{-1}", "\\delta_0: 10^{-4} \\to 10^{-7}"],
+			steps: [{
+				explanation: "Compute $\\Delta t_p = \\frac{1}{\\lambda}\\ln(\\delta_{0,\\text{old}}/\\delta_{0,\\text{new}})$.",
+				math: "\\Delta t_p = \\frac{1}{0.5}\\ln(10^3) = 2 \\times 6.908 \\approx 13.8\\text{ days}"
+			}],
+			answer: "A 1000-fold improvement in sensor accuracy extends predictability by only ~13.8 days."
+		},
+		simulationId: "nd-maps-chaos-lorenz",
+		checkYourUnderstanding: {
+			prompt: "Suppose a chaotic system has λ = 1 s⁻¹ and current predictability horizon t_p = 10 s. Roughly what happens if you make the initial measurement 100 times more accurate?",
+			options: [
+				"t_p increases modestly by ln(100) ≈ 4.6 s",
+				"t_p increases by a factor of 100 to 1000 s",
+				"The system ceases to be chaotic",
+				"t_p doubles to 20 s"
+			],
+			correctIndex: 0,
+			explanation: "Predictability time scales logarithmically with initial accuracy: Δt_p = (1/λ) ln(100) ≈ 4.6 s."
+		},
+		keywords: [
+			"sensitive dependence",
+			"butterfly effect",
+			"predictability horizon",
+			"28.16"
+		]
+	},
+	{
+		id: "nd-lyapunov-exponents",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 17,
+		sectionNumber: "28.17",
+		title: "Lyapunov exponents",
+		shortDescription: "Quantitative spectrum of average exponential stretching and contraction rates along tangent directions of an attractor.",
+		conceptIntro: "To turn sensitive dependence into an exact invariant number, we track how an infinitesimal tangent sphere of initial displacements deforms along an orbit $\\mathbf{x}(t)$. Each principal axis stretches or shrinks asymptotically at an average exponential rate $\\lambda_i$ called a **Lyapunov exponent**, ordered $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_n$.",
+		physicalInterpretation: "A positive maximal exponent ($\\lambda_1 > 0$) is the definitive quantitative fingerprint of chaos. In a continuous bounded flow that never hits a fixed point, one exponent along the flow direction is always zero ($\\lambda_\\parallel = 0$), and for any dissipative system the sum $\\sum \\lambda_i = \\langle\\nabla\\cdot\\mathbf{f}\\rangle < 0$.",
+		mathematicalFormulation: {
+			summary: "For 1D maps $x_{n+1} = f(x_n)$, $\\lambda$ averages $\\ln|f'(x_k)|$ along the orbit; for continuous ODEs, periodic tangent renormalization avoids numerical overflow.",
+			equations: [{
+				label: "Lyapunov Definitions (ODE & 1D Map)",
+				latex: "\\begin{aligned} \\lambda_1 &= \\lim_{t\\to\\infty}\\frac{1}{t}\\ln\\frac{\\|\\delta\\mathbf{x}(t)\\|}{\\|\\delta\\mathbf{x}(0)\\|} \\\\ \\lambda_{\\text{1D}} &= \\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{k=0}^{N-1}\\ln|f'(x_k)| \\end{aligned}",
+				context: "λ > 0 signals chaos; λ < 0 signals periodic stability; λ = 0 signals neutrally stable or bifurcation points."
+			}]
+		},
+		visualExplanation: {
+			description: "Plotting ln(|δ(t)|/δ₀) against time shows an initial linear ramp of slope λ > 0 before saturation at the attractor width.",
+			diagram: {
+				kind: "nd-lyapunov-exponents",
+				caption: "The slope of ln(δ/δ₀) vs. t yields the maximal Lyapunov exponent λ₁."
+			}
+		},
+		workedExample: {
+			title: "Lyapunov Exponent of a Superstable vs. Chaotic Map",
+			problem: "Calculate the exact Lyapunov exponent of the period-1 fixed point $x^* = 1 - 1/r$ of the logistic map $f(x) = rx(1-x)$ at $r = 2.8$.",
+			given: ["f'(x) = r(1 - 2x)", "r = 2.8"],
+			steps: [{
+				explanation: "Find $x^* = 1 - 1/2.8 = 1.8/2.8 = 9/14$, then evaluate $f'(x^*)$.",
+				math: "f'(x^*) = r(1 - 2(1 - 1/r)) = 2 - r = 2 - 2.8 = -0.8"
+			}, {
+				explanation: "Take the natural logarithm of $|f'(x^*)|$.",
+				math: "\\lambda = \\ln|-0.8| = \\ln(0.8) \\approx -0.223"
+			}],
+			answer: "Since λ ≈ -0.223 < 0, perturbations contract exponentially toward the stable fixed point."
+		},
+		simulationId: "nd-maps-chaos-lorenz",
+		checkYourUnderstanding: {
+			prompt: "For a non-fixed-point chaotic attractor in a 3D continuous autonomous dissipative ODE, what are the signs of the three Lyapunov exponents (λ₁, λ₂, λ₃)?",
+			options: [
+				"(+, 0, −)",
+				"(+, +, +)",
+				"(−, −, −)",
+				"(0, 0, −)"
+			],
+			correctIndex: 0,
+			explanation: "One exponent is positive (chaos), one is zero (neutral shift along the flow vector), and the third is negative strongly enough that λ₁ + 0 + λ₃ < 0."
+		},
+		keywords: [
+			"lyapunov exponents",
+			"lyapunov spectrum",
+			"renormalization",
+			"28.17"
+		]
+	},
+	{
+		id: "nd-logistic-map",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 18,
+		sectionNumber: "28.18",
+		title: "Logistic map",
+		shortDescription: "The canonical 1D discrete model illustrating period-doubling cascades to chaos and Feigenbaum’s universal constant δ ≈ 4.669.",
+		conceptIntro: "Robert May’s **logistic map** $x_{n+1} = r x_n (1 - x_n)$ ($x_n \\in [0,1]$, $r \\in [0,4]$) demonstrates how the simplest possible quadratic recursion generates an astonishingly rich cascade into chaos. As $r$ rises past $3$, the stable population splits into a period-2 cycle, then period-4, period-8, and so on until full chaos erupts at $r_\\infty \\approx 3.56995$.",
+		physicalInterpretation: "Mitchell Feigenbaum discovered that the ratio of successive parameter intervals $\\delta = \\lim_{k\\to\\infty} \\frac{r_k - r_{k-1}}{r_{k+1} - r_k} = 4.6692016\\dots$ is a **universal constant** shared by *every* unimodal quadratic-maximum map—allowing engineers to predict chaotic onset in fluid convection, lasers, and circuits without solving PDEs.",
+		mathematicalFormulation: {
+			summary: "Each period-doubling bifurcation occurs when the multiplier $f'(x^*)$ of the composite $2^k$-iterate crosses $-1$.",
+			equations: [{
+				label: "Logistic Recursion & Feigenbaum Ratio",
+				latex: "\\begin{aligned} x_{n+1} &= r x_n (1 - x_n) \\\\ \\delta &= \\lim_{k\\to\\infty}\\frac{r_k - r_{k-1}}{r_{k+1} - r_k} \\approx 4.6692 \\end{aligned}",
+				context: "Period-1 → 2 at r₁=3.0; 2 → 4 at r₂≈3.4495; chaos accumulates at r∞ ≈ 3.56995 with periodic windows inside."
+			}]
+		},
+		visualExplanation: {
+			description: "The bifurcation tree splits cleanly at $r=3$, doubles repeatedly toward $r_\\infty \\approx 3.57$, and opens into dense chaotic bands punctured by period-3 windows.",
+			diagram: {
+				kind: "nd-logistic-map",
+				caption: "Period-doubling route to chaos in the logistic map xₙ₊₁ = r xₙ(1 - xₙ)."
+			}
+		},
+		workedExample: {
+			title: "Period-Doubling Threshold at r = 3",
+			problem: "Prove algebraically that the non-zero fixed point $x^* = 1 - 1/r$ loses stability at $r_1 = 3$.",
+			given: ["x^* = 1 - 1/r", "f'(x) = r(1 - 2x)"],
+			steps: [{
+				explanation: "Evaluate the derivative at $x^*$ and find where $|f'(x^*)| = 1$.",
+				math: "f'(x^*) = r\\left(1 - 2 + \\frac{2}{r}\\right) = 2 - r"
+			}, {
+				explanation: "For $r > 1$, stability holds when $-1 < 2 - r < 1$.",
+				math: "2 - r = -1 \\implies r_1 = 3"
+			}],
+			answer: "At r₁ = 3, the multiplier crosses -1 (flip bifurcation), destabilizing x* into an oscillating period-2 cycle."
+		},
+		simulationId: "nd-maps-chaos-lorenz",
+		checkYourUnderstanding: {
+			prompt: "Even deep inside the chaotic regime r > 3.57 of the logistic map, narrow white vertical gaps (such as at r ≈ 3.83) appear in the bifurcation diagram. What are they?",
+			options: [
+				"Periodic windows (e.g., period-3 cycles) where λ drops back below zero",
+				"Numerical integration failures where x escapes [0, 1]",
+				"Points where r equals zero",
+				"Fixed points at x* = 0"
+			],
+			correctIndex: 0,
+			explanation: "At r ≈ 3.8284, a tangent (saddle-node) bifurcation births a stable period-3 window that then period-doubles (3, 6, 12...) back into chaos."
+		},
+		keywords: [
+			"logistic map",
+			"period doubling",
+			"feigenbaum constant",
+			"cobweb diagram",
+			"28.18"
+		]
+	},
+	{
+		id: "nd-driven-damped-pendulum",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 19,
+		sectionNumber: "28.19",
+		title: "Driven damped pendulum",
+		shortDescription: "Transition from phase-locked periodic swings to symmetry breaking, period-doubling cascades, and chaotic tumbling under periodic torque.",
+		conceptIntro: "A linear damped pendulum driven by a sinusoid settles predictably to one unique oscillation at the driving frequency. Retaining the physical $\\sin\\theta$ torque changes everything: the **driven damped pendulum** $\\ddot{\\theta} + \\gamma\\dot{\\theta} + \\sin\\theta = F\\cos(\\Omega t)$ lives in 3D extended phase space $(\\theta, \\dot{\\theta}, \\phi=\\Omega t)$ and displays hysteresis, symmetry-breaking tilts, period doubling, and deterministic chaotic tumbling.",
+		physicalInterpretation: "Viewed through a stroboscopic Poincaré section at drive phase $\\phi = 0 \\pmod{2\\pi}$, moderate forcing locks smoothly into left/right tilted periodic orbits, whereas stronger forcing fractures those dots into a layered fractal chaotic attractor.",
+		mathematicalFormulation: {
+			summary: "Writing the forced ODE in dimensionless variables reveals three governing parameters: damping $\\gamma$, drive amplitude $F$, and drive frequency ratio $\\Omega$.",
+			equations: [{
+				label: "Forced Pendulum & Extended State Space",
+				latex: "\\begin{aligned} \\dot{\\theta} &= \\omega \\\\ \\dot{\\omega} &= F\\cos\\phi - \\gamma\\omega - \\sin\\theta \\\\ \\dot{\\phi} &= \\Omega \\end{aligned}",
+				context: "Phase space is the 3D cylinder S¹ × ℝ × S¹, easily satisfying the Poincaré–Bendixson dimension ≥ 3 rule for chaos."
+			}]
+		},
+		visualExplanation: {
+			description: "Left: forced damped pendulum driven at frequency Ω. Right: strobing once per cycle traces a layered strange attractor in (θ, ω).",
+			diagram: {
+				kind: "nd-driven-damped-pendulum",
+				caption: "Stroboscopic Poincaré sampling exposes strange fractal geometry in the chaotic driven pendulum."
+			}
+		},
+		workedExample: {
+			title: "Why the Driven Pendulum Needs Extended 3D Space for Chaos",
+			problem: "An undriven damped pendulum cannot exhibit chaos, yet adding $F\\cos(\\Omega t)$ makes chaos possible. Why?",
+			given: ["\\ddot{\\theta} + \\gamma\\dot{\\theta} + \\sin\\theta = F\\cos(\\Omega t)"],
+			steps: [{
+				explanation: "Count independent first-order state variables when $F \\neq 0$.",
+				math: "\\text{State} = (\\theta, \\omega, \\phi=\\Omega t) \\implies \\text{dimension } n = 3"
+			}],
+			answer: "Time-dependent forcing supplies a third state coordinate φ = Ωt, lifting the flow out of 2D where Poincaré–Bendixson forbids chaos."
+		},
+		simulationId: "nd-pendulum-kam",
+		checkYourUnderstanding: {
+			prompt: "For fixed damping γ = 0.5 and drive frequency Ω = 2/3, how does the driven pendulum commonly enter chaos as torque amplitude F increases?",
+			options: [
+				"Through symmetry breaking followed by a period-doubling cascade (1 → 2 → 4 → ... → chaos)",
+				"Only by increasing damping γ to infinity",
+				"By reversing time symmetry",
+				"Without ever having a stable periodic state at small F"
+			],
+			correctIndex: 0,
+			explanation: "At low F, a symmetric oscillation locks to the drive; raising F breaks left-right symmetry and cascades through period doublings into chaos."
+		},
+		keywords: [
+			"driven damped pendulum",
+			"stroboscopic map",
+			"chaos transition",
+			"28.19"
+		]
+	},
+	{
+		id: "nd-double-pendulum",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 20,
+		sectionNumber: "28.20",
+		title: "Double pendulum",
+		shortDescription: "Two coupled hinged pendulums conserving exact mechanical energy while displaying dramatic high-energy conservative chaos.",
+		conceptIntro: "Attaching a second swinging bob to the end of a first pendulum requires no external motor and no friction to generate mesmerizing unpredictability. Because its two angles $(\\theta_1, \\theta_2)$ and conjugate momenta $(p_1, p_2)$ evolve in a **4-dimensional phase space**, total energy conservation confines trajectories only to a 3D hypersurface—leaving ample room for wild chaotic tumbling.",
+		physicalInterpretation: "At very tiny angles, the double pendulum decouples neatly into two regular normal modes (in-phase and out-of-phase). Once released near horizontal or inverted angles, centrifugal and gravitational couplings exchange energy erratically between arms, flipping unpredictably after only a few swings.",
+		mathematicalFormulation: {
+			summary: "Obtained via the Euler–Lagrange equations, the coupled nonlinear accelerations depend sensitively on the angle difference $\\Delta = \\theta_1 - \\theta_2$.",
+			equations: [{
+				label: "Double-Pendulum Lagrangian & Energy",
+				latex: "\\begin{aligned} L &= \\frac{1}{2}(m_1+m_2)L_1^2\\dot{\\theta}_1^2 + \\frac{1}{2}m_2 L_2^2\\dot{\\theta}_2^2 \\\\ &\\quad + m_2 L_1 L_2 \\dot{\\theta}_1\\dot{\\theta}_2\\cos(\\theta_1-\\theta_2) - V \\\\ E &= T + V = \\text{const} \\end{aligned}",
+				context: "With no explicit time dependence, energy E is conserved identically even during chaotic flips."
+			}]
+		},
+		visualExplanation: {
+			description: "Twin double pendulums released just 0.001 rad apart swing identically at first, then rapidly split into opposite orientations while conserving identical energy.",
+			diagram: {
+				kind: "nd-double-pendulum",
+				caption: "Identical-energy twin double pendulums diverge rapidly at large release angles."
+			}
+		},
+		workedExample: {
+			title: "Phase-Space Dimension on a Constant-Energy Shell",
+			problem: "For an isolated double pendulum, why is the system integrable at tiny amplitudes yet chaotic at large energies?",
+			given: ["\\dim(\\text{Phase Space}) = 4", "E = T + V = \\text{const}"],
+			steps: [{
+				explanation: "Compare the number of degrees of freedom ($N=2$) against known conserved quantities.",
+				math: "\\text{Only } 1 \\text{ exact invariant } (E) < N = 2 \\text{ DOF}"
+			}],
+			answer: "At tiny angles a second approximate invariant (normal-mode energy) makes it integrable; at high energy that symmetry breaks, leaving a chaotic 3D energy shell."
+		},
+		simulationId: "nd-pendulum-kam",
+		checkYourUnderstanding: {
+			prompt: "During chaotic motion of an ideal frictionless double pendulum, what happens to its total mechanical energy E?",
+			options: [
+				"It remains strictly constant at all times",
+				"It grows exponentially along with λ₁",
+				"It shrinks exponentially to zero",
+				"It fluctuates randomly around zero"
+			],
+			correctIndex: 0,
+			explanation: "Chaos does not require dissipation: the double pendulum is a conservative autonomous Hamiltonian system, so dE/dt = 0 identically."
+		},
+		keywords: [
+			"double pendulum",
+			"conservative chaos",
+			"4d phase space",
+			"28.20"
+		]
+	},
+	{
+		id: "nd-hamiltonian-chaos",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 21,
+		sectionNumber: "28.21",
+		title: "Hamiltonian chaos",
+		shortDescription: "Area-preserving chaotic seas and resonant Poincaré–Birkhoff island chains in conservative symplectic dynamics without attractors.",
+		conceptIntro: "Because Hamiltonian phase flows obey Liouville’s theorem ($\\nabla\\cdot\\mathbf{f} = 0$, $\\det(DM) = 1$), **Hamiltonian systems cannot possess attractors**. No volumes ever shrink onto a limit cycle or strange attractor; instead, conservative phase space becomes a rich mosaic where smooth regular orbits sit beside resonant **elliptic islands** surrounded by chaotic **stochastic seas**.",
+		physicalInterpretation: "Hamiltonian chaos governs beam stability in particle accelerators, planetary eccentricity drift in the solar system, and magnetic field-line wandering inside tokamak fusion reactors. Its canonical toy model is the area-preserving **Chirikov standard map** on a 2-torus.",
+		mathematicalFormulation: {
+			summary: "The Chirikov standard map models a periodically kicked rotor whose Jacobian determinant is identically $1$, preserving phase area on every step.",
+			equations: [{
+				label: "Chirikov Standard Map",
+				latex: "\\begin{aligned} p_{n+1} &= p_n + K\\sin\\theta_n \\\\ \\theta_{n+1} &= (\\theta_n + p_{n+1}) \\bmod 2\\pi \\\\ \\det\\!\\left(\\frac{\\partial(\\theta_{n+1}, p_{n+1})}{\\partial(\\theta_n, p_n)}\\right) &= 1 \\end{aligned}",
+				context: "K=0 is integrable free rotation; increasing K breaks separatrix layers into growing chaotic webs."
+			}]
+		},
+		visualExplanation: {
+			description: "Regular smooth curves trap concentric elliptic island chains while points initialized near unstable resonances wander across a speckled stochastic web.",
+			diagram: {
+				kind: "nd-hamiltonian-chaos",
+				caption: "Mixed conservative phase space: regular KAM curves, island chains, and a stochastic sea."
+			}
+		},
+		workedExample: {
+			title: "Verifying Symplectic Area Preservation in the Standard Map",
+			problem: "Compute the Jacobian determinant of the Chirikov standard map $(\\theta_n, p_n) \\mapsto (\\theta_{n+1}, p_{n+1})$ for arbitrary kick $K$.",
+			given: ["p_{n+1} = p_n + K\\sin\\theta_n", "\\theta_{n+1} = \\theta_n + p_{n+1}"],
+			steps: [{
+				explanation: "Evaluate the $2\\times 2$ Jacobian matrix entries using the chain rule for $\\theta_{n+1}$.",
+				math: "J = \\begin{pmatrix} 1 + K\\cos\\theta_n & 1 \\\\ K\\cos\\theta_n & 1 \\end{pmatrix}"
+			}, {
+				explanation: "Take $\\det(J)$.",
+				math: "\\det(J) = (1 + K\\cos\\theta_n)(1) - 1\\cdot(K\\cos\\theta_n) = 1"
+			}],
+			answer: "det(J) = 1 identically for all K, proving exact phase-area preservation and forbidding attracting fixed points."
+		},
+		simulationId: "nd-pendulum-kam",
+		checkYourUnderstanding: {
+			prompt: "Why can a Hamiltonian system never have an attracting fixed point or a strange attractor?",
+			options: [
+				"Liouville’s theorem enforces zero phase-space divergence (area/volume preservation), so volumes cannot contract",
+				"Hamiltonian systems cannot exhibit positive Lyapunov exponents",
+				"Every Hamiltonian system has only linear equations of motion",
+				"Phase trajectories in Hamiltonian systems always intersect at right angles"
+			],
+			correctIndex: 0,
+			explanation: "Attractors require shrinking neighborhoods of initial conditions, which contradicts Liouville volume preservation (∑ λ_i = 0)."
+		},
+		keywords: [
+			"hamiltonian chaos",
+			"chirikov standard map",
+			"area preserving",
+			"poincare-birkhoff",
+			"28.21"
+		]
+	},
+	{
+		id: "nd-kam-theory",
+		chapterId: "nonlinear-dynamics-chaos",
+		order: 22,
+		sectionNumber: "28.22",
+		title: "KAM theory",
+		shortDescription: "Kolmogorov–Arnold–Moser survival of sufficiently irrational invariant tori under weak non-integrable perturbations until critical global chaos.",
+		conceptIntro: "In Chapter 26 we saw that an integrable Hamiltonian confines orbits cleanly onto $N$-tori with winding frequencies $\\boldsymbol{\\omega}$. When a weak perturbation $\\varepsilon H_1$ destroys integrability, early physicists feared all tori would shatter into ergodic chaos. The **Kolmogorov–Arnold–Moser (KAM) theorem** proved otherwise: tori whose frequency ratios are *sufficiently irrational* deform smoothly and survive!",
+		physicalInterpretation: "Resonant tori with simple rational frequency ratios ($1:2$, $2:3$) break first into tiny island-and-chaos chains—creating, for instance, the **Kirkwood gaps** in the asteroid belt where asteroids resonate with Jupiter. Meanwhile, the most irrational “golden mean” torus ($\\omega_1/\\omega_2 = \\phi = (1+\\sqrt{5})/2$) acts as the final impenetrable barrier holding back global chaos until Greene’s critical threshold $K_c \\approx 0.971635$ in the standard map.",
+		mathematicalFormulation: {
+			summary: "A torus survives small perturbations whenever its frequencies obey a Diophantine non-resonance bound guarding against small-denominator blowup.",
+			equations: [{
+				label: "KAM Diophantine Condition & Critical Threshold",
+				latex: "\\begin{aligned} |\\mathbf{k}\\cdot\\boldsymbol{\\omega}| &\\ge \\frac{\\gamma}{\\|\\mathbf{k}\\|^{\\tau}} \\quad (\\mathbf{k}\\in\\mathbb{Z}^N\\setminus\\{\\mathbf{0}\\}) \\\\ K_c &\\approx 0.971635 \\quad (\\text{Standard Map}) \\end{aligned}",
+				context: "For K < K_c, surviving KAM curves block vertical momentum diffusion across phase space."
+			}]
+		},
+		visualExplanation: {
+			description: "Below K_c, smooth wavy KAM curves span the full horizontal phase torus and cage chaos locally; above K_c, the last golden torus dissolves, connecting stochastic transport globally.",
+			diagram: {
+				kind: "nd-kam-theory",
+				caption: "KAM transition: smooth golden-ratio invariant curves isolate chaotic pockets until breaking at K > K_c."
+			}
+		},
+		workedExample: {
+			title: "Why Resonant Tori Break First Under Perturbation",
+			problem: "In perturbative canonical series, correction denominators take the form $\\mathbf{k}\\cdot\\boldsymbol{\\omega} = k_1\\omega_1 + k_2\\omega_2$. Why is the golden ratio $\\omega_1/\\omega_2 = \\frac{1+\\sqrt{5}}{2}$ maximally resistant to breakup?",
+			given: ["\\text{Denominator } |k_1\\omega_1 + k_2\\omega_2|", "\\phi = \\frac{1+\\sqrt{5}}{2} = [1; 1, 1, 1, \\dots]"],
+			steps: [{
+				explanation: "Compare rational approximants $p/q$ to $\\phi$ versus a rational $1/2$ or $\\pi$.",
+				math: "\\left|\\phi - \\frac{p}{q}\\right| \\gtrsim \\frac{1}{\\sqrt{5}\\,q^2} \\quad (\\text{worst-approximable irrational})"
+			}],
+			answer: "Because φ has an all-ones continued fraction, rational multiples k₁/k₂ approach it more slowly than any other real number, keeping small denominators largest."
+		},
+		simulationId: "nd-pendulum-kam",
+		checkYourUnderstanding: {
+			prompt: "In the Chirikov standard map, what major dynamical change happens when the kick strength K exceeds Greene’s critical threshold K_c ≈ 0.9716?",
+			options: [
+				"The last spanning golden-ratio KAM torus breaks, allowing global chaotic momentum diffusion across all p",
+				"Every periodic orbit disappears simultaneously",
+				"Phase-space area ceases to be conserved",
+				"All orbits collapse onto the origin (0, 0)"
+			],
+			correctIndex: 0,
+			explanation: "While unbroken KAM curves span θ ∈ [0, 2π), they form impenetrable walls bounding p; once the last golden KAM curve shatters at K_c, chaotic trajectories wander freely across the whole cylinder."
+		},
+		keywords: [
+			"KAM theorem",
+			"diophantine condition",
+			"golden torus",
+			"kirkwood gaps",
+			"28.22"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/nonlinearDynamics/exercises.ts
+var NONLINEAR_DYNAMICS_EXERCISES = [
+	{
+		id: "nd-q1",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-equilibrium-points",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Find the largest positive equilibrium position $x^*$ of the autonomous system $\\dot{x} = v$, $\\dot{v} = 9x - x^3 - 0.5v$.",
+		numericAnswer: 3,
+		numericTolerance: .05,
+		unit: "m",
+		explanation: "At an equilibrium, ẋ = v = 0 and 9x - x³ = x(9 - x²) = 0, giving x* ∈ {-3, 0, +3}. The largest positive equilibrium is x* = 3 m."
+	},
+	{
+		id: "nd-q2",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-jacobian-linearization",
+		difficulty: "Easy",
+		type: "diagram",
+		prompt: "Using the Jacobian matrix $J = \\begin{pmatrix} 0 & 1 \\\\ -5 & -2 \\end{pmatrix}$ shown in the phase diagram, classify the equilibrium point at the origin.",
+		diagram: {
+			kind: "nd-jacobian-stability",
+			title: "Linearized equilibrium with tr(J) = -2, det(J) = 5"
+		},
+		options: [
+			"Stable spiral",
+			"Saddle point",
+			"Unstable spiral",
+			"Stable node"
+		],
+		correctOptionIndex: 0,
+		explanation: "Here τ = tr(J) = -2 < 0, Δ = det(J) = +5 > 0, and discriminant τ² - 4Δ = 4 - 20 = -16 < 0. Negative trace with negative discriminant gives complex eigenvalues λ = -1 ± 2i, a stable spiral."
+	},
+	{
+		id: "nd-q3",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-linear-nonlinear",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: In a nonlinear oscillator such as the undamped Duffing oscillator, doubling the initial displacement leaves the oscillation period unchanged.",
+		options: ["True", "False"],
+		correctOptionIndex: 1,
+		explanation: "False. Amplitude-independent period (isochronism) holds only for strictly linear harmonic oscillators. Nonlinear restoring forces shift frequency with amplitude."
+	},
+	{
+		id: "nd-q4",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-phase-space",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "Compute the constant phase-space divergence rate $\\nabla\\cdot\\mathbf{f}$ (in $\\text{s}^{-1}$) for the Lorenz equations with $\\sigma = 10$ and $\\beta = 3$.",
+		numericAnswer: -14,
+		numericTolerance: .05,
+		unit: "s⁻¹",
+		explanation: "For the Lorenz system, ∂ẋ/∂x + ∂ẏ/∂y + ∂ż/∂z = -σ - 1 - β = -10 - 1 - 3 = -14 s⁻¹."
+	},
+	{
+		id: "nd-q5",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-limit-cycles",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "An oscillator described in polar coordinates obeys $\\dot{\\rho} = \\rho(9 - \\rho^2)$ and $\\dot{\\theta} = 2$. What is the radius $\\rho^*$ of its attracting limit cycle?",
+		numericAnswer: 3,
+		numericTolerance: .05,
+		unit: "units",
+		explanation: "Setting dρ/dt = 0 for ρ > 0 yields 9 - ρ² = 0, so ρ* = 3. Because f'(3) = 9 - 3(9) = -18 < 0, the cycle at ρ* = 3 is asymptotically stable."
+	},
+	{
+		id: "nd-q6",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-pitchfork-bifurcation",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "Consider the supercritical pitchfork system $\\dot{x} = rx - x^3$ at $r = 0.64$. Which statement describes its equilibria and stability?",
+		options: [
+			"x* = 0 is unstable, while x* = ±0.8 are both stable",
+			"x* = 0 is stable, while x* = ±0.8 are unstable",
+			"Only x* = 0 exists and it is stable",
+			"There are no real fixed points for r > 0"
+		],
+		correctOptionIndex: 0,
+		explanation: "For r > 0, f'(0) = r = +0.64 > 0 (unstable), whereas the symmetric branches x* = ±√0.64 = ±0.8 have f'(±0.8) = -2r = -1.28 < 0 (stable)."
+	},
+	{
+		id: "nd-q7",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-hopf-bifurcation",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "How does the Jacobian eigenvalue spectrum at the origin behave as a parameter $\\mu$ crosses a generic supercritical Hopf bifurcation?",
+		options: [
+			"A complex-conjugate eigenvalue pair crosses the imaginary axis from Re(λ) < 0 to Re(λ) > 0 with Im(λ) ≠ 0",
+			"A single real eigenvalue crosses zero while all others remain positive",
+			"Two real eigenvalues collide at the origin and turn into a saddle",
+			"Every eigenvalue remains identically zero across all μ"
+		],
+		correctOptionIndex: 0,
+		explanation: "Unlike saddle-node or pitchfork bifurcations (one real λ hitting 0), a Hopf bifurcation occurs when complex-conjugate eigenvalues cross Re(λ) = 0 with nonzero frequency ω."
+	},
+	{
+		id: "nd-q8",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-logistic-map",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the period-doubling cascade diagram shown for the logistic map $x_{n+1} = r x_n(1-x_n)$, what periodicity does the stable attractor have immediately between $r_1 = 3.0$ and $r_2 \\approx 3.449$?",
+		diagram: {
+			kind: "nd-logistic-feigenbaum",
+			title: "Logistic map period-doubling cascade thresholds"
+		},
+		options: [
+			"Period-2 cycle",
+			"Period-1 fixed point",
+			"Period-4 cycle",
+			"Chaotic band"
+		],
+		correctOptionIndex: 0,
+		explanation: "At r₁ = 3, the fixed point destabilizes via a flip bifurcation into an alternating period-2 cycle that persists until r₂ = 1 + √6 ≈ 3.4495."
+	},
+	{
+		id: "nd-q9",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-lyapunov-exponents",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "Calculate the exact 1D Lyapunov exponent $\\lambda$ of the fixed point $x^* = 1 - 1/r$ of the logistic map at $r = 2.5$ (where $|f'(x^*)| = |2 - r|$).",
+		numericAnswer: -.693,
+		numericTolerance: .02,
+		unit: "step⁻¹",
+		explanation: "At r = 2.5, f'(x*) = 2 - 2.5 = -0.5. Thus λ = ln|f'(x*)| = ln(0.5) = -ln(2) ≈ -0.693 per iteration."
+	},
+	{
+		id: "nd-q10",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-sensitive-dependence",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "For the chaotic divergence curve plotted in the diagram ($\\lambda = 0.90\\text{ s}^{-1}$, $\\delta_0 = 10^{-6}$, tolerance $\\delta_c = 10^{-2}$), compute the predictability horizon $t_p = \\frac{1}{\\lambda}\\ln(\\delta_c/\\delta_0)$.",
+		diagram: {
+			kind: "nd-lorenz-lyapunov",
+			title: "Exponential separation growth up to predictability horizon"
+		},
+		numericAnswer: 10.23,
+		numericTolerance: .15,
+		unit: "s",
+		explanation: "t_p = (1 / 0.90) * ln(10⁻² / 10⁻⁶) = ln(10⁴) / 0.90 = 9.2103 / 0.90 ≈ 10.23 s."
+	},
+	{
+		id: "nd-q11",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-poincare-maps",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "If a continuous 3D trajectory winds smoothly around an invariant 2-torus with an irrational frequency ratio (quasiperiodic motion), what pattern does its intersection trace on a 2D Poincaré surface of section?",
+		options: [
+			"A dense closed curve (smooth loop)",
+			"A single isolated fixed point",
+			"Two alternating points only",
+			"A curve escaping monotonically to infinity"
+		],
+		correctOptionIndex: 0,
+		explanation: "Successive irrational rotations step around the cross-section of the torus without closing, densely tracing out a smooth 1D loop on the Poincaré plane."
+	},
+	{
+		id: "nd-q12",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-double-pendulum",
+		difficulty: "Medium",
+		type: "true-false",
+		prompt: "True or False: In an ideal frictionless double pendulum swinging chaotically at high energy, the maximal Lyapunov exponent can be positive even though total mechanical energy $E = T + V$ is strictly conserved.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True. Chaotic divergence requires only boundedness and non-integrability in dimension ≥ 3 (on the 3D energy shell inside 4D phase space), not dissipation."
+	},
+	{
+		id: "nd-q13",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-hamiltonian-chaos",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "Which statement accurately contrasts dissipative chaos (e.g., Lorenz) with conservative Hamiltonian chaos (e.g., Chirikov standard map)?",
+		options: [
+			"Hamiltonian chaos preserves phase-space volume (det J = 1) and exhibits mixed island/chaotic seas with zero attractors, whereas dissipative chaos contracts volume onto strange attractors",
+			"Hamiltonian systems can have strange attractors as long as E > 0",
+			"Dissipative systems always conserve phase volume",
+			"Hamiltonian chaos cannot yield positive Lyapunov exponents"
+		],
+		correctOptionIndex: 0,
+		explanation: "Liouville’s theorem requires area/volume preservation in Hamiltonian flows, prohibiting attractors and forcing mixed regular KAM regions alongside chaotic seas."
+	},
+	{
+		id: "nd-q14",
+		chapterId: "nonlinear-dynamics-chaos",
+		topicId: "nd-kam-theory",
+		difficulty: "Hard",
+		type: "conceptual",
+		prompt: "According to the KAM theorem, which invariant tori of an integrable Hamiltonian survive longest as a weak non-integrable perturbation $\\varepsilon$ grows?",
+		options: [
+			"Tori with sufficiently irrational (Diophantine) frequency ratios farthest from low-order resonances, especially golden-mean ratios",
+			"Tori with exact 1:1 or 2:1 integer frequency resonances",
+			"Only tori sitting directly at unstable hyperbolic saddle points",
+			"Every torus breaks simultaneously at any arbitrarily tiny ε > 0"
+		],
+		correctOptionIndex: 0,
+		explanation: "Low-order rational resonances suffer small-denominator resonances and break first into Poincaré–Birkhoff islands, while golden-ratio Diophantine tori persist up to critical perturbation thresholds."
+	}
+];
 // src/content/registry.ts
 var SUBJECTS = [
 	{
@@ -41723,7 +44024,9 @@ var SUBJECTS = [
 			"calculus-of-variations",
 			"lagrangian-mechanics",
 			"symmetry-conservation",
-			"hamiltonian-mechanics"
+			"hamiltonian-mechanics",
+			"perturbation-theory",
+			"nonlinear-dynamics-chaos"
 		],
 		resourceIds: [
 			"cm-foundations-text",
@@ -41753,6 +44056,8 @@ var SUBJECTS = [
 			"lagrangian-mechanics-lab-suite",
 			"symmetry-conservation-lab-suite",
 			"hamiltonian-mechanics-lab-suite",
+			"perturbation-theory-lab-suite",
+			"nonlinear-dynamics-lab-suite",
 			"cm-problem-bank"
 		],
 		accentColor: "#2563EB"
@@ -41832,7 +44137,8 @@ var LEARNING_RESOURCES = [
 			"calculus-of-variations",
 			"lagrangian-mechanics",
 			"symmetry-conservation",
-			"hamiltonian-mechanics"
+			"hamiltonian-mechanics",
+			"perturbation-theory"
 		],
 		status: "available"
 	},
@@ -42097,6 +44403,26 @@ var LEARNING_RESOURCES = [
 		status: "available"
 	},
 	{
+		id: "perturbation-theory-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Asymptotic, Lindstedt & Nonlinear Resonance Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive laboratories exploring regular vs. secular divergence, Lindstedt–Poincaré strained time and two-timing Van der Pol envelopes, canonical perturbation S₁ and adiabatic action invariants, plus driven Duffing resonance hysteresis.",
+		chapterIds: ["perturbation-theory"],
+		status: "available"
+	},
+	{
+		id: "nonlinear-dynamics-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Phase Space, Bifurcation & Chaos Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive laboratories exploring Jacobian stability and limit cycles, saddle-node/pitchfork/Hopf bifurcations, Lorenz butterfly divergence and Feigenbaum logistic cobwebs, plus driven pendulums, double pendulums, and KAM tori.",
+		chapterIds: ["nonlinear-dynamics-chaos"],
+		status: "available"
+	},
+	{
 		id: "cm-problem-bank",
 		subjectId: "classical-mechanics",
 		title: "Applied Mechanics Problem Companion",
@@ -42129,7 +44455,9 @@ var LEARNING_RESOURCES = [
 			"calculus-of-variations",
 			"lagrangian-mechanics",
 			"symmetry-conservation",
-			"hamiltonian-mechanics"
+			"hamiltonian-mechanics",
+			"perturbation-theory",
+			"nonlinear-dynamics-chaos"
 		],
 		status: "available"
 	}
@@ -43875,6 +46203,126 @@ var CHAPTERS = [
 				kind: "exercise-set",
 				title: "Hamiltonian Mechanics Practice Set",
 				refId: "hamiltonian-mechanics"
+			}
+		]
+	},
+	{
+		id: "perturbation-theory",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 27,
+		title: "Perturbation Theory",
+		summary: "Approximate nearly solvable nonlinear systems systematically using small-parameter expansions, Lindstedt–Poincaré strained time, multiple-scale envelopes, Krylov–Bogoliubov averaging, canonical perturbation, adiabatic invariants, and nonlinear resonance.",
+		estimatedMinutes: 95,
+		status: "available",
+		learningObjectives: [
+			"Nondimensionalize mechanical equations to isolate the dimensionless small parameter ε ≪ 1 and diagnose regular vs. secular breakdown.",
+			"Eliminate secular t sin(ω₀t) terms with Lindstedt–Poincaré frequency shifts, two-timing slow envelopes, and Krylov–Bogoliubov averaging.",
+			"Construct first-order canonical generating functions S₁(J′, θ) and determine when slow parameter ramps preserve adiabatic action I = E/ω.",
+			"Analyze backbone curvature, bistable 3-root overhangs, and hysteresis jumps in driven nonlinear Duffing resonators."
+		],
+		keyEquations: [
+			{
+				label: "Asymptotic Expansion & Secular Breakdown",
+				latex: "x(t;\\varepsilon) = x_0(t) + \\varepsilon x_1(t) + \\dots, \\qquad t_{\\text{break}} \\sim \\frac{8\\omega_0}{3|\\varepsilon|A^2}",
+				meaning: "Naive regular series capture short-time distortions but fail when resonant forcing drives secular O(εt) growth."
+			},
+			{
+				label: "Lindstedt–Poincaré & Multiple-Scale Flow",
+				latex: "\\omega(\\varepsilon) = \\omega_0 + \\frac{3\\varepsilon A^2}{8\\omega_0}, \\qquad \\frac{d}{dt} = \\partial_{T_0} + \\varepsilon\\partial_{T_1}",
+				meaning: "Absorbing period shifts into τ = ωt or slow time T₁ = εt restores uniform long-time validity."
+			},
+			{
+				label: "Canonical Perturbation & Adiabatic Action",
+				latex: "\\omega_0 \\frac{\\partial S_1}{\\partial \\theta} = \\langle H_1 \\rangle_\\theta - H_1, \\qquad I = \\frac{1}{2\\pi}\\oint p\\,dq = \\frac{E(t)}{\\omega(t)}",
+				meaning: "Near-identity generating functions flatten bare action ripples while slow ramps conserve phase-space area 2πI."
+			}
+		],
+		topicIds: PERTURBATION_THEORY_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"pt-regular-secular",
+			"pt-lindstedt-multiscale",
+			"pt-canonical-adiabatic",
+			"pt-nonlinear-resonance"
+		],
+		modules: [
+			...PERTURBATION_THEORY_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-pt-lab",
+				kind: "simulation",
+				title: "Interactive Perturbation Theory Lab",
+				refId: "pt-regular-secular"
+			},
+			{
+				id: "mod-pt-practice",
+				kind: "exercise-set",
+				title: "Perturbation Theory Practice Set",
+				refId: "perturbation-theory"
+			}
+		]
+	},
+	{
+		id: "nonlinear-dynamics-chaos",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 28,
+		title: "Nonlinear Dynamics and Chaos",
+		summary: "Master phase-plane geometry, Jacobian stability, limit cycles, local bifurcations, Poincaré sections, strange attractors, Lyapunov exponents, the logistic map, chaotic pendulums, and Hamiltonian KAM theory.",
+		estimatedMinutes: 130,
+		status: "available",
+		learningObjectives: [
+			"Locate equilibria via nullclines and classify fixed points using Jacobian trace-determinant invariants.",
+			"Analyze saddle-node, pitchfork, and Hopf bifurcations as control parameters cross stability thresholds.",
+			"Quantify deterministic chaos on Lorenz attractors and logistic maps using Lyapunov exponents and Feigenbaum cascades.",
+			"Contrast dissipative chaotic attractors with area-preserving Hamiltonian chaos and surviving KAM tori."
+		],
+		keyEquations: [
+			{
+				label: "Jacobian Linearization & Divergence",
+				latex: "\\dot{\\boldsymbol{\\eta}} = J(\\mathbf{x}^*)\\boldsymbol{\\eta}, \\qquad \\lambda_{\\pm} = \\frac{\\tau \\pm \\sqrt{\\tau^2 - 4\\Delta}}{2}",
+				meaning: "Trace τ = tr(J) and determinant Δ = det(J) classify every non-degenerate 2D equilibrium."
+			},
+			{
+				label: "Lyapunov Divergence & Predictability Horizon",
+				latex: "\\|\\delta(t)\\| \\approx \\delta_0 e^{\\lambda_1 t}, \\qquad t_p = \\frac{1}{\\lambda_1}\\ln\\!\\left(\\frac{\\delta_{\\text{tol}}}{\\delta_0}\\right)",
+				meaning: "Positive maximal Lyapunov exponent λ₁ > 0 bounds reliable forecasting logarithmically in precision."
+			},
+			{
+				label: "Chirikov Standard Map (KAM Torus)",
+				latex: "p_{n+1} = p_n + K\\sin\\theta_n, \\qquad \\theta_{n+1} = \\theta_n + p_{n+1} \\pmod{2\\pi}",
+				meaning: "Area-preserving det(J)=1 map exhibiting invariant KAM curves below Greene’s threshold Kc ≈ 0.9716."
+			}
+		],
+		topicIds: NONLINEAR_DYNAMICS_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"nd-phase-stability",
+			"nd-bifurcations",
+			"nd-maps-chaos-lorenz",
+			"nd-pendulum-kam"
+		],
+		modules: [
+			...NONLINEAR_DYNAMICS_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-nd-lab",
+				kind: "simulation",
+				title: "Interactive Nonlinear Dynamics & Chaos Lab",
+				refId: "nd-phase-stability"
+			},
+			{
+				id: "mod-nd-practice",
+				kind: "exercise-set",
+				title: "Nonlinear Dynamics & Chaos Practice Set",
+				refId: "nonlinear-dynamics-chaos"
 			}
 		]
 	}
@@ -46648,6 +49096,217 @@ var SIMULATIONS = [
 			correctIndex: 0,
 			explanation: "From {Lz, H} = (kx − ky)xy, rotational symmetry requires kx = ky so H depends only on x² + y² and {Lz, H} vanishes everywhere."
 		}
+	},
+	{
+		id: "pt-regular-secular",
+		chapterId: "perturbation-theory",
+		title: "Regular Perturbation & Secular Drift",
+		shortTitle: "Regular & Secular",
+		summary: "Compare exact Duffing numerical dynamics against 0th-order x₀ and naive 1st-order x₀ + εx₁ series to watch secular t sin(ω₀t) terms grow past breakdown time t_break.",
+		dimension: "1D",
+		learningObjectives: ["Observe how a bounded conservative anharmonic orbit triggers unbounded secular growth in fixed-frequency Taylor series.", "Estimate breakdown time t_break = 8ω₀/(3|ε|A²) cleanly from the secular coefficient."],
+		relatedTopics: [
+			"Introduction to perturbation methods",
+			"Small parameters",
+			"Regular perturbation theory",
+			"First-order perturbation",
+			"Higher-order perturbation",
+			"Secular terms"
+		],
+		keyEquationLatex: "\\begin{aligned} x_1(t) &= -\\frac{3A^3}{8\\omega_0} t\\sin(\\omega_0 t) \\\\ &\\quad + \\frac{A^3}{32\\omega_0^2}\\big(\\cos 3\\omega_0 t \\\\ &\\qquad\\qquad - \\cos\\omega_0 t\\big) \\end{aligned}",
+		quickCheck: {
+			prompt: "Why does x_reg(t) = x₀ + εx₁ blow up linearly even though exact Duffing motion stays strictly bounded?",
+			options: [
+				"Resonant cos(ω₀t) forcing inside −x₀³ drives secular amplitude growth ∝ ε t sin(ω₀t)",
+				"Because RK4 adds artificial energy every cycle",
+				"Because ω₀ vanishes at t_break",
+				"Because A cannot exceed 1 m"
+			],
+			correctIndex: 0,
+			explanation: "Expanding a frequency-shifted cosine in fixed ω₀ creates a spurious linear-in-t term that grows without bound."
+		}
+	},
+	{
+		id: "pt-lindstedt-multiscale",
+		chapterId: "perturbation-theory",
+		title: "Lindstedt–Poincaré & Multiple Scales",
+		shortTitle: "Lindstedt & Scales",
+		summary: "Eliminate secular drift on conservative Duffing orbits via strained time τ = ω(ε)t, or track transient self-excited Van der Pol trajectories inside two-timing slow envelopes.",
+		dimension: "2D",
+		learningObjectives: ["Verify that Lindstedt strained frequency ω = ω₀ + εω₁ + ε²ω₂ removes phase drift across many cycles.", "Explore slow envelope relaxation dA/dT₁ = ½A(1 − A²/4) onto the r = 2 Van der Pol limit cycle."],
+		relatedTopics: [
+			"Lindstedt-Poincaré method",
+			"Multiple-scale analysis",
+			"Averaging methods"
+		],
+		keyEquationLatex: "\\begin{aligned} \\omega &= \\omega_0 + \\tfrac{3\\varepsilon A^2}{8\\omega_0} - \\tfrac{21\\varepsilon^2 A^4}{256\\omega_0^3} \\\\ A(t) &= \\frac{2}{\\sqrt{1 + (4/A_0^2 - 1)e^{-\\varepsilon t}}} \\end{aligned}",
+		quickCheck: {
+			prompt: "What universal limit-cycle radius does the Van der Pol amplitude A(εt) approach regardless of initial A₀ > 0?",
+			options: [
+				"A* = 2",
+				"A* = 1",
+				"A* = 4",
+				"A* = 0"
+			],
+			correctIndex: 0,
+			explanation: "At A* = 2 the linear anti-damping gain matches cubic saturation per cycle, giving dA/dT₁ = 0."
+		}
+	},
+	{
+		id: "pt-canonical-adiabatic",
+		chapterId: "perturbation-theory",
+		title: "Canonical PT & Adiabatic Invariants",
+		shortTitle: "Canonical & Adiabatic",
+		summary: "Measure adiabatic invariance I = E/ω across slow vs. abrupt frequency ramps, or verify how a canonical generating function S₁ flattens bare action ripples.",
+		dimension: "2D",
+		learningObjectives: ["Contrast slow adiabatic ramps (ε_ad ≪ 1, constant I) with sudden jumps where I changes.", "See how J′ = J − ε ∂S₁/∂θ removes θ-dependent oscillations from the bare harmonic action."],
+		relatedTopics: ["Canonical perturbation theory", "Adiabatic invariants"],
+		keyEquationLatex: "\\begin{aligned} I(t) &= \\frac{E(t)}{\\omega(t)} \\approx \\text{const} \\\\ J' &= J - \\varepsilon\\frac{\\partial S_1}{\\partial \\theta} \\\\ K_1(J') &= \\langle H_1 \\rangle_\\theta \\end{aligned}",
+		quickCheck: {
+			prompt: "When an oscillator frequency is slowly doubled (ω₂ = 2ω₁), how does its energy E₂ compare to E₁?",
+			options: [
+				"E₂ = 2 E₁ (action I = E/ω stays fixed)",
+				"E₂ = E₁",
+				"E₂ = ½ E₁",
+				"E₂ = 4 E₁"
+			],
+			correctIndex: 0,
+			explanation: "Slow ramps preserve I = E/ω, forcing E to scale directly in proportion to ω."
+		}
+	},
+	{
+		id: "pt-nonlinear-resonance",
+		chapterId: "perturbation-theory",
+		title: "Nonlinear Duffing Resonance & Hysteresis",
+		shortTitle: "Nonlinear Resonance",
+		summary: "Trace bent frequency-response curves A(Ω) with stable/unstable overhang branches, backbone tuning, and upward vs. downward jump hysteresis.",
+		dimension: "2D",
+		learningObjectives: ["Visualize how cubic nonlinearity bends resonance along Ω_bb(A) = √(ω₀² + ¾εA²).", "Test bistability by switching between upper and lower initial seed states inside the 3-root fold."],
+		relatedTopics: [
+			"Resonance and nonlinear response",
+			"Secular terms",
+			"Multiple-scale analysis"
+		],
+		keyEquationLatex: "\\begin{aligned} &\\big[(\\omega_0^2 - \\Omega^2 + \\tfrac{3}{4}\\varepsilon A^2)^2 \\\\ &\\quad + (\\gamma\\Omega)^2\\big] A^2 = F_0^2 \\\\ &\\Omega_{\\text{bb}} = \\sqrt{\\omega_0^2 + \\tfrac{3}{4}\\varepsilon A^2} \\end{aligned}",
+		quickCheck: {
+			prompt: "For a hardening spring (ε > 0), which direction does the Duffing resonance peak bend?",
+			options: [
+				"Toward higher frequencies (Ω > ω₀)",
+				"Toward lower frequencies (Ω < ω₀)",
+				"Remains strictly vertical at Ω = ω₀",
+				"Splits symmetrically to both 0 and 2ω₀"
+			],
+			correctIndex: 0,
+			explanation: "A hardening spring stiffens at large amplitude, raising its effective resonant frequency along Ω_bb > ω₀."
+		}
+	},
+	{
+		id: "nd-phase-stability",
+		chapterId: "nonlinear-dynamics-chaos",
+		title: "Phase Portraits, Jacobians & Limit Cycles",
+		shortTitle: "Phase & Limit Cycles",
+		summary: "Explore 2D nonlinear phase portraits, nullcline intersections, trace-determinant Jacobian classification, double-well separatrices, and Van der Pol limit cycles.",
+		dimension: "2D",
+		learningObjectives: ["Inspect how vector fields and nullclines organize global phase trajectories.", "Observe how negative vs. positive nonlinearity μ turns the origin into a spiral source feeding a robust limit cycle."],
+		relatedTopics: [
+			"Linearization and Jacobian matrix",
+			"Phase portraits",
+			"Limit cycles"
+		],
+		keyEquationLatex: "\\begin{aligned} \\dot{x} &= v \\\\ \\dot{v} &= \\mu(1 - x^2)v - x \\\\ \\lambda &= \\tfrac{1}{2}(\\tau \\pm \\sqrt{\\tau^2 - 4\\Delta}) \\end{aligned}",
+		quickCheck: {
+			prompt: "In the Van der Pol oscillator with μ > 0, what happens to trajectories started very close to the origin (0, 0)?",
+			options: [
+				"They spiral outward onto the attracting limit cycle of amplitude ~2",
+				"They collapse directly into (0, 0)",
+				"They escape monotonically to infinity",
+				"They oscillate with fixed small initial radius forever"
+			],
+			correctIndex: 0,
+			explanation: "At μ > 0, tr(J) = μ > 0 makes the origin an unstable spiral, pumping amplitude up until cubic damping saturates at the limit cycle."
+		}
+	},
+	{
+		id: "nd-bifurcations",
+		chapterId: "nonlinear-dynamics-chaos",
+		title: "Saddle-Node, Pitchfork & Hopf Bifurcations",
+		shortTitle: "Bifurcation Trees",
+		summary: "Sweep the control parameter r across critical thresholds to trigger equilibrium annihilation, pitchfork symmetry breaking, and Hopf limit-cycle birth.",
+		dimension: "2D",
+		learningObjectives: ["Distinguish fold creation/annihilation (saddle-node) from mirror symmetry breaking (pitchfork).", "Observe continuous amplitude growth ρ* = √r following a supercritical Hopf transition."],
+		relatedTopics: [
+			"Bifurcations",
+			"Saddle-node bifurcation",
+			"Pitchfork bifurcation",
+			"Hopf bifurcation"
+		],
+		keyEquationLatex: "\\begin{aligned} \\dot{x} &= r - x^2 \\quad (\\text{Saddle}) \\\\ \\dot{x} &= rx - x^3 \\quad (\\text{Pitchfork}) \\\\ \\dot{\\rho} &= r\\rho - \\rho^3 \\quad (\\text{Hopf}) \\end{aligned}",
+		quickCheck: {
+			prompt: "For the supercritical pitchfork dx/dt = rx - x³ at r > 0, what are the stable equilibrium points?",
+			options: [
+				"Two symmetric branches x* = ±√r",
+				"Only the origin x* = 0",
+				"No real equilibrium points exist",
+				"A periodic orbit of radius r"
+			],
+			correctIndex: 0,
+			explanation: "At r > 0, x*=0 turns unstable (λ = r > 0) while the twin branches x* = ±√r satisfy λ = -2r < 0."
+		}
+	},
+	{
+		id: "nd-maps-chaos-lorenz",
+		chapterId: "nonlinear-dynamics-chaos",
+		title: "Lorenz Chaos, Logistic Map & Lyapunov Growth",
+		shortTitle: "Lorenz & Logistic Map",
+		summary: "Measure sensitive dependence and finite-time Lyapunov exponents on the Lorenz strange attractor, or trace Feigenbaum period doubling in the logistic cobweb map.",
+		dimension: "2D/3D",
+		learningObjectives: ["Visualize twin Lorenz trajectories diverging exponentially across butterfly lobes above ρ > 24.74.", "Connect Feigenbaum period doublings in the logistic map to sign flips of the 1D Lyapunov exponent λ(r)."],
+		relatedTopics: [
+			"Strange attractors",
+			"Sensitive dependence on initial conditions",
+			"Lyapunov exponents",
+			"Logistic map"
+		],
+		keyEquationLatex: "\\begin{aligned} x_{n+1} &= r x_n (1 - x_n) \\\\ \\lambda_1 &= \\lim_{t\\to\\infty}\\frac{1}{t}\\ln\\frac{\\|\\delta(t)\\|}{\\delta_0} \\\\ \\delta_{\\text{F}} &\\approx 4.6692 \\end{aligned}",
+		quickCheck: {
+			prompt: "What does a positive Lyapunov exponent λ₁ > 0 signify for nearby trajectories on a bounded attractor?",
+			options: [
+				"Exponential divergence of nearby orbits (deterministic chaos)",
+				"Exponential convergence onto a periodic orbit",
+				"Strict phase-space volume expansion to infinity",
+				"Exact time-periodicity"
+			],
+			correctIndex: 0,
+			explanation: "Positive λ₁ means initial separation δ₀ multiplies as δ₀ exp(λ₁t), erasing predictability beyond horizon t_p."
+		}
+	},
+	{
+		id: "nd-pendulum-kam",
+		chapterId: "nonlinear-dynamics-chaos",
+		title: "Driven Pendulum, Double Pendulum & KAM Tori",
+		shortTitle: "Pendulums & KAM Chaos",
+		summary: "Compare dissipative stroboscopic Poincaré chaos in the driven pendulum, energy-conserving twin double-pendulum divergence, and Chirikov standard-map KAM breakup.",
+		dimension: "2D/3D",
+		learningObjectives: ["Identify periodic vs. chaotic transitions on stroboscopic Poincaré maps.", "Observe how surviving golden KAM curves block global momentum diffusion until K crosses Kc ≈ 0.9716."],
+		relatedTopics: [
+			"Poincaré maps",
+			"Driven damped pendulum",
+			"Double pendulum",
+			"Hamiltonian chaos",
+			"KAM theory"
+		],
+		keyEquationLatex: "\\begin{aligned} \\ddot{\\theta} &+ \\gamma\\dot{\\theta} + \\sin\\theta = F\\cos(\\Omega t) \\\\ p_{n+1} &= p_n + K\\sin\\theta_n \\\\ \\theta_{n+1} &= \\theta_n + p_{n+1} \\pmod{2\\pi} \\end{aligned}",
+		quickCheck: {
+			prompt: "Why does the Chirikov standard map exhibit mixed regular curves and chaotic seas instead of collapsing onto a point attractor?",
+			options: [
+				"Its Jacobian determinant is 1 everywhere, preserving phase-space area (Liouville’s theorem)",
+				"Its forcing amplitude F is always zero",
+				"It has negative trace everywhere",
+				"It violates uniqueness of trajectories"
+			],
+			correctIndex: 0,
+			explanation: "Area preservation forbids attracting fixed points or strange attractors, leaving invariant KAM curves beside chaotic webs."
+		}
 	}
 ];
 var TOPICS = [
@@ -46676,7 +49335,9 @@ var TOPICS = [
 	...CALCULUS_VARIATIONS_TOPICS,
 	...LAGRANGIAN_MECHANICS_TOPICS,
 	...SYMMETRY_CONSERVATION_TOPICS,
-	...HAMILTONIAN_MECHANICS_TOPICS
+	...HAMILTONIAN_MECHANICS_TOPICS,
+	...PERTURBATION_THEORY_TOPICS,
+	...NONLINEAR_DYNAMICS_TOPICS
 ];
 var PRACTICE_QUESTIONS = [
 	...VECTORS_EXERCISES,
@@ -46704,7 +49365,9 @@ var PRACTICE_QUESTIONS = [
 	...CALCULUS_VARIATIONS_EXERCISES,
 	...LAGRANGIAN_MECHANICS_EXERCISES,
 	...SYMMETRY_CONSERVATION_EXERCISES,
-	...HAMILTONIAN_MECHANICS_EXERCISES
+	...HAMILTONIAN_MECHANICS_EXERCISES,
+	...PERTURBATION_THEORY_EXERCISES,
+	...NONLINEAR_DYNAMICS_EXERCISES
 ];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
@@ -47303,6 +49966,30 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 26 · Hamiltonian"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "perturbation-theory" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 27 · Perturbation"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "nonlinear-dynamics-chaos" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 28 · Nonlinear & Chaos"
+							})]
 						})
 					]
 				})
@@ -47654,6 +50341,18 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "perturbation-theory" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 27 · Perturbation"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "nonlinear-dynamics-chaos" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 28 · Nonlinear & Chaos"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -47701,11 +50400,13 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const lagrangianMechanicsChapter = CHAPTERS.find((c) => c.id === "lagrangian-mechanics");
 	const symmetryConservationChapter = CHAPTERS.find((c) => c.id === "symmetry-conservation");
 	const hamiltonianChapter = CHAPTERS.find((c) => c.id === "hamiltonian-mechanics");
+	const perturbationChapter = CHAPTERS.find((c) => c.id === "perturbation-theory");
+	const nonlinearDynamicsChapter = CHAPTERS.find((c) => c.id === "nonlinear-dynamics-chaos");
 	const featuredSims = SIMULATIONS.filter((s) => [
-		"cv-stationary-action-euler",
-		"lm-pendulums-coupled",
 		"sc-generalized-invariants",
-		"hm-liouville-symplectic"
+		"hm-liouville-symplectic",
+		"pt-nonlinear-resonance",
+		"nd-maps-chaos-lorenz"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
@@ -47760,6 +50461,10 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const scProgressPct = symmetryConservationChapter ? Math.round(symmetryConservationDone / Math.max(1, symmetryConservationChapter.topicIds.length) * 100) : 0;
 	const hamiltonianDone = hamiltonianChapter ? hamiltonianChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const hmProgressPct = hamiltonianChapter ? Math.round(hamiltonianDone / Math.max(1, hamiltonianChapter.topicIds.length) * 100) : 0;
+	const perturbationDone = perturbationChapter ? perturbationChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const ptProgressPct = perturbationChapter ? Math.round(perturbationDone / Math.max(1, perturbationChapter.topicIds.length) * 100) : 0;
+	const nonlinearDynamicsDone = nonlinearDynamicsChapter ? nonlinearDynamicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const ndProgressPct = nonlinearDynamicsChapter ? Math.round(nonlinearDynamicsDone / Math.max(1, nonlinearDynamicsChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -47782,7 +50487,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, Torque & Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian & Orbital Mechanics, Simple Harmonic Motion, Damped & Forced Oscillations, Coupled Oscillations & Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry & Conservation Laws, and Hamiltonian Mechanics."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, Torque & Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian & Orbital Mechanics, Simple Harmonic Motion, Damped & Forced Oscillations, Coupled Oscillations & Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry & Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, and Nonlinear Dynamics & Chaos."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -47846,9 +50551,9 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onNavigate("chapter", { chapterId: "hamiltonian-mechanics" }),
+								onClick: () => onNavigate("chapter", { chapterId: "nonlinear-dynamics-chaos" }),
 								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 26: Hamiltonian Mechanics" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 28: Nonlinear & Chaos" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-4 h-4 text-blue-600",
 									"aria-hidden": "true"
 								})]
@@ -48012,6 +50717,18 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 							ch: hamiltonianChapter,
 							pct: hmProgressPct,
 							unit: "sections",
+							featured: false
+						},
+						{
+							ch: perturbationChapter,
+							pct: ptProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: nonlinearDynamicsChapter,
+							pct: ndProgressPct,
+							unit: "sections",
 							featured: true
 						}
 					].map(({ ch, pct, unit, featured }) => ch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -48087,7 +50804,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : sim.chapterId === "perturbation-theory" ? "Perturbation Theory Lab" : sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -48194,7 +50911,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: "Popular Chapters"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "bg-white border border-slate-200 rounded-xl divide-y divide-slate-100",
-						children: CHAPTERS.slice(0, 26).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: CHAPTERS.slice(0, 28).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "p-4 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
@@ -110126,6 +112843,3153 @@ function HamiltonianMechanicsPracticeSvgContent({ diagram }) {
 	] });
 	return null;
 }
+// src/components/equations/PerturbationTheoryDiagrams.tsx
+var PERTURBATION_THEORY_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"pt-intro-methods",
+	"pt-small-parameters",
+	"pt-regular-perturbation",
+	"pt-first-order",
+	"pt-higher-order",
+	"pt-secular-terms",
+	"pt-lindstedt-poincare",
+	"pt-multiple-scale",
+	"pt-averaging-methods",
+	"pt-canonical-perturbation",
+	"pt-adiabatic-invariants",
+	"pt-resonance-nonlinear"
+]);
+function PerturbationTheoryTopicSvgContent({ kind }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		kind === "pt-intro-methods" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "24",
+				width: "112",
+				height: "62",
+				rx: "8",
+				fill: "#EFF6FF",
+				stroke: "#2563EB",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "76",
+				y: "45",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				children: "Solvable H₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "76",
+				y: "61",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "Exact orbit x₀(t)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "76",
+				y: "75",
+				textAnchor: "middle",
+				fontSize: "9",
+				fill: "#64748B",
+				children: "Order ε⁰"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "132",
+				y1: "55",
+				x2: "178",
+				y2: "55",
+				stroke: "#475569",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "178,55 170,51 170,59",
+				fill: "#475569"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "155",
+				y: "47",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#D97706",
+				children: "+ ε H₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "180",
+				y: "24",
+				width: "120",
+				height: "62",
+				rx: "8",
+				fill: "#FFFBEB",
+				stroke: "#D97706",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "240",
+				y: "45",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "Perturbed System"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "240",
+				y: "61",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "x₀ + εx₁ + ε²x₂ + …"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "240",
+				y: "75",
+				textAnchor: "middle",
+				fontSize: "9",
+				fill: "#64748B",
+				children: "Iterative corrections"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 34 150 Q 95 104 160 128 T 288 118",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 34 150 Q 95 96 160 120 T 288 106",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "42",
+				y: "106",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Asymptotic series x(t; ε)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "190",
+				y: "148",
+				fontSize: "9.5",
+				fill: "#64748B",
+				children: "Base solution x₀(t)"
+			})
+		] }),
+		kind === "pt-small-parameters" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "146",
+				x2: "294",
+				y2: "146",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "22",
+				x2: "36",
+				y2: "146",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "36",
+				y: "26",
+				width: "96",
+				height: "120",
+				fill: "#DCFCE7",
+				opacity: "0.55"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "132",
+				y1: "26",
+				x2: "132",
+				y2: "146",
+				stroke: "#16A34A",
+				strokeWidth: "1.4",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 36 140 Q 95 130 142 104 T 274 28",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 36 140 Q 100 133 175 122 T 280 98",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "84",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#15803D",
+				children: "ε ≪ 1 regime"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "206",
+				y: "42",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Exact ratio δ(ε)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "195",
+				y: "88",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Truncated O(ε)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: "160",
+				textAnchor: "end",
+				fontSize: "10",
+				fill: "#334155",
+				children: "Dimensionless ε"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "42",
+				y: "34",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Scale"
+			})
+		] }),
+		kind === "pt-regular-perturbation" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "148",
+				x2: "292",
+				y2: "148",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "22",
+				x2: "34",
+				y2: "148",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 42 54 Q 150 56 282 62",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 42 54 Q 150 66 282 102",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 42 54 Q 150 86 282 140",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "205",
+				y: "48",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Exact curve x(ε)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "188",
+				y: "82",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "x₀ + εx₁ + ε²x₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "188",
+				y: "130",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "x₀ + εx₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "276",
+				y: "164",
+				textAnchor: "end",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "ε (regular, smooth limit at ε → 0)"
+			})
+		] }),
+		kind === "pt-first-order" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "92",
+				x2: "294",
+				y2: "92",
+				stroke: "#94A3B8",
+				strokeWidth: "1.4",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "22",
+				x2: "34",
+				y2: "156",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 34 92 C 58 34, 82 34, 106 92 C 130 150, 154 150, 178 92 C 202 34, 226 34, 250 92 C 266 130, 280 130, 294 92",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 34 92 C 56 44, 78 44, 102 92 C 126 140, 148 140, 172 92 C 196 44, 218 44, 242 92 C 260 128, 276 128, 294 92",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "70",
+				y1: "48",
+				x2: "70",
+				y2: "62",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "70",
+				cy: "48",
+				r: "3",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "70",
+				cy: "62",
+				r: "3",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "80",
+				y: "34",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "ε x₁(t) shift"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "195",
+				y: "30",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "x₀(t)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "234",
+				y: "30",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "x₀ + εx₁"
+			})
+		] }),
+		kind === "pt-higher-order" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "38",
+				y1: "146",
+				x2: "294",
+				y2: "146",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "38",
+				y1: "22",
+				x2: "38",
+				y2: "146",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+				points: "58,42 98,74 138,104 178,126 218,128 258,106 286,70",
+				fill: "none",
+				stroke: "#4F46E5",
+				strokeWidth: "2.3"
+			}),
+			[
+				[
+					58,
+					42,
+					"N=0"
+				],
+				[
+					98,
+					74,
+					"1"
+				],
+				[
+					138,
+					104,
+					"2"
+				],
+				[
+					178,
+					126,
+					"3"
+				],
+				[
+					218,
+					128,
+					"N*"
+				],
+				[
+					258,
+					106,
+					"5"
+				],
+				[
+					286,
+					70,
+					"6"
+				]
+			].map(([cx, cy, lbl], idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: Number(cx),
+				cy: Number(cy),
+				r: "4",
+				fill: idx === 4 ? "#059669" : "#4F46E5"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: Number(cx),
+				y: Number(cy) - 8,
+				textAnchor: "middle",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: idx === 4 ? "#059669" : "#334155",
+				children: lbl
+			})] }, idx)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "218",
+				y: "160",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Optimal asymptotic truncation N* ~ 1/ε"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "14",
+				y: "32",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "|Error|"
+			})
+		] }),
+		kind === "pt-secular-terms" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "30",
+				y1: "92",
+				x2: "294",
+				y2: "92",
+				stroke: "#94A3B8",
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "30",
+				y1: "20",
+				x2: "30",
+				y2: "156",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "30",
+				y1: "74",
+				x2: "290",
+				y2: "26",
+				stroke: "#DC2626",
+				strokeWidth: "1.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "30",
+				y1: "110",
+				x2: "290",
+				y2: "158",
+				stroke: "#DC2626",
+				strokeWidth: "1.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 30 92 Q 46 72 62 92 T 94 92 T 126 92 Q 142 54 158 92 T 190 92 T 222 92 Q 238 34 254 92 T 286 92",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 30 92 Q 46 68 62 92 T 94 92 T 126 92 T 158 92 T 190 92 T 222 92 T 254 92 T 286 92",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "30",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Secular growth ∝ ε t sin(ω₀t)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "54",
+				y: "148",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Bounded exact orbit"
+			})
+		] }),
+		kind === "pt-lindstedt-poincare" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "30",
+				y1: "96",
+				x2: "294",
+				y2: "96",
+				stroke: "#94A3B8",
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "30",
+				y1: "22",
+				x2: "30",
+				y2: "152",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 30 50 C 56 50, 68 142, 94 142 C 120 142, 132 50, 158 50 C 184 50, 196 142, 222 142 C 248 142, 260 50, 286 50",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.8",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 30 50 C 50 50, 60 142, 80 142 C 100 142, 110 50, 130 50 C 150 50, 160 142, 180 142 C 200 142, 210 50, 230 50 C 250 50, 260 142, 280 142",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "42",
+				y: "34",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Strained time τ = (ω₀ + εω₁) t"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "176",
+				y: "158",
+				fontSize: "9.5",
+				fill: "#64748B",
+				children: "Unperturbed ω₀ t"
+			})
+		] }),
+		kind === "pt-multiple-scale" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "28",
+				y1: "92",
+				x2: "294",
+				y2: "92",
+				stroke: "#94A3B8",
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "28",
+				y1: "20",
+				x2: "28",
+				y2: "156",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 28 76 C 95 72, 145 36, 290 34",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2.2",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 28 108 C 95 112, 145 148, 290 150",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2.2",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 28 92 Q 38 78 48 92 T 68 92 T 88 92 Q 98 62 108 92 T 128 92 Q 138 46 148 92 T 168 92 Q 178 36 188 92 T 208 92 T 228 92 T 248 92 T 268 92 T 288 92",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "195",
+				y: "27",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "Slow envelope A(T₁ = εt)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "44",
+				y: "148",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Fast carrier T₀ = t"
+			})
+		] }),
+		kind === "pt-averaging-methods" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "28",
+				y: "24",
+				width: "264",
+				height: "128",
+				rx: "8",
+				fill: "#F8FAFC",
+				stroke: "#CBD5E1",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "42",
+				y1: "128",
+				x2: "278",
+				y2: "128",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 46 112 C 88 80, 165 62, 272 52",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 46 112 L 56 100 L 66 108 L 76 88 L 86 96 L 96 78 L 106 88 L 116 72 L 126 82 L 136 67 L 146 77 L 156 64 L 166 73 L 176 60 L 186 69 L 196 57 L 206 66 L 216 55 L 226 63 L 236 53 L 246 61 L 256 51 L 266 58 L 274 49",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "64",
+				y: "46",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Averaged drift ⟨f(ā, φ)⟩_φ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "164",
+				y: "108",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Exact oscillating state a(t)"
+			})
+		] }),
+		kind === "pt-canonical-perturbation" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "142",
+				x2: "290",
+				y2: "142",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "22",
+				x2: "36",
+				y2: "142",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 40 76 Q 60 54 80 76 T 120 76 T 160 76 T 200 76 T 240 76 T 280 76",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "40",
+				y1: "76",
+				x2: "282",
+				y2: "76",
+				stroke: "#059669",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "160",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Old action J(θ) ripples via ε H₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "160",
+				y: "106",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "New action J′ = J − ε ∂S₁/∂θ ≈ const"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "284",
+				y: "156",
+				textAnchor: "end",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "Angle θ"
+			})
+		] }),
+		kind === "pt-adiabatic-invariants" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "102",
+				cy: "88",
+				rx: "64",
+				ry: "32",
+				fill: "#DBEAFE",
+				fillOpacity: "0.45",
+				stroke: "#2563EB",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "218",
+				cy: "88",
+				rx: "40",
+				ry: "51",
+				fill: "#D1FAE5",
+				fillOpacity: "0.45",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "168",
+				y1: "30",
+				x2: "178",
+				y2: "30",
+				stroke: "#475569",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "178,30 171,26 171,34",
+				fill: "#475569"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "172",
+				y: "21",
+				textAnchor: "middle",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#334155",
+				children: "Slow ω₁ → ω₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "102",
+				y: "92",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				children: "Area 2π I₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "218",
+				y: "92",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "Area 2π I₂ = 2π I₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "160",
+				y: "158",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#475569",
+				children: "Energy E ∝ ω changes, while action I = E/ω stays invariant"
+			})
+		] }),
+		kind === "pt-resonance-nonlinear" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "148",
+				x2: "294",
+				y2: "148",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "20",
+				x2: "36",
+				y2: "148",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 142 148 Q 162 96 232 34",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.6",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 46 136 Q 134 114 218 42",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 218 42 Q 186 84 166 112",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 166 112 Q 214 128 286 138",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "218",
+				y1: "46",
+				x2: "218",
+				y2: "112",
+				stroke: "#D97706",
+				strokeWidth: "1.8",
+				strokeDasharray: "2 2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "218,116 214,108 222,108",
+				fill: "#D97706"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "234",
+				y: "34",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#64748B",
+				children: "Backbone"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "64",
+				y: "42",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Dashed = unstable overhang"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "288",
+				y: "162",
+				textAnchor: "end",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "Drive Ω"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "30",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "A"
+			})
+		] })
+	] });
+}
+function PerturbationTheoryPracticeSvgContent({ kind }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		kind === "pt-secular-lindstedt" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "100",
+				x2: "294",
+				y2: "100",
+				stroke: "#94A3B8",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "22",
+				x2: "36",
+				y2: "164",
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "80",
+				x2: "290",
+				y2: "30",
+				stroke: "#DC2626",
+				strokeWidth: "1.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "120",
+				x2: "290",
+				y2: "170",
+				stroke: "#DC2626",
+				strokeWidth: "1.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 36 100 Q 52 76 68 100 T 100 100 Q 116 56 132 100 T 164 100 Q 180 42 196 100 T 228 100 Q 244 28 260 100 T 292 100",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 36 100 Q 51 74 66 100 T 96 100 T 126 100 T 156 100 T 186 100 T 216 100 T 246 100 T 276 100",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "48",
+				y: "36",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Regular x₀ + εx₁ (blow-up)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "48",
+				y: "156",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Lindstedt–Poincaré (bounded, ω = ω₀ + εω₁)"
+			})
+		] }),
+		kind === "pt-adiabatic-phase-area" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "98",
+				cy: "96",
+				rx: "56",
+				ry: "30",
+				fill: "#DBEAFE",
+				fillOpacity: "0.5",
+				stroke: "#2563EB",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "222",
+				cy: "96",
+				rx: "32",
+				ry: "52.5",
+				fill: "#D1FAE5",
+				fillOpacity: "0.5",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "98",
+				y: "99",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				children: "ω₁ = 2 rad/s"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "222",
+				y: "99",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "ω₂ = 6 rad/s"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "98",
+				y: "144",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "E₁ = 5.0 J"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "222",
+				y: "164",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "E₂ = ? J"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "158",
+				y1: "42",
+				x2: "184",
+				y2: "42",
+				stroke: "#475569",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "184,42 176,38 176,46",
+				fill: "#475569"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "171",
+				y: "32",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#475569",
+				children: "Slow ramp"
+			})
+		] }),
+		kind === "pt-duffing-resonance-bend" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "154",
+				x2: "294",
+				y2: "154",
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "22",
+				x2: "36",
+				y2: "154",
+				stroke: "#64748B",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 140 154 Q 168 102 238 38",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.6",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 48 140 Q 140 118 224 44",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 224 44 Q 190 86 168 118",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 168 118 Q 218 134 286 144",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "186",
+				y1: "24",
+				x2: "186",
+				y2: "154",
+				stroke: "#059669",
+				strokeWidth: "1.4",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "186",
+				cy: "70",
+				r: "4",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "186",
+				cy: "96",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "186",
+				cy: "122",
+				r: "4",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "192",
+				y: "34",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Ω in overhang (3 roots)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "140",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "ω₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "288",
+				y: "168",
+				textAnchor: "end",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "Ω"
+			})
+		] })
+	] });
+}
+// src/components/equations/NonlinearDynamicsDiagrams.tsx
+var NONLINEAR_DYNAMICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"nd-linear-nonlinear",
+	"nd-nonlinear-eom",
+	"nd-equilibrium-points",
+	"nd-stability-analysis",
+	"nd-jacobian-linearization",
+	"nd-phase-space",
+	"nd-phase-portraits",
+	"nd-limit-cycles",
+	"nd-bifurcations-overview",
+	"nd-saddle-node",
+	"nd-pitchfork-bifurcation",
+	"nd-hopf-bifurcation",
+	"nd-poincare-maps",
+	"nd-strange-attractors",
+	"nd-deterministic-chaos",
+	"nd-sensitive-dependence",
+	"nd-lyapunov-exponents",
+	"nd-logistic-map",
+	"nd-driven-damped-pendulum",
+	"nd-double-pendulum",
+	"nd-hamiltonian-chaos",
+	"nd-kam-theory"
+]);
+function NonlinearDynamicsTopicSvgContent({ kind }) {
+	switch (kind) {
+		case "nd-linear-nonlinear": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Superposition Failure in Nonlinear Laws"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "36",
+				width: "145",
+				height: "148",
+				rx: "8",
+				fill: "#EFF6FF",
+				stroke: "#93C5FD"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "92",
+				y: "54",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				textAnchor: "middle",
+				children: "Linear: L(x₁ + x₂) = Lx₁ + Lx₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "158",
+				x2: "152",
+				y2: "68",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "92",
+				y: "174",
+				fontSize: "9.5",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: "Frequency independent of A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "192",
+				y: "36",
+				width: "148",
+				height: "148",
+				rx: "8",
+				fill: "#FEF2F2",
+				stroke: "#FCA5A5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "266",
+				y: "54",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#B91C1C",
+				textAnchor: "middle",
+				children: "Nonlinear: f(x₁ + x₂) ≠ fx₁ + fx₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 206 160 Q 260 154 324 68",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "266",
+				y: "174",
+				fontSize: "9.5",
+				fill: "#991B1B",
+				textAnchor: "middle",
+				children: "Harmonics & mode mixing"
+			})
+		] });
+		case "nd-nonlinear-eom": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Nonlinear Restoring Force & Asymmetric Potential"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "168",
+				x2: "328",
+				y2: "168",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "180",
+				y1: "36",
+				x2: "180",
+				y2: "184",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 86 58 Q 180 218 274 58",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.8",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 64 46 C 96 176 130 162 180 112 C 230 162 264 176 296 46",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "118",
+				cy: "147",
+				r: "4",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "242",
+				cy: "147",
+				r: "4",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "180",
+				cy: "112",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: "64",
+				fontSize: "9.5",
+				fill: "#64748B",
+				children: "Harmonic"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "212",
+				y: "102",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Barrier (0,0)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "82",
+				y: "182",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "V(x) = -½x² + ¼x⁴"
+			})
+		] });
+		case "nd-equilibrium-points": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Nullclines & Equilibrium Intersections (ẋ = 0, ẏ = 0)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "112",
+				x2: "332",
+				y2: "112",
+				stroke: "#94A3B8",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "180",
+				y1: "34",
+				x2: "180",
+				y2: "190",
+				stroke: "#94A3B8",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 52 172 Q 180 112 308 52",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 52 62 C 130 176 230 48 308 160",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "94",
+				cy: "152",
+				r: "4.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "180",
+				cy: "112",
+				r: "4.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "266",
+				cy: "72",
+				r: "4.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "274",
+				y: "48",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "ẋ = 0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "282",
+				y: "176",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#D97706",
+				children: "ẏ = 0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "190",
+				y: "128",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Equilibria x*"
+			})
+		] });
+		case "nd-stability-analysis": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Lyapunov Stability vs. Asymptotic Attraction"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "38",
+				width: "150",
+				height: "148",
+				rx: "8",
+				fill: "#ECFDF5",
+				stroke: "#6EE7B7"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "95",
+				y: "56",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#065F46",
+				textAnchor: "middle",
+				children: "Asymptotically Stable"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 142 74 C 154 128 84 156 64 114 C 54 90 92 78 112 96 C 122 108 106 122 95 112",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "95",
+				cy: "112",
+				r: "4.5",
+				fill: "#065F46"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "95",
+				y: "174",
+				fontSize: "9.5",
+				fill: "#047857",
+				textAnchor: "middle",
+				children: "Perturbations decay to x*"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "190",
+				y: "38",
+				width: "150",
+				height: "148",
+				rx: "8",
+				fill: "#FEF2F2",
+				stroke: "#FCA5A5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "265",
+				y: "56",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				textAnchor: "middle",
+				children: "Unstable (Saddle / Source)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 218 76 Q 262 112 216 154",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 312 76 Q 268 112 314 154",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "265",
+				cy: "112",
+				r: "4.5",
+				fill: "#991B1B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "265",
+				y: "174",
+				fontSize: "9.5",
+				fill: "#B91C1C",
+				textAnchor: "middle",
+				children: "Nearby orbits escape"
+			})
+		] });
+		case "nd-jacobian-linearization": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Poincaré Diagram: Trace τ vs. Determinant Δ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "40",
+				y1: "138",
+				x2: "330",
+				y2: "138",
+				stroke: "#475569",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "185",
+				y1: "34",
+				x2: "185",
+				y2: "188",
+				stroke: "#475569",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 65 44 Q 185 232 305 44",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "42",
+				y: "140",
+				width: "286",
+				height: "44",
+				fill: "#FEE2E2",
+				fillOpacity: "0.45"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "240",
+				y: "168",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Saddles (Δ < 0)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "92",
+				y: "68",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Stable Spirals"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "220",
+				y: "68",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#D97706",
+				children: "Unstable Spirals"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "58",
+				y: "122",
+				fontSize: "9",
+				fill: "#047857",
+				children: "Stable Nodes"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "248",
+				y: "122",
+				fontSize: "9",
+				fill: "#B45309",
+				children: "Unstable Nodes"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "190",
+				y: "42",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Δ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "322",
+				y: "132",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "τ"
+			})
+		] });
+		case "nd-phase-space": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Vector Field Flow & Non-Crossing Trajectories"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "112",
+				x2: "328",
+				y2: "112",
+				stroke: "#94A3B8",
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "180",
+				y1: "34",
+				x2: "180",
+				y2: "188",
+				stroke: "#94A3B8",
+				strokeWidth: "1.3"
+			}),
+			[
+				72,
+				126,
+				180,
+				234,
+				288
+			].map((gx) => [
+				62,
+				112,
+				162
+			].map((gy) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: gx - 9,
+				y1: gy + (gx > 180 ? -5 : 5),
+				x2: gx + 9,
+				y2: gy - (gy > 112 ? 7 : -7),
+				stroke: "#CBD5E1",
+				strokeWidth: "1.7"
+			}, `${gx}-${gy}`))),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "180",
+				cy: "112",
+				rx: "95",
+				ry: "48",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "180",
+				cy: "112",
+				rx: "52",
+				ry: "26",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "242",
+				cy: "73",
+				r: "4",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "248",
+				y: "66",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Unique state (x(t), v(t))"
+			})
+		] });
+		case "nd-phase-portraits": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Phase Portrait: Double-Well Basins & Separatrix"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "32",
+				y1: "112",
+				x2: "328",
+				y2: "112",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "180",
+				y1: "34",
+				x2: "180",
+				y2: "188",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 180 112 C 130 48 64 60 64 112 C 64 164 130 176 180 112 C 230 48 296 60 296 112 C 296 164 230 176 180 112 Z",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.2",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "114",
+				cy: "112",
+				rx: "28",
+				ry: "20",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "246",
+				cy: "112",
+				rx: "28",
+				ry: "20",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "114",
+				cy: "112",
+				r: "3.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "246",
+				cy: "112",
+				r: "3.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "180",
+				cy: "112",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "182",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "Separatrix divides bounded vs. unbounded motion"
+			})
+		] });
+		case "nd-limit-cycles": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Isolated Limit Cycle Attractor (Van der Pol)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "40",
+				y1: "112",
+				x2: "320",
+				y2: "112",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "180",
+				y1: "34",
+				x2: "180",
+				y2: "188",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 248 112 C 248 68 214 54 180 54 C 134 54 112 78 112 112 C 112 156 146 170 180 170 C 226 170 248 146 248 112 Z",
+				fill: "none",
+				stroke: "#0F172A",
+				strokeWidth: "3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 180 112 C 194 112 194 94 176 92 C 154 90 144 122 164 140 C 194 156 234 140 244 116",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 304 54 C 292 140 264 172 212 170",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "180",
+				cy: "112",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "262",
+				y: "84",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Closed cycle Γ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "48",
+				y: "180",
+				fontSize: "9.5",
+				fill: "#059669",
+				children: "Inner spirals grow; outer shrink"
+			})
+		] });
+		case "nd-bifurcations-overview": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Control Parameter Threshold r = r_c Splits Qualitative Topology"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "40",
+				y1: "158",
+				x2: "324",
+				y2: "158",
+				stroke: "#475569",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "180",
+				y1: "38",
+				x2: "180",
+				y2: "178",
+				stroke: "#94A3B8",
+				strokeWidth: "1.4",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "44",
+				y: "48",
+				width: "126",
+				height: "98",
+				rx: "6",
+				fill: "#F1F5F9"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "190",
+				y: "48",
+				width: "130",
+				height: "98",
+				rx: "6",
+				fill: "#EEF2FF"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "56",
+				y1: "108",
+				x2: "180",
+				y2: "108",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 180 108 Q 242 64 310 56",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 180 108 Q 242 152 310 154",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "180",
+				y1: "108",
+				x2: "310",
+				y2: "108",
+				stroke: "#DC2626",
+				strokeWidth: "2.2",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "180",
+				cy: "108",
+				r: "4.5",
+				fill: "#7C3AED"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "192",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#7C3AED",
+				textAnchor: "middle",
+				children: "Critical threshold r = r_c (Re λ = 0)"
+			})
+		] });
+		case "nd-saddle-node": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Saddle-Node Bifurcation: ẋ = r − x²"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "114",
+				x2: "326",
+				y2: "114",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "170",
+				y1: "36",
+				x2: "170",
+				y2: "186",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 170 114 Q 230 56 306 46",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 170 114 Q 230 172 306 182",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.4",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "170",
+				cy: "114",
+				r: "4.5",
+				fill: "#7C3AED"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "86",
+				y: "102",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#64748B",
+				children: "No equilibria (r < 0)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "236",
+				y: "54",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Stable +√r"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "236",
+				y: "182",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Unstable -√r"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "322",
+				y: "108",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "r"
+			})
+		] });
+		case "nd-pitchfork-bifurcation": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Supercritical Pitchfork: ẋ = r x − x³"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "38",
+				y1: "114",
+				x2: "326",
+				y2: "114",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "172",
+				y1: "36",
+				x2: "172",
+				y2: "188",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "52",
+				y1: "114",
+				x2: "172",
+				y2: "114",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "172",
+				y1: "114",
+				x2: "312",
+				y2: "114",
+				stroke: "#DC2626",
+				strokeWidth: "2.2",
+				strokeDasharray: "5 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 172 114 Q 236 52 312 46",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 172 114 Q 236 176 312 182",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "172",
+				cy: "114",
+				r: "4.5",
+				fill: "#7C3AED"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "220",
+				y: "48",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Symmetry-broken ±√r"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "58",
+				y: "104",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Symmetric x*=0"
+			})
+		] });
+		case "nd-hopf-bifurcation": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Hopf Bifurcation: Conjugate Eigenvalues Cross Re(λ)=0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "38",
+				width: "146",
+				height: "148",
+				rx: "8",
+				fill: "#F8FAFC",
+				stroke: "#CBD5E1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "93",
+				y: "56",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#475569",
+				textAnchor: "middle",
+				children: "Eigenvalue Plane"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "112",
+				x2: "152",
+				y2: "112",
+				stroke: "#94A3B8",
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "94",
+				y1: "64",
+				x2: "94",
+				y2: "174",
+				stroke: "#94A3B8",
+				strokeWidth: "1.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "72",
+				cy: "84",
+				r: "3.5",
+				fill: "#64748B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "72",
+				cy: "140",
+				r: "3.5",
+				fill: "#64748B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "116",
+				cy: "84",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "116",
+				cy: "140",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "75",
+				y1: "84",
+				x2: "110",
+				y2: "84",
+				stroke: "#DC2626",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "75",
+				y1: "140",
+				x2: "110",
+				y2: "140",
+				stroke: "#DC2626",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "94",
+				y: "182",
+				fontSize: "9",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "Re(λ) turns positive"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "186",
+				y: "38",
+				width: "154",
+				height: "148",
+				rx: "8",
+				fill: "#ECFDF5",
+				stroke: "#6EE7B7"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "263",
+				y: "56",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#065F46",
+				textAnchor: "middle",
+				children: "Born Limit Cycle ρ* = √μ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "263",
+				cy: "116",
+				r: "40",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "263",
+				cy: "116",
+				r: "3.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "263",
+				y: "176",
+				fontSize: "9",
+				fill: "#047857",
+				textAnchor: "middle",
+				children: "Self-oscillation (μ > 0)"
+			})
+		] });
+		case "nd-poincare-maps": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Poincaré Surface of Section Σ Reducible to Discrete Map"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "150,46 250,36 250,164 150,174",
+				fill: "#DBEAFE",
+				fillOpacity: "0.65",
+				stroke: "#2563EB",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 52 96 C 110 42 292 48 310 108 C 324 154 114 166 76 112",
+				fill: "none",
+				stroke: "#0F172A",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "202",
+				cy: "56",
+				r: "4.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "198",
+				cy: "147",
+				r: "4.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "200",
+				y: "184",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				textAnchor: "middle",
+				children: "Section Σ: xₙ₊₁ = P(xₙ)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "210",
+				y: "60",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "x₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "208",
+				y: "150",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "x₁ = P(x₀)"
+			})
+		] });
+		case "nd-strange-attractors": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Lorenz Strange Attractor: Two-Wing Fractal Geometry"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 180 132 C 138 78 72 64 78 112 C 84 156 154 148 180 120 C 206 148 276 156 282 112 C 288 64 222 78 180 132 Z",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 180 124 C 146 90 92 78 96 112 C 100 142 152 138 180 116 C 208 138 260 142 264 112 C 268 78 214 90 180 124 Z",
+				fill: "none",
+				stroke: "#7C3AED",
+				strokeWidth: "1.9"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "118",
+				cy: "112",
+				r: "3",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "242",
+				cy: "112",
+				r: "3",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "180",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: "Zero-volume trapping set with non-integer dimension D ≈ 2.06"
+			})
+		] });
+		case "nd-deterministic-chaos": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Aperiodic Bounded Motion from Deterministic ODEs"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "32",
+				y1: "162",
+				x2: "328",
+				y2: "162",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "38",
+				x2: "36",
+				y2: "174",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+				points: "40,118 58,54 78,142 96,136 112,72 132,150 148,88 164,126 184,48 206,144 228,108 248,60 272,146 296,68 318,132",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "46",
+				x2: "326",
+				y2: "46",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "154",
+				x2: "326",
+				y2: "154",
+				stroke: "#94A3B8",
+				strokeWidth: "1.2",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "186",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				textAnchor: "middle",
+				children: "Exact rules, zero random noise, never repeats"
+			})
+		] });
+		case "nd-sensitive-dependence": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Butterfly Effect: Exponential Divergence of δ(t) ≈ δ₀ e^(λt)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "164",
+				x2: "328",
+				y2: "164",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "38",
+				y1: "38",
+				x2: "38",
+				y2: "174",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 42 120 Q 100 72 156 124 T 242 74 T 320 132",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 42 122 Q 100 74 158 118 Q 204 54 246 144 Q 288 62 322 70",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.3",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "148",
+				y: "48",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Predictable horizon t_p"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "156",
+				y1: "54",
+				x2: "156",
+				y2: "164",
+				stroke: "#059669",
+				strokeWidth: "1.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "242",
+				y: "186",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "Tiny Δx₀ → macroscopic divergence"
+			})
+		] });
+		case "nd-lyapunov-exponents": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Lyapunov Exponent λ = lim (1/t) ln(|δ(t)| / δ₀)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "42",
+				y1: "164",
+				x2: "322",
+				y2: "164",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "42",
+				y1: "38",
+				x2: "42",
+				y2: "174",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+				points: "44,154 78,136 112,118 148,96 184,74 216,58 258,56 314,58",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+				points: "44,110 110,128 180,146 250,158 314,162",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.3",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "116",
+				y: "88",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Slope λ > 0 (Chaos)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "184",
+				y: "140",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "λ < 0 (Attractor)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "48",
+				y: "48",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "ln(δ/δ₀)"
+			})
+		] });
+		case "nd-logistic-map": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Logistic Map Period-Doubling Cascade (δ ≈ 4.669)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "164",
+				x2: "326",
+				y2: "164",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "36",
+				y1: "36",
+				x2: "36",
+				y2: "174",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 44 128 Q 92 108 134 102",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 134 102 Q 168 74 202 68",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 134 102 Q 168 132 202 142",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 202 68 L 244 54 M 202 68 L 244 82",
+				stroke: "#7C3AED",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 202 142 L 244 128 M 202 142 L 244 156",
+				stroke: "#7C3AED",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "252",
+				y: "48",
+				width: "66",
+				height: "110",
+				fill: "#DC2626",
+				fillOpacity: "0.14",
+				stroke: "#DC2626",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "285",
+				y: "106",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B91C1C",
+				textAnchor: "middle",
+				children: "Chaos"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "134",
+				y: "182",
+				fontSize: "9",
+				fill: "#1D4ED8",
+				children: "r=3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "200",
+				y: "182",
+				fontSize: "9",
+				fill: "#7C3AED",
+				children: "r=3.45"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "268",
+				y: "182",
+				fontSize: "9",
+				fill: "#DC2626",
+				children: "r∞ ≈ 3.57"
+			})
+		] });
+		case "nd-driven-damped-pendulum": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Driven Damped Pendulum & Stroboscopic Poincaré Section"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "18",
+				y: "38",
+				width: "146",
+				height: "148",
+				rx: "8",
+				fill: "#F8FAFC",
+				stroke: "#CBD5E1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "91",
+				cy: "64",
+				r: "4",
+				fill: "#334155"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "91",
+				y1: "64",
+				x2: "128",
+				y2: "118",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "128",
+				cy: "118",
+				r: "10",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 62 128 Q 92 148 122 128",
+				fill: "none",
+				stroke: "#D97706",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "91",
+				y: "170",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: "F cos(Ωt) + damping γθ̇"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "182",
+				y: "38",
+				width: "158",
+				height: "148",
+				rx: "8",
+				fill: "#EEF2FF",
+				stroke: "#A5B4FC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "261",
+				y: "56",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#3730A3",
+				textAnchor: "middle",
+				children: "Strobe at t = 2πn/Ω"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 206 146 C 228 84 268 78 308 124 C 280 152 246 132 226 112",
+				fill: "none",
+				stroke: "#7C3AED",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "236",
+				cy: "96",
+				r: "2.8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "268",
+				cy: "98",
+				r: "2.8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "294",
+				cy: "126",
+				r: "2.8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "261",
+				y: "172",
+				fontSize: "9",
+				fill: "#4338CA",
+				textAnchor: "middle",
+				children: "Strange chaotic attractor in (θ, ω)"
+			})
+		] });
+		case "nd-double-pendulum": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Double Pendulum: High-Energy Conservative Chaos"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "136",
+				cy: "48",
+				r: "4",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "136",
+				y1: "48",
+				x2: "188",
+				y2: "96",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "188",
+				cy: "96",
+				r: "8",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "188",
+				y1: "96",
+				x2: "150",
+				y2: "154",
+				stroke: "#059669",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "150",
+				cy: "154",
+				r: "8",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "136",
+				y1: "48",
+				x2: "194",
+				y2: "90",
+				stroke: "#DC2626",
+				strokeWidth: "1.8",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "194",
+				y1: "90",
+				x2: "254",
+				y2: "118",
+				stroke: "#DC2626",
+				strokeWidth: "1.8",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "254",
+				cy: "118",
+				r: "6.5",
+				fill: "#DC2626",
+				fillOpacity: "0.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "236",
+				y: "64",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Twin δ₀ = 10⁻³ rad"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "186",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				textAnchor: "middle",
+				children: "Constant E, rapid loss of phase predictability"
+			})
+		] });
+		case "nd-hamiltonian-chaos": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Hamiltonian Chaos: Area-Preserving Stochastic Web"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "44",
+				y: "40",
+				width: "272",
+				height: "132",
+				rx: "6",
+				fill: "#F8FAFC",
+				stroke: "#94A3B8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "180",
+				cy: "106",
+				rx: "112",
+				ry: "44",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "180",
+				cy: "106",
+				rx: "58",
+				ry: "24",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "102",
+				cy: "106",
+				rx: "14",
+				ry: "18",
+				fill: "none",
+				stroke: "#7C3AED",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "258",
+				cy: "106",
+				rx: "14",
+				ry: "18",
+				fill: "none",
+				stroke: "#7C3AED",
+				strokeWidth: "1.8"
+			}),
+			[
+				[68, 66],
+				[84, 58],
+				[134, 52],
+				[220, 54],
+				[286, 68],
+				[292, 140],
+				[140, 158],
+				[224, 156]
+			].map(([dx, dy], i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: dx,
+				cy: dy,
+				r: "2.3",
+				fill: "#DC2626"
+			}, i)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "190",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: "No attractors (∇·v = 0): islands coexisting with chaotic sea"
+			})
+		] });
+		default: return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "16",
+				y: "22",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "KAM Theorem: Survival of Irrational Tori Under Perturbation"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "40",
+				width: "150",
+				height: "142",
+				rx: "8",
+				fill: "#EFF6FF",
+				stroke: "#93C5FD"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "95",
+				y: "58",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				textAnchor: "middle",
+				children: "Small ε (K < K_c)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 32 82 Q 95 72 158 82",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 32 108 Q 95 98 158 108",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 32 134 Q 95 124 158 134",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "95",
+				y: "166",
+				fontSize: "9",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: "Golden-ratio tori persist"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "190",
+				y: "40",
+				width: "150",
+				height: "142",
+				rx: "8",
+				fill: "#FEF2F2",
+				stroke: "#FCA5A5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "265",
+				y: "58",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#B91C1C",
+				textAnchor: "middle",
+				children: "Large ε (K > K_c ≈ 0.97)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "235",
+				cy: "112",
+				rx: "18",
+				ry: "12",
+				fill: "none",
+				stroke: "#7C3AED",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "295",
+				cy: "112",
+				rx: "18",
+				ry: "12",
+				fill: "none",
+				stroke: "#7C3AED",
+				strokeWidth: "1.8"
+			}),
+			[
+				[208, 82],
+				[228, 76],
+				[262, 86],
+				[296, 80],
+				[320, 96],
+				[214, 142],
+				[268, 138],
+				[312, 144]
+			].map(([dx, dy], i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: dx,
+				cy: dy,
+				r: "2.2",
+				fill: "#DC2626"
+			}, i)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "265",
+				y: "166",
+				fontSize: "9",
+				fill: "#991B1B",
+				textAnchor: "middle",
+				children: "Tori dissolve into global chaos"
+			})
+		] });
+	}
+}
+function NonlinearDynamicsPracticeSvgContent({ kind }) {
+	if (kind === "nd-jacobian-stability") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "16",
+			y: "20",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Linearized Equilibrium: J = [[0, 1], [-5, -2]]"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "104",
+			x2: "292",
+			y2: "104",
+			stroke: "#94A3B8",
+			strokeWidth: "1.3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "160",
+			y1: "30",
+			x2: "160",
+			y2: "174",
+			stroke: "#94A3B8",
+			strokeWidth: "1.3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 244 54 C 262 114 196 154 134 128 C 108 112 126 84 156 92 C 176 98 168 112 160 104",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "160",
+			cy: "104",
+			r: "4.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "180",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "tr(J) = -2, det(J) = +5, Δ = τ² - 4det = -16"
+		})
+	] });
+	if (kind === "nd-logistic-feigenbaum") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "16",
+			y: "20",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Logistic Map Period-Doubling Window (xₙ₊₁ = r xₙ(1−xₙ))"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "154",
+			x2: "294",
+			y2: "154",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "34",
+			x2: "34",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 42 112 L 106 96",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 106 96 Q 144 68 184 62",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 106 96 Q 144 124 184 134",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 184 62 L 236 48 M 184 62 L 236 74",
+			stroke: "#7C3AED",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 184 134 L 236 120 M 184 134 L 236 146",
+			stroke: "#7C3AED",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "106",
+			cy: "96",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "184",
+			cy: "62",
+			r: "3.5",
+			fill: "#7C3AED"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "184",
+			cy: "134",
+			r: "3.5",
+			fill: "#7C3AED"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "106",
+			y: "172",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "r₁ = 3.0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "184",
+			y: "172",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			textAnchor: "middle",
+			children: "r₂ ≈ 3.449"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "266",
+			y: "172",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "r_∞ ≈ 3.57"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "16",
+			y: "20",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Chaotic Divergence on Attractor: δ(t) = δ₀ e^(λt)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "38",
+			y1: "154",
+			x2: "294",
+			y2: "154",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "38",
+			y1: "34",
+			x2: "38",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+			points: "42,144 100,118 158,92 216,66 244,54 292,52",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "76",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "λ = 0.90 s⁻¹"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "92",
+			fontSize: "9",
+			fill: "#334155",
+			children: "δ₀ = 10⁻⁶, threshold δ_c = 10⁻²"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "168",
+			y: "176",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Horizon t_p = (1/λ) ln(δ_c / δ₀)"
+		})
+	] });
+}
 // src/components/equations/VectorDiagramSvg.tsx
 function SvgArrow({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
@@ -114697,6 +120561,8 @@ function TopicDiagramSvg({ spec }) {
 	const isLagrangianMechanics = LAGRANGIAN_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 	const isSymmetryConservation = SYMMETRY_CONSERVATION_DIAGRAM_KINDS.has(spec.kind);
 	const isHamiltonianMechanics = HAMILTONIAN_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
+	const isPerturbationTheory = PERTURBATION_THEORY_DIAGRAM_KINDS.has(spec.kind);
+	const isNonlinearDynamics = NONLINEAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -114823,7 +120689,7 @@ function TopicDiagramSvg({ spec }) {
 					kind: spec.kind,
 					w,
 					h
-				}) : spec.kind === "scalar-vs-vector" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				}) : isPerturbationTheory ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PerturbationTheoryTopicSvgContent, { kind: spec.kind }) : isNonlinearDynamics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonlinearDynamicsTopicSvgContent, { kind: spec.kind }) : spec.kind === "scalar-vs-vector" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
 						x: "24",
 						y: "34",
@@ -116566,7 +122432,9 @@ function PracticeDiagramSvg({ diagram }) {
 					(diagram.kind === "cv-variation-curve" || diagram.kind === "cv-catenary-dido" || diagram.kind === "cv-hoop-equilibrium") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalculusVariationsPracticeSvgContent, { diagram }),
 					(diagram.kind === "lm-wedge-block" || diagram.kind === "lm-sphere-detach" || diagram.kind === "lm-em-potential-diagram") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LagrangianMechanicsPracticeSvgContent, { diagram }),
 					(diagram.kind === "sc-noether-shift" || diagram.kind === "sc-gauge-orbit" || diagram.kind === "sc-lrl-ellipse") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SymmetryConservationPracticeSvgContent, { diagram }),
-					(diagram.kind === "hm-phase-separatrix" || diagram.kind === "hm-liouville-patch" || diagram.kind === "hm-canonical-action") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HamiltonianMechanicsPracticeSvgContent, { diagram })
+					(diagram.kind === "hm-phase-separatrix" || diagram.kind === "hm-liouville-patch" || diagram.kind === "hm-canonical-action") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HamiltonianMechanicsPracticeSvgContent, { diagram }),
+					(diagram.kind === "pt-secular-lindstedt" || diagram.kind === "pt-adiabatic-phase-area" || diagram.kind === "pt-duffing-resonance-bend") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PerturbationTheoryPracticeSvgContent, { kind: diagram.kind }),
+					(diagram.kind === "nd-jacobian-stability" || diagram.kind === "nd-logistic-feigenbaum" || diagram.kind === "nd-lorenz-lyapunov") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonlinearDynamicsPracticeSvgContent, { kind: diagram.kind })
 				]
 			})
 		});
@@ -116681,7 +122549,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const chapter = getChapterById(chapterId) ?? getChapterById("vectors");
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
-	const labName = chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : chapter.id === "perturbation-theory" ? "Perturbation Theory Lab" : chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -154614,7 +160482,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$25 = {
+var DEFAULT_DISPLAY$27 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -154624,7 +160492,7 @@ var DEFAULT_DISPLAY$25 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$27);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -154683,7 +160551,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$25);
+		setDisplayOptions(DEFAULT_DISPLAY$27);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -157103,7 +162971,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY$24 = {
+var DEFAULT_DISPLAY$26 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -157114,7 +162982,7 @@ var DEFAULT_DISPLAY$24 = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$26);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -157152,7 +163020,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$24);
+		setDisplayOptions(DEFAULT_DISPLAY$26);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -158533,7 +164401,7 @@ function Kinematics2DCanvas(props) {
 	});
 }
 // src/simulations/kinematics2d/Kinematics2DLab.tsx
-var DEFAULT_DISPLAY$23 = {
+var DEFAULT_DISPLAY$25 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -158544,7 +164412,7 @@ var DEFAULT_DISPLAY$23 = {
 function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
 	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -158598,7 +164466,7 @@ function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$23);
+		setDisplayOptions(DEFAULT_DISPLAY$25);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "kinematics2d-vectors") {
@@ -160201,7 +166069,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 	});
 }
 // src/simulations/circular/CircularMotionLab.tsx
-var DEFAULT_DISPLAY$22 = {
+var DEFAULT_DISPLAY$24 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -160212,7 +166080,7 @@ var DEFAULT_DISPLAY$22 = {
 function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
 	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -160258,7 +166126,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$22);
+		setDisplayOptions(DEFAULT_DISPLAY$24);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "circular-polar-vectors") {
@@ -162331,7 +168199,7 @@ function NewtonsLawsCanvas(props) {
 	});
 }
 // src/simulations/newtonsLaws/NewtonsLawsLab.tsx
-var DEFAULT_DISPLAY$21 = {
+var DEFAULT_DISPLAY$23 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -162342,7 +168210,7 @@ var DEFAULT_DISPLAY$21 = {
 function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims5 = SIMULATIONS.filter((s) => s.chapterId === "dynamics");
 	const simConfig = sims5.find((s) => s.id === activeSimId) ?? getSimulationById("newton-force-mass") ?? sims5[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -162409,7 +168277,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$21);
+		setDisplayOptions(DEFAULT_DISPLAY$23);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "newton-force-mass") {
@@ -164731,7 +170599,7 @@ function CommonForcesCanvas(props) {
 	});
 }
 // src/simulations/commonForces/CommonForcesLab.tsx
-var DEFAULT_DISPLAY$20 = {
+var DEFAULT_DISPLAY$22 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -164742,7 +170610,7 @@ var DEFAULT_DISPLAY$20 = {
 function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims6 = SIMULATIONS.filter((s) => s.chapterId === "common-forces");
 	const simConfig = sims6.find((s) => s.id === activeSimId) ?? getSimulationById("forces-gravity-tension") ?? sims6[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -164809,7 +170677,7 @@ function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$20);
+		setDisplayOptions(DEFAULT_DISPLAY$22);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "forces-gravity-tension") {
@@ -166008,7 +171876,7 @@ function drawTag$5(ctx, text, x, y, color, align = "center") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawGrid$3(ctx, w, h, zoom) {
+function drawGrid$5(ctx, w, h, zoom) {
 	const step = 36 * Math.max(.75, Math.min(1.4, zoom));
 	ctx.save();
 	ctx.strokeStyle = "#F1F5F9";
@@ -166086,7 +171954,7 @@ function WorkEnergyCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillRect(0, 0, w, h);
-		if (props.showGrid) drawGrid$3(ctx, w, h, props.zoom);
+		if (props.showGrid) drawGrid$5(ctx, w, h, props.zoom);
 		if (props.mode === "energy-work-theorem") {
 			if (props.workSubMode === "constant") {
 				const cRes = constantForceWork(props.constForceN, props.constDispM, props.constAngleDeg);
@@ -166718,7 +172586,7 @@ function WorkEnergyCanvas(props) {
 	});
 }
 // src/simulations/workEnergy/WorkEnergyLab.tsx
-var DEFAULT_DISPLAY$19 = {
+var DEFAULT_DISPLAY$21 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -166729,7 +172597,7 @@ var DEFAULT_DISPLAY$19 = {
 function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims7 = SIMULATIONS.filter((s) => s.chapterId === "work-energy");
 	const simConfig = sims7.find((s) => s.id === activeSimId) ?? getSimulationById("energy-work-theorem") ?? sims7[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -166789,7 +172657,7 @@ function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return Number((xMid + amp * Math.cos(tNow * 2.6)).toFixed(2));
 	})() : wellProbeX;
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$19);
+		setDisplayOptions(DEFAULT_DISPLAY$21);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "energy-work-theorem") {
@@ -167781,7 +173649,7 @@ function drawTag$4(ctx, text, x, y, color, align = "center") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawGrid$2(ctx, w, h, zoom) {
+function drawGrid$4(ctx, w, h, zoom) {
 	const step = 36 * Math.max(.75, Math.min(1.4, zoom));
 	ctx.save();
 	ctx.strokeStyle = "#F1F5F9";
@@ -167859,7 +173727,7 @@ function MomentumCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillRect(0, 0, w, h);
-		if (props.showGrid) drawGrid$2(ctx, w, h, props.zoom);
+		if (props.showGrid) drawGrid$4(ctx, w, h, props.zoom);
 		if (props.mode === "momentum-impulse-conservation") {
 			if (props.impulseSubMode === "impulse") {
 				const res = impulseMomentumTheorem(props.impMassKg, props.impVInitMs, props.impPeakForceN, props.impDurationS, props.impShape);
@@ -168462,7 +174330,7 @@ function MomentumCanvas(props) {
 	});
 }
 // src/simulations/momentum/MomentumLab.tsx
-var DEFAULT_DISPLAY$18 = {
+var DEFAULT_DISPLAY$20 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -168473,7 +174341,7 @@ var DEFAULT_DISPLAY$18 = {
 function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims8 = SIMULATIONS.filter((s) => s.chapterId === "momentum");
 	const simConfig = sims8.find((s) => s.id === activeSimId) ?? getSimulationById("momentum-impulse-conservation") ?? sims8[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -168530,7 +174398,7 @@ function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$18);
+		setDisplayOptions(DEFAULT_DISPLAY$20);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "momentum-impulse-conservation") {
@@ -170311,7 +176179,7 @@ function RotationalCanvas(props) {
 	});
 }
 // src/simulations/rotational/RotationalLab.tsx
-var DEFAULT_DISPLAY$17 = {
+var DEFAULT_DISPLAY$19 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -170322,7 +176190,7 @@ var DEFAULT_DISPLAY$17 = {
 function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims9 = SIMULATIONS.filter((s) => s.chapterId === "rotational-motion");
 	const simConfig = sims9.find((s) => s.id === activeSimId) ?? getSimulationById("rotational-angular-kinematics") ?? sims9[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.6);
@@ -170368,7 +176236,7 @@ function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$17);
+		setDisplayOptions(DEFAULT_DISPLAY$19);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "rotational-angular-kinematics") {
@@ -172007,7 +177875,7 @@ function TorqueAngularCanvas(props) {
 	});
 }
 // src/simulations/torqueAngular/TorqueAngularLab.tsx
-var DEFAULT_DISPLAY$16 = {
+var DEFAULT_DISPLAY$18 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -172018,7 +177886,7 @@ var DEFAULT_DISPLAY$16 = {
 function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims10 = SIMULATIONS.filter((s) => s.chapterId === "torque-angular-momentum");
 	const simConfig = sims10.find((s) => s.id === activeSimId) ?? getSimulationById("torque-moment-arm") ?? sims10[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -172072,7 +177940,7 @@ function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) 
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$16);
+		setDisplayOptions(DEFAULT_DISPLAY$18);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "torque-moment-arm") {
@@ -174007,7 +179875,7 @@ function MomentOfInertiaCanvas(props) {
 	});
 }
 // src/simulations/momentOfInertia/MomentOfInertiaLab.tsx
-var DEFAULT_DISPLAY$15 = {
+var DEFAULT_DISPLAY$17 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -174018,7 +179886,7 @@ var DEFAULT_DISPLAY$15 = {
 function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims11 = SIMULATIONS.filter((s) => s.chapterId === "moment-of-inertia");
 	const simConfig = sims11.find((s) => s.id === activeSimId) ?? getSimulationById("inertia-discrete-continuous") ?? sims11[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -174075,7 +179943,7 @@ function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$15);
+		setDisplayOptions(DEFAULT_DISPLAY$17);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(1.2);
@@ -176159,7 +182027,7 @@ function RigidBodyCanvas(props) {
 	});
 }
 // src/simulations/rigidBody/RigidBodyLab.tsx
-var DEFAULT_DISPLAY$14 = {
+var DEFAULT_DISPLAY$16 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -176170,7 +182038,7 @@ var DEFAULT_DISPLAY$14 = {
 function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims12 = SIMULATIONS.filter((s) => s.chapterId === "rigid-body-dynamics");
 	const simConfig = sims12.find((s) => s.id === activeSimId) ?? getSimulationById("rb-translation-rolling") ?? sims12[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -176226,7 +182094,7 @@ function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		simConfig.id
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$14);
+		setDisplayOptions(DEFAULT_DISPLAY$16);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(simConfig.id === "rb-euler-dzhanibekov" ? 1.6 : .8);
@@ -177906,7 +183774,7 @@ function StaticsCanvas(props) {
 	});
 }
 // src/simulations/statics/StaticsLab.tsx
-var DEFAULT_DISPLAY$13 = {
+var DEFAULT_DISPLAY$15 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -177917,7 +183785,7 @@ var DEFAULT_DISPLAY$13 = {
 function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims13 = SIMULATIONS.filter((s) => s.chapterId === "statics");
 	const simConfig = sims13.find((s) => s.id === activeSimId) ?? getSimulationById("statics-concurrent-couples") ?? sims13[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
 	const [concSubMode, setConcSubMode] = (0, import_react.useState)("concurrent-cables");
 	const [cableMass, setCableMass] = (0, import_react.useState)(12);
 	const [alphaDeg, setAlphaDeg] = (0, import_react.useState)(37);
@@ -177957,7 +183825,7 @@ function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [blockSlopeDeg, setBlockSlopeDeg] = (0, import_react.useState)(22);
 	const [blockMu, setBlockMu] = (0, import_react.useState)(.55);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$13);
+		setDisplayOptions(DEFAULT_DISPLAY$15);
 		if (simConfig.id === "statics-concurrent-couples") {
 			setConcSubMode("concurrent-cables");
 			setCableMass(12);
@@ -179984,7 +185852,7 @@ function ElasticityCanvas(props) {
 	});
 }
 // src/simulations/elasticity/ElasticityLab.tsx
-var DEFAULT_DISPLAY$12 = {
+var DEFAULT_DISPLAY$14 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -179995,7 +185863,7 @@ var DEFAULT_DISPLAY$12 = {
 function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims14 = SIMULATIONS.filter((s) => s.chapterId === "elasticity");
 	const simConfig = sims14.find((s) => s.id === activeSimId) ?? getSimulationById("elasticity-stress-poisson") ?? sims14[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
 	const [stressSubMode, setStressSubMode] = (0, import_react.useState)("tensile-poisson");
 	const [axialForceKN, setAxialForceKN] = (0, import_react.useState)(40);
 	const [barLengthM, setBarLengthM] = (0, import_react.useState)(2);
@@ -180024,7 +185892,7 @@ function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [colWidthMm, setColWidthMm] = (0, import_react.useState)(24);
 	const [colLoadKN, setColLoadKN] = (0, import_react.useState)(18);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$12);
+		setDisplayOptions(DEFAULT_DISPLAY$14);
 		if (simConfig.id === "elasticity-stress-poisson") {
 			setStressSubMode("tensile-poisson");
 			setAxialForceKN(40);
@@ -181991,7 +187859,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 	});
 }
 // src/simulations/gravitation/GravitationLab.tsx
-var DEFAULT_DISPLAY$11 = {
+var DEFAULT_DISPLAY$13 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -182002,7 +187870,7 @@ var DEFAULT_DISPLAY$11 = {
 function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims15 = SIMULATIONS.filter((s) => s.chapterId === "gravitation");
 	const simConfig = sims15.find((s) => s.id === activeSimId) ?? getSimulationById("grav-universal-field") ?? sims15[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
 	const [univSubMode, setUnivSubMode] = (0, import_react.useState)("two-body");
 	const [planetMass_1e24, setPlanetMass_1e24] = (0, import_react.useState)(5.97);
 	const [probeMassKg, setProbeMassKg] = (0, import_react.useState)(500);
@@ -182021,7 +187889,7 @@ function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [poissonModel, setPoissonModel] = (0, import_react.useState)("central-cavity");
 	const [selfModel, setSelfModel] = (0, import_react.useState)("uniform-sphere");
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$11);
+		setDisplayOptions(DEFAULT_DISPLAY$13);
 		if (simConfig.id === "grav-universal-field") {
 			setUnivSubMode("two-body");
 			setPlanetMass_1e24(5.97);
@@ -183821,7 +189689,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 	});
 }
 // src/simulations/centralForce/CentralForceLab.tsx
-var DEFAULT_DISPLAY$10 = {
+var DEFAULT_DISPLAY$12 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -183832,7 +189700,7 @@ var DEFAULT_DISPLAY$10 = {
 function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims16 = SIMULATIONS.filter((s) => s.chapterId === "central-force-motion");
 	const simConfig = sims16.find((s) => s.id === activeSimId) ?? getSimulationById("cf-areal-effective") ?? sims16[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
 	const [arealSubMode, setArealSubMode] = (0, import_react.useState)("areal-conservation");
 	const [massKg, setMassKg] = (0, import_react.useState)(1.5);
 	const [radiusM, setRadiusM] = (0, import_react.useState)(2);
@@ -183852,7 +189720,7 @@ function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [impactParamB, setImpactParamB] = (0, import_react.useState)(1.4);
 	const [scatRepulsive, setScatRepulsive] = (0, import_react.useState)(true);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$10);
+		setDisplayOptions(DEFAULT_DISPLAY$12);
 		if (simConfig.id === "cf-areal-effective") {
 			setArealSubMode("areal-conservation");
 			setMassKg(1.5);
@@ -185498,7 +191366,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 	});
 }
 // src/simulations/orbitalMechanics/OrbitalMechanicsLab.tsx
-var DEFAULT_DISPLAY$9 = {
+var DEFAULT_DISPLAY$11 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -185509,7 +191377,7 @@ var DEFAULT_DISPLAY$9 = {
 function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims17 = SIMULATIONS.filter((s) => s.chapterId === "orbital-mechanics");
 	const simConfig = sims17.find((s) => s.id === activeSimId) ?? getSimulationById("orb-two-body-kepler") ?? sims17[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
 	const [tbSubMode, setTbSubMode] = (0, import_react.useState)("two-body");
 	const [m1Solar, setM1Solar] = (0, import_react.useState)(2.4);
 	const [m2Solar, setM2Solar] = (0, import_react.useState)(.8);
@@ -185538,7 +191406,7 @@ function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle 
 	const [precAdvanceDeg, setPrecAdvanceDeg] = (0, import_react.useState)(18);
 	const [precOrbits, setPrecOrbits] = (0, import_react.useState)(5);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$9);
+		setDisplayOptions(DEFAULT_DISPLAY$11);
 		if (simConfig.id === "orb-two-body-kepler") {
 			setTbSubMode("two-body");
 			setM1Solar(2.4);
@@ -187250,7 +193118,7 @@ function ShmCanvas(props) {
 	});
 }
 // src/simulations/shm/ShmLab.tsx
-var DEFAULT_DISPLAY$8 = {
+var DEFAULT_DISPLAY$10 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -187261,7 +193129,7 @@ var DEFAULT_DISPLAY$8 = {
 function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims18 = SIMULATIONS.filter((s) => s.chapterId === "oscillations");
 	const simConfig = sims18.find((s) => s.id === activeSimId) ?? getSimulationById("shm-kinematics-energy") ?? sims18[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.4);
@@ -187306,7 +193174,7 @@ function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$8);
+		setDisplayOptions(DEFAULT_DISPLAY$10);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.4);
@@ -188746,7 +194614,7 @@ function DampedForcedCanvas(props) {
 	});
 }
 // src/simulations/dampedForced/DampedForcedLab.tsx
-var DEFAULT_DISPLAY$7 = {
+var DEFAULT_DISPLAY$9 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -188757,7 +194625,7 @@ var DEFAULT_DISPLAY$7 = {
 function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims19 = SIMULATIONS.filter((s) => s.chapterId === "damped-forced-oscillations");
 	const simConfig = sims19.find((s) => s.id === activeSimId) ?? getSimulationById("df-damped-regimes") ?? sims19[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.5);
@@ -188784,7 +194652,7 @@ function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$7);
+		setDisplayOptions(DEFAULT_DISPLAY$9);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.5);
@@ -190052,7 +195920,7 @@ function CoupledOscillationsCanvas(props) {
 	});
 }
 // src/simulations/coupledOscillations/CoupledOscillationsLab.tsx
-var DEFAULT_DISPLAY$6 = {
+var DEFAULT_DISPLAY$8 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -190063,7 +195931,7 @@ var DEFAULT_DISPLAY$6 = {
 function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims20 = SIMULATIONS.filter((s) => s.chapterId === "coupled-oscillations");
 	const simConfig = sims20.find((s) => s.id === activeSimId) ?? getSimulationById("co-two-spring-modes") ?? sims20[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -190097,7 +195965,7 @@ function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTit
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$6);
+		setDisplayOptions(DEFAULT_DISPLAY$8);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -191373,7 +197241,7 @@ function MechanicalWavesCanvas(props) {
 	});
 }
 // src/simulations/mechanicalWaves/MechanicalWavesLab.tsx
-var DEFAULT_DISPLAY$5 = {
+var DEFAULT_DISPLAY$7 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -191384,7 +197252,7 @@ var DEFAULT_DISPLAY$5 = {
 function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims21 = SIMULATIONS.filter((s) => s.chapterId === "mechanical-waves");
 	const simConfig = sims21.find((s) => s.id === activeSimId) ?? getSimulationById("mw-traveling-string") ?? sims21[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -191431,7 +197299,7 @@ function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$5);
+		setDisplayOptions(DEFAULT_DISPLAY$7);
 		setIsPlaying(true);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -192826,7 +198694,7 @@ function AcceleratingFramesCanvas(props) {
 	});
 }
 // src/simulations/acceleratingFrames/AcceleratingFramesLab.tsx
-var DEFAULT_DISPLAY$4 = {
+var DEFAULT_DISPLAY$6 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -192837,7 +198705,7 @@ var DEFAULT_DISPLAY$4 = {
 function AcceleratingFramesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims22 = SIMULATIONS.filter((s) => s.chapterId === "accelerating-frames");
 	const simConfig = sims22.find((s) => s.id === activeSimId) ?? getSimulationById("af-translating-elevator") ?? sims22[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -194414,7 +200282,7 @@ function CalculusVariationsCanvas(props) {
 	});
 }
 // src/simulations/calculusVariations/CalculusVariationsLab.tsx
-var DEFAULT_DISPLAY$3 = {
+var DEFAULT_DISPLAY$5 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -194425,7 +200293,7 @@ var DEFAULT_DISPLAY$3 = {
 function CalculusVariationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims23 = SIMULATIONS.filter((s) => s.chapterId === "calculus-of-variations");
 	const simConfig = sims23.find((s) => s.id === activeSimId) ?? getSimulationById("cv-functionals-variation") ?? sims23[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -196348,7 +202216,7 @@ function LagrangianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/lagrangianMechanics/LagrangianMechanicsLab.tsx
-var DEFAULT_DISPLAY$2 = {
+var DEFAULT_DISPLAY$4 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -196359,7 +202227,7 @@ var DEFAULT_DISPLAY$2 = {
 function LagrangianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims24 = SIMULATIONS.filter((s) => s.chapterId === "lagrangian-mechanics");
 	const simConfig = sims24.find((s) => s.id === activeSimId) ?? getSimulationById("lm-coords-virtual-work") ?? sims24[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -197691,7 +203559,7 @@ function drawSpringSegment(ctx, x1, y1, x2, y2, coils, amplitudePx, color) {
 	ctx.stroke();
 	ctx.restore();
 }
-function drawGrid$1(ctx, w, h, step = 32) {
+function drawGrid$3(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -197709,7 +203577,7 @@ function drawGrid$1(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function getSampleIndex$3(tS, tMax, length) {
+function getSampleIndex$6(tS, tMax, length) {
 	if (length <= 1 || !Number.isFinite(tS) || !Number.isFinite(tMax) || tMax <= 0) return 0;
 	const wrapped = (tS % tMax + tMax) % tMax;
 	return Math.max(0, Math.min(length - 1, Math.floor(wrapped / tMax * (length - 1))));
@@ -197749,7 +203617,7 @@ function SymmetryConservationCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$1(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$3(ctx, w, h);
 		ctx.font = "600 11px system-ui, -apple-system, sans-serif";
 		const pad = 16;
 		if (props.mode === "sc-continuous-noether") {
@@ -197763,7 +203631,7 @@ function SymmetryConservationCanvas(props) {
 				tMaxS: tMax,
 				steps: 180
 			});
-			const idx = getSampleIndex$3(props.timeS, tMax, res.points.length);
+			const idx = getSampleIndex$6(props.timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			const trackY = 92;
 			const trackLeft = 42;
@@ -197907,7 +203775,7 @@ function SymmetryConservationCanvas(props) {
 					tMaxS: tMax,
 					steps: 240
 				});
-				const idx = getSampleIndex$3(props.timeS, tMax, res.points.length);
+				const idx = getSampleIndex$6(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				ctx.fillStyle = "#FFFFFF";
 				ctx.strokeStyle = "#CBD5E1";
@@ -197999,7 +203867,7 @@ function SymmetryConservationCanvas(props) {
 					tMaxS: tMax,
 					steps: 240
 				});
-				const idx = getSampleIndex$3(props.timeS, tMax, res.points.length);
+				const idx = getSampleIndex$6(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const leftW = Math.round((w - 48) * .54);
 				const rightX = 32 + leftW;
@@ -198128,7 +203996,7 @@ function SymmetryConservationCanvas(props) {
 					tMaxS: tMax,
 					steps: 200
 				});
-				const idx = getSampleIndex$3(props.timeS, tMax, res.points.length);
+				const idx = getSampleIndex$6(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const leftW = Math.round((w - 48) * .53);
 				const rightX = 32 + leftW;
@@ -198245,7 +204113,7 @@ function SymmetryConservationCanvas(props) {
 						pPrime: v + c * x
 					};
 				});
-				const cur = pts[getSampleIndex$3(props.timeS, tMax, pts.length)];
+				const cur = pts[getSampleIndex$6(props.timeS, tMax, pts.length)];
 				ctx.fillStyle = "#FFFFFF";
 				ctx.strokeStyle = "#CBD5E1";
 				ctx.beginPath();
@@ -198327,7 +204195,7 @@ function SymmetryConservationCanvas(props) {
 					tMaxS: tMax,
 					steps: 900
 				});
-				const idx = getSampleIndex$3(props.timeS, tMax, res.points.length);
+				const idx = getSampleIndex$6(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const leftW = Math.round((w - 48) * .56);
 				const rightX = 32 + leftW;
@@ -198423,7 +204291,7 @@ function SymmetryConservationCanvas(props) {
 					tMaxS: tMax,
 					steps: 240
 				});
-				const idx = getSampleIndex$3(props.timeS, tMax, res.points.length);
+				const idx = getSampleIndex$6(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const leftW = Math.round((w - 48) * .48);
 				const rightX = 32 + leftW;
@@ -198525,7 +204393,7 @@ function SymmetryConservationCanvas(props) {
 	});
 }
 // src/simulations/symmetryConservation/SymmetryConservationLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$3 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -198533,7 +204401,7 @@ var DEFAULT_DISPLAY$1 = {
 	showResultant: true,
 	zoom: 1
 };
-function getSampleIndex$2(tS, tMax, length) {
+function getSampleIndex$5(tS, tMax, length) {
 	if (length <= 1 || !Number.isFinite(tS) || !Number.isFinite(tMax) || tMax <= 0) return 0;
 	const wrapped = (tS % tMax + tMax) % tMax;
 	return Math.max(0, Math.min(length - 1, Math.floor(wrapped / tMax * (length - 1))));
@@ -198541,7 +204409,7 @@ function getSampleIndex$2(tS, tMax, length) {
 function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims25 = SIMULATIONS.filter((s) => s.chapterId === "symmetry-conservation");
 	const simConfig = sims25.find((s) => s.id === activeSimId) ?? getSimulationById("sc-continuous-noether") ?? sims25[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -198619,7 +204487,7 @@ function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 			tMaxS: tMax,
 			steps: 180
 		});
-		const idx = getSampleIndex$2(timeS, tMax, res.points.length);
+		const idx = getSampleIndex$5(timeS, tMax, res.points.length);
 		const cur = res.points[idx];
 		readoutLatex = noetherFocus === "galilean-boost" ? `\\begin{aligned} Q &= pt - mx = ${cur.noetherCharge.toFixed(2)} \\\\ \\delta L/\\epsilon &= ${cur.deltaLOverEps.toFixed(2)}\\text{ N} \\\\ \\Delta Q_{\\max} &= ${res.maxChargeDrift.toExponential(1)} \\end{aligned}` : `\\begin{aligned} p(t) &= ${cur.p.toFixed(2)}\\text{ kg}\\!\\cdot\\!\\text{m/s} \\\\ \\delta L/\\epsilon &= ${cur.deltaLOverEps.toFixed(2)}\\text{ N} \\\\ \\text{Sym} &= ${res.isExactSymmetry ? "\\text{Exact}" : "\\text{Broken}"} \\end{aligned}`;
 		equationCaption = noetherFocus === "galilean-boost" ? "Galilean boosts shift L by d(mx)/dt, so Noether charge Q = pt − mx stays exact." : "Setting k = 0 restores spatial translation symmetry and freezes momentum p.";
@@ -198636,7 +204504,7 @@ function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 				tMaxS: tMax,
 				steps: 240
 			});
-			const idx = getSampleIndex$2(timeS, tMax, res.points.length);
+			const idx = getSampleIndex$5(timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			readoutLatex = `\\begin{aligned} h(t) &= ${cur.energyJ.toFixed(2)}\\text{ J} \\\\ -\\frac{\\partial L}{\\partial t} &= ${cur.negPartialLPartialT.toFixed(2)}\\text{ W} \\\\ \\Delta E_{\\max} &= ${res.maxEnergyDrift.toFixed(2)}\\text{ J} \\end{aligned}`;
 			equationCaption = "When modulation α = 0, ∂L/∂t = 0 and energy h(t) remains completely constant.";
@@ -198652,7 +204520,7 @@ function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 				tMaxS: tMax,
 				steps: 240
 			});
-			const idx = getSampleIndex$2(timeS, tMax, res.points.length);
+			const idx = getSampleIndex$5(timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			readoutLatex = `\\begin{aligned} P_x &= ${cur.pxTot.toFixed(2)} \\; (${res.pConserved ? "\\text{const}" : "\\text{varies}"}) \\\\ L_z &= ${cur.lzTot.toFixed(2)} \\; (${res.lzConserved ? "\\text{const}" : "\\text{varies}"}) \\\\ E &= ${cur.energyJ.toFixed(2)}\\text{ J} \\end{aligned}`;
 			equationCaption = "An isotropic trap breaks translation (P) while keeping rotation (L_z) intact.";
@@ -198672,7 +204540,7 @@ function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 				tMaxS: tMax,
 				steps: 200
 			});
-			const idx = getSampleIndex$2(timeS, tMax, res.points.length);
+			const idx = getSampleIndex$5(timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			readoutLatex = `\\begin{aligned} (x, y) &= (${cur.x.toFixed(2)},\\, ${cur.y.toFixed(2)})\\text{ m} \\\\ p_x\' &= ${cur.pxCanon.toFixed(2)}\\;(p_0=${cur.pxBase.toFixed(2)}) \\\\ L\' - L &= ${cur.qDchiDt.toFixed(2)}\\text{ W} \\end{aligned}`;
 			equationCaption = "Changing γ or φ shift modifies A′, p′, and L′ while leaving physical path r(t) invariant.";
@@ -198697,7 +204565,7 @@ function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 			tMaxS: tMax,
 			steps: 900
 		});
-		const idx = getSampleIndex$2(timeS, tMax, res.points.length);
+		const idx = getSampleIndex$5(timeS, tMax, res.points.length);
 		const cur = res.points[idx];
 		readoutLatex = `\\begin{aligned} |\\mathbf{A}| &= ${cur.lrlMag.toFixed(2)} \\\\ \\phi_{\\text{LRL}} &= ${cur.lrlAngleDeg.toFixed(1)}^\\circ \\\\ L_z &= ${cur.lz.toFixed(2)} \\end{aligned}`;
 		equationCaption = "Pure 1/r (δ = 0) locks A in place; nonzero δ/r² breaks hidden symmetry and precesses.";
@@ -198713,7 +204581,7 @@ function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 			tMaxS: tMax,
 			steps: 240
 		});
-		const idx = getSampleIndex$2(timeS, tMax, res.points.length);
+		const idx = getSampleIndex$5(timeS, tMax, res.points.length);
 		const cur = res.points[idx];
 		readoutLatex = `\\begin{aligned} Q_{\\text{helix}} &= ${cur.qHelix.toFixed(2)} \\\\ (p_\\phi, p_z) &= (${cur.pPhi.toFixed(2)},\\,${cur.pz.toFixed(2)}) \\\\ \\Delta Q_{\\max} &= ${res.qHelixDrift.toExponential(1)} \\end{aligned}`;
 		equationCaption = "Screw symmetry couples φ and z so Q_helix stays conserved while p_φ and p_z vary.";
@@ -199492,7 +205360,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, width = 2, dashed = false) {
 	ctx.fill();
 	ctx.restore();
 }
-function drawGrid(ctx, w, h, step = 32) {
+function drawGrid$2(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -199510,7 +205378,7 @@ function drawGrid(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard(ctx, x, y, w, h) {
+function drawCard$2(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -199521,7 +205389,7 @@ function drawCard(ctx, x, y, w, h) {
 	ctx.stroke();
 	ctx.restore();
 }
-function getSampleIndex$1(tS, tMax, length) {
+function getSampleIndex$4(tS, tMax, length) {
 	if (length <= 1 || !Number.isFinite(tS) || !Number.isFinite(tMax) || tMax <= 0) return 0;
 	const wrapped = (tS % tMax + tMax) % tMax;
 	return Math.max(0, Math.min(length - 1, Math.floor(wrapped / tMax * (length - 1))));
@@ -199561,7 +205429,7 @@ function HamiltonianMechanicsCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$2(ctx, w, h);
 		ctx.font = "600 11px system-ui, -apple-system, sans-serif";
 		const pad = 16;
 		if (props.mode === "hm-phase-portrait") {
@@ -199575,13 +205443,13 @@ function HamiltonianMechanicsCanvas(props) {
 				tMaxS: tMax,
 				steps: 280
 			});
-			const idx = getSampleIndex$1(props.timeS, tMax, res.points.length);
+			const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			const topH = Math.round((h - 48) * .62);
 			const topX = pad;
 			const topY = pad;
 			const topW = w - 32;
-			drawCard(ctx, topX, topY, topW, topH);
+			drawCard$2(ctx, topX, topY, topW, topH);
 			const qRange = Math.max(res.qMax - res.qMin, Math.max(...res.points.map((pt) => Math.abs(pt.q))) * 2.2);
 			const qCenter = 0;
 			const qSpan = qRange;
@@ -199685,7 +205553,7 @@ function HamiltonianMechanicsCanvas(props) {
 			ctx.restore();
 			const botY = topY + topH + pad;
 			const botH = h - botY - pad;
-			drawCard(ctx, topX, botY, topW, botH);
+			drawCard$2(ctx, topX, botY, topW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -199753,13 +205621,13 @@ function HamiltonianMechanicsCanvas(props) {
 				dtS: props.liouvilleDt,
 				tMaxS: tMax
 			});
-			const idx = getSampleIndex$1(props.timeS, tMax, res.frames.length);
+			const idx = getSampleIndex$4(props.timeS, tMax, res.frames.length);
 			const cur = res.frames[idx];
 			const topH = Math.round((h - 48) * .62);
 			const topX = pad;
 			const topY = pad;
 			const topW = w - 32;
-			drawCard(ctx, topX, topY, topW, topH);
+			drawCard$2(ctx, topX, topY, topW, topH);
 			const qSpan = 6.2;
 			const pSpan = 8.4;
 			const ox = topX + topW / 2;
@@ -199828,7 +205696,7 @@ function HamiltonianMechanicsCanvas(props) {
 			ctx.restore();
 			const botY = topY + topH + pad;
 			const botH = h - botY - pad;
-			drawCard(ctx, topX, botY, topW, botH);
+			drawCard$2(ctx, topX, botY, topW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -199892,12 +205760,12 @@ function HamiltonianMechanicsCanvas(props) {
 				tMaxS: tMax,
 				steps: 240
 			});
-			const idx = getSampleIndex$1(props.timeS, tMax, res.points.length);
+			const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			const halfW = (w - 48) / 2;
 			const topH = Math.round((h - 48) * .56);
-			drawCard(ctx, pad, pad, halfW, topH);
-			drawCard(ctx, 32 + halfW, pad, halfW, topH);
+			drawCard$2(ctx, pad, pad, halfW, topH);
+			drawCard$2(ctx, 32 + halfW, pad, halfW, topH);
 			const qMaxAbs = Math.max(1.5, Math.max(...res.points.map((pt) => Math.abs(pt.q))) * 1.25);
 			const pMaxAbs = Math.max(2, Math.max(...res.points.map((pt) => Math.abs(pt.p))) * 1.25);
 			const PMaxAbs = Math.max(2, Math.max(...res.points.map((pt) => Math.abs(pt.transformedP))) * 1.25);
@@ -199969,7 +205837,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const botY = 32 + topH;
 			const botH = h - botY - pad;
 			const botW = w - 32;
-			drawCard(ctx, pad, botY, botW, botH);
+			drawCard$2(ctx, pad, botY, botW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -200022,10 +205890,10 @@ function HamiltonianMechanicsCanvas(props) {
 					tMaxS: tMax,
 					steps: 220
 				});
-				const idx = getSampleIndex$1(props.timeS, tMax, res.points.length);
+				const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const topH = Math.round((h - 48) * .62);
-				drawCard(ctx, pad, pad, w - 32, topH);
+				drawCard$2(ctx, pad, pad, w - 32, topH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -200091,7 +205959,7 @@ function HamiltonianMechanicsCanvas(props) {
 				ctx.restore();
 				const botY = 32 + topH;
 				const botH = h - botY - pad;
-				drawCard(ctx, pad, botY, w - 32, botH);
+				drawCard$2(ctx, pad, botY, w - 32, botH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -200152,10 +206020,10 @@ function HamiltonianMechanicsCanvas(props) {
 					tMaxS: tMax,
 					steps: 260
 				});
-				const idx = getSampleIndex$1(props.timeS, tMax, res.points.length);
+				const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const topH = Math.round((h - 48) * .6);
-				drawCard(ctx, pad, pad, w - 32, topH);
+				drawCard$2(ctx, pad, pad, w - 32, topH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -200188,7 +206056,7 @@ function HamiltonianMechanicsCanvas(props) {
 				ctx.restore();
 				const botY = 32 + topH;
 				const botH = h - botY - pad;
-				drawCard(ctx, pad, botY, w - 32, botH);
+				drawCard$2(ctx, pad, botY, w - 32, botH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -200252,7 +206120,7 @@ function HamiltonianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/hamiltonianMechanics/HamiltonianMechanicsLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$2 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -200260,7 +206128,7 @@ var DEFAULT_DISPLAY = {
 	showResultant: true,
 	zoom: 1
 };
-function getSampleIndex(tS, tMax, length) {
+function getSampleIndex$3(tS, tMax, length) {
 	if (length <= 1 || !Number.isFinite(tS) || !Number.isFinite(tMax) || tMax <= 0) return 0;
 	const wrapped = (tS % tMax + tMax) % tMax;
 	return Math.max(0, Math.min(length - 1, Math.floor(wrapped / tMax * (length - 1))));
@@ -200268,7 +206136,7 @@ function getSampleIndex(tS, tMax, length) {
 function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims26 = SIMULATIONS.filter((s) => s.chapterId === "hamiltonian-mechanics");
 	const simConfig = sims26.find((s) => s.id === activeSimId) ?? getSimulationById("hm-phase-portrait") ?? sims26[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -200343,7 +206211,7 @@ function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 			tMaxS: tMax,
 			steps: 280
 		});
-		const idx = getSampleIndex(timeS, tMax, res.points.length);
+		const idx = getSampleIndex$3(timeS, tMax, res.points.length);
 		const cur = res.points[idx];
 		const liveLegendreSum = cur.hamiltonianJ + cur.lagrangianJ;
 		readoutLatex = `\\begin{aligned} H(q,p) &= ${cur.hamiltonianJ.toFixed(2)}\\text{ J} \\\\ (q, p) &= (${cur.q.toFixed(2)},\\,${cur.p.toFixed(2)}) \\\\ H + L &= ${liveLegendreSum.toFixed(2)}\\text{ J} \\end{aligned}`;
@@ -200360,7 +206228,7 @@ function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 			dtS: liouvilleDt,
 			tMaxS: tMax
 		});
-		const idx = getSampleIndex(timeS, tMax, res.frames.length);
+		const idx = getSampleIndex$3(timeS, tMax, res.frames.length);
 		const cur = res.frames[idx];
 		readoutLatex = `\\begin{aligned} A_{\\text{Verlet}}/A_0 &= ${(cur.symplecticArea / res.initialArea).toFixed(3)} \\\\ A_{\\text{Euler}}/A_0 &= ${(cur.eulerArea / res.initialArea).toFixed(3)} \\\\ \\det(M_{\\text{symp}}) &= 1 \\end{aligned}`;
 		equationCaption = "Symplectic Verlet preserves exact Liouville phase area, whereas Explicit Euler blows up phase volume each step.";
@@ -200377,7 +206245,7 @@ function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 			tMaxS: tMax,
 			steps: 240
 		});
-		const idx = getSampleIndex(timeS, tMax, res.points.length);
+		const idx = getSampleIndex$3(timeS, tMax, res.points.length);
 		const cur = res.points[idx];
 		readoutLatex = `\\begin{aligned} I &= ${res.actionIntegral.toFixed(3)}\\text{ J}\\!\\cdot\\!\\text{s} \\\\ \\theta(t) &= ${cur.theta.toFixed(2)}\\text{ rad} \\\\ \\omega(I) &= ${res.effectiveOmega.toFixed(2)}\\text{ rad/s} \\end{aligned}`;
 		equationCaption = "Canonical transformations preserve {Q, P} = 1 and area; action-angle variables keep I strictly constant.";
@@ -200392,7 +206260,7 @@ function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 				tMaxS: tMax,
 				steps: 220
 			});
-			const idx = getSampleIndex(timeS, tMax, res.points.length);
+			const idx = getSampleIndex$3(timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			readoutLatex = `\\begin{aligned} S(t) &= ${cur.principalS.toFixed(2)}\\text{ J}\\!\\cdot\\!\\text{s} \\\\ W(t) &= ${cur.characteristicW.toFixed(2)}\\text{ J}\\!\\cdot\\!\\text{s} \\\\ |W - S - Et| &= ${cur.phaseGradCheck.toExponential(1)} \\end{aligned}`;
 			equationCaption = "Hamilton’s principal function S = W − Et sweeps action wavefronts perpendicular to classical rays.";
@@ -200409,7 +206277,7 @@ function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 				tMaxS: tMax,
 				steps: 260
 			});
-			const idx = getSampleIndex(timeS, tMax, res.points.length);
+			const idx = getSampleIndex$3(timeS, tMax, res.points.length);
 			const cur = res.points[idx];
 			readoutLatex = `\\begin{aligned} L_z(t) &= ${cur.lz.toFixed(2)} \\\\ \\{L_z, H\\} &= ${cur.poissonLzH.toFixed(2)} \\\\ \\{x, p_x\\} &= ${res.fundamentalBrackets.xPx} \\end{aligned}`;
 			equationCaption = res.isIsotropic ? "Isotropic symmetry guarantees {L_z, H} = 0 so angular momentum stays locked." : "Anisotropy breaks {L_z, H} = 0, driving L_z oscillation at rate (k_x − k_y)xy.";
@@ -200726,12 +206594,4071 @@ function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 		onNavigateTopic: onNavigateTopicTitle
 	});
 }
+// src/services/physics/perturbationTheoryMath.ts
+function rk4Step(y, t, dt, deriv) {
+	const k1 = deriv(y, t);
+	const k2 = deriv([y[0] + .5 * dt * k1[0], y[1] + .5 * dt * k1[1]], t + .5 * dt);
+	const k3 = deriv([y[0] + .5 * dt * k2[0], y[1] + .5 * dt * k2[1]], t + .5 * dt);
+	const k4 = deriv([y[0] + dt * k3[0], y[1] + dt * k3[1]], t + dt);
+	return [y[0] + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), y[1] + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])];
+}
+/**
+* Compares exact numerical integration of the Duffing oscillator
+* x'' + omega0^2 x + epsilon x^3 = 0 (x(0)=A, x'(0)=0)
+* against 0th-order x0(t) and 1st-order regular perturbation x0(t) + epsilon*x1(t),
+* highlighting the secular divergence term -(3 epsilon A^3 / (8 omega0)) t sin(omega0 t).
+*/
+function solveRegularVsSecular(params) {
+	const omega0 = Math.max(.4, params.omega0);
+	const epsilon = params.epsilon;
+	const amplitude = Math.max(.1, params.amplitude);
+	const tMax = Math.max(2, params.tMax);
+	const steps = Math.max(120, Math.min(800, params.steps ?? 360));
+	const substeps = 10;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const deriv = ([x, v]) => [v, -(omega0 * omega0 * x + epsilon * x * x * x)];
+	let state = [amplitude, 0];
+	const samples = [];
+	let maxExactAbs = 0;
+	let maxRegularAbs = 0;
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const xExact = state[0];
+		const vExact = state[1];
+		const c1 = Math.cos(omega0 * t);
+		const s1 = Math.sin(omega0 * t);
+		const c3 = Math.cos(3 * omega0 * t);
+		const s3 = Math.sin(3 * omega0 * t);
+		const x0 = amplitude * c1;
+		const v0 = -amplitude * omega0 * s1;
+		const a3 = amplitude * amplitude * amplitude;
+		const secularCoeff = -(3 * a3) / (8 * omega0);
+		const x1SecularPart = secularCoeff * t * s1;
+		const v1SecularPart = secularCoeff * (s1 + omega0 * t * c1);
+		const harmCoeff = a3 / (32 * omega0 * omega0);
+		const x1Harm = harmCoeff * (c3 - c1);
+		const v1Harm = harmCoeff * (-3 * omega0 * s3 + omega0 * s1);
+		const xRegular = x0 + epsilon * (x1SecularPart + x1Harm);
+		const vRegular = v0 + epsilon * (v1SecularPart + v1Harm);
+		const absErrorRegular = Math.abs(xRegular - xExact);
+		const energyExact = .5 * vExact * vExact + .5 * omega0 * omega0 * xExact * xExact + .25 * epsilon * Math.pow(xExact, 4);
+		if (Math.abs(xExact) > maxExactAbs) maxExactAbs = Math.abs(xExact);
+		if (Math.abs(xRegular) > maxRegularAbs) maxRegularAbs = Math.abs(xRegular);
+		samples.push({
+			t,
+			xExact,
+			vExact,
+			x0,
+			v0,
+			xRegular,
+			vRegular,
+			x1SecularPart: epsilon * x1SecularPart,
+			absErrorRegular,
+			energyExact
+		});
+		if (i < steps) {
+			let curT = t;
+			for (let s = 0; s < substeps; s++) {
+				state = rk4Step(state, curT, dtSub, deriv);
+				curT += dtSub;
+			}
+		}
+	}
+	const denom = Math.abs(epsilon) * amplitude * amplitude;
+	return {
+		omega0,
+		epsilon,
+		amplitude,
+		tMax,
+		breakdownTime: denom > 1e-6 ? 8 * omega0 / (3 * denom) : Infinity,
+		maxExactAbs,
+		maxRegularAbs,
+		finalAbsError: samples[samples.length - 1]?.absErrorRegular ?? 0,
+		samples
+	};
+}
+/**
+* Solves the Lindstedt-Poincaré strained-time series up to O(epsilon^2) frequency shift
+* for the Duffing oscillator x'' + omega0^2 x + epsilon x^3 = 0.
+*/
+function solveLindstedtDuffing(params) {
+	const omega0 = Math.max(.4, params.omega0);
+	const epsilon = params.epsilon;
+	const amplitude = Math.max(.1, params.amplitude);
+	const tMax = Math.max(2, params.tMax);
+	const steps = Math.max(120, Math.min(800, params.steps ?? 360));
+	const substeps = 10;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const omega1 = 3 * amplitude * amplitude / (8 * omega0);
+	const omega2 = -(21 * Math.pow(amplitude, 4)) / (256 * Math.pow(omega0, 3));
+	const omegaLindstedt = Math.max(.1, omega0 + epsilon * omega1 + epsilon * epsilon * omega2);
+	const deriv = ([x, v]) => [v, -(omega0 * omega0 * x + epsilon * x * x * x)];
+	let state = [amplitude, 0];
+	const samples = [];
+	let maxExactAbs = 0;
+	let maxApproxAbs = 0;
+	let sqErrSum = 0;
+	const harmCoeff = Math.pow(amplitude, 3) / (32 * omega0 * omega0);
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const xExact = state[0];
+		const vExact = state[1];
+		const tau = omegaLindstedt * t;
+		const xApprox = amplitude * Math.cos(tau) + epsilon * harmCoeff * (Math.cos(3 * tau) - Math.cos(tau));
+		const vApprox = omegaLindstedt * (-amplitude * Math.sin(tau) + epsilon * harmCoeff * (-3 * Math.sin(3 * tau) + Math.sin(tau)));
+		const absError = Math.abs(xApprox - xExact);
+		sqErrSum += absError * absError;
+		if (Math.abs(xExact) > maxExactAbs) maxExactAbs = Math.abs(xExact);
+		if (Math.abs(xApprox) > maxApproxAbs) maxApproxAbs = Math.abs(xApprox);
+		samples.push({
+			t,
+			xExact,
+			vExact,
+			xApprox,
+			vApprox,
+			envelope: amplitude,
+			phaseShiftRad: (omegaLindstedt - omega0) * t,
+			absError
+		});
+		if (i < steps) {
+			let curT = t;
+			for (let s = 0; s < substeps; s++) {
+				state = rk4Step(state, curT, dtSub, deriv);
+				curT += dtSub;
+			}
+		}
+	}
+	return {
+		mode: "lindstedt-duffing",
+		omega0,
+		epsilon,
+		amplitude,
+		omega1,
+		omega2,
+		omegaLindstedt,
+		tMax,
+		maxExactAbs,
+		maxApproxAbs,
+		rmsError: Math.sqrt(sqErrSum / samples.length),
+		samples
+	};
+}
+/**
+* Solves the Van der Pol oscillator x'' - epsilon(1 - x^2)x' + x = 0
+* via both RK4 and two-timing multiple-scale envelope theory:
+* A(t) = 2 / sqrt(1 + (4/A0^2 - 1) exp(-epsilon t)), x_MS(t) = A(t) cos(t).
+*/
+function solveMultiScaleVanDerPol(params) {
+	const epsilon = Math.max(.02, params.epsilon);
+	const initialAmplitude = Math.max(.15, params.initialAmplitude);
+	const tMax = Math.max(4, params.tMax);
+	const steps = Math.max(150, Math.min(800, params.steps ?? 400));
+	const substeps = 12;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const deriv = ([x, v]) => [v, epsilon * (1 - x * x) * v - x];
+	let state = [initialAmplitude, 0];
+	const samples = [];
+	let sqErrSum = 0;
+	const factor0 = 4 / (initialAmplitude * initialAmplitude) - 1;
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const xExact = state[0];
+		const vExact = state[1];
+		const denom = 1 + factor0 * Math.exp(-epsilon * t);
+		const envelope = 2 / Math.sqrt(Math.max(1e-8, denom));
+		const dAdt = .5 * epsilon * envelope * (1 - .25 * envelope * envelope);
+		const xApprox = envelope * Math.cos(t);
+		const vApprox = dAdt * Math.cos(t) - envelope * Math.sin(t);
+		const envErr = envelope - Math.hypot(xExact, vExact);
+		sqErrSum += envErr * envErr;
+		samples.push({
+			t,
+			xExact,
+			vExact,
+			xApprox,
+			vApprox,
+			envelope,
+			phaseShiftRad: 0,
+			absError: Math.abs(xApprox - xExact)
+		});
+		if (i < steps) {
+			let curT = t;
+			for (let s = 0; s < substeps; s++) {
+				state = rk4Step(state, curT, dtSub, deriv);
+				curT += dtSub;
+			}
+		}
+	}
+	return {
+		mode: "multiscale-vanderpol",
+		epsilon,
+		initialAmplitude,
+		limitCycleAmplitude: 2,
+		tMax,
+		finalEnvelope: samples[samples.length - 1]?.envelope ?? initialAmplitude,
+		rmsEnvelopeError: Math.sqrt(sqErrSum / samples.length),
+		samples
+	};
+}
+/**
+* Integrates a time-dependent harmonic oscillator H(q,p,t) = p^2/(2m) + 1/2 m omega(t)^2 q^2
+* through a smooth logistic frequency ramp, measuring adiabatic invariance of I = E(t)/omega(t).
+*/
+function solveAdiabaticRamp(params) {
+	const mass = Math.max(.2, params.mass);
+	const omegaInitial = Math.max(.3, params.omegaInitial);
+	const omegaFinal = Math.max(.3, params.omegaFinal);
+	const rampRate = Math.max(.03, params.rampRate);
+	const tMax = Math.max(8, params.tMax);
+	const steps = Math.max(150, Math.min(800, params.steps ?? 400));
+	const substeps = 12;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const tMid = .5 * tMax;
+	const omegaAt = (t) => {
+		const s = 1 / (1 + Math.exp(-rampRate * (t - tMid)));
+		return omegaInitial + (omegaFinal - omegaInitial) * s;
+	};
+	const dOmegaDtAt = (t) => {
+		const e = Math.exp(-rampRate * (t - tMid));
+		const sPrime = rampRate * e / Math.pow(1 + e, 2);
+		return (omegaFinal - omegaInitial) * sPrime;
+	};
+	const deriv = ([q, p], t) => {
+		const w = omegaAt(t);
+		return [p / mass, -mass * w * w * q];
+	};
+	let state = [params.q0, params.p0];
+	const samples = [];
+	let maxAdiabaticity = 0;
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const [q, p] = state;
+		const w = omegaAt(t);
+		const dw = dOmegaDtAt(t);
+		const energy = p * p / (2 * mass) + .5 * mass * w * w * q * q;
+		const action = energy / w;
+		const adiabaticParam = Math.abs(dw) / (w * w);
+		if (adiabaticParam > maxAdiabaticity) maxAdiabaticity = adiabaticParam;
+		samples.push({
+			t,
+			omega: w,
+			q,
+			p,
+			energy,
+			action,
+			adiabaticParam
+		});
+		if (i < steps) {
+			let curT = t;
+			for (let s = 0; s < substeps; s++) {
+				state = rk4Step(state, curT, dtSub, deriv);
+				curT += dtSub;
+			}
+		}
+	}
+	const initialAction = samples[0]?.action ?? 0;
+	const finalAction = samples[samples.length - 1]?.action ?? initialAction;
+	const relativeActionDrift = initialAction > 1e-8 ? Math.abs(finalAction - initialAction) / initialAction : 0;
+	return {
+		mode: "adiabatic-ramp",
+		mass,
+		omegaInitial,
+		omegaFinal,
+		rampRate,
+		q0: params.q0,
+		p0: params.p0,
+		tMax,
+		initialAction,
+		finalAction,
+		maxAdiabaticity,
+		relativeActionDrift,
+		samples
+	};
+}
+/**
+* Integrates H(q,p) = p^2/(2m) + 1/2 m omega0^2 q^2 + (epsilon/4) q^4
+* and compares bare harmonic action J = (p^2/(2m) + 1/2 m omega0^2 q^2)/omega0
+* against the 1st-order canonically transformed action J' = J - epsilon * dS1/dtheta.
+*/
+function solveCanonicalPerturbation(params) {
+	const mass = Math.max(.2, params.mass);
+	const omega0 = Math.max(.5, params.omega0);
+	const epsilon = params.epsilon;
+	const tMax = Math.max(4, params.tMax);
+	const steps = Math.max(150, Math.min(800, params.steps ?? 360));
+	const substeps = 12;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const deriv = ([q, p]) => [p / mass, -mass * omega0 * omega0 * q - epsilon * q * q * q];
+	let state = [params.q0, params.p0];
+	const samples = [];
+	let minJ = Infinity;
+	let maxJ = -Infinity;
+	let sumJ = 0;
+	let minJp = Infinity;
+	let maxJp = -Infinity;
+	let sumJp = 0;
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const [q, p] = state;
+		const h0 = p * p / (2 * mass) + .5 * mass * omega0 * omega0 * q * q;
+		const bareJ = h0 / omega0;
+		const theta = Math.atan2(mass * omega0 * q, p);
+		const transformedJp = bareJ - epsilon * (bareJ * bareJ / (mass * mass * Math.pow(omega0, 3)) * (.5 * Math.cos(2 * theta) - .125 * Math.cos(4 * theta)));
+		const energy = h0 + .25 * epsilon * Math.pow(q, 4);
+		if (bareJ < minJ) minJ = bareJ;
+		if (bareJ > maxJ) maxJ = bareJ;
+		sumJ += bareJ;
+		if (transformedJp < minJp) minJp = transformedJp;
+		if (transformedJp > maxJp) maxJp = transformedJp;
+		sumJp += transformedJp;
+		samples.push({
+			t,
+			q,
+			p,
+			theta,
+			bareActionJ: bareJ,
+			transformedActionJPrime: transformedJp,
+			energy
+		});
+		if (i < steps) {
+			let curT = t;
+			for (let s = 0; s < substeps; s++) {
+				state = rk4Step(state, curT, dtSub, deriv);
+				curT += dtSub;
+			}
+		}
+	}
+	const meanBareAction = sumJ / samples.length;
+	const meanTransformedAction = sumJp / samples.length;
+	const effectiveFreq = omega0 + 3 * epsilon * meanTransformedAction / (4 * mass * mass * omega0 * omega0);
+	return {
+		mode: "canonical-pt",
+		mass,
+		omega0,
+		epsilon,
+		q0: params.q0,
+		p0: params.p0,
+		tMax,
+		meanBareAction,
+		meanTransformedAction,
+		bareActionSpread: Math.max(0, maxJ - minJ),
+		transformedActionSpread: Math.max(0, maxJp - minJp),
+		effectiveFreq,
+		samples
+	};
+}
+/**
+* Solves cubic polynomial c3*u^3 + c2*u^2 + c1*u + c0 = 0 for all positive real roots u > 0
+* by finding critical points and bracketing intervals.
+*/
+function findPositiveCubicRoots(c3, c2, c1, c0) {
+	const f = (u) => ((c3 * u + c2) * u + c1) * u + c0;
+	if (Math.abs(c3) < 1e-12) {
+		if (Math.abs(c2) < 1e-12) {
+			if (Math.abs(c1) < 1e-12) return [];
+			const u = -c0 / c1;
+			return u > 0 ? [u] : [];
+		}
+		const disc = c1 * c1 - 4 * c2 * c0;
+		if (disc < 0) return [];
+		const s = Math.sqrt(disc);
+		return [(-c1 - s) / (2 * c2), (-c1 + s) / (2 * c2)].filter((u) => u > 0).sort((a, b) => a - b);
+	}
+	const a = 3 * c3;
+	const b = 2 * c2;
+	const disc = b * b - 4 * a * c1;
+	const cps = [];
+	if (disc > 0) {
+		const s = Math.sqrt(disc);
+		const r1 = (-b - s) / (2 * a);
+		const r2 = (-b + s) / (2 * a);
+		if (r1 > 0) cps.push(r1);
+		if (r2 > 0 && Math.abs(r2 - r1) > 1e-10) cps.push(r2);
+		cps.sort((x, y) => x - y);
+	}
+	let uMax = Math.max(10, 2 * (Math.max(Math.abs(c2), Math.abs(c1), Math.abs(c0), 1) / Math.abs(c3)) + 5);
+	while (f(uMax) <= 0 && uMax < 1e6) uMax *= 2;
+	const pts = [
+		0,
+		...cps,
+		uMax
+	];
+	const roots = [];
+	for (let i = 0; i < pts.length - 1; i++) {
+		let lo = pts[i];
+		let hi = pts[i + 1];
+		const flo = f(lo);
+		const fhi = f(hi);
+		if (Math.abs(fhi) < 1e-11 && hi > 0) {
+			roots.push(hi);
+			continue;
+		}
+		if (flo < 0 && fhi > 0 || flo > 0 && fhi < 0) {
+			let aVal = flo;
+			for (let it = 0; it < 60; it++) {
+				const mid = .5 * (lo + hi);
+				const fmid = f(mid);
+				if (aVal < 0 && fmid <= 0 || aVal > 0 && fmid >= 0) {
+					lo = mid;
+					aVal = fmid;
+				} else hi = mid;
+			}
+			const root = .5 * (lo + hi);
+			if (root > 1e-9) roots.push(root);
+		}
+	}
+	return roots.sort((x, y) => x - y);
+}
+/**
+* Computes the Duffing frequency-response curve solving
+* ((omega0^2 - Omega^2 + 3/4 epsilon A^2)^2 + (gamma Omega)^2) A^2 = F0^2
+* together with the driven steady-state ODE integration at driveOmega.
+*/
+function solveNonlinearDuffingResonance(params) {
+	const omega0 = Math.max(.5, params.omega0);
+	const gamma = Math.max(.05, params.gamma);
+	const epsilon = params.epsilon;
+	const forceAmplitude = Math.max(.05, params.forceAmplitude);
+	const omegaMin = Math.max(.15, omega0 * .35);
+	const omegaMax = omega0 * 2.1;
+	const driveOmega = Math.min(omegaMax, Math.max(omegaMin, params.driveOmega));
+	const solveAtOmega = (omega) => {
+		const det = omega0 * omega0 - omega * omega;
+		const damp = gamma * omega;
+		const kEff = .75 * epsilon;
+		const uRoots = findPositiveCubicRoots(kEff * kEff, 2 * det * kEff, det * det + damp * damp, -forceAmplitude * forceAmplitude);
+		return uRoots.map((u, idx) => {
+			const amplitude = Math.sqrt(u);
+			const stable = uRoots.length === 1 || idx !== 1;
+			const effDet = det + kEff * u;
+			return {
+				amplitude,
+				stable,
+				phaseRad: Math.atan2(damp, effDet)
+			};
+		});
+	};
+	const numPts = 220;
+	const lowerBranch = [];
+	const unstableBranch = [];
+	const upperBranch = [];
+	const gridPoints = [];
+	let minBistable = Infinity;
+	let maxBistable = -Infinity;
+	let hasBistableRegion = false;
+	for (let i = 0; i <= numPts; i++) {
+		const omega = omegaMin + (omegaMax - omegaMin) * i / numPts;
+		const roots = solveAtOmega(omega);
+		gridPoints.push({
+			omega,
+			roots
+		});
+		if (roots.length === 3) {
+			hasBistableRegion = true;
+			if (omega < minBistable) minBistable = omega;
+			if (omega > maxBistable) maxBistable = omega;
+		}
+	}
+	for (const { omega, roots } of gridPoints) if (roots.length === 3) {
+		lowerBranch.push({
+			omega,
+			...roots[0]
+		});
+		unstableBranch.push({
+			omega,
+			...roots[1]
+		});
+		upperBranch.push({
+			omega,
+			...roots[2]
+		});
+	} else if (roots.length === 1) {
+		const pt = {
+			omega,
+			...roots[0]
+		};
+		if (!hasBistableRegion) lowerBranch.push(pt);
+		else if (epsilon >= 0) {
+			if (omega < minBistable) upperBranch.push(pt);
+			else lowerBranch.push(pt);
+		} else if (omega < minBistable) lowerBranch.push(pt);
+		else upperBranch.push(pt);
+	}
+	const linearPeakAmplitude = forceAmplitude / (gamma * omega0);
+	const maxAmpBackbone = Math.max(linearPeakAmplitude * 1.35, 2);
+	const backboneCurve = [];
+	for (let i = 0; i <= 60; i++) {
+		const amp = maxAmpBackbone * i / 60;
+		const wSq = omega0 * omega0 + .75 * epsilon * amp * amp;
+		if (wSq > .04) {
+			const w = Math.sqrt(wSq);
+			if (w >= omegaMin && w <= omegaMax) backboneCurve.push({
+				omega: w,
+				amplitude: amp
+			});
+		}
+	}
+	const backboneOmegaAtPeak = Math.sqrt(Math.max(.04, omega0 * omega0 + .75 * epsilon * linearPeakAmplitude * linearPeakAmplitude));
+	const driveRoots = solveAtOmega(driveOmega);
+	const totalCycles = Math.max(20, Math.ceil(14 / gamma * (driveOmega / (2 * Math.PI))));
+	const period = 2 * Math.PI / driveOmega;
+	const tSettle = Math.min(80, Math.max(18, totalCycles * period));
+	const tDisplayWindow = Math.min(24, 5 * period);
+	tSettle + tDisplayWindow;
+	const targetRoot = params.initialHighBranch && driveRoots.length === 3 ? driveRoots[2] : driveRoots[0];
+	let state = targetRoot ? [targetRoot.amplitude * Math.cos(-targetRoot.phaseRad), -targetRoot.amplitude * driveOmega * Math.sin(-targetRoot.phaseRad)] : [0, 0];
+	const deriv = ([x, v], t) => [v, forceAmplitude * Math.cos(driveOmega * t) - gamma * v - omega0 * omega0 * x - epsilon * x * x * x];
+	const dtInt = Math.min(.02, period / 60);
+	let curT = 0;
+	while (curT < tSettle) {
+		const step = Math.min(dtInt, tSettle - curT);
+		state = rk4Step(state, curT, step, deriv);
+		curT += step;
+	}
+	const outSteps = 260;
+	const dtOut = tDisplayWindow / outSteps;
+	const substeps = Math.max(1, Math.ceil(dtOut / dtInt));
+	const dtSub = dtOut / substeps;
+	const drivenTrajectory = [];
+	let maxDisp = 0;
+	for (let i = 0; i <= outSteps; i++) {
+		const tRel = i * dtOut;
+		const absT = curT;
+		const x = state[0];
+		const v = state[1];
+		if (Math.abs(x) > maxDisp) maxDisp = Math.abs(x);
+		drivenTrajectory.push({
+			t: tRel,
+			x,
+			v,
+			drive: forceAmplitude * Math.cos(driveOmega * absT)
+		});
+		if (i < outSteps) for (let s = 0; s < substeps; s++) {
+			state = rk4Step(state, curT, dtSub, deriv);
+			curT += dtSub;
+		}
+	}
+	return {
+		omega0,
+		gamma,
+		epsilon,
+		forceAmplitude,
+		omegaMin,
+		omegaMax,
+		linearPeakAmplitude,
+		backboneOmegaAtPeak,
+		hasBistableRegion,
+		bistableOmegaRange: hasBistableRegion ? [minBistable, maxBistable] : null,
+		lowerBranch,
+		unstableBranch,
+		upperBranch,
+		backboneCurve,
+		driveOmega,
+		driveRoots,
+		drivenTrajectory,
+		steadyStateAmplitude: maxDisp
+	};
+}
+// src/simulations/perturbationTheory/PerturbationTheoryCanvas.tsx
+function drawGrid$1(ctx, w, h, step = 32) {
+	ctx.save();
+	ctx.strokeStyle = "#E2E8F0";
+	ctx.lineWidth = 1;
+	for (let x = step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawCard$1(ctx, x, y, w, h) {
+	ctx.save();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 8);
+	ctx.fill();
+	ctx.stroke();
+	ctx.restore();
+}
+function getSampleIndex$2(tS, tMax, length) {
+	if (length <= 1 || !Number.isFinite(tS) || !Number.isFinite(tMax) || tMax <= 0) return 0;
+	const wrapped = (tS % tMax + tMax) % tMax;
+	return Math.max(0, Math.min(length - 1, Math.floor(wrapped / tMax * (length - 1))));
+}
+function PerturbationTheoryCanvas(props) {
+	const canvasRef = (0, import_react.useRef)(null);
+	const [canvasBox, setCanvasBox] = (0, import_react.useState)({
+		width: 580,
+		height: 400
+	});
+	(0, import_react.useEffect)(() => {
+		const el = canvasRef.current;
+		if (!el || typeof ResizeObserver === "undefined") return;
+		const obs = new ResizeObserver((entries) => {
+			const entry = entries[0];
+			if (!entry) return;
+			const { width, height } = entry.contentRect;
+			if (width > 20 && height > 20) setCanvasBox({
+				width,
+				height
+			});
+		});
+		obs.observe(el);
+		return () => obs.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const dpr = window.devicePixelRatio || 1;
+		const w = canvasBox.width;
+		const h = canvasBox.height;
+		canvas.width = Math.round(w * dpr);
+		canvas.height = Math.round(h * dpr);
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, w, h);
+		if (props.displayOptions.showGrid) drawGrid$1(ctx, w, h);
+		const pad = 14;
+		const gap = 12;
+		const cardY = pad;
+		const cardH = h - 28;
+		if (props.mode === "pt-regular-secular") {
+			const res = solveRegularVsSecular({
+				omega0: props.regOmega0,
+				epsilon: props.regEpsilon,
+				amplitude: props.regAmplitude,
+				tMax: props.regTMax
+			});
+			const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
+			const cur = res.samples[idx];
+			const leftW = Math.round((w - 28 - gap) * .6);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			drawCard$1(ctx, pad, cardY, leftW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px system-ui, sans-serif";
+			ctx.fillText("Duffing x(t)", 26, 34);
+			ctx.font = "600 10.5px system-ui, sans-serif";
+			ctx.fillStyle = "#DC2626";
+			ctx.textAlign = "right";
+			const tbText = Number.isFinite(res.breakdownTime) ? `t_break ≈ ${res.breakdownTime.toFixed(1)} s` : "t_break = ∞";
+			ctx.fillText(tbText, pad + leftW - 12, 34);
+			ctx.textAlign = "left";
+			ctx.font = "600 10px system-ui, sans-serif";
+			ctx.fillStyle = "#2563EB";
+			ctx.fillText("— Exact", 26, 49);
+			ctx.fillStyle = "#64748B";
+			ctx.fillText("-- x₀", 86, 49);
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("— x₀ + εx₁ (secular)", 128, 49);
+			const px0 = 48;
+			const pw = leftW - 46;
+			const py0 = 60;
+			const ph = cardH - 72;
+			const yCap = Math.max(res.amplitude * 2.3, Math.min(res.maxRegularAbs * 1.08, res.amplitude * 3.8));
+			const toX = (t) => px0 + t / res.tMax * pw;
+			const toY = (val) => py0 + ph * .5 - val / yCap * (ph * .46);
+			ctx.save();
+			ctx.beginPath();
+			ctx.rect(px0, py0, pw, ph);
+			ctx.clip();
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(px0, toY(0));
+			ctx.lineTo(px0 + pw, toY(0));
+			ctx.stroke();
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.setLineDash([3, 3]);
+			ctx.beginPath();
+			ctx.moveTo(px0, toY(res.amplitude));
+			ctx.lineTo(px0 + pw, toY(res.amplitude));
+			ctx.moveTo(px0, toY(-res.amplitude));
+			ctx.lineTo(px0 + pw, toY(-res.amplitude));
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.4;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			res.samples.forEach((s, i) => {
+				const sx = toX(s.t);
+				const sy = toY(s.x0);
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			});
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			res.samples.forEach((s, i) => {
+				const sx = toX(s.t);
+				const sy = toY(s.xRegular);
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			});
+			ctx.stroke();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			res.samples.forEach((s, i) => {
+				const sx = toX(s.t);
+				const sy = toY(s.xExact);
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			});
+			ctx.stroke();
+			const curX = toX(cur.t);
+			ctx.strokeStyle = "#0F172A";
+			ctx.lineWidth = 1;
+			ctx.setLineDash([2, 2]);
+			ctx.beginPath();
+			ctx.moveTo(curX, py0);
+			ctx.lineTo(curX, py0 + ph);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(curX, toY(cur.xRegular), 4, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.arc(curX, toY(cur.xExact), 4.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.restore();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.strokeRect(px0, py0, pw, ph);
+			if (props.displayOptions.showAxisLabels) {
+				ctx.fillStyle = "#64748B";
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillText(`+${yCap.toFixed(1)}`, 20, 70);
+				ctx.fillText(`-${yCap.toFixed(1)}`, 20, py0 + ph - 2);
+				ctx.fillText("0", px0, py0 + ph + 14);
+				ctx.textAlign = "right";
+				ctx.fillText(`t = ${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
+				ctx.textAlign = "left";
+			}
+			drawCard$1(ctx, rightX, cardY, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px system-ui, sans-serif";
+			ctx.fillText("Secular Error", rightX + 12, 34);
+			ctx.font = "600 10px system-ui, sans-serif";
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("— |x_reg − x_exact|", rightX + 12, 49);
+			const ex0 = rightX + 34;
+			const ew = rightW - 46;
+			const ey0 = 60;
+			const eh = cardH - 72;
+			const eCap = Math.max(res.amplitude * 1.4, Math.min(res.finalAbsError * 1.15, res.amplitude * 2.8));
+			const toEx = (t) => ex0 + t / res.tMax * ew;
+			const toEy = (val) => ey0 + eh - val / eCap * eh;
+			ctx.save();
+			ctx.beginPath();
+			ctx.rect(ex0, ey0, ew, eh);
+			ctx.clip();
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 1.4;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(ex0, toEy(res.amplitude));
+			ctx.lineTo(ex0 + ew, toEy(res.amplitude));
+			ctx.stroke();
+			ctx.setLineDash([]);
+			const secSlope = Math.abs(props.regEpsilon) * 3 * Math.pow(res.amplitude, 3) / (8 * res.omega0);
+			ctx.strokeStyle = "#F59E0B";
+			ctx.lineWidth = 1.5;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(toEx(0), toEy(0));
+			ctx.lineTo(toEx(res.tMax), toEy(secSlope * res.tMax));
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			res.samples.forEach((s, i) => {
+				const sx = toEx(s.t);
+				const sy = toEy(s.absErrorRegular);
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			});
+			ctx.stroke();
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(toEx(cur.t), toEy(cur.absErrorRegular), 4.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.restore();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.strokeRect(ex0, ey0, ew, eh);
+			if (props.displayOptions.showAxisLabels) {
+				ctx.fillStyle = "#059669";
+				ctx.font = "600 9.5px system-ui, sans-serif";
+				ctx.fillText(`Limit A = ${res.amplitude.toFixed(1)}`, ex0 + 6, Math.max(72, toEy(res.amplitude) - 4));
+				ctx.fillStyle = "#64748B";
+				ctx.fillText("0", ex0, ey0 + eh + 14);
+				ctx.textAlign = "right";
+				ctx.fillText(`${res.tMax.toFixed(0)} s`, ex0 + ew, ey0 + eh + 14);
+				ctx.textAlign = "left";
+			}
+		} else if (props.mode === "pt-lindstedt-multiscale") {
+			const leftW = Math.round((w - 28 - gap) * .58);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			if (props.lmsMode === "lindstedt-duffing") {
+				const res = solveLindstedtDuffing({
+					omega0: props.lpOmega0,
+					epsilon: props.lpEpsilon,
+					amplitude: props.lpAmplitude,
+					tMax: 32
+				});
+				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
+				const cur = res.samples[idx];
+				drawCard$1(ctx, pad, cardY, leftW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Lindstedt vs Exact", 26, 34);
+				ctx.font = "600 10.5px system-ui, sans-serif";
+				ctx.fillStyle = "#059669";
+				ctx.textAlign = "right";
+				ctx.fillText(`ω_LP = ${res.omegaLindstedt.toFixed(3)} rad/s`, pad + leftW - 12, 34);
+				ctx.textAlign = "left";
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#2563EB";
+				ctx.fillText("— Exact", 26, 49);
+				ctx.fillStyle = "#059669";
+				ctx.fillText("-- Lindstedt x_LP", 86, 49);
+				ctx.fillStyle = "#94A3B8";
+				ctx.fillText("·· Unshifted ω₀t", 184, 49);
+				const px0 = 46;
+				const pw = leftW - 44;
+				const py0 = 60;
+				const ph = cardH - 72;
+				const yCap = Math.max(res.maxExactAbs, res.maxApproxAbs) * 1.25;
+				const toX = (t) => px0 + t / res.tMax * pw;
+				const toY = (val) => py0 + ph * .5 - val / yCap * (ph * .45);
+				ctx.save();
+				ctx.beginPath();
+				ctx.rect(px0, py0, pw, ph);
+				ctx.clip();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.3;
+				ctx.setLineDash([2, 3]);
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(res.amplitude * Math.cos(res.omega0 * s.t));
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.xExact);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2;
+				ctx.setLineDash([6, 4]);
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.xApprox);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.xExact), 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.xApprox), 3.8, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.restore();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.strokeRect(px0, py0, pw, ph);
+				if (props.displayOptions.showAxisLabels) {
+					ctx.fillStyle = "#64748B";
+					ctx.font = "600 10px system-ui, sans-serif";
+					ctx.fillText(`t = 0`, px0, py0 + ph + 14);
+					ctx.textAlign = "right";
+					ctx.fillText(`t = ${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
+					ctx.textAlign = "left";
+				}
+				drawCard$1(ctx, rightX, cardY, rightW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Phase Orbit (x, v/ω)", rightX + 12, 34);
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#059669";
+				ctx.fillText(`RMS err: ${res.rmsError.toFixed(4)} m`, rightX + 12, 49);
+				const cx = rightX + rightW * .5;
+				const cy = 60 + (cardH - 64) * .5;
+				const rad = Math.min(rightW * .36, (cardH - 76) * .42);
+				const scaleV = res.omegaLindstedt;
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.beginPath();
+				ctx.moveTo(rightX + 16, cy);
+				ctx.lineTo(rightX + rightW - 16, cy);
+				ctx.moveTo(cx, 66);
+				ctx.lineTo(cx, cardY + cardH - 18);
+				ctx.stroke();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = cx + s.xExact / res.amplitude * rad;
+					const sy = cy - s.vExact / (scaleV * res.amplitude) * rad;
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 1.6;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = cx + s.xApprox / res.amplitude * rad;
+					const sy = cy - s.vApprox / (scaleV * res.amplitude) * rad;
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(cx + cur.xExact / res.amplitude * rad, cy - cur.vExact / (scaleV * res.amplitude) * rad, 5, 0, Math.PI * 2);
+				ctx.fill();
+			} else {
+				const res = solveMultiScaleVanDerPol({
+					epsilon: props.vdpEpsilon,
+					initialAmplitude: props.vdpInitAmplitude,
+					tMax: 32
+				});
+				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
+				const cur = res.samples[idx];
+				drawCard$1(ctx, pad, cardY, leftW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Van der Pol x(t)", 26, 34);
+				ctx.font = "600 10.5px system-ui, sans-serif";
+				ctx.fillStyle = "#D97706";
+				ctx.textAlign = "right";
+				ctx.fillText(`A*(∞) = 2.00`, pad + leftW - 12, 34);
+				ctx.textAlign = "left";
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#2563EB";
+				ctx.fillText("— Exact x(t)", 26, 49);
+				ctx.fillStyle = "#D97706";
+				ctx.fillText("-- Two-Timing ±A(εt)", 106, 49);
+				const px0 = 46;
+				const pw = leftW - 44;
+				const py0 = 60;
+				const ph = cardH - 72;
+				const yCap = Math.max(2.6, res.initialAmplitude * 1.15);
+				const toX = (t) => px0 + t / res.tMax * pw;
+				const toY = (val) => py0 + ph * .5 - val / yCap * (ph * .45);
+				ctx.save();
+				ctx.beginPath();
+				ctx.rect(px0, py0, pw, ph);
+				ctx.clip();
+				ctx.strokeStyle = "#D97706";
+				ctx.lineWidth = 2;
+				ctx.setLineDash([5, 3]);
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.envelope);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(-s.envelope);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 1.9;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.xExact);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.xExact), 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#D97706";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.envelope), 4, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.restore();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.strokeRect(px0, py0, pw, ph);
+				drawCard$1(ctx, rightX, cardY, rightW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Phase Limit Cycle", rightX + 12, 34);
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#059669";
+				ctx.fillText("-- Limit cycle r = 2", rightX + 12, 49);
+				const cx = rightX + rightW * .5;
+				const cy = 60 + (cardH - 64) * .5;
+				const maxR = Math.max(2.4, res.initialAmplitude * 1.12);
+				const radScale = Math.min(rightW * .4, (cardH - 76) * .43) / maxR;
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.beginPath();
+				ctx.moveTo(rightX + 14, cy);
+				ctx.lineTo(rightX + rightW - 14, cy);
+				ctx.moveTo(cx, 64);
+				ctx.lineTo(cx, cardY + cardH - 16);
+				ctx.stroke();
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2;
+				ctx.setLineDash([5, 3]);
+				ctx.beginPath();
+				ctx.arc(cx, cy, 2 * radScale, 0, Math.PI * 2);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 1.6;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = cx + s.xExact * radScale;
+					const sy = cy - s.vExact * radScale;
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(cx + cur.xExact * radScale, cy - cur.vExact * radScale, 5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+		} else if (props.mode === "pt-canonical-adiabatic") {
+			const leftW = Math.round((w - 28 - gap) * .56);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			if (props.caMode === "adiabatic-ramp") {
+				const res = solveAdiabaticRamp({
+					mass: 1,
+					omegaInitial: props.adOmegaInit,
+					omegaFinal: props.adOmegaFinal,
+					rampRate: props.adRampRate,
+					q0: 1.6,
+					p0: 0,
+					tMax: 44
+				});
+				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
+				const cur = res.samples[idx];
+				drawCard$1(ctx, pad, cardY, leftW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Adiabatic Action I & E", 26, 34);
+				ctx.font = "600 10.5px system-ui, sans-serif";
+				ctx.fillStyle = res.maxAdiabaticity < .15 ? "#059669" : "#DC2626";
+				ctx.textAlign = "right";
+				ctx.fillText(`ε_ad = ${res.maxAdiabaticity.toFixed(2)}`, pad + leftW - 12, 34);
+				ctx.textAlign = "left";
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#059669";
+				ctx.fillText("— I(t)/I₀", 26, 49);
+				ctx.fillStyle = "#2563EB";
+				ctx.fillText("— E(t)/E₀", 86, 49);
+				ctx.fillStyle = "#D97706";
+				ctx.fillText("-- ω(t)/ω₀", 150, 49);
+				const px0 = 46;
+				const pw = leftW - 44;
+				const py0 = 60;
+				const ph = cardH - 72;
+				const e0 = Math.max(1e-6, res.samples[0].energy);
+				const i0 = Math.max(1e-6, res.initialAction);
+				const w0 = Math.max(1e-6, res.omegaInitial);
+				let maxRatio = 1.6;
+				for (const s of res.samples) maxRatio = Math.max(maxRatio, s.energy / e0, s.action / i0, s.omega / w0);
+				maxRatio *= 1.12;
+				const toX = (t) => px0 + t / res.tMax * pw;
+				const toY = (r) => py0 + ph - r / maxRatio * (ph * .92);
+				ctx.save();
+				ctx.beginPath();
+				ctx.rect(px0, py0, pw, ph);
+				ctx.clip();
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.beginPath();
+				ctx.moveTo(px0, toY(1));
+				ctx.lineTo(px0 + pw, toY(1));
+				ctx.stroke();
+				ctx.strokeStyle = "#D97706";
+				ctx.lineWidth = 1.6;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.omega / w0);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.energy / e0);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.action / i0);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.action / i0), 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.energy / e0), 4, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.restore();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.strokeRect(px0, py0, pw, ph);
+				if (props.displayOptions.showAxisLabels) {
+					ctx.fillStyle = "#64748B";
+					ctx.font = "600 10px system-ui, sans-serif";
+					ctx.fillText("1.0", 20, toY(1) + 4);
+					ctx.fillText("0", px0, py0 + ph + 14);
+					ctx.textAlign = "right";
+					ctx.fillText(`${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
+					ctx.textAlign = "left";
+				}
+				drawCard$1(ctx, rightX, cardY, rightW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Phase-Space Ellipse", rightX + 12, 34);
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#059669";
+				ctx.fillText(`ΔI/I₀ = ${(res.relativeActionDrift * 100).toFixed(2)}%`, rightX + 12, 49);
+				const cx = rightX + rightW * .5;
+				const cy = 60 + (cardH - 64) * .5;
+				let qMax = 1.8;
+				let pMax = 1.8;
+				for (const s of res.samples) {
+					const ampQ = Math.sqrt(2 * s.energy / (res.mass * s.omega * s.omega));
+					const ampP = Math.sqrt(2 * res.mass * s.energy);
+					qMax = Math.max(qMax, ampQ, Math.abs(s.q));
+					pMax = Math.max(pMax, ampP, Math.abs(s.p));
+				}
+				const halfW = rightW * .39;
+				const halfH = (cardH - 80) * .43;
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.beginPath();
+				ctx.moveTo(rightX + 14, cy);
+				ctx.lineTo(rightX + rightW - 14, cy);
+				ctx.moveTo(cx, 64);
+				ctx.lineTo(cx, cardY + cardH - 16);
+				ctx.stroke();
+				const initAmpQ = Math.sqrt(2 * res.samples[0].energy / (res.mass * res.omegaInitial * res.omegaInitial));
+				const initAmpP = Math.sqrt(2 * res.mass * res.samples[0].energy);
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.4;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.ellipse(cx, cy, initAmpQ / qMax * halfW, initAmpP / pMax * halfH, 0, 0, Math.PI * 2);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				const curAmpQ = Math.sqrt(2 * cur.energy / (res.mass * cur.omega * cur.omega));
+				const curAmpP = Math.sqrt(2 * res.mass * cur.energy);
+				ctx.strokeStyle = "#059669";
+				ctx.fillStyle = "rgba(16, 185, 129, 0.14)";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				ctx.ellipse(cx, cy, curAmpQ / qMax * halfW, curAmpP / pMax * halfH, 0, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(cx + cur.q / qMax * halfW, cy - cur.p / pMax * halfH, 5, 0, Math.PI * 2);
+				ctx.fill();
+			} else {
+				const res = solveCanonicalPerturbation({
+					mass: 1,
+					omega0: props.cpOmega0,
+					epsilon: props.cpEpsilon,
+					q0: props.cpQ0,
+					p0: 0,
+					tMax: 14
+				});
+				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
+				const cur = res.samples[idx];
+				drawCard$1(ctx, pad, cardY, leftW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Bare J vs Canonical J'", 26, 34);
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#DC2626";
+				ctx.fillText("— Bare J(t)", 26, 49);
+				ctx.fillStyle = "#059669";
+				ctx.fillText("— J'(t) = J − ε ∂S₁/∂θ", 102, 49);
+				const px0 = 52;
+				const pw = leftW - 50;
+				const py0 = 60;
+				const ph = cardH - 72;
+				let jMin = Infinity;
+				let jMax = -Infinity;
+				for (const s of res.samples) {
+					jMin = Math.min(jMin, s.bareActionJ, s.transformedActionJPrime);
+					jMax = Math.max(jMax, s.bareActionJ, s.transformedActionJPrime);
+				}
+				const span = Math.max(.15, jMax - jMin);
+				const lo = jMin - span * .25;
+				const hi = jMax + span * .25;
+				const toX = (t) => px0 + t / res.tMax * pw;
+				const toY = (v) => py0 + ph - (v - lo) / (hi - lo) * ph;
+				ctx.save();
+				ctx.beginPath();
+				ctx.rect(px0, py0, pw, ph);
+				ctx.clip();
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 1.9;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.bareActionJ);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = toX(s.t);
+					const sy = toY(s.transformedActionJPrime);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.bareActionJ), 4, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(toX(cur.t), toY(cur.transformedActionJPrime), 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.restore();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.strokeRect(px0, py0, pw, ph);
+				if (props.displayOptions.showAxisLabels) {
+					ctx.fillStyle = "#64748B";
+					ctx.font = "600 9.5px system-ui, sans-serif";
+					ctx.fillText(hi.toFixed(2), 20, 70);
+					ctx.fillText(lo.toFixed(2), 20, py0 + ph - 2);
+				}
+				drawCard$1(ctx, rightX, cardY, rightW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px system-ui, sans-serif";
+				ctx.fillText("Perturbed Phase Orbit", rightX + 12, 34);
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillStyle = "#059669";
+				ctx.fillText(`ΔJ' spread = ${res.transformedActionSpread.toFixed(3)}`, rightX + 12, 49);
+				const cx = rightX + rightW * .5;
+				const cy = 60 + (cardH - 64) * .5;
+				let maxQ = .5;
+				let maxP = .5;
+				for (const s of res.samples) {
+					maxQ = Math.max(maxQ, Math.abs(s.q));
+					maxP = Math.max(maxP, Math.abs(s.p));
+				}
+				const halfW = rightW * .39;
+				const halfH = (cardH - 80) * .43;
+				ctx.strokeStyle = "#E2E8F0";
+				ctx.beginPath();
+				ctx.moveTo(rightX + 14, cy);
+				ctx.lineTo(rightX + rightW - 14, cy);
+				ctx.moveTo(cx, 64);
+				ctx.lineTo(cx, cardY + cardH - 16);
+				ctx.stroke();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const sx = cx + s.q / maxQ * halfW;
+					const sy = cy - s.p / maxP * halfH;
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(cx + cur.q / maxQ * halfW, cy - cur.p / maxP * halfH, 5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+		} else if (props.mode === "pt-nonlinear-resonance") {
+			const res = solveNonlinearDuffingResonance({
+				omega0: props.resOmega0,
+				gamma: props.resGamma,
+				epsilon: props.resEpsilon,
+				forceAmplitude: props.resForce,
+				driveOmega: props.resDriveOmega,
+				initialHighBranch: props.resHighBranch
+			});
+			const leftW = Math.round((w - 28 - gap) * .58);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			drawCard$1(ctx, pad, cardY, leftW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px system-ui, sans-serif";
+			ctx.fillText("Duffing Response A(Ω)", 26, 34);
+			ctx.font = "600 10.5px system-ui, sans-serif";
+			ctx.fillStyle = res.hasBistableRegion ? "#D97706" : "#059669";
+			ctx.textAlign = "right";
+			ctx.fillText(res.hasBistableRegion ? "Bistable" : "Single-valued", pad + leftW - 12, 34);
+			ctx.textAlign = "left";
+			ctx.font = "600 10px system-ui, sans-serif";
+			ctx.fillStyle = "#2563EB";
+			ctx.fillText("— Stable", 26, 49);
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("-- Unstable", 82, 49);
+			ctx.fillStyle = "#64748B";
+			ctx.fillText("·· Backbone", 152, 49);
+			const px0 = 48;
+			const pw = leftW - 46;
+			const py0 = 60;
+			const ph = cardH - 72;
+			let aMax = Math.max(res.linearPeakAmplitude * 1.15, res.steadyStateAmplitude * 1.15, 1.2);
+			for (const p of res.upperBranch) aMax = Math.max(aMax, p.amplitude * 1.12);
+			for (const p of res.lowerBranch) aMax = Math.max(aMax, p.amplitude * 1.12);
+			const toX = (om) => px0 + (om - res.omegaMin) / (res.omegaMax - res.omegaMin) * pw;
+			const toY = (amp) => py0 + ph - amp / aMax * (ph * .94);
+			ctx.save();
+			ctx.beginPath();
+			ctx.rect(px0, py0, pw, ph);
+			ctx.clip();
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.beginPath();
+			ctx.moveTo(toX(res.omega0), py0);
+			ctx.lineTo(toX(res.omega0), py0 + ph);
+			ctx.stroke();
+			if (res.backboneCurve.length > 1) {
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.6;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				res.backboneCurve.forEach((p, i) => {
+					const sx = toX(p.omega);
+					const sy = toY(p.amplitude);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.setLineDash([]);
+			}
+			const drawPoly = (pts, color, dashed = false) => {
+				if (pts.length < 2) return;
+				ctx.strokeStyle = color;
+				ctx.lineWidth = dashed ? 1.8 : 2.5;
+				if (dashed) ctx.setLineDash([5, 3]);
+				ctx.beginPath();
+				pts.forEach((p, i) => {
+					const sx = toX(p.omega);
+					const sy = toY(p.amplitude);
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.setLineDash([]);
+			};
+			drawPoly(res.lowerBranch, "#2563EB", false);
+			drawPoly(res.upperBranch, "#2563EB", false);
+			drawPoly(res.unstableBranch, "#DC2626", true);
+			const dx = toX(res.driveOmega);
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 1.5;
+			ctx.setLineDash([3, 3]);
+			ctx.beginPath();
+			ctx.moveTo(dx, py0);
+			ctx.lineTo(dx, py0 + ph);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			res.driveRoots.forEach((rt) => {
+				ctx.fillStyle = rt.stable ? "#059669" : "#DC2626";
+				ctx.beginPath();
+				ctx.arc(dx, toY(rt.amplitude), rt.stable ? 4.5 : 3.8, 0, Math.PI * 2);
+				ctx.fill();
+			});
+			ctx.strokeStyle = "#D97706";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(dx, toY(res.steadyStateAmplitude), 7.5, 0, Math.PI * 2);
+			ctx.stroke();
+			ctx.restore();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.strokeRect(px0, py0, pw, ph);
+			if (props.displayOptions.showAxisLabels) {
+				ctx.fillStyle = "#64748B";
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillText(`${res.omegaMin.toFixed(1)}`, px0, py0 + ph + 14);
+				ctx.fillText(`ω₀=${res.omega0.toFixed(1)}`, toX(res.omega0) - 14, py0 + ph + 14);
+				ctx.textAlign = "right";
+				ctx.fillText(`${res.omegaMax.toFixed(1)}`, px0 + pw, py0 + ph + 14);
+				ctx.textAlign = "left";
+			}
+			drawCard$1(ctx, rightX, cardY, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px system-ui, sans-serif";
+			ctx.fillText("Steady-State x(t)", rightX + 12, 34);
+			ctx.font = "600 10px system-ui, sans-serif";
+			ctx.fillStyle = "#D97706";
+			ctx.fillText(`A_sim = ${res.steadyStateAmplitude.toFixed(2)} m`, rightX + 12, 49);
+			const traj = res.drivenTrajectory;
+			const tWin = traj[traj.length - 1]?.t ?? 10;
+			const cur = traj[getSampleIndex$2(props.timeS, tWin, traj.length)];
+			const wx0 = rightX + 30;
+			const ww = rightW - 42;
+			const wy0 = 60;
+			const wh = cardH - 72;
+			const yCap = Math.max(1.2, res.steadyStateAmplitude * 1.25, props.resForce * 1.15);
+			const toWx = (t) => wx0 + t / tWin * ww;
+			const toWy = (val) => wy0 + wh * .5 - val / yCap * (wh * .44);
+			ctx.save();
+			ctx.beginPath();
+			ctx.rect(wx0, wy0, ww, wh);
+			ctx.clip();
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.beginPath();
+			ctx.moveTo(wx0, toWy(0));
+			ctx.lineTo(wx0 + ww, toWy(0));
+			ctx.stroke();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.4;
+			ctx.setLineDash([3, 3]);
+			ctx.beginPath();
+			traj.forEach((s, i) => {
+				const sx = toWx(s.t);
+				const sy = toWy(s.drive);
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			});
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			traj.forEach((s, i) => {
+				const sx = toWx(s.t);
+				const sy = toWy(s.x);
+				if (i === 0) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			});
+			ctx.stroke();
+			if (cur) {
+				ctx.fillStyle = "#D97706";
+				ctx.beginPath();
+				ctx.arc(toWx(cur.t), toWy(cur.x), 4.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.restore();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.strokeRect(wx0, wy0, ww, wh);
+			if (props.displayOptions.showAxisLabels) {
+				ctx.fillStyle = "#64748B";
+				ctx.font = "600 10px system-ui, sans-serif";
+				ctx.fillText("0", wx0, wy0 + wh + 14);
+				ctx.textAlign = "right";
+				ctx.fillText("5 drive cycles", wx0 + ww, wy0 + wh + 14);
+				ctx.textAlign = "left";
+			}
+		}
+		ctx.restore();
+	}, [canvasBox, props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+		ref: canvasRef,
+		"data-testid": "perturbation-theory-canvas",
+		className: "w-full h-[380px] sm:h-[420px] rounded-xl border border-slate-200 bg-slate-50 block"
+	});
+}
+// src/simulations/perturbationTheory/PerturbationTheoryLab.tsx
+var DEFAULT_DISPLAY$1 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function getSampleIndex$1(tS, tMax, length) {
+	if (length <= 1 || !Number.isFinite(tS) || !Number.isFinite(tMax) || tMax <= 0) return 0;
+	const wrapped = (tS % tMax + tMax) % tMax;
+	return Math.max(0, Math.min(length - 1, Math.floor(wrapped / tMax * (length - 1))));
+}
+function PerturbationTheoryLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims27 = SIMULATIONS.filter((s) => s.chapterId === "perturbation-theory");
+	const simConfig = sims27.find((s) => s.id === activeSimId) ?? getSimulationById("pt-regular-secular") ?? sims27[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [regOmega0, setRegOmega0] = (0, import_react.useState)(2);
+	const [regEpsilon, setRegEpsilon] = (0, import_react.useState)(.2);
+	const [regAmplitude, setRegAmplitude] = (0, import_react.useState)(1.2);
+	const [regTMax, setRegTMax] = (0, import_react.useState)(28);
+	const [lmsMode, setLmsMode] = (0, import_react.useState)("lindstedt-duffing");
+	const [lpOmega0, setLpOmega0] = (0, import_react.useState)(2);
+	const [lpEpsilon, setLpEpsilon] = (0, import_react.useState)(.25);
+	const [lpAmplitude, setLpAmplitude] = (0, import_react.useState)(1.2);
+	const [vdpEpsilon, setVdpEpsilon] = (0, import_react.useState)(.22);
+	const [vdpInitAmplitude, setVdpInitAmplitude] = (0, import_react.useState)(.5);
+	const [caMode, setCaMode] = (0, import_react.useState)("adiabatic-ramp");
+	const [adOmegaInit, setAdOmegaInit] = (0, import_react.useState)(1.2);
+	const [adOmegaFinal, setAdOmegaFinal] = (0, import_react.useState)(3.2);
+	const [adRampRate, setAdRampRate] = (0, import_react.useState)(.18);
+	const [cpOmega0, setCpOmega0] = (0, import_react.useState)(2);
+	const [cpEpsilon, setCpEpsilon] = (0, import_react.useState)(.35);
+	const [cpQ0, setCpQ0] = (0, import_react.useState)(1.2);
+	const [resOmega0, setResOmega0] = (0, import_react.useState)(2);
+	const [resGamma, setResGamma] = (0, import_react.useState)(.18);
+	const [resEpsilon, setResEpsilon] = (0, import_react.useState)(.65);
+	const [resForce, setResForce] = (0, import_react.useState)(.85);
+	const [resDriveOmega, setResDriveOmega] = (0, import_react.useState)(2.25);
+	const [resHighBranch, setResHighBranch] = (0, import_react.useState)(true);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+			last = now;
+			setTimeS((t) => t + dt * animationSpeed);
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	}, [isPlaying, animationSpeed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setRegOmega0(2);
+		setRegEpsilon(.2);
+		setRegAmplitude(1.2);
+		setRegTMax(28);
+		setLmsMode("lindstedt-duffing");
+		setLpOmega0(2);
+		setLpEpsilon(.25);
+		setLpAmplitude(1.2);
+		setVdpEpsilon(.22);
+		setVdpInitAmplitude(.5);
+		setCaMode("adiabatic-ramp");
+		setAdOmegaInit(1.2);
+		setAdOmegaFinal(3.2);
+		setAdRampRate(.18);
+		setCpOmega0(2);
+		setCpEpsilon(.35);
+		setCpQ0(1.2);
+		setResOmega0(2);
+		setResGamma(.18);
+		setResEpsilon(.65);
+		setResForce(.85);
+		setResDriveOmega(2.25);
+		setResHighBranch(true);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "pt-regular-secular") {
+		const res = solveRegularVsSecular({
+			omega0: regOmega0,
+			epsilon: regEpsilon,
+			amplitude: regAmplitude,
+			tMax: regTMax
+		});
+		const cur = res.samples[getSampleIndex$1(timeS, res.tMax, res.samples.length)];
+		const tbStr = Number.isFinite(res.breakdownTime) ? `${res.breakdownTime.toFixed(1)}\\text{ s}` : "\\infty";
+		readoutLatex = `\\begin{aligned} t &= ${cur.t.toFixed(2)}\\text{ s} \\\\ x_{\\text{exact}} &= ${cur.xExact.toFixed(3)}\\text{ m} \\\\ x_{\\text{reg}} &= ${cur.xRegular.toFixed(3)}\\text{ m} \\\\ |\\Delta x| &= ${cur.absErrorRegular.toFixed(3)}\\text{ m} \\\\ t_{\\text{break}} &= ${tbStr} \\end{aligned}`;
+		equationCaption = "Notice how x_exact stays strictly inside ±A while x₀ + εx₁ grows linearly due to its secular t sin(ω₀t) term.";
+	} else if (simConfig.id === "pt-lindstedt-multiscale") {
+		if (lmsMode === "lindstedt-duffing") {
+			const res = solveLindstedtDuffing({
+				omega0: lpOmega0,
+				epsilon: lpEpsilon,
+				amplitude: lpAmplitude,
+				tMax: 32
+			});
+			const cur = res.samples[getSampleIndex$1(timeS, res.tMax, res.samples.length)];
+			readoutLatex = `\\begin{aligned} \\omega_1 &= ${res.omega1.toFixed(4)} \\\\ \\omega_{\\text{LP}} &= ${res.omegaLindstedt.toFixed(3)}\\text{ rad/s} \\\\ x_{\\text{exact}} &= ${cur.xExact.toFixed(3)}\\text{ m} \\\\ x_{\\text{LP}} &= ${cur.xApprox.toFixed(3)}\\text{ m} \\\\ \\text{RMS err} &= ${res.rmsError.toFixed(4)}\\text{ m} \\end{aligned}`;
+			equationCaption = "Absorbing the cubic frequency shift into strained time τ = ω_LP t keeps x_LP locked in phase with the exact nonlinear orbit.";
+		} else {
+			const res = solveMultiScaleVanDerPol({
+				epsilon: vdpEpsilon,
+				initialAmplitude: vdpInitAmplitude,
+				tMax: 32
+			});
+			const cur = res.samples[getSampleIndex$1(timeS, res.tMax, res.samples.length)];
+			readoutLatex = `\\begin{aligned} t &= ${cur.t.toFixed(2)}\\text{ s} \\\\ A(\\varepsilon t) &= ${cur.envelope.toFixed(3)} \\\\ x(t) &= ${cur.xExact.toFixed(3)} \\\\ r_{\\text{lim}} &= 2.000 \\\\ \\text{Env RMS} &= ${res.rmsEnvelopeError.toFixed(4)} \\end{aligned}`;
+			equationCaption = "Multiple-scale slow flow dA/dT₁ = ½A(1 − A²/4) predicts the exact approach to the r = 2 limit cycle from inside or outside.";
+		}
+	} else if (simConfig.id === "pt-canonical-adiabatic") {
+		if (caMode === "adiabatic-ramp") {
+			const res = solveAdiabaticRamp({
+				mass: 1,
+				omegaInitial: adOmegaInit,
+				omegaFinal: adOmegaFinal,
+				rampRate: adRampRate,
+				q0: 1.6,
+				p0: 0,
+				tMax: 44
+			});
+			const cur = res.samples[getSampleIndex$1(timeS, res.tMax, res.samples.length)];
+			readoutLatex = `\\begin{aligned} \\omega(t) &= ${cur.omega.toFixed(2)}\\text{ rad/s} \\\\ E(t) &= ${cur.energy.toFixed(2)}\\text{ J} \\\\ I(t) &= ${cur.action.toFixed(3)}\\text{ J}\\cdot\\text{s} \\\\ \\varepsilon_{\\text{ad}} &= ${res.maxAdiabaticity.toFixed(2)} \\\\ \\Delta I/I_0 &= ${(res.relativeActionDrift * 100).toFixed(2)}\\% \\end{aligned}`;
+			equationCaption = "When the ramp rate is slow (ε_ad ≪ 1), E(t) climbs proportionally with ω(t) while phase-space area 2πI stays conserved.";
+		} else {
+			const res = solveCanonicalPerturbation({
+				mass: 1,
+				omega0: cpOmega0,
+				epsilon: cpEpsilon,
+				q0: cpQ0,
+				p0: 0,
+				tMax: 14
+			});
+			const cur = res.samples[getSampleIndex$1(timeS, res.tMax, res.samples.length)];
+			readoutLatex = `\\begin{aligned} J(t) &= ${cur.bareActionJ.toFixed(3)} \\\\ J'(t) &= ${cur.transformedActionJPrime.toFixed(3)} \\\\ \\Delta J_{\\text{span}} &= ${res.bareActionSpread.toFixed(3)} \\\\ \\Delta J'_{\\text{span}} &= ${res.transformedActionSpread.toFixed(3)} \\\\ \\omega_{\\text{eff}} &= ${res.effectiveFreq.toFixed(3)}\\text{ rad/s} \\end{aligned}`;
+			equationCaption = "Canonical generating function S₁ removes the oscillating θ-ripple from bare J, flattening J' into a perturbed action invariant.";
+		}
+	} else {
+		const res = solveNonlinearDuffingResonance({
+			omega0: resOmega0,
+			gamma: resGamma,
+			epsilon: resEpsilon,
+			forceAmplitude: resForce,
+			driveOmega: resDriveOmega,
+			initialHighBranch: resHighBranch
+		});
+		const idx = getSampleIndex$1(timeS, res.drivenTrajectory[res.drivenTrajectory.length - 1]?.t ?? 10, res.drivenTrajectory.length);
+		const cur = res.drivenTrajectory[idx];
+		const rootCount = res.driveRoots.length;
+		const omBb = Math.sqrt(Math.max(.01, resOmega0 * resOmega0 + .75 * resEpsilon * res.steadyStateAmplitude * res.steadyStateAmplitude));
+		readoutLatex = `\\begin{aligned} \\Omega &= ${res.driveOmega.toFixed(2)}\\text{ rad/s} \\\\ x(t) &= ${cur ? cur.x.toFixed(2) : "0.00"}\\text{ m} \\\\ A_{\\text{sim}} &= ${res.steadyStateAmplitude.toFixed(3)}\\text{ m} \\\\ \\text{Roots} &= ${rootCount} \\\\ \\Omega_{\\text{bb}} &= ${omBb.toFixed(2)}\\text{ rad/s} \\end{aligned}`;
+		equationCaption = "Toggle upper vs. lower initial branch inside a 3-root bistable overhang to observe nonlinear Duffing hysteresis directly.";
+	}
+	const controlsNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "pt-regular-secular" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-reg-w0",
+					label: "Natural frequency ω₀",
+					value: regOmega0,
+					min: .8,
+					max: 4,
+					step: .1,
+					unit: "rad/s",
+					onChange: setRegOmega0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-reg-eps",
+					label: "Nonlinearity ε",
+					value: regEpsilon,
+					min: 0,
+					max: .6,
+					step: .02,
+					onChange: setRegEpsilon
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-reg-amp",
+					label: "Initial amplitude A",
+					value: regAmplitude,
+					min: .4,
+					max: 2,
+					step: .1,
+					unit: "m",
+					onChange: setRegAmplitude
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-reg-tmax",
+					label: "Time window t_max",
+					value: regTMax,
+					min: 10,
+					max: 45,
+					step: 1,
+					unit: "s",
+					onChange: setRegTMax
+				})
+			] }),
+			simConfig.id === "pt-lindstedt-multiscale" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-xs font-semibold text-slate-600",
+					children: "Perturbation Technique"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1.5",
+					children: [["lindstedt-duffing", "Lindstedt (Duffing)"], ["multiscale-vanderpol", "Two-Timing (VdP)"]].map(([val, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setLmsMode(val),
+						className: `px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${lmsMode === val ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+						children: lbl
+					}, val))
+				})]
+			}), lmsMode === "lindstedt-duffing" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-lp-w0",
+					label: "Natural frequency ω₀",
+					value: lpOmega0,
+					min: .8,
+					max: 4,
+					step: .1,
+					unit: "rad/s",
+					onChange: setLpOmega0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-lp-eps",
+					label: "Perturbation ε",
+					value: lpEpsilon,
+					min: -.3,
+					max: .6,
+					step: .02,
+					onChange: setLpEpsilon
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-lp-amp",
+					label: "Amplitude A",
+					value: lpAmplitude,
+					min: .4,
+					max: 2,
+					step: .1,
+					unit: "m",
+					onChange: setLpAmplitude
+				})
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				id: "pt-vdp-eps",
+				label: "Self-excitation ε",
+				value: vdpEpsilon,
+				min: .05,
+				max: .5,
+				step: .01,
+				onChange: setVdpEpsilon
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				id: "pt-vdp-a0",
+				label: "Initial amplitude A₀",
+				value: vdpInitAmplitude,
+				min: .25,
+				max: 3.5,
+				step: .05,
+				unit: "m",
+				onChange: setVdpInitAmplitude
+			})] })] }),
+			simConfig.id === "pt-canonical-adiabatic" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-xs font-semibold text-slate-600",
+					children: "Hamiltonian Method"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1.5",
+					children: [["adiabatic-ramp", "Adiabatic Ramp"], ["canonical-pt", "Generating S₁"]].map(([val, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setCaMode(val),
+						className: `px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${caMode === val ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+						children: lbl
+					}, val))
+				})]
+			}), caMode === "adiabatic-ramp" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-ad-wi",
+					label: "Initial ω₁",
+					value: adOmegaInit,
+					min: .6,
+					max: 2.5,
+					step: .1,
+					unit: "rad/s",
+					onChange: setAdOmegaInit
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-ad-wf",
+					label: "Final ω₂",
+					value: adOmegaFinal,
+					min: .8,
+					max: 5,
+					step: .1,
+					unit: "rad/s",
+					onChange: setAdOmegaFinal
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-ad-rate",
+					label: "Ramp steepness (slow → fast)",
+					value: adRampRate,
+					min: .06,
+					max: 4,
+					step: .04,
+					onChange: setAdRampRate
+				})
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-cp-w0",
+					label: "Unperturbed ω₀",
+					value: cpOmega0,
+					min: 1,
+					max: 4,
+					step: .1,
+					unit: "rad/s",
+					onChange: setCpOmega0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-cp-eps",
+					label: "Quartic coupling ε",
+					value: cpEpsilon,
+					min: 0,
+					max: .8,
+					step: .05,
+					onChange: setCpEpsilon
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-cp-q0",
+					label: "Initial coordinate q₀",
+					value: cpQ0,
+					min: .5,
+					max: 2,
+					step: .1,
+					unit: "m",
+					onChange: setCpQ0
+				})
+			] })] }),
+			simConfig.id === "pt-nonlinear-resonance" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-res-drive",
+					label: "Drive frequency Ω",
+					value: resDriveOmega,
+					min: .8,
+					max: 4,
+					step: .05,
+					unit: "rad/s",
+					onChange: setResDriveOmega
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-res-eps",
+					label: "Cubic nonlinearity ε",
+					value: resEpsilon,
+					min: -.8,
+					max: 1.2,
+					step: .05,
+					onChange: setResEpsilon
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-res-force",
+					label: "Drive amplitude F₀",
+					value: resForce,
+					min: .2,
+					max: 1.5,
+					step: .05,
+					unit: "N/kg",
+					onChange: setResForce
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "pt-res-gamma",
+					label: "Damping γ",
+					value: resGamma,
+					min: .08,
+					max: .6,
+					step: .02,
+					unit: "s⁻¹",
+					onChange: setResGamma
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-xs font-semibold text-slate-600",
+						children: "Hysteresis Sweep History"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-2 gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setResHighBranch(true),
+							className: `px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${resHighBranch ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+							children: "Upper Branch Seed"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setResHighBranch(false),
+							className: `px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${!resHighBranch ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+							children: "Lower Branch Seed"
+						})]
+					})]
+				})
+			] })
+		]
+	});
+	const readoutNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "p-3 rounded-lg bg-slate-50 border border-slate-200 overflow-x-auto",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5",
+				children: "Live Asymptotic Readout"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+				latex: readoutLatex,
+				displayMode: false
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs text-slate-600 leading-relaxed",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims27,
+		onSelectSimulation: (id) => {
+			onChangeSimId(id);
+			setTimeS(0);
+		},
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed,
+		onChangeAnimationSpeed: setAnimationSpeed,
+		supportsZoom: false,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls: controlsNode,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PerturbationTheoryCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			regOmega0,
+			regEpsilon,
+			regAmplitude,
+			regTMax,
+			lmsMode,
+			lpOmega0,
+			lpEpsilon,
+			lpAmplitude,
+			vdpEpsilon,
+			vdpInitAmplitude,
+			caMode,
+			adOmegaInit,
+			adOmegaFinal,
+			adRampRate,
+			cpOmega0,
+			cpEpsilon,
+			cpQ0,
+			resOmega0,
+			resGamma,
+			resEpsilon,
+			resForce,
+			resDriveOmega,
+			resHighBranch
+		}),
+		rightCalculations: readoutNode,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/nonlinearDynamicsMath.ts
+function rk4Vec(y, t, dt, deriv) {
+	const n = y.length;
+	const k1 = deriv(y, t);
+	const y2 = new Array(n);
+	for (let i = 0; i < n; i++) y2[i] = y[i] + .5 * dt * k1[i];
+	const k2 = deriv(y2, t + .5 * dt);
+	const y3 = new Array(n);
+	for (let i = 0; i < n; i++) y3[i] = y[i] + .5 * dt * k2[i];
+	const k3 = deriv(y3, t + .5 * dt);
+	const y4 = new Array(n);
+	for (let i = 0; i < n; i++) y4[i] = y[i] + dt * k3[i];
+	const k4 = deriv(y4, t + dt);
+	const out = new Array(n);
+	for (let i = 0; i < n; i++) out[i] = y[i] + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+	return out;
+}
+function wrapAnglePi(theta) {
+	const twoPi = 2 * Math.PI;
+	let wrapped = ((theta + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
+	if (wrapped <= -Math.PI) wrapped += twoPi;
+	return wrapped;
+}
+function wrapAngleTwoPi(theta) {
+	const twoPi = 2 * Math.PI;
+	return (theta % twoPi + twoPi) % twoPi;
+}
+/**
+* Classifies a 2D equilibrium from its Jacobian matrix entries via trace, determinant,
+* and discriminant Delta = tr(J)^2 - 4 det(J).
+*/
+function classifyJacobian2x2(label, xEq, vEq, j11, j12, j21, j22) {
+	const trace = j11 + j22;
+	const det = j11 * j22 - j12 * j21;
+	const discriminant = trace * trace - 4 * det;
+	let lambda1Real = 0;
+	let lambda1Imag = 0;
+	let lambda2Real = 0;
+	let lambda2Imag = 0;
+	if (discriminant >= 0) {
+		const sq = Math.sqrt(discriminant);
+		lambda1Real = .5 * (trace + sq);
+		lambda2Real = .5 * (trace - sq);
+	} else {
+		const sq = Math.sqrt(-discriminant);
+		lambda1Real = .5 * trace;
+		lambda2Real = .5 * trace;
+		lambda1Imag = .5 * sq;
+		lambda2Imag = -.5 * sq;
+	}
+	let classification = "Degenerate";
+	const eps = 1e-6;
+	if (det < -1e-6) classification = "Saddle";
+	else if (Math.abs(det) <= eps) classification = "Degenerate";
+	else if (discriminant < -1e-6) {
+		if (Math.abs(trace) <= eps) classification = "Center";
+		else if (trace < 0) classification = "Stable Spiral";
+		else classification = "Unstable Spiral";
+	} else if (trace < -1e-6) classification = "Stable Node";
+	else if (trace > eps) classification = "Unstable Node";
+	else classification = "Degenerate";
+	return {
+		label,
+		xEq,
+		vEq,
+		j11,
+		j12,
+		j21,
+		j22,
+		trace,
+		det,
+		discriminant,
+		lambda1Real,
+		lambda1Imag,
+		lambda2Real,
+		lambda2Imag,
+		classification,
+		isStable: classification === "Stable Node" || classification === "Stable Spiral" || classification === "Center"
+	};
+}
+/**
+* Integrates 2D nonlinear phase portraits and classifies all equilibrium points
+* for either the Van der Pol limit-cycle oscillator or the damped Duffing double well.
+*/
+function solvePhasePortraitAndLimitCycle(params) {
+	const kind = params.kind;
+	const param = kind === "van-der-pol" ? Math.max(-1.5, Math.min(3.5, params.param)) : Math.max(.02, Math.min(2.5, params.param));
+	const x0 = Math.max(-3, Math.min(3, params.x0));
+	const v0 = Math.max(-3.5, Math.min(3.5, params.v0));
+	const tMax = Math.max(10, params.tMax ?? 26);
+	const steps = Math.max(200, Math.min(700, params.steps ?? 360));
+	const substeps = 8;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const deriv = (state) => {
+		const [x, v] = state;
+		if (kind === "van-der-pol") return [v, param * (1 - x * x) * v - x];
+		return [v, x - x * x * x - param * v];
+	};
+	const energyOf = (x, v) => {
+		if (kind === "van-der-pol") return .5 * (x * x + v * v);
+		return .5 * v * v - .5 * x * x + .25 * Math.pow(x, 4);
+	};
+	const integrateFrom = (sx, sv) => {
+		let cur = [sx, sv];
+		const pts = [];
+		for (let i = 0; i <= steps; i++) {
+			const t = i * dtOut;
+			const clampedX = Math.max(-6, Math.min(6, cur[0]));
+			const clampedV = Math.max(-8, Math.min(8, cur[1]));
+			pts.push({
+				t,
+				x: clampedX,
+				v: clampedV,
+				energy: energyOf(clampedX, clampedV)
+			});
+			if (i < steps) for (let s = 0; s < substeps; s++) cur = rk4Vec(cur, t + s * dtSub, dtSub, deriv);
+		}
+		return pts;
+	};
+	const primaryTrajectory = integrateFrom(x0, v0);
+	const secondaryTrajectory = integrateFrom(kind === "van-der-pol" ? Math.hypot(x0, v0) < 1.8 ? 2.85 : .28 : -x0 * .85, kind === "van-der-pol" ? .15 : -v0 * .65);
+	const equilibria = [];
+	if (kind === "van-der-pol") equilibria.push(classifyJacobian2x2("Origin (0, 0)", 0, 0, 0, 1, -1, param));
+	else {
+		equilibria.push(classifyJacobian2x2("Saddle (0, 0)", 0, 0, 0, 1, 1, -param));
+		equilibria.push(classifyJacobian2x2("Right Well (+1, 0)", 1, 0, 0, 1, -2, -param));
+		equilibria.push(classifyJacobian2x2("Left Well (-1, 0)", -1, 0, 0, 1, -2, -param));
+	}
+	const vectorField = [];
+	const nx = 13;
+	const nv = 11;
+	for (let ix = 0; ix < nx; ix++) {
+		const gx = -2.8 + 5.6 * ix / 12;
+		for (let iv = 0; iv < nv; iv++) {
+			const gv = -2.8 + 5.6 * iv / 10;
+			const [dx, dv] = deriv([gx, gv]);
+			vectorField.push({
+				x: gx,
+				v: gv,
+				dx,
+				dv
+			});
+		}
+	}
+	const nullclineVPoints = [];
+	for (let i = 0; i <= 100; i++) {
+		const gx = -2.8 + 5.6 * i / 100;
+		if (kind === "van-der-pol") {
+			const denom = param * (1 - gx * gx);
+			if (Math.abs(denom) < .08) nullclineVPoints.push({
+				x: gx,
+				v: null
+			});
+			else {
+				const nvVal = gx / denom;
+				nullclineVPoints.push({
+					x: gx,
+					v: Math.abs(nvVal) <= 3.6 ? nvVal : null
+				});
+			}
+		} else {
+			const nvVal = (gx - gx * gx * gx) / param;
+			nullclineVPoints.push({
+				x: gx,
+				v: Math.abs(nvVal) <= 3.6 ? nvVal : null
+			});
+		}
+	}
+	const tail = primaryTrajectory.slice(Math.floor(primaryTrajectory.length * .65));
+	let maxAmpX = 0;
+	for (const p of tail) if (Math.abs(p.x) > maxAmpX) maxAmpX = Math.abs(p.x);
+	const last = primaryTrajectory[primaryTrajectory.length - 1];
+	return {
+		kind,
+		param,
+		x0,
+		v0,
+		tMax,
+		equilibria,
+		primaryTrajectory,
+		secondaryTrajectory,
+		vectorField,
+		nullclineVPoints,
+		estimatedLimitRadius: maxAmpX,
+		finalSpeed: last ? Math.hypot(last.x, last.v) : 0
+	};
+}
+/**
+* Computes fixed-point / limit-cycle branches and time trajectories for canonical local bifurcations:
+* - saddle-node: dx/dt = r - x^2
+* - pitchfork: dx/dt = r x - x^3
+* - hopf: dx/dt = r x - omega y - (x^2+y^2)x, dy/dt = omega x + r y - (x^2+y^2)y
+*/
+function solveBifurcationSystem(params) {
+	const kind = params.kind;
+	const r = Math.max(-1.6, Math.min(1.6, params.r));
+	const x0 = Math.max(-1.8, Math.min(1.8, params.x0));
+	const omega = Math.max(.5, params.omega ?? 2.2);
+	const tMax = Math.max(6, params.tMax ?? 14);
+	const steps = Math.max(120, Math.min(500, params.steps ?? 240));
+	const substeps = 6;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const branches = [];
+	const rSamples = 120;
+	for (let i = 0; i <= rSamples; i++) {
+		const rv = -1.5 + 3 * i / rSamples;
+		if (kind === "saddle-node") {
+			if (rv >= 0) {
+				const s = Math.sqrt(rv);
+				branches.push({
+					r: rv,
+					value: s,
+					stable: true
+				});
+				branches.push({
+					r: rv,
+					value: -s,
+					stable: false
+				});
+			}
+		} else if (kind === "pitchfork") {
+			branches.push({
+				r: rv,
+				value: 0,
+				stable: rv <= 0
+			});
+			if (rv > 0) {
+				const s = Math.sqrt(rv);
+				branches.push({
+					r: rv,
+					value: s,
+					stable: true
+				});
+				branches.push({
+					r: rv,
+					value: -s,
+					stable: true
+				});
+			}
+		} else {
+			branches.push({
+				r: rv,
+				value: 0,
+				stable: rv <= 0
+			});
+			if (rv > 0) {
+				const s = Math.sqrt(rv);
+				branches.push({
+					r: rv,
+					value: s,
+					stable: true
+				});
+				branches.push({
+					r: rv,
+					value: -s,
+					stable: true
+				});
+			}
+		}
+	}
+	const activeEquilibria = [];
+	if (kind === "saddle-node") {
+		if (r < -1e-6) activeEquilibria.push({
+			value: NaN,
+			stable: false,
+			eigenvalueSummary: "No real equilibria (ghost channel)"
+		});
+		else if (Math.abs(r) <= 1e-6) activeEquilibria.push({
+			value: 0,
+			stable: false,
+			eigenvalueSummary: "Saddle-node collision (lambda = 0)"
+		});
+		else {
+			const s = Math.sqrt(r);
+			activeEquilibria.push({
+				value: s,
+				stable: true,
+				eigenvalueSummary: `lambda = ${(-2 * s).toFixed(2)} < 0`
+			});
+			activeEquilibria.push({
+				value: -s,
+				stable: false,
+				eigenvalueSummary: `lambda = +${(2 * s).toFixed(2)} > 0`
+			});
+		}
+	} else if (kind === "pitchfork") {
+		activeEquilibria.push({
+			value: 0,
+			stable: r <= 0,
+			eigenvalueSummary: `x*=0: lambda = ${r.toFixed(2)}`
+		});
+		if (r > 1e-6) {
+			const s = Math.sqrt(r);
+			activeEquilibria.push({
+				value: s,
+				stable: true,
+				eigenvalueSummary: `+sqrt(r): lambda = ${(-2 * r).toFixed(2)}`
+			});
+			activeEquilibria.push({
+				value: -s,
+				stable: true,
+				eigenvalueSummary: `-sqrt(r): lambda = ${(-2 * r).toFixed(2)}`
+			});
+		}
+	} else {
+		activeEquilibria.push({
+			value: 0,
+			stable: r <= 0,
+			eigenvalueSummary: `lambda = ${r.toFixed(2)} +/- ${omega.toFixed(1)}i`
+		});
+		if (r > 1e-6) {
+			const s = Math.sqrt(r);
+			activeEquilibria.push({
+				value: s,
+				stable: true,
+				eigenvalueSummary: `Limit cycle rho* = ${s.toFixed(2)}`
+			});
+		}
+	}
+	const deriv = (state) => {
+		const [x, y] = state;
+		if (kind === "saddle-node") return [r - x * x, 0];
+		if (kind === "pitchfork") return [r * x - x * x * x, 0];
+		const rSq = x * x + y * y;
+		return [r * x - omega * y - rSq * x, omega * x + r * y - rSq * y];
+	};
+	let cur = kind === "hopf" ? [Math.abs(x0) < .08 ? .5 : x0, 0] : [x0, 0];
+	const orbit = [];
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const cx = Math.max(-3.5, Math.min(3.5, cur[0]));
+		const cy = Math.max(-3.5, Math.min(3.5, cur[1]));
+		orbit.push({
+			t,
+			x: cx,
+			y: cy
+		});
+		if (i < steps) for (let s = 0; s < substeps; s++) {
+			cur = rk4Vec(cur, t + s * dtSub, dtSub, deriv);
+			if (Math.abs(cur[0]) > 8 || Math.abs(cur[1]) > 8) {
+				cur = [Math.sign(cur[0]) * 8, Math.sign(cur[1]) * 8];
+				break;
+			}
+		}
+	}
+	const last = orbit[orbit.length - 1];
+	return {
+		kind,
+		r,
+		x0,
+		omega,
+		tMax,
+		branches,
+		activeEquilibria,
+		orbit,
+		finalState: last ? last.x : x0,
+		finalAmplitude: last ? kind === "hopf" ? Math.hypot(last.x, last.y) : Math.abs(last.x) : Math.abs(x0)
+	};
+}
+/**
+* Integrates twin trajectories on the Lorenz system alongside a linearized tangent vector
+* (Benettin Gram-Schmidt method) to measure finite-time maximal Lyapunov exponent lambda_max.
+*/
+function solveLorenzDivergence(params) {
+	const sigma = params.sigma ?? 10;
+	const rho = Math.max(.5, Math.min(45, params.rho));
+	const beta = params.beta ?? 8 / 3;
+	const delta0 = Math.max(1e-7, Math.min(.1, params.delta0 ?? 1e-4));
+	const tMax = Math.max(8, params.tMax ?? 22);
+	const steps = Math.max(300, Math.min(1800, params.steps ?? 900));
+	const substeps = 4;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const deriv = (s) => {
+		const [xA, yA, zA, xB, yB, zB, vx, vy, vz] = s;
+		return [
+			sigma * (yA - xA),
+			xA * (rho - zA) - yA,
+			xA * yA - beta * zA,
+			sigma * (yB - xB),
+			xB * (rho - zB) - yB,
+			xB * yB - beta * zB,
+			sigma * (vy - vx),
+			(rho - zA) * vx - vy - xA * vz,
+			yA * vx + xA * vy - beta * vz
+		];
+	};
+	let cur = [
+		1,
+		1,
+		18,
+		1 + delta0,
+		1,
+		18,
+		1,
+		0,
+		0
+	];
+	const samples = [];
+	let sumLogNorm = 0;
+	let maxSeparation = 0;
+	const zPeakValues = [];
+	let prevZ = cur[2];
+	let prevPrevZ = cur[2];
+	const transientSteps = Math.floor(steps * .12);
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const [xA, yA, zA, xB, yB, zB] = cur;
+		const sep = Math.hypot(xB - xA, yB - yA, zB - zA);
+		if (sep > maxSeparation) maxSeparation = sep;
+		const logSeparationRatio = Math.log(Math.max(1e-12, sep) / delta0);
+		samples.push({
+			t,
+			xA,
+			yA,
+			zA,
+			xB,
+			yB,
+			zB,
+			separation: sep,
+			logSeparationRatio
+		});
+		if (i >= 2 && prevZ > prevPrevZ && prevZ > zA) zPeakValues.push(prevZ);
+		prevPrevZ = prevZ;
+		prevZ = zA;
+		if (i < steps) {
+			for (let s = 0; s < substeps; s++) cur = rk4Vec(cur, t + s * dtSub, dtSub, deriv);
+			const norm = Math.hypot(cur[6], cur[7], cur[8]);
+			if (norm > 1e-18) {
+				if (i >= transientSteps) sumLogNorm += Math.log(norm);
+				cur[6] /= norm;
+				cur[7] /= norm;
+				cur[8] /= norm;
+			}
+		}
+	}
+	const measureTime = Math.max(1e-6, (steps - transientSteps) * dtOut);
+	const lyapunovMax = sumLogNorm / measureTime;
+	const doublingTime = lyapunovMax > .02 ? Math.LN2 / lyapunovMax : Infinity;
+	const poincareZMaxima = [];
+	for (let k = 0; k < zPeakValues.length - 1; k++) poincareZMaxima.push({
+		zPrev: zPeakValues[k],
+		zNext: zPeakValues[k + 1]
+	});
+	return {
+		mode: "lorenz-divergence",
+		sigma,
+		rho,
+		beta,
+		delta0,
+		tMax,
+		lyapunovMax,
+		doublingTime,
+		maxSeparation,
+		finalSeparation: samples[samples.length - 1]?.separation ?? 0,
+		isChaotic: lyapunovMax > .05,
+		poincareZMaxima,
+		samples
+	};
+}
+/**
+* Evaluates the 1D logistic map x_{n+1} = r x_n (1 - x_n):
+* - Cobweb staircase & active time series at (r, x0)
+* - 1D exact Lyapunov exponent lambda(r) = (1/N) sum ln|r(1 - 2x_n)|
+* - Full Feigenbaum bifurcation diagram and lambda(r) profile across r in [2.5, 4.0].
+*/
+function solveLogisticMapAnalysis(params) {
+	const r = Math.max(2.5, Math.min(4, params.r));
+	const x0 = Math.max(.02, Math.min(.98, params.x0));
+	const steps = Math.max(24, Math.min(120, params.steps ?? 50));
+	const orbit = [x0];
+	let x = x0;
+	for (let n = 0; n < steps; n++) {
+		x = r * x * (1 - x);
+		orbit.push(x);
+	}
+	const cobwebSegments = [];
+	const cobSteps = Math.min(26, orbit.length - 1);
+	let curX = orbit[0];
+	let curY = 0;
+	for (let i = 0; i < cobSteps; i++) {
+		const nextX = orbit[i + 1];
+		cobwebSegments.push({
+			x1: curX,
+			y1: curY,
+			x2: curX,
+			y2: nextX
+		});
+		cobwebSegments.push({
+			x1: curX,
+			y1: nextX,
+			x2: nextX,
+			y2: nextX
+		});
+		curX = nextX;
+		curY = nextX;
+	}
+	let xAsym = x0;
+	for (let i = 0; i < 300; i++) xAsym = r * xAsym * (1 - xAsym);
+	let sumLog = 0;
+	const tail = [];
+	const lyapN = 500;
+	for (let i = 0; i < lyapN; i++) {
+		const derivAbs = Math.max(1e-12, Math.abs(r * (1 - 2 * xAsym)));
+		sumLog += Math.log(derivAbs);
+		xAsym = r * xAsym * (1 - xAsym);
+		if (i >= 436) tail.push(xAsym);
+	}
+	const lyapunovActive = sumLog / lyapN;
+	let detectedPeriod = null;
+	const lastVal = tail[tail.length - 1];
+	for (let p = 1; p <= 16; p++) {
+		let periodic = true;
+		for (let j = tail.length - 1; j >= tail.length - 20; j--) if (Math.abs(tail[j] - tail[j - p]) > 1e-4) {
+			periodic = false;
+			break;
+		}
+		if (periodic && Number.isFinite(lastVal)) {
+			detectedPeriod = p;
+			break;
+		}
+	}
+	const regimeLabel = lyapunovActive > .015 ? "Chaotic Band" : detectedPeriod === 1 ? "Fixed Point" : "Periodic Cycle";
+	const bifurcationPoints = [];
+	const lyapunovCurve = [];
+	const rGrid = 180;
+	for (let ir = 0; ir <= rGrid; ir++) {
+		const rv = 2.5 + 1.5 * ir / rGrid;
+		let xr = .37;
+		for (let k = 0; k < 220; k++) xr = rv * xr * (1 - xr);
+		let sLog = 0;
+		const lSteps = 120;
+		for (let k = 0; k < lSteps; k++) {
+			sLog += Math.log(Math.max(1e-12, Math.abs(rv * (1 - 2 * xr))));
+			xr = rv * xr * (1 - xr);
+			if (k >= 102) bifurcationPoints.push({
+				r: rv,
+				x: xr
+			});
+		}
+		lyapunovCurve.push({
+			r: rv,
+			lambda: sLog / lSteps
+		});
+	}
+	return {
+		mode: "logistic-feigenbaum",
+		r,
+		x0,
+		steps,
+		lyapunovActive,
+		detectedPeriod,
+		regimeLabel,
+		orbit,
+		cobwebSegments,
+		bifurcationPoints,
+		lyapunovCurve
+	};
+}
+/**
+* Integrates the driven damped pendulum theta'' + gamma theta' + sin(theta) = F cos(Omega t)
+* along with a tiny perturbed twin and records a stroboscopic Poincare map at t_n = 2*pi*n/Omega.
+*/
+function solveDrivenDampedPendulum(params) {
+	const gamma = Math.max(.05, Math.min(1.2, params.gamma));
+	const driveAmp = Math.max(.1, Math.min(2.2, params.driveAmp));
+	const driveOmega = Math.max(.35, Math.min(1.5, params.driveOmega));
+	const theta0 = params.theta0 ?? .2;
+	const omega0 = params.omega0 ?? 0;
+	const cycles = Math.max(24, Math.min(140, params.cycles ?? 75));
+	const period = 2 * Math.PI / driveOmega;
+	const stepsPerCycle = 32;
+	const dt = period / stepsPerCycle;
+	const delta0 = 1e-4;
+	const deriv = (s, t) => {
+		const [thA, wA, thB, wB] = s;
+		const drive = driveAmp * Math.cos(driveOmega * t);
+		return [
+			wA,
+			drive - gamma * wA - Math.sin(thA),
+			wB,
+			drive - gamma * wB - Math.sin(thB)
+		];
+	};
+	let cur = [
+		theta0,
+		omega0,
+		theta0 + delta0,
+		omega0
+	];
+	let t = 0;
+	const settleCycles = Math.min(20, Math.floor(cycles * .25));
+	const poincarePoints = [];
+	const samples = [];
+	let maxAbsOmega = 0;
+	let tan = [1, 0];
+	let sumLogTan = 0;
+	let tanTime = 0;
+	for (let c = 0; c < cycles; c++) {
+		for (let s = 0; s < stepsPerCycle; s++) {
+			if (c >= cycles - 14) {
+				const sep = Math.hypot(wrapAnglePi(cur[2] - cur[0]), cur[3] - cur[1]);
+				samples.push({
+					t,
+					theta: cur[0],
+					thetaWrapped: wrapAnglePi(cur[0]),
+					omega: cur[1],
+					thetaTwinWrapped: wrapAnglePi(cur[2]),
+					omegaTwin: cur[3],
+					separation: sep
+				});
+			}
+			if (Math.abs(cur[1]) > maxAbsOmega) maxAbsOmega = Math.abs(cur[1]);
+			const thMid = cur[0] + .5 * dt * cur[1];
+			const tanStep = rk4Vec(tan, t, dt, ([u, v]) => [v, -Math.cos(thMid) * u - gamma * v]);
+			cur = rk4Vec(cur, t, dt, deriv);
+			t += dt;
+			tan = tanStep;
+			if (c >= settleCycles) {
+				const norm = Math.hypot(tan[0], tan[1]);
+				if (norm > 1e-18) {
+					sumLogTan += Math.log(norm);
+					tan[0] /= norm;
+					tan[1] /= norm;
+					tanTime += dt;
+				}
+			}
+		}
+		if (c >= settleCycles) poincarePoints.push({
+			thetaWrapped: wrapAnglePi(cur[0]),
+			omega: cur[1],
+			cycle: c - settleCycles + 1
+		});
+	}
+	const lyapunovEstimate = tanTime > 1e-6 ? sumLogTan / tanTime : 0;
+	return {
+		mode: "driven-pendulum",
+		gamma,
+		driveAmp,
+		driveOmega,
+		theta0,
+		omega0,
+		poincarePoints,
+		samples,
+		lyapunovEstimate,
+		isChaotic: lyapunovEstimate > .025,
+		maxAbsOmega
+	};
+}
+/**
+* Integrates twin equal-mass equal-length double pendulums (m=1, L=1, g=9.81)
+* using exact Euler-Lagrange equations to visualize deterministic chaos & energy conservation.
+*/
+function solveDoublePendulumComparison(params) {
+	const m1 = 1;
+	const m2 = 1;
+	const L1 = 1;
+	const L2 = 1;
+	const g = 9.81;
+	const th10 = params.theta1Initial;
+	const th20 = params.theta2Initial;
+	const delta0 = Math.max(1e-7, Math.min(.05, params.delta0 ?? .001));
+	const tMax = Math.max(4, params.tMax ?? 14);
+	const steps = Math.max(150, Math.min(700, params.steps ?? 340));
+	const substeps = 8;
+	const dtOut = tMax / steps;
+	const dtSub = dtOut / substeps;
+	const accel = (th1, w1, th2, w2) => {
+		const delta = th1 - th2;
+		const sinD = Math.sin(delta);
+		const cosD = Math.cos(delta);
+		const denomBase = 3 - m2 * Math.cos(2 * delta);
+		return [(-29.43 * Math.sin(th1) - m2 * g * Math.sin(th1 - 2 * th2) - 2 * sinD * m2 * (w2 * w2 * L2 + w1 * w1 * L1 * cosD)) / (L1 * denomBase), 2 * sinD * (w1 * w1 * L1 * 2 + g * 2 * Math.cos(th1) + w2 * w2 * L2 * m2 * cosD) / (L2 * denomBase)];
+	};
+	const energyOf = (th1, w1, th2, w2) => {
+		const v1Sq = 1 * w1 * w1;
+		const v2Sq = 1 * w1 * w1 + 1 * w2 * w2 + 2 * w1 * w2 * Math.cos(th1 - th2);
+		return .5 * m1 * v1Sq + .5 * m2 * v2Sq + (-2 * g * L1 * Math.cos(th1) - m2 * g * L2 * Math.cos(th2));
+	};
+	const deriv = (s) => {
+		const [a1A, a2A] = accel(s[0], s[1], s[2], s[3]);
+		const [a1B, a2B] = accel(s[4], s[5], s[6], s[7]);
+		return [
+			s[1],
+			a1A,
+			s[3],
+			a2A,
+			s[5],
+			a1B,
+			s[7],
+			a2B
+		];
+	};
+	let cur = [
+		th10,
+		0,
+		th20,
+		0,
+		th10 + delta0,
+		0,
+		th20,
+		0
+	];
+	const samples = [];
+	let maxSeparation = 0;
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dtOut;
+		const [th1A, w1A, th2A, w2A, th1B, , th2B] = cur;
+		const x1A = L1 * Math.sin(th1A);
+		const y1A = -1 * Math.cos(th1A);
+		const x2A = x1A + L2 * Math.sin(th2A);
+		const y2A = y1A - L2 * Math.cos(th2A);
+		const x1B = L1 * Math.sin(th1B);
+		const y1B = -1 * Math.cos(th1B);
+		const x2B = x1B + L2 * Math.sin(th2B);
+		const y2B = y1B - L2 * Math.cos(th2B);
+		const sep = Math.hypot(wrapAnglePi(th1B - th1A), wrapAnglePi(th2B - th2A));
+		if (sep > maxSeparation) maxSeparation = sep;
+		const logSeparationRatio = Math.log(Math.max(1e-12, sep) / delta0);
+		samples.push({
+			t,
+			theta1A: th1A,
+			theta2A: th2A,
+			x1A,
+			y1A,
+			x2A,
+			y2A,
+			x2B,
+			y2B,
+			energyA: energyOf(th1A, w1A, th2A, w2A),
+			separation: sep,
+			logSeparationRatio
+		});
+		if (i < steps) for (let s = 0; s < substeps; s++) cur = rk4Vec(cur, t + s * dtSub, dtSub, deriv);
+	}
+	const initialEnergy = samples[0]?.energyA ?? 0;
+	const finalEnergy = samples[samples.length - 1]?.energyA ?? initialEnergy;
+	const scale = Math.max(1, Math.abs(initialEnergy));
+	const relativeEnergyDrift = Math.abs(finalEnergy - initialEnergy) / scale;
+	const finalSeparation = samples[samples.length - 1]?.separation ?? delta0;
+	const lyapunovEstimate = tMax > 1 ? Math.max(0, Math.log(Math.max(delta0, maxSeparation) / delta0) / tMax) : 0;
+	return {
+		mode: "double-pendulum",
+		theta1Initial: th10,
+		theta2Initial: th20,
+		delta0,
+		tMax,
+		initialEnergy,
+		finalEnergy,
+		relativeEnergyDrift,
+		finalSeparation,
+		maxSeparation,
+		lyapunovEstimate,
+		samples
+	};
+}
+/**
+* Evaluates the area-preserving Chirikov Standard Map on [0, 2*pi) x [-pi, pi):
+*   p_{n+1} = p_n + K sin(theta_n),   theta_{n+1} = theta_n + p_{n+1} (mod 2*pi)
+* demonstrating KAM invariant tori breakup above Greene's critical value K_c = 0.971635.
+*/
+function solveChirikovStandardMap(params) {
+	const kickK = Math.max(0, Math.min(3.5, params.kickK));
+	const iterationsPerOrbit = Math.max(80, Math.min(400, params.iterationsPerOrbit ?? 220));
+	const criticalK = .971635;
+	const seeds = [
+		[3.14159, .05],
+		[3.14159, .35],
+		[3.14159, .72],
+		[3.14159, 1.15],
+		[3.14159, 1.62],
+		[3.14159, 2.08],
+		[3.14159, 2.55],
+		[3.14159, -.45],
+		[3.14159, -1.05],
+		[3.14159, -1.75],
+		[3.14159, -2.42],
+		[.12, .05],
+		[2.3, 2.95]
+	];
+	const points = [];
+	let regularCount = 0;
+	for (let idx = 0; idx < seeds.length; idx++) {
+		let theta = wrapAngleTwoPi(seeds[idx][0]);
+		let p = wrapAnglePi(seeds[idx][1]);
+		let minP = Infinity;
+		let maxP = -Infinity;
+		let vTh = 1;
+		let vP = 0;
+		let sumLog = 0;
+		const orbitPts = [];
+		for (let n = 0; n < iterationsPerOrbit; n++) {
+			orbitPts.push({
+				theta,
+				p
+			});
+			if (p < minP) minP = p;
+			if (p > maxP) maxP = p;
+			const nextVP = vP + kickK * Math.cos(theta) * vTh;
+			const nextVTh = vTh + nextVP;
+			const norm = Math.hypot(nextVTh, nextVP);
+			if (norm > 1e-18) {
+				sumLog += Math.log(norm);
+				vTh = nextVTh / norm;
+				vP = nextVP / norm;
+			}
+			p = wrapAnglePi(p + kickK * Math.sin(theta));
+			theta = wrapAngleTwoPi(theta + p);
+		}
+		const isRegularHint = sumLog / iterationsPerOrbit < .04;
+		if (isRegularHint) regularCount += 1;
+		for (const pt of orbitPts) points.push({
+			theta: pt.theta,
+			p: pt.p,
+			orbitIndex: idx,
+			isRegularHint
+		});
+	}
+	const regularFraction = regularCount / seeds.length;
+	return {
+		mode: "standard-map-kam",
+		kickK,
+		criticalK,
+		iterationsPerOrbit,
+		areaPreservationDet: 1,
+		regularFraction,
+		chaoticFraction: 1 - regularFraction,
+		points
+	};
+}
+// src/simulations/nonlinearDynamics/NonlinearDynamicsCanvas.tsx
+function drawGrid(ctx, w, h, step = 32) {
+	ctx.save();
+	ctx.strokeStyle = "#E2E8F0";
+	ctx.lineWidth = 1;
+	for (let x = step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawCard(ctx, x, y, w, h) {
+	ctx.save();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 8);
+	ctx.fill();
+	ctx.stroke();
+	ctx.restore();
+}
+function getSampleIndex(tS, tMax, length) {
+	if (length <= 1 || !Number.isFinite(tS) || !Number.isFinite(tMax) || tMax <= 0) return 0;
+	const wrapped = (tS % tMax + tMax) % tMax;
+	return Math.max(0, Math.min(length - 1, Math.floor(wrapped / tMax * (length - 1))));
+}
+function NonlinearDynamicsCanvas(props) {
+	const canvasRef = (0, import_react.useRef)(null);
+	const [canvasBox, setCanvasBox] = (0, import_react.useState)({
+		width: 580,
+		height: 400
+	});
+	(0, import_react.useEffect)(() => {
+		const el = canvasRef.current;
+		if (!el || typeof ResizeObserver === "undefined") return;
+		const obs = new ResizeObserver((entries) => {
+			const entry = entries[0];
+			if (!entry) return;
+			const { width, height } = entry.contentRect;
+			if (width > 20 && height > 20) setCanvasBox({
+				width,
+				height
+			});
+		});
+		obs.observe(el);
+		return () => obs.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const dpr = window.devicePixelRatio || 1;
+		const w = canvasBox.width;
+		const h = canvasBox.height;
+		canvas.width = Math.round(w * dpr);
+		canvas.height = Math.round(h * dpr);
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, w, h);
+		if (props.displayOptions.showGrid) drawGrid(ctx, w, h);
+		const pad = 14;
+		const gap = 12;
+		const cardY = pad;
+		const cardH = h - 28;
+		if (props.mode === "nd-phase-stability") {
+			const res = solvePhasePortraitAndLimitCycle({
+				kind: props.phaseKind,
+				param: props.phaseParam,
+				x0: props.phaseX0,
+				v0: props.phaseV0,
+				tMax: 24
+			});
+			const leftW = Math.round((w - 28 - gap) * .56);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			const idx = getSampleIndex(props.timeS, res.tMax, res.primaryTrajectory.length);
+			drawCard(ctx, pad, cardY, leftW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText(res.kind === "van-der-pol" ? "Van der Pol Phase Plane" : "Double-Well Phase Plane", 26, 34);
+			const cx = pad + leftW * .5;
+			const cy = cardY + cardH * .54;
+			const range = 3.2;
+			const scaleX = (leftW - 44) / (2 * range);
+			const scaleV = (cardH - 76) / (2 * range);
+			const toPxX = (x) => cx + Math.max(-3.2, Math.min(range, x)) * scaleX;
+			const toPxV = (v) => cy - Math.max(-3.2, Math.min(range, v)) * scaleV;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(32, cy);
+			ctx.lineTo(pad + leftW - 18, cy);
+			ctx.moveTo(cx, 48);
+			ctx.lineTo(cx, cardY + cardH - 22);
+			ctx.stroke();
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1.2;
+			for (const vf of res.vectorField) {
+				const mag = Math.hypot(vf.dx, vf.dv);
+				if (mag < 1e-6) continue;
+				const len = 8.5;
+				const ux = vf.dx / mag * len;
+				const uy = -(vf.dv / mag) * len;
+				const sx = toPxX(vf.x);
+				const sy = toPxV(vf.v);
+				ctx.beginPath();
+				ctx.moveTo(sx - ux * .45, sy - uy * .45);
+				ctx.lineTo(sx + ux * .55, sy + uy * .55);
+				ctx.stroke();
+			}
+			ctx.strokeStyle = "#F59E0B";
+			ctx.lineWidth = 1.3;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			let startedNull = false;
+			for (const pt of res.nullclineVPoints) {
+				if (pt.v === null) {
+					startedNull = false;
+					continue;
+				}
+				const px = toPxX(pt.x);
+				const py = toPxV(pt.v);
+				if (!startedNull) {
+					ctx.moveTo(px, py);
+					startedNull = true;
+				} else ctx.lineTo(px, py);
+			}
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.strokeStyle = "#93C5FD";
+			ctx.lineWidth = 1.5;
+			ctx.beginPath();
+			res.secondaryTrajectory.forEach((pt, i) => {
+				const px = toPxX(pt.x);
+				const py = toPxV(pt.v);
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			res.primaryTrajectory.forEach((pt, i) => {
+				const px = toPxX(pt.x);
+				const py = toPxV(pt.v);
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			for (const eq of res.equilibria) {
+				const ex = toPxX(eq.xEq);
+				const ey = toPxV(eq.vEq);
+				ctx.fillStyle = eq.isStable ? "#059669" : "#DC2626";
+				ctx.beginPath();
+				ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.strokeStyle = "#FFFFFF";
+				ctx.lineWidth = 1.2;
+				ctx.stroke();
+			}
+			const curPt = res.primaryTrajectory[idx];
+			if (curPt) {
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(toPxX(curPt.x), toPxV(curPt.v), 5.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			if (props.displayOptions.showAxisLabels) {
+				ctx.fillStyle = "#475569";
+				ctx.font = "10px Inter, system-ui, sans-serif";
+				ctx.fillText("x", pad + leftW - 22, cy - 5);
+				ctx.fillText("v", cx + 6, 56);
+			}
+			drawCard(ctx, rightX, cardY, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText("Jacobian (τ, Δ) Plane", rightX + 12, 34);
+			const topH = Math.round(cardH * .48);
+			const poX = rightX + rightW * .5;
+			const poY = 56 + (topH - 54) * .65;
+			const tauScale = (rightW - 44) / 6;
+			const detScale = (topH - 58) / 4.2;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(rightX + 16, poY);
+			ctx.lineTo(rightX + rightW - 16, poY);
+			ctx.moveTo(poX, 48);
+			ctx.lineTo(poX, cardY + topH - 6);
+			ctx.stroke();
+			ctx.strokeStyle = "#6366F1";
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			for (let i = 0; i <= 60; i++) {
+				const tau = -2.8 + 5.6 * i / 60;
+				const det = .25 * tau * tau;
+				const px = poX + tau * tauScale;
+				const py = poY - det * detScale;
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			}
+			ctx.stroke();
+			ctx.fillStyle = "#64748B";
+			ctx.font = "9.5px Inter, system-ui, sans-serif";
+			ctx.fillText("Δ", poX + 4, 58);
+			ctx.fillText("τ", rightX + rightW - 24, poY - 4);
+			ctx.fillText("Saddles (Δ<0)", rightX + 20, cardY + topH - 12);
+			for (const eq of res.equilibria) {
+				const px = poX + Math.max(-2.8, Math.min(2.8, eq.trace)) * tauScale;
+				const py = poY - Math.max(-1.4, Math.min(2.4, eq.det)) * detScale;
+				ctx.fillStyle = eq.isStable ? "#059669" : "#DC2626";
+				ctx.beginPath();
+				ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			const wfTop = cardY + topH + 14;
+			const wfH = cardY + cardH - wfTop - 16;
+			const wfMid = wfTop + wfH * .55;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11px Inter, system-ui, sans-serif";
+			ctx.fillText("Position x(t)", rightX + 12, wfTop + 8);
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(rightX + 16, wfMid);
+			ctx.lineTo(rightX + rightW - 14, wfMid);
+			ctx.stroke();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			res.primaryTrajectory.forEach((pt, i) => {
+				const px = rightX + 16 + (rightW - 32) * pt.t / res.tMax;
+				const py = wfMid - Math.max(-2.8, Math.min(2.8, pt.x)) * ((wfH - 28) / 6);
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			if (curPt) {
+				const mx = rightX + 16 + (rightW - 32) * curPt.t / res.tMax;
+				const my = wfMid - Math.max(-2.8, Math.min(2.8, curPt.x)) * ((wfH - 28) / 6);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(mx, my, 4, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.restore();
+			return;
+		}
+		if (props.mode === "nd-bifurcations") {
+			const res = solveBifurcationSystem({
+				kind: props.bifKind,
+				r: props.bifR,
+				x0: props.bifX0,
+				tMax: 14
+			});
+			const leftW = Math.round((w - 28 - gap) * .55);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			const idx = getSampleIndex(props.timeS, res.tMax, res.orbit.length);
+			drawCard(ctx, pad, cardY, leftW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText({
+				"saddle-node": "Saddle-Node Diagram",
+				pitchfork: "Pitchfork Diagram",
+				hopf: "Hopf Bifurcation Tree"
+			}[res.kind], 26, 34);
+			const gx0 = 40;
+			const gx1 = pad + leftW - 18;
+			const gyMid = cardY + cardH * .54;
+			const yScale = (cardH - 86) / 3;
+			const rToX = (rv) => gx0 + (rv + 1.5) / 3 * (gx1 - gx0);
+			const valToY = (v) => gyMid - v * yScale;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(gx0, gyMid);
+			ctx.lineTo(gx1, gyMid);
+			ctx.moveTo(rToX(0), 48);
+			ctx.lineTo(rToX(0), cardY + cardH - 22);
+			ctx.stroke();
+			for (const b of res.branches) {
+				ctx.fillStyle = b.stable ? "#059669" : "#DC2626";
+				ctx.beginPath();
+				ctx.arc(rToX(b.r), valToY(b.value), b.stable ? 2.1 : 1.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			const activeRx = rToX(Math.max(-1.5, Math.min(1.5, res.r)));
+			ctx.strokeStyle = "#7C3AED";
+			ctx.lineWidth = 1.8;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(activeRx, 50);
+			ctx.lineTo(activeRx, cardY + cardH - 22);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			for (const eq of res.activeEquilibria) {
+				if (!Number.isFinite(eq.value)) continue;
+				ctx.fillStyle = eq.stable ? "#059669" : "#DC2626";
+				ctx.beginPath();
+				ctx.arc(activeRx, valToY(eq.value), 5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.strokeStyle = "#FFFFFF";
+				ctx.lineWidth = 1.3;
+				ctx.stroke();
+			}
+			ctx.fillStyle = "#475569";
+			ctx.font = "10px Inter, system-ui, sans-serif";
+			ctx.fillText("r = 0", rToX(0) + 4, 58);
+			ctx.fillText(`r = ${res.r.toFixed(2)}`, Math.min(gx1 - 46, activeRx + 5), cardY + cardH - 12);
+			drawCard(ctx, rightX, cardY, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText(res.kind === "hopf" ? "Hopf Phase Orbit" : "Live Flow x(t)", rightX + 12, 34);
+			if (res.kind === "hopf") {
+				const cx = rightX + rightW * .5;
+				const cy = cardY + cardH * .54;
+				const radScale = Math.min(rightW - 44, cardH - 76) / 3.4;
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.moveTo(rightX + 18, cy);
+				ctx.lineTo(rightX + rightW - 18, cy);
+				ctx.moveTo(cx, 48);
+				ctx.lineTo(cx, cardY + cardH - 20);
+				ctx.stroke();
+				if (res.r > 0) {
+					ctx.strokeStyle = "#059669";
+					ctx.lineWidth = 1.5;
+					ctx.setLineDash([4, 3]);
+					ctx.beginPath();
+					ctx.arc(cx, cy, Math.sqrt(res.r) * radScale, 0, Math.PI * 2);
+					ctx.stroke();
+					ctx.setLineDash([]);
+				}
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.1;
+				ctx.beginPath();
+				res.orbit.forEach((pt, i) => {
+					const px = cx + pt.x * radScale;
+					const py = cy - pt.y * radScale;
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+				const cur = res.orbit[idx];
+				if (cur) {
+					ctx.fillStyle = "#DC2626";
+					ctx.beginPath();
+					ctx.arc(cx + cur.x * radScale, cy - cur.y * radScale, 5, 0, Math.PI * 2);
+					ctx.fill();
+				}
+			} else {
+				const ox0 = rightX + 24;
+				const ox1 = rightX + rightW - 16;
+				const oMid = cardY + cardH * .54;
+				const oyScale = (cardH - 86) / 4.2;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.moveTo(ox0, oMid);
+				ctx.lineTo(ox1, oMid);
+				ctx.moveTo(ox0, 50);
+				ctx.lineTo(ox0, cardY + cardH - 22);
+				ctx.stroke();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.3;
+				ctx.beginPath();
+				res.orbit.forEach((pt, i) => {
+					const px = ox0 + (ox1 - ox0) * pt.t / res.tMax;
+					const py = oMid - Math.max(-2.1, Math.min(2.1, pt.x)) * oyScale;
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+				const cur = res.orbit[idx];
+				if (cur) {
+					const px = ox0 + (ox1 - ox0) * cur.t / res.tMax;
+					const py = oMid - Math.max(-2.1, Math.min(2.1, cur.x)) * oyScale;
+					ctx.fillStyle = "#DC2626";
+					ctx.beginPath();
+					ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+					ctx.fill();
+				}
+			}
+			ctx.restore();
+			return;
+		}
+		if (props.mode === "nd-maps-chaos-lorenz") {
+			if (props.mapsMode === "lorenz-divergence") {
+				const delta0 = Math.pow(10, props.lorenzDeltaExp);
+				const res = solveLorenzDivergence({
+					rho: props.lorenzRho,
+					delta0,
+					tMax: 22,
+					steps: 880
+				});
+				const leftW = Math.round((w - 28 - gap) * .56);
+				const rightX = pad + leftW + gap;
+				const rightW = w - rightX - pad;
+				const idx = getSampleIndex(props.timeS, res.tMax, res.samples.length);
+				drawCard(ctx, pad, cardY, leftW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "bold 12px Inter, system-ui, sans-serif";
+				ctx.fillText("Lorenz Attractor (x, z)", 26, 34);
+				ctx.fillStyle = res.isChaotic ? "#FEE2E2" : "#DCFCE7";
+				ctx.beginPath();
+				ctx.roundRect(pad + leftW - 92, 22, 80, 18, 9);
+				ctx.fill();
+				ctx.fillStyle = res.isChaotic ? "#991B1B" : "#065F46";
+				ctx.font = "bold 10px Inter, system-ui, sans-serif";
+				ctx.fillText(res.isChaotic ? "Chaotic" : "Steady", pad + leftW - 72, 34);
+				const toPxX = (x) => pad + leftW * .5 + x / 26 * (leftW * .44);
+				const toPxZ = (z) => cardY + cardH - 22 - z / 54 * (cardH - 64);
+				ctx.strokeStyle = "rgba(220, 38, 38, 0.55)";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				res.samples.forEach((pt, i) => {
+					const px = toPxX(pt.xB);
+					const pz = toPxZ(pt.zB);
+					if (i === 0) ctx.moveTo(px, pz);
+					else ctx.lineTo(px, pz);
+				});
+				ctx.stroke();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 1.7;
+				ctx.beginPath();
+				res.samples.forEach((pt, i) => {
+					const px = toPxX(pt.xA);
+					const pz = toPxZ(pt.zA);
+					if (i === 0) ctx.moveTo(px, pz);
+					else ctx.lineTo(px, pz);
+				});
+				ctx.stroke();
+				const cur = res.samples[idx];
+				if (cur) {
+					ctx.fillStyle = "#DC2626";
+					ctx.beginPath();
+					ctx.arc(toPxX(cur.xB), toPxZ(cur.zB), 4.8, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.fillStyle = "#1D4ED8";
+					ctx.beginPath();
+					ctx.arc(toPxX(cur.xA), toPxZ(cur.zA), 4.8, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				drawCard(ctx, rightX, cardY, rightW, cardH);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "bold 12px Inter, system-ui, sans-serif";
+				ctx.fillText("Sensitivity ln(δ / δ₀)", rightX + 12, 34);
+				const gx0 = rightX + 26;
+				const gx1 = rightX + rightW - 14;
+				const gy0 = cardY + cardH - 28;
+				const gy1 = 56;
+				const yZero = gy0 - (gy0 - gy1) * .25;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1;
+				ctx.beginPath();
+				ctx.moveTo(gx0, yZero);
+				ctx.lineTo(gx1, yZero);
+				ctx.moveTo(gx0, gy1);
+				ctx.lineTo(gx0, gy0);
+				ctx.stroke();
+				const mapLogY = (val) => {
+					return yZero - Math.max(-4, Math.min(14, val)) / 14 * (yZero - gy1);
+				};
+				if (res.lyapunovMax > .02) {
+					ctx.strokeStyle = "#94A3B8";
+					ctx.lineWidth = 1.4;
+					ctx.setLineDash([4, 3]);
+					ctx.beginPath();
+					ctx.moveTo(gx0, yZero);
+					const tSat = Math.min(res.tMax, 13 / res.lyapunovMax);
+					ctx.lineTo(gx0 + (gx1 - gx0) * tSat / res.tMax, mapLogY(res.lyapunovMax * tSat));
+					ctx.stroke();
+					ctx.setLineDash([]);
+				}
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 2.1;
+				ctx.beginPath();
+				res.samples.forEach((pt, i) => {
+					const px = gx0 + (gx1 - gx0) * pt.t / res.tMax;
+					const py = mapLogY(pt.logSeparationRatio);
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+				if (cur) {
+					const px = gx0 + (gx1 - gx0) * cur.t / res.tMax;
+					const py = mapLogY(cur.logSeparationRatio);
+					ctx.fillStyle = "#0F172A";
+					ctx.beginPath();
+					ctx.arc(px, py, 4, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				ctx.fillStyle = "#475569";
+				ctx.font = "10px Inter, system-ui, sans-serif";
+				ctx.fillText(`λ₁ ≈ ${res.lyapunovMax.toFixed(2)} s⁻¹`, rightX + 34, 66);
+				ctx.restore();
+				return;
+			}
+			const res = solveLogisticMapAnalysis({
+				r: props.logisticR,
+				x0: props.logisticX0
+			});
+			const leftW = Math.round((w - 28 - gap) * .56);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			drawCard(ctx, pad, cardY, leftW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText("Feigenbaum Cascade", 26, 34);
+			const gx0 = 38;
+			const gx1 = pad + leftW - 14;
+			const gy0 = cardY + cardH - 26;
+			const gy1 = 52;
+			const rToX = (rv) => gx0 + (rv - 2.5) / 1.5 * (gx1 - gx0);
+			const xToY = (xv) => gy0 - xv * (gy0 - gy1);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(gx0, gy0);
+			ctx.lineTo(gx1, gy0);
+			ctx.moveTo(gx0, gy1);
+			ctx.lineTo(gx0, gy0);
+			ctx.stroke();
+			ctx.fillStyle = "rgba(37, 99, 235, 0.55)";
+			for (const pt of res.bifurcationPoints) ctx.fillRect(rToX(pt.r), xToY(pt.x), 1.6, 1.6);
+			const rx = rToX(res.r);
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 1.6;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(rx, gy1);
+			ctx.lineTo(rx, gy0);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.fillStyle = "#475569";
+			ctx.font = "10px Inter, system-ui, sans-serif";
+			ctx.fillText("2.5", gx0, cardY + cardH - 10);
+			ctx.fillText("3.57", rToX(3.57) - 10, cardY + cardH - 10);
+			ctx.fillText("4.0", gx1 - 16, cardY + cardH - 10);
+			drawCard(ctx, rightX, cardY, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText("Cobweb Map", rightX + 12, 34);
+			ctx.fillStyle = res.lyapunovActive > 0 ? "#FEE2E2" : "#DCFCE7";
+			ctx.beginPath();
+			ctx.roundRect(rightX + rightW - 96, 22, 84, 18, 9);
+			ctx.fill();
+			ctx.fillStyle = res.lyapunovActive > 0 ? "#991B1B" : "#065F46";
+			ctx.font = "bold 10px Inter, system-ui, sans-serif";
+			ctx.fillText(res.detectedPeriod ? `Period ${res.detectedPeriod}` : "Chaotic", rightX + rightW - 76, 34);
+			const cwSize = Math.min(rightW - 36, cardH - 64);
+			const cwX = rightX + (rightW - cwSize) * .5;
+			const cwY = 52;
+			const mapCx = (v) => cwX + v * cwSize;
+			const mapCy = (v) => cwY + (1 - v) * cwSize;
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.strokeRect(cwX, cwY, cwSize, cwSize);
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.moveTo(mapCx(0), mapCy(0));
+			ctx.lineTo(mapCx(1), mapCy(1));
+			ctx.stroke();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			for (let i = 0; i <= 60; i++) {
+				const xv = i / 60;
+				const yv = res.r * xv * (1 - xv);
+				if (i === 0) ctx.moveTo(mapCx(xv), mapCy(yv));
+				else ctx.lineTo(mapCx(xv), mapCy(yv));
+			}
+			ctx.stroke();
+			const maxSeg = Math.max(2, Math.min(res.cobwebSegments.length, 2 + Math.floor(props.timeS * 3 % res.cobwebSegments.length + 1)));
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 1.6;
+			ctx.beginPath();
+			for (let i = 0; i < maxSeg; i++) {
+				const seg = res.cobwebSegments[i];
+				if (!seg) break;
+				if (i === 0) ctx.moveTo(mapCx(seg.x1), mapCy(seg.y1));
+				ctx.lineTo(mapCx(seg.x2), mapCy(seg.y2));
+			}
+			ctx.stroke();
+			ctx.restore();
+			return;
+		}
+		if (props.pkMode === "driven-pendulum") {
+			const res = solveDrivenDampedPendulum({
+				gamma: props.drivenGamma,
+				driveAmp: props.drivenForce,
+				driveOmega: props.drivenOmega,
+				cycles: 70
+			});
+			const leftW = Math.round((w - 28 - gap) * .46);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			const tSpan = res.samples.length > 0 ? res.samples[res.samples.length - 1].t - res.samples[0].t : 10;
+			const idx = getSampleIndex(props.timeS, Math.max(2, tSpan), res.samples.length);
+			const cur = res.samples[idx];
+			drawCard(ctx, pad, cardY, leftW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText("Driven Pendulum", 26, 34);
+			const pivX = pad + leftW * .5;
+			const pivY = cardY + cardH * .44;
+			const rodLen = Math.min(leftW, cardH) * .34;
+			const th = cur ? cur.theta : .2;
+			const bobX = pivX + rodLen * Math.sin(th);
+			const bobY = pivY + rodLen * Math.cos(th);
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.arc(pivX, pivY, rodLen, 0, Math.PI * 2);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.strokeStyle = "#334155";
+			ctx.lineWidth = 3;
+			ctx.beginPath();
+			ctx.moveTo(pivX, pivY);
+			ctx.lineTo(bobX, bobY);
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(pivX, pivY, 4.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = res.isChaotic ? "#DC2626" : "#2563EB";
+			ctx.beginPath();
+			ctx.arc(bobX, bobY, 10, 0, Math.PI * 2);
+			ctx.fill();
+			drawCard(ctx, rightX, cardY, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText("Poincaré Section", rightX + 12, 34);
+			ctx.fillStyle = res.isChaotic ? "#FEE2E2" : "#DCFCE7";
+			ctx.beginPath();
+			ctx.roundRect(rightX + rightW - 92, 22, 80, 18, 9);
+			ctx.fill();
+			ctx.fillStyle = res.isChaotic ? "#991B1B" : "#065F46";
+			ctx.font = "bold 10px Inter, system-ui, sans-serif";
+			ctx.fillText(res.isChaotic ? "Chaotic" : "Periodic", rightX + rightW - 72, 34);
+			const px0 = rightX + 26;
+			const px1 = rightX + rightW - 16;
+			const pyMid = cardY + cardH * .54;
+			const omegaSpan = Math.max(2.6, res.maxAbsOmega * 1.15);
+			const mapTh = (tVal) => px0 + (tVal + Math.PI) / (2 * Math.PI) * (px1 - px0);
+			const mapW = (wVal) => pyMid - wVal / omegaSpan * (cardH * .36);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(px0, pyMid);
+			ctx.lineTo(px1, pyMid);
+			ctx.moveTo((px0 + px1) * .5, 52);
+			ctx.lineTo((px0 + px1) * .5, cardY + cardH - 22);
+			ctx.stroke();
+			ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+			ctx.lineWidth = 1.2;
+			for (let i = 1; i < res.samples.length; i++) {
+				const prev = res.samples[i - 1];
+				const s = res.samples[i];
+				if (Math.abs(s.thetaWrapped - prev.thetaWrapped) > Math.PI) continue;
+				ctx.beginPath();
+				ctx.moveTo(mapTh(prev.thetaWrapped), mapW(prev.omega));
+				ctx.lineTo(mapTh(s.thetaWrapped), mapW(s.omega));
+				ctx.stroke();
+			}
+			ctx.fillStyle = "#7C3AED";
+			for (const pt of res.poincarePoints) {
+				ctx.beginPath();
+				ctx.arc(mapTh(pt.thetaWrapped), mapW(pt.omega), 3.6, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.restore();
+			return;
+		}
+		if (props.pkMode === "double-pendulum") {
+			const res = solveDoublePendulumComparison({
+				theta1Initial: props.doubleTh1,
+				theta2Initial: props.doubleTh2,
+				delta0: .001,
+				tMax: 14
+			});
+			const leftW = Math.round((w - 28 - gap) * .52);
+			const rightX = pad + leftW + gap;
+			const rightW = w - rightX - pad;
+			const idx = getSampleIndex(props.timeS, res.tMax, res.samples.length);
+			const cur = res.samples[idx];
+			drawCard(ctx, pad, cardY, leftW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText("Twin Double Pendulums", 26, 34);
+			const pivX = pad + leftW * .5;
+			const pivY = cardY + cardH * .44;
+			const scale = Math.min(leftW - 44, cardH - 70) / 4.4;
+			ctx.strokeStyle = "rgba(5, 150, 105, 0.35)";
+			ctx.lineWidth = 1.6;
+			ctx.beginPath();
+			const startTrail = Math.max(0, idx - 65);
+			for (let i = startTrail; i <= idx; i++) {
+				const s = res.samples[i];
+				const px = pivX + s.x2A * scale;
+				const py = pivY - s.y2A * scale;
+				if (i === startTrail) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			}
+			ctx.stroke();
+			if (cur) {
+				const bx2 = pivX + cur.x2B * scale;
+				const by2 = pivY - cur.y2B * scale;
+				ctx.strokeStyle = "#DC2626";
+				ctx.lineWidth = 1.8;
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.moveTo(pivX, pivY);
+				ctx.lineTo(bx2, by2);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(bx2, by2, 6, 0, Math.PI * 2);
+				ctx.fill();
+				const ax1 = pivX + cur.x1A * scale;
+				const ay1 = pivY - cur.y1A * scale;
+				const ax2 = pivX + cur.x2A * scale;
+				const ay2 = pivY - cur.y2A * scale;
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.8;
+				ctx.beginPath();
+				ctx.moveTo(pivX, pivY);
+				ctx.lineTo(ax1, ay1);
+				ctx.lineTo(ax2, ay2);
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(pivX, pivY, 4, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(ax1, ay1, 7, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(ax2, ay2, 7.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			drawCard(ctx, rightX, cardY, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px Inter, system-ui, sans-serif";
+			ctx.fillText("Phase Divergence", rightX + 12, 34);
+			const gx0 = rightX + 24;
+			const gx1 = rightX + rightW - 14;
+			const gy0 = cardY + cardH - 36;
+			const gy1 = 60;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(gx0, gy0);
+			ctx.lineTo(gx1, gy0);
+			ctx.moveTo(gx0, gy1);
+			ctx.lineTo(gx0, gy0);
+			ctx.stroke();
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 2.1;
+			ctx.beginPath();
+			res.samples.forEach((pt, i) => {
+				const px = gx0 + (gx1 - gx0) * pt.t / res.tMax;
+				const val = Math.max(0, Math.min(8.5, pt.logSeparationRatio));
+				const py = gy0 - val / 8.5 * (gy0 - gy1);
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			if (cur) {
+				const px = gx0 + (gx1 - gx0) * cur.t / res.tMax;
+				const py = gy0 - Math.max(0, Math.min(8.5, cur.logSeparationRatio)) / 8.5 * (gy0 - gy1);
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.fillStyle = "#047857";
+			ctx.font = "bold 10px Inter, system-ui, sans-serif";
+			ctx.fillText(`ΔE / E₀ = ${(res.relativeEnergyDrift * 100).toExponential(1)}%`, rightX + 24, cardY + cardH - 14);
+			ctx.restore();
+			return;
+		}
+		const res = solveChirikovStandardMap({
+			kickK: props.kamKickK,
+			iterationsPerOrbit: 210
+		});
+		const leftW = Math.round((w - 28 - gap) * .72);
+		const rightX = pad + leftW + gap;
+		const rightW = w - rightX - pad;
+		drawCard(ctx, pad, cardY, leftW, cardH);
+		ctx.fillStyle = "#0F172A";
+		ctx.font = "bold 12px Inter, system-ui, sans-serif";
+		ctx.fillText("Chirikov Standard Map", 26, 34);
+		ctx.fillStyle = res.kickK < res.criticalK ? "#DBEAFE" : "#FEE2E2";
+		ctx.beginPath();
+		ctx.roundRect(pad + leftW - 108, 22, 96, 18, 9);
+		ctx.fill();
+		ctx.fillStyle = res.kickK < res.criticalK ? "#1E40AF" : "#991B1B";
+		ctx.font = "bold 10px Inter, system-ui, sans-serif";
+		ctx.fillText(res.kickK < res.criticalK ? "KAM Tori Intact" : "Global Chaos", pad + leftW - 99, 34);
+		const mx0 = 38;
+		const mx1 = pad + leftW - 14;
+		const my0 = cardY + cardH - 22;
+		const my1 = 50;
+		const mapX = (th) => mx0 + th / (2 * Math.PI) * (mx1 - mx0);
+		const mapY = (pVal) => my0 - (pVal + Math.PI) / (2 * Math.PI) * (my0 - my1);
+		ctx.strokeStyle = "#94A3B8";
+		ctx.strokeRect(mx0, my1, mx1 - mx0, my0 - my1);
+		for (const pt of res.points) {
+			ctx.fillStyle = pt.isRegularHint ? "#2563EB" : "#DC2626";
+			ctx.fillRect(mapX(pt.theta), mapY(pt.p), 1.8, 1.8);
+		}
+		drawCard(ctx, rightX, cardY, rightW, cardH);
+		ctx.fillStyle = "#0F172A";
+		ctx.font = "bold 12px Inter, system-ui, sans-serif";
+		ctx.fillText("KAM Tori Share", rightX + 12, 34);
+		const barX = rightX + rightW * .35;
+		const barW = Math.max(24, rightW * .3);
+		const barTop = 60;
+		const barH = cardH - 86;
+		const regH = Math.round(barH * res.regularFraction);
+		const chaosH = barH - regH;
+		ctx.fillStyle = "#DC2626";
+		ctx.fillRect(barX, barTop, barW, chaosH);
+		ctx.fillStyle = "#2563EB";
+		ctx.fillRect(barX, barTop + chaosH, barW, regH);
+		ctx.strokeStyle = "#475569";
+		ctx.strokeRect(barX, barTop, barW, barH);
+		ctx.fillStyle = "#1D4ED8";
+		ctx.font = "bold 10.5px Inter, system-ui, sans-serif";
+		ctx.fillText(`KAM: ${Math.round(res.regularFraction * 100)}%`, rightX + 14, cardY + cardH - 20);
+		ctx.fillStyle = "#B91C1C";
+		ctx.fillText(`Kc ≈ ${res.criticalK.toFixed(2)}`, rightX + 14, cardY + cardH - 6);
+		ctx.restore();
+	}, [canvasBox, props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+		ref: canvasRef,
+		className: "w-full h-[380px] sm:h-[420px] rounded-xl border border-slate-200 bg-slate-50 block"
+	});
+}
+// src/simulations/nonlinearDynamics/NonlinearDynamicsLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function NonlinearDynamicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims28 = SIMULATIONS.filter((s) => s.chapterId === "nonlinear-dynamics-chaos");
+	const simConfig = sims28.find((s) => s.id === activeSimId) ?? getSimulationById("nd-phase-stability") ?? sims28[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [phaseKind, setPhaseKind] = (0, import_react.useState)("van-der-pol");
+	const [phaseParam, setPhaseParam] = (0, import_react.useState)(.8);
+	const [phaseX0, setPhaseX0] = (0, import_react.useState)(.45);
+	const [phaseV0, setPhaseV0] = (0, import_react.useState)(.2);
+	const [bifKind, setBifKind] = (0, import_react.useState)("pitchfork");
+	const [bifR, setBifR] = (0, import_react.useState)(.65);
+	const [bifX0, setBifX0] = (0, import_react.useState)(.35);
+	const [mapsMode, setMapsMode] = (0, import_react.useState)("lorenz-divergence");
+	const [lorenzRho, setLorenzRho] = (0, import_react.useState)(28);
+	const [lorenzDeltaExp, setLorenzDeltaExp] = (0, import_react.useState)(-4);
+	const [logisticR, setLogisticR] = (0, import_react.useState)(3.75);
+	const [logisticX0, setLogisticX0] = (0, import_react.useState)(.32);
+	const [pkMode, setPkMode] = (0, import_react.useState)("driven-pendulum");
+	const [drivenGamma, setDrivenGamma] = (0, import_react.useState)(.5);
+	const [drivenForce, setDrivenForce] = (0, import_react.useState)(1.45);
+	const [drivenOmega, setDrivenOmega] = (0, import_react.useState)(.67);
+	const [doubleTh1, setDoubleTh1] = (0, import_react.useState)(2.1);
+	const [doubleTh2, setDoubleTh2] = (0, import_react.useState)(2.3);
+	const [kamKickK, setKamKickK] = (0, import_react.useState)(.85);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+			last = now;
+			setTimeS((t) => t + dt * animationSpeed);
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	}, [isPlaying, animationSpeed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setPhaseKind("van-der-pol");
+		setPhaseParam(.8);
+		setPhaseX0(.45);
+		setPhaseV0(.2);
+		setBifKind("pitchfork");
+		setBifR(.65);
+		setBifX0(.35);
+		setMapsMode("lorenz-divergence");
+		setLorenzRho(28);
+		setLorenzDeltaExp(-4);
+		setLogisticR(3.75);
+		setLogisticX0(.32);
+		setPkMode("driven-pendulum");
+		setDrivenGamma(.5);
+		setDrivenForce(1.45);
+		setDrivenOmega(.67);
+		setDoubleTh1(2.1);
+		setDoubleTh2(2.3);
+		setKamKickK(.85);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "nd-phase-stability") {
+		const res = solvePhasePortraitAndLimitCycle({
+			kind: phaseKind,
+			param: phaseParam,
+			x0: phaseX0,
+			v0: phaseV0,
+			tMax: 24
+		});
+		const eq = res.equilibria[0];
+		readoutLatex = `\\begin{aligned} \\text{Type} &: \\text{${eq?.classification ?? "Equilibrium"}} \\\\ \\tau &= ${eq?.trace.toFixed(2) ?? "0.00"},\\ \\Delta = ${eq?.det.toFixed(2) ?? "0.00"} \\\\ A_{\\infty} &\\approx ${res.estimatedLimitRadius.toFixed(2)} \\end{aligned}`;
+		equationCaption = phaseKind === "van-der-pol" ? "Linearizing at (0,0) gives τ = μ and Δ = 1: for μ > 0 the unstable origin pushes all orbits onto a unique limit cycle." : "The double well pairs a central saddle (0,0) with symmetric sinks at (±1,0) divided by a spiraling separatrix.";
+	} else if (simConfig.id === "nd-bifurcations") {
+		const res = solveBifurcationSystem({
+			kind: bifKind,
+			r: bifR,
+			x0: bifX0,
+			tMax: 14
+		});
+		readoutLatex = `\\begin{aligned} r &= ${res.r.toFixed(2)} \\\\ x_{\\text{end}} &= ${res.finalState.toFixed(3)} \\\\ |\\text{amp}| &= ${res.finalAmplitude.toFixed(3)} \\end{aligned}`;
+		equationCaption = bifKind === "saddle-node" ? "Equilibria collide and annihilate cleanly at r = 0 via a tangent fold." : bifKind === "pitchfork" ? "Mirror symmetry x ↦ -x breaks smoothly at r = 0 into symmetric stable branches ±√r." : "A stable spiral turns unstable at r = 0, spawning a circular limit cycle of radius √r.";
+	} else if (simConfig.id === "nd-maps-chaos-lorenz") {
+		if (mapsMode === "lorenz-divergence") {
+			const res = solveLorenzDivergence({
+				rho: lorenzRho,
+				delta0: Math.pow(10, lorenzDeltaExp),
+				tMax: 22,
+				steps: 880
+			});
+			const horizon = Number.isFinite(res.doublingTime) ? `${res.doublingTime.toFixed(2)}\\text{ s}` : "\\infty";
+			readoutLatex = `\\begin{aligned} \\rho &= ${res.rho.toFixed(1)},\\ \\delta_0 = 10^{${lorenzDeltaExp}} \\\\ \\lambda_1 &\\approx ${res.lyapunovMax.toFixed(3)}\\text{ s}^{-1} \\\\ t_{\\text{dbl}} &\\approx ${horizon} \\end{aligned}`;
+			equationCaption = "Above ρ ≈ 24.74, twin orbits starting 10⁻⁴ apart amplify exponentially on the fractal two-wing Lorenz attractor.";
+		} else {
+			const res = solveLogisticMapAnalysis({
+				r: logisticR,
+				x0: logisticX0
+			});
+			readoutLatex = `\\begin{aligned} r &= ${res.r.toFixed(3)} \\\\ \\lambda(r) &= ${res.lyapunovActive.toFixed(3)} \\\\ \\text{State} &: \\text{${res.detectedPeriod ? `Period-${res.detectedPeriod}` : "Chaos"}} \\end{aligned}`;
+			equationCaption = "Successive period doublings accumulate at r∞ ≈ 3.57 with universal Feigenbaum scaling δ ≈ 4.669, opening into chaos interrupted by periodic windows.";
+		}
+	} else if (pkMode === "driven-pendulum") {
+		const res = solveDrivenDampedPendulum({
+			gamma: drivenGamma,
+			driveAmp: drivenForce,
+			driveOmega: drivenOmega,
+			cycles: 70
+		});
+		readoutLatex = `\\begin{aligned} F &= ${res.driveAmp.toFixed(2)},\\ \\gamma = ${res.gamma.toFixed(2)} \\\\ \\lambda_1 &\\approx ${res.lyapunovEstimate.toFixed(3)} \\\\ \\text{Pts} &= ${res.poincarePoints.length} \\end{aligned}`;
+		equationCaption = "Stroboscopic sampling once per drive period distinguishes low-period locked orbits from chaotic strange attractors.";
+	} else if (pkMode === "double-pendulum") {
+		const res = solveDoublePendulumComparison({
+			theta1Initial: doubleTh1,
+			theta2Initial: doubleTh2,
+			delta0: .001,
+			tMax: 14
+		});
+		readoutLatex = `\\begin{aligned} |\\Delta E/E_0| &= ${(res.relativeEnergyDrift * 100).toFixed(3)}\\% \\\\ \\lambda_{\\text{est}} &\\approx ${res.lyapunovEstimate.toFixed(2)}\\text{ s}^{-1} \\\\ \\Delta_{\\max} &= ${res.maxSeparation.toFixed(2)}\\text{ rad} \\end{aligned}`;
+		equationCaption = "Even with total mechanical energy strictly conserved, large release angles trigger rapid chaotic divergence between identical twins.";
+	} else {
+		const res = solveChirikovStandardMap({
+			kickK: kamKickK,
+			iterationsPerOrbit: 210
+		});
+		readoutLatex = `\\begin{aligned} K &= ${res.kickK.toFixed(2)},\\ K_c \\approx 0.97 \\\\ \\det(J) &= 1 \\\\ \\text{KAM} &= ${(res.regularFraction * 100).toFixed(0)}\\% \\end{aligned}`;
+		equationCaption = "Smooth KAM curves block vertical momentum transport until K exceeds Greene’s golden-ratio threshold Kc ≈ 0.9716.";
+	}
+	const controlsNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "nd-phase-stability" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1.5",
+					children: [["van-der-pol", "Van der Pol"], ["duffing-damped", "Double Well"]].map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => {
+							setPhaseKind(k);
+							setPhaseParam(k === "van-der-pol" ? .8 : .35);
+						},
+						className: `px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors ${phaseKind === k ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+						children: label
+					}, k))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: phaseKind === "van-der-pol" ? "Nonlinearity μ" : "Damping γ",
+					value: phaseParam,
+					min: phaseKind === "van-der-pol" ? -.8 : .05,
+					max: phaseKind === "van-der-pol" ? 2.8 : 2,
+					step: .05,
+					onChange: setPhaseParam
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: "Initial x₀",
+					value: phaseX0,
+					min: -2.4,
+					max: 2.4,
+					step: .05,
+					onChange: setPhaseX0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: "Initial v₀",
+					value: phaseV0,
+					min: -2.4,
+					max: 2.4,
+					step: .05,
+					onChange: setPhaseV0
+				})
+			] }),
+			simConfig.id === "nd-bifurcations" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-3 gap-1.5",
+					children: [
+						["saddle-node", "Saddle"],
+						["pitchfork", "Pitchfork"],
+						["hopf", "Hopf"]
+					].map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setBifKind(k),
+						className: `px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors ${bifKind === k ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+						children: label
+					}, k))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: "Control parameter r",
+					value: bifR,
+					min: -1.4,
+					max: 1.4,
+					step: .05,
+					onChange: setBifR
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: "Initial x₀",
+					value: bifX0,
+					min: -1.5,
+					max: 1.5,
+					step: .05,
+					onChange: setBifX0
+				})
+			] }),
+			simConfig.id === "nd-maps-chaos-lorenz" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-2 gap-1.5",
+				children: [["lorenz-divergence", "Lorenz Attractor"], ["logistic-feigenbaum", "Logistic Map"]].map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setMapsMode(k),
+					className: `px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors ${mapsMode === k ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					children: label
+				}, k))
+			}), mapsMode === "lorenz-divergence" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				label: "Rayleigh parameter ρ",
+				value: lorenzRho,
+				min: 10,
+				max: 34,
+				step: .5,
+				onChange: setLorenzRho
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				label: "Initial offset log₁₀(δ₀)",
+				value: lorenzDeltaExp,
+				min: -6,
+				max: -2,
+				step: 1,
+				onChange: setLorenzDeltaExp
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				label: "Growth rate r",
+				value: logisticR,
+				min: 2.6,
+				max: 4,
+				step: .01,
+				onChange: setLogisticR
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				label: "Initial x₀",
+				value: logisticX0,
+				min: .05,
+				max: .95,
+				step: .01,
+				onChange: setLogisticX0
+			})] })] }),
+			simConfig.id === "nd-pendulum-kam" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-3 gap-1.5",
+				children: [
+					["driven-pendulum", "Driven"],
+					["double-pendulum", "Double"],
+					["standard-map-kam", "KAM Map"]
+				].map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setPkMode(k),
+					className: `px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors ${pkMode === k ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					children: label
+				}, k))
+			}), pkMode === "driven-pendulum" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: "Drive amplitude F",
+					value: drivenForce,
+					min: .4,
+					max: 1.8,
+					step: .05,
+					onChange: setDrivenForce
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: "Damping γ",
+					value: drivenGamma,
+					min: .15,
+					max: .9,
+					step: .05,
+					onChange: setDrivenGamma
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					label: "Drive frequency Ω",
+					value: drivenOmega,
+					min: .45,
+					max: 1.1,
+					step: .01,
+					onChange: setDrivenOmega
+				})
+			] }) : pkMode === "double-pendulum" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				label: "Initial θ₁ (rad)",
+				value: doubleTh1,
+				min: .2,
+				max: 3,
+				step: .05,
+				onChange: setDoubleTh1
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				label: "Initial θ₂ (rad)",
+				value: doubleTh2,
+				min: .2,
+				max: 3,
+				step: .05,
+				onChange: setDoubleTh2
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				label: "Kick strength K",
+				value: kamKickK,
+				min: 0,
+				max: 2.6,
+				step: .05,
+				onChange: setKamKickK
+			})] })
+		]
+	});
+	const readoutNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "p-3 rounded-lg bg-slate-50 border border-slate-200 overflow-x-auto",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5",
+				children: "Live Dynamical Invariants"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+				latex: readoutLatex,
+				displayMode: false
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs text-slate-600 leading-relaxed",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims28,
+		onSelectSimulation: (id) => {
+			onChangeSimId(id);
+			setTimeS(0);
+		},
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed,
+		onChangeAnimationSpeed: setAnimationSpeed,
+		supportsZoom: false,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls: controlsNode,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonlinearDynamicsCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			phaseKind,
+			phaseParam,
+			phaseX0,
+			phaseV0,
+			bifKind,
+			bifR,
+			bifX0,
+			mapsMode,
+			lorenzRho,
+			lorenzDeltaExp,
+			logisticR,
+			logisticX0,
+			pkMode,
+			drivenGamma,
+			drivenForce,
+			drivenOmega,
+			doubleTh1,
+			doubleTh2,
+			kamKickK
+		}),
+		rightCalculations: readoutNode,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const activeChapterId = simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "nonlinear-dynamics-chaos" ? "nonlinear-dynamics-chaos" : simConfig?.chapterId === "perturbation-theory" ? "perturbation-theory" : simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
-	const labHeading = activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
+	const labHeading = activeChapterId === "nonlinear-dynamics-chaos" ? "Interactive Nonlinear Dynamics & Chaos Lab" : activeChapterId === "perturbation-theory" ? "Interactive Perturbation Theory Lab" : activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -200918,6 +210845,18 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 								onClick: () => onChangeSimId("hm-phase-portrait"),
 								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "hamiltonian-mechanics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
 								children: "Ch. 26 · Hamiltonian"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("pt-regular-secular"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "perturbation-theory" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 27 · Perturbation"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("nd-phase-stability"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "nonlinear-dynamics-chaos" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 28 · Nonlinear & Chaos"
 							})
 						]
 					}),
@@ -200945,7 +210884,15 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), activeChapterId === "hamiltonian-mechanics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HamiltonianMechanicsLab, {
+		}), activeChapterId === "nonlinear-dynamics-chaos" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonlinearDynamicsLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "perturbation-theory" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PerturbationTheoryLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "hamiltonian-mechanics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HamiltonianMechanicsLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -201131,7 +211078,9 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "hamiltonian-mechanics-lab-suite") onNavigate("simulations", { simId: "hm-phase-portrait" });
+							if (res.id === "nonlinear-dynamics-lab-suite") onNavigate("simulations", { simId: "nd-phase-stability" });
+							else if (res.id === "perturbation-theory-lab-suite") onNavigate("simulations", { simId: "pt-regular-secular" });
+							else if (res.id === "hamiltonian-mechanics-lab-suite") onNavigate("simulations", { simId: "hm-phase-portrait" });
 							else if (res.id === "symmetry-conservation-lab-suite") onNavigate("simulations", { simId: "sc-continuous-noether" });
 							else if (res.id === "lagrangian-mechanics-lab-suite") onNavigate("simulations", { simId: "lm-coords-virtual-work" });
 							else if (res.id === "calculus-variations-lab-suite") onNavigate("simulations", { simId: "cv-functionals-variation" });
@@ -201415,6 +211364,14 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "hamiltonian-mechanics",
 								label: "Ch. 26 · Hamiltonian"
+							},
+							{
+								id: "perturbation-theory",
+								label: "Ch. 27 · Perturbation"
+							},
+							{
+								id: "nonlinear-dynamics-chaos",
+								label: "Ch. 28 · Nonlinear & Chaos"
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

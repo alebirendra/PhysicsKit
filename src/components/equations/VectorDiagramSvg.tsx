@@ -104,6 +104,16 @@ import {
   HamiltonianMechanicsPracticeSvgContent,
   HamiltonianMechanicsTopicSvgContent,
 } from './HamiltonianMechanicsDiagrams';
+import {
+  PERTURBATION_THEORY_DIAGRAM_KINDS,
+  PerturbationTheoryPracticeSvgContent,
+  PerturbationTheoryTopicSvgContent,
+} from './PerturbationTheoryDiagrams';
+import {
+  NONLINEAR_DYNAMICS_DIAGRAM_KINDS,
+  NonlinearDynamicsPracticeSvgContent,
+  NonlinearDynamicsTopicSvgContent,
+} from './NonlinearDynamicsDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1285,6 +1295,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isLagrangianMechanics = LAGRANGIAN_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
   const isSymmetryConservation = SYMMETRY_CONSERVATION_DIAGRAM_KINDS.has(spec.kind);
   const isHamiltonianMechanics = HAMILTONIAN_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
+  const isPerturbationTheory = PERTURBATION_THEORY_DIAGRAM_KINDS.has(spec.kind);
+  const isNonlinearDynamics = NONLINEAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1351,6 +1363,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <SymmetryConservationTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isHamiltonianMechanics ? (
           <HamiltonianMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isPerturbationTheory ? (
+          <PerturbationTheoryTopicSvgContent kind={spec.kind} />
+        ) : isNonlinearDynamics ? (
+          <NonlinearDynamicsTopicSvgContent kind={spec.kind} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1800,6 +1816,16 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'hm-liouville-patch' ||
             diagram.kind === 'hm-canonical-action') && (
             <HamiltonianMechanicsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'pt-secular-lindstedt' ||
+            diagram.kind === 'pt-adiabatic-phase-area' ||
+            diagram.kind === 'pt-duffing-resonance-bend') && (
+            <PerturbationTheoryPracticeSvgContent kind={diagram.kind} />
+          )}
+          {(diagram.kind === 'nd-jacobian-stability' ||
+            diagram.kind === 'nd-logistic-feigenbaum' ||
+            diagram.kind === 'nd-lorenz-lyapunov') && (
+            <NonlinearDynamicsPracticeSvgContent kind={diagram.kind} />
           )}
         </svg>
       </div>

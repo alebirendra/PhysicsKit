@@ -27,6 +27,8 @@ import { CalculusVariationsLab } from '../../simulations/calculusVariations/Calc
 import { LagrangianMechanicsLab } from '../../simulations/lagrangianMechanics/LagrangianMechanicsLab';
 import { SymmetryConservationLab } from '../../simulations/symmetryConservation/SymmetryConservationLab';
 import { HamiltonianMechanicsLab } from '../../simulations/hamiltonianMechanics/HamiltonianMechanicsLab';
+import { PerturbationTheoryLab } from '../../simulations/perturbationTheory/PerturbationTheoryLab';
+import { NonlinearDynamicsLab } from '../../simulations/nonlinearDynamics/NonlinearDynamicsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -40,7 +42,11 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'hamiltonian-mechanics'
+    simConfig?.chapterId === 'nonlinear-dynamics-chaos'
+      ? 'nonlinear-dynamics-chaos'
+      : simConfig?.chapterId === 'perturbation-theory'
+      ? 'perturbation-theory'
+      : simConfig?.chapterId === 'hamiltonian-mechanics'
       ? 'hamiltonian-mechanics'
       : simConfig?.chapterId === 'symmetry-conservation'
       ? 'symmetry-conservation'
@@ -93,7 +99,11 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'hamiltonian-mechanics'
+    activeChapterId === 'nonlinear-dynamics-chaos'
+      ? 'Interactive Nonlinear Dynamics & Chaos Lab'
+      : activeChapterId === 'perturbation-theory'
+      ? 'Interactive Perturbation Theory Lab'
+      : activeChapterId === 'hamiltonian-mechanics'
       ? 'Interactive Hamiltonian Mechanics Lab'
       : activeChapterId === 'symmetry-conservation'
       ? 'Interactive Symmetry & Conservation Laws Lab'
@@ -400,6 +410,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 26 · Hamiltonian
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('pt-regular-secular')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'perturbation-theory' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 27 · Perturbation
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('nd-phase-stability')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'nonlinear-dynamics-chaos' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 28 · Nonlinear &amp; Chaos
+            </button>
           </div>
 
           <button
@@ -427,7 +455,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'hamiltonian-mechanics' ? (
+      {activeChapterId === 'nonlinear-dynamics-chaos' ? (
+        <NonlinearDynamicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'perturbation-theory' ? (
+        <PerturbationTheoryLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'hamiltonian-mechanics' ? (
         <HamiltonianMechanicsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

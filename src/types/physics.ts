@@ -118,7 +118,15 @@ export type SimulationId =
   | 'hm-phase-portrait'
   | 'hm-liouville-symplectic'
   | 'hm-canonical-action-angle'
-  | 'hm-hamilton-jacobi-poisson';
+  | 'hm-hamilton-jacobi-poisson'
+  | 'pt-regular-secular'
+  | 'pt-lindstedt-multiscale'
+  | 'pt-canonical-adiabatic'
+  | 'pt-nonlinear-resonance'
+  | 'nd-phase-stability'
+  | 'nd-bifurcations'
+  | 'nd-maps-chaos-lorenz'
+  | 'nd-pendulum-kam';
 
 export interface Vector2D {
   x: number;
@@ -569,7 +577,41 @@ export interface TopicDiagramSpec {
     | 'hm-symplectic-structure'
     | 'hm-action-angle'
     | 'hm-integrable-systems'
-    | 'hm-applications';
+    | 'hm-applications'
+    | 'pt-intro-methods'
+    | 'pt-small-parameters'
+    | 'pt-regular-perturbation'
+    | 'pt-first-order'
+    | 'pt-higher-order'
+    | 'pt-secular-terms'
+    | 'pt-lindstedt-poincare'
+    | 'pt-multiple-scale'
+    | 'pt-averaging-methods'
+    | 'pt-canonical-perturbation'
+    | 'pt-adiabatic-invariants'
+    | 'pt-resonance-nonlinear'
+    | 'nd-linear-nonlinear'
+    | 'nd-nonlinear-eom'
+    | 'nd-equilibrium-points'
+    | 'nd-stability-analysis'
+    | 'nd-jacobian-linearization'
+    | 'nd-phase-space'
+    | 'nd-phase-portraits'
+    | 'nd-limit-cycles'
+    | 'nd-bifurcations-overview'
+    | 'nd-saddle-node'
+    | 'nd-pitchfork-bifurcation'
+    | 'nd-hopf-bifurcation'
+    | 'nd-poincare-maps'
+    | 'nd-strange-attractors'
+    | 'nd-deterministic-chaos'
+    | 'nd-sensitive-dependence'
+    | 'nd-lyapunov-exponents'
+    | 'nd-logistic-map'
+    | 'nd-driven-damped-pendulum'
+    | 'nd-double-pendulum'
+    | 'nd-hamiltonian-chaos'
+    | 'nd-kam-theory';
   caption: string;
 }
 
@@ -719,7 +761,13 @@ export interface PracticeQuestion {
           | 'sc-lrl-ellipse'
           | 'hm-phase-separatrix'
           | 'hm-liouville-patch'
-          | 'hm-canonical-action';
+          | 'hm-canonical-action'
+          | 'pt-secular-lindstedt'
+          | 'pt-adiabatic-phase-area'
+          | 'pt-duffing-resonance-bend'
+          | 'nd-jacobian-stability'
+          | 'nd-logistic-feigenbaum'
+          | 'nd-lorenz-lyapunov';
         title: string;
       };
   options?: string[];
