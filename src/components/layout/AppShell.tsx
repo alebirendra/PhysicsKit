@@ -356,6 +356,14 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               <div className="text-[11px] text-slate-500">Classical Mechanics</div>
               <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 28 · Nonlinear &amp; Chaos</div>
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'continuum-mechanics' })}
+              className="w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+            >
+              <div className="text-[11px] text-slate-500">Classical Mechanics</div>
+              <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 29 · Continuum</div>
+            </button>
           </div>
         )}
       </aside>
@@ -742,6 +750,13 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               className="hover:text-slate-900 transition-colors"
             >
               Ch. 28 · Nonlinear &amp; Chaos
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'continuum-mechanics' })}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Ch. 29 · Continuum
             </button>
             <button
               type="button"

@@ -63,6 +63,8 @@ import { PERTURBATION_THEORY_TOPICS } from './subjects/classicalMechanics/pertur
 import { PERTURBATION_THEORY_EXERCISES } from './subjects/classicalMechanics/perturbationTheory/exercises';
 import { NONLINEAR_DYNAMICS_TOPICS } from './subjects/classicalMechanics/nonlinearDynamics/topics';
 import { NONLINEAR_DYNAMICS_EXERCISES } from './subjects/classicalMechanics/nonlinearDynamics/exercises';
+import { CONTINUUM_MECHANICS_TOPICS } from './subjects/classicalMechanics/continuumMechanics/topics';
+import { CONTINUUM_MECHANICS_EXERCISES } from './subjects/classicalMechanics/continuumMechanics/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -101,6 +103,7 @@ export const SUBJECTS: SubjectItem[] = [
       'hamiltonian-mechanics',
       'perturbation-theory',
       'nonlinear-dynamics-chaos',
+      'continuum-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -132,6 +135,7 @@ export const SUBJECTS: SubjectItem[] = [
       'hamiltonian-mechanics-lab-suite',
       'perturbation-theory-lab-suite',
       'nonlinear-dynamics-lab-suite',
+      'continuum-mechanics-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -191,7 +195,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics'],
     status: 'available',
   },
   {
@@ -503,6 +507,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'continuum-mechanics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Continuum Deformation, Stress & Fluid Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring deformation gradients and Green–Lagrange strain, Cauchy cut-plane tractions and Mohr circles, Venturi Bernoulli pressure and Rankine vortices, plus viscous Navier–Stokes channel flow and elastic P/S waves.',
+    chapterIds: ['continuum-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -510,7 +525,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics'],
     status: 'available',
   },
 ];
@@ -2404,6 +2419,67 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Nonlinear Dynamics & Chaos Practice Set',
         refId: 'nonlinear-dynamics-chaos',
+      },
+    ],
+  },
+  {
+    id: 'continuum-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 29,
+    title: 'Continuum Mechanics',
+    summary:
+      'Bridge discrete matter to macroscopic fields across Lagrangian/Eulerian kinematics, deformation gradients, Cauchy stress, conservation laws, isotropic elasticity, ideal Euler/Bernoulli fluids, Navier–Stokes viscous flow, and continuum waves.',
+    estimatedMinutes: 145,
+    status: 'available',
+    learningObjectives: [
+      'Translate between material Lagrangian descriptions, spatial Eulerian fields, deformation gradients F, and finite vs. infinitesimal strain tensors.',
+      'Apply Cauchy’s stress theorem t = σ·n̂ and universal conservation laws of mass, linear/angular momentum, and energy.',
+      'Close continuum systems with isotropic Hookean elasticity and Newtonian fluid constitutive relations.',
+      'Solve inviscid Euler/Bernoulli/vorticity problems, laminar Navier–Stokes profiles, boundary layers, and elastic P/S waves.',
+    ],
+    keyEquations: [
+      {
+        label: 'Cauchy’s Equation of Motion & Symmetry',
+        latex: '\\begin{aligned} \\rho\\frac{D\\mathbf{v}}{Dt} &= \\nabla\\cdot\\boldsymbol{\\sigma} + \\rho\\mathbf{b} \\\\ \\boldsymbol{\\sigma} &= \\boldsymbol{\\sigma}^T \\end{aligned}',
+        meaning: 'Universal momentum balance and angular-momentum symmetry holding across all solids and fluids.',
+      },
+      {
+        label: 'Navier–Stokes & Continuity Equations',
+        latex: '\\begin{aligned} \\rho(\\partial_t\\mathbf{v} + \\mathbf{v}\\cdot\\nabla\\mathbf{v}) &= -\\nabla p + \\mu\\nabla^2\\mathbf{v} + \\rho\\mathbf{g} \\\\ \\nabla\\cdot\\mathbf{v} &= 0 \\end{aligned}',
+        meaning: 'Governing PDEs of incompressible viscous fluid flow balancing inertia, pressure, and viscous diffusion.',
+      },
+      {
+        label: 'Elastic Wave Speeds',
+        latex: '\\begin{aligned} c_P &= \\sqrt{\\frac{\\lambda + 2\\mu}{\\rho}} \\\\ c_S &= \\sqrt{\\frac{\\mu}{\\rho}} \\end{aligned}',
+        meaning: 'Longitudinal P-waves propagate faster than transverse shear S-waves in isotropic elastic media.',
+      },
+    ],
+    topicIds: CONTINUUM_MECHANICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'cm-kinematics-strain',
+      'cm-cauchy-stress-elastic',
+      'cm-euler-bernoulli-vortex',
+      'cm-navier-stokes-waves',
+    ],
+    modules: [
+      ...CONTINUUM_MECHANICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-cm-lab',
+        kind: 'simulation',
+        title: 'Interactive Continuum Mechanics Lab',
+        refId: 'cm-kinematics-strain',
+      },
+      {
+        id: 'mod-cm-practice',
+        kind: 'exercise-set',
+        title: 'Continuum Mechanics Practice Set',
+        refId: 'continuum-mechanics',
       },
     ],
   },
@@ -5726,6 +5802,133 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Area preservation forbids attracting fixed points or strange attractors, leaving invariant KAM curves beside chaotic webs.',
     },
   },
+  {
+    id: 'cm-kinematics-strain',
+    chapterId: 'continuum-mechanics',
+    title: 'Kinematics, Deformation Gradient & Strain',
+    shortTitle: 'Deformation & Strain',
+    summary:
+      'Manipulate axial stretches and shear γ to visualize deformation mapping x = F X, Jacobian area change det(F), and finite Green–Lagrange vs. linear Cauchy strain.',
+    dimension: '2D',
+    learningObjectives: [
+      'See how deformation gradient F maps material fibers dx = F dX and scales volume by J = det(F).',
+      'Compare quadratic finite Green–Lagrange strain E against infinitesimal Cauchy strain ε under simple shear.',
+    ],
+    relatedTopics: [
+      'Material and spatial descriptions',
+      'Deformation gradient',
+      'Strain tensors',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{F} &= \\mathbf{I} + \\nabla_X\\mathbf{u},\\quad J = \\det\\mathbf{F} \\\\ \\mathbf{E} &= \\tfrac{1}{2}(\\mathbf{F}^T\\mathbf{F} - \\mathbf{I}) \\\\ \\boldsymbol{\\varepsilon} &= \\tfrac{1}{2}(\\nabla\\mathbf{u} + \\nabla\\mathbf{u}^T) \\end{aligned}',
+    quickCheck: {
+      prompt: 'Under simple shear (x = X + γY, y = Y), what happens to the local area Jacobian J = det(F)?',
+      options: [
+        'J stays exactly equal to 1 (area-preserving)',
+        'J grows linearly with γ',
+        'J shrinks to zero as γ approaches 1',
+        'J turns negative for positive γ',
+      ],
+      correctIndex: 0,
+      explanation: 'The upper-triangular matrix [[1, γ], [0, 1]] has determinant 1 regardless of shear γ.',
+    },
+  },
+  {
+    id: 'cm-cauchy-stress-elastic',
+    chapterId: 'continuum-mechanics',
+    title: 'Cauchy Stress, Traction & Elastic Continua',
+    shortTitle: 'Cauchy Stress & Elasticity',
+    summary:
+      'Rotate an internal cut plane through a stressed solid to inspect Cauchy traction t = σ·n̂, normal/shear components, Mohr’s circle, and Lamé elastic moduli.',
+    dimension: '2D',
+    learningObjectives: [
+      'Decompose Cauchy traction t(n̂) into normal σ_n and tangential shear τ_n as plane orientation α rotates.',
+      'Locate principal stresses σ₁, σ₂ where shear vanishes on Mohr’s circle and evaluate Lamé parameters.',
+    ],
+    relatedTopics: [
+      'Stress tensors',
+      'Cauchy stress theorem',
+      'Constitutive relations',
+      'Elastic continua',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{t}(\\hat{\\mathbf{n}}) &= \\boldsymbol{\\sigma}\\cdot\\hat{\\mathbf{n}} \\\\ \\boldsymbol{\\sigma} &= \\lambda(\\text{tr}\\,\\boldsymbol{\\varepsilon})\\mathbf{I} + 2\\mu\\boldsymbol{\\varepsilon} \\\\ G &= \\frac{E}{2(1+\\nu)} \\end{aligned}',
+    quickCheck: {
+      prompt: 'On Mohr’s stress circle, what geometric feature locates the principal stresses σ₁ and σ₂?',
+      options: [
+        'Where the circle intersects the horizontal shear-free axis (τ = 0)',
+        'The highest vertical peak of the circle',
+        'The origin (0, 0)',
+        'Only when τ_xy equals σ_xx',
+      ],
+      correctIndex: 0,
+      explanation: 'Principal planes have zero shear stress, corresponding to the horizontal-axis intercepts σ₁, σ₂.',
+    },
+  },
+  {
+    id: 'cm-euler-bernoulli-vortex',
+    chapterId: 'continuum-mechanics',
+    title: 'Continuity, Bernoulli & Vortex Circulation',
+    shortTitle: 'Euler, Bernoulli & Vortex',
+    summary:
+      'Explore inviscid mass continuity and Bernoulli pressure drop through a Venturi throat, or inspect solid-body core vorticity and irrotational circulation in a Rankine vortex.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that Venturi constriction accelerates flow via A₁v₁ = A₂v₂ and trades static pressure p for dynamic head ½ρv².',
+      'Contrast uniform core vorticity inside a Rankine vortex with its irrotational 1/r outer velocity profile.',
+    ],
+    relatedTopics: [
+      'Continuity equation',
+      'Euler equations',
+      "Bernoulli's theorem",
+      'Vorticity and circulation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} A_1 v_1 &= A_2 v_2 \\\\ p + \\tfrac{1}{2}\\rho v^2 &= \\text{const} \\\\ \\Gamma &= \\oint \\mathbf{v}\\cdot d\\mathbf{l} = \\pi R^2 \\omega_z \\end{aligned}',
+    quickCheck: {
+      prompt: 'When steady water enters a smooth Venturi throat of one-half the inlet area, how does its speed change?',
+      options: [
+        'It doubles (v₂ = 2v₁)',
+        'It halves (v₂ = v₁ / 2)',
+        'It quadruples (v₂ = 4v₁)',
+        'It stays unchanged',
+      ],
+      correctIndex: 0,
+      explanation: 'Incompressible continuity A₁v₁ = A₂v₂ gives v₂ = (A₁/A₂)v₁ = 2v₁.',
+    },
+  },
+  {
+    id: 'cm-navier-stokes-waves',
+    chapterId: 'continuum-mechanics',
+    title: 'Navier-Stokes Flow & Continuum Waves',
+    shortTitle: 'Navier-Stokes & Waves',
+    summary:
+      'Simulate exact viscous Couette–Poiseuille channel velocity and wall shear stress profiles, or compare faster longitudinal P-waves against transverse shear S-waves.',
+    dimension: '2D',
+    learningObjectives: [
+      'Tune pressure gradient, upper plate speed, and viscosity μ to transition between Poiseuille parabolas and Couette shear.',
+      'See why longitudinal compressional P-waves travel faster than transverse S-waves in elastic solids.',
+    ],
+    relatedTopics: [
+      'Navier-Stokes equations',
+      'Viscous fluid flow',
+      'Boundary conditions',
+      'Waves in continuous media',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\rho\\frac{D\\mathbf{v}}{Dt} &= -\\nabla p + \\mu\\nabla^2\\mathbf{v} \\\\ c_P &= \\sqrt{\\frac{\\lambda+2\\mu}{\\rho}} \\\\ c_S &= \\sqrt{\\frac{\\mu}{\\rho}} \\end{aligned}',
+    quickCheck: {
+      prompt: 'For pure pressure-driven Poiseuille flow between stationary plates, where does fluid velocity peak?',
+      options: [
+        'At the channel centerline y = 0',
+        'Right against the stationary walls y = ±h',
+        'At y = ±h/2 only',
+        'Velocity is strictly uniform across y',
+      ],
+      correctIndex: 0,
+      explanation: 'No-slip boundaries hold speed at zero on both walls, maximizing parabolic u(y) = u_max(1 − y²/h²) at the midpoint y = 0.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -5757,6 +5960,7 @@ export const TOPICS: TopicItem[] = [
   ...HAMILTONIAN_MECHANICS_TOPICS,
   ...PERTURBATION_THEORY_TOPICS,
   ...NONLINEAR_DYNAMICS_TOPICS,
+  ...CONTINUUM_MECHANICS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -5787,6 +5991,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...HAMILTONIAN_MECHANICS_EXERCISES,
   ...PERTURBATION_THEORY_EXERCISES,
   ...NONLINEAR_DYNAMICS_EXERCISES,
+  ...CONTINUUM_MECHANICS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

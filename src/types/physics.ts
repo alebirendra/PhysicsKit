@@ -126,7 +126,11 @@ export type SimulationId =
   | 'nd-phase-stability'
   | 'nd-bifurcations'
   | 'nd-maps-chaos-lorenz'
-  | 'nd-pendulum-kam';
+  | 'nd-pendulum-kam'
+  | 'cm-kinematics-strain'
+  | 'cm-cauchy-stress-elastic'
+  | 'cm-euler-bernoulli-vortex'
+  | 'cm-navier-stokes-waves';
 
 export interface Vector2D {
   x: number;
@@ -611,7 +615,31 @@ export interface TopicDiagramSpec {
     | 'nd-driven-damped-pendulum'
     | 'nd-double-pendulum'
     | 'nd-hamiltonian-chaos'
-    | 'nd-kam-theory';
+    | 'nd-kam-theory'
+    | 'cm-intro'
+    | 'cm-material-spatial'
+    | 'cm-lagrangian-eulerian'
+    | 'cm-deformation-displacement'
+    | 'cm-deformation-gradient'
+    | 'cm-strain-tensors'
+    | 'cm-stress-tensors'
+    | 'cm-cauchy-stress-theorem'
+    | 'cm-mass-conservation'
+    | 'cm-continuity-equation'
+    | 'cm-linear-momentum'
+    | 'cm-angular-momentum'
+    | 'cm-energy-conservation'
+    | 'cm-constitutive-relations'
+    | 'cm-elastic-continua'
+    | 'cm-fluid-mechanics'
+    | 'cm-ideal-fluid'
+    | 'cm-euler-equations'
+    | 'cm-bernoulli-theorem'
+    | 'cm-vorticity-circulation'
+    | 'cm-navier-stokes'
+    | 'cm-viscous-flow'
+    | 'cm-boundary-conditions'
+    | 'cm-waves-continuous';
   caption: string;
 }
 
@@ -767,7 +795,10 @@ export interface PracticeQuestion {
           | 'pt-duffing-resonance-bend'
           | 'nd-jacobian-stability'
           | 'nd-logistic-feigenbaum'
-          | 'nd-lorenz-lyapunov';
+          | 'nd-lorenz-lyapunov'
+          | 'cm-cauchy-tetrahedron'
+          | 'cm-venturi-bernoulli'
+          | 'cm-poiseuille-profile';
         title: string;
       };
   options?: string[];

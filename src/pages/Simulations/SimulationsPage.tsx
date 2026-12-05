@@ -29,6 +29,7 @@ import { SymmetryConservationLab } from '../../simulations/symmetryConservation/
 import { HamiltonianMechanicsLab } from '../../simulations/hamiltonianMechanics/HamiltonianMechanicsLab';
 import { PerturbationTheoryLab } from '../../simulations/perturbationTheory/PerturbationTheoryLab';
 import { NonlinearDynamicsLab } from '../../simulations/nonlinearDynamics/NonlinearDynamicsLab';
+import { ContinuumMechanicsLab } from '../../simulations/continuumMechanics/ContinuumMechanicsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -42,7 +43,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'nonlinear-dynamics-chaos'
+    simConfig?.chapterId === 'continuum-mechanics'
+      ? 'continuum-mechanics'
+      : simConfig?.chapterId === 'nonlinear-dynamics-chaos'
       ? 'nonlinear-dynamics-chaos'
       : simConfig?.chapterId === 'perturbation-theory'
       ? 'perturbation-theory'
@@ -99,7 +102,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'nonlinear-dynamics-chaos'
+    activeChapterId === 'continuum-mechanics'
+      ? 'Interactive Continuum Mechanics Lab'
+      : activeChapterId === 'nonlinear-dynamics-chaos'
       ? 'Interactive Nonlinear Dynamics & Chaos Lab'
       : activeChapterId === 'perturbation-theory'
       ? 'Interactive Perturbation Theory Lab'
@@ -428,6 +433,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 28 · Nonlinear &amp; Chaos
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('cm-kinematics-strain')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'continuum-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 29 · Continuum
+            </button>
           </div>
 
           <button
@@ -455,7 +469,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'nonlinear-dynamics-chaos' ? (
+      {activeChapterId === 'continuum-mechanics' ? (
+        <ContinuumMechanicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'nonlinear-dynamics-chaos' ? (
         <NonlinearDynamicsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

@@ -1081,5 +1081,54 @@ test('searching "limit cycles", "hopf bifurcation", "lyapunov exponents", "logis
   );
 });
 
+test('searching "deformation gradient", "cauchy stress", "bernoulli", "navier-stokes", and "29.24" finds Chapter 29 topics and simulations', () => {
+  const defResults = searchPhysicsContent('deformation gradient');
+  assert.ok(
+    defResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'cm-deformation-gradient'),
+    'should find Section 29.5 Deformation gradient topic',
+  );
+  assert.ok(
+    defResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cm-kinematics-strain'),
+    'should find cm-kinematics-strain simulation',
+  );
+
+  const cauchyResults = searchPhysicsContent('cauchy stress');
+  assert.ok(
+    cauchyResults.some((r) => r.params?.topicId === 'cm-cauchy-stress-theorem'),
+    'should find Section 29.8 Cauchy stress theorem topic',
+  );
+  assert.ok(
+    cauchyResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cm-cauchy-stress-elastic'),
+    'should find cm-cauchy-stress-elastic simulation',
+  );
+
+  const bernResults = searchPhysicsContent('bernoulli');
+  assert.ok(
+    bernResults.some((r) => r.params?.topicId === 'cm-bernoulli-theorem'),
+    'should find Section 29.19 Bernoullis theorem topic',
+  );
+  assert.ok(
+    bernResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cm-euler-bernoulli-vortex'),
+    'should find cm-euler-bernoulli-vortex simulation',
+  );
+
+  const nsResults = searchPhysicsContent('navier-stokes');
+  assert.ok(
+    nsResults.some((r) => r.params?.topicId === 'cm-navier-stokes'),
+    'should find Section 29.21 Navier-Stokes equations topic',
+  );
+  assert.ok(
+    nsResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cm-navier-stokes-waves'),
+    'should find cm-navier-stokes-waves simulation',
+  );
+
+  const sec29Results = searchPhysicsContent('29.24');
+  assert.ok(
+    sec29Results.some((r) => r.params?.topicId === 'cm-waves-continuous'),
+    'should match Section 29.24 Waves in continuous media topic',
+  );
+});
+
+
 
 

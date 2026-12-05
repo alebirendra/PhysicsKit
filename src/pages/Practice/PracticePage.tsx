@@ -178,6 +178,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'hamiltonian-mechanics', label: 'Ch. 26 · Hamiltonian' },
               { id: 'perturbation-theory', label: 'Ch. 27 · Perturbation' },
               { id: 'nonlinear-dynamics-chaos', label: 'Ch. 28 · Nonlinear & Chaos' },
+              { id: 'continuum-mechanics', label: 'Ch. 29 · Continuum' },
             ].map((ch) => (
               <button
                 key={ch.id}
