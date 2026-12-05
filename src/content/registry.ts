@@ -65,6 +65,8 @@ import { NONLINEAR_DYNAMICS_TOPICS } from './subjects/classicalMechanics/nonline
 import { NONLINEAR_DYNAMICS_EXERCISES } from './subjects/classicalMechanics/nonlinearDynamics/exercises';
 import { CONTINUUM_MECHANICS_TOPICS } from './subjects/classicalMechanics/continuumMechanics/topics';
 import { CONTINUUM_MECHANICS_EXERCISES } from './subjects/classicalMechanics/continuumMechanics/exercises';
+import { SPECIAL_RELATIVITY_TOPICS } from './subjects/classicalMechanics/specialRelativity/topics';
+import { SPECIAL_RELATIVITY_EXERCISES } from './subjects/classicalMechanics/specialRelativity/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -104,6 +106,7 @@ export const SUBJECTS: SubjectItem[] = [
       'perturbation-theory',
       'nonlinear-dynamics-chaos',
       'continuum-mechanics',
+      'special-relativity',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -136,6 +139,7 @@ export const SUBJECTS: SubjectItem[] = [
       'perturbation-theory-lab-suite',
       'nonlinear-dynamics-lab-suite',
       'continuum-mechanics-lab-suite',
+      'special-relativity-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -195,7 +199,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity'],
     status: 'available',
   },
   {
@@ -518,6 +522,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'special-relativity-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Spacetime, Lorentz Boosts & Relativistic Mechanics Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring Minkowski spacetime geometry and Lorentz boosts, animated light-clock time dilation and length contraction, relativistic velocity addition and momentum γm₀v, plus the energy-momentum mass shell and hyperbolic particle dynamics.',
+    chapterIds: ['special-relativity'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -525,7 +540,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity'],
     status: 'available',
   },
 ];
@@ -2480,6 +2495,67 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Continuum Mechanics Practice Set',
         refId: 'continuum-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'special-relativity',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 30,
+    title: 'Special Relativity and Classical Mechanics',
+    summary:
+      'Transition from Galilean boosts to Einstein’s postulates, Lorentz transformations, spacetime simultaneity, time dilation, length contraction, relativistic velocity composition, relativistic momentum and energy, the invariant energy-momentum relation, the Newtonian low-speed limit, and relativistic dynamics F = dp/dt.',
+    estimatedMinutes: 130,
+    status: 'available',
+    learningObjectives: [
+      'Contrast Galilean relativity against Einstein’s postulates and pinpoint why Newtonian mechanics breaks down near speed c.',
+      'Compute Lorentz boosts, invariant spacetime intervals, simultaneity offsets, time dilation, and length contraction.',
+      'Compose relativistic velocities, evaluate p = γm₀v and E = γm₀c², and apply E² = (pc)² + (m₀c²)².',
+      'Recover Newtonian ½m₀v² in the v ≪ c limit and distinguish longitudinal γ³m₀ vs. transverse γm₀ dynamics.',
+    ],
+    keyEquations: [
+      {
+        label: 'Lorentz Boost & Spacetime Interval',
+        latex: '\\begin{aligned} x\' &= \\gamma(x - \\beta ct) \\\\ ct\' &= \\gamma(ct - \\beta x) \\\\ s^2 &= (ct)^2 - x^2 \\end{aligned}',
+        meaning: 'Hyperbolic spacetime rotation preserving vacuum light speed c across all inertial frames.',
+      },
+      {
+        label: 'Relativistic Velocity, Time & Length',
+        latex: '\\begin{aligned} \\Delta t &= \\gamma\\Delta\\tau, \\quad L = \\frac{L_0}{\\gamma} \\\\ u_x &= \\frac{u_x\' + v}{1 + v u_x\'/c^2} \\end{aligned}',
+        meaning: 'Moving clocks run slow, moving parallel lengths contract, and speeds stay strictly below c.',
+      },
+      {
+        label: 'Energy-Momentum Dispersion & Force',
+        latex: '\\begin{aligned} E &= \\gamma m_0 c^2, \\quad \\mathbf{p} = \\gamma m_0 \\mathbf{v} \\\\ E^2 &= (pc)^2 + (m_0 c^2)^2 \\end{aligned}',
+        meaning: 'Unifies massive particles and massless photons while collapsing smoothly to Newtonian ½m₀v² for v ≪ c.',
+      },
+    ],
+    topicIds: SPECIAL_RELATIVITY_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'sr-lorentz-minkowski',
+      'sr-dilation-contraction',
+      'sr-velocity-momentum',
+      'sr-energy-dynamics',
+    ],
+    modules: [
+      ...SPECIAL_RELATIVITY_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-sr-lab',
+        kind: 'simulation',
+        title: 'Interactive Special Relativity Lab',
+        refId: 'sr-lorentz-minkowski',
+      },
+      {
+        id: 'mod-sr-practice',
+        kind: 'exercise-set',
+        title: 'Special Relativity Practice Set',
+        refId: 'special-relativity',
       },
     ],
   },
@@ -5929,6 +6005,131 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'No-slip boundaries hold speed at zero on both walls, maximizing parabolic u(y) = u_max(1 − y²/h²) at the midpoint y = 0.',
     },
   },
+  {
+    id: 'sr-lorentz-minkowski',
+    chapterId: 'special-relativity',
+    title: 'Lorentz Boosts & Minkowski Spacetime',
+    shortTitle: 'Lorentz & Minkowski',
+    summary:
+      'Tilt boosted (x\', ct\') axes symmetrically toward the light cone to visualize Lorentz transformations, invariant hyperbolas, and the relativity of simultaneity.',
+    dimension: '2D',
+    learningObjectives: [
+      'See how Lorentz boosts skew space and time axes symmetrically while leaving x = ±ct light cones invariant.',
+      'Track boosted event coordinates along constant invariant-interval hyperbolas s² = (ct)² − x².',
+    ],
+    relatedTopics: [
+      'Galilean transformations',
+      'Principle of relativity',
+      'Lorentz transformations',
+      'Relativity of simultaneity',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} x\' &= \\gamma(x - \\beta ct) \\\\ ct\' &= \\gamma(ct - \\beta x) \\\\ s^2 &= (ct)^2 - x^2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'Along the invariant Minkowski light cone (x = ct), what is the spacetime interval s²?',
+      options: [
+        'Zero (s² = 0) in every inertial frame',
+        'Strictly positive and equal to (ct)²',
+        'Negative and equal to −x²',
+        'Dependent on boost speed β',
+      ],
+      correctIndex: 0,
+      explanation: 'Every inertial observer measures light speed c, so (ct)² − x² = 0 remains exact in all frames.',
+    },
+  },
+  {
+    id: 'sr-dilation-contraction',
+    chapterId: 'special-relativity',
+    title: 'Time Dilation & Length Contraction',
+    shortTitle: 'Dilation & Contraction',
+    summary:
+      'Compare a stationary vertical light clock against a moving diagonal light clock and watch moving rods contract to L = L₀/γ.',
+    dimension: '2D',
+    learningObjectives: [
+      'Trace why constant light speed c lengthens the photon zigzag path and forces moving clocks to tick slowly (Δt = γΔτ).',
+      'Measure how longitudinal lengths shrink by 1/γ relative to rest length L₀ as β → 1.',
+    ],
+    relatedTopics: [
+      'Time dilation',
+      'Length contraction',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\Delta t &= \\gamma\\Delta\\tau_0 \\\\ L &= \\frac{L_0}{\\gamma} = L_0\\sqrt{1-\\beta^2} \\end{aligned}',
+    quickCheck: {
+      prompt: 'At β = 0.6 (γ = 1.25), how does a moving spaceship\'s measured length compare to its rest length L₀?',
+      options: [
+        '0.80 L₀',
+        '1.25 L₀',
+        '0.60 L₀',
+        '0.64 L₀',
+      ],
+      correctIndex: 0,
+      explanation: 'L = L₀/γ = L₀/1.25 = 0.80 L₀.',
+    },
+  },
+  {
+    id: 'sr-velocity-momentum',
+    chapterId: 'special-relativity',
+    title: 'Relativistic Velocity Addition & Momentum',
+    shortTitle: 'Velocity & Momentum',
+    summary:
+      'Contrast Einstein velocity composition against linear Galilean addition and inspect how p = γm₀v diverges steeply near the c barrier.',
+    dimension: '2D',
+    learningObjectives: [
+      'Confirm that relativistic velocity composition asymptotically caps total speed below c for any subluminal inputs.',
+      'Compare linear classical momentum mv with relativistic four-momentum spatial component γm₀v.',
+    ],
+    relatedTopics: [
+      'Limitations of Galilean mechanics',
+      'Relativistic velocity addition',
+      'Relativistic momentum',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} u &= \\frac{u\' + v}{1 + v u\'/c^2} \\\\ \\mathbf{p} &= \\gamma m_0 \\mathbf{v} \\end{aligned}',
+    quickCheck: {
+      prompt: 'If both frame boost v = 0.5c and probe velocity u\' = 0.5c point forward, what is u/c?',
+      options: [
+        '0.80c',
+        '1.00c',
+        '0.90c',
+        '0.75c',
+      ],
+      correctIndex: 0,
+      explanation: '(0.5 + 0.5)/(1 + 0.25) = 1.0/1.25 = 0.80c.',
+    },
+  },
+  {
+    id: 'sr-energy-dynamics',
+    chapterId: 'special-relativity',
+    title: 'Energy-Momentum Shell & Particle Dynamics',
+    shortTitle: 'Energy & Dynamics',
+    summary:
+      'Inspect the invariant dispersion hyperbola E² = (pc)² + (m₀c²)², compare relativistic vs. Newtonian kinetic energy, and watch constant-force hyperbolic motion.',
+    dimension: '2D',
+    learningObjectives: [
+      'Visualize rest energy m₀c², momentum pc, and total energy E as sides of an invariant Lorentz right triangle.',
+      'Verify Newtonian ½m₀v² convergence at low β and sub-luminal hyperbolic v(t) under constant force F = dp/dt.',
+    ],
+    relatedTopics: [
+      'Relativistic energy',
+      'Energy-momentum relation',
+      'Newtonian limit of relativistic mechanics',
+      'Relativistic particle dynamics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} E &= \\gamma m_0 c^2 \\\\ E^2 &= (pc)^2 + (m_0 c^2)^2 \\\\ F_\\parallel &= \\gamma^3 m_0 a_\\parallel \\end{aligned}',
+    quickCheck: {
+      prompt: 'A constant 1D force F accelerates a particle from rest. What does its velocity v(t) approach as t grows large?',
+      options: [
+        'It approaches c asymptotically along a hyperbolic trajectory without crossing c',
+        'It increases linearly forever past c',
+        'It hits a steady speed of 0.5c',
+        'Acceleration stays constant at F/m₀',
+      ],
+      correctIndex: 0,
+      explanation: 'p = Ft grows linearly while v = p/√(m₀² + (p/c)²) approaches c asymptotically.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -5961,6 +6162,7 @@ export const TOPICS: TopicItem[] = [
   ...PERTURBATION_THEORY_TOPICS,
   ...NONLINEAR_DYNAMICS_TOPICS,
   ...CONTINUUM_MECHANICS_TOPICS,
+  ...SPECIAL_RELATIVITY_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -5992,6 +6194,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...PERTURBATION_THEORY_EXERCISES,
   ...NONLINEAR_DYNAMICS_EXERCISES,
   ...CONTINUUM_MECHANICS_EXERCISES,
+  ...SPECIAL_RELATIVITY_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

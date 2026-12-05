@@ -64,7 +64,9 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'continuum-mechanics-lab-suite') {
+                  if (res.id === 'special-relativity-lab-suite') {
+                    onNavigate('simulations', { simId: 'sr-lorentz-minkowski' });
+                  } else if (res.id === 'continuum-mechanics-lab-suite') {
                     onNavigate('simulations', { simId: 'cm-kinematics-strain' });
                   } else if (res.id === 'nonlinear-dynamics-lab-suite') {
                     onNavigate('simulations', { simId: 'nd-phase-stability' });

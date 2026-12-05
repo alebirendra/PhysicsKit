@@ -130,7 +130,11 @@ export type SimulationId =
   | 'cm-kinematics-strain'
   | 'cm-cauchy-stress-elastic'
   | 'cm-euler-bernoulli-vortex'
-  | 'cm-navier-stokes-waves';
+  | 'cm-navier-stokes-waves'
+  | 'sr-lorentz-minkowski'
+  | 'sr-dilation-contraction'
+  | 'sr-velocity-momentum'
+  | 'sr-energy-dynamics';
 
 export interface Vector2D {
   x: number;
@@ -639,7 +643,20 @@ export interface TopicDiagramSpec {
     | 'cm-navier-stokes'
     | 'cm-viscous-flow'
     | 'cm-boundary-conditions'
-    | 'cm-waves-continuous';
+    | 'cm-waves-continuous'
+    | 'sr-galilean'
+    | 'sr-principle-relativity'
+    | 'sr-galilean-limits'
+    | 'sr-lorentz-transforms'
+    | 'sr-simultaneity'
+    | 'sr-time-dilation'
+    | 'sr-length-contraction'
+    | 'sr-velocity-addition'
+    | 'sr-momentum'
+    | 'sr-energy'
+    | 'sr-energy-momentum'
+    | 'sr-newtonian-limit'
+    | 'sr-particle-dynamics';
   caption: string;
 }
 
@@ -798,7 +815,10 @@ export interface PracticeQuestion {
           | 'nd-lorenz-lyapunov'
           | 'cm-cauchy-tetrahedron'
           | 'cm-venturi-bernoulli'
-          | 'cm-poiseuille-profile';
+          | 'cm-poiseuille-profile'
+          | 'sr-minkowski-boost'
+          | 'sr-light-clock-diagram'
+          | 'sr-energy-triangle';
         title: string;
       };
   options?: string[];

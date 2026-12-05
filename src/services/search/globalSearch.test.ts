@@ -1129,6 +1129,51 @@ test('searching "deformation gradient", "cauchy stress", "bernoulli", "navier-st
   );
 });
 
+test('searching "lorentz transformations", "simultaneity", "time dilation", "energy-momentum", and "30.13" finds Chapter 30 topics and simulations', () => {
+  const lorResults = searchPhysicsContent('lorentz transformations');
+  assert.ok(
+    lorResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'sr-lorentz-transformations'),
+    'should find Section 30.4 Lorentz transformations topic',
+  );
+  assert.ok(
+    lorResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sr-lorentz-minkowski'),
+    'should find sr-lorentz-minkowski simulation',
+  );
+
+  const simuResults = searchPhysicsContent('simultaneity');
+  assert.ok(
+    simuResults.some((r) => r.params?.topicId === 'sr-simultaneity'),
+    'should find Section 30.5 Relativity of simultaneity topic',
+  );
+
+  const dilResults = searchPhysicsContent('time dilation');
+  assert.ok(
+    dilResults.some((r) => r.params?.topicId === 'sr-time-dilation'),
+    'should find Section 30.6 Time dilation topic',
+  );
+  assert.ok(
+    dilResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sr-dilation-contraction'),
+    'should find sr-dilation-contraction simulation',
+  );
+
+  const emResults = searchPhysicsContent('energy-momentum');
+  assert.ok(
+    emResults.some((r) => r.params?.topicId === 'sr-energy-momentum'),
+    'should find Section 30.11 Energy-momentum relation topic',
+  );
+  assert.ok(
+    emResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sr-energy-dynamics'),
+    'should find sr-energy-dynamics simulation',
+  );
+
+  const sec30Results = searchPhysicsContent('30.13');
+  assert.ok(
+    sec30Results.some((r) => r.params?.topicId === 'sr-particle-dynamics'),
+    'should match Section 30.13 Relativistic particle dynamics topic',
+  );
+});
+
+
 
 
 
