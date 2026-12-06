@@ -67,6 +67,8 @@ import { CONTINUUM_MECHANICS_TOPICS } from './subjects/classicalMechanics/contin
 import { CONTINUUM_MECHANICS_EXERCISES } from './subjects/classicalMechanics/continuumMechanics/exercises';
 import { SPECIAL_RELATIVITY_TOPICS } from './subjects/classicalMechanics/specialRelativity/topics';
 import { SPECIAL_RELATIVITY_EXERCISES } from './subjects/classicalMechanics/specialRelativity/exercises';
+import { STATISTICAL_MECHANICS_TOPICS } from './subjects/classicalMechanics/statisticalMechanics/topics';
+import { STATISTICAL_MECHANICS_EXERCISES } from './subjects/classicalMechanics/statisticalMechanics/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -107,6 +109,7 @@ export const SUBJECTS: SubjectItem[] = [
       'nonlinear-dynamics-chaos',
       'continuum-mechanics',
       'special-relativity',
+      'statistical-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -140,6 +143,7 @@ export const SUBJECTS: SubjectItem[] = [
       'nonlinear-dynamics-lab-suite',
       'continuum-mechanics-lab-suite',
       'special-relativity-lab-suite',
+      'statistical-mechanics-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -199,7 +203,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics'],
     status: 'available',
   },
   {
@@ -533,6 +537,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'statistical-mechanics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Statistical Ensembles, Liouville Flow & Entropy Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring incompressible Liouville phase-space evolution, microcanonical/canonical/grand-canonical partition sums, Maxwell-Boltzmann speed distributions and equipartition modes, plus ergodic torus exploration and Boltzmann entropy relaxation.',
+    chapterIds: ['statistical-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -540,7 +555,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics'],
     status: 'available',
   },
 ];
@@ -2556,6 +2571,67 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Special Relativity Practice Set',
         refId: 'special-relativity',
+      },
+    ],
+  },
+  {
+    id: 'statistical-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 31,
+    title: 'Statistical Mechanics and Classical Dynamics',
+    summary:
+      'Connect 6N Hamiltonian trajectories to thermodynamics through microstates and macrostates, phase-space density ρ(q,p,t), Liouville’s equation, microcanonical/canonical/grand-canonical ensembles, partition functions, equipartition, Maxwell–Boltzmann speeds, ergodicity, Boltzmann entropy, and coarse-grained irreversibility.',
+    estimatedMinutes: 140,
+    status: 'available',
+    learningObjectives: [
+      'Contrast 6N deterministic phase-space dynamics against coarse-grained macroscopic observables and combinatorial microstate multiplicities Ω.',
+      'Prove phase-space incompressibility ∂ρ/∂t + {ρ, H} = 0 from Hamilton’s equations and verify area preservation.',
+      'Evaluate microcanonical, canonical, and grand canonical weights alongside thermodynamic derivatives from partition functions Z and 𝒵.',
+      'Apply equipartition, Maxwell–Boltzmann characteristic speed ordering, the ergodic hypothesis, and Boltzmann entropy S = k_B ln Ω.',
+    ],
+    keyEquations: [
+      {
+        label: 'Liouville Equation & Ensemble Weights',
+        latex: '\\begin{aligned} \\frac{\\partial\\rho}{\\partial t} + \\{\\rho, H\\} &= 0 \\\\ P_s &= \\frac{e^{-\\beta E_s}}{Z}, \\quad F = -k_B T\\ln Z \\end{aligned}',
+        meaning: 'Governs incompressible phase-fluid transport and equilibrium Boltzmann thermostat statistics.',
+      },
+      {
+        label: 'Equipartition & Maxwell–Boltzmann Speeds',
+        latex: '\\begin{aligned} U_{\\text{quad}} &= \\frac{f}{2}N k_B T \\\\ v_p < \\langle v \\rangle &< v_{\\text{rms}} = \\sqrt{\\frac{3k_B T}{m}} \\end{aligned}',
+        meaning: 'Assigns ½ k_B T per quadratic mode and establishes exact thermal velocity ratios.',
+      },
+      {
+        label: 'Boltzmann Entropy & Ergodicity',
+        latex: '\\begin{aligned} S &= k_B \\ln \\Omega(E, V, N) \\\\ \\overline{A}_T &= \\langle A \\rangle_{\\text{mc}} \\end{aligned}',
+        meaning: 'Unifies combinatorial irreversibility with long-time averaging across accessible phase space.',
+      },
+    ],
+    topicIds: STATISTICAL_MECHANICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'sm-phase-liouville',
+      'sm-ensembles-partition',
+      'sm-equipartition-maxwell',
+      'sm-ergodic-entropy',
+    ],
+    modules: [
+      ...STATISTICAL_MECHANICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-sm-lab',
+        kind: 'simulation',
+        title: 'Interactive Statistical Mechanics Lab',
+        refId: 'sm-phase-liouville',
+      },
+      {
+        id: 'mod-sm-practice',
+        kind: 'exercise-set',
+        title: 'Statistical Mechanics Practice Set',
+        refId: 'statistical-mechanics',
       },
     ],
   },
@@ -6130,6 +6206,132 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'p = Ft grows linearly while v = p/√(m₀² + (p/c)²) approaches c asymptotically.',
     },
   },
+  {
+    id: 'sm-phase-liouville',
+    chapterId: 'statistical-mechanics',
+    title: 'Phase-Space Density & Liouville Flow',
+    shortTitle: 'Liouville Flow',
+    summary:
+      'Advect a multi-point cloud of initial states through anharmonic phase space to see filamentation occur without compressing or expanding enclosed phase area A(t).',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify div(q̇, ṗ) = 0 and symplectic area conservation A(t) = A(0) across nonlinear shearing.',
+      'Observe how coarse filamentation visually spreads across phase space without altering fine density ρ.',
+    ],
+    relatedTopics: [
+      'Phase-space distributions',
+      'Liouville equation',
+      'Statistical interpretation of classical mechanics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\frac{\\partial\\rho}{\\partial t} + \\{\\rho, H\\} &= 0 \\\\ A(t) &= \\oint p\\,dq = A(0) \\end{aligned}',
+    quickCheck: {
+      prompt: 'When an anharmonic phase-space droplet stretches into long swirling filaments, what happens to its exact enclosed phase area A(t)?',
+      options: [
+        'It stays strictly equal to A(0) by Liouville’s theorem',
+        'It shrinks exponentially to zero',
+        'It grows quadratically with time',
+        'It doubles on every oscillation cycle',
+      ],
+      correctIndex: 0,
+      explanation: 'Hamiltonian flow is divergence-free, preserving fine-grained phase-space area identically.',
+    },
+  },
+  {
+    id: 'sm-ensembles-partition',
+    chapterId: 'statistical-mechanics',
+    title: 'Statistical Ensembles & Partition Explorer',
+    shortTitle: 'Ensembles & Z',
+    summary:
+      'Compare microcanonical binomial counting (NVE), canonical Boltzmann level ladders (NVT), and grand canonical open orbital occupancy (μVT) side by side.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast sharp microcanonical binomial multiplicity Ω(N, n_L) against Boltzmann level weights.',
+      'Connect canonical energy variance and partition derivatives directly to entropy and heat capacity C_V.',
+    ],
+    relatedTopics: [
+      'Statistical ensembles',
+      'Microcanonical ensemble',
+      'Canonical ensemble',
+      'Grand canonical ensemble',
+      'Partition function',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} Z &= \\sum_n e^{-\\beta E_n}, \\quad F = -k_B T\\ln Z \\\\ \\langle N\\rangle &= k_B T\\frac{\\partial\\ln\\mathcal{Z}}{\\partial\\mu} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Raising temperature T in the canonical ensemble while holding level spacing ΔE fixed causes high-energy populations and partition function Z to:',
+      options: [
+        'Increase smoothly as thermal factor exp(−ΔE / k_B T) approaches 1',
+        'Collapse to zero at high T',
+        'Stay frozen at ground state P₀ = 1',
+        'Become negative',
+      ],
+      correctIndex: 0,
+      explanation: 'Higher T lowers β = 1/(k_B T), boosting Boltzmann weights across excited levels and raising Z.',
+    },
+  },
+  {
+    id: 'sm-equipartition-maxwell',
+    chapterId: 'statistical-mechanics',
+    title: 'Equipartition & Maxwell-Boltzmann Lab',
+    shortTitle: 'Maxwell-Boltzmann',
+    summary:
+      'Vary gas temperature T, molar mass M, and active quadratic degrees of freedom f to explore speed curve skewness v_p < ⟨v⟩ < v_rms and heat capacity C_V = (f/2)R.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify why spherical phase-shell weighting shifts most probable speed v_p upward from zero.',
+      'Track how monatomic (f=3), rigid diatomic (f=5), and vibrating diatomic (f=7) modes store thermal energy.',
+    ],
+    relatedTopics: [
+      'Equipartition theorem',
+      'Maxwell-Boltzmann distribution',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_p &= \\sqrt{\\frac{2RT}{M}} < \\langle v\\rangle < v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} \\\\ C_V &= \\frac{f}{2}R \\end{aligned}',
+    quickCheck: {
+      prompt: 'If absolute temperature T of an ideal gas is quadrupled (T → 4T), how does its root-mean-square speed v_rms change?',
+      options: [
+        'Doubles (2 × v_rms)',
+        'Quadruples (4 × v_rms)',
+        'Halves (0.5 × v_rms)',
+        'Increases by √2',
+      ],
+      correctIndex: 0,
+      explanation: 'Because v_rms = √(3RT/M) scales with √T, quadrupling T doubles molecular speeds.',
+    },
+  },
+  {
+    id: 'sm-ergodic-entropy',
+    chapterId: 'statistical-mechanics',
+    title: 'Ergodic Winding & Boltzmann Entropy Lab',
+    shortTitle: 'Ergodic & Entropy',
+    summary:
+      'Switch between rational commensurate torus loops and irrational dense trajectories to measure the ergodic gap alongside monotonic Boltzmann entropy relaxation S = k_B ln Ω.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe how rational frequency ratios trap time averages away from microcanonical ensemble predictions.',
+      'Follow coarse-grained Ehrenfest entropy S(t)/k_B climbing monotonically toward S_max/k_B.',
+    ],
+    relatedTopics: [
+      'Microstates and macrostates',
+      'Ergodic hypothesis',
+      'Boltzmann entropy',
+      'Statistical interpretation of classical mechanics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\overline{A}_T &= \\frac{1}{T}\\int_0^T A(\\mathbf{z}(t))\\,dt \\\\ S(n_L) &= k_B \\ln\\binom{N}{n_L} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does an irrational frequency ratio ω₂/ω₁ eliminate the ergodic gap on the flat phase torus?',
+      options: [
+        'The orbit never repeats and fills the torus uniformly in proportion to phase area',
+        'Total energy drops to zero after one oscillation',
+        'Frequency ratio forces particle mass to vanish',
+        'Time averages ignore the second coordinate',
+      ],
+      correctIndex: 0,
+      explanation: 'By Kronecker–Weyl equidistribution, an irrational winding covers the entire torus evenly.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -6163,6 +6365,7 @@ export const TOPICS: TopicItem[] = [
   ...NONLINEAR_DYNAMICS_TOPICS,
   ...CONTINUUM_MECHANICS_TOPICS,
   ...SPECIAL_RELATIVITY_TOPICS,
+  ...STATISTICAL_MECHANICS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -6195,6 +6398,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...NONLINEAR_DYNAMICS_EXERCISES,
   ...CONTINUUM_MECHANICS_EXERCISES,
   ...SPECIAL_RELATIVITY_EXERCISES,
+  ...STATISTICAL_MECHANICS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

@@ -31,6 +31,7 @@ import { PerturbationTheoryLab } from '../../simulations/perturbationTheory/Pert
 import { NonlinearDynamicsLab } from '../../simulations/nonlinearDynamics/NonlinearDynamicsLab';
 import { ContinuumMechanicsLab } from '../../simulations/continuumMechanics/ContinuumMechanicsLab';
 import { SpecialRelativityLab } from '../../simulations/specialRelativity/SpecialRelativityLab';
+import { StatisticalMechanicsLab } from '../../simulations/statisticalMechanics/StatisticalMechanicsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -44,7 +45,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'special-relativity'
+    simConfig?.chapterId === 'statistical-mechanics'
+      ? 'statistical-mechanics'
+      : simConfig?.chapterId === 'special-relativity'
       ? 'special-relativity'
       : simConfig?.chapterId === 'continuum-mechanics'
       ? 'continuum-mechanics'
@@ -105,7 +108,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'special-relativity'
+    activeChapterId === 'statistical-mechanics'
+      ? 'Interactive Statistical Mechanics Lab'
+      : activeChapterId === 'special-relativity'
       ? 'Interactive Special Relativity Lab'
       : activeChapterId === 'continuum-mechanics'
       ? 'Interactive Continuum Mechanics Lab'
@@ -456,6 +461,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 30 · Relativity
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('sm-phase-liouville')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'statistical-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 31 · Stat. Mech.
+            </button>
           </div>
 
           <button
@@ -483,7 +497,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'special-relativity' ? (
+      {activeChapterId === 'statistical-mechanics' ? (
+        <StatisticalMechanicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'special-relativity' ? (
         <SpecialRelativityLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

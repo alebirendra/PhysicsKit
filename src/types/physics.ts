@@ -134,7 +134,11 @@ export type SimulationId =
   | 'sr-lorentz-minkowski'
   | 'sr-dilation-contraction'
   | 'sr-velocity-momentum'
-  | 'sr-energy-dynamics';
+  | 'sr-energy-dynamics'
+  | 'sm-phase-liouville'
+  | 'sm-ensembles-partition'
+  | 'sm-equipartition-maxwell'
+  | 'sm-ergodic-entropy';
 
 export interface Vector2D {
   x: number;
@@ -656,7 +660,21 @@ export interface TopicDiagramSpec {
     | 'sr-energy'
     | 'sr-energy-momentum'
     | 'sr-newtonian-limit'
-    | 'sr-particle-dynamics';
+    | 'sr-particle-dynamics'
+    | 'sm-micro-macro'
+    | 'sm-microstates-macrostates'
+    | 'sm-phase-space-dist'
+    | 'sm-liouville-equation'
+    | 'sm-statistical-ensembles'
+    | 'sm-microcanonical'
+    | 'sm-canonical'
+    | 'sm-grand-canonical'
+    | 'sm-partition-function'
+    | 'sm-equipartition'
+    | 'sm-maxwell-boltzmann'
+    | 'sm-ergodic-hypothesis'
+    | 'sm-boltzmann-entropy'
+    | 'sm-stat-interp-mechanics';
   caption: string;
 }
 
@@ -818,7 +836,10 @@ export interface PracticeQuestion {
           | 'cm-poiseuille-profile'
           | 'sr-minkowski-boost'
           | 'sr-light-clock-diagram'
-          | 'sr-energy-triangle';
+          | 'sr-energy-triangle'
+          | 'sm-liouville-patch-q'
+          | 'sm-canonical-ladder-q'
+          | 'sm-maxwell-speeds-q';
         title: string;
       };
   options?: string[];

@@ -1173,6 +1173,50 @@ test('searching "lorentz transformations", "simultaneity", "time dilation", "ene
   );
 });
 
+test('searching "liouville equation", "canonical ensemble", "equipartition theorem", "maxwell-boltzmann", and "31.14" finds Chapter 31 topics and simulations', () => {
+  const lioResults = searchPhysicsContent('liouville equation');
+  assert.ok(
+    lioResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'sm-liouville-equation'),
+    'should find Section 31.4 Liouville equation topic',
+  );
+  assert.ok(
+    lioResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sm-phase-liouville'),
+    'should find sm-phase-liouville simulation',
+  );
+
+  const canResults = searchPhysicsContent('canonical ensemble');
+  assert.ok(
+    canResults.some((r) => r.params?.topicId === 'sm-canonical'),
+    'should find Section 31.7 Canonical ensemble topic',
+  );
+  assert.ok(
+    canResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sm-ensembles-partition'),
+    'should find sm-ensembles-partition simulation',
+  );
+
+  const eqResults = searchPhysicsContent('equipartition theorem');
+  assert.ok(
+    eqResults.some((r) => r.params?.topicId === 'sm-equipartition'),
+    'should find Section 31.10 Equipartition theorem topic',
+  );
+  assert.ok(
+    eqResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'sm-equipartition-maxwell'),
+    'should find sm-equipartition-maxwell simulation',
+  );
+
+  const mbResults = searchPhysicsContent('maxwell-boltzmann');
+  assert.ok(
+    mbResults.some((r) => r.params?.topicId === 'sm-maxwell-boltzmann'),
+    'should find Section 31.11 Maxwell-Boltzmann distribution topic',
+  );
+
+  const sec31Results = searchPhysicsContent('31.14');
+  assert.ok(
+    sec31Results.some((r) => r.params?.topicId === 'sm-stat-interp-mechanics'),
+    'should match Section 31.14 Statistical interpretation of classical mechanics topic',
+  );
+});
+
 
 
 

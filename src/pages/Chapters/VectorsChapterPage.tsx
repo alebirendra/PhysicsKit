@@ -45,7 +45,9 @@ export function VectorsChapterPage({
   const topics = getTopicsForChapter(chapter.id);
   const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
   const labName =
-    chapter.id === 'special-relativity'
+    chapter.id === 'statistical-mechanics'
+      ? 'Statistical Mechanics Lab'
+      : chapter.id === 'special-relativity'
       ? 'Special Relativity Lab'
       : chapter.id === 'continuum-mechanics'
       ? 'Continuum Mechanics Lab'

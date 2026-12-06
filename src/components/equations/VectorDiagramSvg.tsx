@@ -124,6 +124,11 @@ import {
   SpecialRelativityPracticeSvgContent,
   SpecialRelativityTopicSvgContent,
 } from './SpecialRelativityDiagrams';
+import {
+  STATISTICAL_MECHANICS_DIAGRAM_KINDS,
+  StatisticalMechanicsPracticeSvgContent,
+  StatisticalMechanicsTopicSvgContent,
+} from './StatisticalMechanicsDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1309,6 +1314,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isNonlinearDynamics = NONLINEAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
   const isContinuumMechanics = CONTINUUM_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
   const isSpecialRelativity = SPECIAL_RELATIVITY_DIAGRAM_KINDS.has(spec.kind);
+  const isStatisticalMechanics = STATISTICAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1383,6 +1389,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <ContinuumMechanicsTopicSvgContent kind={spec.kind} />
         ) : isSpecialRelativity ? (
           <SpecialRelativityTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isStatisticalMechanics ? (
+          <StatisticalMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1852,6 +1860,11 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'sr-light-clock-diagram' ||
             diagram.kind === 'sr-energy-triangle') && (
             <SpecialRelativityPracticeSvgContent diagram={diagram} w={w} h={h} />
+          )}
+          {(diagram.kind === 'sm-liouville-patch-q' ||
+            diagram.kind === 'sm-canonical-ladder-q' ||
+            diagram.kind === 'sm-maxwell-speeds-q') && (
+            <StatisticalMechanicsPracticeSvgContent diagram={diagram} w={w} h={h} />
           )}
         </svg>
       </div>

@@ -180,6 +180,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'nonlinear-dynamics-chaos', label: 'Ch. 28 · Nonlinear & Chaos' },
               { id: 'continuum-mechanics', label: 'Ch. 29 · Continuum' },
               { id: 'special-relativity', label: 'Ch. 30 · Relativity' },
+              { id: 'statistical-mechanics', label: 'Ch. 31 · Stat. Mech.' },
             ].map((ch) => (
               <button
                 key={ch.id}
