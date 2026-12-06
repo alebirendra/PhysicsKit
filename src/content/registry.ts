@@ -75,6 +75,8 @@ import { MOLECULAR_DYNAMICS_TOPICS } from './subjects/classicalMechanics/molecul
 import { MOLECULAR_DYNAMICS_EXERCISES } from './subjects/classicalMechanics/molecularDynamics/exercises';
 import { CELESTIAL_MECHANICS_TOPICS } from './subjects/classicalMechanics/celestialMechanics/topics';
 import { CELESTIAL_MECHANICS_EXERCISES } from './subjects/classicalMechanics/celestialMechanics/exercises';
+import { ADVANCED_RIGID_BODY_TOPICS } from './subjects/classicalMechanics/advancedRigidBody/topics';
+import { ADVANCED_RIGID_BODY_EXERCISES } from './subjects/classicalMechanics/advancedRigidBody/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -119,6 +121,7 @@ export const SUBJECTS: SubjectItem[] = [
       'numerical-methods',
       'molecular-dynamics',
       'celestial-mechanics',
+      'advanced-rigid-body-dynamics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -156,6 +159,7 @@ export const SUBJECTS: SubjectItem[] = [
       'numerical-methods-lab-suite',
       'molecular-dynamics-lab-suite',
       'celestial-mechanics-lab-suite',
+      'advanced-rigid-body-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -215,7 +219,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics'],
     status: 'available',
   },
   {
@@ -593,6 +597,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'advanced-rigid-body-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Advanced Rigid-Body & Gyroscopic Dynamics Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive 3D rotational dynamics laboratories exploring SO(3) rotation matrices, Euler gimbal lock, singularity-free quaternion SLERP, Poinsot inertia ellipsoids and Dzhanibekov intermediate-axis flips, heavy symmetric top nutation wells, and Explorer-1 / reaction-wheel aerospace attitude control.',
+    chapterIds: ['advanced-rigid-body-dynamics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -600,7 +615,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics'],
     status: 'available',
   },
 ];
@@ -2886,6 +2901,77 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Celestial Mechanics Practice Set',
         refId: 'celestial-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'advanced-rigid-body-dynamics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 35,
+    title: 'Advanced Rigid-Body and Gyroscopic Dynamics',
+    summary:
+      'Master 3D rotational kinematics and gyroscopic mechanics from SO(3) direction cosine matrices, ZXZ/ZYX Euler angles, gimbal lock, and unit quaternions through principal-frame Euler equations, Poinsot polhode ellipsoids, torque-free symmetric cones, heavy top effective potentials, gyroscopic precession, nutation regimes, intermediate-axis and damped major-axis stability, and aerospace reaction-wheel / gravity-gradient control.',
+    estimatedMinutes: 135,
+    status: 'available',
+    learningObjectives: [
+      'Represent 3D attitude using orthogonal SO(3) matrices, Euler angle sequences (diagnosing gimbal lock), and singularity-free unit quaternions with SLERP geodesics.',
+      'Derive Euler’s equations in principal body coordinates and interpret torque-free Poinsot polhode intersections and symmetric body/space cones.',
+      'Reduce the heavy symmetric top to a 1D effective potential well U_eff(u = cos θ) governing steady precession, wavy, cuspidal, and looping nutation.',
+      'Prove the Tennis Racket / Dzhanibekov instability, Explorer-1 damped major-axis spin selection, and reaction-wheel / gravity-gradient spacecraft stabilization.',
+    ],
+    keyEquations: [
+      {
+        label: 'Quaternion Kinematics',
+        latex: '\\dot{\\mathbf{q}} = \\frac{1}{2}\\,\\mathbf{q} \\otimes (0, \\boldsymbol{\\omega}_B), \\quad \\mathbf{v}_I = \\mathbf{q}\\otimes \\mathbf{v}_B \\otimes \\mathbf{q}^*',
+        meaning: 'Singularity-free unit-quaternion propagation and 3D vector rotation on S³ → SO(3).',
+      },
+      {
+        label: 'Euler’s Principal-Axis Equations',
+        latex: 'I_1\\dot{\\omega}_1 - (I_2 - I_3)\\omega_2\\omega_3 = \\tau_1, \\quad \\text{(cyclic } 1,2,3\\text{)}',
+        meaning: 'Body-frame rotational equations of motion coupling principal spin components.',
+      },
+      {
+        label: 'Symmetric Top Body Precession',
+        latex: '\\Omega_b = \\frac{I_3 - I_1}{I_1}\\omega_3, \\quad \\Omega_s = \\frac{L}{I_1}',
+        meaning: 'Exact torque-free wobble frequencies of an axisymmetric body about symmetry axis e₃ and fixed L.',
+      },
+      {
+        label: 'Heavy Top Effective Potential',
+        latex: 'U_{\\text{eff}}(u) = \\frac{(p_\\phi - p_\\psi u)^2}{2I_1(1 - u^2)} + Mgl\\,u, \\quad u = \\cos\\theta',
+        meaning: 'Governs nutation turning points u₁ ≤ cos θ ≤ u₂ and steady gyroscopic precession.',
+      },
+      {
+        label: 'Linearized Principal-Axis Stability',
+        latex: '\\sigma^2 = \\frac{(I_1 - I_2)(I_3 - I_1)}{I_2 I_3}\\omega_0^2, \\quad T_{\\min} = \\frac{L^2}{2I_{\\max}}',
+        meaning: 'Intermediate axis has exponential growth (σ² > 0); internal dissipation selects maximum inertia I_max.',
+      },
+    ],
+    topicIds: ADVANCED_RIGID_BODY_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'arg-attitude-kinematics',
+      'arg-torque-free-polhode',
+      'arg-heavy-top-nutation',
+      'arg-aerospace-stability',
+    ],
+    modules: [
+      ...ADVANCED_RIGID_BODY_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-arg-lab',
+        kind: 'simulation',
+        title: 'Interactive Advanced Rigid-Body Dynamics Lab',
+        refId: 'arg-attitude-kinematics',
+      },
+      {
+        id: 'mod-arg-practice',
+        kind: 'exercise-set',
+        title: 'Advanced Rigid-Body Dynamics Practice Set',
+        refId: 'advanced-rigid-body-dynamics',
       },
     ],
   },
@@ -6956,6 +7042,130 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'At cos² i = 1/5, secular J₂ rotation of the argument of periapsis vanishes identically.',
     },
   },
+  {
+    id: 'arg-attitude-kinematics',
+    chapterId: 'advanced-rigid-body-dynamics',
+    title: 'SO(3) Matrices, Euler Gimbal Lock & Quaternion SLERP Lab',
+    shortTitle: 'Attitude & Quaternions',
+    summary:
+      'Compare ZXZ and ZYX Euler angles against direction cosine matrices in SO(3) and shortest-arc unit-quaternion SLERP trajectories, including direct gimbal-lock diagnostics.',
+    dimension: '3D',
+    learningObjectives: [
+      'Inspect orthogonality (RᵀR = I) and det(R) = +1 across 3D attitude parameterizations.',
+      'Trigger ZYX (±90° pitch) and ZXZ (0°/180° nutation) gimbal-lock singularities while tracking smooth SLERP geodesics.',
+    ],
+    relatedTopics: [
+      'Rotation matrices',
+      'Euler angles',
+      'Quaternions',
+      'Angular velocity representations',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{q} &= (\\cos\\tfrac{\\theta}{2},\\,\\hat{\\mathbf{u}}\\sin\\tfrac{\\theta}{2}) \\\\ R^T R &= I,\\; \\det R = +1 \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why do spacecraft attitude computers integrate unit quaternions rather than ZYX Euler angles?',
+      options: [
+        'Quaternions avoid the θ = ±90° gimbal-lock coordinate singularity and eliminate trig drift via normalization',
+        'Quaternions have only 2 real components',
+        'Euler angles cannot represent rotations larger than 45°',
+        'Quaternions violate conservation of angular momentum',
+      ],
+      correctIndex: 0,
+      explanation: 'Unit quaternions double-cover SO(3) smoothly everywhere without singularities and re-project to unit norm cleanly.',
+    },
+  },
+  {
+    id: 'arg-torque-free-polhode',
+    chapterId: 'advanced-rigid-body-dynamics',
+    title: 'Torque-Free Euler Equations, Poinsot Ellipsoid & Polhodes Lab',
+    shortTitle: 'Torque-Free & Polhode',
+    summary:
+      'Explore Poinsot inertia ellipsoids, polhode trajectories ω(t), symmetric top body/space precession cones, and dramatic 180° Dzhanibekov intermediate-axis flips.',
+    dimension: '3D',
+    learningObjectives: [
+      'Visualize how simultaneous conservation of kinetic energy T and |L| confines ω(t) to closed or separatrix-adjacent polhodes.',
+      'Contrast stable minor/major-axis oscillations and symmetric cone precession against unstable intermediate-axis inversions.',
+    ],
+    relatedTopics: [
+      'Euler equations in body coordinates',
+      'Torque-free motion',
+      'Symmetric top',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} I_1\\dot{\\omega}_1 &= (I_2-I_3)\\omega_2\\omega_3 \\\\ \\Omega_b &= \\frac{I_3-I_1}{I_1}\\omega_3 \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a torque-free asymmetric rigid body with I₁ < I₂ < I₃, which spin regime produces repeated 180° Dzhanibekov flips?',
+      options: [
+        'Spinning nearly along the intermediate principal axis e₂',
+        'Spinning nearly along the minimum inertia axis e₁',
+        'Spinning nearly along the maximum inertia axis e₃',
+        'Only when all three inertias satisfy I₁ = I₂ = I₃',
+      ],
+      correctIndex: 0,
+      explanation: 'The polhode near the intermediate axis lies adjacent to the saddle separatrix connecting +I₂ω₀ and −I₂ω₀, causing periodic 180° flips.',
+    },
+  },
+  {
+    id: 'arg-heavy-top-nutation',
+    chapterId: 'advanced-rigid-body-dynamics',
+    title: 'Heavy Symmetric Top, Gyroscopic Precession & Nutation Well Lab',
+    shortTitle: 'Heavy Top & Nutation',
+    summary:
+      'Examine the 3D spinning top unit-sphere tip locus (steady precession, wavy, cuspidal, and looping nutation) alongside the 1D effective potential U_eff(u = cos θ) turning points.',
+    dimension: '3D',
+    learningObjectives: [
+      'Trace nutation bounds u₁ ≤ cos θ ≤ u₂ on U_eff(u) as spin ψ̇ and initial precession φ̇₀ vary.',
+      'Reproduce cuspidal release from rest (φ̇₀ = 0) and high-spin slow gyroscopic precession Ω ≈ Mgl/(I₃ω₃).',
+    ],
+    relatedTopics: [
+      'Heavy symmetric top',
+      'Gyroscopic precession',
+      'Nutation',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} U_{\\text{eff}}(u) &= \\frac{(p_\\phi - p_\\psi u)^2}{2I_1(1-u^2)} + Mgl u \\\\ \\Omega_{\\text{slow}} &\\approx \\frac{Mgl}{I_3\\omega_3} \\end{aligned}',
+    quickCheck: {
+      prompt: 'When a fast-spinning heavy top is released from rest at θ₀ (φ̇₀ = 0, θ̇₀ = 0), what curve does its symmetry axis trace on the unit sphere?',
+      options: [
+        'A cuspidal pattern where it initially drops downward and rebounds smoothly through sharp upper cusps at θ₀',
+        'A purely horizontal circle at constant θ₀ without dipping',
+        'Vertical oscillation through θ = 0° only',
+        'Exponential outward spiral to θ = 180°',
+      ],
+      correctIndex: 0,
+      explanation: 'Because p_φ = p_ψ cos θ₀, φ̇ = 0 at u = u₀ = cos θ₀, creating sharp vertical cusps at the upper turning angle θ₀.',
+    },
+  },
+  {
+    id: 'arg-aerospace-stability',
+    chapterId: 'advanced-rigid-body-dynamics',
+    title: 'Rotation Stability, Explorer-1 Damping & Aerospace Control Lab',
+    shortTitle: 'Stability & Aerospace',
+    summary:
+      'Test principal-axis linearized stability, Explorer-1 internal energy dissipation settling onto the maximum-inertia axis, reaction-wheel momentum-exchange slews, and gravity-gradient libration.',
+    dimension: '3D',
+    learningObjectives: [
+      'Verify that internal flexible damping drains rotational energy T at constant |L|, destabilizing minor-axis spin in favor of I_max.',
+      'Observe exact internal angular momentum conservation I_s ω + h_w = const during reaction-wheel slews and passive nadir locking via gravity gradient.',
+    ],
+    relatedTopics: [
+      'Stability of rigid-body rotation',
+      'Applications in aerospace engineering',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} T_{\\min} &= \\frac{L^2}{2I_{\\max}} \\\\ I_s\\omega + h_w &= \\text{const} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why did Explorer-1 transition from spinning about its slim minor axis into an end-over-end flat spin about its major inertia axis?',
+      options: [
+        'Flexible whip antennas dissipated rotational kinetic energy T at constant |L|, minimizing T = |L|²/(2I) at I_max',
+        'Solar radiation pressure doubled I₁',
+        'Reaction wheels ran out of fuel',
+        'Earth’s magnetic field reversed the spin rate without changing energy',
+      ],
+      correctIndex: 0,
+      explanation: 'Internal viscoelastic flexing cannot exert an external torque (so |L| stays fixed), so draining energy drives the body to its minimum-energy state I_max.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -6993,6 +7203,7 @@ export const TOPICS: TopicItem[] = [
   ...NUMERICAL_METHODS_TOPICS,
   ...MOLECULAR_DYNAMICS_TOPICS,
   ...CELESTIAL_MECHANICS_TOPICS,
+  ...ADVANCED_RIGID_BODY_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -7029,6 +7240,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...NUMERICAL_METHODS_EXERCISES,
   ...MOLECULAR_DYNAMICS_EXERCISES,
   ...CELESTIAL_MECHANICS_EXERCISES,
+  ...ADVANCED_RIGID_BODY_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

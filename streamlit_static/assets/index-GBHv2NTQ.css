@@ -76,6 +76,7 @@
     --color-red-900: oklch(39.6% .141 25.723);
     --color-red-950: oklch(25.8% .092 26.042);
     --color-amber-50: oklch(98.7% .022 95.277);
+    --color-amber-100: oklch(96.2% .059 95.617);
     --color-amber-200: oklch(92.4% .12 95.746);
     --color-amber-700: oklch(55.5% .163 48.998);
     --color-amber-800: oklch(47.3% .137 46.201);
@@ -115,8 +116,10 @@
     --color-purple-200: oklch(90.2% .063 306.703);
     --color-purple-700: oklch(49.6% .265 301.924);
     --color-rose-50: oklch(96.9% .015 12.422);
+    --color-rose-100: oklch(94.1% .03 12.58);
     --color-rose-200: oklch(89.2% .058 10.001);
     --color-rose-600: oklch(58.6% .253 17.585);
+    --color-rose-700: oklch(51.4% .222 16.935);
     --color-rose-900: oklch(41% .159 10.272);
     --color-slate-50: oklch(98.4% .003 247.858);
     --color-slate-100: oklch(96.8% .007 247.896);
@@ -1387,6 +1390,10 @@
     }
   }
 
+  .bg-rose-50 {
+    background-color: var(--color-rose-50);
+  }
+
   .bg-rose-50\/70 {
     background-color: #fff1f2b3;
   }
@@ -1814,6 +1821,10 @@
     color: var(--color-red-950);
   }
 
+  .text-rose-700 {
+    color: var(--color-rose-700);
+  }
+
   .text-rose-900 {
     color: var(--color-rose-900);
   }
@@ -2028,6 +2039,10 @@
       background-color: var(--color-amber-50);
     }
 
+    .hover\:bg-amber-100:hover {
+      background-color: var(--color-amber-100);
+    }
+
     .hover\:bg-blue-50:hover {
       background-color: var(--color-blue-50);
     }
@@ -2060,6 +2075,10 @@
 
     .hover\:bg-emerald-700:hover {
       background-color: var(--color-emerald-700);
+    }
+
+    .hover\:bg-rose-100:hover {
+      background-color: var(--color-rose-100);
     }
 
     .hover\:bg-slate-50:hover {

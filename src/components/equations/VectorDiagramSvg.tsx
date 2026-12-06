@@ -144,6 +144,11 @@ import {
   CelestialMechanicsPracticeSvgContent,
   CelestialMechanicsTopicSvgContent,
 } from './CelestialMechanicsDiagrams';
+import {
+  ADVANCED_RIGID_BODY_DIAGRAM_KINDS,
+  AdvancedRigidBodyPracticeSvgContent,
+  AdvancedRigidBodyTopicSvgContent,
+} from './AdvancedRigidBodyDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1333,6 +1338,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isNumericalMethods = NUMERICAL_METHODS_DIAGRAM_KINDS.has(spec.kind);
   const isMolecularDynamics = MOLECULAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
   const isCelestialMechanics = CELESTIAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
+  const isAdvancedRigidBody = ADVANCED_RIGID_BODY_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1415,6 +1421,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <MolecularDynamicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isCelestialMechanics ? (
           <CelestialMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isAdvancedRigidBody ? (
+          <AdvancedRigidBodyTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1904,6 +1912,11 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'cel-roche-tides-q' ||
             diagram.kind === 'cel-resonance-secular-q') && (
             <CelestialMechanicsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'arg-euler-gimbal-q' ||
+            diagram.kind === 'arg-poinsot-dzhanibekov-q' ||
+            diagram.kind === 'arg-heavy-top-nutation-q') && (
+            <AdvancedRigidBodyPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

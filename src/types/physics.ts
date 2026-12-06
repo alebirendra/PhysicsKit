@@ -150,7 +150,11 @@ export type SimulationId =
   | 'cel-nbody-three-body'
   | 'cel-cr3bp-lagrange-hill'
   | 'cel-roche-tides'
-  | 'cel-perturbations-resonances';
+  | 'cel-perturbations-resonances'
+  | 'arg-attitude-kinematics'
+  | 'arg-torque-free-polhode'
+  | 'arg-heavy-top-nutation'
+  | 'arg-aerospace-stability';
 
 export interface Vector2D {
   x: number;
@@ -730,7 +734,19 @@ export interface TopicDiagramSpec {
     | 'cel-orbital-perturbations'
     | 'cel-secular-perturbations'
     | 'cel-orbital-resonances'
-    | 'cel-planetary-stability';
+    | 'cel-planetary-stability'
+    | 'arg-rotation-matrices'
+    | 'arg-euler-angles'
+    | 'arg-quaternions'
+    | 'arg-angular-velocity-reps'
+    | 'arg-euler-equations-body'
+    | 'arg-torque-free-motion'
+    | 'arg-symmetric-top'
+    | 'arg-heavy-symmetric-top'
+    | 'arg-gyroscopic-precession'
+    | 'arg-nutation'
+    | 'arg-stability-rotation'
+    | 'arg-aerospace-applications';
   caption: string;
 }
 
@@ -904,7 +920,10 @@ export interface PracticeQuestion {
           | 'md-msd-rdf-q'
           | 'cel-cr3bp-hill-q'
           | 'cel-roche-tides-q'
-          | 'cel-resonance-secular-q';
+          | 'cel-resonance-secular-q'
+          | 'arg-euler-gimbal-q'
+          | 'arg-poinsot-dzhanibekov-q'
+          | 'arg-heavy-top-nutation-q';
         title: string;
       };
   options?: string[];

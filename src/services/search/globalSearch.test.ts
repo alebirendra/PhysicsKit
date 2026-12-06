@@ -1339,3 +1339,47 @@ test('searching "lagrange points", "roche limit", "tidal interactions", "orbital
   );
 });
 
+test('searching "quaternions", "gimbal lock", "dzhanibekov", "nutation", and "35.12" finds Chapter 35 topics and simulations', () => {
+  const quatResults = searchPhysicsContent('quaternions');
+  assert.ok(
+    quatResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'arg-quaternions'),
+    'should find Section 35.3 Quaternions topic',
+  );
+  assert.ok(
+    quatResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'arg-attitude-kinematics'),
+    'should find arg-attitude-kinematics simulation',
+  );
+
+  const gimbalResults = searchPhysicsContent('gimbal lock');
+  assert.ok(
+    gimbalResults.some((r) => r.params?.topicId === 'arg-euler-angles'),
+    'should find Section 35.2 Euler angles topic via gimbal lock',
+  );
+
+  const dzhResults = searchPhysicsContent('dzhanibekov');
+  assert.ok(
+    dzhResults.some((r) => r.params?.topicId === 'arg-torque-free-motion' || r.params?.topicId === 'arg-stability-rotation'),
+    'should find Chapter 35 torque-free or stability topic via dzhanibekov',
+  );
+  assert.ok(
+    dzhResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'arg-torque-free-polhode'),
+    'should find arg-torque-free-polhode simulation',
+  );
+
+  const nutResults = searchPhysicsContent('nutation');
+  assert.ok(
+    nutResults.some((r) => r.params?.topicId === 'arg-nutation'),
+    'should find Section 35.10 Nutation topic',
+  );
+  assert.ok(
+    nutResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'arg-heavy-top-nutation'),
+    'should find arg-heavy-top-nutation simulation',
+  );
+
+  const sec35Results = searchPhysicsContent('35.12');
+  assert.ok(
+    sec35Results.some((r) => r.params?.topicId === 'arg-aerospace-applications'),
+    'should match Section 35.12 Applications in aerospace engineering topic',
+  );
+});
+

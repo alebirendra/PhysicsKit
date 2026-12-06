@@ -35,6 +35,7 @@ import { StatisticalMechanicsLab } from '../../simulations/statisticalMechanics/
 import { NumericalMethodsLab } from '../../simulations/numericalMethods/NumericalMethodsLab';
 import { MolecularDynamicsLab } from '../../simulations/molecularDynamics/MolecularDynamicsLab';
 import { CelestialMechanicsLab } from '../../simulations/celestialMechanics/CelestialMechanicsLab';
+import { AdvancedRigidBodyLab } from '../../simulations/advancedRigidBody/AdvancedRigidBodyLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -48,7 +49,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'celestial-mechanics'
+    simConfig?.chapterId === 'advanced-rigid-body-dynamics'
+      ? 'advanced-rigid-body-dynamics'
+      : simConfig?.chapterId === 'celestial-mechanics'
       ? 'celestial-mechanics'
       : simConfig?.chapterId === 'molecular-dynamics'
       ? 'molecular-dynamics'
@@ -117,7 +120,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'celestial-mechanics'
+    activeChapterId === 'advanced-rigid-body-dynamics'
+      ? 'Interactive Advanced Rigid-Body Dynamics Lab'
+      : activeChapterId === 'celestial-mechanics'
       ? 'Interactive Celestial Mechanics Lab'
       : activeChapterId === 'molecular-dynamics'
       ? 'Interactive Classical Molecular Dynamics Lab'
@@ -512,6 +517,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 34 · Celestial Mech.
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('arg-attitude-kinematics')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'advanced-rigid-body-dynamics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 35 · Adv. Rigid-Body
+            </button>
           </div>
 
           <button
@@ -539,7 +553,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'celestial-mechanics' ? (
+      {activeChapterId === 'advanced-rigid-body-dynamics' ? (
+        <AdvancedRigidBodyLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'celestial-mechanics' ? (
         <CelestialMechanicsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

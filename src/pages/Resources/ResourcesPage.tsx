@@ -64,7 +64,9 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'celestial-mechanics-lab-suite') {
+                  if (res.id === 'advanced-rigid-body-lab-suite') {
+                    onNavigate('simulations', { simId: 'arg-attitude-kinematics' });
+                  } else if (res.id === 'celestial-mechanics-lab-suite') {
                     onNavigate('simulations', { simId: 'cel-nbody-three-body' });
                   } else if (res.id === 'molecular-dynamics-lab-suite') {
                     onNavigate('simulations', { simId: 'md-lennard-jones-forces' });
