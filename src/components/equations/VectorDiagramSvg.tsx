@@ -129,6 +129,21 @@ import {
   StatisticalMechanicsPracticeSvgContent,
   StatisticalMechanicsTopicSvgContent,
 } from './StatisticalMechanicsDiagrams';
+import {
+  NUMERICAL_METHODS_DIAGRAM_KINDS,
+  NumericalMethodsPracticeSvgContent,
+  NumericalMethodsTopicSvgContent,
+} from './NumericalMethodsDiagrams';
+import {
+  MOLECULAR_DYNAMICS_DIAGRAM_KINDS,
+  MolecularDynamicsPracticeSvgContent,
+  MolecularDynamicsTopicSvgContent,
+} from './MolecularDynamicsDiagrams';
+import {
+  CELESTIAL_MECHANICS_DIAGRAM_KINDS,
+  CelestialMechanicsPracticeSvgContent,
+  CelestialMechanicsTopicSvgContent,
+} from './CelestialMechanicsDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1315,6 +1330,9 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isContinuumMechanics = CONTINUUM_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
   const isSpecialRelativity = SPECIAL_RELATIVITY_DIAGRAM_KINDS.has(spec.kind);
   const isStatisticalMechanics = STATISTICAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
+  const isNumericalMethods = NUMERICAL_METHODS_DIAGRAM_KINDS.has(spec.kind);
+  const isMolecularDynamics = MOLECULAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
+  const isCelestialMechanics = CELESTIAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1391,6 +1409,12 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <SpecialRelativityTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isStatisticalMechanics ? (
           <StatisticalMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isNumericalMethods ? (
+          <NumericalMethodsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isMolecularDynamics ? (
+          <MolecularDynamicsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isCelestialMechanics ? (
+          <CelestialMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1865,6 +1889,21 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'sm-canonical-ladder-q' ||
             diagram.kind === 'sm-maxwell-speeds-q') && (
             <StatisticalMechanicsPracticeSvgContent diagram={diagram} w={w} h={h} />
+          )}
+          {(diagram.kind === 'nm-euler-rk4-step-q' ||
+            diagram.kind === 'nm-verlet-symplectic-q' ||
+            diagram.kind === 'nm-stability-region-q') && (
+            <NumericalMethodsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'md-lj-well-q' ||
+            diagram.kind === 'md-pbc-min-image-q' ||
+            diagram.kind === 'md-msd-rdf-q') && (
+            <MolecularDynamicsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'cel-cr3bp-hill-q' ||
+            diagram.kind === 'cel-roche-tides-q' ||
+            diagram.kind === 'cel-resonance-secular-q') && (
+            <CelestialMechanicsPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

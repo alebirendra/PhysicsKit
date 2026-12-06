@@ -1217,7 +1217,125 @@ test('searching "liouville equation", "canonical ensemble", "equipartition theor
   );
 });
 
+test('searching "runge-kutta", "velocity-verlet", "symplectic", and "32.16" finds Chapter 32 topics and simulations', () => {
+  const rkResults = searchPhysicsContent('runge-kutta');
+  assert.ok(
+    rkResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'nm-rk4'),
+    'should find Section 32.6 Fourth-order Runge-Kutta method topic',
+  );
+  assert.ok(
+    rkResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'nm-euler-rk4'),
+    'should find nm-euler-rk4 simulation',
+  );
 
+  const verletResults = searchPhysicsContent('velocity-verlet');
+  assert.ok(
+    verletResults.some((r) => r.params?.topicId === 'nm-verlet-algorithms'),
+    'should find Section 32.12 Verlet and velocity-Verlet algorithms topic',
+  );
+  assert.ok(
+    verletResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'nm-symplectic-verlet'),
+    'should find nm-symplectic-verlet simulation',
+  );
 
+  const sympResults = searchPhysicsContent('symplectic');
+  assert.ok(
+    sympResults.some((r) => r.params?.topicId === 'nm-symplectic'),
+    'should find Section 32.11 Symplectic integrators topic',
+  );
 
+  const sec32Results = searchPhysicsContent('32.16');
+  assert.ok(
+    sec32Results.some((r) => r.params?.topicId === 'nm-computational-vis'),
+    'should match Section 32.16 Computational visualization topic',
+  );
+});
+
+test('searching "lennard-jones", "periodic boundary", "radial distribution", "mean-square displacement", and "33.17" finds Chapter 33 topics and simulations', () => {
+  const ljResults = searchPhysicsContent('lennard-jones');
+  assert.ok(
+    ljResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'md-lennard-jones'),
+    'should find Section 33.4 Lennard-Jones potential topic',
+  );
+  assert.ok(
+    ljResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'md-lennard-jones-forces'),
+    'should find md-lennard-jones-forces simulation',
+  );
+
+  const pbcResults = searchPhysicsContent('periodic boundary');
+  assert.ok(
+    pbcResults.some((r) => r.params?.topicId === 'md-periodic-boundary'),
+    'should find Section 33.8 Periodic boundary conditions topic',
+  );
+  assert.ok(
+    pbcResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'md-pbc-verlet'),
+    'should find md-pbc-verlet simulation',
+  );
+
+  const rdfResults = searchPhysicsContent('radial distribution');
+  assert.ok(
+    rdfResults.some((r) => r.params?.topicId === 'md-radial-distribution'),
+    'should find Section 33.14 Radial distribution functions topic',
+  );
+  assert.ok(
+    rdfResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'md-structure-transport'),
+    'should find md-structure-transport simulation',
+  );
+
+  const msdResults = searchPhysicsContent('mean-square displacement');
+  assert.ok(
+    msdResults.some((r) => r.params?.topicId === 'md-msd'),
+    'should find Section 33.15 Mean-square displacement topic',
+  );
+
+  const sec33Results = searchPhysicsContent('33.17');
+  assert.ok(
+    sec33Results.some((r) => r.params?.topicId === 'md-statistical-analysis'),
+    'should match Section 33.17 Statistical analysis of trajectories topic',
+  );
+});
+
+test('searching "lagrange points", "roche limit", "tidal interactions", "orbital resonances", and "34.11" finds Chapter 34 topics and simulations', () => {
+  const lagrangeResults = searchPhysicsContent('lagrange points');
+  assert.ok(
+    lagrangeResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'cel-lagrange-points'),
+    'should find Section 34.4 Lagrange points topic',
+  );
+  assert.ok(
+    lagrangeResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cel-cr3bp-lagrange-hill'),
+    'should find cel-cr3bp-lagrange-hill simulation',
+  );
+
+  const rocheResults = searchPhysicsContent('roche limit');
+  assert.ok(
+    rocheResults.some((r) => r.params?.topicId === 'cel-roche-limit'),
+    'should find Section 34.6 Roche limit topic',
+  );
+  assert.ok(
+    rocheResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cel-roche-tides'),
+    'should find cel-roche-tides simulation',
+  );
+
+  const tidalResults = searchPhysicsContent('tidal interactions');
+  assert.ok(
+    tidalResults.some((r) => r.params?.topicId === 'cel-tidal-interactions'),
+    'should find Section 34.7 Tidal interactions topic',
+  );
+
+  const resResults = searchPhysicsContent('orbital resonances');
+  assert.ok(
+    resResults.some((r) => r.params?.topicId === 'cel-orbital-resonances'),
+    'should find Section 34.10 Orbital resonances topic',
+  );
+  assert.ok(
+    resResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cel-perturbations-resonances'),
+    'should find cel-perturbations-resonances simulation',
+  );
+
+  const sec34Results = searchPhysicsContent('34.11');
+  assert.ok(
+    sec34Results.some((r) => r.params?.topicId === 'cel-planetary-stability'),
+    'should match Section 34.11 Planetary stability topic',
+  );
+});
 

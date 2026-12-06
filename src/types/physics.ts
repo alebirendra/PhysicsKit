@@ -138,7 +138,19 @@ export type SimulationId =
   | 'sm-phase-liouville'
   | 'sm-ensembles-partition'
   | 'sm-equipartition-maxwell'
-  | 'sm-ergodic-entropy';
+  | 'sm-ergodic-entropy'
+  | 'nm-euler-rk4'
+  | 'nm-adaptive-oscillator'
+  | 'nm-symplectic-verlet'
+  | 'nm-central-chaos'
+  | 'md-lennard-jones-forces'
+  | 'md-pbc-verlet'
+  | 'md-nvt-thermostat-barostat'
+  | 'md-structure-transport'
+  | 'cel-nbody-three-body'
+  | 'cel-cr3bp-lagrange-hill'
+  | 'cel-roche-tides'
+  | 'cel-perturbations-resonances';
 
 export interface Vector2D {
   x: number;
@@ -674,7 +686,51 @@ export interface TopicDiagramSpec {
     | 'sm-maxwell-boltzmann'
     | 'sm-ergodic-hypothesis'
     | 'sm-boltzmann-entropy'
-    | 'sm-stat-interp-mechanics';
+    | 'sm-stat-interp-mechanics'
+    | 'nm-numerical-eom'
+    | 'nm-ivp'
+    | 'nm-euler-method'
+    | 'nm-modified-euler'
+    | 'nm-runge-kutta'
+    | 'nm-rk4'
+    | 'nm-adaptive-stepping'
+    | 'nm-oscillators'
+    | 'nm-central-force'
+    | 'nm-rigid-body'
+    | 'nm-symplectic'
+    | 'nm-verlet-algorithms'
+    | 'nm-energy-errors'
+    | 'nm-stability-convergence'
+    | 'nm-chaos-sensitivity'
+    | 'nm-computational-vis'
+    | 'md-intro-md'
+    | 'md-many-particle'
+    | 'md-interatomic-potentials'
+    | 'md-lennard-jones'
+    | 'md-coulomb-interactions'
+    | 'md-equations-of-motion'
+    | 'md-time-integration'
+    | 'md-periodic-boundary'
+    | 'md-neighbor-lists'
+    | 'md-microcanonical-nve'
+    | 'md-thermostats'
+    | 'md-barostats'
+    | 'md-temperature-pressure'
+    | 'md-radial-distribution'
+    | 'md-msd'
+    | 'md-diffusion-transport'
+    | 'md-statistical-analysis'
+    | 'cel-two-three-body'
+    | 'cel-nbody-problem'
+    | 'cel-cr3bp'
+    | 'cel-lagrange-points'
+    | 'cel-hill-regions'
+    | 'cel-roche-limit'
+    | 'cel-tidal-interactions'
+    | 'cel-orbital-perturbations'
+    | 'cel-secular-perturbations'
+    | 'cel-orbital-resonances'
+    | 'cel-planetary-stability';
   caption: string;
 }
 
@@ -839,7 +895,16 @@ export interface PracticeQuestion {
           | 'sr-energy-triangle'
           | 'sm-liouville-patch-q'
           | 'sm-canonical-ladder-q'
-          | 'sm-maxwell-speeds-q';
+          | 'sm-maxwell-speeds-q'
+          | 'nm-euler-rk4-step-q'
+          | 'nm-verlet-symplectic-q'
+          | 'nm-stability-region-q'
+          | 'md-lj-well-q'
+          | 'md-pbc-min-image-q'
+          | 'md-msd-rdf-q'
+          | 'cel-cr3bp-hill-q'
+          | 'cel-roche-tides-q'
+          | 'cel-resonance-secular-q';
         title: string;
       };
   options?: string[];

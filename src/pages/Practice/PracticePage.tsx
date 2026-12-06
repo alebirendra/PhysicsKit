@@ -181,6 +181,9 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'continuum-mechanics', label: 'Ch. 29 · Continuum' },
               { id: 'special-relativity', label: 'Ch. 30 · Relativity' },
               { id: 'statistical-mechanics', label: 'Ch. 31 · Stat. Mech.' },
+              { id: 'numerical-methods', label: 'Ch. 32 · Numerical' },
+              { id: 'molecular-dynamics', label: 'Ch. 33 · Molecular Dyn.' },
+              { id: 'celestial-mechanics', label: 'Ch. 34 · Celestial Mech.' },
             ].map((ch) => (
               <button
                 key={ch.id}

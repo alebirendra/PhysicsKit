@@ -32,6 +32,9 @@ import { NonlinearDynamicsLab } from '../../simulations/nonlinearDynamics/Nonlin
 import { ContinuumMechanicsLab } from '../../simulations/continuumMechanics/ContinuumMechanicsLab';
 import { SpecialRelativityLab } from '../../simulations/specialRelativity/SpecialRelativityLab';
 import { StatisticalMechanicsLab } from '../../simulations/statisticalMechanics/StatisticalMechanicsLab';
+import { NumericalMethodsLab } from '../../simulations/numericalMethods/NumericalMethodsLab';
+import { MolecularDynamicsLab } from '../../simulations/molecularDynamics/MolecularDynamicsLab';
+import { CelestialMechanicsLab } from '../../simulations/celestialMechanics/CelestialMechanicsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -45,7 +48,13 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'statistical-mechanics'
+    simConfig?.chapterId === 'celestial-mechanics'
+      ? 'celestial-mechanics'
+      : simConfig?.chapterId === 'molecular-dynamics'
+      ? 'molecular-dynamics'
+      : simConfig?.chapterId === 'numerical-methods'
+      ? 'numerical-methods'
+      : simConfig?.chapterId === 'statistical-mechanics'
       ? 'statistical-mechanics'
       : simConfig?.chapterId === 'special-relativity'
       ? 'special-relativity'
@@ -108,7 +117,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'statistical-mechanics'
+    activeChapterId === 'celestial-mechanics'
+      ? 'Interactive Celestial Mechanics Lab'
+      : activeChapterId === 'molecular-dynamics'
+      ? 'Interactive Classical Molecular Dynamics Lab'
+      : activeChapterId === 'numerical-methods'
+      ? 'Interactive Numerical Methods Lab'
+      : activeChapterId === 'statistical-mechanics'
       ? 'Interactive Statistical Mechanics Lab'
       : activeChapterId === 'special-relativity'
       ? 'Interactive Special Relativity Lab'
@@ -470,6 +485,33 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 31 · Stat. Mech.
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('nm-euler-rk4')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'numerical-methods' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 32 · Numerical
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('md-lennard-jones-forces')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'molecular-dynamics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 33 · Molecular Dyn.
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('cel-nbody-three-body')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'celestial-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 34 · Celestial Mech.
+            </button>
           </div>
 
           <button
@@ -497,7 +539,25 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'statistical-mechanics' ? (
+      {activeChapterId === 'celestial-mechanics' ? (
+        <CelestialMechanicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'molecular-dynamics' ? (
+        <MolecularDynamicsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'numerical-methods' ? (
+        <NumericalMethodsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'statistical-mechanics' ? (
         <StatisticalMechanicsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

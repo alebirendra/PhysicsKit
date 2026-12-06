@@ -69,6 +69,12 @@ import { SPECIAL_RELATIVITY_TOPICS } from './subjects/classicalMechanics/special
 import { SPECIAL_RELATIVITY_EXERCISES } from './subjects/classicalMechanics/specialRelativity/exercises';
 import { STATISTICAL_MECHANICS_TOPICS } from './subjects/classicalMechanics/statisticalMechanics/topics';
 import { STATISTICAL_MECHANICS_EXERCISES } from './subjects/classicalMechanics/statisticalMechanics/exercises';
+import { NUMERICAL_METHODS_TOPICS } from './subjects/classicalMechanics/numericalMethods/topics';
+import { NUMERICAL_METHODS_EXERCISES } from './subjects/classicalMechanics/numericalMethods/exercises';
+import { MOLECULAR_DYNAMICS_TOPICS } from './subjects/classicalMechanics/molecularDynamics/topics';
+import { MOLECULAR_DYNAMICS_EXERCISES } from './subjects/classicalMechanics/molecularDynamics/exercises';
+import { CELESTIAL_MECHANICS_TOPICS } from './subjects/classicalMechanics/celestialMechanics/topics';
+import { CELESTIAL_MECHANICS_EXERCISES } from './subjects/classicalMechanics/celestialMechanics/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -110,6 +116,9 @@ export const SUBJECTS: SubjectItem[] = [
       'continuum-mechanics',
       'special-relativity',
       'statistical-mechanics',
+      'numerical-methods',
+      'molecular-dynamics',
+      'celestial-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -144,6 +153,9 @@ export const SUBJECTS: SubjectItem[] = [
       'continuum-mechanics-lab-suite',
       'special-relativity-lab-suite',
       'statistical-mechanics-lab-suite',
+      'numerical-methods-lab-suite',
+      'molecular-dynamics-lab-suite',
+      'celestial-mechanics-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -203,7 +215,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics'],
     status: 'available',
   },
   {
@@ -548,6 +560,39 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'numerical-methods-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Numerical Integration, Symplectic Verlet & Chaos Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive computational laboratories comparing Euler, Modified Euler, and RK4 stability, adaptive step-size control on stiff Van der Pol oscillators, symplectic Verlet vs. RK4 long-term energy preservation, plus Kepler orbit precession and double-pendulum Lyapunov divergence.',
+    chapterIds: ['numerical-methods'],
+    status: 'available',
+  },
+  {
+    id: 'molecular-dynamics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Classical Molecular Dynamics Simulation Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive atomistic laboratories exploring Lennard-Jones and screened Coulomb forces, periodic boundary conditions with Verlet neighbor lists, Berendsen/Langevin thermostats and NPT barostats, plus radial distribution g(r) and diffusive mean-square displacement.',
+    chapterIds: ['molecular-dynamics'],
+    status: 'available',
+  },
+  {
+    id: 'celestial-mechanics-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Celestial Mechanics & Three-Body Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive astrodynamics laboratories exploring 2/3/N-body gravitational choreography, CR3BP Lagrange equilibria and Hill zero-velocity regions, rigid vs. fluid Roche disruption with tidal bulges, plus J₂/Kozai secular cycles, orbital resonances, and Gladman Hill stability.',
+    chapterIds: ['celestial-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -555,7 +600,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics'],
     status: 'available',
   },
 ];
@@ -2632,6 +2677,215 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Statistical Mechanics Practice Set',
         refId: 'statistical-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'numerical-methods',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 32,
+    title: 'Numerical Methods for Classical Mechanics',
+    summary:
+      'Integrate equations of motion on discrete time meshes through initial-value state reductions, Euler and Modified Euler schemes, Runge-Kutta and RK4 stepping, adaptive tolerance control, oscillator and central-force orbits, rigid-body quaternion kinematics, symplectic Velocity-Verlet conservation, numerical stability, and chaotic shadow trajectories.',
+    estimatedMinutes: 150,
+    status: 'available',
+    learningObjectives: [
+      'Reduce arbitrary second-order Newton and Euler-Lagrange ODEs to first-order state-space initial-value systems ẏ = f(t, y).',
+      'Compare local and global truncation scaling across Explicit Euler O(Δt), Modified Euler O(Δt²), and Classical RK4 O(Δt⁴).',
+      'Design adaptive step-size controllers for stiff systems and geometric Velocity-Verlet symplectic steppers for long-horizon Hamiltonian flow.',
+      'Diagnose numerical energy drift, linear stability boundaries |R(hλ)| ≤ 1, quaternion norm preservation, and chaotic Lyapunov divergence.',
+    ],
+    keyEquations: [
+      {
+        label: 'Fourth-Order Runge-Kutta (RK4)',
+        latex: '\\mathbf{y}_{n+1} = \\mathbf{y}_n + \\frac{\\Delta t}{6}\\left(\\mathbf{k}_1 + 2\\mathbf{k}_2 + 2\\mathbf{k}_3 + \\mathbf{k}_4\\right)',
+        meaning: 'Combines four weighted slope stages per step to achieve fourth-order global accuracy O(Δt⁴).',
+      },
+      {
+        label: 'Velocity-Verlet Symplectic Integrator',
+        latex: '\\begin{aligned} x_{n+1} &= x_n + v_n\\Delta t + \\frac{1}{2}a_n\\Delta t^2 \\\\ v_{n+1} &= v_n + \\frac{1}{2}(a_n + a_{n+1})\\Delta t \\end{aligned}',
+        meaning: 'Time-reversible, volume-preserving phase-space stepper that bounds Hamiltonian energy error indefinitely.',
+      },
+      {
+        label: 'Linear Stability & Shadow Horizon',
+        latex: '|R(h\\lambda)| \\le 1, \\quad \\|\\delta\\mathbf{z}(t)\\| \\approx \\|\\delta\\mathbf{z}_0\\| e^{\\lambda_{\\max} t}',
+        meaning: 'Controls explicit step stability along oscillatory modes and finite predictability horizons in chaos.',
+      },
+    ],
+    topicIds: NUMERICAL_METHODS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'nm-euler-rk4',
+      'nm-adaptive-oscillator',
+      'nm-symplectic-verlet',
+      'nm-central-chaos',
+    ],
+    modules: [
+      ...NUMERICAL_METHODS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-nm-lab',
+        kind: 'simulation',
+        title: 'Interactive Numerical Methods Lab',
+        refId: 'nm-euler-rk4',
+      },
+      {
+        id: 'mod-nm-practice',
+        kind: 'exercise-set',
+        title: 'Numerical Methods Practice Set',
+        refId: 'numerical-methods',
+      },
+    ],
+  },
+  {
+    id: 'molecular-dynamics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 33,
+    title: 'Classical Molecular Dynamics',
+    summary:
+      'Simulate interacting many-atom liquids and solids from Lennard-Jones and screened Coulomb potentials through periodic minimum-image boxes, Verlet neighbor lists, NVE Velocity-Verlet integration, NVT thermostats and NPT barostats, virial pressure, radial distribution functions g(r), mean-square displacement, Einstein diffusion, and block statistical uncertainty.',
+    estimatedMinutes: 170,
+    status: 'available',
+    learningObjectives: [
+      'Formulate atomistic N-body dynamics from classical pair potentials (Lennard-Jones 12-6, Coulomb, and Yukawa screening) and reduced dimensionless MD units.',
+      'Implement periodic boundary conditions, minimum-image vector conventions, and Verlet neighbor-skin lists to eliminate surface artifacts in O(N) time.',
+      'Distinguish microcanonical NVE Velocity-Verlet trajectories from Berendsen/Langevin NVT thermostats and isotropic NPT barostats via kinetic temperature and virial pressure.',
+      'Extract local solvation structure g(r) and self-diffusion constants D from unwrapped mean-square displacement slopes.',
+      'Quantify correlated trajectory error bars using statistical inefficiency and block-averaging plateau analysis.',
+    ],
+    keyEquations: [
+      {
+        label: 'Lennard-Jones 12-6 Potential',
+        latex: 'U_{\\text{LJ}}(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^6\\right], \\quad r_{\\min} = 2^{1/6}\\sigma',
+        meaning: 'Pairs short-range Pauli repulsion with long-range London dispersion attraction.',
+      },
+      {
+        label: 'Minimum-Image Convention',
+        latex: '\\Delta x_{\\text{mic}} = \\Delta x - L\\,\\operatorname{round}\\!\\left(\\frac{\\Delta x}{L}\\right)',
+        meaning: 'Measures shortest separation across periodic box images when cutoff r_c < L/2.',
+      },
+      {
+        label: 'Kinetic Temperature & Virial Pressure',
+        latex: 'T = \\frac{2K}{N_{\\text{dof}} k_B}, \\quad P = \\rho k_B T + \\frac{1}{d V}\\sum_{i<j}\\mathbf{r}_{ij}\\cdot\\mathbf{F}_{ij}',
+        meaning: 'Links atomic velocities and intermolecular pair virials to macroscopic thermodynamic state.',
+      },
+      {
+        label: 'Radial Distribution Function',
+        latex: 'g(r) = \\frac{V}{N^2}\\left\\langle \\sum_{i\\neq j}\\delta\\!\\left(\\mathbf{r}-\\mathbf{r}_{ij}\\right)\\right\\rangle',
+        meaning: 'Measures normalized pair density in spherical or circular coordination shells around an atom.',
+      },
+      {
+        label: 'Einstein Self-Diffusion Relation',
+        latex: '\\text{MSD}(t) = \\langle |\\mathbf{r}_{\\text{unw}}(t) - \\mathbf{r}_{\\text{unw}}(0)|^2 \\rangle \\xrightarrow{t\\gg \\tau_c} 2dDt',
+        meaning: 'Extracts macroscopic diffusion coefficient D from the linear asymptotic slope of unwrapped displacements.',
+      },
+      {
+        label: 'Block-Averaging Standard Error',
+        latex: '\\sigma_{\\bar{A}} = \\sqrt{\\frac{\\tau_{\\text{corr}}}{T}\\,\\sigma_A^2} = \\sqrt{\\frac{s}{N_s}\\,\\sigma_A^2}',
+        meaning: 'Corrects naive trajectory error bars for serial autocorrelation time τ_corr.',
+      },
+    ],
+    topicIds: MOLECULAR_DYNAMICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'md-lennard-jones-forces',
+      'md-pbc-verlet',
+      'md-nvt-thermostat-barostat',
+      'md-structure-transport',
+    ],
+    modules: [
+      ...MOLECULAR_DYNAMICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-md-lab',
+        kind: 'simulation',
+        title: 'Interactive Classical Molecular Dynamics Lab',
+        refId: 'md-lennard-jones-forces',
+      },
+      {
+        id: 'mod-md-practice',
+        kind: 'exercise-set',
+        title: 'Classical Molecular Dynamics Practice Set',
+        refId: 'molecular-dynamics',
+      },
+    ],
+  },
+  {
+    id: 'celestial-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 34,
+    title: 'Celestial Mechanics',
+    summary:
+      'Master gravitational multi-body dynamics from integrable two-body barycenters through coupled three-body and N-body orbits, the Circular Restricted Three-Body Problem, collinear L₁–L₃ and equilateral L₄/L₅ Lagrange points, Hill zero-velocity forbidden regions, rigid vs. fluid Roche limits, tidal phase-lag migration, J₂/Kozai secular perturbations, mean-motion resonances, and Gladman planetary Hill stability.',
+    estimatedMinutes: 130,
+    status: 'available',
+    learningObjectives: [
+      'Contrast integrable two-body barycentric motion with non-integrable three-body and N-body gravitational dynamics and the virial Lagrange–Jacobi identity.',
+      'Derive co-rotating synodic CR3BP equations, locate L₁–L₅ Lagrange equilibria, and map Hill zero-velocity gateway thresholds via the Jacobi constant C_J.',
+      'Calculate rigid versus fluid Roche limits, tidal phase-lag spin-orbit migration torque direction, and eccentric tidal dissipation heating.',
+      'Analyze J₂ nodal/apsidal precession, Kozai–Lidov eccentricity-inclination exchanges, pendulum resonance libration, and Gladman planetary Hill stability.',
+    ],
+    keyEquations: [
+      {
+        label: 'Jacobi Constant & Synodic Potential',
+        latex: 'C_J = 2\\Omega_{\\text{eff}}(x,y) - v^2, \\quad \\Omega_{\\text{eff}} = \\frac{x^2+y^2}{2} + \\frac{1-\\mu}{r_1} + \\frac{\\mu}{r_2}',
+        meaning: 'Strictly conserved rotating-frame integral defining zero-velocity Hill boundaries.',
+      },
+      {
+        label: 'Rigid & Fluid Roche Limits',
+        latex: 'd_{\\text{rigid}} \\approx 1.26\\,R_p\\!\\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3}, \\quad d_{\\text{fluid}} \\approx 2.44\\,R_p\\!\\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3}',
+        meaning: 'Threshold distances below which primary tidal shear disrupts self-gravitating moons.',
+      },
+      {
+        label: 'Quadrupole Tidal Torque',
+        latex: '\\tau_{\\text{tide}} = \\frac{3}{2}\\frac{k_2 G M_s^2 R_p^5}{r^6}\\sin(2\\delta)',
+        meaning: 'Phase-lagged bulge transfers angular momentum between planetary spin and orbital radius.',
+      },
+      {
+        label: 'J₂ Secular Precession Rates',
+        latex: '\\dot{\\Omega} = -\\frac{3}{2}n J_2\\!\\left(\\frac{R_p}{p}\\right)^2\\cos i, \\quad \\dot{\\omega} = \\frac{3}{4}n J_2\\!\\left(\\frac{R_p}{p}\\right)^2(5\\cos^2 i - 1)',
+        meaning: 'Equatorial oblateness drives retrograde nodes and flips apsidal precession at 63.43°.',
+      },
+      {
+        label: 'Gladman Planetary Hill Stability',
+        latex: 'R_H = \\frac{a_1+a_2}{2}\\left(\\frac{m_1+m_2}{3M_*}\\right)^{1/3}, \\quad \\Delta a \\ge 2\\sqrt{3}\\,R_H',
+        meaning: 'Analytical separation threshold protecting coplanar circular two-planet pairs from close crossing.',
+      },
+    ],
+    topicIds: CELESTIAL_MECHANICS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'cel-nbody-three-body',
+      'cel-cr3bp-lagrange-hill',
+      'cel-roche-tides',
+      'cel-perturbations-resonances',
+    ],
+    modules: [
+      ...CELESTIAL_MECHANICS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-cel-lab',
+        kind: 'simulation',
+        title: 'Interactive Celestial Mechanics Lab',
+        refId: 'cel-nbody-three-body',
+      },
+      {
+        id: 'mod-cel-practice',
+        kind: 'exercise-set',
+        title: 'Celestial Mechanics Practice Set',
+        refId: 'celestial-mechanics',
       },
     ],
   },
@@ -6332,6 +6586,376 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'By Kronecker–Weyl equidistribution, an irrational winding covers the entire torus evenly.',
     },
   },
+  {
+    id: 'nm-euler-rk4',
+    chapterId: 'numerical-methods',
+    title: 'Euler, Modified Euler & RK4 Integrator Lab',
+    shortTitle: 'Euler vs. RK4',
+    summary:
+      'Compare explicit Euler energy blow-up, Heun second-order accuracy, and classical RK4 fourth-order precision against exact harmonic phase orbits as step size Δt varies.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe explicit Euler spiraling outward in phase space due to positive amplification |1 + iωΔt| > 1.',
+      'Verify fourth-order O(Δt⁴) global error reduction when halving step size in RK4.',
+    ],
+    relatedTopics: [
+      'Numerical solution of equations of motion',
+      'Initial-value problems',
+      'Euler method',
+      'Modified Euler method',
+      'Runge-Kutta methods',
+      'Fourth-order Runge-Kutta method',
+      'Stability and convergence',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{y}_{n+1} &= \\mathbf{y}_n + \\frac{\\Delta t}{6}\\big(\\mathbf{k}_1 + 2\\mathbf{k}_2 \\\\ &\\quad + 2\\mathbf{k}_3 + \\mathbf{k}_4\\big) \\end{aligned}',
+    quickCheck: {
+      prompt: 'When you halve step size Δt → Δt/2 in fourth-order RK4, global truncation error at fixed final time T drops approximately by a factor of:',
+      options: ['16 (2⁴)', '2', '4', '8'],
+      correctIndex: 0,
+      explanation: 'RK4 has global order O(Δt⁴), so halving Δt multiplies error by (1/2)⁴ = 1/16.',
+    },
+  },
+  {
+    id: 'nm-adaptive-oscillator',
+    chapterId: 'numerical-methods',
+    title: 'Adaptive Stepping & Stiff Oscillator Lab',
+    shortTitle: 'Adaptive & Rigid',
+    summary:
+      'Adjust local error tolerance and Van der Pol stiffness μ to watch embedded adaptive RK45 shrink Δt across sharp relaxation spikes while inspecting torque-free rigid-body inertia.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast constant-Δt inefficiency with embedded tolerance-controlled adaptive step sizing.',
+      'See how step size Δt(t) tightens automatically whenever acceleration curvature surges.',
+    ],
+    relatedTopics: [
+      'Adaptive time-stepping methods',
+      'Numerical integration of oscillators',
+      'Numerical rigid-body dynamics',
+    ],
+    keyEquationLatex:
+      '\\Delta t_{\\text{new}} = 0.9\\,\\Delta t\\left(\\frac{\\text{tol}}{\\|\\mathbf{e}\\|}\\right)^{1/5}',
+    quickCheck: {
+      prompt: 'Why does an adaptive integrator shrink step size Δt during the fast jump phase of a stiff Van der Pol oscillator?',
+      options: [
+        'Local curvature spikes raise error estimate ‖e‖ above tol, triggering step rejection and smaller Δt',
+        'Total time horizon reverses sign at inflection points',
+        'Nonlinearity μ forces kinetic energy to diverge to infinity',
+        'Adaptive methods only allow power-of-ten step counts',
+      ],
+      correctIndex: 0,
+      explanation: 'Rapid transitions create large higher derivatives; adaptive control reduces Δt only where needed to stay under tol.',
+    },
+  },
+  {
+    id: 'nm-symplectic-verlet',
+    chapterId: 'numerical-methods',
+    title: 'Symplectic Velocity-Verlet vs. RK4 Energy Lab',
+    shortTitle: 'Symplectic Verlet',
+    summary:
+      'Integrate a large-amplitude nonlinear pendulum over long horizons to contrast RK4 secular energy drift against bounded symplectic energy oscillation in Velocity-Verlet.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe non-symplectic RK4 exhibiting monotonic secular drift in long-time Hamiltonian integrations.',
+      'Confirm that Velocity-Verlet preserves a nearby shadow Hamiltonian with zero secular drift.',
+    ],
+    relatedTopics: [
+      'Symplectic integrators',
+      'Verlet and velocity-Verlet algorithms',
+      'Energy conservation and numerical errors',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_{n+1} &= v_n + \\frac{1}{2}(a_n + a_{n+1})\\Delta t \\\\ |\\Delta E/E_0| &\\le C\\Delta t^2 \\end{aligned}',
+    quickCheck: {
+      prompt: 'Over 10,000 orbital periods, why is second-order Velocity-Verlet preferred over non-symplectic fourth-order RK4?',
+      options: [
+        'Verlet preserves phase-space symplectic 2-form so energy error stays bounded instead of drifting secularly',
+        'Verlet uses floating-point numbers with double the bit width',
+        'RK4 cannot evaluate gravitational square roots',
+        'Verlet enforces zero truncation error at every step',
+      ],
+      correctIndex: 0,
+      explanation: 'Symplectic integrators conserve a perturbed shadow Hamiltonian exactly, preventing long-term energy spiral.',
+    },
+  },
+  {
+    id: 'nm-central-chaos',
+    chapterId: 'numerical-methods',
+    title: 'Central-Force Orbits & Chaotic Sensitivity Lab',
+    shortTitle: 'Orbits & Chaos',
+    summary:
+      'Tune Kepler eccentricity and step size to separate Euler orbital spiral from Velocity-Verlet closed ellipses while tracking exponential Lyapunov divergence between twin double pendulums.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast non-symplectic perihelion drift against Verlet angular momentum and eccentricity fidelity.',
+      'Measure logarithmic divergence ln ‖δz(t)‖ and predictability horizon in chaotic double-pendulum integration.',
+    ],
+    relatedTopics: [
+      'Numerical solution of central-force problems',
+      'Chaos and numerical sensitivity',
+      'Computational visualization',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{a} &= -\\frac{\\mu}{r^3}\\mathbf{r} \\\\ \\lambda_{\\max} &\\approx \\frac{1}{t}\\ln\\frac{\\|\\delta\\mathbf{z}(t)\\|}{\\|\\delta\\mathbf{z}_0\\|} \\end{aligned}',
+    quickCheck: {
+      prompt: 'If a chaotic double pendulum has Lyapunov exponent λ ≈ 1.8 s⁻¹ and machine precision δ₀ ≈ 10⁻¹⁶, roughly when does pointwise numerical prediction saturate?',
+      options: [
+        'Near t_p ≈ ln(10¹⁶)/1.8 ≈ 20 seconds regardless of minor step tweaks',
+        'Never, because double precision is exact for analytic ODEs',
+        'Only after 10¹⁶ years',
+        'At t = 0.01 seconds before the first swing',
+      ],
+      correctIndex: 0,
+      explanation: 'Round-off noise grows as 10⁻¹⁶ e^{λt}, crossing O(1) radians around ln(10¹⁶)/λ ≈ 20 s.',
+    },
+  },
+  {
+    id: 'md-lennard-jones-forces',
+    chapterId: 'molecular-dynamics',
+    title: 'Lennard-Jones & Screened Coulomb Potentials Lab',
+    shortTitle: 'LJ & Coulomb',
+    summary:
+      'Tune well depth ε, core diameter σ, shifted cutoff r_c, and Yukawa Debye screening κ to inspect steep r⁻¹² repulsion, r⁻⁶ attraction, force zeros at 2^(1/6)σ, and long-range electrostatic screening.',
+    dimension: '2D',
+    learningObjectives: [
+      'Locate the equilibrium force zero r_min = 2^(1/6)σ and inflection separation where attractive force peaks.',
+      'Compare unshifted truncation against shifted potential U_shift(r) and bare 1/r vs. screened Yukawa electrostatics.',
+    ],
+    relatedTopics: [
+      'Introduction to molecular dynamics',
+      'Classical many-particle systems',
+      'Interatomic potentials',
+      'Lennard-Jones potential',
+      'Coulomb interactions',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} U_{\\text{LJ}} &= 4\\varepsilon\\big[(\\sigma/r)^{12}-(\\sigma/r)^6\\big] \\\\ U_{\\text{Yuk}} &= \\frac{q_1 q_2}{r}e^{-\\kappa r} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does raw potential truncation U(r > r_c) = 0 without shifting distort microcanonical NVE energy conservation?',
+      options: [
+        'Each atom crossing r = r_c experiences an unphysical step discontinuity (delta impulse) in potential energy',
+        'Pauli repulsion disappears at r = 2^(1/6)σ',
+        'Kinetic temperature becomes negative inside the core',
+        'Debye screening length diverges to infinity',
+      ],
+      correctIndex: 0,
+      explanation: 'A step jump ΔU at r_c creates an impulsive error every time a pair enters or exits the cutoff sphere.',
+    },
+  },
+  {
+    id: 'md-pbc-verlet',
+    chapterId: 'molecular-dynamics',
+    title: 'Periodic Boundaries, Neighbor Lists & NVE Box Lab',
+    shortTitle: 'PBC & Verlet Box',
+    summary:
+      'Simulate a 2D Lennard-Jones fluid inside a periodic simulation box with minimum-image wrapping, Verlet neighbor-skin radius r_list, and Velocity-Verlet NVE energy conservation.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe atoms seamlessly wrapping across opposite box boundaries while minimum-image vectors avoid wall collisions.',
+      'Compare O(N²) all-pairs force checks against O(N) Verlet neighbor-list candidates inside the skin circle.',
+    ],
+    relatedTopics: [
+      'Equations of motion',
+      'Time integration algorithms',
+      'Periodic boundary conditions',
+      'Neighbor lists',
+      'Microcanonical ensemble simulations',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\Delta x_{\\text{mic}} &= \\Delta x \\\\ &\\quad - L\\operatorname{round}(\\Delta x/L) \\\\ N_{\\text{list}} &\\ll \\tfrac{1}{2}N(N-1) \\end{aligned}',
+    quickCheck: {
+      prompt: 'What is the maximum valid interaction cutoff r_c in a cubic or square periodic box of side length L?',
+      options: ['r_c < L/2 (half the box length)', 'r_c = L', 'r_c = 2L', 'r_c = 0.9 L'],
+      correctIndex: 0,
+      explanation: 'When r_c < L/2, each particle interacts with at most one nearest periodic image of any neighbor.',
+    },
+  },
+  {
+    id: 'md-nvt-thermostat-barostat',
+    chapterId: 'molecular-dynamics',
+    title: 'Thermostats, Barostats & Virial Pressure Lab',
+    shortTitle: 'NVT & NPT Control',
+    summary:
+      'Switch between NVE, Berendsen velocity rescaling, Langevin stochastic thermostatting, and isotropic NPT barostat box-scaling while monitoring kinetic temperature and virial pressure.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast NVE energy conservation against Berendsen exponential relaxation and canonical Langevin fluctuations.',
+      'Track instantaneous kinetic temperature T(t), virial pressure P(t), and dynamic box length L(t) in NPT equilibration.',
+    ],
+    relatedTopics: [
+      'Thermostats',
+      'Barostats',
+      'Temperature and pressure calculations',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} T &= \\frac{2K}{N_{\\text{dof}}k_B} \\\\ P &= \\rho k_B T \\\\ &\\quad + \\frac{1}{2A}\\sum_{i<j}\\mathbf{r}_{ij}\\cdot\\mathbf{F}_{ij} \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does a Berendsen weak-coupling thermostat not sample the exact canonical NVT ensemble despite matching target average temperature?',
+      options: [
+        'It suppresses natural canonical kinetic-energy fluctuations rather than generating Maxwell-Boltzmann variance',
+        'It reverses the sign of the intermolecular virial sum',
+        'It removes all center-of-mass momentum drift at t = 0',
+        'It forces every atom to have identical speed',
+      ],
+      correctIndex: 0,
+      explanation: 'Deterministic velocity rescaling damps energy fluctuations, making variance narrower than true canonical k_B T² C_V.',
+    },
+  },
+  {
+    id: 'md-structure-transport',
+    chapterId: 'molecular-dynamics',
+    title: 'Radial Distribution g(r), MSD & Block Statistics Lab',
+    shortTitle: 'g(r), MSD & Stats',
+    summary:
+      'Adjust fluid density ρ* and temperature T* to inspect coordination peaks in g(r), ballistic-to-diffusive t² → 4Dt crossover in unwrapped MSD, Einstein diffusion D*, and block-averaging error convergence.',
+    dimension: '2D',
+    learningObjectives: [
+      'Interpret the excluded core g(r < σ) = 0, first solvation peak, and coordination number n₁.',
+      'Measure self-diffusion D* from the linear asymptotic MSD slope and diagnose serial correlation via block error plateaus.',
+    ],
+    relatedTopics: [
+      'Radial distribution functions',
+      'Mean-square displacement',
+      'Diffusion and transport',
+      'Statistical analysis of trajectories',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} g(r) &\\xrightarrow{r\\to\\infty} 1 \\\\ \\text{MSD}(t) &\\xrightarrow{\\text{2D}} 4 D t \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why must atomic coordinates be unwrapped across periodic boundaries before computing mean-square displacement MSD(t)?',
+      options: [
+        'Wrapped coordinates stay bounded inside [0, L), preventing MSD from growing as 2dDt during diffusion',
+        'Unwrapping changes the Lennard-Jones well depth ε',
+        'Wrapped coordinates always have zero kinetic energy',
+        'Minimum-image distance diverges as r → ∞',
+      ],
+      correctIndex: 0,
+      explanation: 'Wrapping resets coordinates at box walls, capping |r_wrap(t) - r(0)|² near L²/6 instead of growing linearly in time.',
+    },
+  },
+  {
+    id: 'cel-nbody-three-body',
+    chapterId: 'celestial-mechanics',
+    title: 'Two-Body, Three-Body & N-Body Gravitational Orbits Lab',
+    shortTitle: '2/3/N-Body Orbits',
+    summary:
+      'Simulate two-body barycentric ellipses, the Chenciner–Montgomery figure-8 three-body choreography, equilateral Lagrange triangles, and hierarchical 4-body systems while verifying total energy and angular momentum conservation.',
+    dimension: '2D',
+    learningObjectives: [
+      'Compare integrable barycentric two-body motion against coupled three-body and hierarchical N-body trajectories.',
+      'Track virial kinetic-potential exchange K(t), U(t), total energy E(t), angular momentum L_z, and barycenter invariance.',
+    ],
+    relatedTopics: [
+      'Two-body and three-body systems',
+      'N-body gravitational problem',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\ddot{\\mathbf{r}}_i &= -G\\sum_{j\\neq i}\\frac{m_j\\mathbf{r}_{ij}}{|\\mathbf{r}_{ij}|^3} \\\\ 2K + U &= \\frac{1}{2}\\ddot{I} \\end{aligned}',
+    quickCheck: {
+      prompt: 'For an isolated N-body gravitational system with zero net external force, which center-of-mass quantity remains constant?',
+      options: [
+        'Barycenter position (in COM rest frame), linear momentum P, angular momentum L, and total energy E',
+        'Individual kinetic energy of the heaviest star',
+        'Pairwise distance between every two bodies in all chaotic orbits',
+        'Only the gravitational potential U(t)',
+      ],
+      correctIndex: 0,
+      explanation: 'Internal Newton third-law pairs cancel strictly, conserving P, L, E, and keeping the barycenter stationary in its rest frame.',
+    },
+  },
+  {
+    id: 'cel-cr3bp-lagrange-hill',
+    chapterId: 'celestial-mechanics',
+    title: 'CR3BP, Lagrange Points & Hill Zero-Velocity Regions Lab',
+    shortTitle: 'CR3BP & Hill Regions',
+    summary:
+      'Explore synodic Circular Restricted Three-Body dynamics across tadpole, horseshoe, and L₁ gateway trajectories while tuning mass ratio μ and Jacobi constant C_J to open or seal Hill zero-velocity bottlenecks.',
+    dimension: '2D',
+    learningObjectives: [
+      'Locate collinear saddle equilibria L₁–L₃ and equilateral points L₄, L₅ and test Routh stability across μ_Routh ≈ 0.03852.',
+      'Observe forbidden Hill regions 2Ω_eff(x, y) < C_J shrink sequentially as C_J drops below C_{L1}, C_{L2}, and C_{L3}.',
+    ],
+    relatedTopics: [
+      'Restricted three-body problem',
+      'Lagrange points',
+      'Hill’s regions',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} C_J &= 2\\Omega_{\\text{eff}} - v^2 \\\\ L_4,L_5 &= \\left(\\tfrac{1}{2}-\\mu, \\pm\\tfrac{\\sqrt{3}}{2}\\right) \\end{aligned}',
+    quickCheck: {
+      prompt: 'In what order do Hill zero-velocity neck gateways unlock as a spacecraft’s Jacobi constant C_J decreases?',
+      options: [
+        'L₁ opens first, followed by L₂, then L₃, and finally L₄/L₅ vanish',
+        'L₄ and L₅ open before L₁',
+        'L₃ opens first regardless of mass parameter μ',
+        'All five equilibria unlock at identical Jacobi value C_J = 3',
+      ],
+      correctIndex: 0,
+      explanation: 'The Lagrange constants satisfy C_{L1} > C_{L2} > C_{L3} > C_{L4} = C_{L5} whenever 0 < μ < 0.5.',
+    },
+  },
+  {
+    id: 'cel-roche-tides',
+    chapterId: 'celestial-mechanics',
+    title: 'Roche Limits, Tidal Bulges & Phase-Lag Migration Lab',
+    shortTitle: 'Roche Limit & Tides',
+    summary:
+      'Vary orbital separation d/R_p, density ratio ρ_p/ρ_s, Love number k₂, and tidal lag δ to cross the fluid and rigid Roche boundaries, flip orbital migration between outward expansion and inward decay, and inspect tidal heating power.',
+    dimension: '2D',
+    learningObjectives: [
+      'Distinguish the rigid Roche threshold (1.26 R_p (ρ_p/ρ_s)^{1/3}) from the self-consistently elongated fluid limit (2.44 R_p (ρ_p/ρ_s)^{1/3}).',
+      'Connect positive vs. negative tidal phase lag δ to angular momentum transfer direction and steep 1/r^{15/2} tidal heating.',
+    ],
+    relatedTopics: [
+      'Roche limit',
+      'Tidal interactions',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} d_{\\text{flu}} &\\approx 2.44 R_p\\!\\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3} \\\\ \\tau &\\propto \\frac{k_2}{r^6}\\sin(2\\delta) \\end{aligned}',
+    quickCheck: {
+      prompt: 'If a planet orbits slower than its moon (ω_spin < n_orb), giving negative phase lag δ < 0, what happens to the moon’s orbit?',
+      options: [
+        'Tidal torque brakes the moon’s orbital motion, causing inward orbital decay (da/dt < 0)',
+        'The moon migrates outward indefinitely',
+        'The Roche limit vanishes',
+        'Tidal torque pushes the moon perpendicular to the orbital plane',
+      ],
+      correctIndex: 0,
+      explanation: 'A lagging bulge pulls backward on the moon, draining orbital angular momentum and spiraling the moon inward (as with Phobos).',
+    },
+  },
+  {
+    id: 'cel-perturbations-resonances',
+    chapterId: 'celestial-mechanics',
+    title: 'Orbital Perturbations, Kozai Cycles & Resonances Lab',
+    shortTitle: 'Perturbations & Resonances',
+    summary:
+      'Analyze J₂ nodal and apsidal precession across critical inclination 63.4°, Kozai–Lidov eccentricity cycles above 39.2°, pendulum phase-island libration across 2:1 / 3:2 / 4:3 / 5:2 resonances, and Gladman planetary Hill stability.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify retrograde nodal drift Ω̇ < 0 and the apsidal precession sign flip across i_crit = 63.43°.',
+      'Separate bounded resonant angle libration from circulation across the pendulum separatrix and evaluate Δa / R_H stability.',
+    ],
+    relatedTopics: [
+      'Orbital perturbations',
+      'Secular perturbations',
+      'Orbital resonances',
+      'Planetary stability',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\dot{\\omega} &\\propto J_2(5\\cos^2 i - 1) \\\\ \\Delta a &\\ge 2\\sqrt{3}\\,R_H \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why is i_crit ≈ 63.43° prized for elliptical Molniya communication satellites orbiting an oblate Earth?',
+      options: [
+        '5 cos² i − 1 = 0 eliminates J₂ apsidal rotation (ω̇ = 0), freezing apogee over the target hemisphere',
+        'Nodal precession becomes infinite at 63.43°',
+        'Atmospheric drag turns positive at 63.43°',
+        'Earth’s gravitational constant G drops to zero there',
+      ],
+      correctIndex: 0,
+      explanation: 'At cos² i = 1/5, secular J₂ rotation of the argument of periapsis vanishes identically.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -6366,6 +6990,9 @@ export const TOPICS: TopicItem[] = [
   ...CONTINUUM_MECHANICS_TOPICS,
   ...SPECIAL_RELATIVITY_TOPICS,
   ...STATISTICAL_MECHANICS_TOPICS,
+  ...NUMERICAL_METHODS_TOPICS,
+  ...MOLECULAR_DYNAMICS_TOPICS,
+  ...CELESTIAL_MECHANICS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -6399,6 +7026,9 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...CONTINUUM_MECHANICS_EXERCISES,
   ...SPECIAL_RELATIVITY_EXERCISES,
   ...STATISTICAL_MECHANICS_EXERCISES,
+  ...NUMERICAL_METHODS_EXERCISES,
+  ...MOLECULAR_DYNAMICS_EXERCISES,
+  ...CELESTIAL_MECHANICS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

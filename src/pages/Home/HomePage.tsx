@@ -57,8 +57,11 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const continuumMechanicsChapter = CHAPTERS.find((c) => c.id === 'continuum-mechanics');
   const specialRelativityChapter = CHAPTERS.find((c) => c.id === 'special-relativity');
   const statisticalMechanicsChapter = CHAPTERS.find((c) => c.id === 'statistical-mechanics');
+  const numericalMethodsChapter = CHAPTERS.find((c) => c.id === 'numerical-methods');
+  const molecularDynamicsChapter = CHAPTERS.find((c) => c.id === 'molecular-dynamics');
+  const celestialMechanicsChapter = CHAPTERS.find((c) => c.id === 'celestial-mechanics');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['nd-maps-chaos-lorenz', 'cm-euler-bernoulli-vortex', 'sr-lorentz-minkowski', 'sm-phase-liouville'].includes(s.id),
+    ['sm-phase-liouville', 'nm-euler-rk4', 'md-lennard-jones-forces', 'cel-cr3bp-lagrange-hill'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -250,6 +253,24 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const smProgressPct = statisticalMechanicsChapter
     ? Math.round((statisticalMechanicsDone / Math.max(1, statisticalMechanicsChapter.topicIds.length)) * 100)
     : 0;
+  const numericalMethodsDone = numericalMethodsChapter
+    ? numericalMethodsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const nmProgressPct = numericalMethodsChapter
+    ? Math.round((numericalMethodsDone / Math.max(1, numericalMethodsChapter.topicIds.length)) * 100)
+    : 0;
+  const molecularDynamicsDone = molecularDynamicsChapter
+    ? molecularDynamicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const mdProgressPct = molecularDynamicsChapter
+    ? Math.round((molecularDynamicsDone / Math.max(1, molecularDynamicsChapter.topicIds.length)) * 100)
+    : 0;
+  const celestialMechanicsDone = celestialMechanicsChapter
+    ? celestialMechanicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const celProgressPct = celestialMechanicsChapter
+    ? Math.round((celestialMechanicsDone / Math.max(1, celestialMechanicsChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -268,7 +289,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian &amp; Orbital Mechanics, Simple Harmonic Motion, Damped &amp; Forced Oscillations, Coupled Oscillations &amp; Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry &amp; Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics &amp; Chaos, Continuum Mechanics, Special Relativity, and Statistical Mechanics.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian &amp; Orbital Mechanics, Simple Harmonic Motion, Damped &amp; Forced Oscillations, Coupled Oscillations &amp; Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry &amp; Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics &amp; Chaos, Continuum Mechanics, Special Relativity, Statistical Mechanics, Numerical Methods, Classical Molecular Dynamics, and Celestial Mechanics.
           </p>
 
           {/* Hero Search Bar */}
@@ -326,10 +347,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'statistical-mechanics' })}
+              onClick={() => onNavigate('chapter', { chapterId: 'celestial-mechanics' })}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>Ch. 31: Statistical Mechanics</span>
+              <span>Ch. 34: Celestial Mechanics</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
           </div>
@@ -368,7 +389,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: nonlinearDynamicsChapter, pct: ndProgressPct, unit: 'sections', featured: false },
             { ch: continuumMechanicsChapter, pct: cmProgressPct, unit: 'sections', featured: false },
             { ch: specialRelativityChapter, pct: srProgressPct, unit: 'sections', featured: false },
-            { ch: statisticalMechanicsChapter, pct: smProgressPct, unit: 'sections', featured: true },
+            { ch: statisticalMechanicsChapter, pct: smProgressPct, unit: 'sections', featured: false },
+            { ch: numericalMethodsChapter, pct: nmProgressPct, unit: 'sections', featured: false },
+            { ch: molecularDynamicsChapter, pct: mdProgressPct, unit: 'sections', featured: false },
+            { ch: celestialMechanicsChapter, pct: celProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -437,7 +461,13 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'statistical-mechanics'
+                    {sim.chapterId === 'celestial-mechanics'
+                      ? 'Celestial Mechanics Lab'
+                      : sim.chapterId === 'molecular-dynamics'
+                      ? 'Classical Molecular Dynamics Lab'
+                      : sim.chapterId === 'numerical-methods'
+                      ? 'Numerical Methods Lab'
+                      : sim.chapterId === 'statistical-mechanics'
                       ? 'Statistical Mechanics Lab'
                       : sim.chapterId === 'special-relativity'
                       ? 'Special Relativity Lab'
@@ -589,7 +619,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
         <div className="lg:col-span-5 space-y-4">
           <h2 className="text-xl font-bold text-slate-900">Popular Chapters</h2>
           <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
-            {CHAPTERS.slice(0, 31).map((ch) => (
+            {CHAPTERS.slice(0, 34).map((ch) => (
               <div key={ch.id} className="p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs text-slate-500">

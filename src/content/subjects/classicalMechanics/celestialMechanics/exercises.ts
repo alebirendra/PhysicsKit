@@ -1,0 +1,208 @@
+import type { PracticeQuestion } from '../../../../types/physics';
+
+export const CELESTIAL_MECHANICS_EXERCISES: PracticeQuestion[] = [
+  {
+    id: 'cel-q1',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-two-three-body',
+    difficulty: 'Easy',
+    type: 'numerical',
+    prompt:
+      'In a two-body binary with $m_1 = 3.0\\,M_\\odot$, $m_2 = 1.0\\,M_\\odot$, and total separation $a = 8.0\\text{ AU}$, how far is the primary star $m_1$ from the barycenter (in AU)?',
+    numericAnswer: 2.0,
+    numericTolerance: 0.05,
+    unit: 'AU',
+    explanation: 'The primary distance from the barycenter is a₁ = m₂ a / (m₁ + m₂) = 1.0 × 8.0 / 4.0 = 2.0 AU.',
+  },
+  {
+    id: 'cel-q2',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-nbody-problem',
+    difficulty: 'Easy',
+    type: 'multiple-choice',
+    prompt:
+      'A bound self-gravitating $N$-body cluster in steady virial equilibrium ($\\langle \\ddot{I} \\rangle = 0$) loses total energy $\\Delta E < 0$ to an escaping star. According to $E = -K = U/2$, what happens to the cluster core?',
+    options: [
+      'Its kinetic energy increases (it heats up) while its radius contracts',
+      'Its kinetic energy drops toward zero while it expands',
+      'Total potential energy becomes positive',
+      'Linear momentum conservation stops holding',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'Because E = −K for a virialized system, decreasing E (making E more negative) forces kinetic energy K to increase—negative gravitational heat capacity.',
+  },
+  {
+    id: 'cel-q3',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-cr3bp',
+    difficulty: 'Medium',
+    type: 'multiple-choice',
+    prompt:
+      'In the Circular Restricted Three-Body Problem written in the co-rotating synodic frame, which statement holds along every trajectory?',
+    options: [
+      'The Jacobi constant C_J = 2Ω_eff(x, y) − (ẋ² + ẏ²) is strictly conserved',
+      'The individual Keplerian energy of the test body around m₁ stays constant',
+      'Coriolis acceleration does positive work proportional to radial distance',
+      'Equilibrium points exist only when m₁ = m₂',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'Coriolis forces act perpendicular to rotating-frame velocity and perform zero work, so C_J = 2Ω_eff − v² is an exact constant of motion.',
+  },
+  {
+    id: 'cel-q4',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-lagrange-points',
+    difficulty: 'Medium',
+    type: 'multiple-choice',
+    prompt:
+      'For which mass parameter $\\mu = m_2/(m_1 + m_2)$ are the equilateral Trojan Lagrange points $L_4$ and $L_5$ linearly stable in the co-rotating plane?',
+    options: [
+      'μ < μ_Routh ≈ 0.03852',
+      'Only when μ = 0.5 exactly',
+      'For all 0.05 < μ < 0.5',
+      'Never; L₄ and L₅ are unstable saddles like L₁ and L₂',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'Routh’s linear stability analysis gives the critical mass threshold μ_Routh = (1 − √(23/27))/2 ≈ 0.03852.',
+  },
+  {
+    id: 'cel-q5',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-hill-regions',
+    difficulty: 'Medium',
+    type: 'diagram',
+    prompt:
+      'Inspect the Hill zero-velocity diagram. The spacecraft has Jacobi constant $C_J$ sitting strictly between $C_{L_1}$ and $C_{L_2}$ ($C_{L_2} < C_J < C_{L_1}$). What orbital motion is dynamically permitted?',
+    diagram: {
+      kind: 'cel-cr3bp-hill-q',
+      title: 'Hill Zero-Velocity Thresholds',
+    },
+    options: [
+      'Transit between m₁ and m₂ through the L₁ neck is open, while escape past L₂ remains forbidden',
+      'Neither L₁ transit nor L₂ escape is possible; the craft is locked near m₁',
+      'Both L₁ and L₂ gateways are open, allowing free escape to infinity',
+      'Transit is allowed only through L₃ on the opposite side of m₁',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'Because C_J < C_{L1}, the L₁ bottleneck opens for inter-primary transfer, while C_J > C_{L2} keeps the outer L₂ gateway sealed.',
+  },
+  {
+    id: 'cel-q6',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-roche-limit',
+    difficulty: 'Medium',
+    type: 'numerical',
+    prompt:
+      'A planet has density $\\rho_p = 8\\rho_s$ (eight times its fluid satellite’s density) and radius $R_p = 1.0\\text{ unit}$. Using $d_{\\text{fluid}} = 2.44\\,R_p(\\rho_p/\\rho_s)^{1/3}$, compute the fluid Roche limit in units of $R_p$.',
+    numericAnswer: 4.88,
+    numericTolerance: 0.06,
+    unit: 'R_p',
+    explanation: 'Since (ρ_p / ρ_s)^(1/3) = 8^(1/3) = 2, d_fluid = 2.44 × 2 R_p = 4.88 R_p.',
+  },
+  {
+    id: 'cel-q7',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-tidal-interactions',
+    difficulty: 'Medium',
+    type: 'diagram',
+    prompt:
+      'In the tidal-bulge schematic, a planet spins faster than its moon orbits ($\\omega_{\\text{spin}} > n$), carrying its tidal bulge ahead by phase lag $\\delta > 0$. What happens to the moon’s semi-major axis $a$ and the planet’s rotation period?',
+    diagram: {
+      kind: 'cel-roche-tides-q',
+      title: 'Tidal Phase-Lag Bulge Geometry',
+    },
+    options: [
+      'The moon migrates outward (da/dt > 0) and the planet’s rotation slows down',
+      'The moon spirals inward (da/dt < 0) and the planet spins up faster',
+      'The moon’s semi-major axis stays fixed while only inclination changes',
+      'Both bodies spin up simultaneously without changing orbital angular momentum',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'A leading bulge pulls the moon forward (positive orbital torque), increasing orbital angular momentum and expanding a while slowing planetary spin.',
+  },
+  {
+    id: 'cel-q8',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-orbital-perturbations',
+    difficulty: 'Easy',
+    type: 'multiple-choice',
+    prompt:
+      'To maximize the instantaneous rate of semi-major axis growth $da/dt$ using a fixed low-thrust engine aligned along the velocity vector ($T > 0$), where on an eccentric orbit should the spacecraft burn?',
+    options: [
+      'At periapsis, where orbital speed v is largest',
+      'At apoapsis, where orbital speed v is smallest',
+      'Equally effective at every true anomaly',
+      'At the ascending node regardless of eccentricity',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'By Gauss’s equation and the Oberth effect, dE/dt = F · v is maximized at periapsis where r is minimum and speed v is maximum.',
+  },
+  {
+    id: 'cel-q9',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-secular-perturbations',
+    difficulty: 'Hard',
+    type: 'multiple-choice',
+    prompt:
+      'For an oblate primary ($J_2 > 0$), a satellite at critical inclination $i_{\\text{crit}} = \\arccos(1/\\sqrt{5}) \\approx 63.43^\\circ$ has $\\dot{\\omega} = 0$. What is the sign of its $J_2$ apsidal precession rate $\\dot{\\omega}$ for a low-inclination equatorial orbit ($i = 15^\\circ$)?',
+    options: [
+      'Positive (prograde apsidal precession, since 5 cos² 15° − 1 > 0)',
+      'Negative (retrograde apsidal precession)',
+      'Zero for all prograde orbits with i < 90°',
+      'Infinite at i = 15°',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'For i < 63.43°, 5 cos² i > 1, making ω̇ = ¾ n J₂ (R_p/p)² (5 cos² i − 1) > 0 while nodal precession Ω̇ < 0.',
+  },
+  {
+    id: 'cel-q10',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-orbital-resonances',
+    difficulty: 'Medium',
+    type: 'numerical',
+    prompt:
+      'An inner planet orbits at $a_1 = 1.00\\text{ AU}$. Find the semi-major axis $a_2$ (in AU) of an outer companion locked in a $2:1$ mean-motion resonance ($T_2 / T_1 = 2$).',
+    numericAnswer: 1.587,
+    numericTolerance: 0.02,
+    unit: 'AU',
+    explanation: 'By Kepler’s third law, a₂ / a₁ = (2/1)^(2/3) = 4^(1/3) ≈ 1.5874 AU.',
+  },
+  {
+    id: 'cel-q11',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-orbital-resonances',
+    difficulty: 'Hard',
+    type: 'diagram',
+    prompt:
+      'In the resonant pendulum phase portrait $(\\phi_{\\text{res}}, \\dot{\\phi}_{\\text{res}})$, Trajectory A forms a closed loop around $\\phi_{\\text{res}} = 0$ inside the separatrix while Trajectory B sweeps continuously across all angles $[-\\pi, \\pi]$. Identify their dynamical states.',
+    diagram: {
+      kind: 'cel-resonance-secular-q',
+      title: 'Resonance Separatrix Phase Portrait',
+    },
+    options: [
+      'Trajectory A is librating inside the resonance; Trajectory B is circulating outside it',
+      'Trajectory A is unbound hyperbolic escape; Trajectory B is synchronous locking',
+      'Both trajectories are unstable saddles on the separatrix',
+      'Trajectory A violates conservation of the resonant Hamiltonian',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'Closed islands inside the separatrix correspond to bounded resonant libration, whereas unbounded phase motion outside represents circulation.',
+  },
+  {
+    id: 'cel-q12',
+    chapterId: 'celestial-mechanics',
+    topicId: 'cel-planetary-stability',
+    difficulty: 'Hard',
+    type: 'multiple-choice',
+    prompt:
+      'According to Gladman’s analytical Hill-stability criterion for two coplanar circular planets, what minimum orbital separation $\\Delta a = a_2 - a_1$ guarantees no close gravitational crossing?',
+    options: [
+      'Δa ≥ 2√3 R_H ≈ 3.464 R_H (in units of mutual Hill radius R_H)',
+      'Δa ≥ 0.5 R_H',
+      'Δa ≥ R_H regardless of planet masses',
+      'Stability holds for all Δa > 0 as long as e₁ = e₂ = 0',
+    ],
+    correctOptionIndex: 0,
+    explanation: 'Below Δa = 2√3 R_H, Jacobi integral Hill surfaces open between the two planets, permitting chaotic close encounters.',
+  },
+];

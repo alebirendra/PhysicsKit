@@ -46399,6 +46399,3991 @@ var SPECIAL_RELATIVITY_EXERCISES = [
 		explanation: "Because longitudinal effective mass is γ³m₀ while transverse effective mass is γm₀, a_⊥/a_∥ = γ² = 3² = 9."
 	}
 ];
+// src/content/subjects/classicalMechanics/statisticalMechanics/topics.ts
+var STATISTICAL_MECHANICS_TOPICS = [
+	{
+		id: "sm-micro-macro",
+		chapterId: "statistical-mechanics",
+		order: 1,
+		sectionNumber: "31.1",
+		title: "Microscopic and macroscopic descriptions",
+		shortDescription: "Bridging 6N deterministic particle coordinates with a handful of emergent thermodynamic state variables such as T, P, and U.",
+		conceptIntro: "In classical mechanics a gas of $N \\sim 10^{23}$ molecules is governed by Hamilton’s deterministic equations in $6N$ coordinates $(\\mathbf{q}_1,\\dots,\\mathbf{q}_N, \\mathbf{p}_1,\\dots,\\mathbf{p}_N)$. Tracking every collision is both impossible and unnecessary: macroscopic sensors average over huge numbers of degrees of freedom, revealing smooth state variables such as pressure $P$, temperature $T$, volume $V$, and internal energy $U$.",
+		physicalInterpretation: "Tiny molecular impulses hammer container walls billions of times per nanosecond; human gauges see only the rock-steady time and spatial average we call pressure.",
+		mathematicalFormulation: {
+			summary: "Macroscopic observables correspond to coarse-grained averages of microscopic phase functions, with relative fluctuations decaying as $1/\\sqrt{N}$.",
+			equations: [{
+				label: "Coarse-Graining & Fluctuation Scaling",
+				latex: "\\begin{aligned} A_{\\text{macro}} &= \\langle A(\\mathbf{q}, \\mathbf{p}) \\rangle \\\\ \\frac{\\sigma_A}{\\langle A \\rangle} &\\sim \\frac{1}{\\sqrt{N}} \\end{aligned}",
+				context: "For N ~ 10^23, relative thermal fluctuations are ~10^-11, explaining thermodynamic determinism."
+			}]
+		},
+		visualExplanation: {
+			description: "A dense 6N-dimensional cloud of gas molecules inside a vessel produces a steady macroscopic thermometer reading T and gauge pressure P.",
+			diagram: {
+				kind: "sm-micro-macro",
+				caption: "Coarse-graining 6N microscopic coordinates into macroscopic temperature T and pressure P."
+			}
+		},
+		workedExample: {
+			title: "Relative Energy Fluctuation in a Sample",
+			problem: "An ideal gas sample contains $N = 10^{16}$ atoms. Estimate the typical order of magnitude of relative energy fluctuations $\\sigma_E / \\langle E \\rangle$.",
+			given: ["N = 10^{16}"],
+			steps: [{
+				explanation: "Apply the central-limit scaling law for additive thermodynamic quantities.",
+				math: "\\frac{\\sigma_E}{\\langle E \\rangle} \\sim \\frac{1}{\\sqrt{N}} = \\frac{1}{\\sqrt{10^{16}}} = 10^{-8}"
+			}],
+			answer: "Relative fluctuations are roughly 1 part in 10^8 (0.000001%)."
+		},
+		simulationId: "sm-phase-liouville",
+		checkYourUnderstanding: {
+			prompt: "Why do macroscopic thermodynamic laws appear deterministic even though underlying molecular collisions fluctuate wildly?",
+			options: [
+				"Relative fluctuations scale as 1/√N and vanish for macroscopic N ~ 10²³",
+				"Classical molecules stop moving at room temperature",
+				"Hamilton’s equations violate conservation of energy at large N",
+				"Pressure depends only on a single tagged particle"
+			],
+			correctIndex: 0,
+			explanation: "Averaging N independent degrees of freedom suppresses relative standard deviation by 1/√N."
+		},
+		keywords: [
+			"microscopic",
+			"macroscopic",
+			"coarse graining",
+			"fluctuations",
+			"31.1"
+		]
+	},
+	{
+		id: "sm-microstates-macrostates",
+		chapterId: "statistical-mechanics",
+		order: 2,
+		sectionNumber: "31.2",
+		title: "Microstates and macrostates",
+		shortDescription: "Combinatorial multiplicity Ω distinguishes exact particle configurations (microstates) from bulk constraints (macrostates).",
+		conceptIntro: "A microstate specifies the exact classical state of every particle—every position, momentum, or binary cell assignment—whereas a macrostate specifies only bulk constraints such as total energy $E$, volume $V$, particle number $N$, or left-half count $n_L$. An overwhelming majority of microstates belong to the equilibrium macrostate.",
+		physicalInterpretation: "Shuffling 100 coins almost never lands on 100 heads (1 microstate) but routinely lands near 50 heads (~10^29 microstates), driving spontaneous equilibrium.",
+		mathematicalFormulation: {
+			summary: "The multiplicity $\\Omega$ counts how many distinct microstates realize the same macrostate.",
+			equations: [{
+				label: "Binomial Two-Chamber Multiplicity",
+				latex: "\\begin{aligned} \\Omega(N, n_L) &= \\binom{N}{n_L} = \\frac{N!}{n_L!(N - n_L)!} \\\\ \\sum_{n_L=0}^{N} \\Omega(N, n_L) &= 2^N \\end{aligned}",
+				context: "Peak multiplicity occurs sharply at the symmetric macrostate n_L = N/2."
+			}]
+		},
+		visualExplanation: {
+			description: "Individual microstate arrangements cluster exponentially near the balanced n_L = N/2 macrostate.",
+			diagram: {
+				kind: "sm-microstates-macrostates",
+				caption: "Sharp binomial peak of multiplicity Ω(N, n_L) around the equilibrium macrostate."
+			}
+		},
+		workedExample: {
+			title: "Multiplicity Ratio for Six Gas Molecules",
+			problem: "Consider $N = 6$ distinguishable molecules distributed between left and right halves of a box. Compare the multiplicity of the balanced macrostate ($n_L = 3$) against the cornered macrostate ($n_L = 0$).",
+			given: ["N = 6", "n_L = 3\\text{ vs. }0"],
+			steps: [{
+				explanation: "Evaluate the binomial coefficient for both macrostates.",
+				math: "\\Omega(6, 3) = \\frac{6!}{3!3!} = 20, \\quad \\Omega(6, 0) = \\binom{6}{0} = 1"
+			}],
+			answer: "The balanced macrostate is 20 times more numerous (20 microstates vs. 1)."
+		},
+		simulationId: "sm-ergodic-entropy",
+		checkYourUnderstanding: {
+			prompt: "For N distinguishable particles split between left and right halves of an insulated box, which macrostate has the largest multiplicity Ω?",
+			options: [
+				"Equal split n_L = N/2",
+				"All particles on the left (n_L = N)",
+				"One particle on the left (n_L = 1)",
+				"Every macrostate has identical multiplicity"
+			],
+			correctIndex: 0,
+			explanation: "The binomial coefficient C(N, n_L) reaches its strict maximum at n_L = N/2."
+		},
+		keywords: [
+			"microstate",
+			"macrostate",
+			"multiplicity",
+			"combinatorics",
+			"31.2"
+		]
+	},
+	{
+		id: "sm-phase-space-dist",
+		chapterId: "statistical-mechanics",
+		order: 3,
+		sectionNumber: "31.3",
+		title: "Phase-space distributions",
+		shortDescription: "Representing an ensemble of identical systems as a normalized probability fluid ρ(q, p, t) flowing across Γ-space.",
+		conceptIntro: "Instead of following a single point $\\mathbf{z} = (\\mathbf{q}, \\mathbf{p})$ in $6N$-dimensional phase space $\\Gamma$, Gibbs introduced a continuous phase-space density $\\rho(\\mathbf{q}, \\mathbf{p}, t) \\ge 0$. The product $\\rho\\,d^{3N}q\\,d^{3N}p$ measures the fraction of ensemble members residing in the infinitesimal phase cell around $(\\mathbf{q}, \\mathbf{p})$ at time $t$.",
+		physicalInterpretation: "Think of $\\rho$ as an incompressible ink cloud drifting across phase space whose density stays normalized to unity at all times.",
+		mathematicalFormulation: {
+			summary: "Ensemble expectation values are weighted phase integrals of dynamical observables $A(\\mathbf{q}, \\mathbf{p})$ over the normalized density $\\rho$.",
+			equations: [{
+				label: "Normalization & Phase Expectation",
+				latex: "\\begin{aligned} \\int_{\\Gamma} \\rho(\\mathbf{q}, \\mathbf{p}, t)\\,d\\Gamma &= 1 \\\\ \\langle A(t) \\rangle &= \\int_{\\Gamma} A(\\mathbf{q}, \\mathbf{p})\\,\\rho(\\mathbf{q}, \\mathbf{p}, t)\\,d\\Gamma \\end{aligned}",
+				context: "Volume element dΓ = d^(3N)q d^(3N)p is invariant under canonical transformations."
+			}]
+		},
+		visualExplanation: {
+			description: "Probability fluid ρ(q, p, t) occupies a bounded patch in (q, p) space and evaluates macroscopic averages by phase integration.",
+			diagram: {
+				kind: "sm-phase-space-dist",
+				caption: "Ensemble density cloud ρ(q, p, t) in Hamiltonian phase space with phase element dΓ."
+			}
+		},
+		workedExample: {
+			title: "Normalizing a 1D Uniform Phase Strip",
+			problem: "An ensemble particle moves freely inside a 1D box $0 \\le q \\le L$ with uniform momentum spread $-p_0 \\le p \\le p_0$. Find the constant probability density $\\rho_0$ inside this rectangle.",
+			given: ["\\Delta q = L", "\\Delta p = 2p_0"],
+			steps: [{
+				explanation: "Integrate constant ρ₀ over the rectangular support and set the integral to 1.",
+				math: "\\int_0^L dq \\int_{-p_0}^{p_0} \\rho_0\\,dp = \\rho_0 (2 L p_0) = 1 \\implies \\rho_0 = \\frac{1}{2 L p_0}"
+			}],
+			answer: "ρ₀ = 1 / (2 L p₀)."
+		},
+		simulationId: "sm-phase-liouville",
+		checkYourUnderstanding: {
+			prompt: "What is the integral of the phase-space probability density ρ(q, p, t) over the entire accessible Γ-space at any instant t?",
+			options: [
+				"Exactly 1",
+				"N (total particle count)",
+				"Total energy E",
+				"Zero in equilibrium"
+			],
+			correctIndex: 0,
+			explanation: "Because ρ represents a probability distribution over microstates, total normalization ∫ρ dΓ = 1 is conserved."
+		},
+		keywords: [
+			"phase space",
+			"distribution function",
+			"ensemble density",
+			"Gamma space",
+			"31.3"
+		]
+	},
+	{
+		id: "sm-liouville-equation",
+		chapterId: "statistical-mechanics",
+		order: 4,
+		sectionNumber: "31.4",
+		title: "Liouville equation",
+		shortDescription: "Incompressible phase-fluid continuity and the Poisson-bracket evolution ∂ρ/∂t + {ρ, H} = 0.",
+		conceptIntro: "Because ensemble members are neither created nor destroyed, $\\rho(\\mathbf{q}, \\mathbf{p}, t)$ satisfies the phase-space continuity equation $\\partial_t\\rho + \\nabla\\cdot(\\rho\\,\\dot{\\mathbf{z}}) = 0$. Using Hamilton’s equations $\\dot{q}_i = \\partial H/\\partial p_i$ and $\\dot{p}_i = -\\partial H/\\partial q_i$, the phase velocity divergence vanishes identically, yielding Liouville’s equation.",
+		physicalInterpretation: "As an anharmonic phase patch stretches into intricate swirling filaments, its total phase area never shrinks or expands—just like an incompressible liquid droplet.",
+		mathematicalFormulation: {
+			summary: "Zero divergence of Hamiltonian flow forces total convective derivative $d\\rho/dt = 0$ along trajectories.",
+			equations: [{
+				label: "Liouville Theorem & Poisson Bracket",
+				latex: "\\begin{aligned} \\nabla\\cdot\\dot{\\mathbf{z}} &= \\sum_i\\left(\\frac{\\partial\\dot{q}_i}{\\partial q_i} + \\frac{\\partial\\dot{p}_i}{\\partial p_i}\\right) = 0 \\\\ \\frac{\\partial\\rho}{\\partial t} + \\{\\rho, H\\} &= 0 \\iff \\frac{d\\rho}{dt} = 0 \\end{aligned}",
+				context: "In stationary equilibrium ∂ρ/∂t = 0, so {ρ, H} = 0 and ρ depends only on constants of motion."
+			}]
+		},
+		visualExplanation: {
+			description: "A rectangular phase patch shears into a thin filament under anharmonic Hamiltonian flow while holding exact enclosed area constant.",
+			diagram: {
+				kind: "sm-liouville-equation",
+				caption: "Area-preserving filamentation of a phase patch under Hamiltonian Liouville flow."
+			}
+		},
+		workedExample: {
+			title: "Checking Phase-Flow Incompressibility",
+			problem: "Verify directly that the anharmonic 1D Hamiltonian $H = \\frac{p^2}{2m} + \\frac{1}{2}kq^2 + \\frac{\\alpha}{4}q^4$ satisfies $\\nabla\\cdot(\\dot{q}, \\dot{p}) = 0$.",
+			given: ["\\dot{q} = \\frac{p}{m}", "\\dot{p} = -kq - \\alpha q^3"],
+			steps: [{
+				explanation: "Differentiate q̇ with respect to q and ṗ with respect to p, then sum.",
+				math: "\\frac{\\partial\\dot{q}}{\\partial q} + \\frac{\\partial\\dot{p}}{\\partial p} = 0 + 0 = 0"
+			}],
+			answer: "Phase velocity divergence vanishes identically for any potential V(q)."
+		},
+		simulationId: "sm-phase-liouville",
+		checkYourUnderstanding: {
+			prompt: "If a stationary equilibrium distribution satisfies {ρ, H} = 0, which functional dependence always satisfies Liouville’s equation?",
+			options: [
+				"ρ = f(H), any smooth normalized function of the Hamiltonian",
+				"ρ = exp(−t/τ)q²",
+				"ρ = p · t",
+				"ρ = δ(q − vt) even in a harmonic trap"
+			],
+			correctIndex: 0,
+			explanation: "Because {f(H), H} = f′(H){H, H} = 0, any function of conserved energy H is stationary."
+		},
+		keywords: [
+			"Liouville equation",
+			"incompressible flow",
+			"Poisson bracket",
+			"stationarity",
+			"31.4"
+		]
+	},
+	{
+		id: "sm-statistical-ensembles",
+		chapterId: "statistical-mechanics",
+		order: 5,
+		sectionNumber: "31.5",
+		title: "Statistical ensembles",
+		shortDescription: "Comparing isolated (NVE), thermal-bath (NVT), and open thermal-chemical (μVT) Gibbs ensembles.",
+		conceptIntro: "Different physical boundary conditions call for different stationary phase-space distributions $\\rho(H, N)$. Gibbs formalized three canonical pillars: the microcanonical ensemble for strictly isolated systems $(N, V, E)$, the canonical ensemble for closed systems exchanging heat with a thermostat $(N, V, T)$, and the grand canonical ensemble for open systems exchanging both heat and particles $(\\mu, V, T)$.",
+		physicalInterpretation: "Choosing an ensemble mirrors setting experimental walls: rigid adiabatic insulation pins $E$, diathermal walls pin $T$, and porous membranes pin chemical potential $\\mu$.",
+		mathematicalFormulation: {
+			summary: "Each ensemble fixes a distinct triplet of control variables while allowing conjugate quantities to fluctuate around sharp averages.",
+			equations: [{
+				label: "Three Gibbs Ensembles",
+				latex: "\\begin{aligned} \\text{Microcanonical: } &(N, V, E) \\text{ fixed} \\\\ \\text{Canonical: } &(N, V, T) \\text{ fixed, } E \\text{ varies} \\\\ \\text{Grand Canonical: } &(\\mu, V, T) \\text{ fixed, } E, N \\text{ vary} \\end{aligned}",
+				context: "In the thermodynamic limit N → ∞, all three yield identical equations of state."
+			}]
+		},
+		visualExplanation: {
+			description: "Side-by-side wall diagrams distinguish adiabatic isolation, diathermal heat exchange, and permeable heat + particle exchange.",
+			diagram: {
+				kind: "sm-statistical-ensembles",
+				caption: "Boundary conditions defining microcanonical (NVE), canonical (NVT), and grand canonical (μVT) ensembles."
+			}
+		},
+		workedExample: {
+			title: "Selecting the Appropriate Ensemble",
+			problem: "Gas molecules adsorb onto catalytic binding sites inside a large gas chamber held at fixed temperature $T$ and pressure $P$. Which ensemble tracks both energy and site occupancy fluctuations directly?",
+			given: ["\\text{Fixed } T", "\\text{Variable } N_{\\text{ads}}, E"],
+			steps: [{
+				explanation: "Both heat and particles cross the surface boundary between gas reservoir and binding sites.",
+				math: "\\text{Grand canonical } (\\mu, V, T) \\text{ with weight } \\propto e^{-\\beta(E - \\mu N)}"
+			}],
+			answer: "Grand canonical ensemble (μ, V, T)."
+		},
+		simulationId: "sm-ensembles-partition",
+		checkYourUnderstanding: {
+			prompt: "Which physical quantities fluctuate around mean values in the canonical (NVT) ensemble?",
+			options: [
+				"Total system energy E fluctuates while N and V remain fixed",
+				"Particle number N fluctuates while E stays fixed",
+				"Both V and E fluctuate while N = 0",
+				"Nothing fluctuates in the canonical ensemble"
+			],
+			correctIndex: 0,
+			explanation: "A canonical system exchanges heat (energy) with a reservoir at temperature T through rigid impermeable walls (fixed N, V)."
+		},
+		keywords: [
+			"ensembles",
+			"Gibbs",
+			"NVE",
+			"NVT",
+			"grand canonical",
+			"31.5"
+		]
+	},
+	{
+		id: "sm-microcanonical",
+		chapterId: "statistical-mechanics",
+		order: 6,
+		sectionNumber: "31.6",
+		title: "Microcanonical ensemble",
+		shortDescription: "Equal a priori probability across an energy shell E ≤ H(q,p) ≤ E + ΔE and phase-volume temperature definition.",
+		conceptIntro: "For an isolated system of fixed $N$, $V$, and energy inside a thin shell $[E, E + \\Delta E]$, the fundamental postulate assigns equal probability weight to every accessible microstate on the constant-energy hypersurface. Thermodynamic temperature emerges from how rapidly accessible phase-space volume grows with energy.",
+		physicalInterpretation: "At higher energy the $(3N)$-dimensional kinetic hypersphere swells dramatically as $E^{3N/2}$, giving the steep slope that governs heat flow when two isolated blocks touch.",
+		mathematicalFormulation: {
+			summary: "Constant shell density gives uniform probability $1/\\Omega$, and entropy $S = k_B \\ln\\Omega$ sets temperature via $\\partial S/\\partial E$.",
+			equations: [{
+				label: "Shell Distribution & Microcanonical Temperature",
+				latex: "\\begin{aligned} \\rho_{\\text{mc}}(\\mathbf{q}, \\mathbf{p}) &= \\frac{\\delta(H(\\mathbf{q}, \\mathbf{p}) - E)}{\\omega(E)} \\\\ \\frac{1}{T} &= \\left(\\frac{\\partial S}{\\partial E}\\right)_{N,V} = k_B \\frac{\\partial \\ln\\Omega}{\\partial E} \\end{aligned}",
+				context: "For an N-particle ideal gas, Ω ∝ V^N E^(3N/2), yielding S = N k_B ln(...) and E = (3/2) N k_B T."
+			}]
+		},
+		visualExplanation: {
+			description: "In 2D (q, p) harmonic phase space, the microcanonical ensemble paints a uniform band between ellipses H = E and H = E + ΔE.",
+			diagram: {
+				kind: "sm-microcanonical",
+				caption: "Uniform energy shell E ≤ H(q,p) ≤ E + ΔE in phase space."
+			}
+		},
+		workedExample: {
+			title: "Temperature from Phase-Space Multiplicity",
+			problem: "A classical monatomic ideal gas has multiplicity scaling $\\Omega(E, V, N) = C\\,V^N E^{3N/2}$. Derive the caloric equation of state $E(T)$.",
+			given: ["\\ln\\Omega = \\ln C + N\\ln V + \\frac{3N}{2}\\ln E"],
+			steps: [{
+				explanation: "Differentiate Boltzmann entropy S = k_B ln Ω with respect to energy E.",
+				math: "\\frac{1}{T} = k_B \\frac{\\partial \\ln\\Omega}{\\partial E} = \\frac{3N k_B}{2E} \\implies E = \\frac{3}{2} N k_B T"
+			}],
+			answer: "E = (3/2) N k_B T."
+		},
+		simulationId: "sm-ensembles-partition",
+		checkYourUnderstanding: {
+			prompt: "Upon what foundational assumption does the microcanonical ensemble assign probabilities inside [E, E + ΔE]?",
+			options: [
+				"Equal a priori probability for every accessible microstate of the same energy",
+				"Exponential suppression proportional to exp(−βE)",
+				"Only lowest-momentum microstates carry nonzero probability",
+				"Weight proportional to coordinate q²"
+			],
+			correctIndex: 0,
+			explanation: "No microstate on the isolated energy shell is dynamically preferred once equilibrium is reached."
+		},
+		keywords: [
+			"microcanonical",
+			"energy shell",
+			"equal a priori probability",
+			"density of states",
+			"31.6"
+		]
+	},
+	{
+		id: "sm-canonical",
+		chapterId: "statistical-mechanics",
+		order: 7,
+		sectionNumber: "31.7",
+		title: "Canonical ensemble",
+		shortDescription: "Boltzmann factor exp(−βE) emerging from a small system weakly coupled to a huge thermal reservoir at temperature T.",
+		conceptIntro: "Imagine a small system in state $s$ of energy $E_s$ exchanging heat with a gigantic thermal reservoir of total energy $E_{\\text{tot}} = E_s + E_R$. Taylor expanding $\\ln \\Omega_R(E_{\\text{tot}} - E_s)$ to first order gives $\\Omega_R \\propto \\exp(-E_s / k_B T)$, universally weighting microstates by the Boltzmann factor regardless of reservoir chemistry.",
+		physicalInterpretation: "Giving energy $E_s$ to the small subsystem steals entropy $E_s/T$ from the bath, suppressing high-energy states exponentially as $e^{-\\beta E_s}$.",
+		mathematicalFormulation: {
+			summary: "Canonical probabilities normalize by the canonical partition function $Z(T, V, N)$ with inverse temperature $\\beta = 1/(k_B T)$.",
+			equations: [{
+				label: "Boltzmann Distribution & Heat Capacity",
+				latex: "\\begin{aligned} P_s &= \\frac{e^{-\\beta E_s}}{Z}, \\quad \\beta = \\frac{1}{k_B T} \\\\ \\sigma_E^2 &= \\langle E^2 \\rangle - \\langle E \\rangle^2 = k_B T^2 C_V \\end{aligned}",
+				context: "Energy fluctuations in NVT scale directly with constant-volume heat capacity C_V."
+			}]
+		},
+		visualExplanation: {
+			description: "Higher energy ladder rungs decay exponentially via exp(−β E_s) as temperature T lowers or level spacing ΔE widens.",
+			diagram: {
+				kind: "sm-canonical",
+				caption: "Boltzmann thermal population decay across discrete energy states in contact with a reservoir T."
+			}
+		},
+		workedExample: {
+			title: "Two-Level Thermal Population Ratio",
+			problem: "A two-level molecule has ground energy $E_0 = 0$ and excited energy $E_1 = 2\\,k_B T$. Find the excited-state occupation probability $P_1$.",
+			given: ["\\beta E_0 = 0", "\\beta E_1 = 2"],
+			steps: [{
+				explanation: "Compute partition sum Z = e^0 + e^{-2} and take the Boltzmann ratio.",
+				math: "P_1 = \\frac{e^{-2}}{1 + e^{-2}} = \\frac{0.1353}{1.1353} \\approx 0.1192"
+			}],
+			answer: "Approximately 11.9% probability in the excited state."
+		},
+		simulationId: "sm-ensembles-partition",
+		checkYourUnderstanding: {
+			prompt: "Which fundamental fluctuation-response relation connects canonical energy variance σ_E² to macroscopic heat capacity C_V?",
+			options: [
+				"σ_E² = k_B T² C_V",
+				"σ_E² = C_V / T",
+				"σ_E² = k_B T / C_V",
+				"σ_E² = 0 at all finite T"
+			],
+			correctIndex: 0,
+			explanation: "Differentiating ⟨E⟩ = −∂lnZ/∂β shows ∂²lnZ/∂β² = ⟨E²⟩ − ⟨E⟩² = k_B T² C_V."
+		},
+		keywords: [
+			"canonical ensemble",
+			"Boltzmann factor",
+			"thermal bath",
+			"energy fluctuations",
+			"31.7"
+		]
+	},
+	{
+		id: "sm-grand-canonical",
+		chapterId: "statistical-mechanics",
+		order: 8,
+		sectionNumber: "31.8",
+		title: "Grand canonical ensemble",
+		shortDescription: "Gibbs factor exp(−β(E − μN)) governing open systems that exchange both energy and particles with a reservoir.",
+		conceptIntro: "When an open subsystem exchanges both heat and particles across a permeable membrane with a reservoir of temperature $T$ and chemical potential $\\mu$, expanding $\\ln \\Omega_R(E_{\\text{tot}} - E_s, N_{\\text{tot}} - N_s)$ produces the Gibbs factor $\\exp[-\\beta(E_s - \\mu N_s)]$. This elegantly models adsorption, chemical equilibrium, and quantum-classical gas transitions.",
+		physicalInterpretation: "Chemical potential $\\mu$ sets the energetic reward or cost of importing another particle into the open system from the surrounding reservoir.",
+		mathematicalFormulation: {
+			summary: "Summing over both $N$ and energy microstates defines the grand partition function $\\mathcal{Z}(T, V, \\mu)$ and grand potential $\\Phi_G$.",
+			equations: [{
+				label: "Grand Partition Function & Open Averages",
+				latex: "\\begin{aligned} \\mathcal{Z} &= \\sum_{N=0}^{\\infty} e^{\\beta\\mu N} Z_N(T,V) \\\\ \\langle N \\rangle &= k_B T \\frac{\\partial \\ln\\mathcal{Z}}{\\partial \\mu}, \\quad \\Phi_G = -k_B T\\ln\\mathcal{Z} \\end{aligned}",
+				context: "Fugacity z = exp(βμ) scales each N-particle canonical weight exponentially."
+			}]
+		},
+		visualExplanation: {
+			description: "A permeable boundary exchanges particles (N varies) and energy (E varies) against thermal-chemical bath (T, μ), broadening occupancy P(N).",
+			diagram: {
+				kind: "sm-grand-canonical",
+				caption: "Open subsystem exchanging heat and particles with a bath at fixed temperature T and chemical potential μ."
+			}
+		},
+		workedExample: {
+			title: "Single Adsorption Site Occupancy",
+			problem: "A single catalytic site is either empty ($N=0, E=0$) or holds one molecule ($N=1, E=-\\varepsilon$). Express its mean occupancy $\\langle N \\rangle$ in terms of $\\varepsilon, \\mu, T$.",
+			given: ["\\text{States: }(0,0)\\text{ and }(1,-\\varepsilon)"],
+			steps: [{
+				explanation: "Write the two-term grand partition function and compute the occupied fraction.",
+				math: "\\mathcal{Z} = 1 + e^{\\beta(\\mu + \\varepsilon)} \\implies \\langle N \\rangle = \\frac{e^{\\beta(\\mu + \\varepsilon)}}{1 + e^{\\beta(\\mu + \\varepsilon)}}"
+			}],
+			answer: "⟨N⟩ = 1 / [1 + exp(−β(μ + ε))]."
+		},
+		simulationId: "sm-ensembles-partition",
+		checkYourUnderstanding: {
+			prompt: "In the grand canonical ensemble, raising chemical potential μ while holding T and V fixed always causes ⟨N⟩ to:",
+			options: [
+				"Increase (or remain constant if saturated), because variance σ_N² ≥ 0",
+				"Decrease exponentially",
+				"Oscillate about zero",
+				"Stay strictly independent of μ"
+			],
+			correctIndex: 0,
+			explanation: "Since ∂⟨N⟩/∂(βμ) = ⟨(N − ⟨N⟩)²⟩ = σ_N² ≥ 0, mean particle number is monotonic in chemical potential μ."
+		},
+		keywords: [
+			"grand canonical",
+			"chemical potential",
+			"fugacity",
+			"open system",
+			"31.8"
+		]
+	},
+	{
+		id: "sm-partition-function",
+		chapterId: "statistical-mechanics",
+		order: 9,
+		sectionNumber: "31.9",
+		title: "Partition function",
+		shortDescription: "Deriving Helmholtz free energy F, internal energy U, entropy S, and pressure P directly from derivatives of Z.",
+		conceptIntro: "The canonical partition function $Z = \\int e^{-\\beta H(\\mathbf{q}, \\mathbf{p})}\\,\\frac{d\\Gamma}{N!\\,h^{3N}}$ acts as the generating functional of equilibrium statistical mechanics. Once $Z(T, V, N)$ is known, every thermodynamic potential—Helmholtz free energy $F$, internal energy $U$, entropy $S$, pressure $P$, and heat capacity $C_V$—follows immediately by differentiation.",
+		physicalInterpretation: "Think of $Z$ as counting the thermally effective number of states accessible at temperature $T$: at $T\\to 0$ it approaches ground-state degeneracy; at high $T$ all states participate.",
+		mathematicalFormulation: {
+			summary: "Logarithmic derivatives of $Z$ extract $U$, $S$, $P$, and $C_V$ cleanly from $F = -k_B T \\ln Z$.",
+			equations: [{
+				label: "Thermodynamic Bridge from F = −k_B T ln Z",
+				latex: "\\begin{aligned} F &= -k_B T \\ln Z, \\quad U = -\\frac{\\partial \\ln Z}{\\partial \\beta} \\\\ S &= -\\left(\\frac{\\partial F}{\\partial T}\\right)_{N,V}, \\quad P = -\\left(\\frac{\\partial F}{\\partial V}\\right)_{N,T} \\end{aligned}",
+				context: "For separable independent subsystems H = Σ H_i, partition functions factorize: Z = ∏ Z_i."
+			}]
+		},
+		visualExplanation: {
+			description: "A hub diagram linking Z(T, V, N) directly to F, U, S, P, and C_V through partial derivatives with respect to β, T, and V.",
+			diagram: {
+				kind: "sm-partition-function",
+				caption: "Partition function Z as the central generator of Helmholtz free energy F, energy U, entropy S, and pressure P."
+			}
+		},
+		workedExample: {
+			title: "Partition Function of N Classical Oscillators",
+			problem: "A 1D classical harmonic oscillator has $Z_1 = k_B T / (\\hbar\\omega)$. Compute the Helmholtz free energy $F$ and internal energy $U$ for $N$ distinguishable oscillators.",
+			given: ["Z_N = Z_1^N = (\\beta\\hbar\\omega)^{-N}"],
+			steps: [{
+				explanation: "Evaluate ln Z_N = −N ln(βℏω) and apply U = −∂ln Z_N / ∂β.",
+				math: "F = N k_B T \\ln(\\beta\\hbar\\omega), \\quad U = -\\frac{\\partial}{\\partial\\beta}(-N\\ln\\beta) = \\frac{N}{\\beta} = N k_B T"
+			}],
+			answer: "F = N k_B T ln(ℏω / k_B T) and U = N k_B T."
+		},
+		simulationId: "sm-ensembles-partition",
+		checkYourUnderstanding: {
+			prompt: "If a classical system consists of two non-interacting subsystems with Hamiltonians H₁ and H₂, how does the total partition function Z combine Z₁ and Z₂?",
+			options: [
+				"Z = Z₁ · Z₂ (multiplicative)",
+				"Z = Z₁ + Z₂ (additive)",
+				"Z = Z₁ / Z₂",
+				"Z = √(Z₁² + Z₂²)"
+			],
+			correctIndex: 0,
+			explanation: "Exp(−β(H₁ + H₂)) factorizes, making Z multiplicative and F = −k_B T ln Z additive."
+		},
+		keywords: [
+			"partition function",
+			"Helmholtz free energy",
+			"thermodynamic derivatives",
+			"31.9"
+		]
+	},
+	{
+		id: "sm-equipartition",
+		chapterId: "statistical-mechanics",
+		order: 10,
+		sectionNumber: "31.10",
+		title: "Equipartition theorem",
+		shortDescription: "Each classical quadratic canonical coordinate or momentum term contributes exactly ½ k_B T to average thermal energy.",
+		conceptIntro: "Whenever the classical Hamiltonian separates a quadratic phase variable $x_i$ as $H = a x_i^2 + H_{\\text{rest}}$, Gaussian integration over $e^{-\\beta a x_i^2}$ cancels $a$ completely and assigns $\\langle a x_i^2 \\rangle = \\frac{1}{2}k_B T$. More generally, equipartition states $\\langle x_i \\frac{\\partial H}{\\partial x_j} \\rangle = \\delta_{ij} k_B T$ across phase variables.",
+		physicalInterpretation: "At thermal equilibrium, energy shares evenly across every unlocked translational, rotational, and vibrational quadratic storehouse.",
+		mathematicalFormulation: {
+			summary: "Counting $f$ independent quadratic degrees of freedom yields molar heat capacity $C_V = \\frac{f}{2}R$.",
+			equations: [{
+				label: "Generalized & Quadratic Equipartition",
+				latex: "\\begin{aligned} \\left\\langle x_i \\frac{\\partial H}{\\partial x_j} \\right\\rangle &= \\delta_{ij} k_B T \\\\ U_{\\text{quad}} &= \\frac{f}{2} N k_B T \\implies C_{V,m} = \\frac{f}{2} R \\end{aligned}",
+				context: "Monatomic gas f = 3 (CV = 3/2 R); rigid diatomic f = 5 (CV = 5/2 R); vibrating diatomic f = 7."
+			}]
+		},
+		visualExplanation: {
+			description: "Comparing translational (f=3), rigid diatomic (f=5), and vibrational diatomic (f=7) energy buckets filling identically with ½ k_B T per quadratic mode.",
+			diagram: {
+				kind: "sm-equipartition",
+				caption: "Equipartition assigning ½ k_B T per active quadratic translational, rotational, and vibrational mode."
+			}
+		},
+		workedExample: {
+			title: "Mean Kinetic Energy of a 1D Classical Oscillator",
+			problem: "A dust grain ($m = 10^{-15}\\text{ kg}$) is trapped in a harmonic optical tweezer at $T = 300\\text{ K}$. Find its total mean mechanical energy $\\langle E \\rangle = \\langle K \\rangle + \\langle V \\rangle$.",
+			given: ["f = 2\\text{ (one } p^2,\\text{ one } q^2\\text{ term)}", "k_B T \\approx 4.14\\times 10^{-21}\\text{ J}"],
+			steps: [{
+				explanation: "Each quadratic term receives ½ k_B T regardless of mass m or spring stiffness k.",
+				math: "\\langle E \\rangle = \\frac{1}{2}k_B T + \\frac{1}{2}k_B T = k_B T \\approx 4.14\\times 10^{-21}\\text{ J}"
+			}],
+			answer: "⟨E⟩ = k_B T ≈ 4.14 × 10^-21 J."
+		},
+		simulationId: "sm-equipartition-maxwell",
+		checkYourUnderstanding: {
+			prompt: "For a classical 3D rigid linear diatomic gas molecule (3 translational + 2 rotational quadratic modes, frozen vibration), what is its molar heat capacity C_V?",
+			options: [
+				"(5/2) R",
+				"(3/2) R",
+				"(7/2) R",
+				"3 R"
+			],
+			correctIndex: 0,
+			explanation: "With f = 5 quadratic degrees of freedom, U_m = (5/2)RT and C_V = ∂U_m/∂T = (5/2)R."
+		},
+		keywords: [
+			"equipartition",
+			"degrees of freedom",
+			"heat capacity",
+			"Gaussian integral",
+			"31.10"
+		]
+	},
+	{
+		id: "sm-maxwell-boltzmann",
+		chapterId: "statistical-mechanics",
+		order: 11,
+		sectionNumber: "31.11",
+		title: "Maxwell-Boltzmann distribution",
+		shortDescription: "Velocity Gaussian components and the 3D speed PDF f(v) displaying exact ordering v_p < ⟨v⟩ < v_rms.",
+		conceptIntro: "Applying the canonical Boltzmann weight $e^{-\\beta m v^2 / 2}$ to a single gas molecule yields three independent zero-mean Gaussian components $v_x, v_y, v_z$. Converting Cartesian velocity space $d^3v = 4\\pi v^2\\,dv$ to scalar speed $v = |\\mathbf{v}|$ multiplies the Gaussian decay by the spherical shell factor $4\\pi v^2$, producing the skewed Maxwell–Boltzmann speed distribution.",
+		physicalInterpretation: "Although $v_x = 0$ is the single most likely component value, zero speed has zero spherical shell surface area ($4\\pi v^2 \\to 0$), pushing the speed peak to $v_p = \\sqrt{2k_B T/m}$.",
+		mathematicalFormulation: {
+			summary: "Characteristic speeds follow universal dimensionless ratios $v_p : \\langle v \\rangle : v_{\\text{rms}} = \\sqrt{2} : \\sqrt{8/\\pi} : \\sqrt{3}$.",
+			equations: [{
+				label: "Maxwell-Boltzmann Speed PDF & Characteristic Speeds",
+				latex: "\\begin{aligned} f(v) &= 4\\pi\\left(\\frac{m}{2\\pi k_B T}\\right)^{3/2} v^2 e^{-m v^2/(2k_B T)} \\\\ v_p &= \\sqrt{\\frac{2k_B T}{m}} < \\langle v \\rangle = \\sqrt{\\frac{8k_B T}{\\pi m}} < v_{\\text{rms}} = \\sqrt{\\frac{3k_B T}{m}} \\end{aligned}",
+				context: "Raising T or lowering molecular mass m broadens f(v) and shifts its right-skewed tail outward."
+			}]
+		},
+		visualExplanation: {
+			description: "A right-skewed speed distribution curve f(v) marks the exact locations of v_p, ⟨v⟩, and v_rms under varying temperature or mass.",
+			diagram: {
+				kind: "sm-maxwell-boltzmann",
+				caption: "Maxwell–Boltzmann speed distribution f(v) showing v_p < ⟨v⟩ < v_rms."
+			}
+		},
+		workedExample: {
+			title: "Root-Mean-Square Speed of Nitrogen Molecules",
+			problem: "Compute the ratio $v_{\\text{rms}} / v_p$ for any classical ideal gas described by the Maxwell–Boltzmann speed distribution.",
+			given: ["v_p = \\sqrt{2k_B T/m}", "v_{\\text{rms}} = \\sqrt{3k_B T/m}"],
+			steps: [{
+				explanation: "Cancel the common thermal factor √(k_B T/m).",
+				math: "\\frac{v_{\\text{rms}}}{v_p} = \\sqrt{\\frac{3}{2}} \\approx 1.2247"
+			}],
+			answer: "v_rms / v_p = √(3/2) ≈ 1.225 (independent of gas mass and temperature)."
+		},
+		simulationId: "sm-equipartition-maxwell",
+		checkYourUnderstanding: {
+			prompt: "Which inequality correctly orders the three characteristic speeds of a 3D Maxwell–Boltzmann gas?",
+			options: [
+				"v_p < ⟨v⟩ < v_rms",
+				"v_rms < ⟨v⟩ < v_p",
+				"⟨v⟩ < v_p < v_rms",
+				"v_p = ⟨v⟩ = v_rms"
+			],
+			correctIndex: 0,
+			explanation: "Because f(v) has a high-velocity right tail, √2 ≈ 1.414 < √(8/π) ≈ 1.596 < √3 ≈ 1.732."
+		},
+		keywords: [
+			"Maxwell-Boltzmann",
+			"speed distribution",
+			"rms speed",
+			"Gaussian velocity",
+			"31.11"
+		]
+	},
+	{
+		id: "sm-ergodic-hypothesis",
+		chapterId: "statistical-mechanics",
+		order: 12,
+		sectionNumber: "31.12",
+		title: "Ergodic hypothesis",
+		shortDescription: "Relating long single-trajectory time averages along constant-energy dynamics to microcanonical phase-space averages.",
+		conceptIntro: "Macroscopic measurements record a single system averaged over time $\\tau$, whereas statistical ensembles average simultaneously over all microstates on the energy shell. Boltzmann’s ergodic hypothesis posits that for generic chaotic trajectories, long time averages converge to ensemble averages because the trajectory visits every neighborhood of the energy shell in proportion to its Liouville measure.",
+		physicalInterpretation: "On an integrable 2D torus with commensurate rational frequency ratio $\\omega_2/\\omega_1 = p/q$, an orbit closes early and fails ergodicity; with an irrational ratio it fills the torus densely.",
+		mathematicalFormulation: {
+			summary: "Ergodicity equates the infinite-time Birkhoff mean $\\overline{A}_T$ with the microcanonical expectation $\\langle A \\rangle_{\\text{mc}}$.",
+			equations: [{
+				label: "Time-Average vs. Ensemble-Average Equivalence",
+				latex: "\\begin{aligned} \\overline{A}_T &= \\lim_{T\\to\\infty} \\frac{1}{T}\\int_0^T A(\\mathbf{z}(t))\\,dt \\\\ \\overline{A}_T &= \\int A(\\mathbf{z})\\,\\rho_{\\text{mc}}(\\mathbf{z})\\,d\\Gamma = \\langle A \\rangle_{\\text{mc}} \\end{aligned}",
+				context: "Stronger mixing dynamics additionally wash out initial densities into equilibrium."
+			}]
+		},
+		visualExplanation: {
+			description: "Side-by-side 2D phase tori contrast a closed periodic commensurate orbit against a space-filling irrational winding trajectory.",
+			diagram: {
+				kind: "sm-ergodic-hypothesis",
+				caption: "Rational periodic loop (non-ergodic) vs. irrational dense winding (ergodic) on a phase torus."
+			}
+		},
+		workedExample: {
+			title: "Ergodic vs. Non-Ergodic Winding on a Torus",
+			problem: "A particle glides across a 2D periodic square $[0, 2\\pi)^2$ with frequencies $\\omega_1 = 1$ and $\\omega_2 = \\sqrt{2}$. Does the trajectory sample the entire square uniformly as $t\\to\\infty$?",
+			given: ["\\omega_2 / \\omega_1 = \\sqrt{2} \\notin \\mathbb{Q}"],
+			steps: [{
+				explanation: "Check Kronecker–Weyl equidistribution: an irrational slope never closes back on itself.",
+				math: "\\text{Since } \\omega_2/\\omega_1 = \\sqrt{2} \\text{ is irrational, } \\overline{A}_T \\to \\langle A \\rangle_{\\text{torus}}"
+			}],
+			answer: "Yes; the orbit densely and uniformly covers the torus, closing the ergodic gap."
+		},
+		simulationId: "sm-ergodic-entropy",
+		checkYourUnderstanding: {
+			prompt: "When does a flow on an energy surface break ergodicity on that surface?",
+			options: [
+				"When additional conserved invariants or rational resonance lock the trajectory onto a lower-dimensional submanifold",
+				"Whenever temperature exceeds 0 K",
+				"Whenever particle mass m is doubled",
+				"Whenever Hamilton’s equations satisfy Liouville’s theorem"
+			],
+			correctIndex: 0,
+			explanation: "Extra invariants or commensurate rational frequencies prevent trajectories from exploring the entire energy shell."
+		},
+		keywords: [
+			"ergodic hypothesis",
+			"time average",
+			"torus winding",
+			"mixing",
+			"31.12"
+		]
+	},
+	{
+		id: "sm-boltzmann-entropy",
+		chapterId: "statistical-mechanics",
+		order: 13,
+		sectionNumber: "31.13",
+		title: "Boltzmann entropy",
+		shortDescription: "Connecting microscopic counting S = k_B ln Ω and Gibbs phase entropy to thermodynamic irreversibility.",
+		conceptIntro: "Inscribed on Boltzmann’s tombstone, $S = k_B \\ln \\Omega$ converts multiplicative combinations of independent subsystems ($\\Omega = \\Omega_1\\Omega_2$) into additive thermodynamic entropy ($S = S_1 + S_2$). While microscopic laws are strictly time-reversible, an isolated system started in a tiny-$\\Omega$ state overwhelmingly wanders into larger-$\\Omega$ macrostates, producing the Second Law arrow of time.",
+		physicalInterpretation: "In the Ehrenfest urn model, random single-particle hops ignore time’s arrow microscopically yet drive macroscopic entropy $S(n_L)$ monotonically upward to its equilibrium ceiling.",
+		mathematicalFormulation: {
+			summary: "Boltzmann entropy counts macrostate multiplicity, whereas fine-grained Gibbs–Shannon entropy $S_G$ remains constant under Liouville flow.",
+			equations: [{
+				label: "Boltzmann & Gibbs Entropies",
+				latex: "\\begin{aligned} S &= k_B \\ln \\Omega(E, V, N) \\\\ S_G &= -k_B \\int \\rho \\ln(h^{3N}\\rho)\\,d\\Gamma \\end{aligned}",
+				context: "Coarse-grained Boltzmann entropy rises toward S_max during free expansion or mixing."
+			}]
+		},
+		visualExplanation: {
+			description: "Coarse-grained entropy rises steeply from an initially polarized Ehrenfest chamber state toward the equilibrium plateau S_max = k_B ln C(N, N/2).",
+			diagram: {
+				kind: "sm-boltzmann-entropy",
+				caption: "Monotonic macroscopic rise of S = k_B ln Ω toward equilibrium plateau despite time-reversible dynamics."
+			}
+		},
+		workedExample: {
+			title: "Entropy of Free Expansion into Double Volume",
+			problem: "One mole of ideal gas expands freely into an evacuated chamber, doubling its volume from $V$ to $2V$ at fixed energy. Compute $\\Delta S$ using Boltzmann’s formula.",
+			given: ["\\Omega \\propto V^N", "N = N_A \\implies N_A k_B = R"],
+			steps: [{
+				explanation: "Each of the N_A molecules gains twice the spatial volume, multiplying Ω by 2^{N_A}.",
+				math: "\\Delta S = k_B \\ln\\left(\\frac{\\Omega_f}{\\Omega_i}\\right) = k_B \\ln(2^{N_A}) = N_A k_B \\ln 2 = R\\ln 2"
+			}],
+			answer: "ΔS = R ln 2 ≈ 5.76 J/(mol·K)."
+		},
+		simulationId: "sm-ergodic-entropy",
+		checkYourUnderstanding: {
+			prompt: "Why is Boltzmann’s entropy formula written with a logarithm (S = k_B ln Ω) rather than linearly in Ω?",
+			options: [
+				"Because independent subsystems multiply their multiplicities (Ω = Ω₁Ω₂) while entropy must add (S = S₁ + S₂)",
+				"Because k_B is negative",
+				"Because microstates cannot be counted",
+				"Because temperature T is proportional to ln(E)"
+			],
+			correctIndex: 0,
+			explanation: "Logarithms convert multiplicative state counting into extensive, additive thermodynamic entropy."
+		},
+		keywords: [
+			"Boltzmann entropy",
+			"Second Law",
+			"Ehrenfest urn",
+			"irreversibility",
+			"31.13"
+		]
+	},
+	{
+		id: "sm-stat-interp-mechanics",
+		chapterId: "statistical-mechanics",
+		order: 14,
+		sectionNumber: "31.14",
+		title: "Statistical interpretation of classical mechanics",
+		shortDescription: "Reconciling time-reversible Hamiltonian dynamics with macroscopic irreversibility, Poincaré recurrence, and phase-space coarse-graining.",
+		conceptIntro: "Classical Hamiltonians obey exact time-reversal symmetry $t\\mapsto -t$, $\\mathbf{p}\\mapsto -\\mathbf{p}$, and Poincaré proved that any bounded finite-energy system eventually returns arbitrarily close to its initial microstate. Yet macroscopic irreversibility holds overwhelmingly because recurrence times scale doubly exponentially with $N$ while coarse-grained filamentation fills the entire energy shell long before recurrence.",
+		physicalInterpretation: "Dropping cream into coffee does not destroy phase-space volume—Liouville preserves the fine filament area—but stretching forces the cream into sub-micron tendrils indistinguishable from uniform mixing.",
+		mathematicalFormulation: {
+			summary: "Fine-grained Gibbs entropy stays invariant under Liouville transport, while coarse-grained observation captures thermodynamic entropy increase.",
+			equations: [{
+				label: "Coarse-Grained Entropy vs. Poincaré Timescale",
+				latex: "\\begin{aligned} \\frac{d S_{\\text{fine}}}{dt} &= 0, \\quad \\Delta S_{\\text{coarse}} \\ge 0 \\\\ \\tau_{\\text{rec}} &\\sim \\tau_0\\, e^{S/k_B} \\sim e^{O(N)} \\end{aligned}",
+				context: "For N = 10^23, Poincaré recurrence time dwarfs the age of the universe by unimaginably vast factors."
+			}]
+		},
+		visualExplanation: {
+			description: "An initially compact corner patch stretches via Liouville filamentation across grid cells, raising coarse-grained cell entropy while exact fine area stays unchanged.",
+			diagram: {
+				kind: "sm-stat-interp-mechanics",
+				caption: "Coarse-grained mixing across grid cells vs. conserved fine Liouville area."
+			}
+		},
+		workedExample: {
+			title: "Why Poincaré Recurrence Never Violates Everyday Thermodynamics",
+			problem: "Suppose a toy box with just $N = 100$ molecules visits distinct configurations at $10^{12}\\text{ s}^{-1}$. Estimate the typical timescale to spontaneously return to a half-empty corner macrostate ($2^{-100}$).",
+			given: ["f_{\\text{step}} = 10^{12}\\text{ s}^{-1}", "p_{\\text{corner}} = 2^{-100} \\approx 10^{-30}"],
+			steps: [{
+				explanation: "Estimate mean waiting time τ_rec ≈ 1 / (f_step · p_corner).",
+				math: "\\tau_{\\text{rec}} \\sim \\frac{2^{100}}{10^{12}\\text{ s}^{-1}} \\approx 1.27\\times 10^{18}\\text{ s} \\approx 4\\times 10^{10}\\text{ yr}"
+			}],
+			answer: "Even for N = 100 molecules, recurrence already exceeds the age of the universe (~13.8 billion years)."
+		},
+		simulationId: "sm-ergodic-entropy",
+		checkYourUnderstanding: {
+			prompt: "Under exact Hamiltonian time evolution, what happens to the fine-grained Gibbs entropy S_G = −k_B ∫ρ ln(h^(3N)ρ) dΓ versus the coarse-grained entropy S_coarse?",
+			options: [
+				"S_G stays strictly constant by Liouville’s theorem while S_coarse increases toward equilibrium",
+				"S_G decreases to zero while S_coarse stays constant",
+				"Both S_G and S_coarse oscillate sinusoidally with period 1 s",
+				"Liouville’s theorem forces S_G to diverge to infinity"
+			],
+			correctIndex: 0,
+			explanation: "Symplectic flow preserves point density along trajectories (keeping S_G constant) while spreading filaments across coarse phase cells (raising S_coarse)."
+		},
+		keywords: [
+			"Poincare recurrence",
+			"time reversal",
+			"coarse graining",
+			"Loschmidt paradox",
+			"31.14"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/statisticalMechanics/exercises.ts
+var STATISTICAL_MECHANICS_EXERCISES = [
+	{
+		id: "sm-q1",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-micro-macro",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "A macroscopic ideal gas sample at room temperature contains $N = 10^{22}$ molecules. Why does a laboratory pressure gauge read an effectively steady value rather than fluctuating noticeably every microsecond?",
+		options: [
+			"Relative thermal fluctuations scale as 1/√N ≈ 10⁻¹¹, far below instrument sensitivity",
+			"Gas molecules freeze onto stationary lattice points once pressure equilibrates",
+			"Collisions strictly conserve every single molecule’s individual momentum vector",
+			"Liouville’s theorem forces pressure to equal zero in three dimensions"
+		],
+		correctOptionIndex: 0,
+		explanation: "Independent degrees of freedom average via the central limit theorem so relative variance shrinks as 1/√N."
+	},
+	{
+		id: "sm-q2",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-microstates-macrostates",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Consider $N = 8$ distinguishable molecules split between the left and right halves of an insulated box. Calculate the combinatorial multiplicity $\\Omega(8, 4)$ of the balanced equilibrium macrostate $n_L = 4$.",
+		numericAnswer: 70,
+		numericTolerance: .5,
+		unit: "microstates",
+		explanation: "Ω(8, 4) = 8! / (4! 4!) = (8 × 7 × 6 × 5) / 24 = 70."
+	},
+	{
+		id: "sm-q3",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-liouville-equation",
+		difficulty: "Easy",
+		type: "diagram",
+		prompt: "An ensemble of harmonic oscillators begins inside a rectangular phase patch of width $\\Delta q_0 = 1.2\\text{ m}$ and height $\\Delta p_0 = 0.8\\text{ kg}\\cdot\\text{m/s}$. After shearing for $t = 4.0\\text{ s}$ under conservative Hamiltonian flow as shown, what is the enclosed phase-space area $A(t)$?",
+		diagram: {
+			kind: "sm-liouville-patch-q",
+			title: "Liouville phase-space patch area preservation under Hamiltonian evolution"
+		},
+		numericAnswer: .96,
+		numericTolerance: .02,
+		unit: "J·s",
+		explanation: "By Liouville’s theorem, Hamiltonian evolution is divergence-free so A(t) = A(0) = 1.2 × 0.8 = 0.96 J·s."
+	},
+	{
+		id: "sm-q4",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-statistical-ensembles",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: In the canonical ($NVT$) ensemble, the total energy $E$ of the subsystem is strictly locked to a single constant value with zero thermal variance.",
+		options: ["True", "False"],
+		correctOptionIndex: 1,
+		explanation: "False. The canonical ensemble exchanges heat with a bath at fixed T, so E fluctuates with variance σ_E² = k_B T² C_V."
+	},
+	{
+		id: "sm-q5",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-canonical",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A three-level quantum-classical harmonic ladder has equally spaced energies $E_n = n\\Delta$ ($n = 0, 1, 2$) in thermal contact with a bath at $k_B T = \\Delta$ (so $\\beta\\Delta = 1$). Using the Boltzmann diagram shown, compute the ground-state occupation probability $P_0$.",
+		diagram: {
+			kind: "sm-canonical-ladder-q",
+			title: "Three-level canonical energy ladder with spacing Δ = k_B T"
+		},
+		numericAnswer: .665,
+		numericTolerance: .015,
+		unit: "",
+		explanation: "Z = 1 + e⁻¹ + e⁻² ≈ 1 + 0.3679 + 0.1353 = 1.5032, giving P₀ = 1/Z ≈ 0.6652."
+	},
+	{
+		id: "sm-q6",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-partition-function",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "Evaluate the discrete canonical partition function $Z = 1 + e^{-1} + e^{-2}$ for the three-level system at $\\beta\\Delta = 1$.",
+		numericAnswer: 1.503,
+		numericTolerance: .02,
+		unit: "",
+		explanation: "Z = 1 + 0.36788 + 0.13534 ≈ 1.5032."
+	},
+	{
+		id: "sm-q7",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-equipartition",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A gas of $N$ rigid nonlinear polyatomic molecules possesses $3$ translational and $3$ rotational quadratic degrees of freedom ($f = 6$), with vibrational modes frozen. In units of the ideal gas constant $R$, what is its molar constant-volume heat capacity $C_V / R$?",
+		numericAnswer: 3,
+		numericTolerance: .05,
+		unit: "R",
+		explanation: "By equipartition U_m = (f/2)RT = 3RT, so C_V / R = f/2 = 3."
+	},
+	{
+		id: "sm-q8",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-maxwell-boltzmann",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the Maxwell–Boltzmann speed distribution shown, the most probable speed is $v_p = 400\\text{ m/s}$. Calculate the root-mean-square speed $v_{\\text{rms}} = \\sqrt{3/2}\\,v_p$ in $\\text{m/s}$.",
+		diagram: {
+			kind: "sm-maxwell-speeds-q",
+			title: "Maxwell-Boltzmann speed distribution with v_p = 400 m/s"
+		},
+		numericAnswer: 489.9,
+		numericTolerance: 2,
+		unit: "m/s",
+		explanation: "v_rms = √(3/2) v_p = 1.22474 × 400 ≈ 489.9 m/s."
+	},
+	{
+		id: "sm-q9",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-grand-canonical",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "An open impurity site holds either $N = 0$ atom ($E = 0$) or $N = 1$ atom ($E = \\varepsilon$). What is its grand canonical partition function $\\mathcal{Z}$ at inverse temperature $\\beta$ and chemical potential $\\mu$?",
+		options: [
+			"1 + exp(β(μ − ε))",
+			"exp(−βε) + exp(−βμ)",
+			"1 / (1 − exp(β(μ − ε)))",
+			"exp(βμ) + exp(−βε)"
+		],
+		correctOptionIndex: 0,
+		explanation: "Summing exp(−β(E − μN)) over (N=0, E=0) and (N=1, E=ε) gives 1 + exp(β(μ − ε))."
+	},
+	{
+		id: "sm-q10",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-boltzmann-entropy",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "Two isolated Einstein sub-blocks have dimensionless Boltzmann entropies $S_1/k_B = \\ln(120)$ and $S_2/k_B = \\ln(50)$ before contact. What is the combined initial dimensionless entropy $S_{\\text{tot}}/k_B = \\ln(\\Omega_1\\Omega_2)$?",
+		numericAnswer: 8.7,
+		numericTolerance: .05,
+		unit: "",
+		explanation: "Ω_tot = 120 × 50 = 6000, so S_tot / k_B = ln(6000) ≈ 8.6995."
+	},
+	{
+		id: "sm-q11",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-ergodic-hypothesis",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "A free particle glides across a periodic 2D flat torus with constant frequency ratio $\\omega_2 / \\omega_1$. For which ratio does a single trajectory fail ergodicity and trace only a closed 1D loop?",
+		options: [
+			"ω₂ / ω₁ = 3 / 5 (commensurate rational ratio)",
+			"ω₂ / ω₁ = √2 (irrational ratio)",
+			"ω₂ / ω₁ = φ = (1 + √5)/2 (golden ratio)",
+			"ω₂ / ω₁ = π / 4 (transcendental ratio)"
+		],
+		correctOptionIndex: 0,
+		explanation: "A rational ratio p/q closes cleanly after p cycles along θ₁ and q cycles along θ₂, leaving most of the torus unvisited."
+	},
+	{
+		id: "sm-q12",
+		chapterId: "statistical-mechanics",
+		topicId: "sm-stat-interp-mechanics",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "When an initially localized phase-space droplet mixes across an anharmonic energy shell, why does the coarse-grained entropy increase while fine-grained Gibbs entropy stays strictly constant?",
+		options: [
+			"Liouville’s theorem keeps local density ρ constant along filaments, while coarse cells average filaments and empty gaps together",
+			"Hamilton’s equations break time-reversal symmetry whenever N > 10",
+			"Poincaré recurrence destroys phase-space area during every cycle",
+			"Temperature drops to absolute zero in coarse-grained grids"
+		],
+		correctOptionIndex: 0,
+		explanation: "Filamentation stretches the preserved phase volume across many coarse bins, raising the binned Shannon/Boltzmann entropy."
+	}
+];
+// src/content/subjects/classicalMechanics/numericalMethods/topics.ts
+var NUMERICAL_METHODS_TOPICS = [
+	{
+		id: "nm-numerical-eom",
+		chapterId: "numerical-methods",
+		order: 1,
+		sectionNumber: "32.1",
+		title: "Numerical solution of equations of motion",
+		shortDescription: "Converting continuous second-order Newton or Euler-Lagrange ODEs into discrete first-order state-space time stepping.",
+		conceptIntro: "While idealized harmonic oscillators and two-body Kepler orbits admit closed-form analytic solutions, real mechanical systems—coupled anharmonic pendulums, N-body gravitating clusters, and aerodynamic drag—rarely have elementary antiderivatives. Numerical methods approximate continuous trajectories $\\mathbf{y}(t)$ on a discrete time mesh $t_n = n\\Delta t$ by advancing a finite first-order system.",
+		physicalInterpretation: "Instead of knowing the whole path at once, a computer walks forward millisecond by millisecond using instantaneous velocity and force.",
+		mathematicalFormulation: {
+			summary: "Every second-order equation $\\ddot{q} = a(q, \\dot{q}, t)$ splits cleanly into two coupled first-order state equations in phase vector $\\mathbf{y} = (q, v)^T$.",
+			equations: [{
+				label: "State-Space Reduction",
+				latex: "\\begin{aligned} \\mathbf{y}(t) &= \\begin{pmatrix} q(t) \\\\ v(t) \\end{pmatrix} \\\\ \\frac{d\\mathbf{y}}{dt} &= \\begin{pmatrix} v \\\\ F(q, v, t)/m \\end{pmatrix} \\end{aligned}",
+				context: "First-order state form lets universal explicit and symplectic steppers integrate any mechanical system."
+			}]
+		},
+		visualExplanation: {
+			description: "A smooth phase curve is discretized at equal steps t_0, t_1, t_2, ..., t_n with local slope arrows advancing state vector y.",
+			diagram: {
+				kind: "nm-numerical-eom",
+				caption: "Discretizing continuous second-order mechanics into first-order state-space steps."
+			}
+		},
+		workedExample: {
+			title: "State Vector Form of a Damped Duffing Oscillator",
+			problem: "Rewrite $\\ddot{x} + 0.2\\dot{x} + x + x^3 = 0$ as a first-order system for state vector $(y_1, y_2) = (x, \\dot{x})$.",
+			given: ["y_1 = x", "y_2 = \\dot{x}"],
+			steps: [{
+				explanation: "Solve the original ODE for highest derivative ẏ₂ = ẍ in terms of y₁ and y₂.",
+				math: "\\dot{y}_1 = y_2, \\quad \\dot{y}_2 = -0.2\\,y_2 - y_1 - y_1^3"
+			}],
+			answer: "ẏ = (y₂, −0.2y₂ − y₁ − y₁³)ᵀ."
+		},
+		simulationId: "nm-euler-rk4",
+		checkYourUnderstanding: {
+			prompt: "How many coupled first-order scalar ODEs result from reducing a 3D particle equation m r̈ = F(r, ṙ, t)?",
+			options: [
+				"6 first-order equations (3 position + 3 velocity)",
+				"3 equations",
+				"2 equations",
+				"1 equation"
+			],
+			correctIndex: 0,
+			explanation: "Each spatial coordinate x, y, z splits into two state variables (coordinate and velocity), giving 2×3 = 6."
+		},
+		keywords: [
+			"state space",
+			"discretization",
+			"ODE reduction",
+			"equations of motion",
+			"32.1"
+		]
+	},
+	{
+		id: "nm-ivp",
+		chapterId: "numerical-methods",
+		order: 2,
+		sectionNumber: "32.2",
+		title: "Initial-value problems",
+		shortDescription: "Well-posed Cauchy conditions y(t₀) = y₀ and Picard-Lindelöf uniqueness across smooth phase-space vector fields.",
+		conceptIntro: "Solving an initial-value problem (IVP) requires specifying both initial state $\\mathbf{y}(t_0) = \\mathbf{y}_0$—such as initial position $x_0$ and velocity $v_0$—and a deterministic force law $\\dot{\\mathbf{y}} = \\mathbf{f}(t, \\mathbf{y})$. When $\\mathbf{f}$ is Lipschitz continuous in $\\mathbf{y}$, the Picard–Lindelöf theorem guarantees a unique solution curve through $\\mathbf{y}_0$.",
+		physicalInterpretation: "Phase-space trajectories of well-posed smooth mechanics never cross one another—once initial position and velocity are fixed, future motion is uniquely determined.",
+		mathematicalFormulation: {
+			summary: "Uniqueness depends on a bounded Lipschitz slope constant $L = \\sup |\\partial \\mathbf{f}/\\partial \\mathbf{y}|$.",
+			equations: [{
+				label: "Cauchy IVP & Uniqueness",
+				latex: "\\begin{aligned} \\frac{d\\mathbf{y}}{dt} &= \\mathbf{f}(t, \\mathbf{y}), \\quad \\mathbf{y}(t_0) = \\mathbf{y}_0 \\\\ \\|\\mathbf{f}(t,\\mathbf{y}_1) - \\mathbf{f}(t,\\mathbf{y}_2)\\| &\\le L\\|\\mathbf{y}_1 - \\mathbf{y}_2\\| \\end{aligned}",
+				context: "Small Lipschitz constant L allows larger stable integration steps Δt."
+			}]
+		},
+		visualExplanation: {
+			description: "Non-intersecting phase-space integral curves radiate smoothly from distinct initial conditions y(t_0).",
+			diagram: {
+				kind: "nm-ivp",
+				caption: "Unique non-crossing trajectories seeded by distinct initial conditions (q₀, p₀)."
+			}
+		},
+		workedExample: {
+			title: "Lipschitz Bound for a Simple Pendulum",
+			problem: "Find the Lipschitz constant $L$ for the force derivative $f(\\theta) = -(g/L_{\\text{arm}})\\sin\\theta$ with $g/L_{\\text{arm}} = 10\\text{ s}^{-2}$.",
+			given: ["\\frac{\\partial f}{\\partial\\theta} = -10\\cos\\theta"],
+			steps: [{
+				explanation: "Bound the maximum magnitude of ∂f/∂θ over all angles θ.",
+				math: "L = \\max_\\theta |\\!-10\\cos\\theta| = 10\\text{ s}^{-2}"
+			}],
+			answer: "L = 10 s⁻², confirming global uniqueness across all angles."
+		},
+		simulationId: "nm-euler-rk4",
+		checkYourUnderstanding: {
+			prompt: "Why can two distinct classical mechanics trajectories never cross cleanly at the exact same point (q, p) in autonomous phase space?",
+			options: [
+				"By Picard–Lindelöf uniqueness, one point (q, p) fixes a single unique tangent f(q, p)",
+				"Energy always vanishes at intersections",
+				"Time stops moving forward at crossings",
+				"Mass becomes negative on crossing curves"
+			],
+			correctIndex: 0,
+			explanation: "At any regular phase point, vector field f(q, p) specifies one unique forward and backward history."
+		},
+		keywords: [
+			"initial value problem",
+			"Lipschitz",
+			"Picard-Lindelof",
+			"uniqueness",
+			"32.2"
+		]
+	},
+	{
+		id: "nm-euler-method",
+		chapterId: "numerical-methods",
+		order: 3,
+		sectionNumber: "32.3",
+		title: "Euler method",
+		shortDescription: "First-order forward tangent stepping yₙ₊₁ = yₙ + Δt f(tₙ, yₙ), O(Δt) global error, and oscillator energy inflation.",
+		conceptIntro: "The forward (explicit) Euler method freezes the derivative $\\mathbf{f}(t_n, \\mathbf{y}_n)$ across the entire step $\\Delta t$, stepping linearly along the initial tangent. While trivial to code, its local truncation error is $O(\\Delta t^2)$ and global error is $O(\\Delta t)$—worse, on any harmonic oscillator it systematically overshoots outward in phase space, pumping artificial energy at every step.",
+		physicalInterpretation: "Walking along a tangent to a circle always steps outside the circle; after one full orbit the radial error compounds into an outward spiral.",
+		mathematicalFormulation: {
+			summary: "Applying explicit Euler to $\\ddot{x} = -\\omega_0^2 x$ multiplies total mechanical energy by $1 + (\\omega_0\\Delta t)^2$ every single step.",
+			equations: [{
+				label: "Explicit Euler Step & Energy Amplification",
+				latex: "\\begin{aligned} \\mathbf{y}_{n+1} &= \\mathbf{y}_n + \\Delta t\\,\\mathbf{f}(t_n, \\mathbf{y}_n) \\\\ E_{n+1} &= \\big(1 + \\omega_0^2 \\Delta t^2\\big) E_n \\end{aligned}",
+				context: "Explicit Euler is unconditionally unstable for undamped oscillators at any nonzero Δt."
+			}]
+		},
+		visualExplanation: {
+			description: "Tangent steps march straight ahead off circular phase contours, spiraling outward with monotonically growing amplitude.",
+			diagram: {
+				kind: "nm-euler-method",
+				caption: "Explicit Euler tangent stepping spiraling outside the true constant-energy circle."
+			}
+		},
+		workedExample: {
+			title: "One Harmonic Step with Explicit Euler",
+			problem: "For $\\ddot{x} = -x$ ($\\omega_0 = 1$) starting at $x_0 = 1, v_0 = 0$ with step $\\Delta t = 0.2\\text{ s}$, compute $(x_1, v_1)$ and the new energy $E_1 / E_0$.",
+			given: [
+				"x_0 = 1",
+				"v_0 = 0",
+				"\\Delta t = 0.2"
+			],
+			steps: [{
+				explanation: "Evaluate Euler updates for x₁ and v₁, then take the energy ratio 1 + (ω₀Δt)².",
+				math: "x_1 = 1 + 0.2(0) = 1.0, \\quad v_1 = 0 - 0.2(1) = -0.2, \\quad \\frac{E_1}{E_0} = 1 + 0.2^2 = 1.04"
+			}],
+			answer: "x₁ = 1.0, v₁ = −0.2, gaining 4% artificial energy in one step."
+		},
+		simulationId: "nm-euler-rk4",
+		checkYourUnderstanding: {
+			prompt: "When explicit Euler integrates a simple harmonic oscillator (ω₀ > 0) with finite step Δt > 0, what happens to total energy E over many cycles?",
+			options: [
+				"It grows exponentially by (1 + ω₀²Δt²) per step",
+				"It stays strictly bounded near E₀",
+				"It decays smoothly to zero",
+				"It oscillates below E₀ forever"
+			],
+			correctIndex: 0,
+			explanation: "Every explicit Euler tangent step jumps radially outward from the circular phase contour, inflating energy monotonically."
+		},
+		keywords: [
+			"Euler method",
+			"forward Euler",
+			"truncation error",
+			"energy blowup",
+			"32.3"
+		]
+	},
+	{
+		id: "nm-modified-euler",
+		chapterId: "numerical-methods",
+		order: 4,
+		sectionNumber: "32.4",
+		title: "Modified Euler method",
+		shortDescription: "Heun’s second-order predictor-corrector averaging slopes at start and predicted end to attain O(Δt²) global accuracy.",
+		conceptIntro: "Instead of trusting only the tangent slope at the start of the interval, the Modified Euler (Heun) method takes a trial Euler prediction $\\tilde{\\mathbf{y}}_{n+1}$, evaluates the derivative $\\mathbf{k}_2$ at the endpoint, and averages $\\frac{1}{2}(\\mathbf{k}_1 + \\mathbf{k}_2)$. This midpoint cancellation eliminates the quadratic local error term, upgrading global convergence to second order $O(\\Delta t^2)$.",
+		physicalInterpretation: "Checking the slope at both the departure point and the estimated landing point lets the step bend cleanly with orbital curvature.",
+		mathematicalFormulation: {
+			summary: "Heun’s predictor-corrector is the canonical two-stage explicit Runge–Kutta method (RK2).",
+			equations: [{
+				label: "Modified Euler (Heun) Predictor-Corrector",
+				latex: "\\begin{aligned} \\mathbf{k}_1 &= \\mathbf{f}(t_n, \\mathbf{y}_n) \\\\ \\mathbf{k}_2 &= \\mathbf{f}(t_n + \\Delta t, \\mathbf{y}_n + \\Delta t\\,\\mathbf{k}_1) \\\\ \\mathbf{y}_{n+1} &= \\mathbf{y}_n + \\frac{\\Delta t}{2}(\\mathbf{k}_1 + \\mathbf{k}_2) \\end{aligned}",
+				context: "Halving step Δt slashes global error by a factor of 4."
+			}]
+		},
+		visualExplanation: {
+			description: "Slope vectors k₁ at the left edge and predicted k₂ at the right edge combine into an accurate chord across the curved trajectory.",
+			diagram: {
+				kind: "nm-modified-euler",
+				caption: "Modified Euler averaging start slope k₁ and predicted endpoint slope k₂."
+			}
+		},
+		workedExample: {
+			title: "Heun Update for Harmonic Oscillator",
+			problem: "Repeat the $\\ddot{x} = -x$ step from $x_0 = 1, v_0 = 0$ with $\\Delta t = 0.2\\text{ s}$ using Modified Euler.",
+			given: ["\\mathbf{k}_1 = (0, -1)", "\\mathbf{y}_0 + 0.2\\mathbf{k}_1 = (1, -0.2)"],
+			steps: [{
+				explanation: "Evaluate k₂ at the predicted state (1, −0.2) and average k₁ with k₂.",
+				math: "\\mathbf{k}_2 = (-0.2, -1), \\quad x_1 = 1 + 0.1(0 - 0.2) = 0.98, \\quad v_1 = -0.2"
+			}],
+			answer: "x₁ = 0.98 (close to cos 0.2 = 0.98007!), v₁ = −0.2."
+		},
+		simulationId: "nm-euler-rk4",
+		checkYourUnderstanding: {
+			prompt: "If you cut time step Δt in half for Modified Euler (Heun’s RK2) on a smooth fixed-interval problem, by what factor does global error shrink?",
+			options: [
+				"Approximately factor 4 (O(Δt²))",
+				"Factor 2 (O(Δt))",
+				"Factor 16 (O(Δt⁴))",
+				"Error stays constant"
+			],
+			correctIndex: 0,
+			explanation: "Second-order convergence scales global error as Δt², so (1/2)² = 1/4."
+		},
+		keywords: [
+			"modified Euler",
+			"Heun method",
+			"predictor corrector",
+			"RK2",
+			"32.4"
+		]
+	},
+	{
+		id: "nm-runge-kutta",
+		chapterId: "numerical-methods",
+		order: 5,
+		sectionNumber: "32.5",
+		title: "Runge-Kutta methods",
+		shortDescription: "General multi-stage Butcher tableau family matching high-order Taylor expansions without symbolic derivative algebra.",
+		conceptIntro: "Explicit Taylor series integrators achieve high precision but demand tedious analytic derivatives $\\ddot{f}, \\dddot{f}, \\dots$ of complicated force fields. Runge–Kutta (RK) methods match Taylor expansions through order $p$ purely by probing $\\mathbf{f}(t, \\mathbf{y})$ at cleverly weighted intermediate sub-steps summarized compactly in a Butcher tableau.",
+		physicalInterpretation: "Instead of differentiating complex forces analytically, RK schemes sample the force landscape at strategic trial probes across a single time step.",
+		mathematicalFormulation: {
+			summary: "An $s$-stage explicit RK step weights internal stage slopes $\\mathbf{k}_i$ via node offsets $c_i$, matrix $a_{ij}$, and final weights $b_i$.",
+			equations: [{
+				label: "General s-Stage Explicit Runge–Kutta Form",
+				latex: "\\begin{aligned} \\mathbf{k}_i &= \\mathbf{f}\\!\\left(t_n + c_i \\Delta t,\\, \\mathbf{y}_n + \\Delta t\\sum_{j=1}^{i-1} a_{ij}\\mathbf{k}_j\\right) \\\\ \\mathbf{y}_{n+1} &= \\mathbf{y}_n + \\Delta t\\sum_{i=1}^{s} b_i\\mathbf{k}_i \\end{aligned}",
+				context: "Row-sum consistency requires ∑_i b_i = 1 and ∑_j a_{ij} = c_i."
+			}]
+		},
+		visualExplanation: {
+			description: "Butcher tableau structure connects sub-interval nodes c_i, stage coupling matrix a_ij, and quadrature weights b_i.",
+			diagram: {
+				kind: "nm-runge-kutta",
+				caption: "Butcher tableau architecture organizing multi-stage Runge–Kutta slopes."
+			}
+		},
+		workedExample: {
+			title: "Checking Quadrature Consistency",
+			problem: "Verify that the three-stage Heun RK3 weights $b_1 = 1/4, b_2 = 0, b_3 = 3/4$ satisfy zeroth-order step consistency.",
+			given: ["b = (\\tfrac{1}{4}, 0, \\tfrac{3}{4})"],
+			steps: [{
+				explanation: "Sum the final quadrature weights b_i.",
+				math: "\\sum_{i=1}^{3} b_i = \\frac{1}{4} + 0 + \\frac{3}{4} = 1"
+			}],
+			answer: "Weights sum exactly to 1, ensuring exact integration of constant velocities."
+		},
+		simulationId: "nm-euler-rk4",
+		checkYourUnderstanding: {
+			prompt: "What is the primary practical advantage of Runge–Kutta methods over explicit high-order Taylor series integration?",
+			options: [
+				"They require only evaluations of force f(t, y) without symbolic higher-order partial derivatives",
+				"They use zero force evaluations per step",
+				"They require infinite memory of past steps",
+				"They turn chaotic equations into linear oscillators"
+			],
+			correctIndex: 0,
+			explanation: "Evaluating f at staged predictor points automatically mimics higher-order Taylor terms."
+		},
+		keywords: [
+			"Runge-Kutta",
+			"Butcher tableau",
+			"multi-stage",
+			"quadrature",
+			"32.5"
+		]
+	},
+	{
+		id: "nm-rk4",
+		chapterId: "numerical-methods",
+		order: 6,
+		sectionNumber: "32.6",
+		title: "Fourth-order Runge-Kutta method",
+		shortDescription: "Classic four-stage RK4 weighting k₁ + 2k₂ + 2k₃ + k₄ for Simpson-like fourth-order O(Δt⁴) global precision.",
+		conceptIntro: "Classic fourth-order Runge–Kutta (RK4) strikes a celebrated sweet spot between simplicity and precision. Evaluating one start slope $\\mathbf{k}_1$, two midpoint slopes $\\mathbf{k}_2, \\mathbf{k}_3$, and one end slope $\\mathbf{k}_4$ averages them with Simpson weights $(1, 2, 2, 1)/6$, achieving local error $O(\\Delta t^5)$ and global error $O(\\Delta t^4)$.",
+		physicalInterpretation: "Like Simpson’s rule in quadrature, doubling weight at the interval center captures cubic curvature across the step, letting RK4 track orbits 1000× closer than Euler at equal Δt.",
+		mathematicalFormulation: {
+			summary: "Reducing RK4 step $\\Delta t$ by a factor of 10 shrinks global truncation error by a factor of $10^4 = 10{,}000$.",
+			equations: [{
+				label: "Classic RK4 Algorithm",
+				latex: "\\begin{aligned} \\mathbf{k}_1 &= \\mathbf{f}(t_n, \\mathbf{y}_n), \\quad \\mathbf{k}_2 = \\mathbf{f}(t_n + \\tfrac{h}{2}, \\mathbf{y}_n + \\tfrac{h}{2}\\mathbf{k}_1) \\\\ \\mathbf{k}_3 &= \\mathbf{f}(t_n + \\tfrac{h}{2}, \\mathbf{y}_n + \\tfrac{h}{2}\\mathbf{k}_2), \\quad \\mathbf{k}_4 = \\mathbf{f}(t_n + h, \\mathbf{y}_n + h\\mathbf{k}_3) \\\\ \\mathbf{y}_{n+1} &= \\mathbf{y}_n + \\frac{h}{6}(\\mathbf{k}_1 + 2\\mathbf{k}_2 + 2\\mathbf{k}_3 + \\mathbf{k}_4) \\end{aligned}",
+				context: "Four stages give exact stability on imaginary axis up to |ω₀ h| ≤ √8 ≈ 2.828."
+			}]
+		},
+		visualExplanation: {
+			description: "Four staged sample probes across [t_n, t_n + h] place twin corrected evaluations at the midpoint before taking a 1:2:2:1 weighted jump.",
+			diagram: {
+				kind: "nm-rk4",
+				caption: "Classic four-stage RK4 slope sampling at start, corrected midpoints, and endpoint."
+			}
+		},
+		workedExample: {
+			title: "Accuracy Gain from Step Halving in RK4",
+			problem: "An RK4 integration with $\\Delta t = 0.1\\text{ s}$ finishes with position error $3.2\\times 10^{-5}\\text{ m}$. Estimate the expected global error if $\\Delta t$ is halved to $0.05\\text{ s}$.",
+			given: ["\\text{err}(h) \\propto h^4", "h_{\\text{new}} = h/2"],
+			steps: [{
+				explanation: "Scale global error by (1/2)⁴ = 1/16.",
+				math: "\\text{err}(0.05) \\approx \\frac{3.2\\times 10^{-5}}{2^4} = 2.0\\times 10^{-6}\\text{ m}"
+			}],
+			answer: "Approximately 2.0 × 10⁻⁶ m (16-fold error reduction)."
+		},
+		simulationId: "nm-euler-rk4",
+		checkYourUnderstanding: {
+			prompt: "In the classic RK4 update formula y_{n+1} = y_n + (h/6)(k₁ + 2k₂ + 2k₃ + k₄), what is the global error order in step size h?",
+			options: [
+				"Fourth order O(h⁴)",
+				"Second order O(h²)",
+				"First order O(h)",
+				"Fifth order O(h⁵)"
+			],
+			correctIndex: 0,
+			explanation: "Local error per step is O(h⁵), so summing ~T/h steps yields global error O(h⁴)."
+		},
+		keywords: [
+			"RK4",
+			"fourth order",
+			"Simpson weights",
+			"Runge-Kutta",
+			"32.6"
+		]
+	},
+	{
+		id: "nm-adaptive-stepping",
+		chapterId: "numerical-methods",
+		order: 7,
+		sectionNumber: "32.7",
+		title: "Adaptive time-stepping methods",
+		shortDescription: "Automatic step-size control via embedded RK45 pairs or step doubling to shrink Δt during steep accelerations.",
+		conceptIntro: "Highly eccentric comets or stiff bouncing collisions spend long intervals drifting gently followed by violent bursts near closest approach. Fixed-step solvers either waste millions of tiny steps on flat segments or fail catastrophically during spikes. Adaptive algorithms estimate local error on the fly—comparing two embedded orders (Dormand–Prince RK45) or comparing one full step $h$ against two half steps $h/2$—and rescale $\\Delta t$ to match target tolerance $\\varepsilon$.",
+		physicalInterpretation: "Think of a careful driver braking sharply through tight hairpins (tiny $\\Delta t$) and accelerating smoothly along open highways (large $\\Delta t$).",
+		mathematicalFormulation: {
+			summary: "Comparing full step $\\mathbf{y}^{(1)}$ and twin half-step $\\mathbf{y}^{(2)}$ estimates local truncation error and adapts step size smoothly.",
+			equations: [{
+				label: "Step-Doubling Error & Optimal Rescaling",
+				latex: "\\begin{aligned} e_{\\text{loc}} &\\approx \\frac{\\|\\mathbf{y}^{(2)} - \\mathbf{y}^{(1)}\\|}{2^p - 1} \\\\ h_{\\text{next}} &= 0.9\\,h\\left(\\frac{\\text{tol}}{e_{\\text{loc}}}\\right)^{1/(p+1)} \\end{aligned}",
+				context: "For RK4 (p=4), 2^4 − 1 = 15 yields both the error estimate and a 5th-order Richardson correction."
+			}]
+		},
+		visualExplanation: {
+			description: "Time mesh dots pack tightly near fast trajectory curvature spikes while stretching cleanly across slow turning segments.",
+			diagram: {
+				kind: "nm-adaptive-stepping",
+				caption: "Adaptive time mesh clustering small Δt at high acceleration while expanding across smooth regions."
+			}
+		},
+		workedExample: {
+			title: "Computing Rescaled Step Size",
+			problem: "An adaptive RK4 stepper using step $h = 0.08\\text{ s}$ detects local error $e_{\\text{loc}} = 1.6\\times 10^{-5}$ while target tolerance is $\\text{tol} = 10^{-6}$. Find the new trial step size $h_{\\text{next}}$.",
+			given: [
+				"p = 4",
+				"h = 0.08",
+				"\\text{tol}/e_{\\text{loc}} = 1/16"
+			],
+			steps: [{
+				explanation: "Apply the 1/(p+1) = 1/5 scaling rule with safety factor 0.9.",
+				math: "h_{\\text{next}} = 0.9(0.08)(1/16)^{1/5} \\approx 0.072 \\times 0.574 \\approx 0.041\\text{ s}"
+			}],
+			answer: "Shrink step from 0.080 s to ~0.041 s and retry."
+		},
+		simulationId: "nm-adaptive-oscillator",
+		checkYourUnderstanding: {
+			prompt: "When an adaptive step-doubling solver finds local truncation error much smaller than requested tolerance (e_loc ≪ tol), what action does it take?",
+			options: [
+				"Accepts the step and cautiously increases Δt for the next step",
+				"Halts the simulation immediately",
+				"Shrinks Δt to zero",
+				"Reverses time direction"
+			],
+			correctIndex: 0,
+			explanation: "Accepting the step and scaling Δt upward avoids wasting computational effort on easy, smooth intervals."
+		},
+		keywords: [
+			"adaptive step",
+			"RK45",
+			"Dormand-Prince",
+			"step doubling",
+			"32.7"
+		]
+	},
+	{
+		id: "nm-oscillators",
+		chapterId: "numerical-methods",
+		order: 8,
+		sectionNumber: "32.8",
+		title: "Numerical integration of oscillators",
+		shortDescription: "Phase lag, amplitude distortion, and stiff nonlinear Duffing frequency response under finite-step time integration.",
+		conceptIntro: "Oscillators repeat endlessly, making them harsh stress tests for numerical integrators: even tiny single-step amplitude or phase errors compound coherently across thousands of periods. Non-symplectic schemes exhibit artificial damping or blow-up along limit cycles and centers, whereas nonlinear oscillators like Duffing springs ($\\ddot{x} + x + \\mu x^3 = 0$) also demand rapid step adjustment when large $\\mu$ stiffens turning points.",
+		physicalInterpretation: "Watching a pendulum simulation drift faster or pump itself higher with each swing reveals purely numerical phase and amplitude artifacts.",
+		mathematicalFormulation: {
+			summary: "Each integrator modifies the effective natural frequency $\\omega_{\\text{num}}$ and radial damping $\\gamma_{\\text{num}}$ slightly.",
+			equations: [{
+				label: "Nonlinear Duffing & Numerical Phase Drift",
+				latex: "\\begin{aligned} \\ddot{x} + \\omega_0^2 x + \\mu x^3 &= 0 \\\\ \\Delta\\phi(t) &= (\\omega_{\\text{num}} - \\omega_{\\text{exact}})t \\end{aligned}",
+				context: "Higher-order RK4 and adaptive steppers track stiff turning accelerations with minimal phase error."
+			}]
+		},
+		visualExplanation: {
+			description: "Comparing exact closed anharmonic loops against non-symplectic spirals and accurate adaptive-step tracks.",
+			diagram: {
+				kind: "nm-oscillators",
+				caption: "Nonlinear oscillator waveform showing tight adaptive points at steep anharmonic accelerations."
+			}
+		},
+		workedExample: {
+			title: "Step Bound on a Stiff Oscillator",
+			problem: "A linear oscillator has angular frequency $\\omega_0 = 20\\text{ rad/s}$ ($T \\approx 0.314\\text{ s}$). To resolve each cycle with at least 25 steps, how large can $\\Delta t$ be?",
+			given: ["T = 2\\pi/20 \\approx 0.3142\\text{ s}", "N_{\\text{per cycle}} = 25"],
+			steps: [{
+				explanation: "Divide period T by desired steps per cycle.",
+				math: "\\Delta t \\le \\frac{T}{25} = \\frac{0.3142}{25} \\approx 0.0126\\text{ s}"
+			}],
+			answer: "Δt ≤ 0.0126 s (~12.6 ms)."
+		},
+		simulationId: "nm-adaptive-oscillator",
+		checkYourUnderstanding: {
+			prompt: "Why do nonlinear oscillators with large stiffening term μx³ benefit strongly from adaptive time-stepping?",
+			options: [
+				"Instantaneous stiffness ω_eff = √(1 + 3μx²) spikes near turning extremes x_max, requiring smaller Δt there",
+				"Adaptive solvers convert x³ into linear x",
+				"Energy vanishes automatically near x = 0",
+				"Turning points have infinite period"
+			],
+			correctIndex: 0,
+			explanation: "Velocity reversals at large amplitude experience extreme restoring jerk, demanding finer temporal resolution."
+		},
+		keywords: [
+			"numerical oscillators",
+			"Duffing",
+			"phase error",
+			"amplitude drift",
+			"32.8"
+		]
+	},
+	{
+		id: "nm-central-force",
+		chapterId: "numerical-methods",
+		order: 9,
+		sectionNumber: "32.9",
+		title: "Numerical solution of central-force problems",
+		shortDescription: "Integrating inverse-square planetary ellipses while controlling artificial aphelion precession and perihelion energy spikes.",
+		conceptIntro: "In inverse-square gravity $\\ddot{\\mathbf{r}} = -\\mu\\mathbf{r}/|\\mathbf{r}|^3$, eccentric orbits dive close to $r_p = a(1-e)$ where acceleration surges as $r^{-2}$. Non-symplectic fixed integrators break conservation of the Laplace–Runge–Lenz vector, causing ideal closed ellipses to precess artificially or spiral inward/outward, whereas symplectic Velocity-Verlet preserves angular momentum identically and bounds energy cleanly.",
+		physicalInterpretation: "Even a 0.1% energy leak every perihelion pass causes an eccentric comet orbit to either precess wildly like a rosette or tear open into an escape hyperbola.",
+		mathematicalFormulation: {
+			summary: "Symplectic splitting conserves discrete angular momentum $\\mathbf{L}_n = \\mathbf{r}_n \\times \\mathbf{v}_n$ to machine precision.",
+			equations: [{
+				label: "Kepler Central-Force Integrator",
+				latex: "\\begin{aligned} \\ddot{\\mathbf{r}} &= -\\frac{GM}{|\\mathbf{r}|^3}\\mathbf{r} \\\\ \\mathbf{L}_{n+1} &= \\mathbf{r}_{n+1} \\times \\mathbf{v}_{n+1} = \\mathbf{L}_n \\quad (\\text{Verlet}) \\end{aligned}",
+				context: "Explicit Verlet updates preserve exact central-force angular momentum on every discrete step."
+			}]
+		},
+		visualExplanation: {
+			description: "Closed Velocity-Verlet planetary ellipse around focus M contrasted with spiraling non-symplectic Euler orbit.",
+			diagram: {
+				kind: "nm-central-force",
+				caption: "Closed Kepler ellipse integrated via symplectic Velocity-Verlet vs. spiraling explicit Euler drift."
+			}
+		},
+		workedExample: {
+			title: "Perihelion Speed for Prescribed Eccentricity",
+			problem: "A unit-mass planet orbits a fixed star ($GM = 1$) starting at perihelion $r_p = 1 - e$ with eccentricity $e = 0.5$. Compute its required initial speed $v_p$.",
+			given: [
+				"\\mu = 1",
+				"e = 0.5",
+				"r_p = 0.5"
+			],
+			steps: [{
+				explanation: "Use vis-viva / conic perihelion relation v_p² = (μ/r_p)(1 + e).",
+				math: "v_p = \\sqrt{\\frac{1}{0.5}(1 + 0.5)} = \\sqrt{3} \\approx 1.732"
+			}],
+			answer: "v_p = √3 ≈ 1.732."
+		},
+		simulationId: "nm-central-chaos",
+		checkYourUnderstanding: {
+			prompt: "Which conserved vector of the ideal 1/r² Kepler problem is identically preserved to floating-point roundoff by Velocity-Verlet?",
+			options: [
+				"Specific angular momentum L = r × v",
+				"Instantaneous radius |r| on eccentric ellipses",
+				"Cartesian velocity component v_x",
+				"Acceleration magnitude |a|"
+			],
+			correctIndex: 0,
+			explanation: "Because every kick is strictly parallel to r_n, r_n × Δv = 0 leaves r × v exact."
+		},
+		keywords: [
+			"central force",
+			"Kepler orbit",
+			"perihelion",
+			"precession",
+			"32.9"
+		]
+	},
+	{
+		id: "nm-rigid-body",
+		chapterId: "numerical-methods",
+		order: 10,
+		sectionNumber: "32.10",
+		title: "Numerical rigid-body dynamics",
+		shortDescription: "Integrating Euler’s rotational equations alongside unit quaternions q on SO(3) without Euler-angle gimbal lock.",
+		conceptIntro: "Numerical rigid-body dynamics evolves both body-frame angular velocity $\\boldsymbol{\\omega}$ via Euler’s torque equations and 3D orientation $R \\in SO(3)$. Representing orientation with Euler angles introduces coordinate singularities (gimbal lock) near pitch $\\pm 90^\\circ$, so flight simulators and physics engines propagate unit quaternions $\\dot{q} = \\frac{1}{2}\\Omega(\\boldsymbol{\\omega})q$ and renormalize $|q| = 1$.",
+		physicalInterpretation: "Updating a 4-component unit quaternion spins a spacecraft or asymmetric tennis racket smoothly through any tumbling orientation without ever hitting a pole singularity.",
+		mathematicalFormulation: {
+			summary: "Coupled Euler dynamics preserves $|\\mathbf{L}| = \\sqrt{I_1^2\\omega_1^2 + I_2^2\\omega_2^2 + I_3^2\\omega_3^2}$ while quaternion propagation avoids singularities.",
+			equations: [{
+				label: "Euler Spin & Unit-Quaternion Kinematics",
+				latex: "\\begin{aligned} I_i\\dot{\\omega}_i &= (I_j - I_k)\\omega_j\\omega_k + \\tau_i \\\\ \\dot{\\mathbf{q}}_{\\text{rot}} &= \\frac{1}{2}\\,(0, \\boldsymbol{\\omega})\\otimes\\mathbf{q}_{\\text{rot}}, \\quad \\|\\mathbf{q}_{\\text{rot}}\\| = 1 \\end{aligned}",
+				context: "Intermediate-axis Dzhanibekov flips appear accurately when RK4 integrates Euler’s coupled ODEs."
+			}]
+		},
+		visualExplanation: {
+			description: "Polhode intersection of angular momentum sphere and kinetic energy ellipsoid alongside singularity-free quaternion orientation.",
+			diagram: {
+				kind: "nm-rigid-body",
+				caption: "Polhode angular-velocity trajectory on the energy ellipsoid conserving |L|."
+			}
+		},
+		workedExample: {
+			title: "Checking Torque-Free Rotational Rate",
+			problem: "An asymmetric body has principal inertias $(I_1, I_2, I_3) = (1, 2, 3)\\text{ kg}\\cdot\\text{m}^2$ and instantaneous spin $\\boldsymbol{\\omega} = (1, 1, 1)\\text{ rad/s}$. Compute $\\dot{\\omega}_1$ under zero external torque.",
+			given: [
+				"I_1 = 1",
+				"I_2 = 2",
+				"I_3 = 3",
+				"\\omega_2 = \\omega_3 = 1"
+			],
+			steps: [{
+				explanation: "Substitute into Euler’s first-axis equation I₁ω̇₁ = (I₂ − I₃)ω₂ω₃.",
+				math: "\\dot{\\omega}_1 = \\frac{(2 - 3)(1)(1)}{1} = -1\\text{ rad/s}^2"
+			}],
+			answer: "ω̇₁ = −1 rad/s²."
+		},
+		simulationId: "nm-symplectic-verlet",
+		checkYourUnderstanding: {
+			prompt: "Why do 3D rigid-body physics engines overwhelmingly propagate unit quaternions rather than Euler angles (φ, θ, ψ)?",
+			options: [
+				"Quaternions completely avoid gimbal-lock singularities and keep uniform step conditioning everywhere on SO(3)",
+				"Euler angles cannot describe rotations about the z-axis",
+				"Quaternions automatically double kinetic energy",
+				"Quaternions work only in two dimensions"
+			],
+			correctIndex: 0,
+			explanation: "Unit quaternions double-cover SO(3) smoothly without any singular polar configurations."
+		},
+		keywords: [
+			"rigid body",
+			"Euler equations",
+			"quaternion",
+			"gimbal lock",
+			"32.10"
+		]
+	},
+	{
+		id: "nm-symplectic",
+		chapterId: "numerical-methods",
+		order: 11,
+		sectionNumber: "32.11",
+		title: "Symplectic integrators",
+		shortDescription: "Structure-preserving canonical steps whose Jacobian satisfies MᵀJM = J, guaranteeing exact phase-space area conservation.",
+		conceptIntro: "Standard explicit Runge–Kutta integrators chase high local accuracy yet slowly bleed or inject mechanical energy over thousands of cycles because they ignore Hamiltonian symplectic geometry. Symplectic integrators compose shear kicks and drifts whose combined Jacobian satisfies $M^T J M = J$, conserving exact phase-space volume and orbiting an exact nearby \"shadow Hamiltonian\" $\\tilde{H} = H + O(\\Delta t^p)$.",
+		physicalInterpretation: "Because a symplectic step traces a slightly modified conservative Hamiltonian cleanly, orbital energy merely wobbles around $E_0$ instead of drifting away forever.",
+		mathematicalFormulation: {
+			summary: "A discrete map $(q_n, p_n)\\mapsto (q_{n+1}, p_{n+1})$ is symplectic iff $\\det(M) = 1$ (in 1 DOF) and $\\partial q_{n+1}/\\partial q_n \\cdot \\partial p_{n+1}/\\partial p_n - \\dots = 1$.",
+			equations: [{
+				label: "Symplectic Jacobian & Shadow Hamiltonian",
+				latex: "\\begin{aligned} M^T J M &= J, \\quad J = \\begin{pmatrix} 0 & I \\\\ -I & 0 \\end{pmatrix} \\\\ \\tilde{H}(q, p) &= H(q, p) + \\Delta t^p H_p(q, p) + \\dots \\end{aligned}",
+				context: "Zero secular energy drift holds over astronomically long integration times."
+			}]
+		},
+		visualExplanation: {
+			description: "Comparison of bounded oscillating shadow-Hamiltonian energy error in symplectic methods vs. secular RK4 drift and Euler blow-up.",
+			diagram: {
+				kind: "nm-symplectic",
+				caption: "Bounded symplectic shadow-Hamiltonian oscillations vs. monotonic non-symplectic drift."
+			}
+		},
+		workedExample: {
+			title: "Symplectic Determinant of a Kick-Drift Map",
+			problem: "A discrete leapfrog step composes kick $p' = p + h F(q)$ ($q'=q$) with drift $q_{n+1} = q' + h p'/m$ ($p_{n+1}=p'$). Show that its total phase-space Jacobian determinant equals 1.",
+			given: ["M_{\\text{kick}} = \\begin{pmatrix} 1 & 0 \\\\ hF'(q) & 1 \\end{pmatrix}", "M_{\\text{drift}} = \\begin{pmatrix} 1 & h/m \\\\ 0 & 1 \\end{pmatrix}"],
+			steps: [{
+				explanation: "Evaluate det(M_drift · M_kick) = det(M_drift) · det(M_kick).",
+				math: "\\det(M_{\\text{total}}) = 1 \\times 1 = 1"
+			}],
+			answer: "det(M) = 1 identically for all force laws F(q) and any step h."
+		},
+		simulationId: "nm-symplectic-verlet",
+		checkYourUnderstanding: {
+			prompt: "Why does a 2nd-order symplectic integrator beat even a 4th-order standard RK4 solver over 10,000 planetary orbits?",
+			options: [
+				"Symplectic structure bounds energy error around a conserved shadow Hamiltonian with zero secular drift",
+				"Symplectic integrators force Δt = 0 automatically",
+				"RK4 diverges after 2 steps on any circle",
+				"Symplectic solvers require zero force evaluations"
+			],
+			correctIndex: 0,
+			explanation: "Even tiny per-orbit dissipative RK4 errors accumulate secularly, whereas symplectic energy errors stay bounded."
+		},
+		keywords: [
+			"symplectic integrator",
+			"Liouville",
+			"shadow Hamiltonian",
+			"structure preserving",
+			"32.11"
+		]
+	},
+	{
+		id: "nm-verlet-algorithms",
+		chapterId: "numerical-methods",
+		order: 12,
+		sectionNumber: "32.12",
+		title: "Verlet and velocity-Verlet algorithms",
+		shortDescription: "Time-reversible second-order symplectic position-Verlet and Kick-Drift-Kick velocity-Verlet updates.",
+		conceptIntro: "Størmer–Verlet and Velocity-Verlet are the workhorses of molecular dynamics and orbital astrodynamics. Standard position Verlet advances $q_{n+1} = 2q_n - q_{n-1} + a(q_n)\\Delta t^2$, while Velocity-Verlet stores $(q_n, v_n)$ cleanly at synchronous timestamps via a symmetric half-kick, full position drift, and second half-kick—requiring only one new force evaluation per step.",
+		physicalInterpretation: "Straddling acceleration updates symmetrically at the midpoint makes the discrete algorithm invariant under time reversal $\\Delta t \\mapsto -\\Delta t$.",
+		mathematicalFormulation: {
+			summary: "Velocity-Verlet achieves $O(\\Delta t^2)$ global accuracy, exact time reversibility, and symplectic area preservation with 1 force call per step.",
+			equations: [{
+				label: "Kick-Drift-Kick Velocity-Verlet",
+				latex: "\\begin{aligned} v_{n+1/2} &= v_n + \\frac{\\Delta t}{2} a(q_n) \\\\ q_{n+1} &= q_n + \\Delta t\\,v_{n+1/2} \\\\ v_{n+1} &= v_{n+1/2} + \\frac{\\Delta t}{2} a(q_{n+1}) \\end{aligned}",
+				context: "Synchronous q_n and v_n make energy diagnostics trivial at every single timestamp."
+			}]
+		},
+		visualExplanation: {
+			description: "Symmetric three-stage Kick-Drift-Kick timeline illustrating half-step momentum updates bracketing full-step coordinate drift.",
+			diagram: {
+				kind: "nm-verlet-algorithms",
+				caption: "Symmetric Kick-Drift-Kick structure of the Velocity-Verlet algorithm."
+			}
+		},
+		workedExample: {
+			title: "One Velocity-Verlet Step on a Harmonic Spring",
+			problem: "Apply one Velocity-Verlet step with $\\Delta t = 0.2\\text{ s}$ to $a(q) = -q$ from $q_0 = 1, v_0 = 0$. Compare energy $E_1$ to $E_0 = 0.5$.",
+			given: ["a_0 = -1", "\\Delta t = 0.2"],
+			steps: [{
+				explanation: "Execute half-kick, drift, re-evaluate force a₁ = −q₁, and finish second half-kick.",
+				math: "v_{1/2} = -0.1, \\; q_1 = 0.98, \\; a_1 = -0.98, \\; v_1 = -0.198 \\implies E_1 = 0.4998"
+			}],
+			answer: "q₁ = 0.98, v₁ = −0.198, energy stays within 0.04% of E₀."
+		},
+		simulationId: "nm-symplectic-verlet",
+		checkYourUnderstanding: {
+			prompt: "How many force evaluations a(q) per time step does Velocity-Verlet require once initialization a(q₀) is known?",
+			options: [
+				"Exactly 1 new force evaluation (a(q_{n+1}) reuses into the next step)",
+				"4 evaluations",
+				"2 distinct evaluations",
+				"8 evaluations"
+			],
+			correctIndex: 0,
+			explanation: "The newly computed a(q_{n+1}) serves directly as the starting acceleration a_n of step n+1."
+		},
+		keywords: [
+			"Verlet",
+			"velocity-Verlet",
+			"leapfrog",
+			"time reversible",
+			"32.12"
+		]
+	},
+	{
+		id: "nm-energy-errors",
+		chapterId: "numerical-methods",
+		order: 13,
+		sectionNumber: "32.13",
+		title: "Energy conservation and numerical errors",
+		shortDescription: "Balancing truncation error O(h^p) against IEEE-754 floating-point roundoff limits and monitoring Hamiltonian invariants.",
+		conceptIntro: "Total numerical error splits into two competing sources: discretization truncation error shrinking as $\\Delta t^p$, and finite-precision IEEE-754 roundoff error growing as $N_{\\text{steps}}\\epsilon_{\\text{mach}} \\propto \\Delta t^{-1}$ when $\\Delta t$ becomes absurdly tiny. Monitoring conserved physical invariants—total energy $E$, momentum $\\mathbf{P}$, and angular momentum $\\mathbf{L}$—provides an automatic truthfulness check on any simulation.",
+		physicalInterpretation: "Making time step $\\Delta t$ smaller helps only up to the sweet spot where cumulative roundoff noise overtakes truncation accuracy.",
+		mathematicalFormulation: {
+			summary: "Total error combines decreasing truncation scaling $C_1\\Delta t^p$ and increasing roundoff accumulation $C_2\\epsilon_{\\text{mach}}/\\Delta t$.",
+			equations: [{
+				label: "Truncation vs. Roundoff Trade-Off",
+				latex: "\\begin{aligned} \\varepsilon_{\\text{tot}}(\\Delta t) &\\approx C_1 \\Delta t^p + \\frac{C_2 \\epsilon_{\\text{mach}}}{\\Delta t} \\\\ \\Delta E(t) &= \\frac{E_{\\text{num}}(t) - E_0}{E_0} \\end{aligned}",
+				context: "Double precision (64-bit IEEE-754) provides machine epsilon ε_mach ≈ 2.22 × 10^-16."
+			}]
+		},
+		visualExplanation: {
+			description: "Log-log error U-curve plotting truncation slope p descending from the right until intersecting rising floating-point roundoff on the left.",
+			diagram: {
+				kind: "nm-energy-errors",
+				caption: "V-shaped log-log trade-off between truncation error O(Δt^p) and roundoff accumulation."
+			}
+		},
+		workedExample: {
+			title: "Optimal Step Size for Double-Precision RK4",
+			problem: "Roughly estimate the optimal step size $h^*$ where truncation error $h^4$ balances single-step roundoff $\\epsilon_{\\text{mach}}/h$ with $\\epsilon_{\\text{mach}} \\approx 10^{-16}$.",
+			given: ["h^4 \\sim 10^{-16}/h \\implies h^5 \\sim 10^{-16}"],
+			steps: [{
+				explanation: "Take the fifth root of 10^{-16}.",
+				math: "h^* \\sim (10^{-16})^{1/5} \\approx 6\\times 10^{-4}"
+			}],
+			answer: "Optimal step balances around Δt ~ 10⁻³–10⁻⁴ in double precision."
+		},
+		simulationId: "nm-symplectic-verlet",
+		checkYourUnderstanding: {
+			prompt: "What happens to total integration error if you shrink Δt all the way down to 10⁻¹³ in double precision over a long 100-second run?",
+			options: [
+				"Roundoff noise over 10¹⁵ arithmetic additions overwhelms accuracy and degrades the solution",
+				"Accuracy hits exact zero identically",
+				"Truncation error grows linearly with 1/Δt",
+				"Energy conservation improves infinitely"
+			],
+			correctIndex: 0,
+			explanation: "At ultra-tiny Δt, adding trillions of tiny rounded increments accumulates catastrophic cancellation and random-walk roundoff."
+		},
+		keywords: [
+			"energy drift",
+			"roundoff error",
+			"truncation error",
+			"IEEE-754",
+			"32.13"
+		]
+	},
+	{
+		id: "nm-stability-convergence",
+		chapterId: "numerical-methods",
+		order: 14,
+		sectionNumber: "32.14",
+		title: "Stability and convergence",
+		shortDescription: "Dahlquist test equation ẏ = λy, amplification factor |R(z)| ≤ 1, absolute stability regions, and Lax equivalence.",
+		conceptIntro: "Accuracy alone does not prevent numerical explosion: a solver must also be linearly stable at step size $\\Delta t$. Testing $\\mathbf{y}_{n+1} = R(\\lambda \\Delta t)\\mathbf{y}_n$ on the scalar Dahlquist model $\\dot{y} = \\lambda y$ maps each integrator’s absolute stability region $|R(z)| \\le 1$ in the complex $z = \\lambda\\Delta t$ plane, dictating maximum safe time steps for damped and oscillatory modes.",
+		physicalInterpretation: "Pure oscillators sit on the imaginary axis $z = \\pm i\\omega_0\\Delta t$: Euler falls strictly outside the stability disk (always grows!), while RK4 encloses imaginary modes up to $\\omega_0\\Delta t \\le 2.828$.",
+		mathematicalFormulation: {
+			summary: "Stability plus consistency implies convergence (Lax–Richtmyer principle) as $\\Delta t \\to 0$.",
+			equations: [{
+				label: "Dahlquist Amplification Functions",
+				latex: "\\begin{aligned} R_{\\text{Euler}}(z) &= 1 + z, \\quad |R_{\\text{Euler}}(i\\omega h)| = \\sqrt{1 + (\\omega h)^2} > 1 \\\\ R_{\\text{RK4}}(z) &= 1 + z + \\frac{z^2}{2} + \\frac{z^3}{6} + \\frac{z^4}{24} \\end{aligned}",
+				context: "For real decay λ = −γ < 0, explicit Euler demands γΔt ≤ 2 while RK4 permits γΔt ≤ 2.785."
+			}]
+		},
+		visualExplanation: {
+			description: "Nested stability regions in the complex z = λΔt plane showing Euler’s circle tangent at z = 0 vs. RK4 enclosing part of the imaginary axis.",
+			diagram: {
+				kind: "nm-stability-convergence",
+				caption: "Absolute stability regions |R(z)| ≤ 1 in complex z = λΔt plane for Euler, RK2, and RK4."
+			}
+		},
+		workedExample: {
+			title: "Maximum Euler Step for Stiff Damping",
+			problem: "A strongly overdamped velocity relaxes as $\\dot{v} = -50\\,v$ ($\\lambda = -50\\text{ s}^{-1}$). What maximum step $\\Delta t_{\\max}$ keeps explicit Euler bounded?",
+			given: ["z = -50\\Delta t", "|1 + z| \\le 1"],
+			steps: [{
+				explanation: "Require 1 − 50Δt ≥ −1 for non-growing decay.",
+				math: "50\\Delta t \\le 2 \\implies \\Delta t_{\\max} = 0.04\\text{ s}"
+			}],
+			answer: "Δt_max = 0.04 s (40 ms); larger steps flip sign and blow up exponentially."
+		},
+		simulationId: "nm-euler-rk4",
+		checkYourUnderstanding: {
+			prompt: "For pure harmonic oscillation z = iω₀Δt on the imaginary axis, how does explicit Euler’s amplification factor |R(z)| behave for any Δt > 0?",
+			options: [
+				"Strictly greater than 1 (|1 + iω₀Δt| = √(1 + ω₀²Δt²) > 1), making explicit Euler unconditionally unstable",
+				"Strictly equal to 1 for small Δt",
+				"Strictly less than 1 whenever Δt < 2/ω₀",
+				"Equals zero at Δt = 1/ω₀"
+			],
+			correctIndex: 0,
+			explanation: "Euler’s stability circle |1 + z| ≤ 1 is tangent to the imaginary axis only at z = 0, excluding all positive Δt."
+		},
+		keywords: [
+			"Dahlquist",
+			"stability region",
+			"convergence",
+			"stiffness",
+			"32.14"
+		]
+	},
+	{
+		id: "nm-chaos-sensitivity",
+		chapterId: "numerical-methods",
+		order: 15,
+		sectionNumber: "32.15",
+		title: "Chaos and numerical sensitivity",
+		shortDescription: "Lyapunov exponential divergence δ(t) ~ δ₀ exp(λ₁ t), finite predictability horizons, and shadowing lemma on chaotic attractors.",
+		conceptIntro: "When integrating chaotic systems such as a double pendulum or Lorenz attractor, positive Lyapunov exponent $\\lambda_1 > 0$ multiplies any tiny floating-point roundoff $\\delta_0 \\sim 10^{-15}$ by $e^{\\lambda_1 t}$ at every instant. Thus no individual numerical trajectory tracks the true microstate past the Lyapunov horizon $t_p \\approx \\frac{1}{\\lambda_1}\\ln(\\Delta/\\delta_0)$—yet by the Anosov–Bowen shadowing lemma, it faithfully shadows a genuine nearby physical trajectory.",
+		physicalInterpretation: "Even changing double-precision rounding order splits twin chaotic trajectories completely after ~15–20 Lyapunov times, while still reproducing exact attractor statistics.",
+		mathematicalFormulation: {
+			summary: "Each decade of precision gains only $\\Delta t_p = \\ln(10)/\\lambda_1$ additional seconds of deterministic forecast.",
+			equations: [{
+				label: "Lyapunov Error Amplification & Horizon",
+				latex: "\\begin{aligned} \\|\\delta\\mathbf{y}(t)\\| &\\approx \\delta_0\\,e^{\\lambda_1 t} \\\\ t_{\\text{horizon}} &\\approx \\frac{1}{\\lambda_1}\\ln\\!\\left(\\frac{\\Delta_{\\text{macro}}}{\\delta_0}\\right) \\end{aligned}",
+				context: "Reducing initial error from 10^-2 to 10^-6 adds roughly (4 ln 10)/λ₁ seconds of predictability."
+			}]
+		},
+		visualExplanation: {
+			description: "Twin chaotic trajectories overlap tightly up to predictability horizon t_p before branching dramatically across opposite attractor lobes.",
+			diagram: {
+				kind: "nm-chaos-sensitivity",
+				caption: "Exponential Lyapunov growth separating twin trajectories past predictability horizon t_p."
+			}
+		},
+		workedExample: {
+			title: "Doubling Precision vs. Forecast Horizon",
+			problem: "A chaotic pendulum has leading Lyapunov exponent $\\lambda_1 = 0.90\\text{ s}^{-1}$. How many extra seconds of forecast horizon are gained by shrinking initial error from $\\delta_0 = 10^{-3}$ to $10^{-6}$?",
+			given: ["\\lambda_1 = 0.90\\text{ s}^{-1}", "\\delta_A / \\delta_B = 10^3"],
+			steps: [{
+				explanation: "Evaluate Δt_horizon = (1/λ₁) ln(10³).",
+				math: "\\Delta t_p = \\frac{\\ln(1000)}{0.90} \\approx \\frac{6.908}{0.90} \\approx 7.68\\text{ s}"
+			}],
+			answer: "Roughly 7.7 extra seconds despite improving accuracy by 1000×."
+		},
+		simulationId: "nm-central-chaos",
+		checkYourUnderstanding: {
+			prompt: "Improving numerical solver precision by a factor of 1,000,000× (6 extra digits) extends deterministic forecasting on a chaotic system only by:",
+			options: [
+				"A modest additive logarithmic increment (6 ln 10)/λ₁",
+				"A factor of 1,000,000× in forecast duration",
+				"Forever—all chaos vanishes at 64-bit precision",
+				"Zero change because roundoff always dominates immediately at t = 0"
+			],
+			correctIndex: 0,
+			explanation: "Exponential separation exp(λ₁t) turns multiplicative precision gains into merely additive logarithmic time gains."
+		},
+		keywords: [
+			"chaos",
+			"Lyapunov exponent",
+			"predictability horizon",
+			"shadowing lemma",
+			"32.15"
+		]
+	},
+	{
+		id: "nm-computational-vis",
+		chapterId: "numerical-methods",
+		order: 16,
+		sectionNumber: "32.16",
+		title: "Computational visualization",
+		shortDescription: "Diagnostic phase portraits, log-error convergence plots, Poincaré sections, and real-time invariant animations.",
+		conceptIntro: "Raw tables of $(t_n, q_n, p_n)$ hide qualitative dynamics until transformed into purposeful scientific visualizations: multi-panel dashboards pairing real-space animation with $(q, p)$ phase portraits, log-log $\\Delta t$ convergence slopes validating solver order $p$, energy-drift time series detecting non-symplectic decay, and Poincaré return slices exposing hidden tori and chaotic webs.",
+		physicalInterpretation: "Looking at a phase portrait and an energy-error ribbon simultaneously immediately tells an engineer whether a spiral is real friction or a broken numerical step.",
+		mathematicalFormulation: {
+			summary: "A log-log plot of global error versus step size $\\Delta t$ yields a straight line whose slope equals the integrator convergence order $p$.",
+			equations: [{
+				label: "Log-Log Order Verification & Diagnostics",
+				latex: "\\begin{aligned} \\ln \\varepsilon(\\Delta t) &\\approx \\ln C + p\\,\\ln(\\Delta t) \\\\ p &= \\frac{\\ln(\\varepsilon_1 / \\varepsilon_2)}{\\ln(\\Delta t_1 / \\Delta t_2)} \\end{aligned}",
+				context: "Measuring slope p ≈ 1 (Euler), 2 (Verlet/RK2), or 4 (RK4) verifies bug-free solver implementation."
+			}]
+		},
+		visualExplanation: {
+			description: "Log-log convergence slopes (1, 2, 4) paired with side-by-side phase orbit and live energy diagnostic strips.",
+			diagram: {
+				kind: "nm-computational-vis",
+				caption: "Log-log error-vs-Δt slopes validating order 1, order 2, and order 4 convergence."
+			}
+		},
+		workedExample: {
+			title: "Extracting Solver Order from Log-Log Errors",
+			problem: "Running a solver at $\\Delta t_1 = 0.1$ gives error $\\varepsilon_1 = 2.4\\times 10^{-4}$, and at $\\Delta t_2 = 0.05$ gives $\\varepsilon_2 = 1.5\\times 10^{-5}$. Identify its empirical convergence order $p$.",
+			given: ["\\varepsilon_1 / \\varepsilon_2 = 16", "\\Delta t_1 / \\Delta t_2 = 2"],
+			steps: [{
+				explanation: "Take base-2 logarithm of the error ratio.",
+				math: "p = \\frac{\\ln 16}{\\ln 2} = 4"
+			}],
+			answer: "Empirical order p = 4, confirming fourth-order convergence."
+		},
+		simulationId: "nm-central-chaos",
+		checkYourUnderstanding: {
+			prompt: "How do computational physicists verify quickly that a newly coded integrator truly achieves fourth-order accuracy rather than silently degrading to first order?",
+			options: [
+				"Plot log(global error) vs. log(Δt) on a known test problem and check that slope p ≈ 4",
+				"Check only whether the animation draws smooth lines at Δt = 0.5",
+				"Switch to 8-bit integer arithmetic",
+				"Remove initial velocity from every run"
+			],
+			correctIndex: 0,
+			explanation: "Even subtle off-by-half-step bugs drop convergence order from p=4 down to p=1 or p=2 immediately on a log-log Δt convergence sweep."
+		},
+		keywords: [
+			"visualization",
+			"convergence plot",
+			"log-log slope",
+			"diagnostics",
+			"32.16"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/numericalMethods/exercises.ts
+var NUMERICAL_METHODS_EXERCISES = [
+	{
+		id: "nm-q1",
+		chapterId: "numerical-methods",
+		topicId: "nm-numerical-eom",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "When preparing a 1D damped nonlinear pendulum $\\ddot{\\theta} + b\\dot{\\theta} + \\omega_0^2\\sin\\theta = 0$ for RK4 time integration, what state vector should you construct?",
+		options: [
+			"A 2-component vector y = (θ, ω)ᵀ obeying θ̇ = ω and ω̇ = −bω − ω₀² sin θ",
+			"A 1-component scalar y = θ obeying θ̇ = −ω₀² sin θ",
+			"A 4-component vector requiring third and fourth derivatives of θ",
+			"An algebraic equation with zero time derivatives"
+		],
+		correctOptionIndex: 0,
+		explanation: "Second-order ODEs split into two first-order state equations using position θ and angular velocity ω."
+	},
+	{
+		id: "nm-q2",
+		chapterId: "numerical-methods",
+		topicId: "nm-euler-method",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "For a harmonic oscillator $\\ddot{x} = -4x$ ($\\omega_0 = 2\\text{ rad/s}$) integrated with explicit Euler at step $\\Delta t = 0.25\\text{ s}$, compute the single-step mechanical energy amplification ratio $E_{n+1}/E_n = 1 + (\\omega_0\\Delta t)^2$.",
+		numericAnswer: 1.25,
+		numericTolerance: .02,
+		unit: "",
+		explanation: "ω₀Δt = 2 × 0.25 = 0.5, so E_{n+1}/E_n = 1 + 0.5² = 1.25 (25% artificial energy growth per step)."
+	},
+	{
+		id: "nm-q3",
+		chapterId: "numerical-methods",
+		topicId: "nm-rk4",
+		difficulty: "Easy",
+		type: "diagram",
+		prompt: "In the log-log convergence chart shown, an RK4 solver has global position error $\\varepsilon_1 = 6.4\\times 10^{-5}\\text{ m}$ at step $\\Delta t_1 = 0.2\\text{ s}$. Estimate the global error in $10^{-6}\\text{ m}$ when the step is halved to $\\Delta t_2 = 0.1\\text{ s}$.",
+		diagram: {
+			kind: "nm-euler-rk4-step-q",
+			title: "Log-log step-halving convergence comparison for Euler, RK2, and RK4"
+		},
+		numericAnswer: 4,
+		numericTolerance: .2,
+		unit: "×10⁻⁶ m",
+		explanation: "Fourth-order RK4 scales error as h⁴, so halving h divides error by 2⁴ = 16: 64 × 10⁻⁶ / 16 = 4.0 × 10⁻⁶ m."
+	},
+	{
+		id: "nm-q4",
+		chapterId: "numerical-methods",
+		topicId: "nm-verlet-algorithms",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: Standard explicit Velocity-Verlet requires solving an implicit nonlinear equation at every time step for position-dependent forces $F(q)$.",
+		options: ["True", "False"],
+		correctOptionIndex: 1,
+		explanation: "False. For position-only forces F(q), Velocity-Verlet is completely explicit and needs only 1 new force call per step."
+	},
+	{
+		id: "nm-q5",
+		chapterId: "numerical-methods",
+		topicId: "nm-symplectic",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "A symplectic integrator evolves a harmonic phase patch of initial area $A_0 = 2.50\\text{ J}\\cdot\\text{s}$ over $10{,}000$ periods as shown. What is the exact determinant $\\det(M)$ of its one-step Jacobian matrix?",
+		diagram: {
+			kind: "nm-verlet-symplectic-q",
+			title: "Symplectic Kick-Drift Jacobian preserving enclosed phase area A(t) = A(0)"
+		},
+		numericAnswer: 1,
+		numericTolerance: .01,
+		unit: "",
+		explanation: "Any canonical / symplectic map in 2D satisfies MᵀJM = J, guaranteeing exact det(M) = 1."
+	},
+	{
+		id: "nm-q6",
+		chapterId: "numerical-methods",
+		topicId: "nm-modified-euler",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "Apply one Modified Euler (Heun) step with $\\Delta t = 0.5\\text{ s}$ to the cooling equation $\\dot{y} = -y$ starting from $y_0 = 1.0$. Find $y_1$.",
+		numericAnswer: .625,
+		numericTolerance: .01,
+		unit: "",
+		explanation: "k₁ = −1, predicted ỹ = 1 + 0.5(−1) = 0.5, k₂ = −0.5, so y₁ = 1 + 0.25(−1 − 0.5) = 0.625."
+	},
+	{
+		id: "nm-q7",
+		chapterId: "numerical-methods",
+		topicId: "nm-adaptive-stepping",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "During adaptive step doubling with an order-$4$ RK4 stepper at $\\Delta t = 0.1\\text{ s}$, the full step yields $x^{(1)} = 0.812400$ and two half-steps yield $x^{(2)} = 0.812445$. Compute the estimated local error $|x^{(2)} - x^{(1)}|/15$ in units of $10^{-6}$.",
+		numericAnswer: 3,
+		numericTolerance: .15,
+		unit: "×10⁻⁶",
+		explanation: "|0.812445 − 0.812400| / (2⁴ − 1) = 45 × 10⁻⁶ / 15 = 3.0 × 10⁻⁶."
+	},
+	{
+		id: "nm-q8",
+		chapterId: "numerical-methods",
+		topicId: "nm-stability-convergence",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "From the complex $z = \\lambda\\Delta t$ stability region shown, explicit Euler stays bounded on real decay $\\dot{y} = -\\gamma y$ when $|1 - \\gamma\\Delta t| \\le 1$. If $\\gamma = 25\\text{ s}^{-1}$, compute the maximum stable step $\\Delta t_{\\max}$ in seconds.",
+		diagram: {
+			kind: "nm-stability-region-q",
+			title: "Explicit Euler stability disk |1 + z| <= 1 along negative real axis"
+		},
+		numericAnswer: .08,
+		numericTolerance: .005,
+		unit: "s",
+		explanation: "Explicit Euler stability requires γΔt ≤ 2, giving Δt_max = 2 / 25 = 0.08 s."
+	},
+	{
+		id: "nm-q9",
+		chapterId: "numerical-methods",
+		topicId: "nm-rigid-body",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "When integrating free 3D rigid-body tumbling over thousands of rotations, why are unit quaternions strongly favored over Euler angles $(\\phi, \\theta, \\psi)$?",
+		options: [
+			"Unit quaternions remain completely smooth everywhere on SO(3) with zero gimbal-lock singularities",
+			"Unit quaternions reduce 3 spatial dimensions down to 1 scalar equation",
+			"Euler angles only apply to point masses without inertia tensors",
+			"Unit quaternions eliminate the need to compute angular velocity ω"
+		],
+		correctOptionIndex: 0,
+		explanation: "Euler angles suffer singular divisions by sin θ at gimbal lock θ = 0 or π, whereas unit quaternions never singularize."
+	},
+	{
+		id: "nm-q10",
+		chapterId: "numerical-methods",
+		topicId: "nm-chaos-sensitivity",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A chaotic attractor has largest Lyapunov exponent $\\lambda_1 = 0.90\\text{ s}^{-1}$. Starting from initial separation $\\delta_0 = 10^{-5}$, estimate the predictability horizon $t_p = \\frac{1}{\\lambda_1}\\ln(\\Delta/\\delta_0)$ in seconds to reach macroscopic divergence $\\Delta = 1.0$.",
+		numericAnswer: 12.79,
+		numericTolerance: .25,
+		unit: "s",
+		explanation: "t_p = ln(10⁵) / 0.90 = 11.5129 / 0.90 ≈ 12.79 s."
+	},
+	{
+		id: "nm-q11",
+		chapterId: "numerical-methods",
+		topicId: "nm-central-force",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "When simulating a long-term eccentric Kepler orbit ($e = 0.6$) with fixed step $\\Delta t$, which numerical behavior specifically distinguishes Velocity-Verlet from non-symplectic fixed-step RK4?",
+		options: [
+			"Velocity-Verlet bounds orbital energy error without secular drift and conserves L = r × v identically",
+			"Velocity-Verlet always spirals inward toward the central star",
+			"Fixed-step RK4 guarantees exact zero energy drift over infinite time",
+			"Velocity-Verlet requires inverting the Kepler potential analytically every step"
+		],
+		correctOptionIndex: 0,
+		explanation: "Velocity-Verlet is symplectic and angular-momentum conserving, whereas non-symplectic RK4 slowly dissipates orbital energy over long spans."
+	},
+	{
+		id: "nm-q12",
+		chapterId: "numerical-methods",
+		topicId: "nm-energy-errors",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "Why does decreasing step size $\\Delta t$ far below $\\sim 10^{-5}$ in double precision eventually worsen global error in a long mechanical simulation?",
+		options: [
+			"Cumulative IEEE-754 floating-point roundoff over 1/Δt additions overtakes shrinking truncation error",
+			"Truncation error O(Δt⁴) suddenly reverses sign and diverges for tiny Δt",
+			"Newton’s laws become stochastic below 10 microseconds",
+			"Simulators stop conserving time intervals when Δt < 10⁻⁵"
+		],
+		correctOptionIndex: 0,
+		explanation: "As N_steps = T/Δt surges, accumulated roundoff random walk O(ε_mach / Δt) dominates tiny O(Δt^p) truncation error."
+	}
+];
+// src/content/subjects/classicalMechanics/molecularDynamics/topics.ts
+var MOLECULAR_DYNAMICS_TOPICS = [
+	{
+		id: "md-intro-md",
+		chapterId: "molecular-dynamics",
+		order: 1,
+		sectionNumber: "33.1",
+		title: "Introduction to molecular dynamics",
+		shortDescription: "Bridging atomic-scale Newton equations with macroscopic thermodynamic and transport behavior in silico.",
+		conceptIntro: "Classical molecular dynamics (MD) tracks the deterministic time evolution of hundreds to millions of interacting atoms by integrating Newton’s equations of motion step by step. Developed by Alder, Wainwright, Rahman, and Verlet, MD turns microscopic interatomic force models into a computational microscope for liquids, crystals, proteins, and nanomaterials.",
+		physicalInterpretation: "Rather than solving statistical partition integrals analytically, MD lets virtual atoms collide, vibrate, and diffuse naturally so equilibrium averages and nonequilibrium transport emerge directly from trajectories.",
+		mathematicalFormulation: {
+			summary: "Starting from initial coordinates $\\{\\mathbf{r}_i(0)\\}$ and velocities $\\{\\mathbf{v}_i(0)\\}$, MD iterates force evaluation and symplectic time stepping to build trajectory $\\mathbf{\\Gamma}(t)$.",
+			equations: [{
+				label: "Newtonian Force Loop",
+				latex: "\\mathbf{F}_i(t) = -\\nabla_{\\mathbf{r}_i} U(\\mathbf{r}_1, \\dots, \\mathbf{r}_N), \\quad m_i \\ddot{\\mathbf{r}}_i = \\mathbf{F}_i(t)",
+				context: "At every femtosecond-scale time step, forces from all neighbors accelerate each atom forward."
+			}]
+		},
+		visualExplanation: {
+			description: "A cyclic computational workflow initializes positions and thermal velocities, evaluates pair forces, advances coordinates via Verlet stepping, and harvests macroscopic observables.",
+			diagram: {
+				kind: "md-intro-md",
+				caption: "Closed molecular dynamics loop connecting atomic potentials to macroscopic observables."
+			}
+		},
+		workedExample: {
+			title: "Physical Time Span of a Million-Step Trajectory",
+			problem: "An argon liquid simulation runs with time step $\\Delta t = 2.0\\text{ fs}$ ($2.0 \\times 10^{-15}\\text{ s}$) for $5\\times 10^5$ steps. Find the total simulated physical time in nanoseconds.",
+			given: ["\\Delta t = 2.0\\text{ fs}", "N_{\\text{steps}} = 5 \\times 10^5"],
+			steps: [{
+				explanation: "Multiply time step size by total number of integration steps.",
+				math: "T_{\\text{sim}} = N_{\\text{steps}} \\Delta t = (5 \\times 10^5)(2.0 \\times 10^{-15}\\text{ s}) = 1.0 \\times 10^{-9}\\text{ s}"
+			}],
+			answer: "1.0 ns (one nanosecond) of physical trajectory."
+		},
+		simulationId: "md-lennard-jones-forces",
+		checkYourUnderstanding: {
+			prompt: "Why must MD time steps typically lie near 1–2 femtoseconds for atomistic systems?",
+			options: [
+				"To resolve the fastest atomic bond and collision vibrations cleanly",
+				"Because floating-point precision vanishes above 10 fs",
+				"To prevent periodic images from overlapping visually",
+				"Because atoms move at relativistic speeds near c"
+			],
+			correctIndex: 0,
+			explanation: "Fastest vibrational modes have periods around 10–15 fs, requiring Δt ≈ 1–2 fs for stable integration."
+		},
+		keywords: [
+			"molecular dynamics",
+			"MD loop",
+			"computational microscope",
+			"atomistic",
+			"33.1"
+		]
+	},
+	{
+		id: "md-many-particle",
+		chapterId: "molecular-dynamics",
+		order: 2,
+		sectionNumber: "33.2",
+		title: "Classical many-particle systems",
+		shortDescription: "Representing N interacting nuclei on a 6N-dimensional classical phase space with reduced dimensionless units.",
+		conceptIntro: "Under the Born–Oppenheimer approximation, rapid electron clouds stay in their ground state for any instantaneous nuclear geometry, leaving heavy nuclei to move classically on an effective potential energy surface $U(\\mathbf{r}_1,\\dots,\\mathbf{r}_N)$ whenever thermal de Broglie wavelength $\\lambda_{\\text{th}} \\ll \\sigma$.",
+		physicalInterpretation: "Instead of tracking $6N$ independent coordinates in SI meters, joules, and seconds, MD introduces natural molecular scales ($\\sigma, \\varepsilon, m$) so noble gases share universal reduced state points.",
+		mathematicalFormulation: {
+			summary: "The classical N-body Hamiltonian separates kinetic energy from configurational potential energy, while reduced Lennard-Jones units normalize all observables.",
+			equations: [{
+				label: "Many-Body Hamiltonian & Reduced Units",
+				latex: "\\begin{aligned} H(\\mathbf{r}^N, \\mathbf{p}^N) &= \\sum_{i=1}^N \\frac{|\\mathbf{p}_i|^2}{2m_i} + U(\\mathbf{r}^N) \\\\ r^* = \\frac{r}{\\sigma}, \\; T^* &= \\frac{k_B T}{\\varepsilon}, \\; \\tau^* = t\\sqrt{\\frac{\\varepsilon}{m\\sigma^2}} \\end{aligned}",
+				context: "Argon, krypton, and xenon obey the same reduced phase diagram in starred units."
+			}]
+		},
+		visualExplanation: {
+			description: "Classical validity holds when atomic spacing exceeds the thermal de Broglie wavelength, letting N atoms explore 6N phase coordinates.",
+			diagram: {
+				kind: "md-many-particle",
+				caption: "Born-Oppenheimer classical regime (a ≫ λ_th) and reduced Lennard-Jones scaling."
+			}
+		},
+		workedExample: {
+			title: "Thermal de Broglie Wavelength Check for Liquid Argon",
+			problem: "For argon ($m = 6.63 \\times 10^{-26}\\text{ kg}$, $\\sigma = 0.34\\text{ nm}$) at $T = 100\\text{ K}$, compute $\\lambda_{\\text{th}} = h / \\sqrt{2\\pi m k_B T}$ and compare to $\\sigma$.",
+			given: [
+				"m = 6.63\\times 10^{-26}\\text{ kg}",
+				"T = 100\\text{ K}",
+				"\\sigma = 0.34\\text{ nm}"
+			],
+			steps: [{
+				explanation: "Evaluate thermal momentum scale denominator √(2π m k_B T).",
+				math: "\\sqrt{2\\pi (6.63\\times 10^{-26})(1.38\\times 10^{-23})(100)} \\approx 2.40\\times 10^{-23}\\text{ kg}\\cdot\\text{m/s}"
+			}, {
+				explanation: "Divide Planck constant h = 6.63 × 10⁻³⁴ J·s by thermal momentum scale.",
+				math: "\\lambda_{\\text{th}} \\approx \\frac{6.63\\times 10^{-34}}{2.40\\times 10^{-23}} \\approx 0.028\\text{ nm} \\ll 0.34\\text{ nm}"
+			}],
+			answer: "λ_th ≈ 0.028 nm (less than one-tenth of σ), confirming classical validity."
+		},
+		simulationId: "md-lennard-jones-forces",
+		checkYourUnderstanding: {
+			prompt: "For which system at room temperature is classical MD least accurate without quantum nuclear corrections?",
+			options: [
+				"Light hydrogen atoms (H₂) or liquid helium at low T",
+				"Molten copper metal at 1400 K",
+				"Liquid argon at 120 K",
+				"Solid silicon crystal at 300 K"
+			],
+			correctIndex: 0,
+			explanation: "Tiny mass and low temperature raise λ_th = h/√(2π m k_B T), making quantum tunneling and zero-point energy significant."
+		},
+		keywords: [
+			"many-body Hamiltonian",
+			"Born-Oppenheimer",
+			"reduced units",
+			"de Broglie wavelength",
+			"33.2"
+		]
+	},
+	{
+		id: "md-interatomic-potentials",
+		chapterId: "molecular-dynamics",
+		order: 3,
+		sectionNumber: "33.3",
+		title: "Interatomic potentials",
+		shortDescription: "Cluster expansion into pair, three-body, bonded, and non-bonded empirical force fields.",
+		conceptIntro: "Because evaluating full quantum electron wavefunctions at every step is computationally prohibitive for large cells, MD encodes electronic bonding into an empirical potential energy function $U(\\mathbf{r}^N)$. Many-body expansions organize $U$ into one-body external fields, two-body pair terms $u_2(r_{ij})$, and angular three-body terms $u_3(\\mathbf{r}_i,\\mathbf{r}_j,\\mathbf{r}_k)$.",
+		physicalInterpretation: "Pairwise potentials model closed-shell fluids accurately, whereas covalent solids, polymers, and biomolecules add bond-stretch springs, angle-bending terms, and torsional dihedrals.",
+		mathematicalFormulation: {
+			summary: "A general molecular mechanics force field combines short-range bonded terms with pairwise non-bonded dispersion and electrostatics.",
+			equations: [{
+				label: "Cluster & Force-Field Expansion",
+				latex: "U(\\mathbf{r}^N) = \\sum_{i<j} u_2(r_{ij}) + \\sum_{i<j<k} u_3(\\mathbf{r}_i,\\mathbf{r}_j,\\mathbf{r}_k) + U_{\\text{bond}} + U_{\\text{angle}} + U_{\\text{dihedral}}",
+				context: "Pair potentials reduce force evaluation cost dramatically compared to full N-body quantum surfaces."
+			}]
+		},
+		visualExplanation: {
+			description: "Pair distance interactions r_ij combine with covalent bond springs, bond angles θ, and dihedral twists φ inside molecular force fields.",
+			diagram: {
+				kind: "md-interatomic-potentials",
+				caption: "Pairwise non-bonded interaction vs. covalent bonded stretch and angle bending."
+			}
+		},
+		workedExample: {
+			title: "Harmonic Bond Energy Increment",
+			problem: "A covalent C–C bond with equilibrium length $r_0 = 1.54\\text{ Å}$ and stiffness $k_b = 300\\text{ kcal/(mol}\\cdot\\text{Å}^2)$ stretches by $\\Delta r = 0.05\\text{ Å}$. Compute $U_{\\text{bond}} = \\tfrac{1}{2}k_b(\\Delta r)^2$.",
+			given: ["k_b = 300\\text{ kcal/(mol}\\cdot\\text{Å}^2)", "\\Delta r = 0.05\\text{ Å}"],
+			steps: [{
+				explanation: "Substitute bond stretch into harmonic spring energy.",
+				math: "U_{\\text{bond}} = \\frac{1}{2}(300)(0.05)^2 = 150 \\times 0.0025 = 0.375\\text{ kcal/mol}"
+			}],
+			answer: "0.375 kcal/mol (comparable to thermal energy k_B T ≈ 0.6 kcal/mol at 300 K)."
+		},
+		simulationId: "md-lennard-jones-forces",
+		checkYourUnderstanding: {
+			prompt: "Which interaction must be explicitly included to stabilize directional tetrahedral crystal angles like diamond or silicon?",
+			options: [
+				"Three-body angular potential u₃(θ_ijk)",
+				"Pure isotropic 1/r Coulomb monopole term",
+				"Ideal gas hard-sphere reflection only",
+				"Uniform background gravitational potential"
+			],
+			correctIndex: 0,
+			explanation: "Pure radial pair potentials favor close-packed FCC/HCP structures; directional covalent bonding requires 3-body angle terms."
+		},
+		keywords: [
+			"force field",
+			"pair potential",
+			"three-body",
+			"bonded potential",
+			"33.3"
+		]
+	},
+	{
+		id: "md-lennard-jones",
+		chapterId: "molecular-dynamics",
+		order: 4,
+		sectionNumber: "33.4",
+		title: "Lennard-Jones potential",
+		shortDescription: "Balancing short-range r⁻¹² Pauli repulsion with long-range −r⁻⁶ van der Waals attraction.",
+		conceptIntro: "The 12–6 Lennard-Jones (LJ) potential is the canonical workhorse of computational statistical mechanics. Its attractive $-(\\sigma/r)^6$ tail reproduces induced dipole–dipole London dispersion forces, while its steep $+(\\sigma/r)^{12}$ wall approximates Pauli exclusion overlap repulsion cleanly using a single cheap algebraic squaring.",
+		physicalInterpretation: "Two neutral atoms attract gently from afar, settle into a stable energy well of depth $\\varepsilon$ at separation $r_{\\min} = 2^{1/6}\\sigma \\approx 1.122\\sigma$, and repel fiercely if pushed closer than $\\sigma$.",
+		mathematicalFormulation: {
+			summary: "Differentiating the LJ potential yields a fast $r^{-2}$-based vector force formula; simulations truncate and shift $U_{\\text{LJ}}$ beyond cutoff $r_c$.",
+			equations: [{
+				label: "Lennard-Jones 12–6 Potential & Pair Force",
+				latex: "\\begin{aligned} U_{\\text{LJ}}(r) &= 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^6\\right] \\\\ \\mathbf{F}_{ij} &= \\frac{24\\varepsilon}{r^2}\\left[2\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^6\\right](\\mathbf{r}_i - \\mathbf{r}_j) \\end{aligned}",
+				context: "Zero potential crossing occurs at r = σ, while zero force minimum sits at r_min = 2^(1/6)σ."
+			}]
+		},
+		visualExplanation: {
+			description: "The LJ curve plunges below zero past $r = \\sigma$ to depth $-\\varepsilon$ at $r_{\\min} = 2^{1/6}\\sigma$ before decaying smoothly toward cutoff $r_c$.",
+			diagram: {
+				kind: "md-lennard-jones",
+				caption: "Lennard-Jones well depth ε, collision diameter σ, minimum r_min, and shifted cutoff r_c."
+			}
+		},
+		workedExample: {
+			title: "Equilibrium Separation and Inflection Point",
+			problem: "Given collision diameter $\\sigma = 0.340\\text{ nm}$, calculate the equilibrium pair distance $r_{\\min}$ where $F(r) = 0$.",
+			given: ["\\sigma = 0.340\\text{ nm}"],
+			steps: [{
+				explanation: "Set dU/dr = 0, yielding 2(σ/r)^12 = (σ/r)^6, or (r/σ)^6 = 2.",
+				math: "r_{\\min} = 2^{1/6}\\sigma \\approx 1.12246 \\times 0.340\\text{ nm} = 0.382\\text{ nm}"
+			}],
+			answer: "r_min = 0.382 nm."
+		},
+		simulationId: "md-lennard-jones-forces",
+		checkYourUnderstanding: {
+			prompt: "At separation r = σ, what are the values of U_LJ(r) and radial force F(r)?",
+			options: [
+				"U_LJ = 0 and F > 0 (repulsive)",
+				"U_LJ = −ε and F = 0",
+				"U_LJ = 0 and F = 0",
+				"U_LJ = +ε and F < 0 (attractive)"
+			],
+			correctIndex: 0,
+			explanation: "At r = σ, 4ε(1 − 1) = 0, while slope dU/dr < 0 so force F = −dU/dr = +24ε/σ > 0 pushes atoms apart."
+		},
+		keywords: [
+			"Lennard-Jones",
+			"Pauli repulsion",
+			"van der Waals",
+			"cutoff shift",
+			"33.4"
+		]
+	},
+	{
+		id: "md-coulomb-interactions",
+		chapterId: "molecular-dynamics",
+		order: 5,
+		sectionNumber: "33.5",
+		title: "Coulomb interactions",
+		shortDescription: "Handling slow 1/r electrostatic decay in periodic boxes via Yukawa screening and Ewald summation.",
+		conceptIntro: "Unlike short-range $r^{-6}$ dispersion forces, bare Coulomb interactions decay as $1/r$, whose spatial integral diverges across an infinite lattice. Truncating raw electrostatics at cutoff $r_c$ causes severe charge-layering artifacts and energy jumps.",
+		physicalInterpretation: "In salty electrolytes, mobile counter-ions screen electric fields exponentially ($e^{-\\kappa r}/r$). In general periodic ionic crystals and water boxes, Ewald summation splits $1/r$ into a fast-decaying real-space sum plus a smooth reciprocal-space Fourier lattice sum.",
+		mathematicalFormulation: {
+			summary: "Ewald decomposition screens each point charge with a compensating Gaussian cloud and solves the smooth neutralizing background via Fourier series.",
+			equations: [{
+				label: "Screened Yukawa & Ewald Split",
+				latex: "\\begin{aligned} U_{\\text{Yukawa}}(r) &= \\frac{q_i q_j}{4\\pi\\varepsilon_0 r}e^{-\\kappa r} \\\\ \\frac{1}{r} &= \\frac{\\operatorname{erfc}(\\alpha r)}{r} + \\frac{\\operatorname{erf}(\\alpha r)}{r} \\end{aligned}",
+				context: "Short-range erfc(αr)/r evaluates in real space while smooth erf(αr)/r transforms to k-space (PME)."
+			}]
+		},
+		visualExplanation: {
+			description: "Gaussian charge screening turns slowly decaying 1/r tails into rapidly vanishing real-space erfc cores plus periodic Fourier wave sums.",
+			diagram: {
+				kind: "md-coulomb-interactions",
+				caption: "Ewald splitting of 1/r into short-range screened core and smooth long-range Gaussian cloud."
+			}
+		},
+		workedExample: {
+			title: "Debye Screening Reduction Across One Nanometer",
+			problem: "In an aqueous salt solution with Debye screening parameter $\\kappa = 1.0\\text{ nm}^{-1}$, find the fraction by which Yukawa potential drops relative to bare Coulomb at $r = 2.0\\text{ nm}$.",
+			given: ["\\kappa = 1.0\\text{ nm}^{-1}", "r = 2.0\\text{ nm}"],
+			steps: [{
+				explanation: "Take the ratio U_Yukawa / U_Coulomb = exp(−κr).",
+				math: "e^{-\\kappa r} = e^{-1.0 \\times 2.0} = e^{-2} \\approx 0.135"
+			}],
+			answer: "13.5% of the unscreened Coulomb potential remains at 2 nm."
+		},
+		simulationId: "md-lennard-jones-forces",
+		checkYourUnderstanding: {
+			prompt: "Why is straight spherical cutoff truncation invalid for unscreened Coulomb ions in 3D?",
+			options: [
+				"Shell surface area grows as r² faster than 1/r decays, making total energy conditionally convergent",
+				"Coulomb forces reverse sign every 2σ",
+				"Neutral atoms carry infinite dipole moments",
+				"Fourier transforms fail on cubic boxes"
+			],
+			correctIndex: 0,
+			explanation: "Because 4πr² · (1/r) grows with r, distant charges cannot be dropped safely without Ewald/PME lattice summation."
+		},
+		keywords: [
+			"Coulomb",
+			"Ewald summation",
+			"PME",
+			"Debye-Huckel",
+			"Yukawa",
+			"33.5"
+		]
+	},
+	{
+		id: "md-equations-of-motion",
+		chapterId: "molecular-dynamics",
+		order: 6,
+		sectionNumber: "33.6",
+		title: "Equations of motion",
+		shortDescription: "Formulating coupled 3N Newton-Hamilton equations and Newton’s Third Law force symmetry.",
+		conceptIntro: "Every particle $i$ in an isolated atomistic simulation obeys $m_i \\ddot{\\mathbf{r}}_i = \\sum_{j\\ne i} \\mathbf{F}_{ij}$. By Newton’s Third Law, pairwise central forces satisfy $\\mathbf{F}_{ji} = -\\mathbf{F}_{ij}$, which guarantees exact total linear momentum conservation and halves the inner force-loop calculation cost.",
+		physicalInterpretation: "Zeroing initial net center-of-mass momentum keeps the simulated fluid stationary in the box rather than drifting artificially through space.",
+		mathematicalFormulation: {
+			summary: "Total force equals the negative gradient of $U$; translational invariance ensures zero net internal force and conserved total momentum $\\mathbf{P}$.",
+			equations: [{
+				label: "Pair Symmetry & Momentum Conservation",
+				latex: "\\mathbf{F}_{ij} = -\\mathbf{F}_{ji} \\implies \\frac{d\\mathbf{P}}{dt} = \\sum_{i=1}^N \\sum_{j\\ne i} \\mathbf{F}_{ij} = \\mathbf{0}",
+				context: "Accumulating +F_ij on i and −F_ij on j simultaneously obeys Third Law invariance to machine precision."
+			}]
+		},
+		visualExplanation: {
+			description: "Symmetric equal-and-opposite force vectors F_ij and F_ji act along interparticle separation vector r_ij.",
+			diagram: {
+				kind: "md-equations-of-motion",
+				caption: "Pairwise action-reaction symmetry ensuring conserved linear momentum P."
+			}
+		},
+		workedExample: {
+			title: "Zeroing Center-of-Mass Drift",
+			problem: "A three-atom group has velocities $v_{1x}=2$, $v_{2x}=1$, $v_{3x}=3\\text{ nm/ps}$ with equal masses. Shift velocities to remove net drift.",
+			given: ["v_x = (2, 1, 3)\\text{ nm/ps}"],
+			steps: [{
+				explanation: "Compute center-of-mass velocity v_cm = (v₁ + v₂ + v₃)/3.",
+				math: "v_{\\text{cm}} = \\frac{2 + 1 + 3}{3} = 2\\text{ nm/ps}"
+			}, {
+				explanation: "Subtract v_cm from each atom velocity.",
+				math: "v'_x = (0,\\; -1,\\; +1)\\text{ nm/ps}"
+			}],
+			answer: "Adjusted velocities (0, −1, +1) nm/ps have zero center-of-mass momentum."
+		},
+		simulationId: "md-lennard-jones-forces",
+		checkYourUnderstanding: {
+			prompt: "Besides conserving total momentum, what computational benefit comes from applying F_ji = −F_ij inside MD loops?",
+			options: [
+				"It cuts pair force evaluations in half (j > i only)",
+				"It eliminates the need for potential energy",
+				"It automatically fixes temperature at 300 K",
+				"It removes periodic image boundaries"
+			],
+			correctIndex: 0,
+			explanation: "Evaluating only unique pairs i < j reduces pair checks from N(N−1) to N(N−1)/2."
+		},
+		keywords: [
+			"Third Law",
+			"pair symmetry",
+			"center of mass",
+			"force loop",
+			"33.6"
+		]
+	},
+	{
+		id: "md-time-integration",
+		chapterId: "molecular-dynamics",
+		order: 7,
+		sectionNumber: "33.7",
+		title: "Time integration algorithms",
+		shortDescription: "Störmer-Verlet, Leapfrog, and Velocity-Verlet time-reversible symplectic steppers.",
+		conceptIntro: "Because MD trajectories span tens of thousands of collision times, numerical integrators must preserve time reversibility and phase-space volume. The Velocity-Verlet algorithm is the gold standard: it updates positions and velocities synchronously using only one new force call per step while keeping global energy error bounded without secular drift.",
+		physicalInterpretation: "By splitting evolution into half-step velocity kick, full-step position drift, force refresh, and second half-step kick, Velocity-Verlet behaves identically forward and backward in time.",
+		mathematicalFormulation: {
+			summary: "Velocity-Verlet achieves $O(\\Delta t^2)$ global trajectory precision and exact symplectic Liouville preservation.",
+			equations: [{
+				label: "Velocity-Verlet Update",
+				latex: "\\begin{aligned} \\mathbf{v}\\left(t + \\tfrac{\\Delta t}{2}\\right) &= \\mathbf{v}(t) + \\frac{1}{2}\\mathbf{a}(t)\\Delta t \\\\ \\mathbf{r}(t + \\Delta t) &= \\mathbf{r}(t) + \\mathbf{v}\\left(t + \\tfrac{\\Delta t}{2}\\right)\\Delta t \\\\ \\mathbf{v}(t + \\Delta t) &= \\mathbf{v}\\left(t + \\tfrac{\\Delta t}{2}\\right) + \\frac{1}{2}\\mathbf{a}(t + \\Delta t)\\Delta t \\end{aligned}",
+				context: "Only one expensive force computation a(t + Δt) is required per full step."
+			}]
+		},
+		visualExplanation: {
+			description: "A symmetric Kick–Drift–Force–Kick timeline advances positions and velocities cleanly with bounded shadow-Hamiltonian energy.",
+			diagram: {
+				kind: "md-time-integration",
+				caption: "Symmetric Velocity-Verlet Kick–Drift–Kick cycle preserving time reversibility."
+			}
+		},
+		workedExample: {
+			title: "Single Velocity-Verlet Step Under Constant Acceleration",
+			problem: "An atom starts at $x_0 = 0$, $v_0 = 1.0$, experiencing constant $a = 2.0$. Advance one step with $\\Delta t = 0.5$.",
+			given: [
+				"x_0 = 0",
+				"v_0 = 1.0",
+				"a = 2.0",
+				"\\Delta t = 0.5"
+			],
+			steps: [{
+				explanation: "Compute half-step velocity v_{1/2} = v₀ + ½aΔt.",
+				math: "v_{1/2} = 1.0 + 0.5(2.0)(0.5) = 1.5"
+			}, {
+				explanation: "Advance position x₁ = x₀ + v_{1/2}Δt and finalize velocity v₁ = v_{1/2} + ½aΔt.",
+				math: "x_1 = 0 + 1.5(0.5) = 0.75, \\quad v_1 = 1.5 + 0.5(2.0)(0.5) = 2.0"
+			}],
+			answer: "x₁ = 0.75 and v₁ = 2.0 (matching exact kinematics)."
+		},
+		simulationId: "md-pbc-verlet",
+		checkYourUnderstanding: {
+			prompt: "Why is Velocity-Verlet generally favored over fourth-order RK4 for large many-body MD simulations?",
+			options: [
+				"It uses 1 force evaluation per step (vs. 4 for RK4) and stays symplectic over millions of steps",
+				"It eliminates truncation error at all time steps",
+				"It automatically controls box pressure",
+				"It works without atomic coordinates"
+			],
+			correctIndex: 0,
+			explanation: "Force evaluations dominate MD runtime; Velocity-Verlet gives symplectic stability at 1 force call per step."
+		},
+		keywords: [
+			"Velocity-Verlet",
+			"Leapfrog",
+			"symplectic",
+			"time-reversible",
+			"33.7"
+		]
+	},
+	{
+		id: "md-periodic-boundary",
+		chapterId: "molecular-dynamics",
+		order: 8,
+		sectionNumber: "33.8",
+		title: "Periodic boundary conditions",
+		shortDescription: "Eliminating surface-wall artifacts via toroidal wrapping and the minimum image convention.",
+		conceptIntro: "Even a cube of $10^3 = 1000$ atoms has nearly half its atoms touching the surface if surrounded by vacuum. Periodic boundary conditions (PBC) tile the primary simulation box seamlessly across all space like an infinite crystal lattice, removing surface boundaries entirely while keeping atom count fixed.",
+		physicalInterpretation: "When an atom exits the right face of the box, its identical periodic image re-enters from the left face; each atom interacts solely with the nearest periodic image of every partner within cutoff $r_c < L/2$.",
+		mathematicalFormulation: {
+			summary: "Coordinate wrapping maps coordinates into $[0, L)$, while the Minimum Image Convention picks the closest periodic displacement $\\Delta x_{\\text{MIC}} \\in [-L/2, L/2]$.",
+			equations: [{
+				label: "Wrapping & Minimum Image Convention",
+				latex: "\\begin{aligned} x_i &\\leftarrow x_i - L\\lfloor x_i / L \\rfloor \\\\ \\Delta x_{ij}^{\\text{MIC}} &= \\Delta x_{ij} - L\\,\\operatorname{round}\\!\\left(\\frac{\\Delta x_{ij}}{L}\\right), \\quad r_c < \\frac{L}{2} \\end{aligned}",
+				context: "Requiring cutoff r_c < L/2 ensures no atom ever interacts with two periodic images of the same partner."
+			}]
+		},
+		visualExplanation: {
+			description: "Central simulation cell surrounded by periodic copies shows an atom interacting with the nearest image inside radius r_c < L/2.",
+			diagram: {
+				kind: "md-periodic-boundary",
+				caption: "Periodic replica tiling with Minimum Image displacement vector and r_c < L/2 cutoff disk."
+			}
+		},
+		workedExample: {
+			title: "Minimum Image Separation Across a Box Wall",
+			problem: "In a box of length $L = 10\\text{ Å}$, atom A sits at $x_A = 9.2\\text{ Å}$ and atom B sits at $x_B = 0.7\\text{ Å}$. Find their shortest periodic distance $|\\Delta x_{\\text{MIC}}|$.",
+			given: [
+				"L = 10\\text{ Å}",
+				"x_A = 9.2\\text{ Å}",
+				"x_B = 0.7\\text{ Å}"
+			],
+			steps: [{
+				explanation: "Compute raw separation Δx = x_A − x_B and apply nearest-integer wrapping.",
+				math: "\\Delta x = 9.2 - 0.7 = 8.5\\text{ Å} \\implies \\Delta x_{\\text{MIC}} = 8.5 - 10\\,\\operatorname{round}(0.85) = -1.5\\text{ Å}"
+			}],
+			answer: "|Δx_MIC| = 1.5 Å across the periodic boundary."
+		},
+		simulationId: "md-pbc-verlet",
+		checkYourUnderstanding: {
+			prompt: "What constraint must pair potential cutoff r_c satisfy relative to cubic box edge L under standard Minimum Image PBC?",
+			options: [
+				"r_c < L / 2",
+				"r_c = L",
+				"r_c > 2L",
+				"No relationship between r_c and L"
+			],
+			correctIndex: 0,
+			explanation: "If r_c ≥ L/2, a cutoff sphere overlaps multiple periodic copies of the same atom, violating minimum image uniqueness."
+		},
+		keywords: [
+			"periodic boundary conditions",
+			"PBC",
+			"minimum image convention",
+			"MIC",
+			"33.8"
+		]
+	},
+	{
+		id: "md-neighbor-lists",
+		chapterId: "molecular-dynamics",
+		order: 9,
+		sectionNumber: "33.9",
+		title: "Neighbor lists",
+		shortDescription: "Accelerating short-range force loops from O(N²) to O(N) with Verlet skins and linked cells.",
+		conceptIntro: "Checking all $N(N-1)/2$ atom pairs every time step scales as $O(N^2)$ and stalls large simulations even though 95%+ of pairs sit outside cutoff $r_c$. Verlet neighbor lists cache all pairs within a slightly larger skin radius $r_{\\text{list}} = r_c + \\Delta r_{\\text{skin}}$ for 10–30 steps until any atom moves halfway across the skin.",
+		physicalInterpretation: "Combining grid-based linked-cell spatial hashing with Verlet skin lists shrinks large-system MD runtime down to linear $O(N)$ scaling.",
+		mathematicalFormulation: {
+			summary: "Rebuilding the Verlet list triggers whenever the sum of the two largest single-atom displacements since last rebuild reaches the skin width $\\Delta r_{\\text{skin}}$.",
+			equations: [{
+				label: "Verlet Skin Rebuild Criterion & Scaling",
+				latex: "r_{\\text{list}} = r_c + \\Delta r_{\\text{skin}}, \\quad 2\\max_i \\|\\Delta\\mathbf{r}_i\\| \\ge \\Delta r_{\\text{skin}}",
+				context: "Linked cells partition the box into cell size ≥ r_list so each atom inspects only 27 neighboring cells in 3D."
+			}]
+		},
+		visualExplanation: {
+			description: "An inner cutoff circle r_c sits inside an outer Verlet skin ring r_list while a Cartesian linked-cell mesh localizes candidate neighbors.",
+			diagram: {
+				kind: "md-neighbor-lists",
+				caption: "Verlet cutoff + skin annulus and spatial linked-cell grid achieving O(N) force scaling."
+			}
+		},
+		workedExample: {
+			title: "Fraction of Ignored Pairs in a Large Fluid Box",
+			problem: "A cubic box of side $L = 20\\sigma$ holds $N = 6400$ atoms with cutoff $r_c = 2.5\\sigma$. Estimate what percentage of total pairs lie inside $r_c$.",
+			given: ["V_{\\text{sphere}} = \\tfrac{4}{3}\\pi r_c^3", "V_{\\text{box}} = L^3 = 8000\\sigma^3"],
+			steps: [{
+				explanation: "Compute fraction of box volume enclosed by one cutoff sphere.",
+				math: "\\frac{V_{\\text{sphere}}}{V_{\\text{box}}} = \\frac{\\frac{4}{3}\\pi (2.5)^3}{8000} \\approx \\frac{65.45}{8000} \\approx 0.0082 = 0.82\\%"
+			}],
+			answer: "Only 0.82% of pairs interact—neighbor lists skip over 99% of empty distance checks."
+		},
+		simulationId: "md-pbc-verlet",
+		checkYourUnderstanding: {
+			prompt: "When is a Verlet neighbor list guaranteed safe from missing any atom entering cutoff r_c?",
+			options: [
+				"As long as twice the maximum atomic displacement since the last rebuild stays strictly below Δr_skin",
+				"Every 1,000,000 steps automatically",
+				"Only if temperature is zero",
+				"Whenever potential energy is negative"
+			],
+			correctIndex: 0,
+			explanation: "Even if two outside atoms walk directly toward each other, their combined approach cannot exceed 2 max|Δr_i| < Δr_skin."
+		},
+		keywords: [
+			"Verlet list",
+			"linked-cell",
+			"O(N) scaling",
+			"neighbor skin",
+			"33.9"
+		]
+	},
+	{
+		id: "md-microcanonical-nve",
+		chapterId: "molecular-dynamics",
+		order: 10,
+		sectionNumber: "33.10",
+		title: "Microcanonical ensemble simulations",
+		shortDescription: "Conserving atom count N, box volume V, and total energy E during isolated NVE trajectories.",
+		conceptIntro: "Pure Newton / Velocity-Verlet dynamics with fixed box volume $V$ and fixed atom count $N$ generates states strictly on a constant-energy shell, sampling the microcanonical $(NVE)$ ensemble. Total kinetic plus potential energy $E = K + U$ stays constant aside from tiny bounded $O(\\Delta t^2)$ oscillations.",
+		physicalInterpretation: "An NVE run acts as the ultimate numerical health check: kinetic energy and potential energy fluctuate in exact anti-phase ($\\delta K \\approx -\\delta U$), keeping total energy flat.",
+		mathematicalFormulation: {
+			summary: "Total energy $E$ remains invariant while kinetic temperature relaxes from initial lattice potential mismatch to equilibrium equipartition.",
+			equations: [{
+				label: "Microcanonical Invariants & Anti-Correlated Fluctuations",
+				latex: "E(t) = K(t) + U(t) = \\text{const}, \\quad \\sigma_K^2 = \\sigma_U^2 = -\\operatorname{cov}(K, U)",
+				context: "In equilibrated NVE runs, any dip in potential energy turns immediately into an equal rise in kinetic energy."
+			}]
+		},
+		visualExplanation: {
+			description: "Kinetic K(t) and potential U(t) oscillate mirror-fashion while their sum E = K + U stays rock-steady.",
+			diagram: {
+				kind: "md-microcanonical-nve",
+				caption: "NVE energy conservation: opposing fluctuations in kinetic K and potential U sum to flat total E."
+			}
+		},
+		workedExample: {
+			title: "Lattice Melting Temperature Drop in NVE Initialization",
+			problem: "An initially cold crystal ($U = -5.0\\varepsilon/\\text{atom}$) is given kinetic energy $K = 2.0\\varepsilon/\\text{atom}$ and relaxes in NVE until $U = -4.2\\varepsilon/\\text{atom}$. Find final kinetic energy per atom.",
+			given: ["E/N = K_0 + U_0 = -3.0\\varepsilon", "U_{\\text{eq}}/N = -4.2\\varepsilon"],
+			steps: [{
+				explanation: "Use constant total energy per atom E/N = K_eq + U_eq.",
+				math: "K_{\\text{eq}}/N = -3.0\\varepsilon - (-4.2\\varepsilon) = 1.2\\varepsilon"
+			}],
+			answer: "Final kinetic energy is 1.2ε per atom (so 2D/3D temperature settled lower as latent heat melted lattice order)."
+		},
+		simulationId: "md-pbc-verlet",
+		checkYourUnderstanding: {
+			prompt: "In a properly integrated NVE simulation, if total energy drifts steadily upward over time, what is the primary remedy?",
+			options: [
+				"Reduce the integration time step Δt (or fix missing pair-cutoff shifting)",
+				"Increase box density tenfold",
+				"Switch to explicit forward Euler integration",
+				"Disable minimum image wrapping"
+			],
+			correctIndex: 0,
+			explanation: "Secular NVE energy drift indicates Δt is too large for the steepest force walls or discontinuities exist at r_c."
+		},
+		keywords: [
+			"microcanonical",
+			"NVE ensemble",
+			"energy conservation",
+			"equipartition",
+			"33.10"
+		]
+	},
+	{
+		id: "md-thermostats",
+		chapterId: "molecular-dynamics",
+		order: 11,
+		sectionNumber: "33.11",
+		title: "Thermostats",
+		shortDescription: "Sampling the canonical NVT ensemble via velocity rescaling, Berendsen damping, Langevin baths, and Nosé-Hoover chains.",
+		conceptIntro: "Laboratory experiments usually hold temperature $T$ constant via contact with a thermal bath rather than fixing total energy $E$. MD achieves canonical ($NVT$) conditions using thermostat algorithms that exchange heat smoothly with particle velocities.",
+		physicalInterpretation: "Simple Berendsen scaling steers average temperature exponentially toward $T_{\\text{target}}$ during equilibration, whereas stochastic Langevin friction+noise and deterministic Nosé–Hoover extended baths reproduce exact canonical Boltzmann energy fluctuations.",
+		mathematicalFormulation: {
+			summary: "Berendsen rescales velocities smoothly by $\\lambda$, while Langevin couples momentum to viscous damping $-\\gamma \\mathbf{p}_i$ plus Gaussian thermal kicks $\\mathbf{R}_i(t)$.",
+			equations: [{
+				label: "Berendsen Scaling & Langevin Bath",
+				latex: "\\begin{aligned} \\lambda &= \\sqrt{1 + \\frac{\\Delta t}{\\tau_T}\\left(\\frac{T_0}{T(t)} - 1\\right)} \\\\ m_i \\dot{\\mathbf{v}}_i &= \\mathbf{F}_i - \\gamma m_i \\mathbf{v}_i + \\sqrt{2\\gamma m_i k_B T_0}\\,\\boldsymbol{\\eta}_i(t) \\end{aligned}",
+				context: "Fluctuation-dissipation links random kick strength √(2γm k_B T₀) to friction γ for exact canonical sampling."
+			}]
+		},
+		visualExplanation: {
+			description: "Temperature trajectories under NVE, exponential Berendsen cooling, and fluctuating canonical Langevin/Nosé–Hoover coupling.",
+			diagram: {
+				kind: "md-thermostats",
+				caption: "Contrast between Berendsen deterministic drift and true canonical fluctuations around T₀."
+			}
+		},
+		workedExample: {
+			title: "Berendsen Scaling Factor During Heating",
+			problem: "Instantaneous temperature is $T = 200\\text{ K}$ when target is $T_0 = 300\\text{ K}$, with $\\Delta t / \\tau_T = 0.02$. Compute velocity multiplier $\\lambda$.",
+			given: [
+				"T = 200\\text{ K}",
+				"T_0 = 300\\text{ K}",
+				"\\Delta t / \\tau_T = 0.02"
+			],
+			steps: [{
+				explanation: "Plug into Berendsen scaling factor √[1 + (Δt/τ_T)(T₀/T − 1)].",
+				math: "\\lambda = \\sqrt{1 + 0.02\\left(\\frac{300}{200} - 1\\right)} = \\sqrt{1 + 0.01} \\approx 1.0050"
+			}],
+			answer: "Velocities scale up by 0.50% on that step."
+		},
+		simulationId: "md-nvt-thermostat-barostat",
+		checkYourUnderstanding: {
+			prompt: "Why is the standard Berendsen thermostat avoided for measuring heat capacities C_V after equilibration?",
+			options: [
+				"It suppresses natural canonical kinetic energy fluctuations, underestimating variance ⟨(ΔE)²⟩",
+				"It makes atomic masses negative",
+				"It reverses time symmetry permanently",
+				"It cannot change average temperature"
+			],
+			correctIndex: 0,
+			explanation: "Heat capacity relies on ⟨(ΔE)²⟩ ∝ k_B T² C_V; Berendsen artificially damps fluctuations, whereas Nosé-Hoover and Langevin preserve them."
+		},
+		keywords: [
+			"thermostat",
+			"NVT",
+			"Berendsen",
+			"Langevin",
+			"Nose-Hoover",
+			"33.11"
+		]
+	},
+	{
+		id: "md-barostats",
+		chapterId: "molecular-dynamics",
+		order: 12,
+		sectionNumber: "33.12",
+		title: "Barostats",
+		shortDescription: "Controlling pressure in NPT simulations by dynamically rescaling box volume and atomic coordinates.",
+		conceptIntro: "Phase transitions, compressibility measurements, and room-pressure chemistry occur at fixed external pressure $P_0$ rather than fixed volume $V$. Barostat algorithms allow simulation box vectors $\\mathbf{L}(t)$ to expand or contract dynamically until internal virial pressure balances $P_0$.",
+		physicalInterpretation: "Just as a movable piston compresses gas inside a cylinder until internal wall impacts equal external atmospheric force, a barostat scales coordinates uniformly by factor $\\mu$ whenever $P(t) \\ne P_0$.",
+		mathematicalFormulation: {
+			summary: "Berendsen pressure control adjusts box scale factor $\\mu$ using isothermal compressibility $\\kappa_T$, while Parrinello–Rahman introduces a piston inertia tensor for exact $NPT$ sampling.",
+			equations: [{
+				label: "Isotropic Berendsen Box Scaling",
+				latex: "\\mu = \\left[1 - \\frac{\\kappa_T \\Delta t}{\\tau_P}\\left(P_0 - P(t)\\right)\\right]^{1/3}, \\quad \\mathbf{r}_i \\leftarrow \\mu \\mathbf{r}_i, \\; L \\leftarrow \\mu L",
+				context: "When internal pressure P(t) exceeds P₀, μ > 1 expands box edge L and lowers density."
+			}]
+		},
+		visualExplanation: {
+			description: "Periodic box boundaries breath inward and outward via scaling factor μ(t) until internal virial pressure matches target P₀.",
+			diagram: {
+				kind: "md-barostats",
+				caption: "Dynamic volume scaling L → μL relaxing internal pressure toward setpoint P₀."
+			}
+		},
+		workedExample: {
+			title: "Volume Change Under Isotropic Box Expansion",
+			problem: "An isotropic cubic box of edge $L = 5.00\\text{ nm}$ expands by linear barostat factor $\\mu = 1.02$. Compute the percentage increase in box volume $V = L^3$.",
+			given: ["\\mu = 1.02"],
+			steps: [{
+				explanation: "Volume scales as μ³.",
+				math: "\\frac{V'}{V} = \\mu^3 = (1.02)^3 \\approx 1.0612"
+			}],
+			answer: "Box volume increases by 6.12%."
+		},
+		simulationId: "md-nvt-thermostat-barostat",
+		checkYourUnderstanding: {
+			prompt: "If instantaneous virial pressure P(t) is higher than target pressure P₀, how should a barostat update box edge L?",
+			options: [
+				"Increase box length L (μ > 1) to relieve compression",
+				"Shrink box length L (μ < 1)",
+				"Zero out all interatomic forces",
+				"Double all particle masses"
+			],
+			correctIndex: 0,
+			explanation: "Expanding volume lowers atomic density and relieves repulsive short-range collisions, reducing internal pressure."
+		},
+		keywords: [
+			"barostat",
+			"NPT ensemble",
+			"Parrinello-Rahman",
+			"Berendsen pressure",
+			"33.12"
+		]
+	},
+	{
+		id: "md-temperature-pressure",
+		chapterId: "molecular-dynamics",
+		order: 13,
+		sectionNumber: "33.13",
+		title: "Temperature and pressure calculations",
+		shortDescription: "Evaluating instantaneous kinetic temperature via equipartition and microscopic pressure from the Clausius virial.",
+		conceptIntro: "Temperature and pressure do not belong to individual atoms—they emerge statistically from kinetic velocities and interatomic forces across the system. Equipartition maps mean kinetic energy directly to $T(t)$, while the Clausius virial theorem combines ideal kinetic momentum flux with pair force virials $\\mathbf{r}_{ij}\\cdot\\mathbf{F}_{ij}$ to obtain macroscopic pressure $P(t)$.",
+		physicalInterpretation: "In dense liquids, repulsive collisions transmit momentum instantaneously across atomic cores, making the virial term dominate pressure far beyond the ideal gas law $\\rho k_B T$.",
+		mathematicalFormulation: {
+			summary: "Counting constrained degrees of freedom $N_f = dN - N_{\\text{const}}$ prevents systematic temperature bias.",
+			equations: [{
+				label: "Kinetic Temperature & Clausius Virial Pressure",
+				latex: "\\begin{aligned} T(t) &= \\frac{1}{N_f k_B}\\sum_{i=1}^N m_i |\\mathbf{v}_i|^2 \\\\ P(t) &= \\frac{N k_B T(t)}{V} + \\frac{1}{d\\,V}\\sum_{i<j}\\mathbf{r}_{ij}\\cdot\\mathbf{F}_{ij} \\end{aligned}",
+				context: "In dimension d = 2 or 3, repulsive pairs (r_ij · F_ij > 0) raise pressure while attractive pairs lower it."
+			}]
+		},
+		visualExplanation: {
+			description: "Microscopic pressure splits into ideal kinetic momentum transfer across planes plus the pairwise interatomic virial sum r_ij · F_ij.",
+			diagram: {
+				kind: "md-temperature-pressure",
+				caption: "Equipartition velocity sum for T(t) and ideal + virial decomposition of pressure P(t)."
+			}
+		},
+		workedExample: {
+			title: "Degrees of Freedom & Kinetic Temperature",
+			problem: "A 3D box of $N = 100$ monatomic argon atoms with conserved net momentum ($N_{\\text{const}} = 3$) has total kinetic energy $K = 220\\varepsilon$. Find reduced temperature $T^* = k_B T/\\varepsilon$.",
+			given: [
+				"N = 100",
+				"N_f = 3N - 3 = 297",
+				"K^* = 220"
+			],
+			steps: [{
+				explanation: "Relate total kinetic energy K = ½ N_f k_B T to reduced temperature T*.",
+				math: "T^* = \\frac{2 K^*}{N_f} = \\frac{2(220)}{297} \\approx 1.481"
+			}],
+			answer: "T* = 1.481 in reduced Lennard-Jones units."
+		},
+		simulationId: "md-nvt-thermostat-barostat",
+		checkYourUnderstanding: {
+			prompt: "When atoms attract each other strongly inside a dense liquid near vapor coexistence, what sign can the pairwise virial contribution take?",
+			options: [
+				"Negative (attractive pairs pull inward, lowering total pressure below the ideal gas value)",
+				"Strictly infinite",
+				"Identically zero for all potentials",
+				"Complex imaginary"
+			],
+			correctIndex: 0,
+			explanation: "Attractive force vectors pull toward the partner (r_ij · F_ij < 0), creating cohesive tension that lowers pressure."
+		},
+		keywords: [
+			"equipartition",
+			"Clausius virial",
+			"microscopic pressure",
+			"kinetic temperature",
+			"33.13"
+		]
+	},
+	{
+		id: "md-radial-distribution",
+		chapterId: "molecular-dynamics",
+		order: 14,
+		sectionNumber: "33.14",
+		title: "Radial distribution functions",
+		shortDescription: "Quantifying short- and long-range structural order via pair correlation shells g(r).",
+		conceptIntro: "The radial distribution function $g(r)$ measures the probability of finding another atom at distance $r$ from a reference atom relative to a uniform ideal gas of density $\\rho = N/V$. Histogramming pair separations along an MD trajectory turns atomic snapshots into quantitative structural fingerprints directly comparable to X-ray and neutron diffraction structure factors $S(q)$.",
+		physicalInterpretation: "Because atomic cores exclude overlap, $g(r) = 0$ for $r < \\sigma$; liquids show a sharp first solvation peak followed by rapidly decaying ripples, while crystals exhibit crisp multiple lattice peaks.",
+		mathematicalFormulation: {
+			summary: "Normalizing shell counts $\\langle \\Delta N(r)\\rangle$ by spherical/circular shell volume yields $g(r)$, whose integral out to the first minimum gives the coordination number $N_c$.",
+			equations: [{
+				label: "3D Pair Correlation & Coordination Number",
+				latex: "\\begin{aligned} g(r) &= \\frac{V}{N^2}\\left\\langle \\sum_{i\\ne j}\\delta(\\mathbf{r} - \\mathbf{r}_{ij})\\right\\rangle \\approx \\frac{\\langle \\Delta N(r, r+\\Delta r)\\rangle}{\\rho \\cdot 4\\pi r^2 \\Delta r} \\\\ N_c &= \\int_0^{r_{\\min}} \\rho\\, g(r)\\, 4\\pi r^2\\, dr \\end{aligned}",
+				context: "In 2D fluids, spherical shell factor 4πr² becomes circular annulus perimeter 2πr."
+			}]
+		},
+		visualExplanation: {
+			description: "Concentric solvation shells around a tagged center atom map directly to peaks and troughs in g(r) approaching 1 at large r.",
+			diagram: {
+				kind: "md-radial-distribution",
+				caption: "First and second neighbor coordination shells mapping directly onto g(r) peaks."
+			}
+		},
+		workedExample: {
+			title: "Interpreting a Shell Histogram Bin",
+			problem: "In a 3D fluid of number density $\\rho = 0.80\\sigma^{-3}$, an average of $\\langle\\Delta N\\rangle = 1.65$ neighbors occupy the shell bin $[1.10\\sigma, 1.15\\sigma]$ ($r_{\\text{mid}} = 1.125\\sigma$, $\\Delta r = 0.05\\sigma$). Compute $g(1.125\\sigma)$.",
+			given: [
+				"\\rho = 0.80\\sigma^{-3}",
+				"r = 1.125\\sigma",
+				"\\Delta r = 0.05\\sigma",
+				"\\langle\\Delta N\\rangle = 1.65"
+			],
+			steps: [{
+				explanation: "Compute ideal gas expected count N_id = ρ · 4π r² Δr.",
+				math: "N_{\\text{id}} = 0.80 \\times 4\\pi (1.125)^2 (0.05) \\approx 0.636"
+			}, {
+				explanation: "Divide observed shell count by ideal gas shell count.",
+				math: "g(1.125\\sigma) = \\frac{1.65}{0.636} \\approx 2.59"
+			}],
+			answer: "g(1.125σ) ≈ 2.59, indicating a strong first liquid solvation shell."
+		},
+		simulationId: "md-structure-transport",
+		checkYourUnderstanding: {
+			prompt: "What universal value must g(r) approach at very large distances r → ∞ in a homogeneous fluid?",
+			options: [
+				"1",
+				"0",
+				"π",
+				"N"
+			],
+			correctIndex: 0,
+			explanation: "At large separations particles become uncorrelated, so local density matches bulk density ρ and g(r) → 1."
+		},
+		keywords: [
+			"radial distribution function",
+			"g(r)",
+			"coordination number",
+			"solvation shell",
+			"33.14"
+		]
+	},
+	{
+		id: "md-msd",
+		chapterId: "molecular-dynamics",
+		order: 15,
+		sectionNumber: "33.15",
+		title: "Mean-square displacement",
+		shortDescription: "Tracking atomic mobility from early ballistic t² motion across diffusive 2dDt drift using unwrapped coordinates.",
+		conceptIntro: "The mean-square displacement (MSD) quantifies how far atoms wander from their starting locations over lag time $t$. Critically, MSD must be accumulated using continuous *unwrapped* coordinates rather than wrapped PBC box coordinates, otherwise box-crossing jumps distort displacement.",
+		physicalInterpretation: "At short femtosecond scales atoms fly freely before colliding ($\\text{MSD} \\propto t^2$); after multiple collisions their motion becomes a random walk ($\\text{MSD} = 2dDt$ in dimension $d$); in crystals MSD saturates at a finite Debye–Waller vibrational plateau.",
+		mathematicalFormulation: {
+			summary: "Averaging over multiple sliding time origins $t_0$ dramatically boosts statistical signal-to-noise in equilibrium runs.",
+			equations: [{
+				label: "MSD & Ballistic-to-Diffusive Regimes",
+				latex: "\\begin{aligned} \\text{MSD}(t) &= \\left\\langle |\\mathbf{r}_i(t_0 + t) - \\mathbf{r}_i(t_0)|^2 \\right\\rangle_{i, t_0} \\\\ \\text{MSD}(t) &\\sim \\begin{cases} \\frac{d\\,k_B T}{m} t^2, & t \\ll \\tau_v \\text{ (ballistic)} \\\\ 2d\\,D\\,t, & t \\gg \\tau_v \\text{ (diffusive)} \\end{cases} \\end{aligned}",
+				context: "In a crystal lattice, MSD flattens cleanly instead of growing linearly with lag time t."
+			}]
+		},
+		visualExplanation: {
+			description: "Log-log and linear MSD plots contrast quadratic t² ballistic free flight, linear 2dDt liquid diffusion, and flat crystal caging plateaus.",
+			diagram: {
+				kind: "md-msd",
+				caption: "Ballistic t² regime crossing into linear diffusive 2dDt slope vs. caged crystal plateau."
+			}
+		},
+		workedExample: {
+			title: "Extracting Unwrapped Displacement Across a PBC Seam",
+			problem: "An atom in a $L = 10\\text{ Å}$ box sits unwrapped at $x(0) = 9.6\\text{ Å}$ and crosses the boundary to $x_{\\text{wrapped}}(t) = 0.8\\text{ Å}$ moving rightward. Find its true unwrapped displacement $\\Delta x$.",
+			given: [
+				"x(0) = 9.6\\text{ Å}",
+				"x_{\\text{wrapped}}(t) = 0.8\\text{ Å}",
+				"L = 10\\text{ Å}"
+			],
+			steps: [{
+				explanation: "Account for one periodic wrapping shift +L when computing continuous path displacement.",
+				math: "x_{\\text{unwrapped}}(t) = 0.8 + 10 = 10.8\\text{ Å} \\implies \\Delta x = 10.8 - 9.6 = +1.2\\text{ Å}"
+			}],
+			answer: "True unwrapped displacement is +1.2 Å (not −8.8 Å!)."
+		},
+		simulationId: "md-structure-transport",
+		checkYourUnderstanding: {
+			prompt: "What happens to calculated MSD(t) if you forget to unwrap periodic boundary crossings in a liquid simulation?",
+			options: [
+				"It saturates artificially near L² instead of growing linearly as 2dDt",
+				"It grows exponentially faster",
+				"It gives the exact same slope 2dD",
+				"It becomes negative"
+			],
+			correctIndex: 0,
+			explanation: "Wrapped coordinates remain trapped inside [0, L), capping squared separation below dL² and masking diffusion."
+		},
+		keywords: [
+			"mean-square displacement",
+			"MSD",
+			"unwrapped coordinates",
+			"ballistic",
+			"33.15"
+		]
+	},
+	{
+		id: "md-diffusion-transport",
+		chapterId: "molecular-dynamics",
+		order: 16,
+		sectionNumber: "33.16",
+		title: "Diffusion and transport",
+		shortDescription: "Connecting microscopic Einstein MSD slopes and Green-Kubo autocorrelation integrals to viscosity and diffusivity.",
+		conceptIntro: "Linear response theory links equilibrium MD fluctuations directly to macroscopic transport coefficients. Self-diffusion coefficient $D$, shear viscosity $\\eta$, and thermal conductivity $\\kappa_{\\text{th}}$ can be computed either from Einstein long-time displacement slopes or equivalently from Green–Kubo time integrals of equilibrium flux autocorrelation functions.",
+		physicalInterpretation: "Integrating the velocity autocorrelation function (VACF) $\\langle\\mathbf{v}(0)\\cdot\\mathbf{v}(t)\\rangle$ measures how long an atom remembers its initial direction before collisions randomize its velocity.",
+		mathematicalFormulation: {
+			summary: "The Einstein slope relation and Green–Kubo VACF integral are mathematically identical expressions for self-diffusion $D$.",
+			equations: [{
+				label: "Einstein Slope & Green-Kubo VACF Integral",
+				latex: "D = \\lim_{t\\to\\infty} \\frac{\\text{MSD}(t)}{2d\\,t} = \\frac{1}{d}\\int_0^\\infty \\langle \\mathbf{v}_i(0)\\cdot \\mathbf{v}_i(t)\\rangle\\,dt",
+				context: "Negative VACF dips reveal dense-liquid caging backscatter before decorrelation."
+			}]
+		},
+		visualExplanation: {
+			description: "Velocity autocorrelation ⟨v(0)·v(t)⟩ decays exponentially in dilute gases and dips negative due to caging collisions in dense liquids.",
+			diagram: {
+				kind: "md-diffusion-transport",
+				caption: "Green-Kubo velocity autocorrelation area equaling Einstein diffusion coefficient D."
+			}
+		},
+		workedExample: {
+			title: "Computing 3D Diffusion Coefficient from MSD Slope",
+			problem: "In a 3D liquid argon simulation, the linear diffusive regime shows $\\text{MSD}(t)$ rising from $1.20\\text{ nm}^2$ at $t = 20\\text{ ps}$ to $3.00\\text{ nm}^2$ at $t = 50\\text{ ps}$. Determine $D$ in $\\text{nm}^2/\\text{ps}$.",
+			given: [
+				"d = 3",
+				"\\Delta\\text{MSD} = 1.80\\text{ nm}^2",
+				"\\Delta t = 30\\text{ ps}"
+			],
+			steps: [{
+				explanation: "Use 3D Einstein slope relation D = (ΔMSD / Δt) / 6.",
+				math: "D = \\frac{1}{6}\\frac{3.00 - 1.20}{50 - 20} = \\frac{0.060}{6} = 0.010\\text{ nm}^2/\\text{ps}"
+			}],
+			answer: "D = 0.010 nm²/ps (= 1.0 × 10⁻⁸ m²/s)."
+		},
+		simulationId: "md-structure-transport",
+		checkYourUnderstanding: {
+			prompt: "In a dense liquid, what causes the velocity autocorrelation function ⟨v(0)·v(t)⟩ to swing briefly negative before decaying to zero?",
+			options: [
+				"Cage-rattling backscattering against nearest neighbor shells reverses atomic velocity",
+				"Particles gain infinite mass",
+				"Time reverses direction halfway through the run",
+				"Potential energy becomes imaginary"
+			],
+			correctIndex: 0,
+			explanation: "At liquid densities, atoms bounce off their surrounding neighbor cage, reversing initial velocity direction."
+		},
+		keywords: [
+			"Einstein relation",
+			"Green-Kubo",
+			"VACF",
+			"transport coefficients",
+			"33.16"
+		]
+	},
+	{
+		id: "md-statistical-analysis",
+		chapterId: "molecular-dynamics",
+		order: 17,
+		sectionNumber: "33.17",
+		title: "Statistical analysis of trajectories",
+		shortDescription: "Discarding equilibration burn-in and estimating true correlated error bars via block averaging.",
+		conceptIntro: "Adjacent MD time steps are strongly time-correlated: an atom barely moves in 2 fs, so naive sample standard errors $\\sigma / \\sqrt{M}$ vastly underestimate true uncertainty. Rigorous trajectory analysis first discards the non-equilibrium equilibration transient and then uses autocorrelation decay time $\\tau_{\\text{corr}}$ or Flyvbjerg–Petersen block averaging to determine the true effective number of independent samples $N_{\\text{eff}}$.",
+		physicalInterpretation: "Grouping consecutive samples into larger and larger time blocks averages out short-range serial correlations until block standard error reaches an honest flat plateau.",
+		mathematicalFormulation: {
+			summary: "Dividing total samples $M$ by statistical inefficiency $g = 1 + 2\\sum \\rho_A(k)$ yields honest standard error of the mean.",
+			equations: [{
+				label: "Block Averaging & Statistical Inefficiency",
+				latex: "\\text{SEM}_{\\text{true}} = \\sqrt{\\frac{g\\,\\sigma_A^2}{M}} = \\lim_{B\\to\\text{plateau}} \\frac{\\sigma_{\\text{block}}(B)}{\\sqrt{N_{\\text{blocks}}}}, \\quad N_{\\text{eff}} = \\frac{M}{g}",
+				context: "Only samples spaced by at least g steps count as statistically independent measurements."
+			}]
+		},
+		visualExplanation: {
+			description: "A raw trajectory trace separates equilibration transient from stationary production, while Flyvbjerg–Petersen block SEM rises toward its true uncorrelated plateau.",
+			diagram: {
+				kind: "md-statistical-analysis",
+				caption: "Equilibration burn-in discard and block-averaging error plateau revealing true SEM."
+			}
+		},
+		workedExample: {
+			title: "Effective Independent Sample Count from Block Plateau",
+			problem: "A production MD run saves $M = 10{,}000$ pressure frames with statistical inefficiency $g = 25$. Calculate the effective independent sample count $N_{\\text{eff}}$ and how naive SEM underestimates true error.",
+			given: ["M = 10{,}000", "g = 25"],
+			steps: [{
+				explanation: "Divide total correlated frames M by statistical inefficiency g.",
+				math: "N_{\\text{eff}} = \\frac{10{,}000}{25} = 400"
+			}, {
+				explanation: "Compute ratio of true SEM to naive uncorrelated SEM = √g.",
+				math: "\\frac{\\text{SEM}_{\\text{true}}}{\\text{SEM}_{\\text{naive}}} = \\sqrt{g} = \\sqrt{25} = 5"
+			}],
+			answer: "N_eff = 400 independent samples; naive error bars underestimate true uncertainty by a factor of 5."
+		},
+		simulationId: "md-structure-transport",
+		checkYourUnderstanding: {
+			prompt: "When performing Flyvbjerg-Petersen block averaging on a stationary MD observable, how do you identify the true standard error?",
+			options: [
+				"Where block SEM stops rising with block size B and settles onto a flat plateau",
+				"By picking the smallest value at block size B = 1",
+				"By multiplying variance by the total number of atoms N",
+				"By including the initial melting transient in block 1"
+			],
+			correctIndex: 0,
+			explanation: "At B = 1 consecutive frames are correlated; once B exceeds correlation time τ_corr, blocks become independent and SEM plateaus cleanly."
+		},
+		keywords: [
+			"block averaging",
+			"statistical inefficiency",
+			"equilibration",
+			"error bars",
+			"33.17"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/molecularDynamics/exercises.ts
+var MOLECULAR_DYNAMICS_EXERCISES = [
+	{
+		id: "md-q1",
+		chapterId: "molecular-dynamics",
+		topicId: "md-lennard-jones",
+		difficulty: "Easy",
+		type: "diagram",
+		prompt: "Refer to the Lennard-Jones pair potential diagram shown ($\\sigma = 1.0\\text{ Å}$, $\\varepsilon = 1.2\\text{ kJ/mol}$). At what separation $r_{\\min}$ does the interatomic force vanish ($F = 0$)?",
+		diagram: {
+			kind: "md-lj-well-q",
+			title: "Lennard-Jones pair potential U(r) vs separation r showing σ and r_min"
+		},
+		numericAnswer: 1.122,
+		numericTolerance: .02,
+		unit: "Å",
+		explanation: "Setting dU_LJ/dr = 0 gives r_min = 2^(1/6)σ ≈ 1.122 × 1.0 Å = 1.122 Å."
+	},
+	{
+		id: "md-q2",
+		chapterId: "molecular-dynamics",
+		topicId: "md-many-particle",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "In reduced Lennard-Jones units ($m = \\sigma = \\varepsilon = k_B = 1$), how does converting a simulation from argon to krypton affect the dimensionless equations of motion?",
+		options: [
+			"The dimensionless trajectory dynamics remain identical for the same reduced density ρ* and T*",
+			"Krypton requires switching from Newton to quantum spinors",
+			"Reduced time step Δt* automatically doubles",
+			"The pair exponent changes from 12–6 to 8–4"
+		],
+		correctOptionIndex: 0,
+		explanation: "Scaling length by σ, energy by ε, and mass by m yields universal corresponding-states dynamics."
+	},
+	{
+		id: "md-q3",
+		chapterId: "molecular-dynamics",
+		topicId: "md-periodic-boundary",
+		difficulty: "Easy",
+		type: "diagram",
+		prompt: "In the 2D periodic simulation cell of side $L = 12\\sigma$ shown, particle A lies at $(1.0, 2.0)\\sigma$ and particle B lies at $(11.0, 2.0)\\sigma$. Using the Minimum Image Convention, find the true nearest periodic distance between A and B.",
+		diagram: {
+			kind: "md-pbc-min-image-q",
+			title: "Periodic cell with particles A and B near opposite box walls"
+		},
+		numericAnswer: 2,
+		numericTolerance: .05,
+		unit: "σ",
+		explanation: "Raw x-difference is 10σ, so wrapping by L = 12σ yields minimum image separation |10 − 12| = 2.0σ."
+	},
+	{
+		id: "md-q4",
+		chapterId: "molecular-dynamics",
+		topicId: "md-time-integration",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: Under Newton’s Third Law ($\\mathbf{F}_{ji} = -\\mathbf{F}_{ij}$) with exact pair symmetry, total linear momentum $\\mathbf{P}$ of an unthermostatted NVE periodic box is conserved.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True. Internal pair forces cancel pairwise in Σ F_i = 0, so dP/dt = 0 identically."
+	},
+	{
+		id: "md-q5",
+		chapterId: "molecular-dynamics",
+		topicId: "md-neighbor-lists",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A 3D simulation uses cutoff $r_c = 2.5\\sigma$ and Verlet neighbor skin $\\Delta r_{\\text{skin}} = 0.40\\sigma$. What is the maximum single-atom displacement distance permitted before the neighbor list must be rebuilt?",
+		numericAnswer: .2,
+		numericTolerance: .01,
+		unit: "σ",
+		explanation: "Two atoms outside r_list could approach each other by 2 × max|Δr_i|, so rebuild triggers at Δr_skin / 2 = 0.20σ."
+	},
+	{
+		id: "md-q6",
+		chapterId: "molecular-dynamics",
+		topicId: "md-temperature-pressure",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "In a 2D monatomic molecular dynamics fluid of $N = 25$ atoms with center-of-mass momentum fixed ($N_f = 2N - 2 = 48$), total kinetic energy is $K^* = 36.0\\varepsilon$. Compute the instantaneous reduced kinetic temperature $T^*$.",
+		numericAnswer: 1.5,
+		numericTolerance: .02,
+		unit: "",
+		explanation: "By equipartition K* = ½ N_f T*, so T* = 2(36.0)/48 = 1.50."
+	},
+	{
+		id: "md-q7",
+		chapterId: "molecular-dynamics",
+		topicId: "md-thermostats",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "Which thermostat generates exact canonical ($NVT$) kinetic and configurational fluctuations suitable for computing specific heat $C_V$ from energy variance?",
+		options: [
+			"Nosé–Hoover extended chain or Langevin thermostat",
+			"Simple global Berendsen weak-coupling velocity scaling",
+			"Steepest-descent energy minimization",
+			"Plain microcanonical NVE integration"
+		],
+		correctOptionIndex: 0,
+		explanation: "Langevin (via fluctuation-dissipation) and Nosé–Hoover (via extended canonical Hamiltonian) reproduce the true NVT distribution."
+	},
+	{
+		id: "md-q8",
+		chapterId: "molecular-dynamics",
+		topicId: "md-coulomb-interactions",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "Why does Ewald summation split the $1/r$ Coulomb potential into $\\operatorname{erfc}(\\alpha r)/r + \\operatorname{erf}(\\alpha r)/r$?",
+		options: [
+			"Real-space erfc(αr)/r vanishes rapidly within cutoff r_c while smooth erf(αr)/r converges rapidly as a short Fourier series",
+			"To turn repulsive like-charge forces into attractive ones",
+			"To avoid integrating particle velocities",
+			"Because Newtonian gravity cancels electrostatics"
+		],
+		correctOptionIndex: 0,
+		explanation: "Screening with Gaussian charges splits the singular slowly decaying 1/r sum into two exponentially convergent sums."
+	},
+	{
+		id: "md-q9",
+		chapterId: "molecular-dynamics",
+		topicId: "md-diffusion-transport",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "In the 2D Mean-Square Displacement (MSD) curve shown, the late linear diffusive segment climbs from $\\text{MSD} = 2.4\\sigma^2$ at $t = 4\\tau$ to $\\text{MSD} = 8.4\\sigma^2$ at $t = 14\\tau$. Compute the self-diffusion coefficient $D^*$ ($\\text{slope} = 4D^*$).",
+		diagram: {
+			kind: "md-msd-rdf-q",
+			title: "2D Mean-Square Displacement vs lag time crossing from t² ballistic to linear diffusive regime"
+		},
+		numericAnswer: .15,
+		numericTolerance: .01,
+		unit: "σ²/τ",
+		explanation: "Slope is (8.4 − 2.4)/(14 − 4) = 0.60 σ²/τ. In 2D (d = 2), D* = slope / (2d) = 0.60 / 4 = 0.15 σ²/τ."
+	},
+	{
+		id: "md-q10",
+		chapterId: "molecular-dynamics",
+		topicId: "md-barostats",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A 3D NPT simulation holds $N = 500$ atoms at reduced temperature $T^* = 1.2$ in volume $V = 625\\sigma^3$. If the pairwise virial contribution is $\\frac{1}{3V}\\sum_{i<j}\\mathbf{r}_{ij}\\cdot\\mathbf{F}_{ij} = +0.54$, compute the total reduced pressure $P^* = (NT^*/V) + P_{\\text{virial}}^*$.",
+		numericAnswer: 1.5,
+		numericTolerance: .02,
+		unit: "",
+		explanation: "Ideal kinetic term NT*/V = (500 × 1.2)/625 = 0.96, so total P* = 0.96 + 0.54 = 1.50."
+	},
+	{
+		id: "md-q11",
+		chapterId: "molecular-dynamics",
+		topicId: "md-radial-distribution",
+		difficulty: "Hard",
+		type: "conceptual",
+		prompt: "Suppose radial distribution function $g(r)$ displays a tall narrow first peak near $r \\approx 1.1\\sigma$, deep valleys reaching $g(r) \\approx 0$, and sharp persistent Bragg peaks past $4\\sigma$. What thermodynamic phase is sampled?",
+		options: [
+			"Ordered crystalline solid",
+			"Dilute ideal gas",
+			"Supercritical low-density vapor",
+			"Hard-sphere zero-density limit"
+		],
+		correctOptionIndex: 0,
+		explanation: "Long-range periodic crystalline order preserves crisp lattice shells at large r with empty gaps between crystal shells."
+	},
+	{
+		id: "md-q12",
+		chapterId: "molecular-dynamics",
+		topicId: "md-statistical-analysis",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "An equilibrated MD run records $M = 3{,}600$ energy samples. Block-averaging reveals a correlation statistical inefficiency $g = 9$. How many statistically independent samples $N_{\\text{eff}} = M/g$ does the trajectory actually contain?",
+		numericAnswer: 400,
+		numericTolerance: 1,
+		unit: "samples",
+		explanation: "N_eff = M / g = 3600 / 9 = 400 statistically independent observations."
+	}
+];
+// src/content/subjects/classicalMechanics/celestialMechanics/topics.ts
+var CELESTIAL_MECHANICS_TOPICS = [
+	{
+		id: "cel-two-three-body",
+		chapterId: "celestial-mechanics",
+		order: 1,
+		sectionNumber: "34.1",
+		title: "Two-body and three-body systems",
+		shortDescription: "From integrable Keplerian barycentric conics to the non-integrable dynamical richness of three mutually gravitating bodies.",
+		conceptIntro: "While Newton solved the isolated two-body gravitational system completely by reducing it to an equivalent one-body Kepler problem about the center of mass, adding a third gravitating body shatters global integrability. Heinrich Bruns and Henri Poincaré proved that general three-body dynamics admits no additional algebraic or analytic first integrals beyond total energy, linear momentum, and angular momentum.",
+		physicalInterpretation: "In a two-body binary, both stars trace scaled Keplerian ellipses around their shared barycenter $\\mathbf{R}_{\\text{cm}}$. With three bodies, energy and angular momentum exchange continuously between pairs, creating special periodic choreographies (Euler collinear, Lagrange equilateral, Figure-8) embedded inside vast seas of chaotic scattering.",
+		mathematicalFormulation: {
+			summary: "Barycentric reduction decouples relative and center-of-mass motion for $N=2$, whereas for $N=3$ every pair couples nonlinearly through inverse-square distances $r_{ij}$.",
+			equations: [{
+				label: "Barycentric Reduction vs. Three-Body Equations",
+				latex: "\\begin{aligned} \\mu \\ddot{\\mathbf{r}} &= -\\frac{G m_1 m_2}{r^3}\\mathbf{r}, \\quad \\mu = \\frac{m_1 m_2}{m_1 + m_2} \\\\ \\ddot{\\mathbf{r}}_i &= -G\\sum_{j\\neq i}^{3} \\frac{m_j (\\mathbf{r}_i - \\mathbf{r}_j)}{|\\mathbf{r}_i - \\mathbf{r}_j|^3} \\end{aligned}",
+				context: "Two-body motion isolates relative separation r, while three-body accelerations couple all separations simultaneously."
+			}]
+		},
+		visualExplanation: {
+			description: "Contrasting a closed two-body barycentric ellipse pair with three-body Euler/Lagrange/Figure-8 dynamics.",
+			diagram: {
+				kind: "cel-two-three-body",
+				caption: "Integrable two-body barycentric ellipses versus coupled three-body figure-8 choreography."
+			}
+		},
+		workedExample: {
+			title: "Barycenter Offset of a Binary Star System",
+			problem: "A $2.0\\,M_\\odot$ primary and $0.5\\,M_\\odot$ companion orbit at separation $a = 5.0\\text{ AU}$. Find the semi-major axis of each star around their barycenter.",
+			given: [
+				"m_1 = 2.0\\,M_\\odot",
+				"m_2 = 0.5\\,M_\\odot",
+				"a = 5.0\\text{ AU}"
+			],
+			steps: [{
+				explanation: "Locate each orbit radius inversely proportional to mass: a₁ = m₂ a / (m₁ + m₂).",
+				math: "a_1 = \\frac{0.5}{2.0 + 0.5}(5.0\\text{ AU}) = 1.0\\text{ AU}"
+			}, {
+				explanation: "Find companion orbit radius a₂ = a − a₁ = m₁ a / (m₁ + m₂).",
+				math: "a_2 = 5.0 - 1.0 = 4.0\\text{ AU}"
+			}],
+			answer: "Primary orbits at 1.0 AU and companion orbits at 4.0 AU around the shared barycenter."
+		},
+		simulationId: "cel-nbody-three-body",
+		checkYourUnderstanding: {
+			prompt: "How many independent classical isolating integrals exist in total for the general three-body problem in 3D?",
+			options: [
+				"10 classical integrals (energy, 3 linear momenta, 3 COM positions, 3 angular momenta)",
+				"18 isolating integrals, matching all phase-space coordinates",
+				"Only 1 integral (total mechanical energy)",
+				"12 integrals including the Laplace–Runge–Lenz vector for every pair"
+			],
+			correctIndex: 0,
+			explanation: "Bruns and Poincaré showed the general 18-dimensional 3-body system has only the 10 classical Galilean/Noether integrals, leaving it non-integrable."
+		},
+		keywords: [
+			"two-body",
+			"three-body",
+			"barycenter",
+			"Poincaré",
+			"figure-8",
+			"34.1"
+		]
+	},
+	{
+		id: "cel-nbody-problem",
+		chapterId: "celestial-mechanics",
+		order: 2,
+		sectionNumber: "34.2",
+		title: "N-body gravitational problem",
+		shortDescription: "Governing equations, Virial equilibrium, Lagrange–Jacobi identity, and direct vs. hierarchical integration of N gravitating bodies.",
+		conceptIntro: "The classical $N$-body problem tracks $N$ point masses interacting pairwise under Newtonian gravity. Although direct evaluation scales as $\\mathcal{O}(N^2)$ force pairs per step, global invariants—total energy $E$, total angular momentum $\\mathbf{L}$, linear momentum $\\mathbf{P}$, and the Lagrange–Jacobi identity—govern large-scale cluster evolution, core collapse, and ejection of unbound escapers.",
+		physicalInterpretation: "Gravity has negative heat capacity: bound self-gravitating systems obey the virial balance $2\\langle K\\rangle + \\langle U\\rangle = 0$, meaning as a cluster loses energy by ejecting a fast star, the remaining core contracts and heats up kinetically.",
+		mathematicalFormulation: {
+			summary: "Summing pairwise $1/r_{ij}$ forces yields the $N$-body Hamiltonian, while taking two time derivatives of the polar moment of inertia $I = \\sum m_i r_i^2$ gives the Lagrange–Jacobi theorem.",
+			equations: [{
+				label: "N-Body Hamiltonian & Lagrange–Jacobi Identity",
+				latex: "\\begin{aligned} H &= \\sum_{i=1}^N \\frac{|\\mathbf{p}_i|^2}{2m_i} - \\sum_{1\\le i < j \\le N} \\frac{G m_i m_j}{|\\mathbf{r}_i - \\mathbf{r}_j|} \\\\ \\frac{1}{2}\\frac{d^2 I}{dt^2} &= 2K + U = E + K \\end{aligned}",
+				context: "In steady virial equilibrium (d²I/dt² = 0), 2K = −U so total energy E = −K < 0."
+			}]
+		},
+		visualExplanation: {
+			description: "Network of N(N−1)/2 pairwise gravitational vectors, center-of-mass stability, and virial kinetic-potential balance.",
+			diagram: {
+				kind: "cel-nbody-problem",
+				caption: "Pairwise gravitational force web, barycenter conservation, and virial energy partitioning (2K = −U)."
+			}
+		},
+		workedExample: {
+			title: "Virial Velocity Dispersion of a Star Cluster",
+			problem: "A star cluster of total mass $M = 10^5\\,M_\\odot$ and gravitational potential energy $U = -3.0 \\times 10^{43}\\text{ J}$ is in steady virial equilibrium. Find its total kinetic energy $K$ and total energy $E$.",
+			given: ["U = -3.0 \\times 10^{43}\\text{ J}", "\\langle \\ddot{I} \\rangle = 0"],
+			steps: [{
+				explanation: "Apply the virial relation 2K + U = 0.",
+				math: "K = -\\frac{U}{2} = -\\frac{-3.0\\times 10^{43}}{2} = +1.5\\times 10^{43}\\text{ J}"
+			}, {
+				explanation: "Compute bound total energy E = K + U = U/2.",
+				math: "E = K + U = -1.5\\times 10^{43}\\text{ J}"
+			}],
+			answer: "K = 1.5 × 10⁴³ J and total bound energy E = −1.5 × 10⁴³ J."
+		},
+		simulationId: "cel-nbody-three-body",
+		checkYourUnderstanding: {
+			prompt: "If a gravitating N-body cluster has E > 0 in its center-of-mass frame, what does the Lagrange–Jacobi identity imply?",
+			options: [
+				"At least one body must eventually escape to infinity because d²I/dt² ≥ 2E > 0",
+				"All bodies collapse to a single point at finite time",
+				"Total angular momentum becomes zero",
+				"Kinetic energy approaches zero while potential energy becomes positive"
+			],
+			correctIndex: 0,
+			explanation: "Since K ≥ 0, d²I/dt² = 2(E + K) ≥ 2E > 0 forces the moment of inertia I(t) to grow unboundedly."
+		},
+		keywords: [
+			"N-body",
+			"virial theorem",
+			"Lagrange-Jacobi",
+			"symplectic",
+			"34.2"
+		]
+	},
+	{
+		id: "cel-cr3bp",
+		chapterId: "celestial-mechanics",
+		order: 3,
+		sectionNumber: "34.3",
+		title: "Restricted three-body problem",
+		shortDescription: "Circular co-rotating frame dynamics of a massless test body orbiting two primaries and conservation of the Jacobi integral.",
+		conceptIntro: "When one body (an asteroid, spacecraft, or ring particle) has negligible mass $m_3 \\ll m_1, m_2$ and the two primaries execute circular Keplerian orbits around their barycenter, we obtain the Circular Restricted Three-Body Problem (CR3BP). Transforming into the synodic frame co-rotating at angular speed $\\omega = 1$ renders the primaries stationary at $(-\\mu, 0)$ and $(1-\\mu, 0)$, where $\\mu = m_2/(m_1+m_2)$.",
+		physicalInterpretation: "Although individual energy $E$ and angular momentum $L_z$ vary in the rotating frame due to primary torques, the combination $C_J = 2\\Omega_{\\text{eff}}(x,y) - v^2$—the Jacobi constant—remains strictly conserved.",
+		mathematicalFormulation: {
+			summary: "Combining gravitational potentials of both primaries with the centrifugal potential defines the effective synodic potential $\\Omega_{\\text{eff}}$, leaving Coriolis forces velocity-dependent.",
+			equations: [{
+				label: "Synodic Equations of Motion & Jacobi Constant",
+				latex: "\\begin{aligned} \\Omega_{\\text{eff}} &= \\frac{x^2 + y^2}{2} + \\frac{1-\\mu}{r_1} + \\frac{\\mu}{r_2} \\\\ \\ddot{x} - 2\\dot{y} &= \\frac{\\partial \\Omega_{\\text{eff}}}{\\partial x}, \\quad \\ddot{y} + 2\\dot{x} = \\frac{\\partial \\Omega_{\\text{eff}}}{\\partial y} \\\\ C_J &= 2\\Omega_{\\text{eff}}(x,y) - (\\dot{x}^2 + \\dot{y}^2) = \\text{const} \\end{aligned}",
+				context: "Coriolis terms (±2v) perform zero net work in the rotating frame, guaranteeing invariance of C_J."
+			}]
+		},
+		visualExplanation: {
+			description: "Synodic barycentric geometry with primary mass m₁ at (−μ,0), secondary m₂ at (1−μ,0), and Coriolis deflection on velocity.",
+			diagram: {
+				kind: "cel-cr3bp",
+				caption: "Co-rotating synodic CR3BP frame with primaries m₁ = 1−μ, m₂ = μ and effective potential Ω_eff."
+			}
+		},
+		workedExample: {
+			title: "Computing Mass Parameter μ and Jacobi Constant",
+			problem: "In the Sun–Jupiter CR3BP ($m_J / m_\\odot \\approx 9.548 \\times 10^{-4}$), a test asteroid sits momentarily at rest ($v=0$) in the synodic frame at $(x, y) = (0.5 - \\mu, \\sqrt{3}/2)$. Find $\\mu$ and $C_J$.",
+			given: [
+				"m_2/m_1 = 9.548\\times 10^{-4}",
+				"r_1 = r_2 = 1",
+				"v = 0"
+			],
+			steps: [{
+				explanation: "Compute reduced mass parameter μ = m₂ / (m₁ + m₂).",
+				math: "\\mu = \\frac{9.548\\times 10^{-4}}{1 + 9.548\\times 10^{-4}} \\approx 9.539\\times 10^{-4}"
+			}, {
+				explanation: "Evaluate C_J = 2Ω_eff = r² + 2(1−μ)/r₁ + 2μ/r₂ using r² = x² + y² = 1 − μ(1−μ).",
+				math: "C_J = 1 - \\mu(1-\\mu) + 2 = 3 - \\mu(1-\\mu) \\approx 2.99905"
+			}],
+			answer: "μ ≈ 9.54 × 10⁻⁴ and C_J ≈ 2.99905."
+		},
+		simulationId: "cel-cr3bp-lagrange-hill",
+		checkYourUnderstanding: {
+			prompt: "Why is the Jacobi constant C_J strictly invariant along any CR3BP trajectory?",
+			options: [
+				"Because the rotating potential Ω_eff is time-independent and the Coriolis force is perpendicular to velocity",
+				"Because the primaries exert zero net gravitational torque in an inertial frame",
+				"Because total kinetic energy in the inertial frame stays fixed",
+				"Because mass parameter μ must equal 0.5"
+			],
+			correctIndex: 0,
+			explanation: "Multiplying the rotating equations by (ẋ, ẏ) cancels the Coriolis terms identically, leaving d/dt(½v² − Ω_eff) = 0."
+		},
+		keywords: [
+			"CR3BP",
+			"restricted three-body",
+			"synodic frame",
+			"Jacobi constant",
+			"34.3"
+		]
+	},
+	{
+		id: "cel-lagrange-points",
+		chapterId: "celestial-mechanics",
+		order: 4,
+		sectionNumber: "34.4",
+		title: "Lagrange points",
+		shortDescription: "Collinear saddle equilibria L₁–L₃ and equilateral Trojan points L₄, L₅ governed by Routh’s mass-ratio stability criterion.",
+		conceptIntro: "Equilibrium points of the CR3BP occur where gravitational forces from both primaries balance the outward centrifugal force in the co-rotating frame: $\\nabla \\Omega_{\\text{eff}} = \\mathbf{0}$. Euler discovered the three collinear equilibria $L_1, L_2, L_3$ on the axis joining the masses, while Lagrange found the two equilateral triangle points $L_4, L_5$.",
+		physicalInterpretation: "All three collinear points $L_1, L_2, L_3$ are dynamically unstable saddles (ideal for Halo orbits like JWST at Sun–Earth $L_2$ with mild station-keeping). In contrast, Coriolis forces gyroscopically stabilize $L_4$ and $L_5$ into Trojan tadpole orbits whenever $\\mu < \\mu_{\\text{Routh}} \\approx 0.03852$.",
+		mathematicalFormulation: {
+			summary: "Setting $\\partial \\Omega_{\\text{eff}}/\\partial x = \\partial \\Omega_{\\text{eff}}/\\partial y = 0$ yields quintic root equations for $L_1$–$L_3$ and exact equilateral geometry for $L_4, L_5$, whose eigenvalues stay purely imaginary up to Routh’s threshold.",
+			equations: [{
+				label: "Equilibrium Coordinates & Routh Stability Criterion",
+				latex: "\\begin{aligned} L_4, L_5 &= \\left(\\frac{1}{2} - \\mu, \\; \\pm\\frac{\\sqrt{3}}{2}\\right) \\\\ \\mu < \\mu_{\\text{Routh}} &= \\frac{1 - \\sqrt{23/27}}{2} \\approx 0.03852 \\end{aligned}",
+				context: "Sun–Jupiter (μ ≈ 0.00095) and Earth–Moon (μ ≈ 0.01215) satisfy μ < μ_Routh, stabilizing L₄/L₅."
+			}]
+		},
+		visualExplanation: {
+			description: "Topography of the effective potential marking saddle ridges L₁, L₂, L₃ along y=0 and broad potential maxima L₄, L₅.",
+			diagram: {
+				kind: "cel-lagrange-points",
+				caption: "Locations of collinear saddles L₁–L₃ and Coriolis-stabilized equilateral points L₄, L₅."
+			}
+		},
+		workedExample: {
+			title: "Hill-Scale Distance of Earth’s L₁ and L₂ Points",
+			problem: "For small mass ratio $\\mu \\ll 1$, approximate $L_1$ and $L_2$ distances from $m_2$ satisfy $\\delta \\approx (\\mu/3)^{1/3}$. Estimate Sun–Earth $L_2$ distance in millions of km ($\\mu \\approx 3.00 \\times 10^{-6}$, $a = 1.496 \\times 10^8\\text{ km}$).",
+			given: ["\\mu = 3.00 \\times 10^{-6}", "a = 1.496 \\times 10^8\\text{ km}"],
+			steps: [{
+				explanation: "Evaluate the dimensionless Hill scale δ = (μ/3)^(1/3).",
+				math: "\\delta = (1.00 \\times 10^{-6})^{1/3} = 1.00 \\times 10^{-2}"
+			}, {
+				explanation: "Multiply by Earth orbital semi-major axis a.",
+				math: "d_{L2} = \\delta \\cdot a \\approx 0.01 \\times 1.496\\times 10^8\\text{ km} \\approx 1.50\\times 10^6\\text{ km}"
+			}],
+			answer: "Approximately 1.50 million km sunward (L₁) and anti-sunward (L₂) of Earth."
+		},
+		simulationId: "cel-cr3bp-lagrange-hill",
+		checkYourUnderstanding: {
+			prompt: "How can a test mass orbit near L₄ or L₅ stably even though Ω_eff has a potential maximum (hilltop) there?",
+			options: [
+				"Coriolis forces in the rotating frame deflect outward slide into looping tadpole epicycles",
+				"Gravity from m₁ vanishes identically at L₄ and L₅",
+				"Centrifugal force points inward toward the barycenter",
+				"L₄ and L₅ are actually the deepest potential wells in the system"
+			],
+			correctIndex: 0,
+			explanation: "Like a ball rolling on a spinning saddle, the velocity-dependent Coriolis force prevents runaway escape when μ < 0.03852."
+		},
+		keywords: [
+			"Lagrange points",
+			"L1 L2 L3 L4 L5",
+			"Routh criterion",
+			"Trojans",
+			"34.4"
+		]
+	},
+	{
+		id: "cel-hill-regions",
+		chapterId: "celestial-mechanics",
+		order: 5,
+		sectionNumber: "34.5",
+		title: "Hill’s regions",
+		shortDescription: "Zero-velocity surfaces $2\\Omega_{\\text{eff}} = C_J$ carving allowed orbital domains and opening inter-body neck gateways.",
+		conceptIntro: "Because squared synodic speed $v^2 = 2\\Omega_{\\text{eff}}(x, y) - C_J$ can never become negative, any test body with Jacobi constant $C_J$ is strictly confined to the **Hill region** where $2\\Omega_{\\text{eff}}(x, y) \\ge C_J$. Its boundary $2\\Omega_{\\text{eff}}(x,y) = C_J$ defines the **zero-velocity curve** separating accessible space from dynamically forbidden territory.",
+		physicalInterpretation: "Lowering $C_J$ (raising relative orbital energy) progressively opens bottlenecks at the Lagrange saddles: for $C_J > C_{L_1}$, a body orbiting one primary can never cross to the other; at $C_{L_2} < C_J < C_{L_1}$, the $L_1$ neck opens for lunar/planetary capture; below $C_{L_2}$, the outer $L_2$ gateway opens for escape.",
+		mathematicalFormulation: {
+			summary: "Ordering the critical Lagrange Jacobi constants establishes exact topological transitions in allowed phase-space access.",
+			equations: [{
+				label: "Zero-Velocity Inequality & Critical Thresholds",
+				latex: "\\begin{aligned} v^2 &= 2\\Omega_{\\text{eff}}(x, y) - C_J \\ge 0 \\\\ C_{L_1} &> C_{L_2} > C_{L_3} > C_{L_4} = C_{L_5} \\end{aligned}",
+				context: "Neck gateways unlock in strict sequence L₁ → L₂ → L₃ → L₄/L₅ as C_J decreases."
+			}]
+		},
+		visualExplanation: {
+			description: "Contour map of zero-velocity curves highlighting forbidden shaded zones and the narrow L₁ transfer neck.",
+			diagram: {
+				kind: "cel-hill-regions",
+				caption: "Hill zero-velocity contours blocking transit when C_J > C_{L1} and opening the L₁ neck when C_J < C_{L1}."
+			}
+		},
+		workedExample: {
+			title: "Determining Transit Possibility via Jacobi Threshold",
+			problem: "In a binary with $\\mu = 0.05$, the saddle constants are $C_{L_1} = 3.404$, $C_{L_2} = 3.310$, and $C_{L_3} = 3.049$. A spacecraft has $C_J = 3.360$ near $m_1$. Can it cross to $m_2$, and can it escape to infinity?",
+			given: [
+				"C_{L_1}=3.404",
+				"C_{L_2}=3.310",
+				"C_J = 3.360"
+			],
+			steps: [{
+				explanation: "Compare C_J against C_{L1}: since 3.360 < 3.404, the L₁ neck is open.",
+				math: "C_J < C_{L_1} \\implies \\text{L}_1\\text{ gateway open (transit to }m_2\\text{ allowed)}"
+			}, {
+				explanation: "Compare C_J against C_{L2}: since 3.360 > 3.310, the outer L₂ gateway remains sealed.",
+				math: "C_J > C_{L_2} \\implies \\text{L}_2\\text{ neck closed (escape to }\\infty\\text{ forbidden)}"
+			}],
+			answer: "The spacecraft can transit between m₁ and m₂ through L₁, but cannot escape outward past L₂."
+		},
+		simulationId: "cel-cr3bp-lagrange-hill",
+		checkYourUnderstanding: {
+			prompt: "At what threshold value of the Jacobi constant C_J does the entire (x, y) orbital plane become energetically accessible?",
+			options: [
+				"C_J ≤ C_{L4} = C_{L5}",
+				"C_J ≥ C_{L1}",
+				"Only when C_J = 0",
+				"Between C_{L1} and C_{L2}"
+			],
+			correctIndex: 0,
+			explanation: "L₄ and L₅ are the absolute minima of 2Ω_eff(x, y), so once C_J falls below C_{L4} no forbidden zero-velocity zones remain anywhere in the plane."
+		},
+		keywords: [
+			"Hill regions",
+			"zero-velocity curve",
+			"Jacobi constant",
+			"L1 gateway",
+			"34.5"
+		]
+	},
+	{
+		id: "cel-roche-limit",
+		chapterId: "celestial-mechanics",
+		order: 6,
+		sectionNumber: "34.6",
+		title: "Roche limit",
+		shortDescription: "Minimum orbital radius $d_{\\text{Roche}}$ inside which a primary’s differential tidal gravity tears apart a self-gravitating satellite.",
+		conceptIntro: "Édouard Roche showed that an extended satellite held together purely by its own self-gravity cannot survive arbitrarily close to a massive planet. Because planetary gravity falls off as $1/r^2$, the sub-primary side of the moon feels stronger inward pull than its center, creating an outward differential tidal force $\\propto GM_p R_s / d^3$ that competes against self-gravity $Gm_s / R_s^2$.",
+		physicalInterpretation: "A completely rigid spherical satellite withstands tidal disruption down to $d_{\\text{rigid}} \\approx 1.26\\,R_p (\\rho_p/\\rho_s)^{1/3}$, whereas a self-consistently elongated fluid moon stretches into an ellipsoid and disrupts much farther out at $d_{\\text{fluid}} \\approx 2.44\\,R_p (\\rho_p/\\rho_s)^{1/3}$—explaining planetary ring belts like Saturn’s.",
+		mathematicalFormulation: {
+			summary: "Balancing self-gravitational surface acceleration against tidal plus centrifugal stretching at the sub-planetary point yields the cubic density-ratio scaling.",
+			equations: [{
+				label: "Rigid and Fluid Roche Limits",
+				latex: "\\begin{aligned} d_{\\text{rigid}} &= 2^{1/3} R_p \\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3} \\approx 1.26\\,R_p \\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3} \\\\ d_{\\text{fluid}} &\\approx 2.44\\,R_p \\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3} \\end{aligned}",
+				context: "Notice that the satellite radius R_s cancels out; only density ratio and primary radius matter."
+			}]
+		},
+		visualExplanation: {
+			description: "Comparison of rigid vs. fluid Roche zones around a planet showing intact moons outside, deformed ellipsoids inside fluid zone, and ring debris inside rigid limit.",
+			diagram: {
+				kind: "cel-roche-limit",
+				caption: "Rigid (1.26 R_p) and fluid (2.44 R_p) Roche boundaries governing tidal disruption and planetary ring formation."
+			}
+		},
+		workedExample: {
+			title: "Fluid Roche Limit for an Icy Moon Around Saturn",
+			problem: "Saturn has mean density $\\rho_p = 687\\text{ kg/m}^3$ and radius $R_p = 58,232\\text{ km}$. Find the fluid Roche limit for an icy satellite of density $\\rho_s = 920\\text{ kg/m}^3$.",
+			given: [
+				"\\rho_p = 687\\text{ kg/m}^3",
+				"\\rho_s = 920\\text{ kg/m}^3",
+				"R_p = 58,232\\text{ km}"
+			],
+			steps: [{
+				explanation: "Compute the cube root of the density ratio.",
+				math: "(\\rho_p / \\rho_s)^{1/3} = (687 / 920)^{1/3} \\approx 0.9073"
+			}, {
+				explanation: "Multiply by 2.44 R_p.",
+				math: "d_{\\text{fluid}} = 2.44 \\times 0.9073 \\times 58,232\\text{ km} \\approx 1.29 \\times 10^5\\text{ km} \\;(2.21\\,R_p)"
+			}],
+			answer: "About 129,000 km (2.21 Saturn radii), matching the outer edge of Saturn’s main bright rings."
+		},
+		simulationId: "cel-roche-tides",
+		checkYourUnderstanding: {
+			prompt: "How does doubling a self-gravitating moon’s radius at fixed density affect its Roche limit distance?",
+			options: [
+				"It leaves the Roche limit unchanged because both tidal force and self-gravity scale linearly with R_s",
+				"It doubles the Roche limit distance",
+				"It halves the Roche limit distance",
+				"It multiplies the Roche limit by 2^(1/3)"
+			],
+			correctIndex: 0,
+			explanation: "Self-gravity scales as ρ_s R_s while differential tide scales as (M_p / d³) R_s, so satellite radius cancels completely."
+		},
+		keywords: [
+			"Roche limit",
+			"tidal disruption",
+			"planetary rings",
+			"fluid Roche",
+			"34.6"
+		]
+	},
+	{
+		id: "cel-tidal-interactions",
+		chapterId: "celestial-mechanics",
+		order: 7,
+		sectionNumber: "34.7",
+		title: "Tidal interactions",
+		shortDescription: "Quadrupole tidal bulges, dissipative phase-lag torques, spin–orbit synchronization, and tidal heating in eccentric moons.",
+		conceptIntro: "Non-uniform gravitational gradients stretch planets and moons into symmetric quadrupole bulges along the line of centers. When a body spins faster or slower than its orbital mean motion—or follows an eccentric orbit—internal friction delays the bulge by phase lag angle $\\delta$, generating a secular torque that transfers angular momentum between spin and orbit while dissipating mechanical energy as heat.",
+		physicalInterpretation: "Earth spins faster than the Moon orbits, carrying its ocean bulge ahead of the Earth–Moon line ($\\delta > 0$). That leading bulge pulls the Moon forward—driving the Moon outward at $3.8\\text{ cm/yr}$ while lengthening Earth’s day—whereas Mars’s fast moon Phobos lags behind Mars’s spin ($\\delta < 0$) and spirals inward.",
+		mathematicalFormulation: {
+			summary: "Differential tidal potential scales as $1/r^3$, torque from a lagged Love-$k_2$ bulge scales steeply as $1/r^6$, and eccentricity tidal heating scales as $k_2 e^2 / r^{15/2}$.",
+			equations: [{
+				label: "Tidal Torque & Eccentric Dissipation Power",
+				latex: "\\begin{aligned} \\tau_{\\text{tide}} &= \\frac{3}{2}\\frac{k_2 G M_s^2 R_p^5}{r^6} \\sin(2\\delta) \\\\ \\dot{E}_{\\text{heat}} &\\propto k_2 e^2 \\left(\\frac{R_s}{a}\\right)^5 n^5 R_s^2 \\end{aligned}",
+				context: "Sign of sin(2δ) determines outward expansion (ω_spin > n) versus inward orbital decay (ω_spin < n)."
+			}]
+		},
+		visualExplanation: {
+			description: "Rotated tidal bulge with phase lag δ generating asymmetric gravitational torque vectors and spin-orbit transfer.",
+			diagram: {
+				kind: "cel-tidal-interactions",
+				caption: "Tidal bulge offset by phase lag δ creating tangential torque and outward or inward migration."
+			}
+		},
+		workedExample: {
+			title: "Why Rapidly Spinning Primaries Push Moons Outward",
+			problem: "If a planet spins with $\\omega_{\\text{spin}} > n_{\\text{orb}}$ so its tidal bulge leads the satellite by $\\delta = +3^\\circ$, determine the sign of $\\tau_{\\text{orb}}$ on the moon and what happens to orbital radius $a$ and planetary spin $\\omega_{\\text{spin}}$.",
+			given: ["\\omega_{\\text{spin}} > n_{\\text{orb}}", "\\delta = +3^\\circ"],
+			steps: [{
+				explanation: "Evaluate the near-side vs. far-side pull of the leading bulge on the satellite.",
+				math: "\\text{Near bulge leads } \\implies \\text{forward tangential torque } \\tau_{\\text{orb}} > 0"
+			}, {
+				explanation: "By angular momentum conservation L_spin + L_orb = const, increasing L_orb = m√(GMa) requires a to grow while L_spin decreases.",
+				math: "da/dt > 0, \\quad d\\omega_{\\text{spin}}/dt < 0"
+			}],
+			answer: "The orbit expands (da/dt > 0) while planetary rotation slows down toward synchronous tidal locking."
+		},
+		simulationId: "cel-roche-tides",
+		checkYourUnderstanding: {
+			prompt: "What supplies the heat keeping Jupiter’s moon Io volcanically active despite its small size?",
+			options: [
+				"Periodic tidal flexing driven by forced orbital eccentricity in the Laplace resonance with Europa and Ganymede",
+				"Continuous solar radiation absorption at 5.2 AU",
+				"Friction against Saturn’s outer rings",
+				"Pure conservation of initial gravitational energy with zero eccentricity"
+			],
+			correctIndex: 0,
+			explanation: "Io’s forced eccentricity causes its distance and orbital speed to vary over each 1.77-day orbit, flexing its mantle via k₂ e² tidal dissipation."
+		},
+		keywords: [
+			"tidal interactions",
+			"phase lag",
+			"tidal locking",
+			"Love number",
+			"tidal heating",
+			"34.7"
+		]
+	},
+	{
+		id: "cel-orbital-perturbations",
+		chapterId: "celestial-mechanics",
+		order: 8,
+		sectionNumber: "34.8",
+		title: "Orbital perturbations",
+		shortDescription: "Osculating orbital elements and Gauss/Lagrange planetary variational equations under non-Keplerian perturbing forces.",
+		conceptIntro: "Real solar-system bodies never experience a pure spherical $1/r^2$ central potential: planetary oblateness ($J_2$), atmospheric drag, radiation pressure, and third-body tugs perturb trajectories continuously. Rather than abandoning Keplerian geometry, orbital perturbation theory describes the trajectory at each instant by its **osculating ellipse**—the instantaneous conic matching current $(\\mathbf{r}, \\mathbf{v})$ if perturbations suddenly switched off.",
+		physicalInterpretation: "Splitting perturbing acceleration into radial ($R$), transverse ($T$), and normal ($N$) components via Gauss’s variational equations reveals exactly which force tilts the orbital plane ($N$ changes $i, \\Omega$) versus changing orbital energy and size ($T$ changes $a, e$).",
+		mathematicalFormulation: {
+			summary: "Lagrange’s planetary equations evolve $(a, e, i, \\Omega, \\omega, M)$ from a disturbing function $\\mathcal{R}$, while Gauss’s equations use direct $(R, T, N)$ accelerations.",
+			equations: [{
+				label: "Disturbing Function & Semi-Major Variation",
+				latex: "\\begin{aligned} \\frac{da}{dt} &= \\frac{2}{na}\\frac{\\partial \\mathcal{R}}{\\partial M_0} = \\frac{2a^2}{h}\\left(e\\sin\\nu\\, R + \\frac{p}{r} T\\right) \\\\ \\frac{d\\Omega}{dt} &= \\frac{r\\sin(\\omega + \\nu)}{h\\sin i} N \\end{aligned}",
+				context: "Only normal acceleration N torques the orbital plane (Ω, i), whereas tangential thrust T maximizes da/dt."
+			}]
+		},
+		visualExplanation: {
+			description: "Decomposition of perturbing acceleration vector into R-T-N orbital frame axes shifting osculating orientation.",
+			diagram: {
+				kind: "cel-orbital-perturbations",
+				caption: "Osculating RTN frame showing radial R, transverse T, and orbit-normal N perturbation axes."
+			}
+		},
+		workedExample: {
+			title: "Maximum Efficiency Direction for Raising Orbital Energy",
+			problem: "Using Gauss’s equation $da/dt = \\frac{2a^2}{h}(e\\sin\\nu\\, R + \\frac{p}{r} T)$, determine where along an eccentric orbit a prograde tangential burn ($T > 0, R = N = 0$) produces the greatest instant increase in semi-major axis $a$.",
+			given: ["da/dt = \\frac{2a^2}{h}\\frac{p}{r} T", "r = \\frac{p}{1 + e\\cos\\nu}"],
+			steps: [{
+				explanation: "Substitute r = p/(1 + e cos ν) to simplify the factor p/r.",
+				math: "\\frac{da}{dt} = \\frac{2a^2}{h}(1 + e\\cos\\nu)\\, T"
+			}, {
+				explanation: "Maximize 1 + e cos ν over true anomaly ν.",
+				math: "\\nu = 0\\text{ (periapsis, smallest } r\\text{, maximum speed } v\\text{)}"
+			}],
+			answer: "At periapsis (ν = 0), reflecting the Oberth effect: dE/dt = F · v is largest where speed v is highest."
+		},
+		simulationId: "cel-perturbations-resonances",
+		checkYourUnderstanding: {
+			prompt: "Which component of a perturbing force can alter an orbit’s inclination i and longitude of ascending node Ω?",
+			options: [
+				"Only the out-of-plane normal component N",
+				"Only the radial component R",
+				"Any purely conservative central force",
+				"A purely transverse drag force T along velocity"
+			],
+			correctIndex: 0,
+			explanation: "Changing the direction of specific angular momentum h requires a torque r × F with an out-of-plane normal component N."
+		},
+		keywords: [
+			"orbital perturbations",
+			"osculating elements",
+			"Gauss equations",
+			"RTN frame",
+			"34.8"
+		]
+	},
+	{
+		id: "cel-secular-perturbations",
+		chapterId: "celestial-mechanics",
+		order: 9,
+		sectionNumber: "34.9",
+		title: "Secular perturbations",
+		shortDescription: "Orbit-averaged long-term drift of perihelia and nodes from $J_2$ oblateness, Laplace–Lagrange coupling, and Kozai–Lidov cycles.",
+		conceptIntro: "Short-period orbital oscillations average out over many revolutions, leaving slow **secular perturbations** that reshape eccentricity $e$, inclination $i$, node $\\Omega$, and periapsis $\\omega$ over millennia. Averaging over fast mean anomalies leaves orbital semi-major axes $a$ fixed while driving precession and angular-momentum exchange.",
+		physicalInterpretation: "Planetary equatorial bulges ($J_2 > 0$) cause prograde orbits to precess nodes backward (enabling Sun-synchronous satellites!) and flip apsidal precession sign at the critical inclination $i_{\\text{crit}} = 63.43^\\circ$. For steeply inclined binaries ($i_0 > 39.2^\\circ$), the Kozai–Lidov mechanism exchanges $i$ and $e$ while conserving $\\sqrt{1-e^2}\\cos i$.",
+		mathematicalFormulation: {
+			summary: "Orbit-averaging the $J_2$ quadrupole potential produces closed-form secular rates $\\dot{\\Omega}$ and $\\dot{\\omega}$, while hierarchical third-body averaging yields the Kozai integral.",
+			equations: [{
+				label: "J₂ Secular Precession & Kozai–Lidov Invariant",
+				latex: "\\begin{aligned} \\dot{\\Omega} &= -\\frac{3}{2} n J_2 \\left(\\frac{R_p}{p}\\right)^2 \\cos i \\\\ \\dot{\\omega} &= \\frac{3}{4} n J_2 \\left(\\frac{R_p}{p}\\right)^2 (5\\cos^2 i - 1) \\\\ \\Theta_K &= \\sqrt{1 - e^2}\\cos i = \\text{const} \\end{aligned}",
+				context: "Apsidal precession vanishes at 5 cos² i = 1 (i ≈ 63.43°); Kozai oscillations activate when i > 39.23°."
+			}]
+		},
+		visualExplanation: {
+			description: "Nodal precession cone, J₂ apsidal rotation, and Kozai–Lidov cyclic trade-off between inclination and eccentricity.",
+			diagram: {
+				kind: "cel-secular-perturbations",
+				caption: "Secular nodal regression (Ω̇ < 0), apsidal precession, and Kozai–Lidov (e, i) conservation."
+			}
+		},
+		workedExample: {
+			title: "Critical Inclination of Frozen Molniya Orbits",
+			problem: "Find the inclination $i_{\\text{crit}}$ at which $J_2$ apsidal precession $\\dot{\\omega} = \\frac{3}{4}n J_2 (R_p/p)^2 (5\\cos^2 i - 1)$ vanishes so a highly eccentric satellite freezes its apogee over high northern latitudes.",
+			given: ["\\dot{\\omega} = 0", "0^\\circ < i < 90^\\circ"],
+			steps: [{
+				explanation: "Set the inclination factor 5 cos² i − 1 equal to zero.",
+				math: "\\cos^2 i_{\\text{crit}} = \\frac{1}{5} \\implies \\cos i_{\\text{crit}} = \\frac{1}{\\sqrt{5}} \\approx 0.4472"
+			}, {
+				explanation: "Take the inverse cosine in degrees.",
+				math: "i_{\\text{crit}} = \\arccos(0.4472) \\approx 63.43^\\circ"
+			}],
+			answer: "63.43° (matching classic Molniya communications orbits)."
+		},
+		simulationId: "cel-perturbations-resonances",
+		checkYourUnderstanding: {
+			prompt: "During a pure Kozai–Lidov cycle in a circular-outer hierarchical triple, how do eccentricity e and inclination i evolve together?",
+			options: [
+				"As inclination drops toward lower angles, eccentricity surges upward so √(1 − e²) cos i stays constant",
+				"Semi-major axis a doubles while eccentricity stays constant",
+				"Both inclination and eccentricity drop simultaneously to zero",
+				"Inclination remains strictly frozen while semi-major axis oscillates wildly"
+			],
+			correctIndex: 0,
+			explanation: "Secular averaging holds semi-major axis fixed and conserves the z-component of angular momentum √(1−e²) cos i, trading inclination for eccentricity."
+		},
+		keywords: [
+			"secular perturbations",
+			"J2 precession",
+			"critical inclination",
+			"Kozai-Lidov",
+			"34.9"
+		]
+	},
+	{
+		id: "cel-orbital-resonances",
+		chapterId: "celestial-mechanics",
+		order: 10,
+		sectionNumber: "34.10",
+		title: "Orbital resonances",
+		shortDescription: "Mean-motion commensurabilities ($p:q$), resonant angle libration versus circulation, and pendulum separatrix structure.",
+		conceptIntro: "When two orbiting bodies have orbital periods standing near a simple integer ratio $T_2 / T_1 \\approx p/q$, repeated gravitational conjunctions occur at nearly the same longitudes, coherently amplifying perturbations. Instead of randomizing, the resonant phase angle $\\phi_{\\text{res}} = p\\lambda_2 - q\\lambda_1 - (p-q)\\varpi$ satisfies a nonlinear pendulum equation.",
+		physicalInterpretation: "Inside the pendulum separatrix, $\\phi_{\\text{res}}$ **librates** back and forth around a stable equilibrium—protecting Pluto from colliding with Neptune despite crossing orbits (3:2 resonance) and locking Io, Europa, and Ganymede in a 4:2:1 Laplace chain. Outside the separatrix, $\\phi_{\\text{res}}$ **circulates** freely, or overlaps nearby resonances to carve Kirkwood asteroid-belt gaps.",
+		mathematicalFormulation: {
+			summary: "Kepler’s third law fixes resonant semi-major axes, while the resonant Hamiltonian reduces near exact commensurability to a simple pendulum with separatrix half-width $\\propto \\sqrt{\\mu}$.",
+			equations: [{
+				label: "Resonant Semi-Major Ratio & Pendulum Libration",
+				latex: "\\begin{aligned} \\frac{a_2}{a_1} &= \\left(\\frac{p}{q}\\right)^{2/3}, \\quad \\phi_{\\text{res}} = p\\lambda_2 - q\\lambda_1 - (p-q)\\varpi \\\\ \\ddot{\\phi}_{\\text{res}} &+ \\omega_{\\text{lib}}^2 \\sin\\phi_{\\text{res}} = 0 \\end{aligned}",
+				context: "Bound pendulum oscillations (|E| < ω_lib²) trap planets in stable libration."
+			}]
+		},
+		visualExplanation: {
+			description: "Resonant angle phase portrait (φ, φ̇) showing closed libration islands inside the separatrix and circulating trajectories outside.",
+			diagram: {
+				kind: "cel-orbital-resonances",
+				caption: "Pendulum phase-space island of mean-motion resonance separating trapped libration from circulation."
+			}
+		},
+		workedExample: {
+			title: "Locating the 3:1 Kirkwood Gap in the Asteroid Belt",
+			problem: "Jupiter orbits at $a_J = 5.203\\text{ AU}$. Find the semi-major axis $a_{\\text{ast}}$ of asteroids trapped in a 3:1 interior mean-motion resonance ($T_J / T_{\\text{ast}} = 3$).",
+			given: ["a_J = 5.203\\text{ AU}", "p/q = 3/1"],
+			steps: [{
+				explanation: "Apply Kepler’s third law ratio a_ast / a_J = (1/3)^(2/3).",
+				math: "a_{\\text{ast}} = 5.203 \\times (1/3)^{2/3} = 5.203 \\times 0.48075"
+			}, {
+				explanation: "Evaluate numerical position in astronomical units.",
+				math: "a_{\\text{ast}} \\approx 2.501\\text{ AU}"
+			}],
+			answer: "a_ast ≈ 2.50 AU, matching the prominent 3:1 Kirkwood gap."
+		},
+		simulationId: "cel-perturbations-resonances",
+		checkYourUnderstanding: {
+			prompt: "How does the 3:2 mean-motion resonance prevent Pluto and Neptune from colliding despite crossing radial distances?",
+			options: [
+				"Libration of φ = 3λ_Pluto − 2λ_Neptune − ϖ_Pluto ensures conjunctions occur only when Pluto is near aphelion or high inclination, never at perihelion",
+				"Pluto’s mass exceeds Neptune’s mass and pushes Neptune outward",
+				"Neptune switches direction whenever Pluto approaches",
+				"Gravity vanishes inside 3:2 resonances"
+			],
+			correctIndex: 0,
+			explanation: "Resonant phase protection forces conjunctions away from Pluto’s perihelion, keeping minimum separation above ~17 AU."
+		},
+		keywords: [
+			"orbital resonance",
+			"mean-motion resonance",
+			"libration",
+			"Kirkwood gap",
+			"34.10"
+		]
+	},
+	{
+		id: "cel-planetary-stability",
+		chapterId: "celestial-mechanics",
+		order: 11,
+		sectionNumber: "34.11",
+		title: "Planetary stability",
+		shortDescription: "Hill stability thresholds, resonance overlap chaos, KAM tori preservation, and slow Arnold diffusion across billion-year timescales.",
+		conceptIntro: "Does a planetary system stay ordered forever? Poincaré’s recurrence and Nekhoroshev/KAM bounds reveal that multi-planet systems balance quasi-periodic stability on invariant KAM tori against chaotic orbital crossing triggered when mutual Hill spheres or adjacent mean-motion resonances overlap.",
+		physicalInterpretation: "Two coplanar circular planets are strictly **Hill stable** against close encounters whenever their separation $\\Delta a = a_2 - a_1$ exceeds Gladman’s threshold $\\Delta a \\ge 2\\sqrt{3}\\, R_H \\approx 3.464\\,R_H$. When three or more planets sit closely packed, overlapping resonances create slow chaotic diffusion that governs exoplanet architectures and Solar System chaos.",
+		mathematicalFormulation: {
+			summary: "Combining mutual Hill radius scaling with Gladman’s Hill-stability boundary and Chirikov resonance-overlap criterion quantifies planetary architecture lifetimes.",
+			equations: [{
+				label: "Mutual Hill Radius & Gladman Stability Criterion",
+				latex: "\\begin{aligned} R_H &= \\frac{a_1 + a_2}{2}\\left(\\frac{m_1 + m_2}{3M_*}\\right)^{1/3} \\\\ \\Delta a &\\ge 2\\sqrt{3}\\, R_H \\approx 3.464\\,R_H \\end{aligned}",
+				context: "Below 2√3 mutual Hill radii, two-planet orbits can cross chaotically; packed multi-planet chains typically need Δa > 8–10 R_H for Gyr survival."
+			}]
+		},
+		visualExplanation: {
+			description: "Planetary stability landscape plotting separation Δa / R_H versus Gladman Hill threshold and multi-planet resonance overlap zone.",
+			diagram: {
+				kind: "cel-planetary-stability",
+				caption: "Mutual Hill radius separation vs. Gladman stability limit (2√3 R_H) and chaotic resonance overlap."
+			}
+		},
+		workedExample: {
+			title: "Hill Stability Check for Two Super-Earths",
+			problem: "Two coplanar circular planets each of mass $m_1 = m_2 = 1.5 \\times 10^{-5}\\,M_*$ orbit at $a_1 = 1.00\\text{ AU}$ and $a_2 = 1.15\\text{ AU}$. Compute their mutual Hill radius $R_H$ and check whether $\\Delta a / R_H$ satisfies Gladman’s $2\\sqrt{3}$ stability bound.",
+			given: [
+				"m_1+m_2 = 3.0\\times 10^{-5}\\,M_*",
+				"a_1 = 1.00\\text{ AU}",
+				"a_2 = 1.15\\text{ AU}"
+			],
+			steps: [{
+				explanation: "Compute mutual Hill radius R_H = ½(a₁ + a₂)[(m₁ + m₂)/(3M_*)]^(1/3).",
+				math: "R_H = 1.075 \\times (1.0\\times 10^{-5})^{1/3} \\approx 0.02316\\text{ AU}"
+			}, {
+				explanation: "Divide separation Δa = 0.15 AU by R_H and compare to 2√3 ≈ 3.464.",
+				math: "\\frac{\\Delta a}{R_H} = \\frac{0.15}{0.02316} \\approx 6.48 > 3.464"
+			}],
+			answer: "Δa / R_H ≈ 6.48 > 3.464: the two-planet pair is strictly Hill stable."
+		},
+		simulationId: "cel-perturbations-resonances",
+		checkYourUnderstanding: {
+			prompt: "Even when an isolated two-planet pair exceeds 3.5 R_H, why can a packed 4-planet system with 6 R_H spacing still go unstable after millions of orbits?",
+			options: [
+				"Three-body and secular resonance overlaps drive slow chaotic eccentricity growth until adjacent Hill spheres intersect",
+				"Because Newtonian gravity turns repulsive after 10⁶ orbits",
+				"Because Hill stability only applies to retrograde orbits",
+				"Because angular momentum is not conserved in Newtonian 4-body gravity"
+			],
+			correctIndex: 0,
+			explanation: "Multi-planet systems experience overlapping three-body mean-motion resonances and secular chaos that excite eccentricities over long timescales."
+		},
+		keywords: [
+			"planetary stability",
+			"Hill stability",
+			"Gladman criterion",
+			"KAM theory",
+			"chaos",
+			"34.11"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/celestialMechanics/exercises.ts
+var CELESTIAL_MECHANICS_EXERCISES = [
+	{
+		id: "cel-q1",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-two-three-body",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "In a two-body binary with $m_1 = 3.0\\,M_\\odot$, $m_2 = 1.0\\,M_\\odot$, and total separation $a = 8.0\\text{ AU}$, how far is the primary star $m_1$ from the barycenter (in AU)?",
+		numericAnswer: 2,
+		numericTolerance: .05,
+		unit: "AU",
+		explanation: "The primary distance from the barycenter is a₁ = m₂ a / (m₁ + m₂) = 1.0 × 8.0 / 4.0 = 2.0 AU."
+	},
+	{
+		id: "cel-q2",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-nbody-problem",
+		difficulty: "Easy",
+		type: "multiple-choice",
+		prompt: "A bound self-gravitating $N$-body cluster in steady virial equilibrium ($\\langle \\ddot{I} \\rangle = 0$) loses total energy $\\Delta E < 0$ to an escaping star. According to $E = -K = U/2$, what happens to the cluster core?",
+		options: [
+			"Its kinetic energy increases (it heats up) while its radius contracts",
+			"Its kinetic energy drops toward zero while it expands",
+			"Total potential energy becomes positive",
+			"Linear momentum conservation stops holding"
+		],
+		correctOptionIndex: 0,
+		explanation: "Because E = −K for a virialized system, decreasing E (making E more negative) forces kinetic energy K to increase—negative gravitational heat capacity."
+	},
+	{
+		id: "cel-q3",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-cr3bp",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "In the Circular Restricted Three-Body Problem written in the co-rotating synodic frame, which statement holds along every trajectory?",
+		options: [
+			"The Jacobi constant C_J = 2Ω_eff(x, y) − (ẋ² + ẏ²) is strictly conserved",
+			"The individual Keplerian energy of the test body around m₁ stays constant",
+			"Coriolis acceleration does positive work proportional to radial distance",
+			"Equilibrium points exist only when m₁ = m₂"
+		],
+		correctOptionIndex: 0,
+		explanation: "Coriolis forces act perpendicular to rotating-frame velocity and perform zero work, so C_J = 2Ω_eff − v² is an exact constant of motion."
+	},
+	{
+		id: "cel-q4",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-lagrange-points",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "For which mass parameter $\\mu = m_2/(m_1 + m_2)$ are the equilateral Trojan Lagrange points $L_4$ and $L_5$ linearly stable in the co-rotating plane?",
+		options: [
+			"μ < μ_Routh ≈ 0.03852",
+			"Only when μ = 0.5 exactly",
+			"For all 0.05 < μ < 0.5",
+			"Never; L₄ and L₅ are unstable saddles like L₁ and L₂"
+		],
+		correctOptionIndex: 0,
+		explanation: "Routh’s linear stability analysis gives the critical mass threshold μ_Routh = (1 − √(23/27))/2 ≈ 0.03852."
+	},
+	{
+		id: "cel-q5",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-hill-regions",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "Inspect the Hill zero-velocity diagram. The spacecraft has Jacobi constant $C_J$ sitting strictly between $C_{L_1}$ and $C_{L_2}$ ($C_{L_2} < C_J < C_{L_1}$). What orbital motion is dynamically permitted?",
+		diagram: {
+			kind: "cel-cr3bp-hill-q",
+			title: "Hill Zero-Velocity Thresholds"
+		},
+		options: [
+			"Transit between m₁ and m₂ through the L₁ neck is open, while escape past L₂ remains forbidden",
+			"Neither L₁ transit nor L₂ escape is possible; the craft is locked near m₁",
+			"Both L₁ and L₂ gateways are open, allowing free escape to infinity",
+			"Transit is allowed only through L₃ on the opposite side of m₁"
+		],
+		correctOptionIndex: 0,
+		explanation: "Because C_J < C_{L1}, the L₁ bottleneck opens for inter-primary transfer, while C_J > C_{L2} keeps the outer L₂ gateway sealed."
+	},
+	{
+		id: "cel-q6",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-roche-limit",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A planet has density $\\rho_p = 8\\rho_s$ (eight times its fluid satellite’s density) and radius $R_p = 1.0\\text{ unit}$. Using $d_{\\text{fluid}} = 2.44\\,R_p(\\rho_p/\\rho_s)^{1/3}$, compute the fluid Roche limit in units of $R_p$.",
+		numericAnswer: 4.88,
+		numericTolerance: .06,
+		unit: "R_p",
+		explanation: "Since (ρ_p / ρ_s)^(1/3) = 8^(1/3) = 2, d_fluid = 2.44 × 2 R_p = 4.88 R_p."
+	},
+	{
+		id: "cel-q7",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-tidal-interactions",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "In the tidal-bulge schematic, a planet spins faster than its moon orbits ($\\omega_{\\text{spin}} > n$), carrying its tidal bulge ahead by phase lag $\\delta > 0$. What happens to the moon’s semi-major axis $a$ and the planet’s rotation period?",
+		diagram: {
+			kind: "cel-roche-tides-q",
+			title: "Tidal Phase-Lag Bulge Geometry"
+		},
+		options: [
+			"The moon migrates outward (da/dt > 0) and the planet’s rotation slows down",
+			"The moon spirals inward (da/dt < 0) and the planet spins up faster",
+			"The moon’s semi-major axis stays fixed while only inclination changes",
+			"Both bodies spin up simultaneously without changing orbital angular momentum"
+		],
+		correctOptionIndex: 0,
+		explanation: "A leading bulge pulls the moon forward (positive orbital torque), increasing orbital angular momentum and expanding a while slowing planetary spin."
+	},
+	{
+		id: "cel-q8",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-orbital-perturbations",
+		difficulty: "Easy",
+		type: "multiple-choice",
+		prompt: "To maximize the instantaneous rate of semi-major axis growth $da/dt$ using a fixed low-thrust engine aligned along the velocity vector ($T > 0$), where on an eccentric orbit should the spacecraft burn?",
+		options: [
+			"At periapsis, where orbital speed v is largest",
+			"At apoapsis, where orbital speed v is smallest",
+			"Equally effective at every true anomaly",
+			"At the ascending node regardless of eccentricity"
+		],
+		correctOptionIndex: 0,
+		explanation: "By Gauss’s equation and the Oberth effect, dE/dt = F · v is maximized at periapsis where r is minimum and speed v is maximum."
+	},
+	{
+		id: "cel-q9",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-secular-perturbations",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "For an oblate primary ($J_2 > 0$), a satellite at critical inclination $i_{\\text{crit}} = \\arccos(1/\\sqrt{5}) \\approx 63.43^\\circ$ has $\\dot{\\omega} = 0$. What is the sign of its $J_2$ apsidal precession rate $\\dot{\\omega}$ for a low-inclination equatorial orbit ($i = 15^\\circ$)?",
+		options: [
+			"Positive (prograde apsidal precession, since 5 cos² 15° − 1 > 0)",
+			"Negative (retrograde apsidal precession)",
+			"Zero for all prograde orbits with i < 90°",
+			"Infinite at i = 15°"
+		],
+		correctOptionIndex: 0,
+		explanation: "For i < 63.43°, 5 cos² i > 1, making ω̇ = ¾ n J₂ (R_p/p)² (5 cos² i − 1) > 0 while nodal precession Ω̇ < 0."
+	},
+	{
+		id: "cel-q10",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-orbital-resonances",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "An inner planet orbits at $a_1 = 1.00\\text{ AU}$. Find the semi-major axis $a_2$ (in AU) of an outer companion locked in a $2:1$ mean-motion resonance ($T_2 / T_1 = 2$).",
+		numericAnswer: 1.587,
+		numericTolerance: .02,
+		unit: "AU",
+		explanation: "By Kepler’s third law, a₂ / a₁ = (2/1)^(2/3) = 4^(1/3) ≈ 1.5874 AU."
+	},
+	{
+		id: "cel-q11",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-orbital-resonances",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "In the resonant pendulum phase portrait $(\\phi_{\\text{res}}, \\dot{\\phi}_{\\text{res}})$, Trajectory A forms a closed loop around $\\phi_{\\text{res}} = 0$ inside the separatrix while Trajectory B sweeps continuously across all angles $[-\\pi, \\pi]$. Identify their dynamical states.",
+		diagram: {
+			kind: "cel-resonance-secular-q",
+			title: "Resonance Separatrix Phase Portrait"
+		},
+		options: [
+			"Trajectory A is librating inside the resonance; Trajectory B is circulating outside it",
+			"Trajectory A is unbound hyperbolic escape; Trajectory B is synchronous locking",
+			"Both trajectories are unstable saddles on the separatrix",
+			"Trajectory A violates conservation of the resonant Hamiltonian"
+		],
+		correctOptionIndex: 0,
+		explanation: "Closed islands inside the separatrix correspond to bounded resonant libration, whereas unbounded phase motion outside represents circulation."
+	},
+	{
+		id: "cel-q12",
+		chapterId: "celestial-mechanics",
+		topicId: "cel-planetary-stability",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "According to Gladman’s analytical Hill-stability criterion for two coplanar circular planets, what minimum orbital separation $\\Delta a = a_2 - a_1$ guarantees no close gravitational crossing?",
+		options: [
+			"Δa ≥ 2√3 R_H ≈ 3.464 R_H (in units of mutual Hill radius R_H)",
+			"Δa ≥ 0.5 R_H",
+			"Δa ≥ R_H regardless of planet masses",
+			"Stability holds for all Δa > 0 as long as e₁ = e₂ = 0"
+		],
+		correctOptionIndex: 0,
+		explanation: "Below Δa = 2√3 R_H, Jacobi integral Hill surfaces open between the two planets, permitting chaotic close encounters."
+	}
+];
 // src/content/registry.ts
 var SUBJECTS = [
 	{
@@ -46437,7 +50422,11 @@ var SUBJECTS = [
 			"perturbation-theory",
 			"nonlinear-dynamics-chaos",
 			"continuum-mechanics",
-			"special-relativity"
+			"special-relativity",
+			"statistical-mechanics",
+			"numerical-methods",
+			"molecular-dynamics",
+			"celestial-mechanics"
 		],
 		resourceIds: [
 			"cm-foundations-text",
@@ -46471,6 +50460,10 @@ var SUBJECTS = [
 			"nonlinear-dynamics-lab-suite",
 			"continuum-mechanics-lab-suite",
 			"special-relativity-lab-suite",
+			"statistical-mechanics-lab-suite",
+			"numerical-methods-lab-suite",
+			"molecular-dynamics-lab-suite",
+			"celestial-mechanics-lab-suite",
 			"cm-problem-bank"
 		],
 		accentColor: "#2563EB"
@@ -46554,7 +50547,11 @@ var LEARNING_RESOURCES = [
 			"perturbation-theory",
 			"nonlinear-dynamics-chaos",
 			"continuum-mechanics",
-			"special-relativity"
+			"special-relativity",
+			"statistical-mechanics",
+			"numerical-methods",
+			"molecular-dynamics",
+			"celestial-mechanics"
 		],
 		status: "available"
 	},
@@ -46859,6 +50856,46 @@ var LEARNING_RESOURCES = [
 		status: "available"
 	},
 	{
+		id: "statistical-mechanics-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Statistical Ensembles, Liouville Flow & Entropy Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive laboratories exploring incompressible Liouville phase-space evolution, microcanonical/canonical/grand-canonical partition sums, Maxwell-Boltzmann speed distributions and equipartition modes, plus ergodic torus exploration and Boltzmann entropy relaxation.",
+		chapterIds: ["statistical-mechanics"],
+		status: "available"
+	},
+	{
+		id: "numerical-methods-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Numerical Integration, Symplectic Verlet & Chaos Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive computational laboratories comparing Euler, Modified Euler, and RK4 stability, adaptive step-size control on stiff Van der Pol oscillators, symplectic Verlet vs. RK4 long-term energy preservation, plus Kepler orbit precession and double-pendulum Lyapunov divergence.",
+		chapterIds: ["numerical-methods"],
+		status: "available"
+	},
+	{
+		id: "molecular-dynamics-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Classical Molecular Dynamics Simulation Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive atomistic laboratories exploring Lennard-Jones and screened Coulomb forces, periodic boundary conditions with Verlet neighbor lists, Berendsen/Langevin thermostats and NPT barostats, plus radial distribution g(r) and diffusive mean-square displacement.",
+		chapterIds: ["molecular-dynamics"],
+		status: "available"
+	},
+	{
+		id: "celestial-mechanics-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Celestial Mechanics & Three-Body Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive astrodynamics laboratories exploring 2/3/N-body gravitational choreography, CR3BP Lagrange equilibria and Hill zero-velocity regions, rigid vs. fluid Roche disruption with tidal bulges, plus J₂/Kozai secular cycles, orbital resonances, and Gladman Hill stability.",
+		chapterIds: ["celestial-mechanics"],
+		status: "available"
+	},
+	{
 		id: "cm-problem-bank",
 		subjectId: "classical-mechanics",
 		title: "Applied Mechanics Problem Companion",
@@ -46895,7 +50932,11 @@ var LEARNING_RESOURCES = [
 			"perturbation-theory",
 			"nonlinear-dynamics-chaos",
 			"continuum-mechanics",
-			"special-relativity"
+			"special-relativity",
+			"statistical-mechanics",
+			"numerical-methods",
+			"molecular-dynamics",
+			"celestial-mechanics"
 		],
 		status: "available"
 	}
@@ -48881,6 +52922,272 @@ var CHAPTERS = [
 				kind: "exercise-set",
 				title: "Special Relativity Practice Set",
 				refId: "special-relativity"
+			}
+		]
+	},
+	{
+		id: "statistical-mechanics",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 31,
+		title: "Statistical Mechanics and Classical Dynamics",
+		summary: "Connect 6N Hamiltonian trajectories to thermodynamics through microstates and macrostates, phase-space density ρ(q,p,t), Liouville’s equation, microcanonical/canonical/grand-canonical ensembles, partition functions, equipartition, Maxwell–Boltzmann speeds, ergodicity, Boltzmann entropy, and coarse-grained irreversibility.",
+		estimatedMinutes: 140,
+		status: "available",
+		learningObjectives: [
+			"Contrast 6N deterministic phase-space dynamics against coarse-grained macroscopic observables and combinatorial microstate multiplicities Ω.",
+			"Prove phase-space incompressibility ∂ρ/∂t + {ρ, H} = 0 from Hamilton’s equations and verify area preservation.",
+			"Evaluate microcanonical, canonical, and grand canonical weights alongside thermodynamic derivatives from partition functions Z and 𝒵.",
+			"Apply equipartition, Maxwell–Boltzmann characteristic speed ordering, the ergodic hypothesis, and Boltzmann entropy S = k_B ln Ω."
+		],
+		keyEquations: [
+			{
+				label: "Liouville Equation & Ensemble Weights",
+				latex: "\\begin{aligned} \\frac{\\partial\\rho}{\\partial t} + \\{\\rho, H\\} &= 0 \\\\ P_s &= \\frac{e^{-\\beta E_s}}{Z}, \\quad F = -k_B T\\ln Z \\end{aligned}",
+				meaning: "Governs incompressible phase-fluid transport and equilibrium Boltzmann thermostat statistics."
+			},
+			{
+				label: "Equipartition & Maxwell–Boltzmann Speeds",
+				latex: "\\begin{aligned} U_{\\text{quad}} &= \\frac{f}{2}N k_B T \\\\ v_p < \\langle v \\rangle &< v_{\\text{rms}} = \\sqrt{\\frac{3k_B T}{m}} \\end{aligned}",
+				meaning: "Assigns ½ k_B T per quadratic mode and establishes exact thermal velocity ratios."
+			},
+			{
+				label: "Boltzmann Entropy & Ergodicity",
+				latex: "\\begin{aligned} S &= k_B \\ln \\Omega(E, V, N) \\\\ \\overline{A}_T &= \\langle A \\rangle_{\\text{mc}} \\end{aligned}",
+				meaning: "Unifies combinatorial irreversibility with long-time averaging across accessible phase space."
+			}
+		],
+		topicIds: STATISTICAL_MECHANICS_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"sm-phase-liouville",
+			"sm-ensembles-partition",
+			"sm-equipartition-maxwell",
+			"sm-ergodic-entropy"
+		],
+		modules: [
+			...STATISTICAL_MECHANICS_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-sm-lab",
+				kind: "simulation",
+				title: "Interactive Statistical Mechanics Lab",
+				refId: "sm-phase-liouville"
+			},
+			{
+				id: "mod-sm-practice",
+				kind: "exercise-set",
+				title: "Statistical Mechanics Practice Set",
+				refId: "statistical-mechanics"
+			}
+		]
+	},
+	{
+		id: "numerical-methods",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 32,
+		title: "Numerical Methods for Classical Mechanics",
+		summary: "Integrate equations of motion on discrete time meshes through initial-value state reductions, Euler and Modified Euler schemes, Runge-Kutta and RK4 stepping, adaptive tolerance control, oscillator and central-force orbits, rigid-body quaternion kinematics, symplectic Velocity-Verlet conservation, numerical stability, and chaotic shadow trajectories.",
+		estimatedMinutes: 150,
+		status: "available",
+		learningObjectives: [
+			"Reduce arbitrary second-order Newton and Euler-Lagrange ODEs to first-order state-space initial-value systems ẏ = f(t, y).",
+			"Compare local and global truncation scaling across Explicit Euler O(Δt), Modified Euler O(Δt²), and Classical RK4 O(Δt⁴).",
+			"Design adaptive step-size controllers for stiff systems and geometric Velocity-Verlet symplectic steppers for long-horizon Hamiltonian flow.",
+			"Diagnose numerical energy drift, linear stability boundaries |R(hλ)| ≤ 1, quaternion norm preservation, and chaotic Lyapunov divergence."
+		],
+		keyEquations: [
+			{
+				label: "Fourth-Order Runge-Kutta (RK4)",
+				latex: "\\mathbf{y}_{n+1} = \\mathbf{y}_n + \\frac{\\Delta t}{6}\\left(\\mathbf{k}_1 + 2\\mathbf{k}_2 + 2\\mathbf{k}_3 + \\mathbf{k}_4\\right)",
+				meaning: "Combines four weighted slope stages per step to achieve fourth-order global accuracy O(Δt⁴)."
+			},
+			{
+				label: "Velocity-Verlet Symplectic Integrator",
+				latex: "\\begin{aligned} x_{n+1} &= x_n + v_n\\Delta t + \\frac{1}{2}a_n\\Delta t^2 \\\\ v_{n+1} &= v_n + \\frac{1}{2}(a_n + a_{n+1})\\Delta t \\end{aligned}",
+				meaning: "Time-reversible, volume-preserving phase-space stepper that bounds Hamiltonian energy error indefinitely."
+			},
+			{
+				label: "Linear Stability & Shadow Horizon",
+				latex: "|R(h\\lambda)| \\le 1, \\quad \\|\\delta\\mathbf{z}(t)\\| \\approx \\|\\delta\\mathbf{z}_0\\| e^{\\lambda_{\\max} t}",
+				meaning: "Controls explicit step stability along oscillatory modes and finite predictability horizons in chaos."
+			}
+		],
+		topicIds: NUMERICAL_METHODS_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"nm-euler-rk4",
+			"nm-adaptive-oscillator",
+			"nm-symplectic-verlet",
+			"nm-central-chaos"
+		],
+		modules: [
+			...NUMERICAL_METHODS_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-nm-lab",
+				kind: "simulation",
+				title: "Interactive Numerical Methods Lab",
+				refId: "nm-euler-rk4"
+			},
+			{
+				id: "mod-nm-practice",
+				kind: "exercise-set",
+				title: "Numerical Methods Practice Set",
+				refId: "numerical-methods"
+			}
+		]
+	},
+	{
+		id: "molecular-dynamics",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 33,
+		title: "Classical Molecular Dynamics",
+		summary: "Simulate interacting many-atom liquids and solids from Lennard-Jones and screened Coulomb potentials through periodic minimum-image boxes, Verlet neighbor lists, NVE Velocity-Verlet integration, NVT thermostats and NPT barostats, virial pressure, radial distribution functions g(r), mean-square displacement, Einstein diffusion, and block statistical uncertainty.",
+		estimatedMinutes: 170,
+		status: "available",
+		learningObjectives: [
+			"Formulate atomistic N-body dynamics from classical pair potentials (Lennard-Jones 12-6, Coulomb, and Yukawa screening) and reduced dimensionless MD units.",
+			"Implement periodic boundary conditions, minimum-image vector conventions, and Verlet neighbor-skin lists to eliminate surface artifacts in O(N) time.",
+			"Distinguish microcanonical NVE Velocity-Verlet trajectories from Berendsen/Langevin NVT thermostats and isotropic NPT barostats via kinetic temperature and virial pressure.",
+			"Extract local solvation structure g(r) and self-diffusion constants D from unwrapped mean-square displacement slopes.",
+			"Quantify correlated trajectory error bars using statistical inefficiency and block-averaging plateau analysis."
+		],
+		keyEquations: [
+			{
+				label: "Lennard-Jones 12-6 Potential",
+				latex: "U_{\\text{LJ}}(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^6\\right], \\quad r_{\\min} = 2^{1/6}\\sigma",
+				meaning: "Pairs short-range Pauli repulsion with long-range London dispersion attraction."
+			},
+			{
+				label: "Minimum-Image Convention",
+				latex: "\\Delta x_{\\text{mic}} = \\Delta x - L\\,\\operatorname{round}\\!\\left(\\frac{\\Delta x}{L}\\right)",
+				meaning: "Measures shortest separation across periodic box images when cutoff r_c < L/2."
+			},
+			{
+				label: "Kinetic Temperature & Virial Pressure",
+				latex: "T = \\frac{2K}{N_{\\text{dof}} k_B}, \\quad P = \\rho k_B T + \\frac{1}{d V}\\sum_{i<j}\\mathbf{r}_{ij}\\cdot\\mathbf{F}_{ij}",
+				meaning: "Links atomic velocities and intermolecular pair virials to macroscopic thermodynamic state."
+			},
+			{
+				label: "Radial Distribution Function",
+				latex: "g(r) = \\frac{V}{N^2}\\left\\langle \\sum_{i\\neq j}\\delta\\!\\left(\\mathbf{r}-\\mathbf{r}_{ij}\\right)\\right\\rangle",
+				meaning: "Measures normalized pair density in spherical or circular coordination shells around an atom."
+			},
+			{
+				label: "Einstein Self-Diffusion Relation",
+				latex: "\\text{MSD}(t) = \\langle |\\mathbf{r}_{\\text{unw}}(t) - \\mathbf{r}_{\\text{unw}}(0)|^2 \\rangle \\xrightarrow{t\\gg \\tau_c} 2dDt",
+				meaning: "Extracts macroscopic diffusion coefficient D from the linear asymptotic slope of unwrapped displacements."
+			},
+			{
+				label: "Block-Averaging Standard Error",
+				latex: "\\sigma_{\\bar{A}} = \\sqrt{\\frac{\\tau_{\\text{corr}}}{T}\\,\\sigma_A^2} = \\sqrt{\\frac{s}{N_s}\\,\\sigma_A^2}",
+				meaning: "Corrects naive trajectory error bars for serial autocorrelation time τ_corr."
+			}
+		],
+		topicIds: MOLECULAR_DYNAMICS_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"md-lennard-jones-forces",
+			"md-pbc-verlet",
+			"md-nvt-thermostat-barostat",
+			"md-structure-transport"
+		],
+		modules: [
+			...MOLECULAR_DYNAMICS_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-md-lab",
+				kind: "simulation",
+				title: "Interactive Classical Molecular Dynamics Lab",
+				refId: "md-lennard-jones-forces"
+			},
+			{
+				id: "mod-md-practice",
+				kind: "exercise-set",
+				title: "Classical Molecular Dynamics Practice Set",
+				refId: "molecular-dynamics"
+			}
+		]
+	},
+	{
+		id: "celestial-mechanics",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 34,
+		title: "Celestial Mechanics",
+		summary: "Master gravitational multi-body dynamics from integrable two-body barycenters through coupled three-body and N-body orbits, the Circular Restricted Three-Body Problem, collinear L₁–L₃ and equilateral L₄/L₅ Lagrange points, Hill zero-velocity forbidden regions, rigid vs. fluid Roche limits, tidal phase-lag migration, J₂/Kozai secular perturbations, mean-motion resonances, and Gladman planetary Hill stability.",
+		estimatedMinutes: 130,
+		status: "available",
+		learningObjectives: [
+			"Contrast integrable two-body barycentric motion with non-integrable three-body and N-body gravitational dynamics and the virial Lagrange–Jacobi identity.",
+			"Derive co-rotating synodic CR3BP equations, locate L₁–L₅ Lagrange equilibria, and map Hill zero-velocity gateway thresholds via the Jacobi constant C_J.",
+			"Calculate rigid versus fluid Roche limits, tidal phase-lag spin-orbit migration torque direction, and eccentric tidal dissipation heating.",
+			"Analyze J₂ nodal/apsidal precession, Kozai–Lidov eccentricity-inclination exchanges, pendulum resonance libration, and Gladman planetary Hill stability."
+		],
+		keyEquations: [
+			{
+				label: "Jacobi Constant & Synodic Potential",
+				latex: "C_J = 2\\Omega_{\\text{eff}}(x,y) - v^2, \\quad \\Omega_{\\text{eff}} = \\frac{x^2+y^2}{2} + \\frac{1-\\mu}{r_1} + \\frac{\\mu}{r_2}",
+				meaning: "Strictly conserved rotating-frame integral defining zero-velocity Hill boundaries."
+			},
+			{
+				label: "Rigid & Fluid Roche Limits",
+				latex: "d_{\\text{rigid}} \\approx 1.26\\,R_p\\!\\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3}, \\quad d_{\\text{fluid}} \\approx 2.44\\,R_p\\!\\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3}",
+				meaning: "Threshold distances below which primary tidal shear disrupts self-gravitating moons."
+			},
+			{
+				label: "Quadrupole Tidal Torque",
+				latex: "\\tau_{\\text{tide}} = \\frac{3}{2}\\frac{k_2 G M_s^2 R_p^5}{r^6}\\sin(2\\delta)",
+				meaning: "Phase-lagged bulge transfers angular momentum between planetary spin and orbital radius."
+			},
+			{
+				label: "J₂ Secular Precession Rates",
+				latex: "\\dot{\\Omega} = -\\frac{3}{2}n J_2\\!\\left(\\frac{R_p}{p}\\right)^2\\cos i, \\quad \\dot{\\omega} = \\frac{3}{4}n J_2\\!\\left(\\frac{R_p}{p}\\right)^2(5\\cos^2 i - 1)",
+				meaning: "Equatorial oblateness drives retrograde nodes and flips apsidal precession at 63.43°."
+			},
+			{
+				label: "Gladman Planetary Hill Stability",
+				latex: "R_H = \\frac{a_1+a_2}{2}\\left(\\frac{m_1+m_2}{3M_*}\\right)^{1/3}, \\quad \\Delta a \\ge 2\\sqrt{3}\\,R_H",
+				meaning: "Analytical separation threshold protecting coplanar circular two-planet pairs from close crossing."
+			}
+		],
+		topicIds: CELESTIAL_MECHANICS_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"cel-nbody-three-body",
+			"cel-cr3bp-lagrange-hill",
+			"cel-roche-tides",
+			"cel-perturbations-resonances"
+		],
+		modules: [
+			...CELESTIAL_MECHANICS_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-cel-lab",
+				kind: "simulation",
+				title: "Interactive Celestial Mechanics Lab",
+				refId: "cel-nbody-three-body"
+			},
+			{
+				id: "mod-cel-practice",
+				kind: "exercise-set",
+				title: "Celestial Mechanics Practice Set",
+				refId: "celestial-mechanics"
 			}
 		]
 	}
@@ -52074,6 +56381,423 @@ var SIMULATIONS = [
 			correctIndex: 0,
 			explanation: "p = Ft grows linearly while v = p/√(m₀² + (p/c)²) approaches c asymptotically."
 		}
+	},
+	{
+		id: "sm-phase-liouville",
+		chapterId: "statistical-mechanics",
+		title: "Phase-Space Density & Liouville Flow",
+		shortTitle: "Liouville Flow",
+		summary: "Advect a multi-point cloud of initial states through anharmonic phase space to see filamentation occur without compressing or expanding enclosed phase area A(t).",
+		dimension: "2D",
+		learningObjectives: ["Verify div(q̇, ṗ) = 0 and symplectic area conservation A(t) = A(0) across nonlinear shearing.", "Observe how coarse filamentation visually spreads across phase space without altering fine density ρ."],
+		relatedTopics: [
+			"Phase-space distributions",
+			"Liouville equation",
+			"Statistical interpretation of classical mechanics"
+		],
+		keyEquationLatex: "\\begin{aligned} \\frac{\\partial\\rho}{\\partial t} + \\{\\rho, H\\} &= 0 \\\\ A(t) &= \\oint p\\,dq = A(0) \\end{aligned}",
+		quickCheck: {
+			prompt: "When an anharmonic phase-space droplet stretches into long swirling filaments, what happens to its exact enclosed phase area A(t)?",
+			options: [
+				"It stays strictly equal to A(0) by Liouville’s theorem",
+				"It shrinks exponentially to zero",
+				"It grows quadratically with time",
+				"It doubles on every oscillation cycle"
+			],
+			correctIndex: 0,
+			explanation: "Hamiltonian flow is divergence-free, preserving fine-grained phase-space area identically."
+		}
+	},
+	{
+		id: "sm-ensembles-partition",
+		chapterId: "statistical-mechanics",
+		title: "Statistical Ensembles & Partition Explorer",
+		shortTitle: "Ensembles & Z",
+		summary: "Compare microcanonical binomial counting (NVE), canonical Boltzmann level ladders (NVT), and grand canonical open orbital occupancy (μVT) side by side.",
+		dimension: "2D",
+		learningObjectives: ["Contrast sharp microcanonical binomial multiplicity Ω(N, n_L) against Boltzmann level weights.", "Connect canonical energy variance and partition derivatives directly to entropy and heat capacity C_V."],
+		relatedTopics: [
+			"Statistical ensembles",
+			"Microcanonical ensemble",
+			"Canonical ensemble",
+			"Grand canonical ensemble",
+			"Partition function"
+		],
+		keyEquationLatex: "\\begin{aligned} Z &= \\sum_n e^{-\\beta E_n}, \\quad F = -k_B T\\ln Z \\\\ \\langle N\\rangle &= k_B T\\frac{\\partial\\ln\\mathcal{Z}}{\\partial\\mu} \\end{aligned}",
+		quickCheck: {
+			prompt: "Raising temperature T in the canonical ensemble while holding level spacing ΔE fixed causes high-energy populations and partition function Z to:",
+			options: [
+				"Increase smoothly as thermal factor exp(−ΔE / k_B T) approaches 1",
+				"Collapse to zero at high T",
+				"Stay frozen at ground state P₀ = 1",
+				"Become negative"
+			],
+			correctIndex: 0,
+			explanation: "Higher T lowers β = 1/(k_B T), boosting Boltzmann weights across excited levels and raising Z."
+		}
+	},
+	{
+		id: "sm-equipartition-maxwell",
+		chapterId: "statistical-mechanics",
+		title: "Equipartition & Maxwell-Boltzmann Lab",
+		shortTitle: "Maxwell-Boltzmann",
+		summary: "Vary gas temperature T, molar mass M, and active quadratic degrees of freedom f to explore speed curve skewness v_p < ⟨v⟩ < v_rms and heat capacity C_V = (f/2)R.",
+		dimension: "2D",
+		learningObjectives: ["Verify why spherical phase-shell weighting shifts most probable speed v_p upward from zero.", "Track how monatomic (f=3), rigid diatomic (f=5), and vibrating diatomic (f=7) modes store thermal energy."],
+		relatedTopics: ["Equipartition theorem", "Maxwell-Boltzmann distribution"],
+		keyEquationLatex: "\\begin{aligned} v_p &= \\sqrt{\\frac{2RT}{M}} < \\langle v\\rangle < v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} \\\\ C_V &= \\frac{f}{2}R \\end{aligned}",
+		quickCheck: {
+			prompt: "If absolute temperature T of an ideal gas is quadrupled (T → 4T), how does its root-mean-square speed v_rms change?",
+			options: [
+				"Doubles (2 × v_rms)",
+				"Quadruples (4 × v_rms)",
+				"Halves (0.5 × v_rms)",
+				"Increases by √2"
+			],
+			correctIndex: 0,
+			explanation: "Because v_rms = √(3RT/M) scales with √T, quadrupling T doubles molecular speeds."
+		}
+	},
+	{
+		id: "sm-ergodic-entropy",
+		chapterId: "statistical-mechanics",
+		title: "Ergodic Winding & Boltzmann Entropy Lab",
+		shortTitle: "Ergodic & Entropy",
+		summary: "Switch between rational commensurate torus loops and irrational dense trajectories to measure the ergodic gap alongside monotonic Boltzmann entropy relaxation S = k_B ln Ω.",
+		dimension: "2D",
+		learningObjectives: ["Observe how rational frequency ratios trap time averages away from microcanonical ensemble predictions.", "Follow coarse-grained Ehrenfest entropy S(t)/k_B climbing monotonically toward S_max/k_B."],
+		relatedTopics: [
+			"Microstates and macrostates",
+			"Ergodic hypothesis",
+			"Boltzmann entropy",
+			"Statistical interpretation of classical mechanics"
+		],
+		keyEquationLatex: "\\begin{aligned} \\overline{A}_T &= \\frac{1}{T}\\int_0^T A(\\mathbf{z}(t))\\,dt \\\\ S(n_L) &= k_B \\ln\\binom{N}{n_L} \\end{aligned}",
+		quickCheck: {
+			prompt: "Why does an irrational frequency ratio ω₂/ω₁ eliminate the ergodic gap on the flat phase torus?",
+			options: [
+				"The orbit never repeats and fills the torus uniformly in proportion to phase area",
+				"Total energy drops to zero after one oscillation",
+				"Frequency ratio forces particle mass to vanish",
+				"Time averages ignore the second coordinate"
+			],
+			correctIndex: 0,
+			explanation: "By Kronecker–Weyl equidistribution, an irrational winding covers the entire torus evenly."
+		}
+	},
+	{
+		id: "nm-euler-rk4",
+		chapterId: "numerical-methods",
+		title: "Euler, Modified Euler & RK4 Integrator Lab",
+		shortTitle: "Euler vs. RK4",
+		summary: "Compare explicit Euler energy blow-up, Heun second-order accuracy, and classical RK4 fourth-order precision against exact harmonic phase orbits as step size Δt varies.",
+		dimension: "2D",
+		learningObjectives: ["Observe explicit Euler spiraling outward in phase space due to positive amplification |1 + iωΔt| > 1.", "Verify fourth-order O(Δt⁴) global error reduction when halving step size in RK4."],
+		relatedTopics: [
+			"Numerical solution of equations of motion",
+			"Initial-value problems",
+			"Euler method",
+			"Modified Euler method",
+			"Runge-Kutta methods",
+			"Fourth-order Runge-Kutta method",
+			"Stability and convergence"
+		],
+		keyEquationLatex: "\\begin{aligned} \\mathbf{y}_{n+1} &= \\mathbf{y}_n + \\frac{\\Delta t}{6}\\big(\\mathbf{k}_1 + 2\\mathbf{k}_2 \\\\ &\\quad + 2\\mathbf{k}_3 + \\mathbf{k}_4\\big) \\end{aligned}",
+		quickCheck: {
+			prompt: "When you halve step size Δt → Δt/2 in fourth-order RK4, global truncation error at fixed final time T drops approximately by a factor of:",
+			options: [
+				"16 (2⁴)",
+				"2",
+				"4",
+				"8"
+			],
+			correctIndex: 0,
+			explanation: "RK4 has global order O(Δt⁴), so halving Δt multiplies error by (1/2)⁴ = 1/16."
+		}
+	},
+	{
+		id: "nm-adaptive-oscillator",
+		chapterId: "numerical-methods",
+		title: "Adaptive Stepping & Stiff Oscillator Lab",
+		shortTitle: "Adaptive & Rigid",
+		summary: "Adjust local error tolerance and Van der Pol stiffness μ to watch embedded adaptive RK45 shrink Δt across sharp relaxation spikes while inspecting torque-free rigid-body inertia.",
+		dimension: "2D",
+		learningObjectives: ["Contrast constant-Δt inefficiency with embedded tolerance-controlled adaptive step sizing.", "See how step size Δt(t) tightens automatically whenever acceleration curvature surges."],
+		relatedTopics: [
+			"Adaptive time-stepping methods",
+			"Numerical integration of oscillators",
+			"Numerical rigid-body dynamics"
+		],
+		keyEquationLatex: "\\Delta t_{\\text{new}} = 0.9\\,\\Delta t\\left(\\frac{\\text{tol}}{\\|\\mathbf{e}\\|}\\right)^{1/5}",
+		quickCheck: {
+			prompt: "Why does an adaptive integrator shrink step size Δt during the fast jump phase of a stiff Van der Pol oscillator?",
+			options: [
+				"Local curvature spikes raise error estimate ‖e‖ above tol, triggering step rejection and smaller Δt",
+				"Total time horizon reverses sign at inflection points",
+				"Nonlinearity μ forces kinetic energy to diverge to infinity",
+				"Adaptive methods only allow power-of-ten step counts"
+			],
+			correctIndex: 0,
+			explanation: "Rapid transitions create large higher derivatives; adaptive control reduces Δt only where needed to stay under tol."
+		}
+	},
+	{
+		id: "nm-symplectic-verlet",
+		chapterId: "numerical-methods",
+		title: "Symplectic Velocity-Verlet vs. RK4 Energy Lab",
+		shortTitle: "Symplectic Verlet",
+		summary: "Integrate a large-amplitude nonlinear pendulum over long horizons to contrast RK4 secular energy drift against bounded symplectic energy oscillation in Velocity-Verlet.",
+		dimension: "2D",
+		learningObjectives: ["Observe non-symplectic RK4 exhibiting monotonic secular drift in long-time Hamiltonian integrations.", "Confirm that Velocity-Verlet preserves a nearby shadow Hamiltonian with zero secular drift."],
+		relatedTopics: [
+			"Symplectic integrators",
+			"Verlet and velocity-Verlet algorithms",
+			"Energy conservation and numerical errors"
+		],
+		keyEquationLatex: "\\begin{aligned} v_{n+1} &= v_n + \\frac{1}{2}(a_n + a_{n+1})\\Delta t \\\\ |\\Delta E/E_0| &\\le C\\Delta t^2 \\end{aligned}",
+		quickCheck: {
+			prompt: "Over 10,000 orbital periods, why is second-order Velocity-Verlet preferred over non-symplectic fourth-order RK4?",
+			options: [
+				"Verlet preserves phase-space symplectic 2-form so energy error stays bounded instead of drifting secularly",
+				"Verlet uses floating-point numbers with double the bit width",
+				"RK4 cannot evaluate gravitational square roots",
+				"Verlet enforces zero truncation error at every step"
+			],
+			correctIndex: 0,
+			explanation: "Symplectic integrators conserve a perturbed shadow Hamiltonian exactly, preventing long-term energy spiral."
+		}
+	},
+	{
+		id: "nm-central-chaos",
+		chapterId: "numerical-methods",
+		title: "Central-Force Orbits & Chaotic Sensitivity Lab",
+		shortTitle: "Orbits & Chaos",
+		summary: "Tune Kepler eccentricity and step size to separate Euler orbital spiral from Velocity-Verlet closed ellipses while tracking exponential Lyapunov divergence between twin double pendulums.",
+		dimension: "2D",
+		learningObjectives: ["Contrast non-symplectic perihelion drift against Verlet angular momentum and eccentricity fidelity.", "Measure logarithmic divergence ln ‖δz(t)‖ and predictability horizon in chaotic double-pendulum integration."],
+		relatedTopics: [
+			"Numerical solution of central-force problems",
+			"Chaos and numerical sensitivity",
+			"Computational visualization"
+		],
+		keyEquationLatex: "\\begin{aligned} \\mathbf{a} &= -\\frac{\\mu}{r^3}\\mathbf{r} \\\\ \\lambda_{\\max} &\\approx \\frac{1}{t}\\ln\\frac{\\|\\delta\\mathbf{z}(t)\\|}{\\|\\delta\\mathbf{z}_0\\|} \\end{aligned}",
+		quickCheck: {
+			prompt: "If a chaotic double pendulum has Lyapunov exponent λ ≈ 1.8 s⁻¹ and machine precision δ₀ ≈ 10⁻¹⁶, roughly when does pointwise numerical prediction saturate?",
+			options: [
+				"Near t_p ≈ ln(10¹⁶)/1.8 ≈ 20 seconds regardless of minor step tweaks",
+				"Never, because double precision is exact for analytic ODEs",
+				"Only after 10¹⁶ years",
+				"At t = 0.01 seconds before the first swing"
+			],
+			correctIndex: 0,
+			explanation: "Round-off noise grows as 10⁻¹⁶ e^{λt}, crossing O(1) radians around ln(10¹⁶)/λ ≈ 20 s."
+		}
+	},
+	{
+		id: "md-lennard-jones-forces",
+		chapterId: "molecular-dynamics",
+		title: "Lennard-Jones & Screened Coulomb Potentials Lab",
+		shortTitle: "LJ & Coulomb",
+		summary: "Tune well depth ε, core diameter σ, shifted cutoff r_c, and Yukawa Debye screening κ to inspect steep r⁻¹² repulsion, r⁻⁶ attraction, force zeros at 2^(1/6)σ, and long-range electrostatic screening.",
+		dimension: "2D",
+		learningObjectives: ["Locate the equilibrium force zero r_min = 2^(1/6)σ and inflection separation where attractive force peaks.", "Compare unshifted truncation against shifted potential U_shift(r) and bare 1/r vs. screened Yukawa electrostatics."],
+		relatedTopics: [
+			"Introduction to molecular dynamics",
+			"Classical many-particle systems",
+			"Interatomic potentials",
+			"Lennard-Jones potential",
+			"Coulomb interactions"
+		],
+		keyEquationLatex: "\\begin{aligned} U_{\\text{LJ}} &= 4\\varepsilon\\big[(\\sigma/r)^{12}-(\\sigma/r)^6\\big] \\\\ U_{\\text{Yuk}} &= \\frac{q_1 q_2}{r}e^{-\\kappa r} \\end{aligned}",
+		quickCheck: {
+			prompt: "Why does raw potential truncation U(r > r_c) = 0 without shifting distort microcanonical NVE energy conservation?",
+			options: [
+				"Each atom crossing r = r_c experiences an unphysical step discontinuity (delta impulse) in potential energy",
+				"Pauli repulsion disappears at r = 2^(1/6)σ",
+				"Kinetic temperature becomes negative inside the core",
+				"Debye screening length diverges to infinity"
+			],
+			correctIndex: 0,
+			explanation: "A step jump ΔU at r_c creates an impulsive error every time a pair enters or exits the cutoff sphere."
+		}
+	},
+	{
+		id: "md-pbc-verlet",
+		chapterId: "molecular-dynamics",
+		title: "Periodic Boundaries, Neighbor Lists & NVE Box Lab",
+		shortTitle: "PBC & Verlet Box",
+		summary: "Simulate a 2D Lennard-Jones fluid inside a periodic simulation box with minimum-image wrapping, Verlet neighbor-skin radius r_list, and Velocity-Verlet NVE energy conservation.",
+		dimension: "2D",
+		learningObjectives: ["Observe atoms seamlessly wrapping across opposite box boundaries while minimum-image vectors avoid wall collisions.", "Compare O(N²) all-pairs force checks against O(N) Verlet neighbor-list candidates inside the skin circle."],
+		relatedTopics: [
+			"Equations of motion",
+			"Time integration algorithms",
+			"Periodic boundary conditions",
+			"Neighbor lists",
+			"Microcanonical ensemble simulations"
+		],
+		keyEquationLatex: "\\begin{aligned} \\Delta x_{\\text{mic}} &= \\Delta x \\\\ &\\quad - L\\operatorname{round}(\\Delta x/L) \\\\ N_{\\text{list}} &\\ll \\tfrac{1}{2}N(N-1) \\end{aligned}",
+		quickCheck: {
+			prompt: "What is the maximum valid interaction cutoff r_c in a cubic or square periodic box of side length L?",
+			options: [
+				"r_c < L/2 (half the box length)",
+				"r_c = L",
+				"r_c = 2L",
+				"r_c = 0.9 L"
+			],
+			correctIndex: 0,
+			explanation: "When r_c < L/2, each particle interacts with at most one nearest periodic image of any neighbor."
+		}
+	},
+	{
+		id: "md-nvt-thermostat-barostat",
+		chapterId: "molecular-dynamics",
+		title: "Thermostats, Barostats & Virial Pressure Lab",
+		shortTitle: "NVT & NPT Control",
+		summary: "Switch between NVE, Berendsen velocity rescaling, Langevin stochastic thermostatting, and isotropic NPT barostat box-scaling while monitoring kinetic temperature and virial pressure.",
+		dimension: "2D",
+		learningObjectives: ["Contrast NVE energy conservation against Berendsen exponential relaxation and canonical Langevin fluctuations.", "Track instantaneous kinetic temperature T(t), virial pressure P(t), and dynamic box length L(t) in NPT equilibration."],
+		relatedTopics: [
+			"Thermostats",
+			"Barostats",
+			"Temperature and pressure calculations"
+		],
+		keyEquationLatex: "\\begin{aligned} T &= \\frac{2K}{N_{\\text{dof}}k_B} \\\\ P &= \\rho k_B T \\\\ &\\quad + \\frac{1}{2A}\\sum_{i<j}\\mathbf{r}_{ij}\\cdot\\mathbf{F}_{ij} \\end{aligned}",
+		quickCheck: {
+			prompt: "Why does a Berendsen weak-coupling thermostat not sample the exact canonical NVT ensemble despite matching target average temperature?",
+			options: [
+				"It suppresses natural canonical kinetic-energy fluctuations rather than generating Maxwell-Boltzmann variance",
+				"It reverses the sign of the intermolecular virial sum",
+				"It removes all center-of-mass momentum drift at t = 0",
+				"It forces every atom to have identical speed"
+			],
+			correctIndex: 0,
+			explanation: "Deterministic velocity rescaling damps energy fluctuations, making variance narrower than true canonical k_B T² C_V."
+		}
+	},
+	{
+		id: "md-structure-transport",
+		chapterId: "molecular-dynamics",
+		title: "Radial Distribution g(r), MSD & Block Statistics Lab",
+		shortTitle: "g(r), MSD & Stats",
+		summary: "Adjust fluid density ρ* and temperature T* to inspect coordination peaks in g(r), ballistic-to-diffusive t² → 4Dt crossover in unwrapped MSD, Einstein diffusion D*, and block-averaging error convergence.",
+		dimension: "2D",
+		learningObjectives: ["Interpret the excluded core g(r < σ) = 0, first solvation peak, and coordination number n₁.", "Measure self-diffusion D* from the linear asymptotic MSD slope and diagnose serial correlation via block error plateaus."],
+		relatedTopics: [
+			"Radial distribution functions",
+			"Mean-square displacement",
+			"Diffusion and transport",
+			"Statistical analysis of trajectories"
+		],
+		keyEquationLatex: "\\begin{aligned} g(r) &\\xrightarrow{r\\to\\infty} 1 \\\\ \\text{MSD}(t) &\\xrightarrow{\\text{2D}} 4 D t \\end{aligned}",
+		quickCheck: {
+			prompt: "Why must atomic coordinates be unwrapped across periodic boundaries before computing mean-square displacement MSD(t)?",
+			options: [
+				"Wrapped coordinates stay bounded inside [0, L), preventing MSD from growing as 2dDt during diffusion",
+				"Unwrapping changes the Lennard-Jones well depth ε",
+				"Wrapped coordinates always have zero kinetic energy",
+				"Minimum-image distance diverges as r → ∞"
+			],
+			correctIndex: 0,
+			explanation: "Wrapping resets coordinates at box walls, capping |r_wrap(t) - r(0)|² near L²/6 instead of growing linearly in time."
+		}
+	},
+	{
+		id: "cel-nbody-three-body",
+		chapterId: "celestial-mechanics",
+		title: "Two-Body, Three-Body & N-Body Gravitational Orbits Lab",
+		shortTitle: "2/3/N-Body Orbits",
+		summary: "Simulate two-body barycentric ellipses, the Chenciner–Montgomery figure-8 three-body choreography, equilateral Lagrange triangles, and hierarchical 4-body systems while verifying total energy and angular momentum conservation.",
+		dimension: "2D",
+		learningObjectives: ["Compare integrable barycentric two-body motion against coupled three-body and hierarchical N-body trajectories.", "Track virial kinetic-potential exchange K(t), U(t), total energy E(t), angular momentum L_z, and barycenter invariance."],
+		relatedTopics: ["Two-body and three-body systems", "N-body gravitational problem"],
+		keyEquationLatex: "\\begin{aligned} \\ddot{\\mathbf{r}}_i &= -G\\sum_{j\\neq i}\\frac{m_j\\mathbf{r}_{ij}}{|\\mathbf{r}_{ij}|^3} \\\\ 2K + U &= \\frac{1}{2}\\ddot{I} \\end{aligned}",
+		quickCheck: {
+			prompt: "For an isolated N-body gravitational system with zero net external force, which center-of-mass quantity remains constant?",
+			options: [
+				"Barycenter position (in COM rest frame), linear momentum P, angular momentum L, and total energy E",
+				"Individual kinetic energy of the heaviest star",
+				"Pairwise distance between every two bodies in all chaotic orbits",
+				"Only the gravitational potential U(t)"
+			],
+			correctIndex: 0,
+			explanation: "Internal Newton third-law pairs cancel strictly, conserving P, L, E, and keeping the barycenter stationary in its rest frame."
+		}
+	},
+	{
+		id: "cel-cr3bp-lagrange-hill",
+		chapterId: "celestial-mechanics",
+		title: "CR3BP, Lagrange Points & Hill Zero-Velocity Regions Lab",
+		shortTitle: "CR3BP & Hill Regions",
+		summary: "Explore synodic Circular Restricted Three-Body dynamics across tadpole, horseshoe, and L₁ gateway trajectories while tuning mass ratio μ and Jacobi constant C_J to open or seal Hill zero-velocity bottlenecks.",
+		dimension: "2D",
+		learningObjectives: ["Locate collinear saddle equilibria L₁–L₃ and equilateral points L₄, L₅ and test Routh stability across μ_Routh ≈ 0.03852.", "Observe forbidden Hill regions 2Ω_eff(x, y) < C_J shrink sequentially as C_J drops below C_{L1}, C_{L2}, and C_{L3}."],
+		relatedTopics: [
+			"Restricted three-body problem",
+			"Lagrange points",
+			"Hill’s regions"
+		],
+		keyEquationLatex: "\\begin{aligned} C_J &= 2\\Omega_{\\text{eff}} - v^2 \\\\ L_4,L_5 &= \\left(\\tfrac{1}{2}-\\mu, \\pm\\tfrac{\\sqrt{3}}{2}\\right) \\end{aligned}",
+		quickCheck: {
+			prompt: "In what order do Hill zero-velocity neck gateways unlock as a spacecraft’s Jacobi constant C_J decreases?",
+			options: [
+				"L₁ opens first, followed by L₂, then L₃, and finally L₄/L₅ vanish",
+				"L₄ and L₅ open before L₁",
+				"L₃ opens first regardless of mass parameter μ",
+				"All five equilibria unlock at identical Jacobi value C_J = 3"
+			],
+			correctIndex: 0,
+			explanation: "The Lagrange constants satisfy C_{L1} > C_{L2} > C_{L3} > C_{L4} = C_{L5} whenever 0 < μ < 0.5."
+		}
+	},
+	{
+		id: "cel-roche-tides",
+		chapterId: "celestial-mechanics",
+		title: "Roche Limits, Tidal Bulges & Phase-Lag Migration Lab",
+		shortTitle: "Roche Limit & Tides",
+		summary: "Vary orbital separation d/R_p, density ratio ρ_p/ρ_s, Love number k₂, and tidal lag δ to cross the fluid and rigid Roche boundaries, flip orbital migration between outward expansion and inward decay, and inspect tidal heating power.",
+		dimension: "2D",
+		learningObjectives: ["Distinguish the rigid Roche threshold (1.26 R_p (ρ_p/ρ_s)^{1/3}) from the self-consistently elongated fluid limit (2.44 R_p (ρ_p/ρ_s)^{1/3}).", "Connect positive vs. negative tidal phase lag δ to angular momentum transfer direction and steep 1/r^{15/2} tidal heating."],
+		relatedTopics: ["Roche limit", "Tidal interactions"],
+		keyEquationLatex: "\\begin{aligned} d_{\\text{flu}} &\\approx 2.44 R_p\\!\\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3} \\\\ \\tau &\\propto \\frac{k_2}{r^6}\\sin(2\\delta) \\end{aligned}",
+		quickCheck: {
+			prompt: "If a planet orbits slower than its moon (ω_spin < n_orb), giving negative phase lag δ < 0, what happens to the moon’s orbit?",
+			options: [
+				"Tidal torque brakes the moon’s orbital motion, causing inward orbital decay (da/dt < 0)",
+				"The moon migrates outward indefinitely",
+				"The Roche limit vanishes",
+				"Tidal torque pushes the moon perpendicular to the orbital plane"
+			],
+			correctIndex: 0,
+			explanation: "A lagging bulge pulls backward on the moon, draining orbital angular momentum and spiraling the moon inward (as with Phobos)."
+		}
+	},
+	{
+		id: "cel-perturbations-resonances",
+		chapterId: "celestial-mechanics",
+		title: "Orbital Perturbations, Kozai Cycles & Resonances Lab",
+		shortTitle: "Perturbations & Resonances",
+		summary: "Analyze J₂ nodal and apsidal precession across critical inclination 63.4°, Kozai–Lidov eccentricity cycles above 39.2°, pendulum phase-island libration across 2:1 / 3:2 / 4:3 / 5:2 resonances, and Gladman planetary Hill stability.",
+		dimension: "2D",
+		learningObjectives: ["Verify retrograde nodal drift Ω̇ < 0 and the apsidal precession sign flip across i_crit = 63.43°.", "Separate bounded resonant angle libration from circulation across the pendulum separatrix and evaluate Δa / R_H stability."],
+		relatedTopics: [
+			"Orbital perturbations",
+			"Secular perturbations",
+			"Orbital resonances",
+			"Planetary stability"
+		],
+		keyEquationLatex: "\\begin{aligned} \\dot{\\omega} &\\propto J_2(5\\cos^2 i - 1) \\\\ \\Delta a &\\ge 2\\sqrt{3}\\,R_H \\end{aligned}",
+		quickCheck: {
+			prompt: "Why is i_crit ≈ 63.43° prized for elliptical Molniya communication satellites orbiting an oblate Earth?",
+			options: [
+				"5 cos² i − 1 = 0 eliminates J₂ apsidal rotation (ω̇ = 0), freezing apogee over the target hemisphere",
+				"Nodal precession becomes infinite at 63.43°",
+				"Atmospheric drag turns positive at 63.43°",
+				"Earth’s gravitational constant G drops to zero there"
+			],
+			correctIndex: 0,
+			explanation: "At cos² i = 1/5, secular J₂ rotation of the argument of periapsis vanishes identically."
+		}
 	}
 ];
 var TOPICS = [
@@ -52106,7 +56830,11 @@ var TOPICS = [
 	...PERTURBATION_THEORY_TOPICS,
 	...NONLINEAR_DYNAMICS_TOPICS,
 	...CONTINUUM_MECHANICS_TOPICS,
-	...SPECIAL_RELATIVITY_TOPICS
+	...SPECIAL_RELATIVITY_TOPICS,
+	...STATISTICAL_MECHANICS_TOPICS,
+	...NUMERICAL_METHODS_TOPICS,
+	...MOLECULAR_DYNAMICS_TOPICS,
+	...CELESTIAL_MECHANICS_TOPICS
 ];
 var PRACTICE_QUESTIONS = [
 	...VECTORS_EXERCISES,
@@ -52138,7 +56866,11 @@ var PRACTICE_QUESTIONS = [
 	...PERTURBATION_THEORY_EXERCISES,
 	...NONLINEAR_DYNAMICS_EXERCISES,
 	...CONTINUUM_MECHANICS_EXERCISES,
-	...SPECIAL_RELATIVITY_EXERCISES
+	...SPECIAL_RELATIVITY_EXERCISES,
+	...STATISTICAL_MECHANICS_EXERCISES,
+	...NUMERICAL_METHODS_EXERCISES,
+	...MOLECULAR_DYNAMICS_EXERCISES,
+	...CELESTIAL_MECHANICS_EXERCISES
 ];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
@@ -52785,6 +57517,54 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 30 · Relativity"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "statistical-mechanics" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 31 · Stat. Mech."
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "numerical-methods" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 32 · Numerical"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "molecular-dynamics" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 33 · Molecular Dyn."
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "celestial-mechanics" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 34 · Celestial Mech."
+							})]
 						})
 					]
 				})
@@ -53160,6 +57940,30 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "statistical-mechanics" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 31 · Stat. Mech."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "numerical-methods" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 32 · Numerical"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "molecular-dynamics" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 33 · Molecular Dyn."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "celestial-mechanics" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 34 · Celestial Mech."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -53211,11 +58015,15 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const nonlinearDynamicsChapter = CHAPTERS.find((c) => c.id === "nonlinear-dynamics-chaos");
 	const continuumMechanicsChapter = CHAPTERS.find((c) => c.id === "continuum-mechanics");
 	const specialRelativityChapter = CHAPTERS.find((c) => c.id === "special-relativity");
+	const statisticalMechanicsChapter = CHAPTERS.find((c) => c.id === "statistical-mechanics");
+	const numericalMethodsChapter = CHAPTERS.find((c) => c.id === "numerical-methods");
+	const molecularDynamicsChapter = CHAPTERS.find((c) => c.id === "molecular-dynamics");
+	const celestialMechanicsChapter = CHAPTERS.find((c) => c.id === "celestial-mechanics");
 	const featuredSims = SIMULATIONS.filter((s) => [
-		"pt-nonlinear-resonance",
-		"nd-maps-chaos-lorenz",
-		"cm-euler-bernoulli-vortex",
-		"sr-lorentz-minkowski"
+		"sm-phase-liouville",
+		"nm-euler-rk4",
+		"md-lennard-jones-forces",
+		"cel-cr3bp-lagrange-hill"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
@@ -53278,6 +58086,14 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const cmProgressPct = continuumMechanicsChapter ? Math.round(continuumMechanicsDone / Math.max(1, continuumMechanicsChapter.topicIds.length) * 100) : 0;
 	const specialRelativityDone = specialRelativityChapter ? specialRelativityChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const srProgressPct = specialRelativityChapter ? Math.round(specialRelativityDone / Math.max(1, specialRelativityChapter.topicIds.length) * 100) : 0;
+	const statisticalMechanicsDone = statisticalMechanicsChapter ? statisticalMechanicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const smProgressPct = statisticalMechanicsChapter ? Math.round(statisticalMechanicsDone / Math.max(1, statisticalMechanicsChapter.topicIds.length) * 100) : 0;
+	const numericalMethodsDone = numericalMethodsChapter ? numericalMethodsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const nmProgressPct = numericalMethodsChapter ? Math.round(numericalMethodsDone / Math.max(1, numericalMethodsChapter.topicIds.length) * 100) : 0;
+	const molecularDynamicsDone = molecularDynamicsChapter ? molecularDynamicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const mdProgressPct = molecularDynamicsChapter ? Math.round(molecularDynamicsDone / Math.max(1, molecularDynamicsChapter.topicIds.length) * 100) : 0;
+	const celestialMechanicsDone = celestialMechanicsChapter ? celestialMechanicsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const celProgressPct = celestialMechanicsChapter ? Math.round(celestialMechanicsDone / Math.max(1, celestialMechanicsChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -53300,7 +58116,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, Torque & Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian & Orbital Mechanics, Simple Harmonic Motion, Damped & Forced Oscillations, Coupled Oscillations & Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry & Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics & Chaos, Continuum Mechanics, and Special Relativity."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, Torque & Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian & Orbital Mechanics, Simple Harmonic Motion, Damped & Forced Oscillations, Coupled Oscillations & Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry & Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics & Chaos, Continuum Mechanics, Special Relativity, Statistical Mechanics, Numerical Methods, Classical Molecular Dynamics, and Celestial Mechanics."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -53364,9 +58180,9 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onNavigate("chapter", { chapterId: "special-relativity" }),
+								onClick: () => onNavigate("chapter", { chapterId: "celestial-mechanics" }),
 								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 30: Special Relativity" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 34: Celestial Mechanics" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-4 h-4 text-blue-600",
 									"aria-hidden": "true"
 								})]
@@ -53554,6 +58370,30 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 							ch: specialRelativityChapter,
 							pct: srProgressPct,
 							unit: "sections",
+							featured: false
+						},
+						{
+							ch: statisticalMechanicsChapter,
+							pct: smProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: numericalMethodsChapter,
+							pct: nmProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: molecularDynamicsChapter,
+							pct: mdProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: celestialMechanicsChapter,
+							pct: celProgressPct,
+							unit: "sections",
 							featured: true
 						}
 					].map(({ ch, pct, unit, featured }) => ch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -53629,7 +58469,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "special-relativity" ? "Special Relativity Lab" : sim.chapterId === "continuum-mechanics" ? "Continuum Mechanics Lab" : sim.chapterId === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : sim.chapterId === "perturbation-theory" ? "Perturbation Theory Lab" : sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "celestial-mechanics" ? "Celestial Mechanics Lab" : sim.chapterId === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : sim.chapterId === "numerical-methods" ? "Numerical Methods Lab" : sim.chapterId === "statistical-mechanics" ? "Statistical Mechanics Lab" : sim.chapterId === "special-relativity" ? "Special Relativity Lab" : sim.chapterId === "continuum-mechanics" ? "Continuum Mechanics Lab" : sim.chapterId === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : sim.chapterId === "perturbation-theory" ? "Perturbation Theory Lab" : sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -53736,7 +58576,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: "Popular Chapters"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "bg-white border border-slate-200 rounded-xl divide-y divide-slate-100",
-						children: CHAPTERS.slice(0, 30).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: CHAPTERS.slice(0, 34).map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "p-4 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
@@ -120911,7 +125751,7 @@ var SPECIAL_RELATIVITY_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"sr-newtonian-limit",
 	"sr-particle-dynamics"
 ]);
-function Arrow({ x1, y1, x2, y2, color, strokeWidth = 2.4, dashed = false, id }) {
+function Arrow$4({ x1, y1, x2, y2, color, strokeWidth = 2.4, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -120947,7 +125787,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Galilean Frame Translation: x' = x − vt, t' = t"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 48,
 			y1: 164,
 			x2: 48,
@@ -120955,7 +125795,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			color: "#2563EB",
 			id: "srg-ys"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 48,
 			y1: 164,
 			x2: 148,
@@ -120979,7 +125819,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "end",
 			children: "x"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 174,
 			y1: 164,
 			x2: 174,
@@ -120987,7 +125827,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			color: "#059669",
 			id: "srg-ysp"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 174,
 			y1: 164,
 			x2: 292,
@@ -120995,7 +125835,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			color: "#059669",
 			id: "srg-xsp"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 182,
 			y1: 72,
 			x2: 236,
@@ -121026,7 +125866,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			fill: "#DC2626",
 			children: "Event P(x, t)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 48,
 			y1: 134,
 			x2: 174,
@@ -121089,7 +125929,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#D97706"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 57,
 			y1: 108,
 			x2: 146,
@@ -121139,7 +125979,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#D97706"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 223,
 			y1: 108,
 			x2: 312,
@@ -121259,7 +126099,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Minkowski Axis Scissoring & Invariant Hyperbola"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 180,
 			y1: 174,
 			x2: 180,
@@ -121268,7 +126108,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.8,
 			id: "srlt-ct"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 48,
 			y1: 152,
 			x2: 316,
@@ -121319,7 +126159,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			fill: "#D97706",
 			children: "x = ct"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 180,
 			y1: 152,
 			x2: 228,
@@ -121328,7 +126168,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "srlt-ctp"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 180,
 			y1: 152,
 			x2: 296,
@@ -121424,7 +126264,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "B (t=0)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 70,
 			y1: 174,
 			x2: 300,
@@ -121503,7 +126343,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			stroke: "#334155",
 			strokeWidth: "3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 89,
 			y1: 144,
 			x2: 89,
@@ -121644,7 +126484,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "L = 0.6 L₀"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 202,
 			y1: 144,
 			x2: 266,
@@ -121690,7 +126530,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Ship S' at v = 0.6c"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 232,
 			y1: 90,
 			x2: 292,
@@ -121704,7 +126544,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 157,
 			y1: 102,
 			x2: 216,
@@ -122196,7 +127036,7 @@ function SpecialRelativityPracticeSvgContent({ diagram, w, h }) {
 			r: "7",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 90,
 			y1: 86,
 			x2: 220,
@@ -122273,6 +127113,7154 @@ function SpecialRelativityPracticeSvgContent({ diagram, w, h }) {
 			fill: "#DC2626",
 			transform: "rotate(-30 148 88)",
 			children: "E = ?"
+		})
+	] });
+}
+// src/components/equations/StatisticalMechanicsDiagrams.tsx
+var STATISTICAL_MECHANICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"sm-micro-macro",
+	"sm-microstates-macrostates",
+	"sm-phase-space-dist",
+	"sm-liouville-equation",
+	"sm-statistical-ensembles",
+	"sm-microcanonical",
+	"sm-canonical",
+	"sm-grand-canonical",
+	"sm-partition-function",
+	"sm-equipartition",
+	"sm-maxwell-boltzmann",
+	"sm-ergodic-hypothesis",
+	"sm-boltzmann-entropy",
+	"sm-stat-interp-mechanics"
+]);
+function Arrow$3({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "5 4" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
+	if (kind === "sm-micro-macro") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "6N Microscopic Dynamics → Smooth Macroscopic State (P, T, U)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "24",
+			y: "42",
+			width: "142",
+			height: "126",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "95",
+			y: "182",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Microscopic: (q_i, p_i)"
+		}),
+		[
+			[42, 68],
+			[68, 92],
+			[55, 128],
+			[88, 76],
+			[105, 114],
+			[128, 84],
+			[78, 146],
+			[116, 140],
+			[142, 118],
+			[56, 98],
+			[94, 58],
+			[134, 62]
+		].map(([cx, cy], idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx,
+			cy,
+			r: "3.6",
+			fill: "#2563EB"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: cx,
+			y1: cy,
+			x2: cx + (idx % 2 === 0 ? 10 : -9),
+			y2: cy + (idx % 3 === 0 ? -9 : 8),
+			stroke: "#60A5FA",
+			strokeWidth: "1.5"
+		})] }, idx)),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 174,
+			y1: 105,
+			x2: 208,
+			y2: 105,
+			color: "#059669",
+			id: "smmm-arr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "191",
+			y: "94",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "⟨·⟩"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "216",
+			y: "42",
+			width: "122",
+			height: "126",
+			rx: "8",
+			fill: "#ECFDF5",
+			stroke: "#059669",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "277",
+			y: "64",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "Thermodynamics"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "277",
+			y: "92",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "P = 101.3 kPa"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "277",
+			y: "114",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "T = 300 K"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "277",
+			y: "138",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "σ / ⟨A⟩ ~ 1/√N"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "277",
+			y: "182",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Macroscopic Variables"
+		})
+	] });
+	if (kind === "sm-microstates-macrostates") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Binomial Multiplicity Ω(N, n_L) Peaks Sharply at n_L = N/2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "164",
+			x2: "322",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "36",
+			x2: "46",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		[
+			6,
+			18,
+			44,
+			84,
+			108,
+			84,
+			44,
+			18,
+			6
+		].map((bh, i) => {
+			const bx = 62 + i * 27;
+			const isPeak = i === 4;
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: bx,
+				y: 164 - bh,
+				width: "20",
+				height: bh,
+				rx: "2.5",
+				fill: isPeak ? "#2563EB" : "#93C5FD"
+			}, i);
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "47",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Equilibrium Ω_max"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "184",
+			y: "180",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Left-half count n_L (0 → N/2 → N)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "24",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Ω"
+		})
+	] });
+	if (kind === "sm-phase-space-dist") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Ensemble Density ρ(q, p, t) in Γ-Space (∫ ρ dΓ = 1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 52,
+			y1: 164,
+			x2: 316,
+			y2: 164,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "smpsd-q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 52,
+			y1: 164,
+			x2: 52,
+			y2: 38,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "smpsd-p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "322",
+			y: "168",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "46",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "end",
+			children: "p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "100",
+			rx: "76",
+			ry: "38",
+			transform: "rotate(-14 176 100)",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "100",
+			rx: "44",
+			ry: "21",
+			transform: "rotate(-14 176 100)",
+			fill: "#93C5FD",
+			fillOpacity: "0.65"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "192",
+			y: "88",
+			width: "18",
+			height: "14",
+			fill: "#DC2626",
+			fillOpacity: "0.25",
+			stroke: "#DC2626",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "84",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "dΓ = dq dp"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "104",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "ρ(q, p, t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h - 14,
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "⟨A(t)⟩ = ∫ A(q, p) ρ(q, p, t) dΓ"
+		})
+	] });
+	if (kind === "sm-liouville-equation") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Liouville Theorem: Exact Area Preservation Under Shearing Flow"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 40,
+			y1: 164,
+			x2: 326,
+			y2: 164,
+			color: "#475569",
+			strokeWidth: 1.5,
+			id: "sml-q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 180,
+			y1: 164,
+			x2: 180,
+			y2: 36,
+			color: "#475569",
+			strokeWidth: 1.5,
+			id: "sml-p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "330",
+			y: "168",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "172",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "end",
+			children: "p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "92",
+			y: "64",
+			width: "38",
+			height: "34",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "111",
+			y: "57",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "A(0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "222,74 282,58 298,84 238,100",
+			fill: "#D1FAE5",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "268",
+			y: "51",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "A(t) = A(0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 134 78 Q 180 56 220 82",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "184",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "∇·(q̇, ṗ) = 0  ⇒  dρ/dt = ∂ρ/∂t + {ρ, H} = 0"
+		})
+	] });
+	if (kind === "sm-statistical-ensembles") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Three Classical Gibbs Ensembles & Reservoir Couplings"
+		}),
+		[
+			{
+				x: 20,
+				title: "Microcanonical",
+				vars: "N, V, E fixed",
+				wall: "Insulated",
+				stroke: "#2563EB",
+				fill: "#EFF6FF"
+			},
+			{
+				x: 130,
+				title: "Canonical",
+				vars: "N, V, T fixed",
+				wall: "Heat Bath",
+				stroke: "#059669",
+				fill: "#ECFDF5"
+			},
+			{
+				x: 240,
+				title: "Grand Canonical",
+				vars: "μ, V, T fixed",
+				wall: "Open (E, N)",
+				stroke: "#D97706",
+				fill: "#FFFBEB"
+			}
+		].map((b, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: b.x,
+				y: "42",
+				width: "100",
+				height: "118",
+				rx: "8",
+				fill: b.fill,
+				stroke: b.stroke,
+				strokeWidth: i === 2 ? "2" : "2.4",
+				strokeDasharray: i === 2 ? "5 3" : void 0
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: b.x + 50,
+				y: "64",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				textAnchor: "middle",
+				children: b.title
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: b.x + 50,
+				y: "98",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: b.stroke,
+				textAnchor: "middle",
+				children: b.vars
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: b.x + 50,
+				y: "128",
+				fontSize: "9",
+				fill: "#475569",
+				textAnchor: "middle",
+				children: b.wall
+			})
+		] }, i)),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "182",
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "All three yield equivalent thermodynamics in the large-N limit"
+		})
+	] });
+	if (kind === "sm-microcanonical") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Microcanonical Energy Shell: E ≤ H(q, p) ≤ E + ΔE"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 48,
+			y1: 104,
+			x2: 316,
+			y2: 104,
+			color: "#64748B",
+			strokeWidth: 1.4,
+			id: "smmc-q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 180,
+			y1: 174,
+			x2: 180,
+			y2: 34,
+			color: "#64748B",
+			strokeWidth: 1.4,
+			id: "smmc-p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "180",
+			cy: "104",
+			rx: "92",
+			ry: "54",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "180",
+			cy: "104",
+			rx: "70",
+			ry: "40",
+			fill: "#FFFFFF",
+			stroke: "#2563EB",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "108",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "H < E (excluded)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "278",
+			y: "62",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "Shell ΔE"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h - 12,
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Equal a priori density ρ = 1/Ω inside the constant-energy shell"
+		})
+	] });
+	if (kind === "sm-canonical") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Canonical Boltzmann Populations P_n = e^(-βE_n) / Z"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "56",
+			y1: "164",
+			x2: "316",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "56",
+			y1: "38",
+			x2: "56",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		[
+			100,
+			62,
+			38,
+			22,
+			12
+		].map((bh, n) => {
+			const x = 76 + n * 48;
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x,
+				y: 164 - bh,
+				width: "30",
+				height: bh,
+				rx: "3",
+				fill: "#059669",
+				fillOpacity: .85 - n * .1
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("text", {
+				x: x + 15,
+				y: 178,
+				fontSize: "9.5",
+				fontWeight: "600",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: ["E_", n]
+			})] }, n);
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 91 62 Q 175 118 283 152",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "exp(−β E_n)"
+		})
+	] });
+	if (kind === "sm-grand-canonical") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Grand Canonical Open System: Heat + Particle Exchange"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "42",
+			width: "308",
+			height: "126",
+			rx: "10",
+			fill: "#FFFBEB",
+			stroke: "#D97706",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "88",
+			y: "64",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Reservoir (T, μ)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "148",
+			y: "58",
+			width: "160",
+			height: "94",
+			rx: "8",
+			fill: "#FFFFFF",
+			stroke: "#059669",
+			strokeWidth: "2",
+			strokeDasharray: "5 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "86",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "Open Subsystem"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "106",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "N, E fluctuate"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "124",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "P ∝ e^(-β(E−μN))"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 116,
+			y1: 94,
+			x2: 152,
+			y2: 94,
+			color: "#DC2626",
+			id: "smgc-e"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 152,
+			y1: 118,
+			x2: 116,
+			y2: 118,
+			color: "#2563EB",
+			id: "smgc-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "92",
+			y: "97",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "end",
+			children: "ΔE"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "92",
+			y: "121",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "end",
+			children: "ΔN"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "186",
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Permeable diathermal boundary fixes T and chemical potential μ"
+		})
+	] });
+	if (kind === "sm-partition-function") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Partition Function Z(T, V, N) Generates All Thermodynamics"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "28",
+			y: "76",
+			width: "106",
+			height: "62",
+			rx: "10",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "81",
+			y: "103",
+			fontSize: "13",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Z = Σ e^(-βE)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "81",
+			y: "123",
+			fontSize: "9",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Generating Sum"
+		}),
+		[
+			{
+				y: 52,
+				label: "F = −k_B T ln Z",
+				color: "#2563EB"
+			},
+			{
+				y: 92,
+				label: "U = −∂(ln Z)/∂β",
+				color: "#059669"
+			},
+			{
+				y: 132,
+				label: "S = −∂F/∂T",
+				color: "#7C3AED"
+			},
+			{
+				y: 170,
+				label: "P = −∂F/∂V",
+				color: "#D97706"
+			}
+		].map((t, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+				x1: 138,
+				y1: 107,
+				x2: 196,
+				y2: t.y,
+				color: t.color,
+				strokeWidth: 1.8,
+				id: `smpf-${i}`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "202",
+				y: t.y - 14,
+				width: "136",
+				height: "28",
+				rx: "6",
+				fill: "#F8FAFC",
+				stroke: t.color,
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "270",
+				y: t.y + 4,
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				textAnchor: "middle",
+				children: t.label
+			})
+		] }, i))
+	] });
+	if (kind === "sm-equipartition") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Equipartition: Each Quadratic Mode Carries ½ k_B T"
+		}),
+		[
+			{
+				label: "Monatomic (f=3)",
+				f: 3,
+				color: "#2563EB"
+			},
+			{
+				label: "Diatomic Rigid (f=5)",
+				f: 5,
+				color: "#059669"
+			},
+			{
+				label: "Diatomic Vib (f=7)",
+				f: 7,
+				color: "#D97706"
+			}
+		].map((b, i) => {
+			const y = 50 + i * 44;
+			const bw = b.f * 24;
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "24",
+					y: y + 18,
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: "#334155",
+					children: b.label
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "148",
+					y: y + 2,
+					width: bw,
+					height: "24",
+					rx: "4",
+					fill: b.color
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("text", {
+					x: 156 + bw,
+					y: y + 18,
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: b.color,
+					children: [b.f, "/2 k_B T"]
+				})
+			] }, i);
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "188",
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Molar heat capacity scales step-wise: C_V = (f / 2) R"
+		})
+	] });
+	if (kind === "sm-maxwell-boltzmann") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Maxwell–Boltzmann Speed Curve: v_p < ⟨v⟩ < v_rms"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 46,
+			y1: 164,
+			x2: 326,
+			y2: 164,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "smmb-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 46,
+			y1: 164,
+			x2: 46,
+			y2: 38,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "smmb-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 46 164 C 76 160, 102 62, 134 56 C 172 52, 224 140, 312 162",
+			fill: "#DBEAFE",
+			fillOpacity: "0.45",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "134",
+			y1: "56",
+			x2: "134",
+			y2: "164",
+			stroke: "#DC2626",
+			strokeWidth: "1.6",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "130",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "v_p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "158",
+			y1: "68",
+			x2: "158",
+			y2: "164",
+			stroke: "#059669",
+			strokeWidth: "1.6",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "162",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "⟨v⟩"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "184",
+			y1: "90",
+			x2: "184",
+			y2: "164",
+			stroke: "#7C3AED",
+			strokeWidth: "1.6",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			textAnchor: "middle",
+			children: "v_rms"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "276",
+			y: "74",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "f(v) ∝ v² e^(-mv²/2kT)"
+		})
+	] });
+	if (kind === "sm-ergodic-hypothesis") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Ergodic Winding: Rational Closed Loop vs. Irrational Dense Torus"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "28",
+			y: "40",
+			width: "136",
+			height: "122",
+			rx: "6",
+			fill: "#FEF2F2",
+			stroke: "#DC2626",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "162",
+			x2: "164",
+			y2: "82",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "82",
+			x2: "164",
+			y2: "40",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "96",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#B91C1C",
+			textAnchor: "middle",
+			children: "Rational ω₂/ω₁ (Non-ergodic)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "196",
+			y: "40",
+			width: "136",
+			height: "122",
+			rx: "6",
+			fill: "#ECFDF5",
+			stroke: "#059669",
+			strokeWidth: "1.6"
+		}),
+		[
+			0,
+			1,
+			2,
+			3,
+			4,
+			5
+		].map((k) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: 196 + k * 22,
+			y1: 162,
+			x2: Math.min(332, 232 + k * 22),
+			y2: 40,
+			stroke: "#059669",
+			strokeWidth: "1.5",
+			strokeOpacity: "0.8"
+		}, k)),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Irrational ω₂/ω₁ (Dense / Ergodic)"
+		})
+	] });
+	if (kind === "sm-boltzmann-entropy") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Boltzmann Entropy S = k_B ln Ω Relaxes Toward S_max"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 50,
+			y1: 164,
+			x2: 326,
+			y2: 164,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "smbe-t"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 50,
+			y1: 164,
+			x2: 50,
+			y2: 38,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "smbe-s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "50",
+			y1: "60",
+			x2: "318",
+			y2: "60",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4",
+			strokeDasharray: "5 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "282",
+			y: "53",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "S_max = k_B ln Ω_eq"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 52 158 Q 108 72 204 64 T 318 61",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "182",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Relaxation steps / time t →"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "32",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "S/k_B"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Coarse-Grained Cell Mixing Raises S_coarse While Fine Area Holds"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "28",
+			y: "42",
+			width: "124",
+			height: "114",
+			rx: "6",
+			fill: "#F8FAFC",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "36",
+			y: "50",
+			width: "26",
+			height: "24",
+			fill: "#2563EB",
+			fillOpacity: "0.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "90",
+			y: "174",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Initial low S_coarse"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 158,
+			y1: 99,
+			x2: 198,
+			y2: 99,
+			color: "#D97706",
+			id: "smsim-arr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "178",
+			y: "88",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Mixing"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "206",
+			y: "42",
+			width: "124",
+			height: "114",
+			rx: "6",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 216 142 C 234 52, 268 148, 286 58 C 296 122, 314 70, 322 140",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "3.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "268",
+			y: "174",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "High S_coarse (same fine area)"
+		})
+	] });
+}
+function StatisticalMechanicsPracticeSvgContent({ diagram, w, h }) {
+	if (diagram.kind === "sm-liouville-patch-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Liouville Patch Evolution: Δq₀ = 1.2 m, Δp₀ = 0.8 kg·m/s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 42,
+			y1: 164,
+			x2: 326,
+			y2: 164,
+			color: "#64748B",
+			strokeWidth: 1.4,
+			id: "pq-sml-q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 180,
+			y1: 164,
+			x2: 180,
+			y2: 34,
+			color: "#64748B",
+			strokeWidth: 1.4,
+			id: "pq-sml-p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "74",
+			y: "64",
+			width: "52",
+			height: "44",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "100",
+			y: "90",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "t = 0 s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "214,78 286,58 308,94 236,114",
+			fill: "#D1FAE5",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "262",
+			y: "90",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "t = 4.0 s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 130 82 Q 174 56 210 86",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h - 14,
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Find A(t) under conservative Hamiltonian evolution"
+		})
+	] });
+	if (diagram.kind === "sm-canonical-ladder-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Three-Level Canonical Ladder: E_n = nΔ, βΔ = 1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "66",
+			y1: "152",
+			x2: "180",
+			y2: "152",
+			stroke: "#0F172A",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "66",
+			y1: "106",
+			x2: "180",
+			y2: "106",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "66",
+			y1: "60",
+			x2: "180",
+			y2: "60",
+			stroke: "#7C3AED",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "200",
+			y: "156",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "E₀ = 0 (weight 1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "200",
+			y: "110",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "E₁ = Δ (weight e⁻¹)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "200",
+			y: "64",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			children: "E₂ = 2Δ (weight e⁻²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h - 14,
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "P₀ = exp(0) / Z = ?"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Maxwell–Boltzmann Gas with Peak Speed v_p = 400 m/s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 48,
+			y1: 164,
+			x2: 322,
+			y2: 164,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "pq-smm-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+			x1: 48,
+			y1: 164,
+			x2: 48,
+			y2: 40,
+			color: "#475569",
+			strokeWidth: 1.6,
+			id: "pq-smm-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 164 C 78 160, 108 62, 146 58 C 186 55, 232 138, 312 162",
+			fill: "#DBEAFE",
+			fillOpacity: "0.45",
+			stroke: "#2563EB",
+			strokeWidth: "2.3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "146",
+			y1: "58",
+			x2: "146",
+			y2: "164",
+			stroke: "#DC2626",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "146",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "v_p = 400 m/s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "192",
+			y1: "88",
+			x2: "192",
+			y2: "164",
+			stroke: "#7C3AED",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			textAnchor: "middle",
+			children: "v_rms = ?"
+		})
+	] });
+}
+// src/components/equations/NumericalMethodsDiagrams.tsx
+var NUMERICAL_METHODS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"nm-numerical-eom",
+	"nm-ivp",
+	"nm-euler-method",
+	"nm-modified-euler",
+	"nm-runge-kutta",
+	"nm-rk4",
+	"nm-adaptive-stepping",
+	"nm-oscillators",
+	"nm-central-force",
+	"nm-rigid-body",
+	"nm-symplectic",
+	"nm-verlet-algorithms",
+	"nm-energy-errors",
+	"nm-stability-convergence",
+	"nm-chaos-sensitivity",
+	"nm-computational-vis"
+]);
+function Arrow$2({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "5 4" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+function NumericalMethodsTopicSvgContent({ kind, w }) {
+	if (kind === "nm-numerical-eom") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "State-Space Reduction: m q̈ = F(q, v, t) → First-Order Mesh Stepping"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "24",
+			y: "42",
+			width: "126",
+			height: "118",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "87",
+			y: "64",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "2nd-Order ODE"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "87",
+			y: "92",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "q̈ = F(q, q̇)/m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "87",
+			y: "118",
+			fontSize: "10",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "y = (q, v)ᵀ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "87",
+			y: "140",
+			fontSize: "9.5",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "ẏ = (v, a(q, v))"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 154,
+			y1: 101,
+			x2: 182,
+			y2: 101,
+			color: "#059669",
+			id: "nm-eom-arr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "186",
+			y: "42",
+			width: "150",
+			height: "118",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "261",
+			y: "60",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Discrete Time Mesh"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 200 132 Q 250 116 320 74",
+			fill: "none",
+			stroke: "#CBD5E1",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+			points: "200,132 238,122 278,104 318,76",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.3"
+		}),
+		[
+			[
+				200,
+				132,
+				"t₀"
+			],
+			[
+				238,
+				122,
+				"t₁"
+			],
+			[
+				278,
+				104,
+				"t₂"
+			],
+			[
+				318,
+				76,
+				"t₃"
+			]
+		].map(([cx, cy, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: Number(cx),
+			cy: Number(cy),
+			r: "4",
+			fill: "#DC2626"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: Number(cx),
+			y: Number(cy) + 15,
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: lbl
+		})] }, String(lbl))),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "261",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Uniform mesh steps Δt advance (qₙ, vₙ)"
+		})
+	] });
+	if (kind === "nm-ivp") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Picard–Lindelöf Uniqueness: Non-Crossing Phase Orbits"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "108",
+			x2: "320",
+			y2: "108",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "184",
+			y1: "34",
+			x2: "184",
+			y2: "180",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "184",
+			cy: "108",
+			rx: "46",
+			ry: "30",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "184",
+			cy: "108",
+			rx: "82",
+			ry: "52",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "184",
+			cy: "108",
+			rx: "116",
+			ry: "70",
+			fill: "none",
+			stroke: "#7C3AED",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "230",
+			cy: "108",
+			r: "4.5",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "266",
+			cy: "108",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "99",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "y₀⁽¹⁾"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "278",
+			y: "99",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "y₀⁽²⁾"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 184,
+			y1: 56,
+			x2: 206,
+			y2: 58,
+			color: "#059669",
+			id: "nm-ivp-arr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "326",
+			y: "112",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "192",
+			y: "42",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "196",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Lipschitz f(q, p) ⇒ unique tangent at each state (trajectories never cross)"
+		})
+	] });
+	if (kind === "nm-euler-method") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Explicit Euler Outward Spiral on Constant-Energy Orbit"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "155",
+			cy: "112",
+			r: "44",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "155",
+			cy: "112",
+			r: "3",
+			fill: "#475569"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+			points: "199,112 199,78 164,46 106,54 78,108 104,166 178,176 232,126",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "199",
+			cy: "112",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "232",
+			cy: "126",
+			r: "4.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "110",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "(q₀, p₀)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "132",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Euler Spiral"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "234",
+			y: "42",
+			width: "110",
+			height: "58",
+			rx: "6",
+			fill: "#FEF2F2",
+			stroke: "#FCA5A5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "289",
+			y: "60",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "Energy Inflation"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "289",
+			y: "77",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Eₙ₊₁ = (1+ω²h²)Eₙ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "289",
+			y: "92",
+			fontSize: "8.5",
+			fill: "#7F1D1D",
+			textAnchor: "middle",
+			children: "Global err O(Δt)"
+		})
+	] });
+	if (kind === "nm-modified-euler") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Modified Euler (Heun): Averaging Initial k₁ & Predicted k₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "164",
+			x2: "318",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "36",
+			x2: "48",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 76 142 Q 186 126 286 58",
+			fill: "none",
+			stroke: "#0F172A",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "76",
+			y1: "142",
+			x2: "286",
+			y2: "112",
+			stroke: "#94A3B8",
+			strokeWidth: "2",
+			strokeDasharray: "5 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 76,
+			y1: 142,
+			x2: 150,
+			y2: 132,
+			color: "#D97706",
+			strokeWidth: 2.3,
+			id: "nm-me-k1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 286,
+			y1: 112,
+			x2: 326,
+			y2: 70,
+			color: "#059669",
+			strokeWidth: 2.3,
+			id: "nm-me-k2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "76",
+			y1: "142",
+			x2: "286",
+			y2: "62",
+			stroke: "#2563EB",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "76",
+			cy: "142",
+			r: "4.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "286",
+			cy: "112",
+			r: "4.5",
+			fill: "#94A3B8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "286",
+			cy: "62",
+			r: "4.5",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "112",
+			y: "150",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "k₁ (Euler trial)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "278",
+			y: "128",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#64748B",
+			children: "ỹₙ₊₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "304",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "k₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "166",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "½(k₁+k₂) chord"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "76",
+			y: "178",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "tₙ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "286",
+			y: "178",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "tₙ + Δt"
+		})
+	] });
+	if (kind === "nm-runge-kutta") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Butcher Tableau Structure for s-Stage Runge–Kutta"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "44",
+			y: "38",
+			width: "272",
+			height: "134",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "112",
+			y1: "48",
+			x2: "112",
+			y2: "162",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "56",
+			y1: "132",
+			x2: "304",
+			y2: "132",
+			stroke: "#334155",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "82",
+			y: "72",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "c₁ = 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "82",
+			y: "95",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "c₂ = ½"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "82",
+			y: "118",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "c₃ = ½"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "210",
+			y: "76",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Lower-Triangular Stage Matrix aᵢⱼ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "210",
+			y: "102",
+			fontSize: "10",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "kᵢ = f(tₙ + cᵢh, yₙ + h ∑ aᵢⱼ kⱼ)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "82",
+			y: "152",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			textAnchor: "middle",
+			children: "Weights"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "210",
+			y: "152",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			textAnchor: "middle",
+			children: "b₁, b₂, …, bₛ  (∑ bᵢ = 1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "192",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Stages replace analytic Taylor derivatives via weighted force probes"
+		})
+	] });
+	if (kind === "nm-rk4") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Classic RK4: Simpson-Weighted Probes k₁ + 2k₂ + 2k₃ + k₄"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "44",
+			y1: "158",
+			x2: "322",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 60 136 C 145 128 215 92 300 48",
+			fill: "none",
+			stroke: "#0F172A",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "36",
+			x2: "180",
+			y2: "158",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "300",
+			y1: "36",
+			x2: "300",
+			y2: "158",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 60,
+			y1: 136,
+			x2: 108,
+			y2: 130,
+			color: "#2563EB",
+			strokeWidth: 2.4,
+			id: "nm-rk4-1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 180,
+			y1: 108,
+			x2: 228,
+			y2: 90,
+			color: "#059669",
+			strokeWidth: 2.4,
+			id: "nm-rk4-2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 180,
+			y1: 96,
+			x2: 228,
+			y2: 74,
+			color: "#D97706",
+			strokeWidth: 2.4,
+			id: "nm-rk4-3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 300,
+			y1: 48,
+			x2: 336,
+			y2: 28,
+			color: "#DC2626",
+			strokeWidth: 2.4,
+			id: "nm-rk4-4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "60",
+			cy: "136",
+			r: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "108",
+			r: "4",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "96",
+			r: "4",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "300",
+			cy: "48",
+			r: "4.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "66",
+			y: "122",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "k₁ (w=1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "124",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "k₂ (w=2)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "82",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "k₃ (w=2)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "272",
+			y: "40",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "k₄ (w=1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "60",
+			y: "174",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "tₙ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "174",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "tₙ + h/2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "300",
+			y: "174",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "tₙ + h"
+		})
+	] });
+	if (kind === "nm-adaptive-stepping") {
+		const dots = [
+			[40, 126],
+			[84, 122],
+			[126, 112],
+			[150, 96],
+			[164, 72],
+			[174, 48],
+			[184, 48],
+			[194, 72],
+			[208, 96],
+			[232, 112],
+			[274, 122],
+			[318, 126]
+		];
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "20",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				textAnchor: "middle",
+				children: "Adaptive Mesh: Tiny Δt Near Acceleration Spikes, Large Δt Elsewhere"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "28",
+				y1: "142",
+				x2: "332",
+				y2: "142",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+				points: dots.map(([x, y]) => `${x},${y}`).join(" "),
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.2"
+			}),
+			dots.map(([x, y], idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: x,
+				y1: y,
+				x2: x,
+				y2: "142",
+				stroke: "#CBD5E1",
+				strokeWidth: "1"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: x,
+				cy: y,
+				r: "3.4",
+				fill: Math.abs(x - 179) < 35 ? "#DC2626" : "#059669"
+			})] }, idx)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "134",
+				y: "150",
+				width: "90",
+				height: "22",
+				rx: "4",
+				fill: "#FEF2F2",
+				stroke: "#FCA5A5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "179",
+				y: "165",
+				fontSize: "8.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				textAnchor: "middle",
+				children: "Dense tiny Δt"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "72",
+				y: "165",
+				fontSize: "8.5",
+				fontWeight: "700",
+				fill: "#047857",
+				textAnchor: "middle",
+				children: "Large Δt"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "286",
+				y: "165",
+				fontSize: "8.5",
+				fontWeight: "700",
+				fill: "#047857",
+				textAnchor: "middle",
+				children: "Large Δt"
+			})
+		] });
+	}
+	if (kind === "nm-oscillators") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Nonlinear Duffing Oscillator Phase Errors & Adaptive Tracking"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "34",
+			y1: "108",
+			x2: "328",
+			y2: "108",
+			stroke: "#94A3B8",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 108 Q 74 44 108 108 T 178 108 T 248 108 T 318 108",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 108 Q 76 54 114 108 T 192 108 T 272 108",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "74",
+			cy: "76",
+			r: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "143",
+			cy: "140",
+			r: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "213",
+			cy: "76",
+			r: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "90",
+			y: "54",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "Exact / Adaptive"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "162",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Coarse Fixed-Step Phase Lag Δφ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "192",
+			fontSize: "9.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Stiff turning points ω_eff = √(1 + 3μx²) demand fine Δt near |x_max|"
+		})
+	] });
+	if (kind === "nm-central-force") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Kepler Orbit: Closed Verlet Ellipse vs. Spiraling Euler"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "150",
+			cy: "108",
+			r: "7",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "126",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Star M"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "186",
+			cy: "108",
+			rx: "84",
+			ry: "52",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 102 108 C 102 52 270 46 276 108 C 282 172 104 180 94 112 C 86 38 290 34 304 108",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "1.9",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "102",
+			cy: "108",
+			r: "4",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "102",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "Perihelion rₚ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "56",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Symplectic Verlet (Closed)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "166",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Explicit Euler Drift"
+		})
+	] });
+	if (kind === "nm-rigid-body") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Rigid-Body Polhode on Energy Ellipsoid & Quaternion SO(3)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "145",
+			cy: "112",
+			rx: "82",
+			ry: "56",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "145",
+			cy: "112",
+			rx: "54",
+			ry: "20",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "145",
+			cy: "112",
+			rx: "22",
+			ry: "44",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 145,
+			y1: 112,
+			x2: 145,
+			y2: 42,
+			color: "#7C3AED",
+			strokeWidth: 2.5,
+			id: "nm-rb-l"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "154",
+			y: "50",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			children: "L (conserved)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "242",
+			y: "56",
+			width: "100",
+			height: "96",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "76",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Unit Quaternion"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "98",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			textAnchor: "middle",
+			children: "q̇ = ½ Ω(ω) q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "118",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "‖q‖ = 1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "138",
+			fontSize: "8.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "No gimbal lock"
+		})
+	] });
+	if (kind === "nm-symplectic") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Long-Horizon Energy Drift: Bounded Symplectic vs. Secular RK4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "108",
+			x2: "326",
+			y2: "108",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "36",
+			x2: "46",
+			y2: "174",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 46 108 Q 66 94 86 108 T 126 108 T 166 108 T 206 108 T 246 108 T 286 108 T 326 108",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "108",
+			x2: "322",
+			y2: "152",
+			stroke: "#D97706",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 46 108 Q 160 102 250 42",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "48",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Euler +ΔE blowup"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "96",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Verlet (Bounded)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "164",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "RK4 secular drift"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "20",
+			y: "46",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "ΔE/E₀"
+		})
+	] });
+	if (kind === "nm-verlet-algorithms") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Kick–Drift–Kick Symmetry of Velocity-Verlet"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "54",
+			width: "90",
+			height: "72",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "71",
+			y: "76",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "1. Half-Kick"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "71",
+			y: "98",
+			fontSize: "9",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "vₙ₊½ = vₙ + ½aₙh"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "71",
+			y: "114",
+			fontSize: "8.5",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "t → t + h/2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 120,
+			y1: 90,
+			x2: 134,
+			y2: 90,
+			color: "#334155",
+			id: "nm-va-1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "136",
+			y: "54",
+			width: "88",
+			height: "72",
+			rx: "8",
+			fill: "#ECFDF5",
+			stroke: "#059669",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "76",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "2. Full Drift"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "98",
+			fontSize: "9",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "qₙ₊₁ = qₙ + vₙ₊½h"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "114",
+			fontSize: "8.5",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "1 force eval aₙ₊₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 228,
+			y1: 90,
+			x2: 242,
+			y2: 90,
+			color: "#334155",
+			id: "nm-va-2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "244",
+			y: "54",
+			width: "90",
+			height: "72",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "289",
+			y: "76",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "3. Half-Kick"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "289",
+			y: "98",
+			fontSize: "9",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "vₙ₊₁ = vₙ₊½ + ½aₙ₊₁h"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "289",
+			y: "114",
+			fontSize: "8.5",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "Time-reversible"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "162",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Synchronous (qₙ₊₁, vₙ₊₁) · Symplectic det(M) = 1 · Order O(Δt²)"
+		})
+	] });
+	if (kind === "nm-energy-errors") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Total Numerical Error: Truncation O(hᵖ) vs. Roundoff O(ε/h)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "164",
+			x2: "322",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "36",
+			x2: "48",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "60",
+			y1: "48",
+			x2: "210",
+			y2: "156",
+			stroke: "#DC2626",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "150",
+			y1: "156",
+			x2: "310",
+			y2: "44",
+			stroke: "#2563EB",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 60 50 Q 178 158 310 46",
+			fill: "none",
+			stroke: "#0F172A",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "134",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "152",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Optimal h*"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "96",
+			y: "48",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Roundoff ∝ ε/h"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "48",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "Truncation ∝ hᵖ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "296",
+			y: "178",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "log h"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "20",
+			y: "48",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "log ε"
+		})
+	] });
+	if (kind === "nm-stability-convergence") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Dahlquist Stability Regions |R(z)| ≤ 1 in Complex z = λΔt Plane"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "110",
+			x2: "320",
+			y2: "110",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "254",
+			y1: "32",
+			x2: "254",
+			y2: "186",
+			stroke: "#334155",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "188",
+			cy: "110",
+			rx: "68",
+			ry: "68",
+			fill: "#EFF6FF",
+			fillOpacity: "0.65",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "220",
+			cy: "110",
+			r: "34",
+			fill: "#FEE2E2",
+			fillOpacity: "0.8",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "220",
+			y: "106",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "Euler"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "220",
+			y: "120",
+			fontSize: "8.5",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "|1+z|≤1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "84",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "RK4 Region"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "262",
+			y: "48",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Im(z) = iω₀h"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "304",
+			y: "124",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "Re(z)"
+		})
+	] });
+	if (kind === "nm-chaos-sensitivity") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Chaotic Twin Divergence: δ(t) ≈ δ₀ exp(λ₁ t) & Predictability Horizon tₚ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "160",
+			x2: "324",
+			y2: "160",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "36",
+			x2: "46",
+			y2: "160",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "64",
+			x2: "320",
+			y2: "64",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4",
+			strokeDasharray: "4 4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 148 L 128 144 C 165 138 192 104 218 68 L 316 66",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "214",
+			y1: "38",
+			x2: "214",
+			y2: "160",
+			stroke: "#059669",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "214",
+			cy: "64",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "214",
+			y: "176",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Horizon tₚ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "128",
+			y: "56",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "Saturation Δ_macro"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "128",
+			y: "132",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "exp(λ₁ t) growth"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Log–Log Convergence Diagnostic Slopes Validating Solver Order p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "50",
+			y1: "164",
+			x2: "322",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "50",
+			y1: "36",
+			x2: "50",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "80",
+			y1: "74",
+			x2: "292",
+			y2: "48",
+			stroke: "#DC2626",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "80",
+			y1: "112",
+			x2: "292",
+			y2: "62",
+			stroke: "#D97706",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "80",
+			y1: "156",
+			x2: "292",
+			y2: "80",
+			stroke: "#059669",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "52",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Euler (slope 1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "84",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "RK2 / Verlet (slope 2)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "184",
+			y: "136",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "RK4 (slope 4)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "288",
+			y: "178",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "log Δt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "20",
+			y: "48",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "log ε"
+		})
+	] });
+}
+function NumericalMethodsPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "nm-euler-rk4-step-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "44",
+			y1: "156",
+			x2: "296",
+			y2: "156",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "44",
+			y1: "26",
+			x2: "44",
+			y2: "156",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "90",
+			y1: "126",
+			x2: "238",
+			y2: "54",
+			stroke: "#059669",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "90",
+			cy: "126",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "238",
+			cy: "54",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "90",
+			y1: "126",
+			x2: "90",
+			y2: "156",
+			stroke: "#CBD5E1",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "238",
+			y1: "54",
+			x2: "238",
+			y2: "156",
+			stroke: "#CBD5E1",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "90",
+			y: "172",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Δt = 0.1 s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "238",
+			y: "172",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Δt = 0.2 s"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "238",
+			y: "44",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "64×10⁻⁶ m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "90",
+			y: "114",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "ε₂ = ?"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "165",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "RK4 slope = 4"
+		})
+	] });
+	if (diagram.kind === "nm-verlet-symplectic-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "20",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Symplectic Phase Area Conservation MᵀJM = J"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "44",
+			y: "64",
+			width: "66",
+			height: "54",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "77",
+			y: "95",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "A₀ = 2.50"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+			x1: 122,
+			y1: 91,
+			x2: 170,
+			y2: 91,
+			color: "#059669",
+			id: "nm-pq-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "146",
+			y: "82",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "10⁴ cycles"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "184,126 248,126 284,60 220,60",
+			fill: "#D1FAE5",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "96",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "A = 2.50"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "164",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Phase area = det(M)·A₀  ⇒  det(M) = ?"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "98",
+			x2: "296",
+			y2: "98",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "226",
+			y1: "26",
+			x2: "226",
+			y2: "170",
+			stroke: "#334155",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "174",
+			cy: "98",
+			r: "52",
+			fill: "#FEE2E2",
+			fillOpacity: "0.7",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "122",
+			cy: "98",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "226",
+			cy: "98",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "122",
+			y: "86",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "z = −2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "236",
+			y: "90",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "174",
+			y: "162",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "Real interval −2 ≤ −γΔt ≤ 0  (γ = 25 s⁻¹)"
+		})
+	] });
+}
+// src/components/equations/MolecularDynamicsDiagrams.tsx
+var MOLECULAR_DYNAMICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"md-intro-md",
+	"md-many-particle",
+	"md-interatomic-potentials",
+	"md-lennard-jones",
+	"md-coulomb-interactions",
+	"md-equations-of-motion",
+	"md-time-integration",
+	"md-periodic-boundary",
+	"md-neighbor-lists",
+	"md-microcanonical-nve",
+	"md-thermostats",
+	"md-barostats",
+	"md-temperature-pressure",
+	"md-radial-distribution",
+	"md-msd",
+	"md-diffusion-transport",
+	"md-statistical-analysis"
+]);
+function Arrow$1({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "5 4" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+function MolecularDynamicsTopicSvgContent({ kind, w }) {
+	if (kind === "md-intro-md") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Classical Molecular Dynamics Simulation Cycle"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "42",
+			width: "118",
+			height: "44",
+			rx: "7",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "85",
+			y: "61",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "1. Initialize State"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "85",
+			y: "76",
+			fontSize: "8.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "r(0), v(0) ~ Maxwell"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 148,
+			y1: 64,
+			x2: 208,
+			y2: 64,
+			color: "#2563EB",
+			id: "md-loop-1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "214",
+			y: "42",
+			width: "120",
+			height: "44",
+			rx: "7",
+			fill: "#FEF2F2",
+			stroke: "#DC2626",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "61",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "2. Force Evaluation"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "76",
+			fontSize: "8.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "F_i = −∇_i U(r^N)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 274,
+			y1: 89,
+			x2: 274,
+			y2: 116,
+			color: "#DC2626",
+			id: "md-loop-2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "214",
+			y: "120",
+			width: "120",
+			height: "44",
+			rx: "7",
+			fill: "#ECFDF5",
+			stroke: "#059669",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "139",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "3. Verlet Integration"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "274",
+			y: "154",
+			fontSize: "8.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Advance r, v by Δt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 210,
+			y1: 142,
+			x2: 148,
+			y2: 142,
+			color: "#059669",
+			id: "md-loop-3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "120",
+			width: "118",
+			height: "44",
+			rx: "7",
+			fill: "#FFFBEB",
+			stroke: "#D97706",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "85",
+			y: "139",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#92400E",
+			textAnchor: "middle",
+			children: "4. Observables"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "85",
+			y: "154",
+			fontSize: "8.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "T, P, g(r), MSD, D"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 180,
+			y1: 114,
+			x2: 212,
+			y2: 88,
+			color: "#64748B",
+			dashed: true,
+			id: "md-loop-4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "182",
+			fontSize: "9",
+			fontWeight: "600",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Repeat Steps 2–4 for 10⁵–10⁸ Δt Steps"
+		})
+	] });
+	if (kind === "md-many-particle") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "6N Phase Space & Classical Validity (λ_th ≪ σ)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "24",
+			y: "38",
+			width: "152",
+			height: "122",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "100",
+			y: "56",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Classical Nuclei"
+		}),
+		[
+			[64, 92],
+			[116, 78],
+			[92, 128],
+			[140, 118]
+		].map(([cx, cy], idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx,
+			cy,
+			r: "13",
+			fill: "#DBEAFE",
+			fillOpacity: "0.5",
+			stroke: "#93C5FD",
+			strokeDasharray: "3 2"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx,
+			cy,
+			r: "5.5",
+			fill: "#2563EB"
+		})] }, idx)),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "100",
+			y: "150",
+			fontSize: "8.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "σ ≫ λ_th wavepacket"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "192",
+			y: "38",
+			width: "144",
+			height: "122",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "58",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Reduced LJ Scales"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "82",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Length: r* = r / σ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Energy: U* = U / ε"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "122",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#D97706",
+			textAnchor: "middle",
+			children: "Temp: T* = k_B T / ε"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "142",
+			fontSize: "9",
+			fontWeight: "600",
+			fill: "#6D28D9",
+			textAnchor: "middle",
+			children: "Time: t* = t√(ε/mσ²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "180",
+			fontSize: "9",
+			fontWeight: "600",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Born-Oppenheimer PES replaces explicit electrons with U(r^N)"
+		})
+	] });
+	if (kind === "md-interatomic-potentials") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Force-Field Terms: Bonded vs. Pair Non-Bonded"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "22",
+			y: "36",
+			width: "150",
+			height: "130",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "97",
+			y: "54",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Bonded Interactions"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "112",
+			x2: "96",
+			y2: "82",
+			stroke: "#0F172A",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "96",
+			y1: "82",
+			x2: "146",
+			y2: "112",
+			stroke: "#0F172A",
+			strokeWidth: "3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 76 95 A 22 22 0 0 0 116 95",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "48",
+			cy: "112",
+			r: "8",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "96",
+			cy: "82",
+			r: "9",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "146",
+			cy: "112",
+			r: "8",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "97",
+			y: "114",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "θ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "97",
+			y: "148",
+			fontSize: "8.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Bond r₀ + Angle θ₀"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "188",
+			y: "36",
+			width: "150",
+			height: "130",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "263",
+			y: "54",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			textAnchor: "middle",
+			children: "Non-Bonded Pair"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "222",
+			cy: "100",
+			r: "11",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "304",
+			cy: "100",
+			r: "11",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "234",
+			y1: "100",
+			x2: "292",
+			y2: "100",
+			stroke: "#7C3AED",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "263",
+			y: "92",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			textAnchor: "middle",
+			children: "r_ij"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "263",
+			y: "148",
+			fontSize: "8.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "LJ (r⁻¹² − r⁻⁶) + q_i q_j / r"
+		})
+	] });
+	if (kind === "md-lennard-jones") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Lennard-Jones 12–6 Potential U(r)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "52",
+			y1: "108",
+			x2: "334",
+			y2: "108",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "52",
+			y1: "30",
+			x2: "52",
+			y2: "178",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 88 34 C 98 112 108 158 128 158 C 154 158 186 122 292 110",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "128",
+			y1: "108",
+			x2: "128",
+			y2: "158",
+			stroke: "#DC2626",
+			strokeDasharray: "3 3",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "128",
+			cy: "158",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "96",
+			cy: "108",
+			r: "3.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "252",
+			y1: "90",
+			x2: "252",
+			y2: "124",
+			stroke: "#D97706",
+			strokeWidth: "1.5",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "90",
+			y: "100",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "σ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "128",
+			y: "174",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "r_min = 2¹/⁶σ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "166",
+			y: "156",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "depth −ε"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "252",
+			y: "84",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#D97706",
+			textAnchor: "middle",
+			children: "r_c"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "28",
+			y: "108",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#334155",
+			children: "0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "330",
+			y: "122",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#334155",
+			children: "r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "16",
+			y: "42",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#334155",
+			children: "U(r)"
+		})
+	] });
+	if (kind === "md-coulomb-interactions") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Ewald Summation & Screened Coulomb Splitting"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "158",
+			x2: "330",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "32",
+			x2: "48",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 58 42 Q 110 112 315 128",
+			fill: "none",
+			stroke: "#94A3B8",
+			strokeWidth: "2.4",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 58 44 Q 95 142 225 156",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 52 94 Q 155 104 315 128",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "246",
+			y: "114",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "Bare 1/r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "155",
+			y: "144",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Real-space erfc(αr)/r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "88",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Reciprocal erf(αr)/r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "322",
+			y: "172",
+			fontSize: "9",
+			fill: "#334155",
+			children: "r"
+		})
+	] });
+	if (kind === "md-equations-of-motion") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Newton's Third Law Pair Force Symmetry"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "110",
+			cy: "104",
+			r: "18",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "110",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "i"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "250",
+			cy: "104",
+			r: "18",
+			fill: "#D1FAE5",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "250",
+			y: "108",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "j"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "128",
+			y1: "104",
+			x2: "232",
+			y2: "104",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 92,
+			y1: 104,
+			x2: 38,
+			y2: 104,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "md-eom-fij"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 268,
+			y1: 104,
+			x2: 322,
+			y2: 104,
+			color: "#DC2626",
+			strokeWidth: 2.6,
+			id: "md-eom-fji"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "64",
+			y: "92",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "F_ij"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "296",
+			y: "92",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "F_ji = −F_ij"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "162",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Σ F_i = 0 ⇒ Total Momentum P = Σ m_i v_i stays conserved"
+		})
+	] });
+	if (kind === "md-time-integration") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Velocity-Verlet Half-Kick → Drift → Force → Half-Kick"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "36",
+			y1: "108",
+			x2: "324",
+			y2: "108",
+			stroke: "#64748B",
+			strokeWidth: "2"
+		}),
+		[
+			[
+				56,
+				"t",
+				"v(t)"
+			],
+			[
+				146,
+				"t+Δt/2",
+				"v(t+Δt/2)"
+			],
+			[
+				236,
+				"t+Δt",
+				"r(t+Δt), a(t+Δt)"
+			],
+			[
+				314,
+				"v(t+Δt)",
+				"Kick #2"
+			]
+		].map(([cx, topLbl, botLbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: Number(cx),
+				cy: "108",
+				r: "5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: Number(cx),
+				y: "92",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				textAnchor: "middle",
+				children: topLbl
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: Number(cx),
+				y: "132",
+				fontSize: "8.5",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: botLbl
+			})
+		] }, String(topLbl))),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 56 102 Q 100 54 146 102",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "100",
+			y: "64",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "+½a(t)Δt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 146 102 Q 190 54 236 102",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "190",
+			y: "64",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#D97706",
+			textAnchor: "middle",
+			children: "r + v_½Δt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 236 102 Q 275 54 314 102",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "275",
+			y: "64",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "+½a₁Δt"
+		})
+	] });
+	if (kind === "md-periodic-boundary") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Periodic Boundary Conditions & Minimum Image (r_c < L/2)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "38",
+			width: "112",
+			height: "112",
+			fill: "#F8FAFC",
+			stroke: "#94A3B8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "176",
+			y: "38",
+			width: "112",
+			height: "112",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "192",
+			cy: "94",
+			r: "38",
+			fill: "#93C5FD",
+			fillOpacity: "0.25",
+			stroke: "#2563EB",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "192",
+			cy: "94",
+			r: "6",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "158",
+			cy: "94",
+			r: "6",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "270",
+			cy: "94",
+			r: "5",
+			fill: "#94A3B8",
+			stroke: "#64748B",
+			strokeDasharray: "2 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 192,
+			y1: 94,
+			x2: 164,
+			y2: 94,
+			color: "#DC2626",
+			strokeWidth: 2.2,
+			id: "md-pbc-mic"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "232",
+			y: "54",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Primary Box L"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "120",
+			y: "54",
+			fontSize: "9",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "Replica"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "176",
+			y: "82",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "MIC"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "270",
+			y: "112",
+			fontSize: "8",
+			fill: "#64748B",
+			textAnchor: "middle",
+			children: "far copy"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "176",
+			fontSize: "9",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Atom i couples to nearest image j within sphere r_c < L/2"
+		})
+	] });
+	if (kind === "md-neighbor-lists") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Verlet Neighbor Skin r_list = r_c + Δr_skin & Linked Cells"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "116",
+			cy: "108",
+			r: "64",
+			fill: "#FEF3C7",
+			fillOpacity: "0.45",
+			stroke: "#D97706",
+			strokeWidth: "1.6",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "116",
+			cy: "108",
+			r: "44",
+			fill: "#DBEAFE",
+			fillOpacity: "0.65",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "116",
+			cy: "108",
+			r: "5.5",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "138",
+			cy: "96",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "164",
+			cy: "124",
+			r: "4.5",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "190",
+			cy: "74",
+			r: "4.5",
+			fill: "#94A3B8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "76",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "r_c"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "52",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "r_list = r_c + skin"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "220",
+			y: "46",
+			width: "114",
+			height: "114",
+			fill: "#F8FAFC",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "258",
+			y1: "46",
+			x2: "258",
+			y2: "160",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "296",
+			y1: "46",
+			x2: "296",
+			y2: "160",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "220",
+			y1: "84",
+			x2: "334",
+			y2: "84",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "220",
+			y1: "122",
+			x2: "334",
+			y2: "122",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "258",
+			y: "84",
+			width: "38",
+			height: "38",
+			fill: "#DBEAFE",
+			fillOpacity: "0.8",
+			stroke: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "277",
+			cy: "103",
+			r: "4",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "277",
+			y: "176",
+			fontSize: "8.5",
+			fontWeight: "600",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Linked Cells → O(N)"
+		})
+	] });
+	if (kind === "md-microcanonical-nve") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "NVE Conservation: Total Energy E = K(t) + U(t) = Const"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "164",
+			x2: "332",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "34",
+			x2: "46",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 52 132 Q 92 106 132 128 T 212 118 T 292 126 T 326 122",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 52 96 Q 92 122 132 100 T 212 110 T 292 102 T 326 106",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "52",
+			y1: "58",
+			x2: "326",
+			y2: "58",
+			stroke: "#059669",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "252",
+			y: "50",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "E_total = K + U"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "96",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "K(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "142",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "U(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "326",
+			y: "178",
+			fontSize: "9",
+			fill: "#334155",
+			children: "Time t"
+		})
+	] });
+	if (kind === "md-thermostats") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Thermostat Convergence & Canonical Fluctuations (NVT)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "162",
+			x2: "332",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "34",
+			x2: "46",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "84",
+			x2: "332",
+			y2: "84",
+			stroke: "#059669",
+			strokeWidth: "1.8",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 50 144 Q 112 86 210 85 L 326 84",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 50 144 Q 90 100 130 82 L 154 92 L 178 75 L 204 89 L 230 78 L 258 91 L 286 76 L 312 87 L 326 82",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "70",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "T_target"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "206",
+			y: "114",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Berendsen (overdamped)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "204",
+			y: "54",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Langevin / Nosé-Hoover NVT"
+		})
+	] });
+	if (kind === "md-barostats") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "NPT Barostat Volume Scaling (L → μL)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "44",
+			y: "48",
+			width: "96",
+			height: "96",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "76",
+			cy: "82",
+			r: "7",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "108",
+			cy: "112",
+			r: "7",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "92",
+			y: "162",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "Compressed P > P₀"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 148,
+			y1: 96,
+			x2: 188,
+			y2: 96,
+			color: "#059669",
+			strokeWidth: 2.5,
+			id: "md-bar-arr"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "168",
+			y: "84",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "μ > 1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "198",
+			y: "38",
+			width: "122",
+			height: "116",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "236",
+			cy: "78",
+			r: "7",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "282",
+			cy: "118",
+			r: "7",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "259",
+			y: "170",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Equilibrated P → P₀"
+		})
+	] });
+	if (kind === "md-temperature-pressure") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Kinetic Equipartition T & Clausius Virial Pressure P"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "24",
+			y: "42",
+			width: "146",
+			height: "122",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "97",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "Kinetic Temperature"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "97",
+			y: "94",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "⟨K⟩ = ½ N_f k_B T"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 58,
+			y1: 134,
+			x2: 92,
+			y2: 116,
+			color: "#2563EB",
+			id: "md-tp-v1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 128,
+			y1: 120,
+			x2: 104,
+			y2: 144,
+			color: "#2563EB",
+			id: "md-tp-v2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "97",
+			y: "156",
+			fontSize: "8.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "velocity magnitudes"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "190",
+			y: "42",
+			width: "146",
+			height: "122",
+			rx: "8",
+			fill: "#ECFDF5",
+			stroke: "#059669",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "263",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "Virial Pressure"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "263",
+			y: "94",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "P = ρk_BT + Σ(r·F)/(dV)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "240",
+			cy: "128",
+			r: "6",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "286",
+			cy: "128",
+			r: "6",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 236,
+			y1: 128,
+			x2: 212,
+			y2: 128,
+			color: "#DC2626",
+			id: "md-tp-f1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+			x1: 290,
+			y1: 128,
+			x2: 314,
+			y2: 128,
+			color: "#DC2626",
+			id: "md-tp-f2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "263",
+			y: "156",
+			fontSize: "8.5",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "collisional pair virial"
+		})
+	] });
+	if (kind === "md-radial-distribution") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Radial Distribution Function g(r) & Solvation Shells"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "88",
+			cy: "108",
+			r: "48",
+			fill: "none",
+			stroke: "#93C5FD",
+			strokeWidth: "1.5",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "88",
+			cy: "108",
+			r: "28",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "88",
+			cy: "108",
+			r: "6",
+			fill: "#DC2626"
+		}),
+		[
+			0,
+			60,
+			120,
+			180,
+			240,
+			300
+		].map((deg) => {
+			const rad = deg * Math.PI / 180;
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: 88 + 28 * Math.cos(rad),
+				cy: 108 + 28 * Math.sin(rad),
+				r: "4",
+				fill: "#2563EB"
+			}, deg);
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "164",
+			y1: "158",
+			x2: "340",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "164",
+			y1: "36",
+			x2: "164",
+			y2: "158",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "164",
+			y1: "118",
+			x2: "340",
+			y2: "118",
+			stroke: "#94A3B8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 164 158 L 194 158 C 204 158 212 46 220 46 C 228 46 238 134 252 134 C 266 134 274 96 286 96 C 298 96 310 120 336 118",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "121",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#64748B",
+			children: "1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "220",
+			y: "38",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "1st peak"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "286",
+			y: "88",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "2nd"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "334",
+			y: "172",
+			fontSize: "9",
+			fill: "#334155",
+			children: "r/σ"
+		})
+	] });
+	if (kind === "md-msd") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Mean-Square Displacement Regimes (Unwrapped r)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "162",
+			x2: "332",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "34",
+			x2: "48",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 162 Q 86 154 128 118 L 318 46",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 162 Q 82 136 138 134 L 318 134",
+			fill: "none",
+			stroke: "#D97706",
+			strokeWidth: "2.4",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "150",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "~ t² ballistic"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "64",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Liquid: 2dDt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "224",
+			y: "124",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "Crystal: plateau"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "318",
+			y: "176",
+			fontSize: "9",
+			fill: "#334155",
+			children: "Lag t"
+		})
+	] });
+	if (kind === "md-diffusion-transport") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Green-Kubo Velocity Autocorrelation ⟨v(0)·v(t)⟩"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "120",
+			x2: "332",
+			y2: "120",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "46",
+			y1: "36",
+			x2: "46",
+			y2: "166",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 46 46 Q 92 78 160 108 T 320 120",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 46 46 C 72 90 96 150 130 148 C 166 146 210 116 320 120",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "190",
+			y: "76",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Gas (exponential decay)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "150",
+			y: "164",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Dense Liquid (cage rebound)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "110",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "∫ C_vv dt = dD"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "20",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Equilibration Burn-In & Block-Averaging Error Plateau"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "42",
+			width: "142",
+			height: "118",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "28",
+			y: "44",
+			width: "46",
+			height: "114",
+			fill: "#FEE2E2",
+			fillOpacity: "0.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 30 60 Q 52 104 74 110 L 92 106 L 110 114 L 132 108 L 160 111",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "51",
+			y: "56",
+			fontSize: "8",
+			fontWeight: "700",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "Burn-in"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "120",
+			y: "56",
+			fontSize: "8",
+			fontWeight: "700",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "Production"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "184",
+			y: "42",
+			width: "152",
+			height: "118",
+			rx: "8",
+			fill: "#F8FAFC",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "202",
+			y1: "142",
+			x2: "326",
+			y2: "142",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "202",
+			y1: "62",
+			x2: "202",
+			y2: "142",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 206 134 C 228 96 254 80 322 78",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "202",
+			y1: "78",
+			x2: "324",
+			y2: "78",
+			stroke: "#DC2626",
+			strokeDasharray: "3 3",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "70",
+			fontSize: "8.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "True SEM Plateau"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "264",
+			y: "156",
+			fontSize: "8",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Block Size B →"
+		})
+	] });
+}
+function MolecularDynamicsPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "md-lj-well-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "20",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Lennard-Jones 12–6 Potential (σ = 1.0 Å, ε = 1.2 kJ/mol)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "44",
+			y1: "98",
+			x2: "296",
+			y2: "98",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "44",
+			y1: "30",
+			x2: "44",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 80 34 C 92 104 102 146 122 146 C 150 146 184 108 282 100",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "90",
+			cy: "98",
+			r: "3.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "122",
+			cy: "146",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "122",
+			y1: "98",
+			x2: "122",
+			y2: "146",
+			stroke: "#DC2626",
+			strokeDasharray: "3 3",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "84",
+			y: "90",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "σ = 1.0 Å"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "126",
+			y: "164",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "r_min = ? (F = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "138",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "U_min = −ε"
+		})
+	] });
+	if (diagram.kind === "md-pbc-min-image-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "20",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Minimum Image Convention in Square Box L = 12σ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "38",
+			width: "192",
+			height: "114",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "80",
+			y1: "108",
+			x2: "240",
+			y2: "108",
+			stroke: "#94A3B8",
+			strokeDasharray: "4 3",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "80",
+			cy: "108",
+			r: "6",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "240",
+			cy: "108",
+			r: "6",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "80",
+			y: "96",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			textAnchor: "middle",
+			children: "A (1σ, 2σ)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "96",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "B (11σ, 2σ)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "126",
+			fontSize: "9",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "Raw Δx = 10σ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "172",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "Wrap across periodic boundary L = 12σ → d_MIC = ?"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "20",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "2D Mean-Square Displacement Linear Diffusive Regime"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "44",
+			y1: "154",
+			x2: "294",
+			y2: "154",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "44",
+			y1: "34",
+			x2: "44",
+			y2: "154",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 44 154 Q 72 148 112 124 L 270 50",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "112",
+			cy: "124",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "270",
+			cy: "50",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "138",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "(t=4τ, 2.4σ²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "44",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "(t=14τ, 8.4σ²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "190",
+			y: "106",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "slope = 4D*"
+		})
+	] });
+}
+// src/components/equations/CelestialMechanicsDiagrams.tsx
+var CELESTIAL_MECHANICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"cel-two-three-body",
+	"cel-nbody-problem",
+	"cel-cr3bp",
+	"cel-lagrange-points",
+	"cel-hill-regions",
+	"cel-roche-limit",
+	"cel-tidal-interactions",
+	"cel-orbital-perturbations",
+	"cel-secular-perturbations",
+	"cel-orbital-resonances",
+	"cel-planetary-stability"
+]);
+function Arrow({ x1, y1, x2, y2, color, strokeWidth = 2.1, dashed = false, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8.5",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1.5 L 10 5 L 0 8.5 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		strokeDasharray: dashed ? "4 3" : void 0,
+		markerEnd: `url(#${id})`,
+		strokeLinecap: "round"
+	})] });
+}
+function CelestialMechanicsTopicSvgContent({ kind, w }) {
+	if (kind === "cel-two-three-body") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Integrable 2-Body vs. Non-Integrable 3-Body Systems"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "14",
+			y: "30",
+			width: "156",
+			height: "154",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#93C5FD"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "92",
+			y: "47",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "Two-Body Barycentric"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "92",
+			cy: "108",
+			rx: "34",
+			ry: "22",
+			fill: "none",
+			stroke: "#3B82F6",
+			strokeWidth: "1.6",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "92",
+			cy: "108",
+			rx: "60",
+			ry: "38",
+			fill: "none",
+			stroke: "#F59E0B",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "60",
+			y1: "98",
+			x2: "148",
+			y2: "125",
+			stroke: "#64748B",
+			strokeWidth: "1.3",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "92",
+			cy: "108",
+			r: "3",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "60",
+			cy: "98",
+			r: "7.5",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "148",
+			cy: "125",
+			r: "5",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "92",
+			y: "165",
+			fontSize: "9.5",
+			fill: "#1E3A8A",
+			textAnchor: "middle",
+			children: "m₁r₁ = m₂r₂ (100% integrable)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "184",
+			y: "30",
+			width: "162",
+			height: "154",
+			rx: "8",
+			fill: "#FFF7ED",
+			stroke: "#FDBA74"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "265",
+			y: "47",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#C2410C",
+			textAnchor: "middle",
+			children: "Three-Body Figure-8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 210 110 C 210 72, 260 72, 265 110 C 270 148, 320 148, 320 110 C 320 72, 270 72, 265 110 C 260 148, 210 148, 210 110",
+			fill: "none",
+			stroke: "#EA580C",
+			strokeWidth: "2.1"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "216",
+			cy: "96",
+			r: "5.5",
+			fill: "#0EA5E9"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "265",
+			cy: "110",
+			r: "5.5",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "314",
+			cy: "124",
+			r: "5.5",
+			fill: "#E11D48"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "265",
+			y: "165",
+			fontSize: "9.5",
+			fill: "#9A3412",
+			textAnchor: "middle",
+			children: "Coupled r_ij⁻¹ pairs (No analytic闭 form)"
+		})
+	] });
+	if (kind === "cel-nbody-problem") {
+		const pts = [
+			{
+				x: 64,
+				y: 76,
+				r: 8,
+				c: "#2563EB",
+				l: "m₁"
+			},
+			{
+				x: 146,
+				y: 58,
+				r: 6.5,
+				c: "#F59E0B",
+				l: "m₂"
+			},
+			{
+				x: 128,
+				y: 144,
+				r: 7,
+				c: "#E11D48",
+				l: "m₃"
+			},
+			{
+				x: 56,
+				y: 138,
+				r: 5.5,
+				c: "#7C3AED",
+				l: "m₄"
+			}
+		];
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: w / 2,
+				y: "19",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				textAnchor: "middle",
+				children: "N-Body Pairwise Forces & Virial Equilibrium"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "16",
+				y: "30",
+				width: "166",
+				height: "154",
+				rx: "8",
+				fill: "#F8FAFC",
+				stroke: "#CBD5E1"
+			}),
+			pts.map((p1, i) => pts.slice(i + 1).map((p2, j) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: p1.x,
+				y1: p1.y,
+				x2: p2.x,
+				y2: p2.y,
+				stroke: "#94A3B8",
+				strokeWidth: "1.2",
+				strokeDasharray: "3 2"
+			}, `${i}-${j}`))),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "102",
+				cy: "102",
+				r: "3.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "108",
+				y: "106",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "COM"
+			}),
+			pts.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: p.x,
+				cy: p.y,
+				r: p.r,
+				fill: p.c
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: p.x + p.r + 3,
+				y: p.y + 3,
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: p.c,
+				children: p.l
+			})] }, p.l)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "99",
+				y: "172",
+				fontSize: "9.5",
+				fill: "#334155",
+				textAnchor: "middle",
+				children: "N(N−1)/2 pairwise couplings"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "194",
+				y: "30",
+				width: "152",
+				height: "154",
+				rx: "8",
+				fill: "#EFF6FF",
+				stroke: "#93C5FD"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "270",
+				y: "48",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				textAnchor: "middle",
+				children: "Virial Balance: 2K + U = 0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "212",
+				y1: "112",
+				x2: "332",
+				y2: "112",
+				stroke: "#64748B",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "224",
+				y: "76",
+				width: "26",
+				height: "36",
+				rx: "2",
+				fill: "#10B981"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "237",
+				y: "70",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#047857",
+				textAnchor: "middle",
+				children: "+K"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "260",
+				y: "112",
+				width: "26",
+				height: "58",
+				rx: "2",
+				fill: "#EF4444"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "273",
+				y: "180",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B91C1C",
+				textAnchor: "middle",
+				children: "U = −2K"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "296",
+				y: "112",
+				width: "26",
+				height: "36",
+				rx: "2",
+				fill: "#3B82F6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "309",
+				y: "159",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				textAnchor: "middle",
+				children: "E = −K"
+			})
+		] });
+	}
+	if (kind === "cel-cr3bp") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Synodic Rotating CR3BP Geometry (ω = 1)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "26",
+			y1: "114",
+			x2: "336",
+			y2: "114",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "154",
+			y1: "32",
+			x2: "154",
+			y2: "184",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "154",
+			cy: "114",
+			r: "3",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "159",
+			y: "126",
+			fontSize: "9",
+			fill: "#334155",
+			children: "COM"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "116",
+			cy: "114",
+			r: "14",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "142",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "m₁ = 1−μ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "154",
+			fontSize: "9",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "(−μ, 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "268",
+			cy: "114",
+			r: "8",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "268",
+			y: "142",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "m₂ = μ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "268",
+			y: "154",
+			fontSize: "9",
+			fill: "#475569",
+			textAnchor: "middle",
+			children: "(1−μ, 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "212",
+			cy: "60",
+			r: "4.5",
+			fill: "#E11D48"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "116",
+			y1: "114",
+			x2: "212",
+			y2: "60",
+			stroke: "#3B82F6",
+			strokeWidth: "1.4",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "268",
+			y1: "114",
+			x2: "212",
+			y2: "60",
+			stroke: "#F59E0B",
+			strokeWidth: "1.4",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "152",
+			y: "78",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "r₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "247",
+			y: "83",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#D97706",
+			children: "r₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 212,
+			y1: 60,
+			x2: 176,
+			y2: 48,
+			color: "#059669",
+			id: "cr3bp-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "165",
+			y: "42",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "v_syn"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "24",
+			y: "166",
+			width: "312",
+			height: "22",
+			rx: "4",
+			fill: "#ECFDF5",
+			stroke: "#A7F3D0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "180",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Jacobi Invariant: C_J = 2Ω_eff(x, y) − (ẋ² + ẏ²) = const"
+		})
+	] });
+	if (kind === "cel-lagrange-points") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Five Equilibrium Lagrange Points (L₁ – L₅)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "162",
+			cy: "112",
+			r: "56",
+			fill: "none",
+			stroke: "#CBD5E1",
+			strokeWidth: "1.3",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "112",
+			x2: "332",
+			y2: "112",
+			stroke: "#94A3B8",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "154,112 224,112 189,52",
+			fill: "none",
+			stroke: "#10B981",
+			strokeWidth: "1.3",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "154,112 224,112 189,172",
+			fill: "none",
+			stroke: "#10B981",
+			strokeWidth: "1.3",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "154",
+			cy: "112",
+			r: "12",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "154",
+			y: "116",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#FFFFFF",
+			textAnchor: "middle",
+			children: "m₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "224",
+			cy: "112",
+			r: "6.5",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "125",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#B45309",
+			children: "m₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "201",
+			cy: "112",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "201",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "L₁"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "256",
+			cy: "112",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "260",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "L₂"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "94",
+			cy: "112",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "94",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "L₃"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "189",
+			cy: "52",
+			r: "5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "198",
+			y: "50",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "L₄ (60°)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "189",
+			cy: "172",
+			r: "5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "198",
+			y: "177",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "L₅ (−60°)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "28",
+			y: "48",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "L₁, L₂, L₃: Saddles"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "28",
+			y: "64",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "L₄, L₅: Stable if μ < 0.0385"
+		})
+	] });
+	if (kind === "cel-hill-regions") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Hill Zero-Velocity Forbidden Regions (2Ω_eff < C_J)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "20",
+			y: "28",
+			width: "320",
+			height: "156",
+			rx: "8",
+			fill: "#E2E8F0",
+			stroke: "#94A3B8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 20 28 H 340 V 184 H 20 Z M 95 108 A 70 50 0 1 0 235 108 A 70 50 0 1 0 95 108 Z",
+			fill: "#F8FAFC",
+			fillRule: "evenodd"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "132",
+			cy: "108",
+			rx: "46",
+			ry: "34",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "222",
+			cy: "108",
+			rx: "30",
+			ry: "24",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "172",
+			y: "99",
+			width: "26",
+			height: "18",
+			fill: "#DBEAFE"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "128",
+			cy: "108",
+			r: "10",
+			fill: "#1D4ED8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "224",
+			cy: "108",
+			r: "6",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "185",
+			cy: "108",
+			r: "3.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "185",
+			y: "94",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "L₁ neck open"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "275",
+			y: "108",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#334155",
+			children: "Forbidden Ring"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "176",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E3A8A",
+			textAnchor: "middle",
+			children: "C_L2 < C_J < C_L1: Inter-body transfer open, outer escape blocked"
+		})
+	] });
+	if (kind === "cel-roche-limit") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Rigid vs. Fluid Roche Limits & Ring Belt Formation"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "56",
+			cy: "112",
+			r: "30",
+			fill: "#1D4ED8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "56",
+			y: "116",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#FFFFFF",
+			textAnchor: "middle",
+			children: "Primary R_p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "138",
+			y1: "36",
+			x2: "138",
+			y2: "176",
+			stroke: "#DC2626",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "138",
+			y: "33",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "d_rigid ≈ 1.26 R_p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "232",
+			y1: "36",
+			x2: "232",
+			y2: "176",
+			stroke: "#D97706",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "232",
+			y: "33",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#D97706",
+			textAnchor: "middle",
+			children: "d_fluid ≈ 2.44 R_p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "104",
+			cy: "96",
+			r: "2.6",
+			fill: "#EF4444"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "112",
+			cy: "108",
+			r: "2.4",
+			fill: "#EF4444"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "107",
+			cy: "122",
+			r: "2.8",
+			fill: "#EF4444"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "120",
+			cy: "115",
+			r: "2.2",
+			fill: "#EF4444"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "112",
+			y: "148",
+			fontSize: "8.8",
+			fontWeight: "700",
+			fill: "#B91C1C",
+			textAnchor: "middle",
+			children: "Ring Debris"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "186",
+			cy: "112",
+			rx: "18",
+			ry: "9",
+			fill: "#FDE68A",
+			stroke: "#D97706",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "186",
+			y: "148",
+			fontSize: "8.8",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Stretched Fluid"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "294",
+			cy: "112",
+			r: "13",
+			fill: "#6EE7B7",
+			stroke: "#059669",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "294",
+			y: "148",
+			fontSize: "8.8",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Intact Moon"
+		})
+	] });
+	if (kind === "cel-tidal-interactions") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Tidal Phase Lag (δ) & Angular Momentum Transfer"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "40",
+			y1: "110",
+			x2: "320",
+			y2: "110",
+			stroke: "#94A3B8",
+			strokeWidth: "1.3",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("g", {
+			transform: "rotate(-22 126 110)",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "126",
+				cy: "110",
+				rx: "52",
+				ry: "30",
+				fill: "#BFDBFE",
+				stroke: "#2563EB",
+				strokeWidth: "1.8"
+			})
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "126",
+			cy: "110",
+			r: "26",
+			fill: "#1D4ED8",
+			fillOpacity: "0.88"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "126",
+			y: "114",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#FFFFFF",
+			textAnchor: "middle",
+			children: "ω_spin > n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 164 110 A 38 38 0 0 0 160 94",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "172",
+			y: "98",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "δ > 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "286",
+			cy: "110",
+			r: "11",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 286,
+			y1: 110,
+			x2: 286,
+			y2: 62,
+			color: "#059669",
+			id: "tide-tau"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "255",
+			y: "56",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "τ_orb > 0 (da/dt > 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "176",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Leading bulge pulls moon forward while braking planetary spin"
+		})
+	] });
+	if (kind === "cel-orbital-perturbations") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Osculating Ellipse & Gauss (R, T, N) Perturbation Frame"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "164",
+			cy: "110",
+			rx: "108",
+			ry: "52",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "176",
+			cy: "108",
+			rx: "104",
+			ry: "48",
+			fill: "none",
+			stroke: "#93C5FD",
+			strokeWidth: "1.4",
+			strokeDasharray: "4 3",
+			transform: "rotate(8 176 108)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "118",
+			cy: "110",
+			r: "9",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "118",
+			y1: "110",
+			x2: "236",
+			y2: "71",
+			stroke: "#64748B",
+			strokeWidth: "1.4",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "236",
+			cy: "71",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 236,
+			y1: 71,
+			x2: 278,
+			y2: 57,
+			color: "#DC2626",
+			id: "rtn-r"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 236,
+			y1: 71,
+			x2: 212,
+			y2: 42,
+			color: "#059669",
+			id: "rtn-t"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 236,
+			y1: 71,
+			x2: 236,
+			y2: 30,
+			color: "#7C3AED",
+			id: "rtn-n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "282",
+			y: "59",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "R (Radial)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "148",
+			y: "42",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "T (Transverse)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "34",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			children: "N (Normal)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "182",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Instantaneous Keplerian conic shifts slowly under perturbing (R, T, N)"
+		})
+	] });
+	if (kind === "cel-secular-perturbations") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "J₂ Nodal/Apsidal Precession & Kozai–Lidov Cycles"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "14",
+			y: "30",
+			width: "160",
+			height: "154",
+			rx: "8",
+			fill: "#EFF6FF",
+			stroke: "#93C5FD"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "94",
+			y: "47",
+			fontSize: "9.8",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			textAnchor: "middle",
+			children: "J₂ Oblateness Precession"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "94",
+			cy: "110",
+			rx: "54",
+			ry: "26",
+			fill: "none",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4",
+			transform: "rotate(-18 94 110)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "94",
+			cy: "110",
+			rx: "54",
+			ry: "26",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2",
+			transform: "rotate(14 94 110)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "94",
+			cy: "110",
+			rx: "18",
+			ry: "11",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "94",
+			y: "160",
+			fontSize: "9",
+			fill: "#1E3A8A",
+			textAnchor: "middle",
+			children: "Ω̇ < 0, ω̇ = 0 at i = 63.43°"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "186",
+			y: "30",
+			width: "160",
+			height: "154",
+			rx: "8",
+			fill: "#F5F3FF",
+			stroke: "#C4B5FD"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "266",
+			y: "47",
+			fontSize: "9.8",
+			fontWeight: "700",
+			fill: "#6D28D9",
+			textAnchor: "middle",
+			children: "Kozai–Lidov (e, i) Trade-off"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "204",
+			y1: "150",
+			x2: "334",
+			y2: "150",
+			stroke: "#64748B",
+			strokeWidth: "1.3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 206 140 Q 238 66, 270 140 T 334 140",
+			fill: "none",
+			stroke: "#E11D48",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 206 72 Q 238 142, 270 72 T 334 72",
+			fill: "none",
+			stroke: "#7C3AED",
+			strokeWidth: "2",
+			strokeDasharray: "4 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "64",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#7C3AED",
+			children: "i(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "92",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#E11D48",
+			children: "e(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "266",
+			y: "172",
+			fontSize: "9",
+			fill: "#5B21B6",
+			textAnchor: "middle",
+			children: "√(1 − e²) cos i = const"
+		})
+	] });
+	if (kind === "cel-orbital-resonances") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Mean-Motion Resonance Phase Island (φ_res, φ̇_res)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "26",
+			y1: "108",
+			x2: "334",
+			y2: "108",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "34",
+			x2: "180",
+			y2: "176",
+			stroke: "#64748B",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 52 108 Q 180 42 308 108 Q 180 174 52 108",
+			fill: "#DBEAFE",
+			fillOpacity: "0.55",
+			stroke: "#DC2626",
+			strokeWidth: "2",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "180",
+			cy: "108",
+			rx: "68",
+			ry: "22",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "108",
+			r: "3.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 56 Q 180 34 322 56",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "1.9"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 160 Q 180 182 322 160",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "1.9"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "292",
+			y: "45",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Circulation"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "102",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Libration Island"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "189",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "φ_res = pλ₂ − qλ₁ − (p−q)ϖ trapped inside separatrix"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: "19",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "Gladman Hill Stability & Resonance Overlap Chaos"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "26",
+			y: "40",
+			width: "96",
+			height: "92",
+			rx: "4",
+			fill: "#FEE2E2",
+			stroke: "#FCA5A5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "122",
+			y: "40",
+			width: "102",
+			height: "92",
+			rx: "4",
+			fill: "#FEF3C7",
+			stroke: "#FCD34D"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "224",
+			y: "40",
+			width: "110",
+			height: "92",
+			rx: "4",
+			fill: "#DCFCE7",
+			stroke: "#86EFAC"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "74",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#B91C1C",
+			textAnchor: "middle",
+			children: "Unstable"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "74",
+			y: "79",
+			fontSize: "8.8",
+			fill: "#991B1B",
+			textAnchor: "middle",
+			children: "Orbital Crossing"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "173",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#B45309",
+			textAnchor: "middle",
+			children: "Multi-Planet"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "173",
+			y: "79",
+			fontSize: "8.8",
+			fill: "#92400E",
+			textAnchor: "middle",
+			children: "Resonance Chaos"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "279",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "KAM Tori"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "279",
+			y: "79",
+			fontSize: "8.8",
+			fill: "#065F46",
+			textAnchor: "middle",
+			children: "Gyr Survival"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "122",
+			y1: "36",
+			x2: "122",
+			y2: "146",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "224",
+			y1: "36",
+			x2: "224",
+			y2: "146",
+			stroke: "#059669",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "122",
+			y: "160",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "2√3 ≈ 3.46 R_H"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "224",
+			y: "160",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			textAnchor: "middle",
+			children: "~8–10 R_H"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "180",
+			y: "182",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "Dimensionless Separation Δa / R_H"
+		})
+	] });
+}
+function CelestialMechanicsPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "cel-cr3bp-hill-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "16",
+			y: "18",
+			width: "288",
+			height: "154",
+			rx: "6",
+			fill: "#CBD5E1",
+			stroke: "#64748B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "114",
+			cy: "95",
+			rx: "54",
+			ry: "38",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "206",
+			cy: "95",
+			rx: "34",
+			ry: "26",
+			fill: "#EFF6FF",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "158",
+			y: "84",
+			width: "24",
+			height: "22",
+			fill: "#EFF6FF"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "108",
+			cy: "95",
+			r: "10",
+			fill: "#1D4ED8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "210",
+			cy: "95",
+			r: "6",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "170",
+			cy: "95",
+			r: "3.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "170",
+			y: "77",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			textAnchor: "middle",
+			children: "L₁ (Open)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "255",
+			y: "98",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "L₂ Sealed"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "163",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			textAnchor: "middle",
+			children: "C_L2 < C_J < C_L1"
+		})
+	] });
+	if (diagram.kind === "cel-roche-tides-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "98",
+			x2: "294",
+			y2: "98",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("g", {
+			transform: "rotate(-24 108 98)",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "108",
+				cy: "98",
+				rx: "46",
+				ry: "26",
+				fill: "#BFDBFE",
+				stroke: "#2563EB",
+				strokeWidth: "1.8"
+			})
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "108",
+			cy: "98",
+			r: "22",
+			fill: "#1D4ED8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "108",
+			y: "102",
+			fontSize: "9",
+			fontWeight: "700",
+			fill: "#FFFFFF",
+			textAnchor: "middle",
+			children: "ω > n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "154",
+			y: "82",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "δ > 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "258",
+			cy: "98",
+			r: "10",
+			fill: "#F59E0B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 258,
+			y1: 98,
+			x2: 258,
+			y2: 52,
+			color: "#059669",
+			id: "pq-tide-f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "44",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "τ_orb > 0"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "24",
+			y1: "98",
+			x2: "296",
+			y2: "98",
+			stroke: "#64748B",
+			strokeWidth: "1.3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "160",
+			y1: "24",
+			x2: "160",
+			y2: "168",
+			stroke: "#64748B",
+			strokeWidth: "1.3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 98 Q 160 36 272 98 Q 160 160 48 98",
+			fill: "#EFF6FF",
+			stroke: "#DC2626",
+			strokeWidth: "1.8",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			cx: "160",
+			cy: "98",
+			rx: "56",
+			ry: "20",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "94",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			textAnchor: "middle",
+			children: "Trajectory A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 32 46 Q 160 28 288 46",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "34",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "Trajectory B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "160",
+			y: "180",
+			fontSize: "9.5",
+			fill: "#334155",
+			textAnchor: "middle",
+			children: "φ_res ∈ [−π, π]"
 		})
 	] });
 }
@@ -126851,6 +138839,10 @@ function TopicDiagramSvg({ spec }) {
 	const isNonlinearDynamics = NONLINEAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
 	const isContinuumMechanics = CONTINUUM_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 	const isSpecialRelativity = SPECIAL_RELATIVITY_DIAGRAM_KINDS.has(spec.kind);
+	const isStatisticalMechanics = STATISTICAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
+	const isNumericalMethods = NUMERICAL_METHODS_DIAGRAM_KINDS.has(spec.kind);
+	const isMolecularDynamics = MOLECULAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
+	const isCelestialMechanics = CELESTIAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -126978,6 +138970,22 @@ function TopicDiagramSvg({ spec }) {
 					w,
 					h
 				}) : isPerturbationTheory ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PerturbationTheoryTopicSvgContent, { kind: spec.kind }) : isNonlinearDynamics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonlinearDynamicsTopicSvgContent, { kind: spec.kind }) : isContinuumMechanics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContinuumMechanicsTopicSvgContent, { kind: spec.kind }) : isSpecialRelativity ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SpecialRelativityTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isStatisticalMechanics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StatisticalMechanicsTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isNumericalMethods ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericalMethodsTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isMolecularDynamics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MolecularDynamicsTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isCelestialMechanics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CelestialMechanicsTopicSvgContent, {
 					kind: spec.kind,
 					w,
 					h
@@ -128732,7 +140740,15 @@ function PracticeDiagramSvg({ diagram }) {
 						diagram,
 						w,
 						h
-					})
+					}),
+					(diagram.kind === "sm-liouville-patch-q" || diagram.kind === "sm-canonical-ladder-q" || diagram.kind === "sm-maxwell-speeds-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StatisticalMechanicsPracticeSvgContent, {
+						diagram,
+						w,
+						h
+					}),
+					(diagram.kind === "nm-euler-rk4-step-q" || diagram.kind === "nm-verlet-symplectic-q" || diagram.kind === "nm-stability-region-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericalMethodsPracticeSvgContent, { diagram }),
+					(diagram.kind === "md-lj-well-q" || diagram.kind === "md-pbc-min-image-q" || diagram.kind === "md-msd-rdf-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MolecularDynamicsPracticeSvgContent, { diagram }),
+					(diagram.kind === "cel-cr3bp-hill-q" || diagram.kind === "cel-roche-tides-q" || diagram.kind === "cel-resonance-secular-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CelestialMechanicsPracticeSvgContent, { diagram })
 				]
 			})
 		});
@@ -128847,7 +140863,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const chapter = getChapterById(chapterId) ?? getChapterById("vectors");
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
-	const labName = chapter.id === "special-relativity" ? "Special Relativity Lab" : chapter.id === "continuum-mechanics" ? "Continuum Mechanics Lab" : chapter.id === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : chapter.id === "perturbation-theory" ? "Perturbation Theory Lab" : chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "celestial-mechanics" ? "Celestial Mechanics Lab" : chapter.id === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : chapter.id === "numerical-methods" ? "Numerical Methods Lab" : chapter.id === "statistical-mechanics" ? "Statistical Mechanics Lab" : chapter.id === "special-relativity" ? "Special Relativity Lab" : chapter.id === "continuum-mechanics" ? "Continuum Mechanics Lab" : chapter.id === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : chapter.id === "perturbation-theory" ? "Perturbation Theory Lab" : chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -166780,7 +178796,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$29 = {
+var DEFAULT_DISPLAY$33 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -166790,7 +178806,7 @@ var DEFAULT_DISPLAY$29 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$29);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$33);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -166849,7 +178865,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$29);
+		setDisplayOptions(DEFAULT_DISPLAY$33);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -169269,7 +181285,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY$28 = {
+var DEFAULT_DISPLAY$32 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -169280,7 +181296,7 @@ var DEFAULT_DISPLAY$28 = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$28);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$32);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -169318,7 +181334,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$28);
+		setDisplayOptions(DEFAULT_DISPLAY$32);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -170699,7 +182715,7 @@ function Kinematics2DCanvas(props) {
 	});
 }
 // src/simulations/kinematics2d/Kinematics2DLab.tsx
-var DEFAULT_DISPLAY$27 = {
+var DEFAULT_DISPLAY$31 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -170710,7 +182726,7 @@ var DEFAULT_DISPLAY$27 = {
 function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
 	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$27);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$31);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -170764,7 +182780,7 @@ function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$27);
+		setDisplayOptions(DEFAULT_DISPLAY$31);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "kinematics2d-vectors") {
@@ -172367,7 +184383,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 	});
 }
 // src/simulations/circular/CircularMotionLab.tsx
-var DEFAULT_DISPLAY$26 = {
+var DEFAULT_DISPLAY$30 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -172378,7 +184394,7 @@ var DEFAULT_DISPLAY$26 = {
 function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
 	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$26);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$30);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -172424,7 +184440,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$26);
+		setDisplayOptions(DEFAULT_DISPLAY$30);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "circular-polar-vectors") {
@@ -174497,7 +186513,7 @@ function NewtonsLawsCanvas(props) {
 	});
 }
 // src/simulations/newtonsLaws/NewtonsLawsLab.tsx
-var DEFAULT_DISPLAY$25 = {
+var DEFAULT_DISPLAY$29 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -174508,7 +186524,7 @@ var DEFAULT_DISPLAY$25 = {
 function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims5 = SIMULATIONS.filter((s) => s.chapterId === "dynamics");
 	const simConfig = sims5.find((s) => s.id === activeSimId) ?? getSimulationById("newton-force-mass") ?? sims5[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$29);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -174575,7 +186591,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$25);
+		setDisplayOptions(DEFAULT_DISPLAY$29);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "newton-force-mass") {
@@ -176897,7 +188913,7 @@ function CommonForcesCanvas(props) {
 	});
 }
 // src/simulations/commonForces/CommonForcesLab.tsx
-var DEFAULT_DISPLAY$24 = {
+var DEFAULT_DISPLAY$28 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -176908,7 +188924,7 @@ var DEFAULT_DISPLAY$24 = {
 function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims6 = SIMULATIONS.filter((s) => s.chapterId === "common-forces");
 	const simConfig = sims6.find((s) => s.id === activeSimId) ?? getSimulationById("forces-gravity-tension") ?? sims6[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$28);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -176975,7 +188991,7 @@ function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$24);
+		setDisplayOptions(DEFAULT_DISPLAY$28);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "forces-gravity-tension") {
@@ -178174,7 +190190,7 @@ function drawTag$5(ctx, text, x, y, color, align = "center") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawGrid$7(ctx, w, h, zoom) {
+function drawGrid$11(ctx, w, h, zoom) {
 	const step = 36 * Math.max(.75, Math.min(1.4, zoom));
 	ctx.save();
 	ctx.strokeStyle = "#F1F5F9";
@@ -178252,7 +190268,7 @@ function WorkEnergyCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillRect(0, 0, w, h);
-		if (props.showGrid) drawGrid$7(ctx, w, h, props.zoom);
+		if (props.showGrid) drawGrid$11(ctx, w, h, props.zoom);
 		if (props.mode === "energy-work-theorem") {
 			if (props.workSubMode === "constant") {
 				const cRes = constantForceWork(props.constForceN, props.constDispM, props.constAngleDeg);
@@ -178884,7 +190900,7 @@ function WorkEnergyCanvas(props) {
 	});
 }
 // src/simulations/workEnergy/WorkEnergyLab.tsx
-var DEFAULT_DISPLAY$23 = {
+var DEFAULT_DISPLAY$27 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -178895,7 +190911,7 @@ var DEFAULT_DISPLAY$23 = {
 function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims7 = SIMULATIONS.filter((s) => s.chapterId === "work-energy");
 	const simConfig = sims7.find((s) => s.id === activeSimId) ?? getSimulationById("energy-work-theorem") ?? sims7[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$27);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -178955,7 +190971,7 @@ function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return Number((xMid + amp * Math.cos(tNow * 2.6)).toFixed(2));
 	})() : wellProbeX;
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$23);
+		setDisplayOptions(DEFAULT_DISPLAY$27);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "energy-work-theorem") {
@@ -179947,7 +191963,7 @@ function drawTag$4(ctx, text, x, y, color, align = "center") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawGrid$6(ctx, w, h, zoom) {
+function drawGrid$10(ctx, w, h, zoom) {
 	const step = 36 * Math.max(.75, Math.min(1.4, zoom));
 	ctx.save();
 	ctx.strokeStyle = "#F1F5F9";
@@ -180025,7 +192041,7 @@ function MomentumCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillRect(0, 0, w, h);
-		if (props.showGrid) drawGrid$6(ctx, w, h, props.zoom);
+		if (props.showGrid) drawGrid$10(ctx, w, h, props.zoom);
 		if (props.mode === "momentum-impulse-conservation") {
 			if (props.impulseSubMode === "impulse") {
 				const res = impulseMomentumTheorem(props.impMassKg, props.impVInitMs, props.impPeakForceN, props.impDurationS, props.impShape);
@@ -180628,7 +192644,7 @@ function MomentumCanvas(props) {
 	});
 }
 // src/simulations/momentum/MomentumLab.tsx
-var DEFAULT_DISPLAY$22 = {
+var DEFAULT_DISPLAY$26 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -180639,7 +192655,7 @@ var DEFAULT_DISPLAY$22 = {
 function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims8 = SIMULATIONS.filter((s) => s.chapterId === "momentum");
 	const simConfig = sims8.find((s) => s.id === activeSimId) ?? getSimulationById("momentum-impulse-conservation") ?? sims8[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$26);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -180696,7 +192712,7 @@ function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$22);
+		setDisplayOptions(DEFAULT_DISPLAY$26);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "momentum-impulse-conservation") {
@@ -182477,7 +194493,7 @@ function RotationalCanvas(props) {
 	});
 }
 // src/simulations/rotational/RotationalLab.tsx
-var DEFAULT_DISPLAY$21 = {
+var DEFAULT_DISPLAY$25 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -182488,7 +194504,7 @@ var DEFAULT_DISPLAY$21 = {
 function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims9 = SIMULATIONS.filter((s) => s.chapterId === "rotational-motion");
 	const simConfig = sims9.find((s) => s.id === activeSimId) ?? getSimulationById("rotational-angular-kinematics") ?? sims9[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.6);
@@ -182534,7 +194550,7 @@ function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$21);
+		setDisplayOptions(DEFAULT_DISPLAY$25);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "rotational-angular-kinematics") {
@@ -184173,7 +196189,7 @@ function TorqueAngularCanvas(props) {
 	});
 }
 // src/simulations/torqueAngular/TorqueAngularLab.tsx
-var DEFAULT_DISPLAY$20 = {
+var DEFAULT_DISPLAY$24 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -184184,7 +196200,7 @@ var DEFAULT_DISPLAY$20 = {
 function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims10 = SIMULATIONS.filter((s) => s.chapterId === "torque-angular-momentum");
 	const simConfig = sims10.find((s) => s.id === activeSimId) ?? getSimulationById("torque-moment-arm") ?? sims10[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -184238,7 +196254,7 @@ function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) 
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$20);
+		setDisplayOptions(DEFAULT_DISPLAY$24);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "torque-moment-arm") {
@@ -186173,7 +198189,7 @@ function MomentOfInertiaCanvas(props) {
 	});
 }
 // src/simulations/momentOfInertia/MomentOfInertiaLab.tsx
-var DEFAULT_DISPLAY$19 = {
+var DEFAULT_DISPLAY$23 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -186184,7 +198200,7 @@ var DEFAULT_DISPLAY$19 = {
 function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims11 = SIMULATIONS.filter((s) => s.chapterId === "moment-of-inertia");
 	const simConfig = sims11.find((s) => s.id === activeSimId) ?? getSimulationById("inertia-discrete-continuous") ?? sims11[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -186241,7 +198257,7 @@ function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$19);
+		setDisplayOptions(DEFAULT_DISPLAY$23);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(1.2);
@@ -188325,7 +200341,7 @@ function RigidBodyCanvas(props) {
 	});
 }
 // src/simulations/rigidBody/RigidBodyLab.tsx
-var DEFAULT_DISPLAY$18 = {
+var DEFAULT_DISPLAY$22 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -188336,7 +200352,7 @@ var DEFAULT_DISPLAY$18 = {
 function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims12 = SIMULATIONS.filter((s) => s.chapterId === "rigid-body-dynamics");
 	const simConfig = sims12.find((s) => s.id === activeSimId) ?? getSimulationById("rb-translation-rolling") ?? sims12[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -188392,7 +200408,7 @@ function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		simConfig.id
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$18);
+		setDisplayOptions(DEFAULT_DISPLAY$22);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(simConfig.id === "rb-euler-dzhanibekov" ? 1.6 : .8);
@@ -190072,7 +202088,7 @@ function StaticsCanvas(props) {
 	});
 }
 // src/simulations/statics/StaticsLab.tsx
-var DEFAULT_DISPLAY$17 = {
+var DEFAULT_DISPLAY$21 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -190083,7 +202099,7 @@ var DEFAULT_DISPLAY$17 = {
 function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims13 = SIMULATIONS.filter((s) => s.chapterId === "statics");
 	const simConfig = sims13.find((s) => s.id === activeSimId) ?? getSimulationById("statics-concurrent-couples") ?? sims13[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
 	const [concSubMode, setConcSubMode] = (0, import_react.useState)("concurrent-cables");
 	const [cableMass, setCableMass] = (0, import_react.useState)(12);
 	const [alphaDeg, setAlphaDeg] = (0, import_react.useState)(37);
@@ -190123,7 +202139,7 @@ function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [blockSlopeDeg, setBlockSlopeDeg] = (0, import_react.useState)(22);
 	const [blockMu, setBlockMu] = (0, import_react.useState)(.55);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$17);
+		setDisplayOptions(DEFAULT_DISPLAY$21);
 		if (simConfig.id === "statics-concurrent-couples") {
 			setConcSubMode("concurrent-cables");
 			setCableMass(12);
@@ -192150,7 +204166,7 @@ function ElasticityCanvas(props) {
 	});
 }
 // src/simulations/elasticity/ElasticityLab.tsx
-var DEFAULT_DISPLAY$16 = {
+var DEFAULT_DISPLAY$20 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -192161,7 +204177,7 @@ var DEFAULT_DISPLAY$16 = {
 function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims14 = SIMULATIONS.filter((s) => s.chapterId === "elasticity");
 	const simConfig = sims14.find((s) => s.id === activeSimId) ?? getSimulationById("elasticity-stress-poisson") ?? sims14[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
 	const [stressSubMode, setStressSubMode] = (0, import_react.useState)("tensile-poisson");
 	const [axialForceKN, setAxialForceKN] = (0, import_react.useState)(40);
 	const [barLengthM, setBarLengthM] = (0, import_react.useState)(2);
@@ -192190,7 +204206,7 @@ function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [colWidthMm, setColWidthMm] = (0, import_react.useState)(24);
 	const [colLoadKN, setColLoadKN] = (0, import_react.useState)(18);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$16);
+		setDisplayOptions(DEFAULT_DISPLAY$20);
 		if (simConfig.id === "elasticity-stress-poisson") {
 			setStressSubMode("tensile-poisson");
 			setAxialForceKN(40);
@@ -194157,7 +206173,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 	});
 }
 // src/simulations/gravitation/GravitationLab.tsx
-var DEFAULT_DISPLAY$15 = {
+var DEFAULT_DISPLAY$19 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -194168,7 +206184,7 @@ var DEFAULT_DISPLAY$15 = {
 function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims15 = SIMULATIONS.filter((s) => s.chapterId === "gravitation");
 	const simConfig = sims15.find((s) => s.id === activeSimId) ?? getSimulationById("grav-universal-field") ?? sims15[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
 	const [univSubMode, setUnivSubMode] = (0, import_react.useState)("two-body");
 	const [planetMass_1e24, setPlanetMass_1e24] = (0, import_react.useState)(5.97);
 	const [probeMassKg, setProbeMassKg] = (0, import_react.useState)(500);
@@ -194187,7 +206203,7 @@ function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [poissonModel, setPoissonModel] = (0, import_react.useState)("central-cavity");
 	const [selfModel, setSelfModel] = (0, import_react.useState)("uniform-sphere");
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$15);
+		setDisplayOptions(DEFAULT_DISPLAY$19);
 		if (simConfig.id === "grav-universal-field") {
 			setUnivSubMode("two-body");
 			setPlanetMass_1e24(5.97);
@@ -195987,7 +208003,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 	});
 }
 // src/simulations/centralForce/CentralForceLab.tsx
-var DEFAULT_DISPLAY$14 = {
+var DEFAULT_DISPLAY$18 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -195998,7 +208014,7 @@ var DEFAULT_DISPLAY$14 = {
 function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims16 = SIMULATIONS.filter((s) => s.chapterId === "central-force-motion");
 	const simConfig = sims16.find((s) => s.id === activeSimId) ?? getSimulationById("cf-areal-effective") ?? sims16[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
 	const [arealSubMode, setArealSubMode] = (0, import_react.useState)("areal-conservation");
 	const [massKg, setMassKg] = (0, import_react.useState)(1.5);
 	const [radiusM, setRadiusM] = (0, import_react.useState)(2);
@@ -196018,7 +208034,7 @@ function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [impactParamB, setImpactParamB] = (0, import_react.useState)(1.4);
 	const [scatRepulsive, setScatRepulsive] = (0, import_react.useState)(true);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$14);
+		setDisplayOptions(DEFAULT_DISPLAY$18);
 		if (simConfig.id === "cf-areal-effective") {
 			setArealSubMode("areal-conservation");
 			setMassKg(1.5);
@@ -197664,7 +209680,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 	});
 }
 // src/simulations/orbitalMechanics/OrbitalMechanicsLab.tsx
-var DEFAULT_DISPLAY$13 = {
+var DEFAULT_DISPLAY$17 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -197675,7 +209691,7 @@ var DEFAULT_DISPLAY$13 = {
 function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims17 = SIMULATIONS.filter((s) => s.chapterId === "orbital-mechanics");
 	const simConfig = sims17.find((s) => s.id === activeSimId) ?? getSimulationById("orb-two-body-kepler") ?? sims17[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
 	const [tbSubMode, setTbSubMode] = (0, import_react.useState)("two-body");
 	const [m1Solar, setM1Solar] = (0, import_react.useState)(2.4);
 	const [m2Solar, setM2Solar] = (0, import_react.useState)(.8);
@@ -197704,7 +209720,7 @@ function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle 
 	const [precAdvanceDeg, setPrecAdvanceDeg] = (0, import_react.useState)(18);
 	const [precOrbits, setPrecOrbits] = (0, import_react.useState)(5);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$13);
+		setDisplayOptions(DEFAULT_DISPLAY$17);
 		if (simConfig.id === "orb-two-body-kepler") {
 			setTbSubMode("two-body");
 			setM1Solar(2.4);
@@ -199416,7 +211432,7 @@ function ShmCanvas(props) {
 	});
 }
 // src/simulations/shm/ShmLab.tsx
-var DEFAULT_DISPLAY$12 = {
+var DEFAULT_DISPLAY$16 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -199427,7 +211443,7 @@ var DEFAULT_DISPLAY$12 = {
 function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims18 = SIMULATIONS.filter((s) => s.chapterId === "oscillations");
 	const simConfig = sims18.find((s) => s.id === activeSimId) ?? getSimulationById("shm-kinematics-energy") ?? sims18[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.4);
@@ -199472,7 +211488,7 @@ function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$12);
+		setDisplayOptions(DEFAULT_DISPLAY$16);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.4);
@@ -200912,7 +212928,7 @@ function DampedForcedCanvas(props) {
 	});
 }
 // src/simulations/dampedForced/DampedForcedLab.tsx
-var DEFAULT_DISPLAY$11 = {
+var DEFAULT_DISPLAY$15 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -200923,7 +212939,7 @@ var DEFAULT_DISPLAY$11 = {
 function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims19 = SIMULATIONS.filter((s) => s.chapterId === "damped-forced-oscillations");
 	const simConfig = sims19.find((s) => s.id === activeSimId) ?? getSimulationById("df-damped-regimes") ?? sims19[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.5);
@@ -200950,7 +212966,7 @@ function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$11);
+		setDisplayOptions(DEFAULT_DISPLAY$15);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.5);
@@ -202218,7 +214234,7 @@ function CoupledOscillationsCanvas(props) {
 	});
 }
 // src/simulations/coupledOscillations/CoupledOscillationsLab.tsx
-var DEFAULT_DISPLAY$10 = {
+var DEFAULT_DISPLAY$14 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -202229,7 +214245,7 @@ var DEFAULT_DISPLAY$10 = {
 function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims20 = SIMULATIONS.filter((s) => s.chapterId === "coupled-oscillations");
 	const simConfig = sims20.find((s) => s.id === activeSimId) ?? getSimulationById("co-two-spring-modes") ?? sims20[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -202263,7 +214279,7 @@ function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTit
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$10);
+		setDisplayOptions(DEFAULT_DISPLAY$14);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -203539,7 +215555,7 @@ function MechanicalWavesCanvas(props) {
 	});
 }
 // src/simulations/mechanicalWaves/MechanicalWavesLab.tsx
-var DEFAULT_DISPLAY$9 = {
+var DEFAULT_DISPLAY$13 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -203550,7 +215566,7 @@ var DEFAULT_DISPLAY$9 = {
 function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims21 = SIMULATIONS.filter((s) => s.chapterId === "mechanical-waves");
 	const simConfig = sims21.find((s) => s.id === activeSimId) ?? getSimulationById("mw-traveling-string") ?? sims21[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -203597,7 +215613,7 @@ function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$9);
+		setDisplayOptions(DEFAULT_DISPLAY$13);
 		setIsPlaying(true);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -204992,7 +217008,7 @@ function AcceleratingFramesCanvas(props) {
 	});
 }
 // src/simulations/acceleratingFrames/AcceleratingFramesLab.tsx
-var DEFAULT_DISPLAY$8 = {
+var DEFAULT_DISPLAY$12 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -205003,7 +217019,7 @@ var DEFAULT_DISPLAY$8 = {
 function AcceleratingFramesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims22 = SIMULATIONS.filter((s) => s.chapterId === "accelerating-frames");
 	const simConfig = sims22.find((s) => s.id === activeSimId) ?? getSimulationById("af-translating-elevator") ?? sims22[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -206580,7 +218596,7 @@ function CalculusVariationsCanvas(props) {
 	});
 }
 // src/simulations/calculusVariations/CalculusVariationsLab.tsx
-var DEFAULT_DISPLAY$7 = {
+var DEFAULT_DISPLAY$11 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -206591,7 +218607,7 @@ var DEFAULT_DISPLAY$7 = {
 function CalculusVariationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims23 = SIMULATIONS.filter((s) => s.chapterId === "calculus-of-variations");
 	const simConfig = sims23.find((s) => s.id === activeSimId) ?? getSimulationById("cv-functionals-variation") ?? sims23[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -208514,7 +220530,7 @@ function LagrangianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/lagrangianMechanics/LagrangianMechanicsLab.tsx
-var DEFAULT_DISPLAY$6 = {
+var DEFAULT_DISPLAY$10 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -208525,7 +220541,7 @@ var DEFAULT_DISPLAY$6 = {
 function LagrangianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims24 = SIMULATIONS.filter((s) => s.chapterId === "lagrangian-mechanics");
 	const simConfig = sims24.find((s) => s.id === activeSimId) ?? getSimulationById("lm-coords-virtual-work") ?? sims24[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -209857,7 +221873,7 @@ function drawSpringSegment(ctx, x1, y1, x2, y2, coils, amplitudePx, color) {
 	ctx.stroke();
 	ctx.restore();
 }
-function drawGrid$5(ctx, w, h, step = 32) {
+function drawGrid$9(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -209915,7 +221931,7 @@ function SymmetryConservationCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$5(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$9(ctx, w, h);
 		ctx.font = "600 11px system-ui, -apple-system, sans-serif";
 		const pad = 16;
 		if (props.mode === "sc-continuous-noether") {
@@ -210691,7 +222707,7 @@ function SymmetryConservationCanvas(props) {
 	});
 }
 // src/simulations/symmetryConservation/SymmetryConservationLab.tsx
-var DEFAULT_DISPLAY$5 = {
+var DEFAULT_DISPLAY$9 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -210707,7 +222723,7 @@ function getSampleIndex$5(tS, tMax, length) {
 function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims25 = SIMULATIONS.filter((s) => s.chapterId === "symmetry-conservation");
 	const simConfig = sims25.find((s) => s.id === activeSimId) ?? getSimulationById("sc-continuous-noether") ?? sims25[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -211658,7 +223674,7 @@ function drawArrow$2(ctx, x1, y1, x2, y2, color, width = 2, dashed = false) {
 	ctx.fill();
 	ctx.restore();
 }
-function drawGrid$4(ctx, w, h, step = 32) {
+function drawGrid$8(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -211676,7 +223692,7 @@ function drawGrid$4(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$4(ctx, x, y, w, h) {
+function drawCard$8(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -211727,7 +223743,7 @@ function HamiltonianMechanicsCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$4(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$8(ctx, w, h);
 		ctx.font = "600 11px system-ui, -apple-system, sans-serif";
 		const pad = 16;
 		if (props.mode === "hm-phase-portrait") {
@@ -211747,7 +223763,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const topX = pad;
 			const topY = pad;
 			const topW = w - 32;
-			drawCard$4(ctx, topX, topY, topW, topH);
+			drawCard$8(ctx, topX, topY, topW, topH);
 			const qRange = Math.max(res.qMax - res.qMin, Math.max(...res.points.map((pt) => Math.abs(pt.q))) * 2.2);
 			const qCenter = 0;
 			const qSpan = qRange;
@@ -211851,7 +223867,7 @@ function HamiltonianMechanicsCanvas(props) {
 			ctx.restore();
 			const botY = topY + topH + pad;
 			const botH = h - botY - pad;
-			drawCard$4(ctx, topX, botY, topW, botH);
+			drawCard$8(ctx, topX, botY, topW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -211925,7 +223941,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const topX = pad;
 			const topY = pad;
 			const topW = w - 32;
-			drawCard$4(ctx, topX, topY, topW, topH);
+			drawCard$8(ctx, topX, topY, topW, topH);
 			const qSpan = 6.2;
 			const pSpan = 8.4;
 			const ox = topX + topW / 2;
@@ -211994,7 +224010,7 @@ function HamiltonianMechanicsCanvas(props) {
 			ctx.restore();
 			const botY = topY + topH + pad;
 			const botH = h - botY - pad;
-			drawCard$4(ctx, topX, botY, topW, botH);
+			drawCard$8(ctx, topX, botY, topW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -212062,8 +224078,8 @@ function HamiltonianMechanicsCanvas(props) {
 			const cur = res.points[idx];
 			const halfW = (w - 48) / 2;
 			const topH = Math.round((h - 48) * .56);
-			drawCard$4(ctx, pad, pad, halfW, topH);
-			drawCard$4(ctx, 32 + halfW, pad, halfW, topH);
+			drawCard$8(ctx, pad, pad, halfW, topH);
+			drawCard$8(ctx, 32 + halfW, pad, halfW, topH);
 			const qMaxAbs = Math.max(1.5, Math.max(...res.points.map((pt) => Math.abs(pt.q))) * 1.25);
 			const pMaxAbs = Math.max(2, Math.max(...res.points.map((pt) => Math.abs(pt.p))) * 1.25);
 			const PMaxAbs = Math.max(2, Math.max(...res.points.map((pt) => Math.abs(pt.transformedP))) * 1.25);
@@ -212135,7 +224151,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const botY = 32 + topH;
 			const botH = h - botY - pad;
 			const botW = w - 32;
-			drawCard$4(ctx, pad, botY, botW, botH);
+			drawCard$8(ctx, pad, botY, botW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -212191,7 +224207,7 @@ function HamiltonianMechanicsCanvas(props) {
 				const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const topH = Math.round((h - 48) * .62);
-				drawCard$4(ctx, pad, pad, w - 32, topH);
+				drawCard$8(ctx, pad, pad, w - 32, topH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -212257,7 +224273,7 @@ function HamiltonianMechanicsCanvas(props) {
 				ctx.restore();
 				const botY = 32 + topH;
 				const botH = h - botY - pad;
-				drawCard$4(ctx, pad, botY, w - 32, botH);
+				drawCard$8(ctx, pad, botY, w - 32, botH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -212321,7 +224337,7 @@ function HamiltonianMechanicsCanvas(props) {
 				const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const topH = Math.round((h - 48) * .6);
-				drawCard$4(ctx, pad, pad, w - 32, topH);
+				drawCard$8(ctx, pad, pad, w - 32, topH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -212354,7 +224370,7 @@ function HamiltonianMechanicsCanvas(props) {
 				ctx.restore();
 				const botY = 32 + topH;
 				const botH = h - botY - pad;
-				drawCard$4(ctx, pad, botY, w - 32, botH);
+				drawCard$8(ctx, pad, botY, w - 32, botH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -212418,7 +224434,7 @@ function HamiltonianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/hamiltonianMechanics/HamiltonianMechanicsLab.tsx
-var DEFAULT_DISPLAY$4 = {
+var DEFAULT_DISPLAY$8 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -212434,7 +224450,7 @@ function getSampleIndex$3(tS, tMax, length) {
 function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims26 = SIMULATIONS.filter((s) => s.chapterId === "hamiltonian-mechanics");
 	const simConfig = sims26.find((s) => s.id === activeSimId) ?? getSimulationById("hm-phase-portrait") ?? sims26[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -213463,7 +225479,7 @@ function solveNonlinearDuffingResonance(params) {
 	};
 }
 // src/simulations/perturbationTheory/PerturbationTheoryCanvas.tsx
-function drawGrid$3(ctx, w, h, step = 32) {
+function drawGrid$7(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -213481,7 +225497,7 @@ function drawGrid$3(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$3(ctx, x, y, w, h) {
+function drawCard$7(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -213532,7 +225548,7 @@ function PerturbationTheoryCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$3(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$7(ctx, w, h);
 		const pad = 14;
 		const gap = 12;
 		const cardY = pad;
@@ -213549,7 +225565,7 @@ function PerturbationTheoryCanvas(props) {
 			const leftW = Math.round((w - 28 - gap) * .6);
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
-			drawCard$3(ctx, pad, cardY, leftW, cardH);
+			drawCard$7(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Duffing x(t)", 26, 34);
@@ -213655,7 +225671,7 @@ function PerturbationTheoryCanvas(props) {
 				ctx.fillText(`t = ${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
 				ctx.textAlign = "left";
 			}
-			drawCard$3(ctx, rightX, cardY, rightW, cardH);
+			drawCard$7(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Secular Error", rightX + 12, 34);
@@ -213731,7 +225747,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$3(ctx, pad, cardY, leftW, cardH);
+				drawCard$7(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Lindstedt vs Exact", 26, 34);
@@ -213811,7 +225827,7 @@ function PerturbationTheoryCanvas(props) {
 					ctx.fillText(`t = ${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
 					ctx.textAlign = "left";
 				}
-				drawCard$3(ctx, rightX, cardY, rightW, cardH);
+				drawCard$7(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Phase Orbit (x, v/ω)", rightX + 12, 34);
@@ -213863,7 +225879,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$3(ctx, pad, cardY, leftW, cardH);
+				drawCard$7(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Van der Pol x(t)", 26, 34);
@@ -213929,7 +225945,7 @@ function PerturbationTheoryCanvas(props) {
 				ctx.restore();
 				ctx.strokeStyle = "#94A3B8";
 				ctx.strokeRect(px0, py0, pw, ph);
-				drawCard$3(ctx, rightX, cardY, rightW, cardH);
+				drawCard$7(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Phase Limit Cycle", rightX + 12, 34);
@@ -213985,7 +226001,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$3(ctx, pad, cardY, leftW, cardH);
+				drawCard$7(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Adiabatic Action I & E", 26, 34);
@@ -214074,7 +226090,7 @@ function PerturbationTheoryCanvas(props) {
 					ctx.fillText(`${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
 					ctx.textAlign = "left";
 				}
-				drawCard$3(ctx, rightX, cardY, rightW, cardH);
+				drawCard$7(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Phase-Space Ellipse", rightX + 12, 34);
@@ -214133,7 +226149,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$3(ctx, pad, cardY, leftW, cardH);
+				drawCard$7(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Bare J vs Canonical J'", 26, 34);
@@ -214198,7 +226214,7 @@ function PerturbationTheoryCanvas(props) {
 					ctx.fillText(hi.toFixed(2), 20, 70);
 					ctx.fillText(lo.toFixed(2), 20, py0 + ph - 2);
 				}
-				drawCard$3(ctx, rightX, cardY, rightW, cardH);
+				drawCard$7(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Perturbed Phase Orbit", rightX + 12, 34);
@@ -214249,7 +226265,7 @@ function PerturbationTheoryCanvas(props) {
 			const leftW = Math.round((w - 28 - gap) * .58);
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
-			drawCard$3(ctx, pad, cardY, leftW, cardH);
+			drawCard$7(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Duffing Response A(Ω)", 26, 34);
@@ -214347,7 +226363,7 @@ function PerturbationTheoryCanvas(props) {
 				ctx.fillText(`${res.omegaMax.toFixed(1)}`, px0 + pw, py0 + ph + 14);
 				ctx.textAlign = "left";
 			}
-			drawCard$3(ctx, rightX, cardY, rightW, cardH);
+			drawCard$7(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Steady-State x(t)", rightX + 12, 34);
@@ -214422,7 +226438,7 @@ function PerturbationTheoryCanvas(props) {
 	});
 }
 // src/simulations/perturbationTheory/PerturbationTheoryLab.tsx
-var DEFAULT_DISPLAY$3 = {
+var DEFAULT_DISPLAY$7 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -214438,7 +226454,7 @@ function getSampleIndex$1(tS, tMax, length) {
 function PerturbationTheoryLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims27 = SIMULATIONS.filter((s) => s.chapterId === "perturbation-theory");
 	const simConfig = sims27.find((s) => s.id === activeSimId) ?? getSimulationById("pt-regular-secular") ?? sims27[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -215725,7 +227741,7 @@ function solveChirikovStandardMap(params) {
 	};
 }
 // src/simulations/nonlinearDynamics/NonlinearDynamicsCanvas.tsx
-function drawGrid$2(ctx, w, h, step = 32) {
+function drawGrid$6(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -215743,7 +227759,7 @@ function drawGrid$2(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$2(ctx, x, y, w, h) {
+function drawCard$6(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -215794,7 +227810,7 @@ function NonlinearDynamicsCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$2(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$6(ctx, w, h);
 		const pad = 14;
 		const gap = 12;
 		const cardY = pad;
@@ -215811,7 +227827,7 @@ function NonlinearDynamicsCanvas(props) {
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
 			const idx = getSampleIndex(props.timeS, res.tMax, res.primaryTrajectory.length);
-			drawCard$2(ctx, pad, cardY, leftW, cardH);
+			drawCard$6(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText(res.kind === "van-der-pol" ? "Van der Pol Phase Plane" : "Double-Well Phase Plane", 26, 34);
@@ -215908,7 +227924,7 @@ function NonlinearDynamicsCanvas(props) {
 				ctx.fillText("x", pad + leftW - 22, cy - 5);
 				ctx.fillText("v", cx + 6, 56);
 			}
-			drawCard$2(ctx, rightX, cardY, rightW, cardH);
+			drawCard$6(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Jacobian (τ, Δ) Plane", rightX + 12, 34);
@@ -215994,7 +228010,7 @@ function NonlinearDynamicsCanvas(props) {
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
 			const idx = getSampleIndex(props.timeS, res.tMax, res.orbit.length);
-			drawCard$2(ctx, pad, cardY, leftW, cardH);
+			drawCard$6(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText({
@@ -216045,7 +228061,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.font = "10px Inter, system-ui, sans-serif";
 			ctx.fillText("r = 0", rToX(0) + 4, 58);
 			ctx.fillText(`r = ${res.r.toFixed(2)}`, Math.min(gx1 - 46, activeRx + 5), cardY + cardH - 12);
-			drawCard$2(ctx, rightX, cardY, rightW, cardH);
+			drawCard$6(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText(res.kind === "hopf" ? "Hopf Phase Orbit" : "Live Flow x(t)", rightX + 12, 34);
@@ -216136,7 +228152,7 @@ function NonlinearDynamicsCanvas(props) {
 				const rightX = pad + leftW + gap;
 				const rightW = w - rightX - pad;
 				const idx = getSampleIndex(props.timeS, res.tMax, res.samples.length);
-				drawCard$2(ctx, pad, cardY, leftW, cardH);
+				drawCard$6(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 12px Inter, system-ui, sans-serif";
 				ctx.fillText("Lorenz Attractor (x, z)", 26, 34);
@@ -216180,7 +228196,7 @@ function NonlinearDynamicsCanvas(props) {
 					ctx.arc(toPxX(cur.xA), toPxZ(cur.zA), 4.8, 0, Math.PI * 2);
 					ctx.fill();
 				}
-				drawCard$2(ctx, rightX, cardY, rightW, cardH);
+				drawCard$6(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 12px Inter, system-ui, sans-serif";
 				ctx.fillText("Sensitivity ln(δ / δ₀)", rightX + 12, 34);
@@ -216242,7 +228258,7 @@ function NonlinearDynamicsCanvas(props) {
 			const leftW = Math.round((w - 28 - gap) * .56);
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
-			drawCard$2(ctx, pad, cardY, leftW, cardH);
+			drawCard$6(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Feigenbaum Cascade", 26, 34);
@@ -216276,7 +228292,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.fillText("2.5", gx0, cardY + cardH - 10);
 			ctx.fillText("3.57", rToX(3.57) - 10, cardY + cardH - 10);
 			ctx.fillText("4.0", gx1 - 16, cardY + cardH - 10);
-			drawCard$2(ctx, rightX, cardY, rightW, cardH);
+			drawCard$6(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Cobweb Map", rightX + 12, 34);
@@ -216337,7 +228353,7 @@ function NonlinearDynamicsCanvas(props) {
 			const tSpan = res.samples.length > 0 ? res.samples[res.samples.length - 1].t - res.samples[0].t : 10;
 			const idx = getSampleIndex(props.timeS, Math.max(2, tSpan), res.samples.length);
 			const cur = res.samples[idx];
-			drawCard$2(ctx, pad, cardY, leftW, cardH);
+			drawCard$6(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Driven Pendulum", 26, 34);
@@ -216367,7 +228383,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(bobX, bobY, 10, 0, Math.PI * 2);
 			ctx.fill();
-			drawCard$2(ctx, rightX, cardY, rightW, cardH);
+			drawCard$6(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Poincaré Section", rightX + 12, 34);
@@ -216424,7 +228440,7 @@ function NonlinearDynamicsCanvas(props) {
 			const rightW = w - rightX - pad;
 			const idx = getSampleIndex(props.timeS, res.tMax, res.samples.length);
 			const cur = res.samples[idx];
-			drawCard$2(ctx, pad, cardY, leftW, cardH);
+			drawCard$6(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Twin Double Pendulums", 26, 34);
@@ -216482,7 +228498,7 @@ function NonlinearDynamicsCanvas(props) {
 				ctx.arc(ax2, ay2, 7.5, 0, Math.PI * 2);
 				ctx.fill();
 			}
-			drawCard$2(ctx, rightX, cardY, rightW, cardH);
+			drawCard$6(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Phase Divergence", rightX + 12, 34);
@@ -216530,7 +228546,7 @@ function NonlinearDynamicsCanvas(props) {
 		const leftW = Math.round((w - 28 - gap) * .72);
 		const rightX = pad + leftW + gap;
 		const rightW = w - rightX - pad;
-		drawCard$2(ctx, pad, cardY, leftW, cardH);
+		drawCard$6(ctx, pad, cardY, leftW, cardH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 12px Inter, system-ui, sans-serif";
 		ctx.fillText("Chirikov Standard Map", 26, 34);
@@ -216553,7 +228569,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.fillStyle = pt.isRegularHint ? "#2563EB" : "#DC2626";
 			ctx.fillRect(mapX(pt.theta), mapY(pt.p), 1.8, 1.8);
 		}
-		drawCard$2(ctx, rightX, cardY, rightW, cardH);
+		drawCard$6(ctx, rightX, cardY, rightW, cardH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 12px Inter, system-ui, sans-serif";
 		ctx.fillText("KAM Tori Share", rightX + 12, 34);
@@ -216582,7 +228598,7 @@ function NonlinearDynamicsCanvas(props) {
 	});
 }
 // src/simulations/nonlinearDynamics/NonlinearDynamicsLab.tsx
-var DEFAULT_DISPLAY$2 = {
+var DEFAULT_DISPLAY$6 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -216593,7 +228609,7 @@ var DEFAULT_DISPLAY$2 = {
 function NonlinearDynamicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims28 = SIMULATIONS.filter((s) => s.chapterId === "nonlinear-dynamics-chaos");
 	const simConfig = sims28.find((s) => s.id === activeSimId) ?? getSimulationById("nd-phase-stability") ?? sims28[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -217195,7 +229211,7 @@ function solveContinuumWaveSpeeds(input) {
 	};
 }
 // src/simulations/continuumMechanics/ContinuumMechanicsCanvas.tsx
-function drawGrid$1(ctx, w, h, step = 32) {
+function drawGrid$5(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -217213,7 +229229,7 @@ function drawGrid$1(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$1(ctx, x, y, w, h) {
+function drawCard$5(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -217283,7 +229299,7 @@ function ContinuumMechanicsCanvas(props) {
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$1(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$5(ctx, w, h);
 		const pad = 12;
 		if (props.mode === "cm-kinematics-strain") {
 			const animFrac = .5 + .5 * Math.sin(props.timeS * 1.3);
@@ -217295,7 +229311,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .57);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Deformation Gradient x = F X", 24, 32);
@@ -217372,7 +229388,7 @@ function ContinuumMechanicsCanvas(props) {
 				ctx.fillText("Fiber dx = F dX", defTip.x - 36, Math.max(50, defTip.y - 8));
 			}
 			const rx = 24 + leftW;
-			drawCard$1(ctx, rx, pad, rightW, cardH);
+			drawCard$5(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Finite E vs Linear ε", rx + 12, 32);
@@ -217436,7 +229452,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .5);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Cauchy Cut Plane t = σ n̂", 24, 32);
@@ -217483,7 +229499,7 @@ function ContinuumMechanicsCanvas(props) {
 				ctx.fillText(`τ_n = ${res.tauN.toFixed(1)} MPa`, 24, pad + cardH - 12);
 			}
 			const rx = 24 + leftW;
-			drawCard$1(ctx, rx, pad, rightW, cardH);
+			drawCard$5(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Mohr's Stress Circle", rx + 12, 32);
@@ -217541,7 +229557,7 @@ function ContinuumMechanicsCanvas(props) {
 				const topH = Math.round((h - 36) * .52);
 				const botH = h - 36 - topH;
 				const fullW = w - 24;
-				drawCard$1(ctx, pad, pad, fullW, topH);
+				drawCard$5(ctx, pad, pad, fullW, topH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 				ctx.fillText("Venturi Continuity (A₁v₁ = A₂v₂)", 24, 32);
@@ -217606,7 +229622,7 @@ function ContinuumMechanicsCanvas(props) {
 					}
 				}
 				const by = 24 + topH;
-				drawCard$1(ctx, pad, by, fullW, botH);
+				drawCard$5(ctx, pad, by, fullW, botH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 				ctx.fillText("Bernoulli Trade-Off: Static p(x) vs Dynamic ½ρv²", 24, by + 20);
@@ -217649,7 +229665,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .54);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Rankine Vortex & Circulation Γ", 24, 32);
@@ -217693,7 +229709,7 @@ function ContinuumMechanicsCanvas(props) {
 			ctx.font = "bold 10px Inter, system-ui, sans-serif";
 			ctx.fillText(`Core ω_z = ${vRes.coreVorticity.toFixed(2)} s⁻¹`, 24, pad + cardH - 12);
 			const rx = 24 + leftW;
-			drawCard$1(ctx, rx, pad, rightW, cardH);
+			drawCard$5(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Speed Profile v_θ(r)", rx + 12, 32);
@@ -217736,7 +229752,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .58);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Navier-Stokes Channel u(y)", 24, 32);
@@ -217802,7 +229818,7 @@ function ContinuumMechanicsCanvas(props) {
 			ctx.font = "10px Inter, system-ui, sans-serif";
 			ctx.fillText("No-slip wall: u(-h) = 0", 26, pad + cardH - 12);
 			const rx = 24 + leftW;
-			drawCard$1(ctx, rx, pad, rightW, cardH);
+			drawCard$5(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Shear Stress τ(y)", rx + 12, 32);
@@ -217837,7 +229853,7 @@ function ContinuumMechanicsCanvas(props) {
 		});
 		const fullW = w - 24;
 		const halfH = Math.round((h - 36) * .5);
-		drawCard$1(ctx, pad, pad, fullW, halfH);
+		drawCard$5(ctx, pad, pad, fullW, halfH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 		ctx.fillText(`Longitudinal P-Wave (c_P = ${wRes.cP.toFixed(0)} m/s)`, 24, 32);
@@ -217858,7 +229874,7 @@ function ContinuumMechanicsCanvas(props) {
 			ctx.stroke();
 		}
 		const by = 24 + halfH;
-		drawCard$1(ctx, pad, by, fullW, halfH);
+		drawCard$5(ctx, pad, by, fullW, halfH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 		ctx.fillText(`Transverse Shear S-Wave (c_S = ${wRes.cS.toFixed(0)} m/s)`, 24, by + 20);
@@ -217899,7 +229915,7 @@ function ContinuumMechanicsCanvas(props) {
 	});
 }
 // src/simulations/continuumMechanics/ContinuumMechanicsLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$5 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -217910,7 +229926,7 @@ var DEFAULT_DISPLAY$1 = {
 function ContinuumMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims29 = SIMULATIONS.filter((s) => s.chapterId === "continuum-mechanics");
 	const simConfig = sims29.find((s) => s.id === activeSimId) ?? getSimulationById("cm-kinematics-strain") ?? sims29[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -218342,7 +230358,7 @@ function solveRelativisticDynamics(input) {
 	};
 }
 // src/simulations/specialRelativity/SpecialRelativityCanvas.tsx
-function drawGrid(ctx, w, h, step = 32) {
+function drawGrid$4(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -218360,7 +230376,7 @@ function drawGrid(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard(ctx, x, y, w, h) {
+function drawCard$4(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -218434,7 +230450,7 @@ function SpecialRelativityCanvas(props) {
 		const H = size.height;
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, W, H);
-		if (props.displayOptions.showGrid) drawGrid(ctx, W, H, 32);
+		if (props.displayOptions.showGrid) drawGrid$4(ctx, W, H, 32);
 		if (props.mode === "sr-lorentz-minkowski") {
 			const res = solveLorentzBoost({
 				x: props.eventX,
@@ -218444,7 +230460,7 @@ function SpecialRelativityCanvas(props) {
 			const pad = 16;
 			const plotW = W - 32;
 			const plotH = H - 32;
-			drawCard(ctx, pad, pad, plotW, plotH);
+			drawCard$4(ctx, pad, pad, plotW, plotH);
 			const cx = pad + plotW * .5;
 			const cy = pad + plotH * .54;
 			const range = 7.5;
@@ -218590,7 +230606,7 @@ function SpecialRelativityCanvas(props) {
 			const leftW = (W - 48) * .42;
 			const rightX = 32 + leftW;
 			const rightW = W - rightX - pad;
-			drawCard(ctx, pad, pad, leftW, topH);
+			drawCard$4(ctx, pad, pad, leftW, topH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText(`Rest Light Clock (τ₀ = ${props.properTimeTau.toFixed(2)} s)`, 30, 38);
@@ -218614,7 +230630,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(midX, photonRestY, 6, 0, Math.PI * 2);
 			ctx.fill();
-			drawCard(ctx, rightX, pad, rightW, topH);
+			drawCard$4(ctx, rightX, pad, rightW, topH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText(`Moving Clock (β = ${res.beta.toFixed(2)}, γ = ${res.gamma.toFixed(2)}, Δt = ${res.dilatedTimeT.toFixed(2)} s)`, rightX + 14, 38);
@@ -218652,7 +230668,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(clockCenter, py, 6, 0, Math.PI * 2);
 			ctx.fill();
-			drawCard(ctx, pad, botY, W - 32, botH);
+			drawCard$4(ctx, pad, botY, W - 32, botH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText(`Length Contraction: Rest L₀ = ${props.properLengthL0.toFixed(0)} m vs Moving L = L₀/γ = ${res.contractedLengthL.toFixed(1)} m`, 30, botY + 22);
@@ -218690,7 +230706,7 @@ function SpecialRelativityCanvas(props) {
 			const pad = 16;
 			const cardW = (W - 48) / 2;
 			const cardH = H - 32;
-			drawCard(ctx, pad, pad, cardW, cardH);
+			drawCard$4(ctx, pad, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Velocity Sum: u/c vs Frame β", 28, 38);
@@ -218753,7 +230769,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.font = "bold 11px system-ui, sans-serif";
 			ctx.fillText(`u = ${velRes.relativisticSumC.toFixed(3)}c`, 68, gy + gh - 12);
 			const rx = 32 + cardW;
-			drawCard(ctx, rx, pad, cardW, cardH);
+			drawCard$4(ctx, rx, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Momentum p/(m₀c) vs Classical β", rx + 12, 38);
@@ -218812,7 +230828,7 @@ function SpecialRelativityCanvas(props) {
 			const pad = 16;
 			const cardW = (W - 48) / 2;
 			const cardH = H - 32;
-			drawCard(ctx, pad, pad, cardW, cardH);
+			drawCard$4(ctx, pad, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Energy-Momentum Mass Shell", 28, 38);
@@ -218869,7 +230885,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.fillStyle = "#DC2626";
 			ctx.fillText(`E = ${eCur.toFixed(2)} MeV`, 68, 92);
 			const rx = 32 + cardW;
-			drawCard(ctx, rx, pad, cardW, cardH);
+			drawCard$4(ctx, rx, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Low-Speed K & Hyperbolic v(t)", rx + 12, 38);
@@ -218974,7 +230990,7 @@ function SpecialRelativityCanvas(props) {
 	});
 }
 // src/simulations/specialRelativity/SpecialRelativityLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$4 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -218985,7 +231001,7 @@ var DEFAULT_DISPLAY = {
 function SpecialRelativityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims30 = SIMULATIONS.filter((s) => s.chapterId === "special-relativity");
 	const simConfig = sims30.find((s) => s.id === activeSimId) ?? getSimulationById("sr-lorentz-minkowski") ?? sims30[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -219230,12 +231246,5243 @@ function SpecialRelativityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle
 		onNavigateTopic: onNavigateTopicTitle
 	});
 }
+// src/services/physics/statisticalMechanicsMath.ts
+var R_GAS = 8.314462618;
+var KB_MEV_PER_K = .08617333262;
+function polygonSignedArea(pts) {
+	if (pts.length < 3) return 0;
+	let sum = 0;
+	for (let i = 0; i < pts.length; i++) {
+		const a = pts[i];
+		const b = pts[(i + 1) % pts.length];
+		sum += a.q * b.p - b.q * a.p;
+	}
+	return Math.abs(sum) * .5;
+}
+function verletStep(pt, dt, k, alpha, m) {
+	const force = (q) => -k * q - alpha * q * q * q;
+	const pHalf = pt.p + .5 * dt * force(pt.q);
+	const qNext = pt.q + dt / m * pHalf;
+	return {
+		q: qNext,
+		p: pHalf + .5 * dt * force(qNext)
+	};
+}
+function solveLiouvilleEnsemble(input) {
+	const m = Math.max(.2, input.mass);
+	const k = Math.max(.2, input.springK);
+	const alpha = Math.max(0, input.alphaAnharmonic);
+	const rad = Math.max(.15, Math.min(1.2, input.patchRadius));
+	const tTotal = Math.max(0, input.timeS);
+	const dt = .02;
+	const nSteps = Math.round(tTotal / dt);
+	const remDt = tTotal - nSteps * dt;
+	const boundaryCount = 32;
+	const boundaryInit = Array.from({ length: boundaryCount }, (_, i) => {
+		const th = 2 * Math.PI * i / boundaryCount;
+		return {
+			q: input.centerQ + rad * Math.cos(th),
+			p: input.centerP + rad * Math.sin(th)
+		};
+	});
+	const interiorInit = [];
+	for (let ring = 1; ring <= 2; ring++) {
+		const r = rad * ring / 3;
+		const count = ring * 6;
+		for (let i = 0; i < count; i++) {
+			const th = 2 * Math.PI * i / count;
+			interiorInit.push({
+				q: input.centerQ + r * Math.cos(th),
+				p: input.centerP + r * Math.sin(th)
+			});
+		}
+	}
+	interiorInit.push({
+		q: input.centerQ,
+		p: input.centerP
+	});
+	const evolve = (p0) => {
+		let cur = { ...p0 };
+		for (let s = 0; s < nSteps; s++) cur = verletStep(cur, dt, k, alpha, m);
+		if (Math.abs(remDt) > 1e-9) cur = verletStep(cur, remDt, k, alpha, m);
+		return cur;
+	};
+	const boundaryPoints = boundaryInit.map(evolve);
+	const interiorPoints = interiorInit.map(evolve);
+	const initialArea = polygonSignedArea(boundaryInit);
+	const currentArea = polygonSignedArea(boundaryPoints);
+	const meanEnergy = interiorPoints.reduce((acc, pt) => {
+		return acc + (pt.p * pt.p / (2 * m) + .5 * k * pt.q * pt.q + .25 * alpha * pt.q ** 4);
+	}, 0) / Math.max(1, interiorPoints.length);
+	return {
+		boundaryPoints,
+		interiorPoints,
+		initialArea,
+		currentArea,
+		areaRatio: initialArea > 0 ? currentArea / initialArea : 1,
+		meanEnergy,
+		liouvilleDivergence: 0
+	};
+}
+function logFactorial(n) {
+	if (n <= 1) return 0;
+	let sum = 0;
+	for (let i = 2; i <= n; i++) sum += Math.log(i);
+	return sum;
+}
+function logBinomial(n, k) {
+	const kk = Math.max(0, Math.min(n, Math.round(k)));
+	const nn = Math.max(0, Math.round(n));
+	return logFactorial(nn) - logFactorial(kk) - logFactorial(nn - kk);
+}
+function solveEnsemblePartition(input) {
+	const T = Math.max(20, input.temperatureK);
+	const eps = Math.max(.5, input.levelSpacingMeV);
+	const mu = input.chemicalPotentialMeV;
+	const numLevels = Math.max(4, input.numLevels ?? 8);
+	const kBT = KB_MEV_PER_K * T;
+	const beta = 1 / kBT;
+	const weights = [];
+	const energies = [];
+	const degeneracies = [];
+	for (let n = 0; n < numLevels; n++) {
+		const en = n * eps;
+		const g = 1;
+		energies.push(en);
+		degeneracies.push(g);
+		weights.push(g * Math.exp(-beta * en));
+	}
+	const partitionZ = weights.reduce((a, b) => a + b, 0);
+	const levels = energies.map((en, i) => ({
+		level: i,
+		energyMeV: en,
+		degeneracy: degeneracies[i],
+		probability: weights[i] / partitionZ
+	}));
+	const meanEnergyMeV = levels.reduce((acc, lv) => acc + lv.probability * lv.energyMeV, 0);
+	const meanE2 = levels.reduce((acc, lv) => acc + lv.probability * lv.energyMeV * lv.energyMeV, 0);
+	const varianceE = Math.max(0, meanE2 - meanEnergyMeV * meanEnergyMeV);
+	const heatCapacityOverKb = beta * beta * varianceE;
+	const freeEnergyMeV = -kBT * Math.log(partitionZ);
+	const canonicalEntropy = -levels.reduce((acc, lv) => {
+		if (lv.probability <= 1e-15) return acc;
+		return acc + lv.probability * Math.log(lv.probability);
+	}, 0);
+	let logGrandZ = 0;
+	let meanOccupancyN = 0;
+	let varN = 0;
+	for (let k = 0; k < 4; k++) {
+		const x = beta * (k * eps - mu);
+		const ex = Math.exp(-Math.max(-35, Math.min(35, x)));
+		logGrandZ += Math.log(1 + ex);
+		const nk = ex / (1 + ex);
+		meanOccupancyN += nk;
+		varN += nk * (1 - nk);
+	}
+	const grandPartitionZ = Math.exp(Math.min(40, logGrandZ));
+	const Ntot = Math.max(4, Math.round(input.totalParticlesN));
+	const microMultiplicityLog = logBinomial(Ntot, Math.max(0, Math.min(Ntot, Math.round(input.leftParticlesN))));
+	return {
+		betaInvMeV: kBT,
+		partitionZ,
+		grandPartitionZ,
+		meanEnergyMeV,
+		freeEnergyMeV,
+		entropyOverKb: input.ensembleMode === "microcanonical" ? microMultiplicityLog : canonicalEntropy,
+		heatCapacityOverKb,
+		meanOccupancyN,
+		numberStdDev: Math.sqrt(Math.max(0, varN)),
+		microMultiplicityLog,
+		levels
+	};
+}
+function maxwellSpeedPdf(v, temperatureK, molarMassGPerMol) {
+	const vv = Math.max(0, v);
+	const T = Math.max(10, temperatureK);
+	const a = Math.max(.001, molarMassGPerMol * .001) / (2 * R_GAS * T);
+	return 4 * Math.PI * Math.pow(a / Math.PI, 1.5) * vv * vv * Math.exp(-a * vv * vv);
+}
+function solveMaxwellEquipartition(input) {
+	const T = Math.max(10, input.temperatureK);
+	const Mkg = Math.max(.001, input.molarMassGPerMol * .001);
+	const dof = Math.max(1, input.quadraticDof);
+	const vScale2 = R_GAS * T / Mkg;
+	const mostProbableSpeed = Math.sqrt(2 * vScale2);
+	const meanSpeed = Math.sqrt(8 * vScale2 / Math.PI);
+	const rmsSpeed = Math.sqrt(3 * vScale2);
+	const singleAxisSigma = Math.sqrt(vScale2);
+	const pdfPeak = maxwellSpeedPdf(mostProbableSpeed, T, input.molarMassGPerMol);
+	return {
+		mostProbableSpeed,
+		meanSpeed,
+		rmsSpeed,
+		singleAxisSigma,
+		meanEnergyOverKbT: .5 * dof,
+		cvOverR: .5 * dof,
+		pdfPeak,
+		speedRatioAvgToVp: meanSpeed / mostProbableSpeed,
+		speedRatioRmsToVp: rmsSpeed / mostProbableSpeed
+	};
+}
+function solveErgodicAndEntropy(input) {
+	const ratio = Math.max(.25, input.omegaRatio);
+	const tMax = Math.max(.5, input.timeS);
+	const samples = 240;
+	const trajectoryHistory = [];
+	let sumA = 0;
+	for (let i = 0; i <= samples; i++) {
+		const t = tMax * i / samples;
+		const th1 = t;
+		const th2 = ratio * t;
+		const x = Math.cos(th1);
+		const y = Math.cos(th2);
+		trajectoryHistory.push({
+			x,
+			y
+		});
+		sumA += x * y + .5 * x * x;
+	}
+	const timeAvgObservable = sumA / 241;
+	const ensembleAvgObservable = .25;
+	const isCommensurate = Math.abs(ratio - 1) < .02 || Math.abs(ratio - 2) < .02 || Math.abs(ratio - .5) < .02;
+	const N = Math.max(10, Math.round(input.totalGasParticles));
+	const m = Math.max(0, input.elapsedSwaps);
+	const decay = Math.pow(1 - 2 / N, m);
+	const expectedLeftParticles = .5 * N * (1 + decay);
+	const boltzmannEntropyOverKb = logBinomial(N, Math.round(expectedLeftParticles));
+	const maxEntropyOverKb = logBinomial(N, Math.floor(N / 2));
+	return {
+		timeAvgObservable,
+		ensembleAvgObservable,
+		ergodicGap: Math.abs(timeAvgObservable - ensembleAvgObservable),
+		isCommensurate,
+		trajectoryHistory,
+		expectedLeftParticles,
+		boltzmannEntropyOverKb,
+		maxEntropyOverKb,
+		entropyRatio: maxEntropyOverKb > 0 ? boltzmannEntropyOverKb / maxEntropyOverKb : 1
+	};
+}
+// src/simulations/statisticalMechanics/StatisticalMechanicsCanvas.tsx
+function drawGrid$3(ctx, w, h, step = 32) {
+	ctx.save();
+	ctx.strokeStyle = "#E2E8F0";
+	ctx.lineWidth = 1;
+	for (let x = step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawCard$3(ctx, x, y, w, h) {
+	ctx.save();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 8);
+	ctx.fill();
+	ctx.stroke();
+	ctx.restore();
+}
+function StatisticalMechanicsCanvas(props) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 760,
+		height: 440
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(360, Math.floor(entry.contentRect.width));
+				const h = Math.max(390, Math.min(500, Math.floor(w * .58)));
+				setSize({
+					width: w,
+					height: h
+				});
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = window.devicePixelRatio || 1;
+		canvas.width = size.width * dpr;
+		canvas.height = size.height * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		const W = size.width;
+		const H = size.height;
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, W, H);
+		if (props.displayOptions.showGrid) drawGrid$3(ctx, W, H, 32);
+		const pad = 16;
+		if (props.mode === "sm-phase-liouville") {
+			const tAnim = props.timeS % 12;
+			const res = solveLiouvilleEnsemble({
+				timeS: tAnim,
+				alphaAnharmonic: props.alphaAnharmonic,
+				springK: props.springK,
+				mass: 1,
+				patchRadius: props.patchRadius,
+				centerQ: 1.6,
+				centerP: .4
+			});
+			const leftW = Math.floor((W - 48) * .62);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText("Phase Plane (q, p) & Liouville Flow", 30, 40);
+			const cx = pad + leftW * .5;
+			const cy = pad + cardH * .54;
+			const scaleQ = (leftW - 56) / 6.2;
+			const scaleP = (cardH - 86) / 6.2;
+			const toPx = (q, p) => ({
+				x: cx + q * scaleQ,
+				y: cy - p * scaleP
+			});
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(36, cy);
+			ctx.lineTo(pad + leftW - 20, cy);
+			ctx.moveTo(cx, 56);
+			ctx.lineTo(cx, pad + cardH - 22);
+			ctx.stroke();
+			if (props.displayOptions.showAxisLabels) {
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 11px sans-serif";
+				ctx.fillText("q (m)", pad + leftW - 42, cy - 8);
+				ctx.fillText("p (kg·m/s)", cx + 8, 68);
+			}
+			const energies = [
+				1,
+				2.5,
+				5
+			];
+			ctx.save();
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.setLineDash([4, 4]);
+			for (const E of energies) {
+				ctx.beginPath();
+				let started = false;
+				for (let q = -2.8; q <= 2.8; q += .05) {
+					const V = .5 * props.springK * q * q + .25 * props.alphaAnharmonic * q ** 4;
+					if (V <= E) {
+						const pPos = Math.sqrt(2 * (E - V));
+						const pt = toPx(q, pPos);
+						if (!started) {
+							ctx.moveTo(pt.x, pt.y);
+							started = true;
+						} else ctx.lineTo(pt.x, pt.y);
+					}
+				}
+				for (let q = 2.8; q >= -2.8; q -= .05) {
+					const V = .5 * props.springK * q * q + .25 * props.alphaAnharmonic * q ** 4;
+					if (V <= E) {
+						const pNeg = -Math.sqrt(2 * (E - V));
+						const pt = toPx(q, pNeg);
+						ctx.lineTo(pt.x, pt.y);
+					}
+				}
+				ctx.closePath();
+				ctx.stroke();
+			}
+			ctx.restore();
+			const initRes = solveLiouvilleEnsemble({
+				timeS: 0,
+				alphaAnharmonic: props.alphaAnharmonic,
+				springK: props.springK,
+				mass: 1,
+				patchRadius: props.patchRadius,
+				centerQ: 1.6,
+				centerP: .4
+			});
+			ctx.save();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.setLineDash([4, 3]);
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			initRes.boundaryPoints.forEach((pt, idx) => {
+				const px = toPx(pt.q, pt.p);
+				if (idx === 0) ctx.moveTo(px.x, px.y);
+				else ctx.lineTo(px.x, px.y);
+			});
+			ctx.closePath();
+			ctx.stroke();
+			ctx.restore();
+			ctx.save();
+			ctx.fillStyle = "rgba(37, 99, 235, 0.20)";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			res.boundaryPoints.forEach((pt, idx) => {
+				const px = toPx(pt.q, pt.p);
+				if (idx === 0) ctx.moveTo(px.x, px.y);
+				else ctx.lineTo(px.x, px.y);
+			});
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			for (const pt of res.interiorPoints) {
+				const px = toPx(pt.q, pt.p);
+				ctx.fillStyle = "#1D4ED8";
+				ctx.beginPath();
+				ctx.arc(px.x, px.y, 2.7, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.restore();
+			const rx = 32 + leftW;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText("Incompressible Area", rx + 14, 40);
+			const barBaseY = 204;
+			const barW = Math.min(54, rightW * .24);
+			const b1x = rx + rightW * .28 - barW / 2;
+			const b2x = rx + rightW * .72 - barW / 2;
+			const maxBarH = 112;
+			const h1 = maxBarH;
+			const h2 = maxBarH * Math.min(1.2, res.areaRatio);
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.beginPath();
+			ctx.moveTo(rx + 18, barBaseY);
+			ctx.lineTo(rx + rightW - 18, barBaseY);
+			ctx.stroke();
+			ctx.fillStyle = "#94A3B8";
+			ctx.beginPath();
+			ctx.roundRect(b1x, 92, barW, h1, 4);
+			ctx.fill();
+			ctx.fillStyle = "#059669";
+			ctx.beginPath();
+			ctx.roundRect(b2x, barBaseY - h2, barW, h2, 4);
+			ctx.fill();
+			ctx.fillStyle = "#334155";
+			ctx.font = "600 11px sans-serif";
+			ctx.textAlign = "center";
+			ctx.fillText("A(0)", b1x + barW / 2, 220);
+			ctx.fillText("A(t)", b2x + barW / 2, 220);
+			ctx.fillStyle = "#047857";
+			ctx.fillText(res.currentArea.toFixed(3), b2x + barW / 2, barBaseY - h2 - 8);
+			ctx.fillStyle = "#475569";
+			ctx.fillText(res.initialArea.toFixed(3), b1x + barW / 2, 84);
+			ctx.textAlign = "left";
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "600 12px sans-serif";
+			ctx.fillText(`t = ${tAnim.toFixed(2)} s`, rx + 18, 256);
+			ctx.fillText(`A(t)/A(0) = ${(res.areaRatio * 100).toFixed(2)}%`, rx + 18, 278);
+			ctx.fillText(`div(q̇, ṗ) = 0.000`, rx + 18, 300);
+			ctx.fillStyle = "#2563EB";
+			ctx.fillText(`⟨H⟩ = ${res.meanEnergy.toFixed(2)} J`, rx + 18, 322);
+		} else if (props.mode === "sm-ensembles-partition") {
+			const res = solveEnsemblePartition({
+				temperatureK: props.temperatureK,
+				levelSpacingMeV: props.levelSpacingMeV,
+				chemicalPotentialMeV: props.chemicalPotentialMeV,
+				totalParticlesN: 24,
+				leftParticlesN: props.leftParticlesN,
+				numLevels: 8,
+				ensembleMode: props.ensembleMode
+			});
+			const leftW = Math.floor((W - 48) * .54);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			const leftTitle = props.ensembleMode === "microcanonical" ? "Microstate Multiplicity ln Ω(N, n_L)" : "Boltzmann Level Weights P_n";
+			ctx.fillText(leftTitle, 30, 40);
+			const gx = 58;
+			const gy = 62;
+			const gw = leftW - 64;
+			const gh = cardH - 86;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(gx, gy);
+			ctx.lineTo(gx, gy + gh);
+			ctx.lineTo(gx + gw, gy + gh);
+			ctx.stroke();
+			if (props.ensembleMode === "microcanonical") {
+				const N = 24;
+				const maxLog = logBinomial(N, 12);
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				for (let k = 0; k <= N; k++) {
+					const val = logBinomial(N, k);
+					const px = gx + k / N * gw;
+					const py = gy + gh - val / maxLog * (gh - 18);
+					if (k === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const curVal = logBinomial(N, props.leftParticlesN);
+				const mx = gx + props.leftParticlesN / N * gw;
+				const my = gy + gh - curVal / maxLog * (gh - 18);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(mx, my, 5.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "600 11px sans-serif";
+				ctx.fillText(`n_L = ${props.leftParticlesN}`, mx + 8, Math.max(78, my - 6));
+			} else {
+				const stepW = gw / res.levels.length;
+				const barW = stepW * .62;
+				res.levels.forEach((lv, i) => {
+					const bh = Math.max(2, lv.probability * (gh - 20));
+					const bx = gx + i * stepW + (stepW - barW) * .5;
+					const by = gy + gh - bh;
+					ctx.fillStyle = props.ensembleMode === "grand-canonical" ? "#D97706" : "#059669";
+					ctx.beginPath();
+					ctx.roundRect(bx, by, barW, bh, 3);
+					ctx.fill();
+					ctx.fillStyle = "#475569";
+					ctx.font = "600 10px sans-serif";
+					ctx.textAlign = "center";
+					ctx.fillText(`n=${lv.level}`, bx + barW / 2, gy + gh + 15);
+					if (lv.probability > .04) ctx.fillText(`${(lv.probability * 100).toFixed(0)}%`, bx + barW / 2, by - 5);
+				});
+				ctx.textAlign = "left";
+			}
+			const rx = 32 + leftW;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText(props.ensembleMode === "grand-canonical" ? "Mean Occupancy ⟨N⟩(μ)" : "Heat Capacity C_V(T)/k_B", rx + 14, 40);
+			const rgx = rx + 40;
+			const rgy = 64;
+			const rgw = rightW - 58;
+			const rgh = cardH - 90;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.beginPath();
+			ctx.moveTo(rgx, rgy);
+			ctx.lineTo(rgx, rgy + rgh);
+			ctx.lineTo(rgx + rgw, rgy + rgh);
+			ctx.stroke();
+			ctx.strokeStyle = "#7C3AED";
+			ctx.lineWidth = 2.4;
+			ctx.beginPath();
+			const samples = 50;
+			if (props.ensembleMode === "grand-canonical") {
+				for (let i = 0; i <= samples; i++) {
+					const mu = -60 + i / samples * 180;
+					const s = solveEnsemblePartition({
+						temperatureK: props.temperatureK,
+						levelSpacingMeV: props.levelSpacingMeV,
+						chemicalPotentialMeV: mu,
+						totalParticlesN: 24,
+						leftParticlesN: props.leftParticlesN,
+						ensembleMode: "grand-canonical"
+					});
+					const px = rgx + i / samples * rgw;
+					const py = rgy + rgh - s.meanOccupancyN / 4 * (rgh - 16);
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const curX = rgx + (props.chemicalPotentialMeV + 60) / 180 * rgw;
+				const curY = rgy + rgh - res.meanOccupancyN / 4 * (rgh - 16);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(curX, curY, 5, 0, Math.PI * 2);
+				ctx.fill();
+			} else {
+				for (let i = 0; i <= samples; i++) {
+					const s = solveEnsemblePartition({
+						temperatureK: 30 + i / samples * 970,
+						levelSpacingMeV: props.levelSpacingMeV,
+						chemicalPotentialMeV: props.chemicalPotentialMeV,
+						totalParticlesN: 24,
+						leftParticlesN: props.leftParticlesN,
+						ensembleMode: "canonical"
+					});
+					const px = rgx + i / samples * rgw;
+					const py = rgy + rgh - Math.min(1, s.heatCapacityOverKb / 1.1) * (rgh - 16);
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const curX = rgx + (props.temperatureK - 30) / 970 * rgw;
+				const curY = rgy + rgh - Math.min(1, res.heatCapacityOverKb / 1.1) * (rgh - 16);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(curX, curY, 5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+		} else if (props.mode === "sm-equipartition-maxwell") {
+			const mb = solveMaxwellEquipartition({
+				temperatureK: props.mbTempK,
+				molarMassGPerMol: props.molarMassG,
+				quadraticDof: props.quadraticDof
+			});
+			const leftW = Math.floor((W - 48) * .62);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText("Maxwell–Boltzmann Speed Distribution f(v)", 30, 40);
+			const gx = 56;
+			const gy = 68;
+			const gw = leftW - 62;
+			const gh = cardH - 92;
+			const vMax = 2200;
+			const yMax = Math.max(mb.pdfPeak * 1.18, .0028);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.beginPath();
+			ctx.moveTo(gx, gy);
+			ctx.lineTo(gx, gy + gh);
+			ctx.lineTo(gx + gw, gy + gh);
+			ctx.stroke();
+			ctx.beginPath();
+			ctx.moveTo(gx, gy + gh);
+			for (let i = 0; i <= 140; i++) {
+				const v = i / 140 * vMax;
+				const pdf = maxwellSpeedPdf(v, props.mbTempK, props.molarMassG);
+				const px = gx + v / vMax * gw;
+				const py = gy + gh - pdf / yMax * gh;
+				ctx.lineTo(px, py);
+			}
+			ctx.lineTo(gx + gw, gy + gh);
+			ctx.closePath();
+			ctx.fillStyle = "rgba(37, 99, 235, 0.16)";
+			ctx.fill();
+			ctx.beginPath();
+			for (let i = 0; i <= 140; i++) {
+				const v = i / 140 * vMax;
+				const pdf = maxwellSpeedPdf(v, props.mbTempK, props.molarMassG);
+				const px = gx + v / vMax * gw;
+				const py = gy + gh - pdf / yMax * gh;
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			}
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.4;
+			ctx.stroke();
+			const markers = [
+				{
+					v: mb.mostProbableSpeed,
+					label: `v_p=${Math.round(mb.mostProbableSpeed)}`,
+					color: "#DC2626",
+					rowY: 82
+				},
+				{
+					v: mb.meanSpeed,
+					label: `⟨v⟩=${Math.round(mb.meanSpeed)}`,
+					color: "#059669",
+					rowY: 100
+				},
+				{
+					v: mb.rmsSpeed,
+					label: `v_rms=${Math.round(mb.rmsSpeed)}`,
+					color: "#7C3AED",
+					rowY: 118
+				}
+			];
+			for (const mk of markers) {
+				const mx = Math.min(gx + gw - 4, gx + mk.v / vMax * gw);
+				ctx.save();
+				ctx.strokeStyle = mk.color;
+				ctx.setLineDash([4, 3]);
+				ctx.lineWidth = 1.5;
+				ctx.beginPath();
+				ctx.moveTo(mx, gy);
+				ctx.lineTo(mx, gy + gh);
+				ctx.stroke();
+				ctx.restore();
+				ctx.fillStyle = mk.color;
+				ctx.font = "bold 10.5px sans-serif";
+				ctx.fillText(mk.label, Math.min(gx + gw - 68, mx + 4), mk.rowY);
+			}
+			ctx.fillStyle = "#475569";
+			ctx.font = "600 11px sans-serif";
+			ctx.fillText("0 m/s", gx, gy + gh + 18);
+			ctx.fillText(`${vMax} m/s`, gx + gw - 52, gy + gh + 18);
+			const rx = 32 + leftW;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText("Equipartition Energy", rx + 14, 40);
+			const boxW = rightW - 36;
+			const boxH = 26;
+			for (let d = 0; d < props.quadraticDof; d++) {
+				const by = 64 + d * 34;
+				const kindColor = d < 3 ? "#2563EB" : d < 5 ? "#059669" : "#D97706";
+				const kindLabel = d < 3 ? `Trans q_${d + 1} (½kT)` : d < 5 ? `Rot ω_${d - 2} (½kT)` : `Vib mode ${d - 4} (½kT)`;
+				ctx.fillStyle = kindColor;
+				ctx.beginPath();
+				ctx.roundRect(rx + 18, by, boxW, boxH, 5);
+				ctx.fill();
+				ctx.fillStyle = "#FFFFFF";
+				ctx.font = "bold 11px sans-serif";
+				ctx.fillText(kindLabel, rx + 28, by + 17);
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px sans-serif";
+			ctx.fillText(`Total: ⟨E⟩ = ${mb.meanEnergyOverKbT.toFixed(1)} k_B T`, rx + 18, pad + cardH - 36);
+			ctx.fillStyle = "#475569";
+			ctx.fillText(`Molar C_V = ${mb.cvOverR.toFixed(1)} R`, rx + 18, pad + cardH - 16);
+		} else {
+			const tTour = 4 + props.timeS % 18 * 1.4;
+			const swaps = Math.round(props.timeS * props.swapSpeed % 16 * 12);
+			const erg = solveErgodicAndEntropy({
+				timeS: tTour,
+				omegaRatio: props.omegaRatio,
+				totalGasParticles: props.totalGasParticles,
+				elapsedSwaps: swaps
+			});
+			const leftW = Math.floor((W - 48) * .48);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText(erg.isCommensurate ? "Commensurate Orbit (Locked)" : "Irrational Torus (Ergodic)", 30, 40);
+			const cx = pad + leftW * .5;
+			const cy = pad + cardH * .52;
+			const rPx = Math.min(leftW, cardH) * .34;
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.strokeRect(cx - rPx, cy - rPx, rPx * 2, rPx * 2);
+			ctx.strokeStyle = erg.isCommensurate ? "#DC2626" : "#059669";
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			erg.trajectoryHistory.forEach((pt, idx) => {
+				const px = cx + pt.x * rPx;
+				const py = cy - pt.y * rPx;
+				if (idx === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			const head = erg.trajectoryHistory[erg.trajectoryHistory.length - 1];
+			if (head) {
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(cx + head.x * rPx, cy - head.y * rPx, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.fillStyle = "#334155";
+			ctx.font = "600 11px sans-serif";
+			ctx.fillText(`Ergodic gap |Ā − ⟨A⟩| = ${erg.ergodicGap.toFixed(3)}`, 32, pad + cardH - 16);
+			const rx = 32 + leftW;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText("Boltzmann Entropy S(t) = k_B ln Ω", rx + 14, 40);
+			const gx = rx + 40;
+			const gy = 66;
+			const gw = rightW - 58;
+			const gh = cardH - 96;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.beginPath();
+			ctx.moveTo(gx, gy);
+			ctx.lineTo(gx, gy + gh);
+			ctx.lineTo(gx + gw, gy + gh);
+			ctx.stroke();
+			ctx.save();
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.setLineDash([5, 4]);
+			ctx.beginPath();
+			ctx.moveTo(gx, 76);
+			ctx.lineTo(gx + gw, 76);
+			ctx.stroke();
+			ctx.restore();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.4;
+			ctx.beginPath();
+			for (let i = 0; i <= 60; i++) {
+				const mStep = i / 60 * 180;
+				const stepErg = solveErgodicAndEntropy({
+					timeS: tTour,
+					omegaRatio: props.omegaRatio,
+					totalGasParticles: props.totalGasParticles,
+					elapsedSwaps: mStep
+				});
+				const px = gx + i / 60 * gw;
+				const py = gy + gh - stepErg.entropyRatio * (gh - 10);
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			}
+			ctx.stroke();
+			const curX = gx + Math.min(1, swaps / 180) * gw;
+			const curY = gy + gh - erg.entropyRatio * (gh - 10);
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(curX, curY, 5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "600 11px sans-serif";
+			ctx.fillText(`n_L ≈ ${erg.expectedLeftParticles.toFixed(1)} / ${props.totalGasParticles}`, rx + 18, pad + cardH - 16);
+		}
+		ctx.restore();
+	}, [size, props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "rounded-lg border border-slate-200 bg-slate-50 block"
+		})
+	});
+}
+// src/simulations/statisticalMechanics/StatisticalMechanicsLab.tsx
+var DEFAULT_DISPLAY$3 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function StatisticalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims31 = SIMULATIONS.filter((s) => s.chapterId === "statistical-mechanics");
+	const simConfig = sims31.find((s) => s.id === activeSimId) ?? getSimulationById("sm-phase-liouville") ?? sims31[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [alphaAnharmonic, setAlphaAnharmonic] = (0, import_react.useState)(.5);
+	const [springK, setSpringK] = (0, import_react.useState)(1);
+	const [patchRadius, setPatchRadius] = (0, import_react.useState)(.45);
+	const [ensembleMode, setEnsembleMode] = (0, import_react.useState)("canonical");
+	const [temperatureK, setTemperatureK] = (0, import_react.useState)(300);
+	const [levelSpacingMeV, setLevelSpacingMeV] = (0, import_react.useState)(25);
+	const [chemicalPotentialMeV, setChemicalPotentialMeV] = (0, import_react.useState)(10);
+	const [leftParticlesN, setLeftParticlesN] = (0, import_react.useState)(12);
+	const [mbTempK, setMbTempK] = (0, import_react.useState)(300);
+	const [molarMassG, setMolarMassG] = (0, import_react.useState)(28);
+	const [quadraticDof, setQuadraticDof] = (0, import_react.useState)(5);
+	const [omegaRatio, setOmegaRatio] = (0, import_react.useState)(1.414);
+	const [totalGasParticles, setTotalGasParticles] = (0, import_react.useState)(80);
+	const [swapSpeed, setSwapSpeed] = (0, import_react.useState)(1.2);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+			last = now;
+			setTimeS((t) => t + dt * animationSpeed);
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	}, [isPlaying, animationSpeed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setAlphaAnharmonic(.5);
+		setSpringK(1);
+		setPatchRadius(.45);
+		setEnsembleMode("canonical");
+		setTemperatureK(300);
+		setLevelSpacingMeV(25);
+		setChemicalPotentialMeV(10);
+		setLeftParticlesN(12);
+		setMbTempK(300);
+		setMolarMassG(28);
+		setQuadraticDof(5);
+		setOmegaRatio(1.414);
+		setTotalGasParticles(80);
+		setSwapSpeed(1.2);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "sm-phase-liouville") {
+		const res = solveLiouvilleEnsemble({
+			timeS: timeS % 12,
+			alphaAnharmonic,
+			springK,
+			mass: 1,
+			patchRadius,
+			centerQ: 1.6,
+			centerP: .4
+		});
+		readoutLatex = `\\begin{aligned} A_0 &= ${res.initialArea.toFixed(3)} \\\\ A(t) &= ${res.currentArea.toFixed(3)} \\\\ \\nabla\\cdot\\dot{\\mathbf{z}} &= 0.000 \\\\ \\langle H\\rangle &= ${res.meanEnergy.toFixed(2)}\\text{ J} \\end{aligned}`;
+		equationCaption = "Anharmonic flow shears the ensemble cloud into filaments while symplectic evolution preserves enclosed phase area identically.";
+	} else if (simConfig.id === "sm-ensembles-partition") {
+		const res = solveEnsemblePartition({
+			temperatureK,
+			levelSpacingMeV,
+			chemicalPotentialMeV,
+			totalParticlesN: 24,
+			leftParticlesN,
+			numLevels: 8,
+			ensembleMode
+		});
+		readoutLatex = `\\begin{aligned} k_B T &= ${res.betaInvMeV.toFixed(1)}\\text{ meV} \\\\ Z &= ${res.partitionZ.toFixed(3)} \\\\ S/k_B &= ${res.entropyOverKb.toFixed(3)} \\\\ \\langle N\\rangle &= ${res.meanOccupancyN.toFixed(2)} \\end{aligned}`;
+		equationCaption = "Switch ensembles to contrast microcanonical counting ln Ω, canonical Boltzmann weights exp(−βE), and grand-canonical open occupancy.";
+	} else if (simConfig.id === "sm-equipartition-maxwell") {
+		const mb = solveMaxwellEquipartition({
+			temperatureK: mbTempK,
+			molarMassGPerMol: molarMassG,
+			quadraticDof
+		});
+		readoutLatex = `\\begin{aligned} v_p &= ${mb.mostProbableSpeed.toFixed(0)}\\text{ m/s} \\\\ \\langle v\\rangle &= ${mb.meanSpeed.toFixed(0)}\\text{ m/s} \\\\ v_{\\text{rms}} &= ${mb.rmsSpeed.toFixed(0)}\\text{ m/s} \\\\ C_V &= ${mb.cvOverR.toFixed(1)}\\,R \\end{aligned}`;
+		equationCaption = "Thermal speed scales as √(T/M) preserving v_p < ⟨v⟩ < v_rms while each quadratic mode receives exactly ½ k_B T.";
+	} else {
+		const erg = solveErgodicAndEntropy({
+			timeS: 4 + timeS % 18 * 1.4,
+			omegaRatio,
+			totalGasParticles,
+			elapsedSwaps: Math.round(timeS * swapSpeed % 16 * 12)
+		});
+		readoutLatex = `\\begin{aligned} \\overline{A}_T &= ${erg.timeAvgObservable.toFixed(3)} \\\\ \\langle A\\rangle &= ${erg.ensembleAvgObservable.toFixed(3)} \\\\ S/k_B &= ${erg.boltzmannEntropyOverKb.toFixed(1)} \\\\ S_{\\max}/k_B &= ${erg.maxEntropyOverKb.toFixed(1)} \\end{aligned}`;
+		equationCaption = "Irrational frequency ratios densely sample the phase torus to close the ergodic gap, while random swaps raise coarse Boltzmann entropy toward equilibrium.";
+	}
+	const controlsNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "sm-phase-liouville" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-alpha",
+					label: "Anharmonicity α",
+					value: alphaAnharmonic,
+					min: 0,
+					max: 1.5,
+					step: .1,
+					onChange: setAlphaAnharmonic
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-spring-k",
+					label: "Spring stiffness k",
+					value: springK,
+					min: .4,
+					max: 2.4,
+					step: .1,
+					onChange: setSpringK
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-patch-rad",
+					label: "Patch radius r₀",
+					value: patchRadius,
+					min: .2,
+					max: .8,
+					step: .05,
+					onChange: setPatchRadius
+				})
+			] }),
+			simConfig.id === "sm-ensembles-partition" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex flex-wrap gap-1.5",
+					role: "group",
+					"aria-label": "Ensemble selector",
+					children: [
+						"microcanonical",
+						"canonical",
+						"grand-canonical"
+					].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setEnsembleMode(m),
+						className: `px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-colors ${ensembleMode === m ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}`,
+						children: m === "microcanonical" ? "NVE" : m === "canonical" ? "NVT" : "μVT"
+					}, m))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-temp-k",
+					label: "Temperature T (K)",
+					value: temperatureK,
+					min: 50,
+					max: 900,
+					step: 25,
+					onChange: setTemperatureK
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-level-mev",
+					label: "Level spacing ΔE (meV)",
+					value: levelSpacingMeV,
+					min: 5,
+					max: 60,
+					step: 5,
+					onChange: setLevelSpacingMeV
+				}),
+				ensembleMode === "grand-canonical" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-chem-mu",
+					label: "Chem. potential μ (meV)",
+					value: chemicalPotentialMeV,
+					min: -40,
+					max: 100,
+					step: 5,
+					onChange: setChemicalPotentialMeV
+				}),
+				ensembleMode === "microcanonical" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-left-nl",
+					label: "Left count n_L (N=24)",
+					value: leftParticlesN,
+					min: 0,
+					max: 24,
+					step: 1,
+					onChange: setLeftParticlesN
+				})
+			] }),
+			simConfig.id === "sm-equipartition-maxwell" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-mb-temp",
+					label: "Gas Temperature T (K)",
+					value: mbTempK,
+					min: 50,
+					max: 1e3,
+					step: 25,
+					onChange: setMbTempK
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-molar-mass",
+					label: "Molar mass M (g/mol)",
+					value: molarMassG,
+					min: 4,
+					max: 64,
+					step: 2,
+					onChange: setMolarMassG
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-dof",
+					label: "Quadratic modes f",
+					value: quadraticDof,
+					min: 3,
+					max: 7,
+					step: 1,
+					onChange: setQuadraticDof
+				})
+			] }),
+			simConfig.id === "sm-ergodic-entropy" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap gap-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setOmegaRatio(1),
+						className: `px-2.5 py-1 text-xs font-semibold rounded-md border ${Math.abs(omegaRatio - 1) < .02 ? "bg-rose-600 text-white border-rose-600" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}`,
+						children: "Rational 1:1"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setOmegaRatio(1.414),
+						className: `px-2.5 py-1 text-xs font-semibold rounded-md border ${Math.abs(omegaRatio - 1.414) < .02 ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}`,
+						children: "Irrational √2"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-omega-ratio",
+					label: "Frequency ratio ω₂/ω₁",
+					value: omegaRatio,
+					min: .5,
+					max: 2.2,
+					step: .01,
+					onChange: setOmegaRatio
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-particles-n",
+					label: "Urn particles N",
+					value: totalGasParticles,
+					min: 20,
+					max: 160,
+					step: 10,
+					onChange: setTotalGasParticles
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "sm-swap-speed",
+					label: "Relaxation rate",
+					value: swapSpeed,
+					min: .5,
+					max: 3,
+					step: .1,
+					onChange: setSwapSpeed
+				})
+			] })
+		]
+	});
+	const readoutNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "p-3 rounded-lg bg-slate-50 border border-slate-200 overflow-x-auto",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5",
+				children: "Statistical Observables"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+				latex: readoutLatex,
+				displayMode: false
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs text-slate-600 leading-relaxed",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims31,
+		onSelectSimulation: (id) => {
+			onChangeSimId(id);
+			setTimeS(0);
+		},
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed,
+		onChangeAnimationSpeed: setAnimationSpeed,
+		supportsZoom: false,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls: controlsNode,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StatisticalMechanicsCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			alphaAnharmonic,
+			springK,
+			patchRadius,
+			ensembleMode,
+			temperatureK,
+			levelSpacingMeV,
+			chemicalPotentialMeV,
+			leftParticlesN,
+			mbTempK,
+			molarMassG,
+			quadraticDof,
+			omegaRatio,
+			totalGasParticles,
+			swapSpeed
+		}),
+		rightCalculations: readoutNode,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/numericalMethodsMath.ts
+function shoEnergy(x, v, w0) {
+	return .5 * (v * v + w0 * w0 * x * x);
+}
+function rk4ShoStep(x, v, dt, w2) {
+	const k1x = v;
+	const k1v = -w2 * x;
+	const k2x = v + .5 * dt * k1v;
+	const k2v = -w2 * (x + .5 * dt * k1x);
+	const k3x = v + .5 * dt * k2v;
+	const k3v = -w2 * (x + .5 * dt * k2x);
+	const k4x = v + dt * k3v;
+	const k4v = -w2 * (x + dt * k3x);
+	return [x + dt / 6 * (k1x + 2 * k2x + 2 * k3x + k4x), v + dt / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)];
+}
+function solveEulerVsRk4(input) {
+	const w0 = Math.max(.4, Math.min(4, input.omega0));
+	const w2 = w0 * w0;
+	const dt = Math.max(.01, Math.min(.6, input.dt));
+	const totalT = Math.max(2, Math.min(40, input.totalTimeS));
+	const x0 = input.x0 ?? 1;
+	const v0 = input.v0 ?? 0;
+	const e0 = Math.max(1e-9, shoEnergy(x0, v0, w0));
+	const nSteps = Math.max(1, Math.round(totalT / dt));
+	let ex = x0, ev = v0;
+	let mx = x0, mv = v0;
+	let rx = x0, rv = v0;
+	let eulerMaxDrift = 0;
+	let modMaxDrift = 0;
+	let rk4MaxDrift = 0;
+	const samples = [];
+	const stride = Math.max(1, Math.floor(nSteps / 240));
+	for (let i = 0; i <= nSteps; i++) {
+		const t = i * dt;
+		const exactX = x0 * Math.cos(w0 * t) + v0 / w0 * Math.sin(w0 * t);
+		const exactV = -x0 * w0 * Math.sin(w0 * t) + v0 * Math.cos(w0 * t);
+		const eErr = (shoEnergy(ex, ev, w0) - e0) / e0;
+		const mErr = (shoEnergy(mx, mv, w0) - e0) / e0;
+		const rErr = (shoEnergy(rx, rv, w0) - e0) / e0;
+		eulerMaxDrift = Math.max(eulerMaxDrift, Math.abs(eErr));
+		modMaxDrift = Math.max(modMaxDrift, Math.abs(mErr));
+		rk4MaxDrift = Math.max(rk4MaxDrift, Math.abs(rErr));
+		if (i % stride === 0 || i === nSteps) samples.push({
+			t,
+			eulerX: ex,
+			eulerV: ev,
+			modEulerX: mx,
+			modEulerV: mv,
+			rk4X: rx,
+			rk4V: rv,
+			exactX,
+			exactV,
+			eulerEnergyErr: eErr,
+			modEulerEnergyErr: mErr,
+			rk4EnergyErr: rErr
+		});
+		if (i === nSteps) break;
+		const nextEx = ex + dt * ev;
+		const nextEv = ev - dt * w2 * ex;
+		ex = nextEx;
+		ev = nextEv;
+		const k1x = mv;
+		const k1v = -w2 * mx;
+		const k2x = mv + dt * k1v;
+		const k2v = -w2 * (mx + dt * k1x);
+		mx = mx + .5 * dt * (k1x + k2x);
+		mv = mv + .5 * dt * (k1v + k2v);
+		[rx, rv] = rk4ShoStep(rx, rv, dt, w2);
+	}
+	const last = samples[samples.length - 1];
+	const convergenceCurve = [
+		.25,
+		.125,
+		.0625,
+		.03125
+	].map((h) => {
+		const steps = Math.round(6 / h);
+		let cx = x0, cv = v0, qx = x0, qv = v0, zx = x0, zv = v0;
+		for (let s = 0; s < steps; s++) {
+			const nx = cx + h * cv;
+			const nv = cv - h * w2 * cx;
+			cx = nx;
+			cv = nv;
+			const a1 = qv, b1 = -w2 * qx;
+			const a2 = qv + h * b1, b2 = -w2 * (qx + h * a1);
+			qx += .5 * h * (a1 + a2);
+			qv += .5 * h * (b1 + b2);
+			[zx, zv] = rk4ShoStep(zx, zv, h, w2);
+		}
+		const tf = steps * h;
+		const refX = x0 * Math.cos(w0 * tf) + v0 / w0 * Math.sin(w0 * tf);
+		return {
+			dt: h,
+			eulerErr: Math.abs(cx - refX),
+			modEulerErr: Math.abs(qx - refX),
+			rk4Err: Math.abs(zx - refX)
+		};
+	});
+	return {
+		samples,
+		finalEulerErr: Math.abs(last.eulerX - last.exactX),
+		finalModEulerErr: Math.abs(last.modEulerX - last.exactX),
+		finalRk4Err: Math.abs(last.rk4X - last.exactX),
+		eulerMaxEnergyDriftPct: eulerMaxDrift * 100,
+		modEulerMaxEnergyDriftPct: modMaxDrift * 100,
+		rk4MaxEnergyDriftPct: rk4MaxDrift * 100,
+		eulerAmplificationFactor: Math.sqrt(1 + (w0 * dt) ** 2),
+		rk4StabilityLimitReached: w0 * dt > 2.78,
+		convergenceCurve
+	};
+}
+function duffingRk4Step(x, v, dt, mu) {
+	const acc = (xx) => -xx - mu * xx * xx * xx;
+	const k1x = v, k1v = acc(x);
+	const k2x = v + .5 * dt * k1v, k2v = acc(x + .5 * dt * k1x);
+	const k3x = v + .5 * dt * k2v, k3v = acc(x + .5 * dt * k2x);
+	const k4x = v + dt * k3v, k4v = acc(x + dt * k3x);
+	return [x + dt / 6 * (k1x + 2 * k2x + 2 * k3x + k4x), v + dt / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)];
+}
+function solveAdaptiveOscillator(input) {
+	const tol = Math.max(1e-7, Math.min(.01, input.tolerance));
+	const mu = Math.max(0, Math.min(8, input.nonlinearityMu));
+	const totalT = Math.max(4, Math.min(25, input.totalTimeS));
+	let t = 0;
+	let x = input.x0 ?? 1.8;
+	let v = input.v0 ?? 0;
+	let dt = .08;
+	const dtMin = .004;
+	const dtMax = .32;
+	const duffEnergy = (xx, vv) => .5 * vv * vv + .5 * xx * xx + .25 * mu * xx ** 4;
+	const e0 = Math.max(1e-9, duffEnergy(x, v));
+	const points = [{
+		t: 0,
+		x,
+		v,
+		dtUsed: dt,
+		energyErr: 0
+	}];
+	let accepted = 0;
+	let rejected = 0;
+	let minDt = dt;
+	let maxDt = dt;
+	let guard = 0;
+	while (t < totalT - 1e-9 && guard < 2500) {
+		guard++;
+		const step = Math.min(dt, totalT - t);
+		const [xFull, vFull] = duffingRk4Step(x, v, step, mu);
+		const [xHalf1, vHalf1] = duffingRk4Step(x, v, .5 * step, mu);
+		const [xHalf2, vHalf2] = duffingRk4Step(xHalf1, vHalf1, .5 * step, mu);
+		const err = Math.max(Math.abs(xHalf2 - xFull), Math.abs(vHalf2 - vFull)) / 15;
+		if (err <= tol || step <= dtMin * 1.05) {
+			x = xHalf2 + (xHalf2 - xFull) / 15;
+			v = vHalf2 + (vHalf2 - vFull) / 15;
+			t += step;
+			accepted++;
+			minDt = Math.min(minDt, step);
+			maxDt = Math.max(maxDt, step);
+			points.push({
+				t,
+				x,
+				v,
+				dtUsed: step,
+				energyErr: (duffEnergy(x, v) - e0) / e0
+			});
+			const scale = err > 1e-14 ? .9 * Math.pow(tol / err, .2) : 1.6;
+			dt = Math.max(dtMin, Math.min(dtMax, step * Math.min(1.8, scale)));
+		} else {
+			rejected++;
+			const scale = .9 * Math.pow(tol / err, .25);
+			dt = Math.max(dtMin, step * Math.max(.25, scale));
+		}
+	}
+	const fixedEquivalentSteps = Math.max(1, Math.ceil(totalT / Math.max(dtMin, minDt)));
+	const stepSavingsPct = Math.max(0, (fixedEquivalentSteps - accepted) / fixedEquivalentSteps * 100);
+	return {
+		points,
+		acceptedSteps: accepted,
+		rejectedSteps: rejected,
+		minDt,
+		maxDt,
+		fixedEquivalentSteps,
+		stepSavingsPct
+	};
+}
+function pendulumEnergy(th, om, gOverL) {
+	return .5 * om * om + gOverL * (1 - Math.cos(th));
+}
+function rk4PendulumStep(th, om, dt, gOverL) {
+	const acc = (a) => -gOverL * Math.sin(a);
+	const k1t = om, k1o = acc(th);
+	const k2t = om + .5 * dt * k1o, k2o = acc(th + .5 * dt * k1t);
+	const k3t = om + .5 * dt * k2o, k3o = acc(th + .5 * dt * k2t);
+	const k4t = om + dt * k3o, k4o = acc(th + dt * k3t);
+	return [th + dt / 6 * (k1t + 2 * k2t + 2 * k3t + k4t), om + dt / 6 * (k1o + 2 * k2o + 2 * k3o + k4o)];
+}
+function simulateTorqueFreeRigidBody(dt = .02, steps = 250) {
+	const I1 = 1, I2 = 2, I3 = 3;
+	let wx = 1.2, wy = .6, wz = .9;
+	const normL = (x, y, z) => Math.hypot(I1 * x, I2 * y, I3 * z);
+	const L0 = normL(wx, wy, wz);
+	const omegaTrajectory = [{
+		wx,
+		wy,
+		wz
+	}];
+	const rhs = (x, y, z) => [
+		-1 / I1 * y * z,
+		2 / I2 * z * x,
+		-1 / I3 * x * y
+	];
+	for (let i = 0; i < steps; i++) {
+		const [k1x, k1y, k1z] = rhs(wx, wy, wz);
+		const [k2x, k2y, k2z] = rhs(wx + .5 * dt * k1x, wy + .5 * dt * k1y, wz + .5 * dt * k1z);
+		const [k3x, k3y, k3z] = rhs(wx + .5 * dt * k2x, wy + .5 * dt * k2y, wz + .5 * dt * k2z);
+		const [k4x, k4y, k4z] = rhs(wx + dt * k3x, wy + dt * k3y, wz + dt * k3z);
+		wx += dt / 6 * (k1x + 2 * k2x + 2 * k3x + k4x);
+		wy += dt / 6 * (k1y + 2 * k2y + 2 * k3y + k4y);
+		wz += dt / 6 * (k1z + 2 * k2z + 2 * k3z + k4z);
+		if (i % 4 === 0) omegaTrajectory.push({
+			wx,
+			wy,
+			wz
+		});
+	}
+	const Lf = normL(wx, wy, wz);
+	return {
+		initialNormL: L0,
+		finalNormL: Lf,
+		relativeNormLErr: Math.abs(Lf - L0) / Math.max(1e-9, L0),
+		omegaTrajectory
+	};
+}
+function solveSymplecticVerlet(input) {
+	const gOverL = input.gravityOverL ?? 9.81;
+	const dt = Math.max(.02, Math.min(.4, input.dt));
+	const horizonS = Math.max(10, Math.min(120, input.horizonS));
+	const th0 = input.theta0Rad;
+	const om0 = input.omega0 ?? 0;
+	const e0 = Math.max(1e-6, pendulumEnergy(th0, om0, gOverL));
+	const nSteps = Math.max(1, Math.round(horizonS / dt));
+	let vt = th0, vo = om0;
+	let et = th0, eo = om0;
+	let rt = th0, ro = om0;
+	let vMaxErr = 0, eMaxErr = 0, rMaxErr = 0;
+	const series = [];
+	const stride = Math.max(1, Math.floor(nSteps / 220));
+	for (let i = 0; i <= nSteps; i++) {
+		const t = i * dt;
+		const vDrift = (pendulumEnergy(vt, vo, gOverL) - e0) / e0;
+		const eDrift = (pendulumEnergy(et, eo, gOverL) - e0) / e0;
+		const rDrift = (pendulumEnergy(rt, ro, gOverL) - e0) / e0;
+		vMaxErr = Math.max(vMaxErr, Math.abs(vDrift));
+		eMaxErr = Math.max(eMaxErr, Math.abs(eDrift));
+		rMaxErr = Math.max(rMaxErr, Math.abs(rDrift));
+		if (i % stride === 0 || i === nSteps) series.push({
+			t,
+			verletTheta: vt,
+			verletOmega: vo,
+			eulerTheta: et,
+			eulerOmega: eo,
+			rk4Theta: rt,
+			rk4Omega: ro,
+			verletEnergyDrift: vDrift,
+			eulerEnergyDrift: eDrift,
+			rk4EnergyDrift: rDrift
+		});
+		if (i === nSteps) break;
+		const aNow = -gOverL * Math.sin(vt);
+		const voHalf = vo + .5 * dt * aNow;
+		const vtNext = vt + dt * voHalf;
+		const aNext = -gOverL * Math.sin(vtNext);
+		vt = vtNext;
+		vo = voHalf + .5 * dt * aNext;
+		const nextEt = et + dt * eo;
+		const nextEo = eo - dt * gOverL * Math.sin(et);
+		et = nextEt;
+		eo = nextEo;
+		[rt, ro] = rk4PendulumStep(rt, ro, dt, gOverL);
+	}
+	const last = series[series.length - 1];
+	return {
+		series,
+		initialEnergy: e0,
+		verletMaxRelErr: vMaxErr,
+		eulerMaxRelErr: eMaxErr,
+		rk4MaxRelErr: rMaxErr,
+		verletEndRelErr: Math.abs(last.verletEnergyDrift),
+		rk4EndRelErr: Math.abs(last.rk4EnergyDrift),
+		rigidBody: simulateTorqueFreeRigidBody(.02, 220)
+	};
+}
+function keplerAcc(x, y, mu = 1) {
+	const r2 = Math.max(1e-5, x * x + y * y);
+	const r3 = r2 * Math.sqrt(r2);
+	return [-mu * x / r3, -mu * y / r3];
+}
+function lorenzStep(x, y, z, dt) {
+	const sig = 10, rho = 28, beta = 8 / 3;
+	const f = (xx, yy, zz) => [
+		sig * (yy - xx),
+		xx * (rho - zz) - yy,
+		xx * yy - beta * zz
+	];
+	const [k1x, k1y, k1z] = f(x, y, z);
+	const [k2x, k2y, k2z] = f(x + .5 * dt * k1x, y + .5 * dt * k1y, z + .5 * dt * k1z);
+	const [k3x, k3y, k3z] = f(x + .5 * dt * k2x, y + .5 * dt * k2y, z + .5 * dt * k2z);
+	const [k4x, k4y, k4z] = f(x + dt * k3x, y + dt * k3y, z + dt * k3z);
+	return [
+		x + dt / 6 * (k1x + 2 * k2x + 2 * k3x + k4x),
+		y + dt / 6 * (k1y + 2 * k2y + 2 * k3y + k4y),
+		z + dt / 6 * (k1z + 2 * k2z + 2 * k3z + k4z)
+	];
+}
+function solveCentralForceAndChaos(input) {
+	const ecc = Math.max(0, Math.min(.75, input.eccentricity));
+	const dt = Math.max(.005, Math.min(.08, input.orbitDt));
+	const dur = Math.max(4, Math.min(30, input.orbitDurationS));
+	const mu = 1;
+	const rp = 1 - ecc;
+	const vp = Math.sqrt(mu / rp * (1 + ecc));
+	const orbEnergy = (x, y, vx, vy) => .5 * (vx * vx + vy * vy) - mu / Math.max(1e-4, Math.hypot(x, y));
+	const e0 = orbEnergy(rp, 0, 0, vp);
+	const nOrb = Math.max(1, Math.round(dur / dt));
+	const orbStride = Math.max(1, Math.floor(nOrb / 260));
+	let vxPosX = rp, vxPosY = 0, vVx = 0, vVy = vp;
+	let exPosX = rp, exPosY = 0, eVx = 0, eVy = vp;
+	let vMaxDrift = 0;
+	let eMaxDrift = 0;
+	const verletOrbit = [];
+	const eulerOrbit = [];
+	let maxR = rp;
+	let aphelionAngle = Math.PI;
+	for (let i = 0; i <= nOrb; i++) {
+		const vE = orbEnergy(vxPosX, vxPosY, vVx, vVy);
+		const eE = orbEnergy(exPosX, exPosY, eVx, eVy);
+		vMaxDrift = Math.max(vMaxDrift, Math.abs((vE - e0) / e0));
+		eMaxDrift = Math.max(eMaxDrift, Math.abs((eE - e0) / e0));
+		const rNow = Math.hypot(vxPosX, vxPosY);
+		if (i > 10 && rNow > maxR) {
+			maxR = rNow;
+			aphelionAngle = Math.atan2(vxPosY, vxPosX);
+		}
+		if (i % orbStride === 0 || i === nOrb) {
+			verletOrbit.push({
+				x: vxPosX,
+				y: vxPosY
+			});
+			eulerOrbit.push({
+				x: exPosX,
+				y: exPosY
+			});
+		}
+		if (i === nOrb) break;
+		const [ax0, ay0] = keplerAcc(vxPosX, vxPosY, mu);
+		const hx = vVx + .5 * dt * ax0;
+		const hy = vVy + .5 * dt * ay0;
+		vxPosX += dt * hx;
+		vxPosY += dt * hy;
+		const [ax1, ay1] = keplerAcc(vxPosX, vxPosY, mu);
+		vVx = hx + .5 * dt * ax1;
+		vVy = hy + .5 * dt * ay1;
+		const [eax, eay] = keplerAcc(exPosX, exPosY, mu);
+		exPosX += dt * eVx;
+		exPosY += dt * eVy;
+		eVx += dt * eax;
+		eVy += dt * eay;
+	}
+	let aphelionOffsetDeg = Math.abs(Math.abs(aphelionAngle * 180 / Math.PI) - 180);
+	if (ecc < .03) aphelionOffsetDeg = 0;
+	const delta0 = Math.max(1e-8, Math.min(.1, input.chaosDelta0));
+	const cHorizon = Math.max(4, Math.min(20, input.chaosHorizonS));
+	const cDt = .015;
+	const cSteps = Math.round(cHorizon / cDt);
+	const cStride = Math.max(1, Math.floor(cSteps / 220));
+	let ax = 1, ay = 1, az = 20;
+	let bx = 1 + delta0, by = 1, bz = 20;
+	const twinA = [];
+	const twinB = [];
+	const divergenceCurve = [];
+	const lambda1 = .9056;
+	let horizonReached = cHorizon;
+	let crossed = false;
+	for (let i = 0; i <= cSteps; i++) {
+		const t = i * cDt;
+		const sep = Math.hypot(bx - ax, by - ay, bz - az);
+		if (!crossed && sep > 5) {
+			horizonReached = t;
+			crossed = true;
+		}
+		if (i % cStride === 0 || i === cSteps) {
+			twinA.push({
+				x: ax,
+				z: az
+			});
+			twinB.push({
+				x: bx,
+				z: bz
+			});
+			divergenceCurve.push({
+				t,
+				separation: sep,
+				lyapunovBound: Math.min(40, delta0 * Math.exp(lambda1 * t))
+			});
+		}
+		if (i === cSteps) break;
+		[ax, ay, az] = lorenzStep(ax, ay, az, cDt);
+		[bx, by, bz] = lorenzStep(bx, by, bz, cDt);
+	}
+	return {
+		verletOrbit,
+		eulerOrbit,
+		verletEnergyDriftPct: vMaxDrift * 100,
+		eulerEnergyDriftPct: eMaxDrift * 100,
+		aphelionPrecessionDeg: aphelionOffsetDeg,
+		divergenceCurve,
+		twinA,
+		twinB,
+		predictabilityHorizonS: horizonReached
+	};
+}
+// src/simulations/numericalMethods/NumericalMethodsCanvas.tsx
+function drawGrid$2(ctx, w, h, step = 32) {
+	ctx.save();
+	ctx.strokeStyle = "#E2E8F0";
+	ctx.lineWidth = 1;
+	for (let x = step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawCard$2(ctx, x, y, w, h) {
+	ctx.save();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 8);
+	ctx.fill();
+	ctx.stroke();
+	ctx.restore();
+}
+function NumericalMethodsCanvas(props) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 760,
+		height: 440
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(360, Math.floor(entry.contentRect.width));
+				const h = Math.max(390, Math.min(500, Math.floor(w * .58)));
+				setSize({
+					width: w,
+					height: h
+				});
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = window.devicePixelRatio || 1;
+		canvas.width = size.width * dpr;
+		canvas.height = size.height * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		const W = size.width;
+		const H = size.height;
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, W, H);
+		if (props.displayOptions.showGrid) drawGrid$2(ctx, W, H, 32);
+		const pad = 16;
+		if (props.mode === "nm-euler-rk4") {
+			const res = solveEulerVsRk4({
+				omega0: props.omega0,
+				dt: props.stepDt,
+				totalTimeS: props.horizonT
+			});
+			const leftW = Math.floor((W - 48) * .58);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$2(ctx, pad, pad, leftW, cardH);
+			drawCard$2(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px sans-serif";
+			ctx.fillText("Oscillator x(t): Euler, Heun & RK4", 30, 40);
+			const gx0 = 54;
+			const gx1 = pad + leftW - 18;
+			const gy0 = 72;
+			const gy1 = pad + cardH - 42;
+			const midY = (gy0 + gy1) * .5;
+			const ampScale = (gy1 - gy0) * .22;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(gx0, midY);
+			ctx.lineTo(gx1, midY);
+			ctx.moveTo(gx0, gy0);
+			ctx.lineTo(gx0, gy1);
+			ctx.stroke();
+			const progressFrac = props.timeS % 8 / 8;
+			const activeEndT = Math.max(props.horizonT * .15, progressFrac * props.horizonT);
+			const mapX = (t) => gx0 + t / props.horizonT * (gx1 - gx0);
+			const mapY = (x) => Math.max(76, Math.min(gy1 - 4, midY - x * ampScale));
+			const drawCurve = (getter, color, width, dashed = false) => {
+				ctx.save();
+				ctx.strokeStyle = color;
+				ctx.lineWidth = width;
+				if (dashed) ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				let started = false;
+				for (const s of res.samples) {
+					const px = mapX(s.t);
+					const py = mapY(getter(s));
+					if (!started) {
+						ctx.moveTo(px, py);
+						started = true;
+					} else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				ctx.restore();
+			};
+			drawCurve((s) => s.exactX, "#64748B", 1.6, true);
+			drawCurve((s) => s.eulerX, "#DC2626", 2);
+			drawCurve((s) => s.modEulerX, "#D97706", 2);
+			drawCurve((s) => s.rk4X, "#059669", 2.4);
+			const cursorPx = mapX(activeEndT);
+			ctx.save();
+			ctx.strokeStyle = "rgba(37, 99, 235, 0.35)";
+			ctx.setLineDash([3, 3]);
+			ctx.beginPath();
+			ctx.moveTo(cursorPx, gy0);
+			ctx.lineTo(cursorPx, gy1);
+			ctx.stroke();
+			ctx.restore();
+			if (props.displayOptions.showAxisLabels) {
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 11px sans-serif";
+				ctx.fillText("t (s)", gx1 - 24, midY + 15);
+				ctx.fillText("x(t)", 28, 82);
+			}
+			const legendItems = [
+				{
+					label: "Exact",
+					color: "#64748B"
+				},
+				{
+					label: "Euler O(h)",
+					color: "#DC2626"
+				},
+				{
+					label: "Heun O(h²)",
+					color: "#D97706"
+				},
+				{
+					label: "RK4 O(h⁴)",
+					color: "#059669"
+				}
+			];
+			let lx = 34;
+			for (const item of legendItems) {
+				ctx.fillStyle = item.color;
+				ctx.fillRect(lx, pad + cardH - 22, 10, 10);
+				ctx.fillStyle = "#334155";
+				ctx.font = "600 10px sans-serif";
+				ctx.fillText(item.label, lx + 14, pad + cardH - 13);
+				lx += Math.max(66, Math.floor((leftW - 36) / 4));
+			}
+			const rx = 32 + leftW;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px sans-serif";
+			ctx.fillText("Log–Log Convergence Rate", rx + 14, 40);
+			const cx0 = rx + 44;
+			const cx1 = rx + rightW - 18;
+			const cy0 = 72;
+			const cy1 = pad + cardH - 72;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(cx0, cy1);
+			ctx.lineTo(cx1, cy1);
+			ctx.moveTo(cx0, cy0);
+			ctx.lineTo(cx0, cy1);
+			ctx.stroke();
+			const minLogDt = Math.log10(.025);
+			const maxLogDt = Math.log10(.32);
+			const minLogErr = -7;
+			const maxLogErr = .5;
+			const mapLogX = (dtVal) => cx0 + (Math.log10(dtVal) - minLogDt) / (maxLogDt - minLogDt) * (cx1 - cx0);
+			const mapLogY = (err) => {
+				return cy1 - (Math.max(minLogErr, Math.min(maxLogErr, Math.log10(Math.max(1e-8, err)))) - minLogErr) / 7.5 * (cy1 - cy0);
+			};
+			const plotLogCurve = (getter, color) => {
+				ctx.save();
+				ctx.strokeStyle = color;
+				ctx.fillStyle = color;
+				ctx.lineWidth = 2.2;
+				ctx.beginPath();
+				res.convergenceCurve.forEach((pt, idx) => {
+					const px = mapLogX(pt.dt);
+					const py = mapLogY(getter(pt));
+					if (idx === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+				for (const pt of res.convergenceCurve) {
+					ctx.beginPath();
+					ctx.arc(mapLogX(pt.dt), mapLogY(getter(pt)), 3.2, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				ctx.restore();
+			};
+			plotLogCurve((c) => c.eulerErr, "#DC2626");
+			plotLogCurve((c) => c.modEulerErr, "#D97706");
+			plotLogCurve((c) => c.rk4Err, "#059669");
+			ctx.fillStyle = "#475569";
+			ctx.font = "600 10px sans-serif";
+			ctx.fillText("log₁₀(Δt)", cx1 - 44, cy1 + 16);
+			ctx.fillText("log₁₀ ε", cx0 - 34, 80);
+			ctx.fillStyle = "#059669";
+			ctx.fillText("RK4 slope 4", cx0 + 12, cy1 - 22);
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("Euler slope 1", cx0 + 12, 90);
+			ctx.fillStyle = "#334155";
+			ctx.font = "600 11px sans-serif";
+			ctx.fillText(`Euler step gain: ×${res.eulerAmplificationFactor.toFixed(3)}`, rx + 16, pad + cardH - 34);
+			ctx.fillStyle = res.rk4StabilityLimitReached ? "#DC2626" : "#047857";
+			ctx.fillText(res.rk4StabilityLimitReached ? "Warning: ω₀Δt > 2.78 instability!" : `ω₀Δt = ${(props.omega0 * props.stepDt).toFixed(2)} (RK4 stable)`, rx + 16, pad + cardH - 16);
+		} else if (props.mode === "nm-adaptive-oscillator") {
+			const res = solveAdaptiveOscillator({
+				tolerance: props.tolerance,
+				nonlinearityMu: props.nonlinearityMu,
+				totalTimeS: props.adaptiveHorizonT
+			});
+			const topH = Math.floor((H - 48) * .57);
+			const botH = H - 48 - topH;
+			const fullW = W - 32;
+			drawCard$2(ctx, pad, pad, fullW, topH);
+			drawCard$2(ctx, pad, 32 + topH, fullW, botH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText("Nonlinear Duffing Oscillator x(t) & Adaptive Mesh Points", 30, 40);
+			const gx0 = 60;
+			const gx1 = pad + fullW - 20;
+			const gy0 = 62;
+			const gy1 = pad + topH - 22;
+			const midY = (gy0 + gy1) * .5;
+			const maxX = Math.max(2.1, ...res.points.map((p) => Math.abs(p.x)));
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(gx0, midY);
+			ctx.lineTo(gx1, midY);
+			ctx.moveTo(gx0, gy0);
+			ctx.lineTo(gx0, gy1);
+			ctx.stroke();
+			const mapX = (t) => gx0 + t / props.adaptiveHorizonT * (gx1 - gx0);
+			const mapY = (x) => midY - x / maxX * ((gy1 - gy0) * .43);
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			res.points.forEach((p, idx) => {
+				const px = mapX(p.t);
+				const py = mapY(p.x);
+				if (idx === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			const avgDt = (res.minDt + res.maxDt) * .5;
+			for (const p of res.points) {
+				const px = mapX(p.t);
+				const py = mapY(p.x);
+				ctx.fillStyle = p.dtUsed < avgDt * .75 ? "#DC2626" : "#059669";
+				ctx.beginPath();
+				ctx.arc(px, py, 2.7, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			const tAnim = props.timeS * 1.4 % props.adaptiveHorizonT;
+			const activePt = res.points.find((p) => p.t >= tAnim) ?? res.points[res.points.length - 1];
+			if (activePt) {
+				ctx.fillStyle = "#7C3AED";
+				ctx.beginPath();
+				ctx.arc(mapX(activePt.t), mapY(activePt.x), 5.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			const bx = pad;
+			const by = 32 + topH;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 13px sans-serif";
+			ctx.fillText(`Adaptive Step Profile Δt(t) · Accepted: ${res.acceptedSteps} (Saved ${res.stepSavingsPct.toFixed(0)}%)`, 30, by + 24);
+			const bgx0 = 60;
+			const bgx1 = bx + fullW - 20;
+			const bgy0 = by + 40;
+			const bgy1 = by + botH - 22;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(bgx0, bgy1);
+			ctx.lineTo(bgx1, bgy1);
+			ctx.moveTo(bgx0, bgy0);
+			ctx.lineTo(bgx0, bgy1);
+			ctx.stroke();
+			const maxScaleDt = Math.max(.1, res.maxDt * 1.15);
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			res.points.forEach((p, idx) => {
+				const px = bgx0 + p.t / props.adaptiveHorizonT * (bgx1 - bgx0);
+				const py = bgy1 - p.dtUsed / maxScaleDt * (bgy1 - bgy0);
+				if (idx === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.fillStyle = "#475569";
+			ctx.font = "600 10px sans-serif";
+			ctx.fillText(`max ${res.maxDt.toFixed(3)}s`, 66, bgy0 + 10);
+			ctx.fillText(`min ${res.minDt.toFixed(4)}s`, 66, bgy1 - 6);
+			ctx.fillText("t (s)", bgx1 - 24, bgy1 + 14);
+		} else if (props.mode === "nm-symplectic-verlet") {
+			const res = solveSymplecticVerlet({
+				theta0Rad: props.theta0Deg * Math.PI / 180,
+				dt: props.verletDt,
+				horizonS: props.verletHorizonS
+			});
+			const leftW = Math.floor((W - 48) * .58);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$2(ctx, pad, pad, leftW, cardH);
+			drawCard$2(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px sans-serif";
+			ctx.fillText("Relative Energy Drift ΔE / E₀", 30, 40);
+			const gx0 = 62;
+			const gx1 = pad + leftW - 18;
+			const gy0 = 72;
+			const gy1 = pad + cardH - 44;
+			const midY = (gy0 + gy1) * .5;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(gx0, midY);
+			ctx.lineTo(gx1, midY);
+			ctx.moveTo(gx0, gy0);
+			ctx.lineTo(gx0, gy1);
+			ctx.stroke();
+			const scaleDrift = Math.max(.02, res.verletMaxRelErr * 2.5, Math.min(.45, Math.max(res.rk4MaxRelErr * 1.4, .05)));
+			const mapX = (t) => gx0 + t / props.verletHorizonS * (gx1 - gx0);
+			const mapY = (d) => Math.max(76, Math.min(gy1 - 4, midY - d / scaleDrift * ((gy1 - gy0) * .44)));
+			const drawDrift = (getter, color, width, dashed = false) => {
+				ctx.save();
+				ctx.strokeStyle = color;
+				ctx.lineWidth = width;
+				if (dashed) ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				res.series.forEach((p, idx) => {
+					const px = mapX(p.t);
+					const py = mapY(getter(p));
+					if (idx === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+				ctx.restore();
+			};
+			drawDrift((p) => p.eulerEnergyDrift, "#DC2626", 1.8, true);
+			drawDrift((p) => p.rk4EnergyDrift, "#D97706", 2.2);
+			drawDrift((p) => p.verletEnergyDrift, "#059669", 2.4);
+			ctx.fillStyle = "#059669";
+			ctx.font = "600 10px sans-serif";
+			ctx.fillText("Verlet (bounded)", 34, pad + cardH - 16);
+			ctx.fillStyle = "#D97706";
+			ctx.fillText("RK4 drift", 144, pad + cardH - 16);
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("Euler blowup", 222, pad + cardH - 16);
+			const rx = 32 + leftW;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px sans-serif";
+			ctx.fillText("Phase Portrait (θ, ω) & |L|", rx + 14, 40);
+			const pcx = rx + rightW * .5;
+			const pcy = pad + cardH * .48;
+			const sTh = (rightW - 44) / 7.2;
+			const sOm = (cardH - 140) / 14;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(rx + 20, pcy);
+			ctx.lineTo(rx + rightW - 20, pcy);
+			ctx.moveTo(pcx, 60);
+			ctx.lineTo(pcx, pad + cardH - 72);
+			ctx.stroke();
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 2.1;
+			ctx.beginPath();
+			res.series.forEach((p, idx) => {
+				const px = pcx + Math.max(-3.5, Math.min(3.5, p.verletTheta)) * sTh;
+				const py = pcy - Math.max(-6.5, Math.min(6.5, p.verletOmega)) * sOm;
+				if (idx === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			const idxAnim = Math.floor(props.timeS * 14 % res.series.length);
+			const ptA = res.series[idxAnim] ?? res.series[0];
+			if (ptA) {
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(pcx + Math.max(-3.5, Math.min(3.5, ptA.verletTheta)) * sTh, pcy - Math.max(-6.5, Math.min(6.5, ptA.verletOmega)) * sOm, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.fillStyle = "#334155";
+			ctx.font = "600 11px sans-serif";
+			ctx.fillText(`Rigid body |L₀| = ${res.rigidBody.initialNormL.toFixed(3)}`, rx + 16, pad + cardH - 36);
+			ctx.fillStyle = "#047857";
+			ctx.fillText(`Rel |L| err: ${(res.rigidBody.relativeNormLErr * 100).toFixed(4)}%`, rx + 16, pad + cardH - 16);
+		} else {
+			const res = solveCentralForceAndChaos({
+				eccentricity: props.eccentricity,
+				orbitDt: props.orbitDt,
+				orbitDurationS: 16,
+				chaosDelta0: props.chaosDelta0,
+				chaosHorizonS: props.chaosHorizonS
+			});
+			const leftW = Math.floor((W - 48) * .48);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$2(ctx, pad, pad, leftW, cardH);
+			drawCard$2(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px sans-serif";
+			ctx.fillText("Kepler Orbit: Verlet vs. Euler", 30, 40);
+			const cx = pad + leftW * .56;
+			const cy = pad + cardH * .5;
+			const orbScale = Math.min(leftW, cardH) * .23;
+			const toOrbPx = (x, y) => ({
+				x: cx + x * orbScale,
+				y: cy - y * orbScale
+			});
+			ctx.save();
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 1.6;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			res.eulerOrbit.forEach((p, idx) => {
+				const px = toOrbPx(p.x, p.y);
+				if (idx === 0) ctx.moveTo(px.x, px.y);
+				else ctx.lineTo(px.x, px.y);
+			});
+			ctx.stroke();
+			ctx.restore();
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 2.3;
+			ctx.beginPath();
+			res.verletOrbit.forEach((p, idx) => {
+				const px = toOrbPx(p.x, p.y);
+				if (idx === 0) ctx.moveTo(px.x, px.y);
+				else ctx.lineTo(px.x, px.y);
+			});
+			ctx.stroke();
+			ctx.fillStyle = "#D97706";
+			ctx.beginPath();
+			ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
+			ctx.fill();
+			const orbIdx = Math.floor(props.timeS * 28 % res.verletOrbit.length);
+			const planetPt = res.verletOrbit[orbIdx] ?? res.verletOrbit[0];
+			if (planetPt) {
+				const pPx = toOrbPx(planetPt.x, planetPt.y);
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(pPx.x, pPx.y, 4.8, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.fillStyle = "#059669";
+			ctx.font = "600 10.5px sans-serif";
+			ctx.fillText(`Verlet ΔE: ${res.verletEnergyDriftPct.toFixed(2)}%`, 32, pad + cardH - 32);
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText(`Euler ΔE: ${res.eulerEnergyDriftPct.toFixed(1)}%`, 32, pad + cardH - 14);
+			const rx = 32 + leftW;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 12px sans-serif";
+			ctx.fillText("Lorenz Chaos Twin δ(t)", rx + 14, 40);
+			const lcx = rx + rightW * .5;
+			const lcy = pad + cardH * .56;
+			const lxScale = (rightW - 44) / 46;
+			const lzScale = cardH * .52 / 52;
+			const drawTwin = (pts, color) => {
+				ctx.strokeStyle = color;
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				pts.forEach((p, idx) => {
+					const px = lcx + p.x * lxScale;
+					const py = lcy - (p.z - 6) * lzScale;
+					if (idx === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+			};
+			drawTwin(res.twinA, "rgba(37, 99, 235, 0.78)");
+			drawTwin(res.twinB, "rgba(220, 38, 38, 0.75)");
+			const sx0 = rx + 26;
+			const sx1 = rx + rightW - 20;
+			const sy0 = pad + cardH - 96;
+			const sy1 = pad + cardH - 30;
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1;
+			ctx.strokeRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+			ctx.strokeStyle = "#7C3AED";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			res.divergenceCurve.forEach((d, idx) => {
+				const px = sx0 + d.t / props.chaosHorizonS * (sx1 - sx0);
+				const logSep = Math.max(-7, Math.min(2, Math.log10(Math.max(1e-7, d.separation))));
+				const py = sy1 - (logSep + 7) / 9 * (sy1 - sy0);
+				if (idx === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "600 10.5px sans-serif";
+			ctx.fillText(`Horizon tₚ = ${res.predictabilityHorizonS.toFixed(1)} s · δ₀ = ${props.chaosDelta0.toExponential(0)}`, rx + 16, pad + cardH - 12);
+		}
+		ctx.restore();
+	}, [size, props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "block w-full",
+			"aria-label": "Numerical Methods Interactive Simulation Canvas"
+		})
+	});
+}
+// src/simulations/numericalMethods/NumericalMethodsLab.tsx
+var DEFAULT_DISPLAY$2 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function NumericalMethodsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims32 = SIMULATIONS.filter((s) => s.chapterId === "numerical-methods");
+	const simConfig = sims32.find((s) => s.id === activeSimId) ?? getSimulationById("nm-euler-rk4") ?? sims32[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [omega0, setOmega0] = (0, import_react.useState)(1.2);
+	const [stepDt, setStepDt] = (0, import_react.useState)(.2);
+	const [horizonT, setHorizonT] = (0, import_react.useState)(14);
+	const [tolerance, setTolerance] = (0, import_react.useState)(1e-4);
+	const [nonlinearityMu, setNonlinearityMu] = (0, import_react.useState)(3);
+	const [adaptiveHorizonT, setAdaptiveHorizonT] = (0, import_react.useState)(12);
+	const [theta0Deg, setTheta0Deg] = (0, import_react.useState)(75);
+	const [verletDt, setVerletDt] = (0, import_react.useState)(.14);
+	const [verletHorizonS, setVerletHorizonS] = (0, import_react.useState)(40);
+	const [eccentricity, setEccentricity] = (0, import_react.useState)(.5);
+	const [orbitDt, setOrbitDt] = (0, import_react.useState)(.03);
+	const [chaosDelta0, setChaosDelta0] = (0, import_react.useState)(1e-4);
+	const [chaosHorizonS, setChaosHorizonS] = (0, import_react.useState)(14);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+			last = now;
+			setTimeS((t) => t + dt * animationSpeed);
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	}, [isPlaying, animationSpeed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setOmega0(1.2);
+		setStepDt(.2);
+		setHorizonT(14);
+		setTolerance(1e-4);
+		setNonlinearityMu(3);
+		setAdaptiveHorizonT(12);
+		setTheta0Deg(75);
+		setVerletDt(.14);
+		setVerletHorizonS(40);
+		setEccentricity(.5);
+		setOrbitDt(.03);
+		setChaosDelta0(1e-4);
+		setChaosHorizonS(14);
+	};
+	const formatSciLatex = (val, digits = 2) => {
+		if (val === 0) return "0";
+		const exp = Math.floor(Math.log10(Math.abs(val)));
+		if (exp >= -1 && exp <= 2) return val.toFixed(Math.max(0, 2 - exp));
+		return `${(val / 10 ** exp).toFixed(digits)}\\times 10^{${exp}}`;
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "nm-euler-rk4") {
+		const res = solveEulerVsRk4({
+			omega0,
+			dt: stepDt,
+			totalTimeS: horizonT
+		});
+		readoutLatex = `\\begin{aligned} |\\Delta x_{\\text{Euler}}| &= ${res.finalEulerErr.toFixed(3)} \\\\ |\\Delta x_{\\text{Heun}}| &= ${formatSciLatex(res.finalModEulerErr)} \\\\ |\\Delta x_{\\text{RK4}}| &= ${formatSciLatex(res.finalRk4Err)} \\\\ |R_{\\text{Euler}}(i\\omega_0 h)| &= ${res.eulerAmplificationFactor.toFixed(3)} \\end{aligned}`;
+		equationCaption = "Explicit Euler amplifies oscillator energy every step while classic RK4 tracks four-stage Simpson probes at O(Δt⁴) accuracy.";
+	} else if (simConfig.id === "nm-adaptive-oscillator") {
+		const res = solveAdaptiveOscillator({
+			tolerance,
+			nonlinearityMu,
+			totalTimeS: adaptiveHorizonT
+		});
+		readoutLatex = `\\begin{aligned} N_{\\text{acc}} &= ${res.acceptedSteps} \\\\ N_{\\text{rej}} &= ${res.rejectedSteps} \\\\ \\Delta t_{\\min} &= ${res.minDt.toFixed(4)}\\text{ s} \\\\ \\text{Saved} &= ${res.stepSavingsPct.toFixed(1)}\\% \\end{aligned}`;
+		equationCaption = "Step-doubling RK4 shrinks Δt tightly across high-acceleration Duffing spikes and stretches smoothly across flat segments.";
+	} else if (simConfig.id === "nm-symplectic-verlet") {
+		const res = solveSymplecticVerlet({
+			theta0Rad: theta0Deg * Math.PI / 180,
+			dt: verletDt,
+			horizonS: verletHorizonS
+		});
+		readoutLatex = `\\begin{aligned} |\\Delta E/E_0|_{\\text{Verlet}} &\\le ${(res.verletMaxRelErr * 100).toFixed(2)}\\% \\\\ |\\Delta E/E_0|_{\\text{RK4}} &= ${(res.rk4EndRelErr * 100).toFixed(3)}\\% \\\\ \\det(M_{\\text{Verlet}}) &= 1.000 \\\\ |\\Delta L/L_0|_{\\text{RB}} &= ${(res.rigidBody.relativeNormLErr * 100).toFixed(4)}\\% \\end{aligned}`;
+		equationCaption = "Symplectic Velocity-Verlet bounds long-term Hamiltonian energy around a shadow invariant with zero secular decay.";
+	} else {
+		const res = solveCentralForceAndChaos({
+			eccentricity,
+			orbitDt,
+			orbitDurationS: 16,
+			chaosDelta0,
+			chaosHorizonS
+		});
+		const exp = Math.round(Math.log10(chaosDelta0));
+		readoutLatex = `\\begin{aligned} \\Delta E_{\\text{Verlet}} &= ${res.verletEnergyDriftPct.toFixed(2)}\\% \\\\ \\Delta E_{\\text{Euler}} &= ${res.eulerEnergyDriftPct.toFixed(1)}\\% \\\\ \\delta_0 &= 10^{${exp}} \\\\ t_{\\text{horizon}} &= ${res.predictabilityHorizonS.toFixed(2)}\\text{ s} \\end{aligned}`;
+		equationCaption = "Closed symplectic Kepler orbits contrast with Lorenz twin divergence where each decade of extra precision buys only ln(10)/λ₁ seconds.";
+	}
+	const controlsNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "nm-euler-rk4" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-omega0",
+					label: "Frequency ω₀ (rad/s)",
+					value: omega0,
+					min: .6,
+					max: 3,
+					step: .1,
+					onChange: setOmega0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-step-dt",
+					label: "Time step Δt (s)",
+					value: stepDt,
+					min: .05,
+					max: .45,
+					step: .01,
+					onChange: setStepDt
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-horizon-t",
+					label: "Horizon T (s)",
+					value: horizonT,
+					min: 6,
+					max: 24,
+					step: 1,
+					onChange: setHorizonT
+				})
+			] }),
+			simConfig.id === "nm-adaptive-oscillator" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-700",
+						children: "Error Tolerance tol"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							.001,
+							1e-4,
+							1e-5
+						].map((val) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setTolerance(val),
+							className: `px-2.5 py-1 text-xs font-semibold rounded-md border ${Math.abs(tolerance - val) < val * .2 ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}`,
+							children: val.toExponential(0)
+						}, val))
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-mu",
+					label: "Stiffness μ (x³ term)",
+					value: nonlinearityMu,
+					min: 0,
+					max: 6,
+					step: .5,
+					onChange: setNonlinearityMu
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-adapt-t",
+					label: "Horizon T (s)",
+					value: adaptiveHorizonT,
+					min: 6,
+					max: 20,
+					step: 1,
+					onChange: setAdaptiveHorizonT
+				})
+			] }),
+			simConfig.id === "nm-symplectic-verlet" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-theta0",
+					label: "Initial angle θ₀ (°)",
+					value: theta0Deg,
+					min: 15,
+					max: 150,
+					step: 5,
+					onChange: setTheta0Deg
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-verlet-dt",
+					label: "Step size Δt (s)",
+					value: verletDt,
+					min: .04,
+					max: .28,
+					step: .01,
+					onChange: setVerletDt
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-verlet-h",
+					label: "Horizon (s)",
+					value: verletHorizonS,
+					min: 15,
+					max: 90,
+					step: 5,
+					onChange: setVerletHorizonS
+				})
+			] }),
+			simConfig.id === "nm-central-chaos" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-ecc",
+					label: "Kepler eccentricity e",
+					value: eccentricity,
+					min: 0,
+					max: .7,
+					step: .05,
+					onChange: setEccentricity
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-orbit-dt",
+					label: "Orbit step Δt",
+					value: orbitDt,
+					min: .01,
+					max: .06,
+					step: .005,
+					onChange: setOrbitDt
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-700",
+						children: "Initial separation δ₀"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: [
+							.01,
+							1e-4,
+							1e-6
+						].map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setChaosDelta0(d),
+							className: `px-2.5 py-1 text-xs font-semibold rounded-md border ${Math.abs(chaosDelta0 - d) < d * .2 ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}`,
+							children: d.toExponential(0)
+						}, d))
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "nm-chaos-h",
+					label: "Lorenz span (s)",
+					value: chaosHorizonS,
+					min: 8,
+					max: 20,
+					step: 1,
+					onChange: setChaosHorizonS
+				})
+			] })
+		]
+	});
+	const readoutNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "p-3 rounded-lg bg-slate-50 border border-slate-200 overflow-x-auto",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5",
+				children: "Integrator Diagnostics"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+				latex: readoutLatex,
+				displayMode: false
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs text-slate-600 leading-relaxed",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims32,
+		onSelectSimulation: (id) => {
+			onChangeSimId(id);
+			setTimeS(0);
+		},
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed,
+		onChangeAnimationSpeed: setAnimationSpeed,
+		supportsZoom: false,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls: controlsNode,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericalMethodsCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			omega0,
+			stepDt,
+			horizonT,
+			tolerance,
+			nonlinearityMu,
+			adaptiveHorizonT,
+			theta0Deg,
+			verletDt,
+			verletHorizonS,
+			eccentricity,
+			orbitDt,
+			chaosDelta0,
+			chaosHorizonS
+		}),
+		rightCalculations: readoutNode,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/molecularDynamicsMath.ts
+function createRng(seed) {
+	let state = seed >>> 0 || 123456789;
+	return () => {
+		state = 1664525 * state + 1013904223 >>> 0;
+		return state / 4294967296;
+	};
+}
+function minimumImageDelta(dx, boxLength) {
+	if (boxLength <= 0) return dx;
+	return dx - boxLength * Math.round(dx / boxLength);
+}
+function wrapCoord(x, boxLength) {
+	if (boxLength <= 0) return x;
+	const mod = x % boxLength;
+	return mod < 0 ? mod + boxLength : mod;
+}
+function evaluateLJCoulomb(input) {
+	const eps = Math.max(.2, Math.min(3, input.epsilon));
+	const sig = Math.max(.6, Math.min(1.6, input.sigma));
+	const rc = Math.max(sig * 1.4, Math.min(3.5 * sig, input.cutoffRc));
+	const qProd = Math.max(-2, Math.min(2, input.qProduct));
+	const kappa = Math.max(0, Math.min(2.5, input.kappa));
+	const srRc6 = (sig / rc) ** 6;
+	const uAtRc = 4 * eps * (srRc6 * srRc6 - srRc6);
+	const rStart = .86 * sig;
+	const rEnd = Math.max(3.6 * sig, rc + .5 * sig);
+	const count = 140;
+	const samples = [];
+	for (let i = 0; i <= count; i++) {
+		const r = rStart + (rEnd - rStart) * i / count;
+		const sr6 = (sig / r) ** 6;
+		const uLJ = 4 * eps * (sr6 * sr6 - sr6);
+		const fLJ = 24 * eps / r * (2 * sr6 * sr6 - sr6);
+		const uShifted = r <= rc ? uLJ - uAtRc : 0;
+		const uCoulomb = qProd / r;
+		const uScreened = qProd / r * Math.exp(-kappa * r);
+		samples.push({
+			r,
+			uLJ: Math.max(-2.5 * eps, Math.min(4.5 * eps, uLJ)),
+			fLJ: Math.max(-12 * eps, Math.min(18 * eps, fLJ)),
+			uShifted: Math.max(-2.5 * eps, Math.min(4.5 * eps, uShifted)),
+			uCoulomb: Math.max(-4, Math.min(4, uCoulomb)),
+			uScreened: Math.max(-4, Math.min(4, uScreened))
+		});
+	}
+	const rMin = Math.pow(2, 1 / 6) * sig;
+	const srMin6 = (sig / rMin) ** 6;
+	const fAtMin = 24 * eps / rMin * (2 * srMin6 * srMin6 - srMin6);
+	return {
+		samples,
+		rMin,
+		uMin: -eps,
+		forceZeroAtRMin: fAtMin,
+		shiftValueAtRc: uAtRc,
+		coulombAtSigma: qProd / sig,
+		screenedAtSigma: qProd / sig * Math.exp(-kappa * sig)
+	};
+}
+function computeFluidForces(atoms, boxL, rc, usePbc) {
+	const n = atoms.length;
+	for (let i = 0; i < n; i++) {
+		atoms[i].ax = 0;
+		atoms[i].ay = 0;
+	}
+	const rc2 = rc * rc;
+	const rSkinMin2 = .5184;
+	const invRc2 = 1 / rc2;
+	const srRc6 = invRc2 * invRc2 * invRc2;
+	const uShift = 4 * (srRc6 * srRc6 - srRc6);
+	let potential = 0;
+	let virial = 0;
+	for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+		let dx = atoms[i].x - atoms[j].x;
+		let dy = atoms[i].y - atoms[j].y;
+		if (usePbc) {
+			dx = minimumImageDelta(dx, boxL);
+			dy = minimumImageDelta(dy, boxL);
+		}
+		const r2Raw = dx * dx + dy * dy;
+		if (r2Raw < rc2) {
+			const invR2 = 1 / Math.max(rSkinMin2, r2Raw);
+			const sr6 = invR2 * invR2 * invR2;
+			const uPair = 4 * (sr6 * sr6 - sr6) - uShift;
+			const fOverR = 24 * invR2 * (2 * sr6 * sr6 - sr6);
+			const fx = fOverR * dx;
+			const fy = fOverR * dy;
+			atoms[i].ax += fx;
+			atoms[i].ay += fy;
+			atoms[j].ax -= fx;
+			atoms[j].ay -= fy;
+			potential += uPair;
+			virial += dx * fx + dy * fy;
+		}
+	}
+	return {
+		potential,
+		virial
+	};
+}
+function simulateLJFluidBox(input) {
+	const nTarget = Math.max(9, Math.min(49, Math.round(input.numAtoms)));
+	const cols = Math.ceil(Math.sqrt(nTarget));
+	const rows = Math.ceil(nTarget / cols);
+	const L = Math.max(4.5, Math.min(16, input.boxLength));
+	const T0 = Math.max(.1, Math.min(4, input.targetTemp));
+	const rc = Math.max(1.5, Math.min(L * .48, input.cutoffRc));
+	const dt = Math.max(.002, Math.min(.015, input.dt));
+	const steps = Math.max(10, Math.min(400, Math.round(input.steps)));
+	const usePbc = input.usePbc ?? true;
+	const rng = createRng(input.seed ?? 42);
+	const atoms = [];
+	const dxGrid = L / cols;
+	const dyGrid = L / rows;
+	for (let r = 0; r < rows && atoms.length < nTarget; r++) for (let c = 0; c < cols && atoms.length < nTarget; c++) {
+		const jitterX = (rng() - .5) * .14 * dxGrid;
+		const jitterY = (rng() - .5) * .14 * dyGrid;
+		const vx = (rng() - .5) * 2;
+		const vy = (rng() - .5) * 2;
+		atoms.push({
+			x: wrapCoord((c + .5) * dxGrid + jitterX, L),
+			y: wrapCoord((r + .5) * dyGrid + jitterY, L),
+			vx,
+			vy,
+			ax: 0,
+			ay: 0
+		});
+	}
+	let sumVx = 0;
+	let sumVy = 0;
+	for (const a of atoms) {
+		sumVx += a.vx;
+		sumVy += a.vy;
+	}
+	sumVx /= atoms.length;
+	sumVy /= atoms.length;
+	let v2Sum = 0;
+	for (const a of atoms) {
+		a.vx -= sumVx;
+		a.vy -= sumVy;
+		v2Sum += a.vx * a.vx + a.vy * a.vy;
+	}
+	const dof = Math.max(1, 2 * atoms.length - 2);
+	const currentT = v2Sum / dof;
+	const vScale = currentT > 1e-9 ? Math.sqrt(T0 / currentT) : 1;
+	for (const a of atoms) {
+		a.vx *= vScale;
+		a.vy *= vScale;
+	}
+	let { potential, virial } = computeFluidForces(atoms, L, rc, usePbc);
+	const history = [];
+	const stride = Math.max(1, Math.floor(steps / 100));
+	const area = L * L;
+	const pushSample = (step, pot, vir) => {
+		let ke = 0;
+		for (const a of atoms) ke += .5 * (a.vx * a.vx + a.vy * a.vy);
+		const temp = 2 * ke / dof;
+		const press = (atoms.length * temp + .5 * vir) / area;
+		history.push({
+			step,
+			t: step * dt,
+			kinetic: ke,
+			potential: pot,
+			total: ke + pot,
+			temperature: temp,
+			pressure: press
+		});
+	};
+	pushSample(0, potential, virial);
+	for (let s = 1; s <= steps; s++) {
+		for (const a of atoms) {
+			a.vx += .5 * dt * a.ax;
+			a.vy += .5 * dt * a.ay;
+			a.x += dt * a.vx;
+			a.y += dt * a.vy;
+			if (usePbc) {
+				a.x = wrapCoord(a.x, L);
+				a.y = wrapCoord(a.y, L);
+			} else {
+				if (a.x < .25) {
+					a.x = .25;
+					a.vx = Math.abs(a.vx);
+				} else if (a.x > L - .25) {
+					a.x = L - .25;
+					a.vx = -Math.abs(a.vx);
+				}
+				if (a.y < .25) {
+					a.y = .25;
+					a.vy = Math.abs(a.vy);
+				} else if (a.y > L - .25) {
+					a.y = L - .25;
+					a.vy = -Math.abs(a.vy);
+				}
+			}
+		}
+		const next = computeFluidForces(atoms, L, rc, usePbc);
+		potential = next.potential;
+		virial = next.virial;
+		for (const a of atoms) {
+			a.vx += .5 * dt * a.ax;
+			a.vy += .5 * dt * a.ay;
+		}
+		if (s % stride === 0 || s === steps) pushSample(s, potential, virial);
+	}
+	const rList = Math.min(L * .495, rc + .35);
+	const rList2 = rList * rList;
+	let neighborPairsCount = 0;
+	const taggedAtomIndex = 0;
+	const taggedNeighborIndices = [];
+	for (let i = 0; i < atoms.length; i++) for (let j = i + 1; j < atoms.length; j++) {
+		let dx = atoms[i].x - atoms[j].x;
+		let dy = atoms[i].y - atoms[j].y;
+		if (usePbc) {
+			dx = minimumImageDelta(dx, L);
+			dy = minimumImageDelta(dy, L);
+		}
+		if (dx * dx + dy * dy <= rList2) {
+			neighborPairsCount++;
+			if (i === taggedAtomIndex) taggedNeighborIndices.push(j);
+		}
+	}
+	const allPairsCount = atoms.length * (atoms.length - 1) / 2;
+	const e0 = history[0].total;
+	let maxDrift = 0;
+	let sumT = 0;
+	let sumP = 0;
+	for (const h of history) {
+		maxDrift = Math.max(maxDrift, Math.abs(h.total - e0) / Math.max(1, Math.abs(e0)));
+		sumT += h.temperature;
+		sumP += h.pressure;
+	}
+	return {
+		atoms,
+		history,
+		neighborPairsCount,
+		allPairsCount,
+		neighborSpeedupRatio: allPairsCount / Math.max(1, neighborPairsCount),
+		taggedAtomIndex,
+		taggedNeighborIndices,
+		energyDriftPct: maxDrift * 100,
+		meanTemp: sumT / history.length,
+		meanPressure: sumP / history.length
+	};
+}
+function simulateThermostatBarostat(input) {
+	const totalSteps = Math.max(40, Math.min(300, input.totalSteps ?? 160));
+	const dt = .015;
+	const tau = Math.max(.05, Math.min(2, input.couplingTau));
+	const tTarget = Math.max(.3, Math.min(3.5, input.targetTemp));
+	const pTarget = Math.max(.2, Math.min(4, input.targetPressure));
+	const rng = createRng(3301);
+	let temp = Math.max(.2, Math.min(4, input.initialTemp));
+	let L = 7.2;
+	const N = 24;
+	const series = [];
+	for (let step = 0; step <= totalSteps; step++) {
+		const t = step * dt;
+		const area = L * L;
+		const rho = N / area;
+		const virialTerm = 1.65 * rho * rho * (1.2 - .45 / Math.max(.3, temp));
+		const pressure = rho * temp + virialTerm;
+		series.push({
+			step,
+			t,
+			temperature: temp,
+			pressure,
+			boxLength: L,
+			volume: area
+		});
+		if (step === totalSteps) break;
+		const noise = (rng() - .5) * .14 * Math.sqrt(temp);
+		if (input.mode === "nve") temp = Math.max(.15, temp + .04 * (rng() - .5) + .015 * Math.sin(t * 2.5));
+		else if (input.mode === "berendsen-nvt") {
+			const lambdaSq = 1 + dt / tau * (tTarget / Math.max(.05, temp) - 1);
+			temp = Math.max(.1, temp * Math.max(.4, lambdaSq) + .18 * noise);
+		} else if (input.mode === "langevin-nvt") {
+			const gamma = 1 / Math.max(.06, tau);
+			temp = Math.max(.1, temp + gamma * (tTarget - temp) * dt + .55 * noise);
+		} else {
+			const gamma = 1 / Math.max(.06, tau);
+			temp = Math.max(.1, temp + gamma * (tTarget - temp) * dt + .42 * noise);
+			const muScale = Math.pow(Math.max(.85, Math.min(1.15, 1 - .28 * dt / tau * (pTarget - pressure))), .5);
+			L = Math.max(4.4, Math.min(14, L * muScale));
+		}
+	}
+	const tail = series.slice(Math.floor(series.length * .4));
+	const meanTailT = tail.reduce((s, x) => s + x.temperature, 0) / tail.length;
+	const varTailT = tail.reduce((s, x) => s + (x.temperature - meanTailT) ** 2, 0) / tail.length;
+	const last = series[series.length - 1];
+	const idealP = N / last.volume * last.temperature;
+	return {
+		series,
+		finalTemp: last.temperature,
+		finalPressure: last.pressure,
+		finalBoxLength: last.boxLength,
+		tempStdDev: Math.sqrt(varTailT),
+		virialCorrectionRatio: (last.pressure - idealP) / Math.max(.05, last.pressure)
+	};
+}
+function computeStructureAndTransport(input) {
+	const rho = Math.max(.05, Math.min(1.05, input.densityRho));
+	const temp = Math.max(.25, Math.min(3.5, input.temperature));
+	const maxTime = Math.max(4, Math.min(24, input.maxTime));
+	const phaseLabel = rho < .22 ? "Dilute Gas" : rho > .78 && temp < .95 ? "Ordered Crystal" : "Dense Liquid";
+	const rdf = [];
+	let firstPeakR = 1.12;
+	let firstPeakG = 1;
+	const shell1Amp = phaseLabel === "Dilute Gas" ? .45 * Math.exp(.6 / temp) : phaseLabel === "Ordered Crystal" ? 4.2 + .6 * (1 - temp) : 1.5 + 1.4 * rho / Math.pow(temp, .35);
+	const shellWidth = phaseLabel === "Ordered Crystal" ? .09 : phaseLabel === "Dense Liquid" ? .16 : .24;
+	for (let i = 0; i <= 100; i++) {
+		const r = .65 + i / 100 * 3.15;
+		let g = 0;
+		if (r > .85) {
+			const coreTurnOn = 1 / (1 + Math.exp(-(r - .96) / .032));
+			const peak1 = shell1Amp * Math.exp(-((r - 1.11) ** 2) / (2 * shellWidth ** 2));
+			const peak2 = (phaseLabel === "Dilute Gas" ? .05 : phaseLabel === "Ordered Crystal" ? 1.85 : .45 * rho) * Math.exp(-((r - 2.08) ** 2) / (2 * (shellWidth * 1.45) ** 2));
+			const peak3 = (phaseLabel === "Ordered Crystal" ? 1.15 : .14 * rho) * Math.exp(-((r - 3.04) ** 2) / (2 * (shellWidth * 1.7) ** 2));
+			const trough = phaseLabel === "Dilute Gas" ? 0 : (phaseLabel === "Ordered Crystal" ? .72 : .32 * rho) * Math.exp(-((r - 1.56) ** 2) / (2 * .18 ** 2));
+			g = Math.max(0, coreTurnOn * (1 + peak1 - trough + peak2 + peak3));
+		}
+		if (r >= .95 && r <= 1.45 && g > firstPeakG) {
+			firstPeakG = g;
+			firstPeakR = r;
+		}
+		rdf.push({
+			r,
+			g
+		});
+	}
+	let coord = 0;
+	for (let i = 1; i < rdf.length; i++) if (rdf[i].r <= 1.56) {
+		const dr = rdf[i].r - rdf[i - 1].r;
+		coord += 2 * Math.PI * rdf[i].r * rho * rdf[i].g * dr;
+	}
+	const diffusionCoeff = Math.max(.015, (phaseLabel === "Ordered Crystal" ? .06 : 1) * (.28 * Math.pow(temp, 1.15)) / (.22 + 1.35 * rho));
+	const vThermalSq = 2 * temp;
+	const tauV = 2 * diffusionCoeff / Math.max(.05, vThermalSq);
+	const msdCurve = [];
+	const steps = 80;
+	for (let i = 0; i <= steps; i++) {
+		const t = Math.max(.02, maxTime * i / steps);
+		const msd = 4 * diffusionCoeff * (t - tauV * (1 - Math.exp(-t / tauV)));
+		msdCurve.push({
+			t,
+			msd,
+			ballisticRef: vThermalSq * t * t,
+			diffusiveRef: 4 * diffusionCoeff * t,
+			runningD: msd / (4 * t)
+		});
+	}
+	const gIneff = phaseLabel === "Ordered Crystal" ? 6.5 : phaseLabel === "Dense Liquid" ? 4.2 : 1.8;
+	const sigma0 = .24 * Math.sqrt(temp);
+	const blockErrors = [
+		1,
+		2,
+		4,
+		8,
+		16,
+		32,
+		64
+	].map((b) => ({
+		blockSize: b,
+		sem: sigma0 / Math.sqrt(512) * Math.sqrt(gIneff * (1 - Math.exp(-b / (1.8 * gIneff))) + .15)
+	}));
+	return {
+		rdf,
+		firstPeakR,
+		firstPeakG,
+		coordinationNumber: coord,
+		msdCurve,
+		diffusionCoeff,
+		blockErrors,
+		statisticalInefficiency: gIneff,
+		phaseLabel
+	};
+}
+// src/simulations/molecularDynamics/MolecularDynamicsCanvas.tsx
+function drawGrid$1(ctx, w, h, step = 32) {
+	ctx.save();
+	ctx.strokeStyle = "#E2E8F0";
+	ctx.lineWidth = 1;
+	for (let x = step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawCard$1(ctx, x, y, w, h) {
+	ctx.save();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 8);
+	ctx.fill();
+	ctx.stroke();
+	ctx.restore();
+}
+function MolecularDynamicsCanvas(props) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 760,
+		height: 440
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(360, Math.floor(entry.contentRect.width));
+				const h = Math.max(390, Math.min(500, Math.floor(w * .58)));
+				setSize({
+					width: w,
+					height: h
+				});
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const dpr = window.devicePixelRatio || 1;
+		canvas.width = size.width * dpr;
+		canvas.height = size.height * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		const W = size.width;
+		const H = size.height;
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, W, H);
+		if (props.displayOptions.showGrid) drawGrid$1(ctx, W, H, 32);
+		const pad = 16;
+		if (props.mode === "md-lennard-jones-forces") {
+			const res = evaluateLJCoulomb({
+				epsilon: props.epsilon,
+				sigma: props.sigma,
+				cutoffRc: props.cutoffRc,
+				qProduct: props.qProduct,
+				kappa: props.kappa
+			});
+			const leftW = Math.floor((W - 48) * .56);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, 32 + leftW, pad, rightW, cardH);
+			const lx = 58;
+			const ly = 60;
+			const lw = leftW - 58;
+			const lh = cardH - 82;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Lennard-Jones U(r) & Force F(r)", 30, 40);
+			const rMinPlot = res.samples[0].r;
+			const rMaxPlot = res.samples[res.samples.length - 1].r;
+			const yMax = Math.max(2.6, 2.2 * props.epsilon);
+			const yMin = -Math.max(1.8, 1.5 * props.epsilon);
+			const toX = (r) => lx + (r - rMinPlot) / (rMaxPlot - rMinPlot) * lw;
+			const toY = (val) => ly + lh - (val - yMin) / (yMax - yMin) * lh;
+			const yZero = toY(0);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(lx, yZero);
+			ctx.lineTo(lx + lw, yZero);
+			ctx.moveTo(lx, ly);
+			ctx.lineTo(lx, ly + lh);
+			ctx.stroke();
+			const xRc = toX(props.cutoffRc);
+			ctx.save();
+			ctx.strokeStyle = "#D97706";
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(xRc, ly);
+			ctx.lineTo(xRc, ly + lh);
+			ctx.stroke();
+			ctx.restore();
+			ctx.fillStyle = "#B45309";
+			ctx.font = "bold 10px sans-serif";
+			ctx.fillText("r_c", xRc + 4, 74);
+			const plotCurve = (getter, color, width, dashed = false) => {
+				ctx.save();
+				ctx.strokeStyle = color;
+				ctx.lineWidth = width;
+				if (dashed) ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const px = toX(s.r);
+					const py = Math.max(ly, Math.min(ly + lh, toY(getter(s))));
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+				ctx.restore();
+			};
+			plotCurve((s) => s.uLJ, "#2563EB", 2.4);
+			plotCurve((s) => s.uShifted, "#059669", 2, true);
+			plotCurve((s) => s.fLJ * .28, "#DC2626", 1.8);
+			const xm = toX(res.rMin);
+			const ym = toY(res.uMin);
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(xm, ym, 4.2, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.font = "10px sans-serif";
+			ctx.fillText(`r_min = ${res.rMin.toFixed(2)}`, xm + 6, Math.min(ly + lh - 6, ym + 12));
+			ctx.font = "10px sans-serif";
+			ctx.fillStyle = "#2563EB";
+			ctx.fillText("— U_LJ(r)", 64, 72);
+			ctx.fillStyle = "#059669";
+			ctx.fillText("-- U_shift", 132, 72);
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("— 0.28 F(r)", 200, 72);
+			ctx.fillStyle = "#475569";
+			ctx.fillText(`r (${rMinPlot.toFixed(1)} → ${rMaxPlot.toFixed(1)} nm)`, lx + lw - 110, ly + lh + 18);
+			const rx0 = 32 + leftW;
+			const rx = rx0 + 42;
+			const rw = rightW - 56;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Coulomb 1/r vs. Yukawa Screen", rx0 + 14, 40);
+			const cMin = -2.2;
+			const toCX = (r) => rx + (r - rMinPlot) / (rMaxPlot - rMinPlot) * rw;
+			const toCY = (v) => ly + lh - (v - cMin) / 4.4 * lh;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(rx, toCY(0));
+			ctx.lineTo(rx + rw, toCY(0));
+			ctx.moveTo(rx, ly);
+			ctx.lineTo(rx, ly + lh);
+			ctx.stroke();
+			const plotCoulomb = (getter, color, dashed = false) => {
+				ctx.save();
+				ctx.strokeStyle = color;
+				ctx.lineWidth = 2.2;
+				if (dashed) ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				res.samples.forEach((s, i) => {
+					const px = toCX(s.r);
+					const py = Math.max(ly, Math.min(ly + lh, toCY(getter(s))));
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+				ctx.restore();
+			};
+			plotCoulomb((s) => s.uCoulomb, "#64748B", true);
+			plotCoulomb((s) => s.uScreened, "#7C3AED", false);
+			ctx.font = "10px sans-serif";
+			ctx.fillStyle = "#475569";
+			ctx.fillText("-- Bare q₁q₂ / r", rx + 8, 74);
+			ctx.fillStyle = "#7C3AED";
+			ctx.fillText(`— Screened (κ = ${props.kappa.toFixed(1)})`, rx + 8, 88);
+			ctx.fillStyle = "#334155";
+			ctx.fillText("Pair Distance r", rx + rw - 82, ly + lh + 18);
+		} else if (props.mode === "md-pbc-verlet") {
+			const animSteps = 12 + Math.floor(props.timeS * 14 % 140);
+			const res = simulateLJFluidBox({
+				numAtoms: props.numAtoms,
+				boxLength: props.boxLength,
+				targetTemp: props.fluidTemp,
+				cutoffRc: Math.min(2.3, props.boxLength * .45),
+				dt: .006,
+				steps: animSteps,
+				usePbc: props.usePbc,
+				seed: 42
+			});
+			const leftW = Math.floor((W - 48) * .52);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, 32 + leftW, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText(props.usePbc ? "2D LJ Periodic Box (PBC)" : "2D LJ Reflecting Box", 30, 40);
+			const boxSide = Math.min(leftW - 44, cardH - 76);
+			const bx0 = pad + (leftW - boxSide) / 2;
+			const by0 = 58;
+			const scale = boxSide / props.boxLength;
+			ctx.fillStyle = "#F8FAFC";
+			ctx.strokeStyle = props.usePbc ? "#2563EB" : "#475569";
+			ctx.lineWidth = 2;
+			if (props.usePbc) {
+				ctx.save();
+				ctx.setLineDash([6, 4]);
+				ctx.fillRect(bx0, by0, boxSide, boxSide);
+				ctx.strokeRect(bx0, by0, boxSide, boxSide);
+				ctx.restore();
+			} else {
+				ctx.fillRect(bx0, by0, boxSide, boxSide);
+				ctx.strokeRect(bx0, by0, boxSide, boxSide);
+			}
+			const tagged = res.atoms[res.taggedAtomIndex];
+			const rcActual = Math.min(2.3, props.boxLength * .45);
+			const rListActual = Math.min(props.boxLength * .49, rcActual + .35);
+			if (props.showNeighborShell && tagged) {
+				const tx = bx0 + tagged.x * scale;
+				const ty = by0 + (props.boxLength - tagged.y) * scale;
+				ctx.save();
+				ctx.beginPath();
+				ctx.rect(bx0, by0, boxSide, boxSide);
+				ctx.clip();
+				ctx.fillStyle = "rgba(217, 119, 6, 0.12)";
+				ctx.strokeStyle = "#D97706";
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.arc(tx, ty, rListActual * scale, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "rgba(37, 99, 235, 0.14)";
+				ctx.strokeStyle = "#2563EB";
+				ctx.setLineDash([]);
+				ctx.beginPath();
+				ctx.arc(tx, ty, rcActual * scale, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.restore();
+			}
+			const neighborSet = new Set(res.taggedNeighborIndices);
+			res.atoms.forEach((atom, i) => {
+				const px = bx0 + atom.x * scale;
+				const py = by0 + (props.boxLength - atom.y) * scale;
+				const isTagged = i === res.taggedAtomIndex;
+				const isNeighbor = neighborSet.has(i);
+				ctx.fillStyle = isTagged ? "#DC2626" : isNeighbor && props.showNeighborShell ? "#059669" : "#2563EB";
+				ctx.beginPath();
+				ctx.arc(px, py, Math.max(4, .42 * scale), 0, Math.PI * 2);
+				ctx.fill();
+				ctx.strokeStyle = "#0F172A";
+				ctx.lineWidth = 1.1;
+				ctx.beginPath();
+				ctx.moveTo(px, py);
+				ctx.lineTo(px + atom.vx * 8, py - atom.vy * 8);
+				ctx.stroke();
+			});
+			ctx.fillStyle = "#475569";
+			ctx.font = "10px sans-serif";
+			ctx.fillText(`Pairs: ${res.neighborPairsCount} / ${res.allPairsCount} (${res.neighborSpeedupRatio.toFixed(1)}× speedup)`, bx0, by0 + boxSide + 18);
+			const rx0 = 32 + leftW;
+			const rx = rx0 + 44;
+			const ry = 60;
+			const rw = rightW - 58;
+			const rh = cardH - 82;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("NVE Energy: K(t), U(t) & Total E", rx0 + 14, 40);
+			const vals = res.history.flatMap((h) => [
+				h.kinetic,
+				h.potential,
+				h.total
+			]);
+			const eMin = Math.min(...vals) - 2;
+			const eMax = Math.max(...vals) + 2;
+			const tMax = Math.max(.05, res.history[res.history.length - 1].t);
+			const toEX = (t) => rx + t / tMax * rw;
+			const toEY = (e) => ry + rh - (e - eMin) / Math.max(1e-4, eMax - eMin) * rh;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(rx, ry + rh);
+			ctx.lineTo(rx + rw, ry + rh);
+			ctx.moveTo(rx, ry);
+			ctx.lineTo(rx, ry + rh);
+			ctx.stroke();
+			const drawSeries = (getter, color, lw = 2.1) => {
+				ctx.strokeStyle = color;
+				ctx.lineWidth = lw;
+				ctx.beginPath();
+				res.history.forEach((h, i) => {
+					const px = toEX(h.t);
+					const py = toEY(getter(h));
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				});
+				ctx.stroke();
+			};
+			drawSeries((h) => h.potential, "#DC2626", 2);
+			drawSeries((h) => h.kinetic, "#2563EB", 2);
+			drawSeries((h) => h.total, "#059669", 2.7);
+			ctx.font = "10px sans-serif";
+			ctx.fillStyle = "#059669";
+			ctx.fillText(`— Total E (drift ${res.energyDriftPct.toFixed(2)}%)`, rx + 6, 72);
+			ctx.fillStyle = "#2563EB";
+			ctx.fillText("— Kinetic K(t)", rx + 6, 86);
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("— Potential U(t)", rx + 100, 86);
+			ctx.fillStyle = "#475569";
+			ctx.fillText("Simulation time t*", rx + rw - 88, ry + rh + 18);
+		} else if (props.mode === "md-nvt-thermostat-barostat") {
+			const res = simulateThermostatBarostat({
+				mode: props.ensembleMode,
+				targetTemp: props.targetTemp,
+				targetPressure: props.targetPressure,
+				couplingTau: props.couplingTau,
+				initialTemp: 2.4,
+				totalSteps: 180
+			});
+			const leftW = Math.floor((W - 48) * .5);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, 32 + leftW, pad, rightW, cardH);
+			const lx = 58;
+			const ly = 60;
+			const lw = leftW - 58;
+			const lh = cardH - 82;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Temperature T*(t)", 30, 40);
+			const tMax = res.series[res.series.length - 1].t;
+			const tempMin = 0;
+			const toTX = (t) => lx + t / tMax * lw;
+			const toTY = (temp) => ly + lh - (temp - tempMin) / 3.2 * lh;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(lx, ly + lh);
+			ctx.lineTo(lx + lw, ly + lh);
+			ctx.moveTo(lx, ly);
+			ctx.lineTo(lx, ly + lh);
+			ctx.stroke();
+			const yTarg = toTY(props.targetTemp);
+			ctx.save();
+			ctx.strokeStyle = "#059669";
+			ctx.setLineDash([5, 4]);
+			ctx.beginPath();
+			ctx.moveTo(lx, yTarg);
+			ctx.lineTo(lx + lw, yTarg);
+			ctx.stroke();
+			ctx.restore();
+			ctx.fillStyle = "#059669";
+			ctx.font = "bold 10px sans-serif";
+			ctx.fillText(`T_target = ${props.targetTemp.toFixed(2)}`, 66, yTarg - 6);
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			res.series.forEach((s, i) => {
+				const px = toTX(s.t);
+				const py = Math.max(ly, Math.min(ly + lh, toTY(s.temperature)));
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.fillStyle = "#475569";
+			ctx.font = "10px sans-serif";
+			ctx.fillText(`σ_T = ${res.tempStdDev.toFixed(3)}`, lx + lw - 68, 74);
+			ctx.fillText("Time t*", lx + lw - 42, ly + lh + 18);
+			const rx0 = 32 + leftW;
+			const rx = rx0 + 44;
+			const rw = rightW - 58;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Virial P*(t) & Box Size L(t)", rx0 + 14, 40);
+			const pMax = 3.6;
+			const toPX = (t) => rx + t / tMax * rw;
+			const toPY = (p) => ly + lh - p / pMax * lh;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(rx, ly + lh);
+			ctx.lineTo(rx + rw, ly + lh);
+			ctx.moveTo(rx, ly);
+			ctx.lineTo(rx, ly + lh);
+			ctx.stroke();
+			if (props.ensembleMode === "npt-barostat") {
+				const yP = toPY(props.targetPressure);
+				ctx.save();
+				ctx.strokeStyle = "#D97706";
+				ctx.setLineDash([5, 4]);
+				ctx.beginPath();
+				ctx.moveTo(rx, yP);
+				ctx.lineTo(rx + rw, yP);
+				ctx.stroke();
+				ctx.restore();
+				ctx.fillStyle = "#B45309";
+				ctx.font = "bold 10px sans-serif";
+				ctx.fillText(`P_target = ${props.targetPressure.toFixed(2)}`, rx + 8, yP - 6);
+			}
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			res.series.forEach((s, i) => {
+				const px = toPX(s.t);
+				const py = Math.max(ly, Math.min(ly + lh, toPY(s.pressure)));
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.strokeStyle = "#7C3AED";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			res.series.forEach((s, i) => {
+				const px = toPX(s.t);
+				const py = Math.max(ly, Math.min(ly + lh, toPY(s.boxLength * .25)));
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.font = "10px sans-serif";
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("— Virial P*(t)", rx + 6, 72);
+			ctx.fillStyle = "#7C3AED";
+			ctx.fillText(`— 0.25 L(t) (L=${res.finalBoxLength.toFixed(2)})`, rx + 6, 85);
+			ctx.fillStyle = "#475569";
+			ctx.fillText("Time t*", rx + rw - 42, ly + lh + 18);
+		} else {
+			const res = computeStructureAndTransport({
+				densityRho: props.densityRho,
+				temperature: props.transportTemp,
+				maxTime: props.maxLagTime
+			});
+			const leftW = Math.floor((W - 48) * .5);
+			const rightW = W - 48 - leftW;
+			const cardH = H - 32;
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, 32 + leftW, pad, rightW, cardH);
+			const lx = 58;
+			const ly = 60;
+			const lw = leftW - 58;
+			const lh = cardH - 82;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText(`Radial g(r) (${res.phaseLabel})`, 30, 40);
+			const gMax = Math.max(3.4, res.firstPeakG * 1.12);
+			const r0 = res.rdf[0].r;
+			const r1 = res.rdf[res.rdf.length - 1].r;
+			const toGX = (r) => lx + (r - r0) / (r1 - r0) * lw;
+			const toGY = (g) => ly + lh - g / gMax * lh;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(lx, ly + lh);
+			ctx.lineTo(lx + lw, ly + lh);
+			ctx.moveTo(lx, ly);
+			ctx.lineTo(lx, ly + lh);
+			ctx.stroke();
+			ctx.save();
+			ctx.strokeStyle = "#059669";
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(lx, toGY(1));
+			ctx.lineTo(lx + lw, toGY(1));
+			ctx.stroke();
+			ctx.restore();
+			ctx.fillStyle = "#059669";
+			ctx.font = "bold 10px sans-serif";
+			ctx.fillText("g = 1", lx + lw - 32, toGY(1) - 5);
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.5;
+			ctx.beginPath();
+			res.rdf.forEach((pt, i) => {
+				const px = toGX(pt.r);
+				const py = toGY(pt.g);
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(toGX(res.firstPeakR), toGY(res.firstPeakG), 4, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.font = "10px sans-serif";
+			ctx.fillText(`Peak g(${res.firstPeakR.toFixed(2)}) = ${res.firstPeakG.toFixed(2)} · N_c = ${res.coordinationNumber.toFixed(1)}`, 68, 74);
+			ctx.fillStyle = "#475569";
+			ctx.fillText("Pair distance r/σ", lx + lw - 86, ly + lh + 18);
+			const rx0 = 32 + leftW;
+			const rx = rx0 + 44;
+			const rw = rightW - 58;
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Mean-Square Displacement & D*", rx0 + 14, 40);
+			const msdMax = Math.max(.8, res.msdCurve[res.msdCurve.length - 1].diffusiveRef * 1.15);
+			const tMax = res.msdCurve[res.msdCurve.length - 1].t;
+			const toMX = (t) => rx + t / tMax * rw;
+			const toMY = (m) => ly + lh - m / msdMax * lh;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(rx, ly + lh);
+			ctx.lineTo(rx + rw, ly + lh);
+			ctx.moveTo(rx, ly);
+			ctx.lineTo(rx, ly + lh);
+			ctx.stroke();
+			ctx.save();
+			ctx.strokeStyle = "#D97706";
+			ctx.setLineDash([5, 4]);
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			res.msdCurve.forEach((pt, i) => {
+				const px = toMX(pt.t);
+				const py = Math.max(ly, toMY(pt.diffusiveRef));
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.restore();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.6;
+			ctx.beginPath();
+			res.msdCurve.forEach((pt, i) => {
+				const px = toMX(pt.t);
+				const py = Math.max(ly, toMY(pt.msd));
+				if (i === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.font = "10px sans-serif";
+			ctx.fillStyle = "#2563EB";
+			ctx.fillText(`— MSD(t) (D* = ${res.diffusionCoeff.toFixed(3)})`, rx + 8, 74);
+			ctx.fillStyle = "#B45309";
+			ctx.fillText("-- 4 D* t asymptote", rx + 8, 88);
+			ctx.fillStyle = "#334155";
+			ctx.fillText(`g_ineff ≈ ${res.statisticalInefficiency.toFixed(1)} (block plateau)`, rx + 8, 102);
+			ctx.fillStyle = "#475569";
+			ctx.fillText("Lag time t*", rx + rw - 58, ly + lh + 18);
+		}
+		ctx.restore();
+	}, [size, props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			"data-testid": "molecular-dynamics-canvas",
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "block rounded-xl border border-slate-200 bg-slate-50"
+		})
+	});
+}
+// src/simulations/molecularDynamics/MolecularDynamicsLab.tsx
+var DEFAULT_DISPLAY$1 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function MolecularDynamicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims33 = SIMULATIONS.filter((s) => s.chapterId === "molecular-dynamics");
+	const simConfig = sims33.find((s) => s.id === activeSimId) ?? getSimulationById("md-lennard-jones-forces") ?? sims33[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [epsilon, setEpsilon] = (0, import_react.useState)(1.2);
+	const [sigma, setSigma] = (0, import_react.useState)(1);
+	const [cutoffRc, setCutoffRc] = (0, import_react.useState)(2.5);
+	const [qProduct, setQProduct] = (0, import_react.useState)(1);
+	const [kappa, setKappa] = (0, import_react.useState)(.8);
+	const [numAtoms, setNumAtoms] = (0, import_react.useState)(25);
+	const [boxLength, setBoxLength] = (0, import_react.useState)(8);
+	const [fluidTemp, setFluidTemp] = (0, import_react.useState)(1.1);
+	const [usePbc, setUsePbc] = (0, import_react.useState)(true);
+	const [showNeighborShell, setShowNeighborShell] = (0, import_react.useState)(true);
+	const [ensembleMode, setEnsembleMode] = (0, import_react.useState)("langevin-nvt");
+	const [targetTemp, setTargetTemp] = (0, import_react.useState)(1.2);
+	const [targetPressure, setTargetPressure] = (0, import_react.useState)(1);
+	const [couplingTau, setCouplingTau] = (0, import_react.useState)(.3);
+	const [densityRho, setDensityRho] = (0, import_react.useState)(.62);
+	const [transportTemp, setTransportTemp] = (0, import_react.useState)(1.1);
+	const [maxLagTime, setMaxLagTime] = (0, import_react.useState)(14);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+			last = now;
+			setTimeS((t) => t + dt * animationSpeed);
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	}, [isPlaying, animationSpeed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setEpsilon(1.2);
+		setSigma(1);
+		setCutoffRc(2.5);
+		setQProduct(1);
+		setKappa(.8);
+		setNumAtoms(25);
+		setBoxLength(8);
+		setFluidTemp(1.1);
+		setUsePbc(true);
+		setShowNeighborShell(true);
+		setEnsembleMode("langevin-nvt");
+		setTargetTemp(1.2);
+		setTargetPressure(1);
+		setCouplingTau(.3);
+		setDensityRho(.62);
+		setTransportTemp(1.1);
+		setMaxLagTime(14);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "md-lennard-jones-forces") {
+		const res = evaluateLJCoulomb({
+			epsilon,
+			sigma,
+			cutoffRc,
+			qProduct,
+			kappa
+		});
+		readoutLatex = `\\begin{aligned} r_{\\min} &= ${res.rMin.toFixed(3)}\\text{ nm} \\\\ U_{\\min} &= ${res.uMin.toFixed(2)}\\,\\varepsilon \\\\ U(r_c) &= ${res.shiftValueAtRc.toFixed(4)} \\\\ U_{\\text{Yuk}}(\\sigma) &= ${res.screenedAtSigma.toFixed(3)} \\end{aligned}`;
+		equationCaption = "Well depth −ε sits at r_min = 2^(1/6)σ where force vanishes, while Yukawa screening damps long-range 1/r tails exponentially.";
+	} else if (simConfig.id === "md-pbc-verlet") {
+		const res = simulateLJFluidBox({
+			numAtoms,
+			boxLength,
+			targetTemp: fluidTemp,
+			cutoffRc: Math.min(2.3, boxLength * .45),
+			dt: .006,
+			steps: 60,
+			usePbc,
+			seed: 42
+		});
+		readoutLatex = `\\begin{aligned} \\langle T^*\\rangle &= ${res.meanTemp.toFixed(3)} \\\\ \\langle P^*\\rangle &= ${res.meanPressure.toFixed(3)} \\\\ |\\Delta E/E_0| &= ${res.energyDriftPct.toFixed(2)}\\% \\\\ \\text{Speedup} &= ${res.neighborSpeedupRatio.toFixed(1)}\\times \\end{aligned}`;
+		equationCaption = "Minimum-image PBC removes boundary walls while Verlet skin neighbor lists cut pair evaluations sharply as atom count grows.";
+	} else if (simConfig.id === "md-nvt-thermostat-barostat") {
+		const res = simulateThermostatBarostat({
+			mode: ensembleMode,
+			targetTemp,
+			targetPressure,
+			couplingTau,
+			initialTemp: 2.4,
+			totalSteps: 180
+		});
+		readoutLatex = `\\begin{aligned} T^*_{\\text{end}} &= ${res.finalTemp.toFixed(3)} \\\\ \\sigma_T &= ${res.tempStdDev.toFixed(3)} \\\\ P^*_{\\text{end}} &= ${res.finalPressure.toFixed(3)} \\\\ L_{\\text{box}} &= ${res.finalBoxLength.toFixed(3)}\\,\\sigma \\end{aligned}`;
+		equationCaption = "Langevin coupling preserves true canonical fluctuations σ_T, whereas an NPT barostat scales box edge L to relax virial pressure.";
+	} else {
+		const res = computeStructureAndTransport({
+			densityRho,
+			temperature: transportTemp,
+			maxTime: maxLagTime
+		});
+		readoutLatex = `\\begin{aligned} g_{\\max}(${res.firstPeakR.toFixed(2)}) &= ${res.firstPeakG.toFixed(2)} \\\\ N_{\\text{coord}} &= ${res.coordinationNumber.toFixed(2)} \\\\ D^*_{\\text{Einstein}} &= ${res.diffusionCoeff.toFixed(4)} \\\\ g_{\\text{ineff}} &= ${res.statisticalInefficiency.toFixed(1)} \\end{aligned}`;
+		equationCaption = "Solvation shells sharpen into crystal Bragg peaks at high ρ* and low T*, while late-time MSD slope yields Einstein diffusivity D*.";
+	}
+	const controlsNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "md-lennard-jones-forces" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-eps",
+					label: "Well depth ε",
+					value: epsilon,
+					min: .3,
+					max: 2.5,
+					step: .1,
+					onChange: setEpsilon
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-sig",
+					label: "Diameter σ (nm)",
+					value: sigma,
+					min: .7,
+					max: 1.4,
+					step: .05,
+					onChange: setSigma
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-rc",
+					label: "Cutoff r_c (nm)",
+					value: cutoffRc,
+					min: 1.8,
+					max: 3.4,
+					step: .1,
+					onChange: setCutoffRc
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-qprod",
+					label: "Charge product q₁q₂",
+					value: qProduct,
+					min: -1.5,
+					max: 1.5,
+					step: .1,
+					onChange: setQProduct
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-kappa",
+					label: "Screening κ (nm⁻¹)",
+					value: kappa,
+					min: 0,
+					max: 2.2,
+					step: .1,
+					onChange: setKappa
+				})
+			] }),
+			simConfig.id === "md-pbc-verlet" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-natoms",
+					label: "Atoms N",
+					value: numAtoms,
+					min: 9,
+					max: 49,
+					step: 1,
+					onChange: setNumAtoms
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-boxl",
+					label: "Box length L (σ)",
+					value: boxLength,
+					min: 5.5,
+					max: 13,
+					step: .5,
+					onChange: setBoxLength
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-ftemp",
+					label: "Initial T*",
+					value: fluidTemp,
+					min: .2,
+					max: 3,
+					step: .1,
+					onChange: setFluidTemp
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+					className: "flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						type: "checkbox",
+						checked: usePbc,
+						onChange: (e) => setUsePbc(e.target.checked),
+						className: "rounded border-slate-300 text-blue-600"
+					}), "Periodic Boundary Conditions (PBC)"]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+					className: "flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						type: "checkbox",
+						checked: showNeighborShell,
+						onChange: (e) => setShowNeighborShell(e.target.checked),
+						className: "rounded border-slate-300 text-blue-600"
+					}), "Show Verlet neighbor skin"]
+				})
+			] }),
+			simConfig.id === "md-nvt-thermostat-barostat" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-xs font-semibold text-slate-700",
+						children: "Ensemble Controller"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-1.5",
+						children: [
+							{
+								id: "nve",
+								label: "NVE"
+							},
+							{
+								id: "berendsen-nvt",
+								label: "Berendsen"
+							},
+							{
+								id: "langevin-nvt",
+								label: "Langevin"
+							},
+							{
+								id: "npt-barostat",
+								label: "NPT Box"
+							}
+						].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setEnsembleMode(m.id),
+							className: `px-2 py-1 text-xs font-semibold rounded-md border ${ensembleMode === m.id ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}`,
+							children: m.label
+						}, m.id))
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-ttarg",
+					label: "Target T*",
+					value: targetTemp,
+					min: .4,
+					max: 3,
+					step: .1,
+					onChange: setTargetTemp
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-ptarg",
+					label: "Target Pressure P*",
+					value: targetPressure,
+					min: .3,
+					max: 3,
+					step: .1,
+					onChange: setTargetPressure
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-tau",
+					label: "Coupling τ",
+					value: couplingTau,
+					min: .08,
+					max: 1.2,
+					step: .04,
+					onChange: setCouplingTau
+				})
+			] }),
+			simConfig.id === "md-structure-transport" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-rho",
+					label: "Number density ρ*",
+					value: densityRho,
+					min: .08,
+					max: .98,
+					step: .02,
+					onChange: setDensityRho
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-trtemp",
+					label: "Temperature T*",
+					value: transportTemp,
+					min: .35,
+					max: 3,
+					step: .05,
+					onChange: setTransportTemp
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "md-lag",
+					label: "Max lag time t*",
+					value: maxLagTime,
+					min: 6,
+					max: 24,
+					step: 1,
+					onChange: setMaxLagTime
+				})
+			] })
+		]
+	});
+	const readoutNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "p-3 rounded-lg bg-slate-50 border border-slate-200 overflow-x-auto",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5",
+				children: "MD State Diagnostics"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+				latex: readoutLatex,
+				displayMode: false
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs text-slate-600 leading-relaxed",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims33,
+		onSelectSimulation: (id) => {
+			onChangeSimId(id);
+			setTimeS(0);
+		},
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed,
+		onChangeAnimationSpeed: setAnimationSpeed,
+		supportsZoom: false,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls: controlsNode,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MolecularDynamicsCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			epsilon,
+			sigma,
+			cutoffRc,
+			qProduct,
+			kappa,
+			numAtoms,
+			boxLength,
+			fluidTemp,
+			usePbc,
+			showNeighborShell,
+			ensembleMode,
+			targetTemp,
+			targetPressure,
+			couplingTau,
+			densityRho,
+			transportTemp,
+			maxLagTime
+		}),
+		rightCalculations: readoutNode,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/celestialMechanicsMath.ts
+var BODY_COLORS = [
+	"#38bdf8",
+	"#f59e0b",
+	"#fb7185",
+	"#a78bfa"
+];
+function cloneNBodyAccelerations(bodies, softeningSq) {
+	const n = bodies.length;
+	const acc = bodies.map(() => ({
+		ax: 0,
+		ay: 0
+	}));
+	for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+		const dx = bodies[j].x - bodies[i].x;
+		const dy = bodies[j].y - bodies[i].y;
+		const r2 = dx * dx + dy * dy + softeningSq;
+		const invR3 = 1 / (r2 * Math.sqrt(r2));
+		const fx = dx * invR3;
+		const fy = dy * invR3;
+		acc[i].ax += bodies[j].mass * fx;
+		acc[i].ay += bodies[j].mass * fy;
+		acc[j].ax -= bodies[i].mass * fx;
+		acc[j].ay -= bodies[i].mass * fy;
+	}
+	return acc;
+}
+function computeNBodyDiagnostics(bodies, softeningSq) {
+	let kinetic = 0;
+	let potential = 0;
+	let angularMomentum = 0;
+	let totalMass = 0;
+	let comX = 0;
+	let comY = 0;
+	for (let i = 0; i < bodies.length; i++) {
+		const b = bodies[i];
+		kinetic += .5 * b.mass * (b.vx * b.vx + b.vy * b.vy);
+		angularMomentum += b.mass * (b.x * b.vy - b.y * b.vx);
+		totalMass += b.mass;
+		comX += b.mass * b.x;
+		comY += b.mass * b.y;
+		for (let j = i + 1; j < bodies.length; j++) {
+			const dx = bodies[j].x - b.x;
+			const dy = bodies[j].y - b.y;
+			const r = Math.sqrt(dx * dx + dy * dy + softeningSq);
+			potential -= b.mass * bodies[j].mass / r;
+		}
+	}
+	return {
+		kinetic,
+		potential,
+		total: kinetic + potential,
+		angularMomentum,
+		comRadius: Math.hypot(comX / Math.max(1e-9, totalMass), comY / Math.max(1e-9, totalMass))
+	};
+}
+function simulateNBodySystem(input) {
+	const massRatio = Math.max(.15, Math.min(2, input.massRatio));
+	const eccFactor = Math.max(.65, Math.min(1.35, input.eccentricityFactor));
+	const totalTime = Math.max(2, Math.min(24, input.totalTime));
+	const dt = Math.max(.001, Math.min(.02, input.dt));
+	let initial = [];
+	let softeningSq = 1e-6;
+	if (input.preset === "two-body-barycenter") {
+		const m1 = 2;
+		const m2 = 2 * massRatio;
+		const M = m1 + m2;
+		const sep = 1.6;
+		const vCirc = Math.sqrt(M / sep) * eccFactor;
+		initial = [{
+			id: "b1",
+			label: "Primary M₁",
+			mass: m1,
+			x: -(m2 / M) * sep,
+			y: 0,
+			vx: 0,
+			vy: -(m2 / M) * vCirc
+		}, {
+			id: "b2",
+			label: "Secondary M₂",
+			mass: m2,
+			x: m1 / M * sep,
+			y: 0,
+			vx: 0,
+			vy: m1 / M * vCirc
+		}];
+	} else if (input.preset === "figure-eight-3body") {
+		const x1 = -.97000436;
+		const y1 = .24308753;
+		const vx3 = -.93240737 * eccFactor;
+		const vy3 = -.86473146 * eccFactor;
+		const m1 = 1;
+		const m2 = 1;
+		const m3 = .8 + .2 * massRatio;
+		initial = [
+			{
+				id: "b1",
+				label: "Body 1",
+				mass: m1,
+				x: x1,
+				y: y1,
+				vx: -.5 * vx3,
+				vy: -.5 * vy3
+			},
+			{
+				id: "b2",
+				label: "Body 2",
+				mass: m2,
+				x: .97000436,
+				y: -.24308753,
+				vx: -.5 * vx3,
+				vy: -.5 * vy3
+			},
+			{
+				id: "b3",
+				label: "Body 3",
+				mass: m3,
+				x: 0,
+				y: 0,
+				vx: vx3,
+				vy: vy3
+			}
+		];
+	} else if (input.preset === "lagrange-triangle") {
+		const R = 1.1;
+		const m = 1;
+		const mPert = Math.max(.5, Math.min(1.5, .75 + .25 * massRatio));
+		const omega = Math.sqrt(3 / (Math.sqrt(3) * R * R * R)) * eccFactor;
+		const angles = [
+			0,
+			2 * Math.PI / 3,
+			4 * Math.PI / 3
+		];
+		const masses = [
+			m,
+			m,
+			mPert
+		];
+		initial = angles.map((ang, idx) => ({
+			id: `b${idx + 1}`,
+			label: `Body ${idx + 1}`,
+			mass: masses[idx],
+			x: R * Math.cos(ang),
+			y: R * Math.sin(ang),
+			vx: -1.1 * omega * Math.sin(ang),
+			vy: R * omega * Math.cos(ang)
+		}));
+	} else {
+		softeningSq = .0025;
+		const mA = 1.6;
+		const mB = .7;
+		const sepIn = .42;
+		const mIn = 2.3;
+		const vIn = Math.sqrt(mIn / sepIn);
+		const rOuter1 = 1.35;
+		const vOuter1 = Math.sqrt(mIn / rOuter1) * eccFactor;
+		const rOuter2 = 2.05;
+		const m4 = .12 * massRatio;
+		const vOuter2 = Math.sqrt(mIn / rOuter2);
+		initial = [
+			{
+				id: "b1",
+				label: "Star A",
+				mass: mA,
+				x: -.30434782608695654 * sepIn,
+				y: 0,
+				vx: 0,
+				vy: -.30434782608695654 * vIn
+			},
+			{
+				id: "b2",
+				label: "Star B",
+				mass: mB,
+				x: mA / mIn * sepIn,
+				y: 0,
+				vx: 0,
+				vy: mA / mIn * vIn
+			},
+			{
+				id: "b3",
+				label: "Planet C",
+				mass: .08 * massRatio,
+				x: 0,
+				y: rOuter1,
+				vx: -vOuter1,
+				vy: 0
+			},
+			{
+				id: "b4",
+				label: "Perturber D",
+				mass: m4,
+				x: -2.05,
+				y: 0,
+				vx: 0,
+				vy: vOuter2
+			}
+		];
+	}
+	let totalM = 0;
+	let cmX = 0;
+	let cmY = 0;
+	let cmVx = 0;
+	let cmVy = 0;
+	for (const b of initial) {
+		totalM += b.mass;
+		cmX += b.mass * b.x;
+		cmY += b.mass * b.y;
+		cmVx += b.mass * b.vx;
+		cmVy += b.mass * b.vy;
+	}
+	cmX /= totalM;
+	cmY /= totalM;
+	cmVx /= totalM;
+	cmVy /= totalM;
+	const bodies = initial.map((b, i) => ({
+		id: b.id,
+		label: b.label,
+		mass: b.mass,
+		color: BODY_COLORS[i % BODY_COLORS.length],
+		x: b.x - cmX,
+		y: b.y - cmY,
+		vx: b.vx - cmVx,
+		vy: b.vy - cmVy,
+		trail: [{
+			x: b.x - cmX,
+			y: b.y - cmY
+		}]
+	}));
+	const steps = Math.max(40, Math.round(totalTime / dt));
+	const trailStride = Math.max(1, Math.floor(steps / 220));
+	const historyStride = Math.max(1, Math.floor(steps / 110));
+	let acc = cloneNBodyAccelerations(bodies, softeningSq);
+	const diag0 = computeNBodyDiagnostics(bodies, softeningSq);
+	const history = [{
+		t: 0,
+		kinetic: diag0.kinetic,
+		potential: diag0.potential,
+		total: diag0.total,
+		angularMomentum: diag0.angularMomentum
+	}];
+	let maxEnergyDiff = 0;
+	let maxLzDiff = 0;
+	let maxBarycenterDrift = diag0.comRadius;
+	for (let s = 1; s <= steps; s++) {
+		for (let i = 0; i < bodies.length; i++) {
+			bodies[i].vx += .5 * dt * acc[i].ax;
+			bodies[i].vy += .5 * dt * acc[i].ay;
+			bodies[i].x += dt * bodies[i].vx;
+			bodies[i].y += dt * bodies[i].vy;
+		}
+		acc = cloneNBodyAccelerations(bodies, softeningSq);
+		for (let i = 0; i < bodies.length; i++) {
+			bodies[i].vx += .5 * dt * acc[i].ax;
+			bodies[i].vy += .5 * dt * acc[i].ay;
+		}
+		if (s % trailStride === 0 || s === steps) for (const b of bodies) b.trail.push({
+			x: b.x,
+			y: b.y
+		});
+		if (s % historyStride === 0 || s === steps) {
+			const diag = computeNBodyDiagnostics(bodies, softeningSq);
+			history.push({
+				t: s * dt,
+				kinetic: diag.kinetic,
+				potential: diag.potential,
+				total: diag.total,
+				angularMomentum: diag.angularMomentum
+			});
+			maxEnergyDiff = Math.max(maxEnergyDiff, Math.abs(diag.total - diag0.total));
+			maxLzDiff = Math.max(maxLzDiff, Math.abs(diag.angularMomentum - diag0.angularMomentum));
+			maxBarycenterDrift = Math.max(maxBarycenterDrift, diag.comRadius);
+		}
+	}
+	return {
+		bodies,
+		history,
+		barycenterDrift: maxBarycenterDrift,
+		energyDriftPct: maxEnergyDiff / Math.max(1e-6, Math.abs(diag0.total)) * 100,
+		angMomentumDriftPct: Math.abs(diag0.angularMomentum) > 1e-4 ? maxLzDiff / Math.abs(diag0.angularMomentum) * 100 : maxLzDiff * 100,
+		initialTotalEnergy: diag0.total,
+		initialAngularMomentum: diag0.angularMomentum
+	};
+}
+function cr3bpTwoOmega(x, y, mu) {
+	const r1 = Math.max(1e-4, Math.hypot(x + mu, y));
+	const r2 = Math.max(1e-4, Math.hypot(x - (1 - mu), y));
+	return x * x + y * y + 2 * (1 - mu) / r1 + 2 * mu / r2;
+}
+function cr3bpCollinearForce(x, mu) {
+	const dx1 = x + mu;
+	const dx2 = x - (1 - mu);
+	return x - (1 - mu) * dx1 / Math.pow(Math.abs(dx1), 3) - mu * dx2 / Math.pow(Math.abs(dx2), 3);
+}
+function solveBracketRoot(fn, low, high) {
+	let a = low;
+	let b = high;
+	let fa = fn(a);
+	for (let i = 0; i < 65; i++) {
+		const mid = .5 * (a + b);
+		const fm = fn(mid);
+		if (Math.abs(fm) < 1e-13 || b - a < 1e-13) return mid;
+		if (fa > 0 && fm > 0 || fa < 0 && fm < 0) {
+			a = mid;
+			fa = fm;
+		} else b = mid;
+	}
+	return .5 * (a + b);
+}
+function cr3bpDerivatives(x, y, vx, vy, mu) {
+	const dx1 = x + mu;
+	const dx2 = x - (1 - mu);
+	const r1Sq = Math.max(1e-4, dx1 * dx1 + y * y);
+	const r2Sq = Math.max(1e-4, dx2 * dx2 + y * y);
+	const r1Cubed = r1Sq * Math.sqrt(r1Sq);
+	const r2Cubed = r2Sq * Math.sqrt(r2Sq);
+	const omegaX = x - (1 - mu) * dx1 / r1Cubed - mu * dx2 / r2Cubed;
+	const omegaY = y - (1 - mu) * y / r1Cubed - mu * y / r2Cubed;
+	return [
+		vx,
+		vy,
+		2 * vy + omegaX,
+		-2 * vx + omegaY
+	];
+}
+function solveLagrangePointsAndHill(input) {
+	const mu = Math.max(.001, Math.min(.45, input.massParamMu));
+	const routhCriticalMu = .5 * (1 - Math.sqrt(23 / 27));
+	const l4Stable = mu < routhCriticalMu;
+	const eps = 1e-4;
+	const xL1 = solveBracketRoot((x) => cr3bpCollinearForce(x, mu), -mu + eps, 1 - mu - eps);
+	const xL2 = solveBracketRoot((x) => cr3bpCollinearForce(x, mu), 1 - mu + eps, 2.5);
+	const xL3 = solveBracketRoot((x) => cr3bpCollinearForce(x, mu), -2.5, -mu - eps);
+	const xTri = .5 - mu;
+	const yTri = Math.sqrt(3) * .5;
+	const lagrangePoints = [
+		{
+			name: "L1",
+			x: xL1,
+			y: 0,
+			jacobiC: cr3bpTwoOmega(xL1, 0, mu),
+			residual: Math.abs(cr3bpCollinearForce(xL1, mu)),
+			linearlyStable: false
+		},
+		{
+			name: "L2",
+			x: xL2,
+			y: 0,
+			jacobiC: cr3bpTwoOmega(xL2, 0, mu),
+			residual: Math.abs(cr3bpCollinearForce(xL2, mu)),
+			linearlyStable: false
+		},
+		{
+			name: "L3",
+			x: xL3,
+			y: 0,
+			jacobiC: cr3bpTwoOmega(xL3, 0, mu),
+			residual: Math.abs(cr3bpCollinearForce(xL3, mu)),
+			linearlyStable: false
+		},
+		{
+			name: "L4",
+			x: xTri,
+			y: yTri,
+			jacobiC: cr3bpTwoOmega(xTri, yTri, mu),
+			residual: 0,
+			linearlyStable: l4Stable
+		},
+		{
+			name: "L5",
+			x: xTri,
+			y: -yTri,
+			jacobiC: cr3bpTwoOmega(xTri, -yTri, mu),
+			residual: 0,
+			linearlyStable: l4Stable
+		}
+	];
+	const gridSize = 48;
+	const gridMin = -1.65;
+	const gridMax = 1.65;
+	const twoOmegaGrid = new Array(2304);
+	for (let gy = 0; gy < gridSize; gy++) {
+		const y = gridMin + 3.3 * gy / 47;
+		for (let gx = 0; gx < gridSize; gx++) {
+			const x = gridMin + 3.3 * gx / 47;
+			twoOmegaGrid[gy * gridSize + gx] = cr3bpTwoOmega(x, y, mu);
+		}
+	}
+	let x = xTri + .035;
+	let y = yTri - .025;
+	let vx = .02;
+	let vy = -.02;
+	if (input.preset === "tadpole-l4") {
+		x = xTri + .045;
+		y = yTri - .03;
+		vx = -.03;
+		vy = .022;
+	} else if (input.preset === "horseshoe-orbit") {
+		x = -1.01;
+		y = .05;
+		vx = 0;
+		vy = .042;
+	} else if (input.preset === "l1-gateway") {
+		x = xL1 + .022;
+		y = .04;
+		vx = .05;
+		vy = -.14;
+	} else {
+		x = 1 - mu + .14;
+		y = 0;
+		vx = 0;
+		vy = Math.sqrt(mu / .14) - .14;
+	}
+	const startTwoOmega = cr3bpTwoOmega(x, y, mu);
+	const desiredV2 = Math.max(4e-4, startTwoOmega - input.jacobiC);
+	const curV = Math.hypot(vx, vy);
+	if (input.preset === "l1-gateway" || input.preset === "horseshoe-orbit") {
+		const scale = Math.min(1.8, Math.max(.5, Math.sqrt(desiredV2) / Math.max(1e-4, curV)));
+		vx *= scale;
+		vy *= scale;
+	}
+	const trajJacobiC = cr3bpTwoOmega(x, y, mu) - (vx * vx + vy * vy);
+	const steps = Math.max(120, Math.min(720, input.steps ?? 420));
+	const dt = .022;
+	const trajectory = [{
+		x,
+		y,
+		speed: Math.hypot(vx, vy)
+	}];
+	for (let s = 0; s < steps; s++) {
+		const k1 = cr3bpDerivatives(x, y, vx, vy, mu);
+		const k2 = cr3bpDerivatives(x + .5 * dt * k1[0], y + .5 * dt * k1[1], vx + .5 * dt * k1[2], vy + .5 * dt * k1[3], mu);
+		const k3 = cr3bpDerivatives(x + .5 * dt * k2[0], y + .5 * dt * k2[1], vx + .5 * dt * k2[2], vy + .5 * dt * k2[3], mu);
+		const k4 = cr3bpDerivatives(x + dt * k3[0], y + dt * k3[1], vx + dt * k3[2], vy + dt * k3[3], mu);
+		x += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+		y += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+		vx += dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+		vy += dt / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+		if (!Number.isFinite(x) || !Number.isFinite(y) || Math.hypot(x, y) > 3.2) break;
+		const d1 = Math.hypot(x + mu, y);
+		const d2 = Math.hypot(x - (1 - mu), y);
+		if (d1 < .035 || d2 < .025) break;
+		if (s % 2 === 0 || s === steps - 1) trajectory.push({
+			x,
+			y,
+			speed: Math.hypot(vx, vy)
+		});
+	}
+	return {
+		mu,
+		routhCriticalMu,
+		primary1: {
+			x: -mu,
+			y: 0,
+			mass: 1 - mu
+		},
+		primary2: {
+			x: 1 - mu,
+			y: 0,
+			mass: mu
+		},
+		lagrangePoints,
+		gridSize,
+		gridMin,
+		gridMax,
+		twoOmegaGrid,
+		trajectory,
+		trajectoryJacobiC: trajJacobiC,
+		l4Stable
+	};
+}
+function evaluateRocheAndTides(input) {
+	const rhoRatio = Math.max(.35, Math.min(6, input.densityRatio));
+	const dRp = Math.max(1.1, Math.min(4.6, input.separationRp));
+	const k2 = Math.max(.02, Math.min(.9, input.loveNumberK2));
+	const deltaRad = Math.max(-22, Math.min(22, input.phaseLagDeg)) * Math.PI / 180;
+	const ecc = Math.max(0, Math.min(.28, input.eccentricity));
+	const cbrtRho = Math.cbrt(rhoRatio);
+	const rigidRocheRp = Math.cbrt(2) * cbrtRho;
+	const fluidRocheRp = 2.44 * cbrtRho;
+	const status = dRp < rigidRocheRp ? "Disrupted (< Rigid)" : dRp < fluidRocheRp ? "Fluid Deformation Zone" : "Cohesive (> Fluid)";
+	const bulgeAmplitude = k2 * Math.pow(1.8 / dRp, 3);
+	const tidalTorqueNormalized = k2 * Math.pow(2 / dRp, 6) * Math.sin(2 * deltaRad);
+	const migrationDirection = Math.abs(input.phaseLagDeg) < .4 ? "Synchronous Lock" : input.phaseLagDeg > 0 ? "Outward (Super-synchronous)" : "Inward Decay (Sub-synchronous)";
+	const calcHeating = (r) => k2 * (ecc * ecc + .002) * Math.pow(2.2 / Math.max(1.05, r), 7.5);
+	const heatingCurve = [];
+	for (let i = 0; i <= 60; i++) {
+		const r = 1.15 + i / 60 * 3.35;
+		heatingCurve.push({
+			rRp: r,
+			power: calcHeating(r)
+		});
+	}
+	return {
+		rigidRocheRp,
+		fluidRocheRp,
+		ratioToFluid: dRp / fluidRocheRp,
+		ratioToRigid: dRp / rigidRocheRp,
+		status,
+		bulgeAmplitude,
+		tidalTorqueNormalized,
+		migrationDirection,
+		tidalHeatingNormalized: calcHeating(dRp),
+		heatingCurve
+	};
+}
+function simulatePerturbationsAndResonance(input) {
+	const j2 = Math.max(0, Math.min(.02, input.j2Coeff));
+	const incDeg0 = Math.max(.5, Math.min(85, input.inclinationDeg));
+	const incRad0 = incDeg0 * Math.PI / 180;
+	const ecc0 = Math.max(.02, Math.min(.68, input.eccentricity0));
+	const a1 = 1;
+	const rPlanet = .08;
+	const p = a1 * (1 - ecc0 * ecc0);
+	const meanMotion = 1;
+	const j2Factor = j2 * Math.pow(rPlanet / Math.max(.15, p), 2);
+	const nodalRate = -1.5 * meanMotion * j2Factor * Math.cos(incRad0) * 1e3;
+	const apsidalRate = .75 * meanMotion * j2Factor * (5 * Math.cos(incRad0) ** 2 - 1) * 1e3;
+	const criticalInclinationDeg = Math.acos(1 / Math.sqrt(5)) * 180 / Math.PI;
+	const kozaiConstant = Math.sqrt(1 - ecc0 * ecc0) * Math.cos(incRad0);
+	const kozaiActive = incDeg0 > 39.2315;
+	const secularSeries = [];
+	const kozaiSpan = kozaiActive ? Math.min(.28, .42 * Math.sin(incRad0) ** 2) : .035;
+	for (let i = 0; i <= 80; i++) {
+		const t = i / 80 * 12;
+		const ecc = Math.max(.01, Math.min(.88, ecc0 + kozaiSpan * (.5 - .5 * Math.cos(.95 * t))));
+		const cosInc = Math.max(.05, Math.min(.999, kozaiConstant / Math.sqrt(1 - ecc * ecc)));
+		const incDeg = Math.acos(cosInc) * 180 / Math.PI;
+		const omegaDeg = (apsidalRate * 8 * t % 360 + 360) % 360;
+		secularSeries.push({
+			t,
+			ecc,
+			incDeg,
+			omegaDeg
+		});
+	}
+	const omegaLib = 1.2;
+	const detuning = Math.max(-1.6, Math.min(1.6, input.resonanceDetuning));
+	let phi = .15;
+	let phiDot = 2 * omegaLib * detuning;
+	const dt = .05;
+	const resonancePhaseSeries = [];
+	const pendEnergy = .5 * phiDot * phiDot + omegaLib * omegaLib * (1 - Math.cos(phi));
+	const sepEnergy = 2 * omegaLib * omegaLib;
+	const isLibrating = pendEnergy < sepEnergy;
+	for (let i = 0; i <= 140; i++) {
+		const t = i * dt;
+		let wrapped = ((phi + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+		if (i > 0 && Math.abs(wrapped - Math.PI) < 1e-6) wrapped = Math.PI;
+		resonancePhaseSeries.push({
+			t,
+			phiDeg: wrapped * 180 / Math.PI,
+			phiDot
+		});
+		const a0 = -1.2 * omegaLib * Math.sin(phi);
+		phi += phiDot * dt + .5 * a0 * dt * dt;
+		const a1Next = -1.2 * omegaLib * Math.sin(phi);
+		phiDot += .5 * (a0 + a1Next) * dt;
+	}
+	const [pNum, qDen] = {
+		"2:1": [2, 1],
+		"3:2": [3, 2],
+		"4:3": [4, 3],
+		"5:2": [5, 2]
+	}[input.resonanceRatio];
+	const outerSemiMajorA2 = 1 + (Math.pow(pNum / qDen, 2 / 3) - 1) * Math.max(.35, Math.min(2, input.semiMajorGapRatio));
+	const muSum = Math.max(.02, Math.min(12, input.planetMassSumRatio)) * .001;
+	const hillRadiusNorm = .5 * (1 + outerSemiMajorA2) * Math.cbrt(muSum / 3);
+	const deltaAOverHill = (outerSemiMajorA2 - 1) / Math.max(1e-6, hillRadiusNorm);
+	const gladmanThreshold = 2 * Math.sqrt(3);
+	return {
+		nodalRate,
+		apsidalRate,
+		criticalInclinationDeg,
+		kozaiActive,
+		secularSeries,
+		resonancePhaseSeries,
+		separatrixEnergyRatio: pendEnergy / sepEnergy,
+		isLibrating,
+		hillRadiusNorm,
+		deltaAOverHill,
+		gladmanThreshold,
+		hillStable: deltaAOverHill >= gladmanThreshold,
+		outerSemiMajorA2
+	};
+}
+// src/simulations/celestialMechanics/CelestialMechanicsCanvas.tsx
+function drawGrid(ctx, w, h, step = 32) {
+	ctx.save();
+	ctx.strokeStyle = "#E2E8F0";
+	ctx.lineWidth = 1;
+	for (let x = step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawCard(ctx, x, y, w, h) {
+	ctx.save();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 8);
+	ctx.fill();
+	ctx.stroke();
+	ctx.restore();
+}
+function CelestialMechanicsCanvas(props) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 760,
+		height: 440
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(360, Math.round(entry.contentRect.width));
+				const h = Math.max(340, Math.min(480, Math.round(w * .56)));
+				setSize({
+					width: w,
+					height: h
+				});
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const dpr = Math.min(2, window.devicePixelRatio || 1);
+		canvas.width = Math.round(size.width * dpr);
+		canvas.height = Math.round(size.height * dpr);
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const w = size.width;
+		const h = size.height;
+		ctx.clearRect(0, 0, w, h);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, w, h);
+		if (props.displayOptions.showGrid) drawGrid(ctx, w, h, 36);
+		const pad = 16;
+		const gap = 14;
+		const leftW = Math.round((w - 32 - gap) * .53);
+		const rightX = pad + leftW + gap;
+		const rightW = w - pad - rightX;
+		const cardH = h - 32;
+		if (props.mode === "cel-nbody-three-body") {
+			const res = simulateNBodySystem({
+				preset: props.nbodyPreset,
+				massRatio: props.massRatio,
+				eccentricityFactor: props.eccentricityFactor,
+				totalTime: props.nbodyTimeSpan,
+				dt: .005
+			});
+			drawCard(ctx, pad, pad, leftW, cardH);
+			drawCard(ctx, rightX, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Barycentric N-Body Orbits", 28, 37);
+			ctx.fillText("Energy & Angular Momentum", rightX + 12, 37);
+			let maxExtent = 1.6;
+			for (const b of res.bodies) for (const p of b.trail) maxExtent = Math.max(maxExtent, Math.abs(p.x), Math.abs(p.y));
+			const zoom = Math.max(.5, props.displayOptions.zoom);
+			const cx = pad + leftW * .5;
+			const cy = pad + cardH * .54;
+			const scale = Math.min(leftW, cardH) * .37 / maxExtent * zoom;
+			ctx.save();
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(34, cy);
+			ctx.lineTo(pad + leftW - 18, cy);
+			ctx.moveTo(cx, 50);
+			ctx.lineTo(cx, pad + cardH - 18);
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+			ctx.fill();
+			if (props.displayOptions.showAxisLabels) {
+				ctx.font = "10px sans-serif";
+				ctx.fillStyle = "#475569";
+				ctx.fillText("COM (0,0)", cx + 6, cy - 5);
+			}
+			const trailLen = res.bodies[0]?.trail.length ?? 1;
+			const frac = (props.timeS * .18 % 1 + 1) % 1;
+			const idx = Math.min(trailLen - 1, Math.max(1, Math.floor(frac * (trailLen - 1))));
+			for (const b of res.bodies) {
+				ctx.strokeStyle = b.color;
+				ctx.lineWidth = 1.8;
+				ctx.globalAlpha = .72;
+				ctx.beginPath();
+				for (let k = 0; k < b.trail.length; k++) {
+					const px = cx + b.trail[k].x * scale;
+					const py = cy - b.trail[k].y * scale;
+					if (k === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				ctx.globalAlpha = 1;
+				const cur = b.trail[idx] ?? b.trail[b.trail.length - 1];
+				const bx = cx + cur.x * scale;
+				const by = cy - cur.y * scale;
+				const rad = Math.max(4.5, Math.min(11, 4 + Math.cbrt(b.mass) * 3.8));
+				ctx.fillStyle = b.color;
+				ctx.beginPath();
+				ctx.arc(bx, by, rad, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.strokeStyle = "#FFFFFF";
+				ctx.lineWidth = 1.4;
+				ctx.stroke();
+				if (props.displayOptions.showVectorLabels) {
+					ctx.fillStyle = "#0F172A";
+					ctx.font = "bold 10px sans-serif";
+					ctx.fillText(b.label, bx + rad + 4, by + 3);
+				}
+			}
+			ctx.restore();
+			const plotX = rightX + 38;
+			const plotY = 58;
+			const plotW = rightW - 54;
+			const plotH = cardH - 96;
+			let eMin = -1;
+			let eMax = 1;
+			for (const s of res.history) {
+				eMin = Math.min(eMin, s.potential, s.total, s.kinetic);
+				eMax = Math.max(eMax, s.potential, s.total, s.kinetic);
+			}
+			const span = Math.max(.5, eMax - eMin) * 1.15;
+			const midE = .5 * (eMax + eMin);
+			const yMin = midE - .5 * span;
+			const yMax = midE + .5 * span;
+			const toPy = (val) => plotY + (yMax - val) / (yMax - yMin) * plotH;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(plotX, plotY);
+			ctx.lineTo(plotX, plotY + plotH);
+			ctx.lineTo(plotX + plotW, plotY + plotH);
+			ctx.stroke();
+			const zeroY = toPy(0);
+			if (zeroY >= plotY && zeroY <= plotY + plotH) {
+				ctx.save();
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.moveTo(plotX, zeroY);
+				ctx.lineTo(plotX + plotW, zeroY);
+				ctx.stroke();
+				ctx.restore();
+			}
+			const drawSeries = (getter, color, width = 2) => {
+				ctx.save();
+				ctx.strokeStyle = color;
+				ctx.lineWidth = width;
+				ctx.beginPath();
+				res.history.forEach((s, i) => {
+					const sx = plotX + i / Math.max(1, res.history.length - 1) * plotW;
+					const sy = toPy(getter(s));
+					if (i === 0) ctx.moveTo(sx, sy);
+					else ctx.lineTo(sx, sy);
+				});
+				ctx.stroke();
+				ctx.restore();
+			};
+			drawSeries((s) => s.kinetic, "#059669", 1.8);
+			drawSeries((s) => s.potential, "#E11D48", 1.8);
+			drawSeries((s) => s.total, "#1D4ED8", 2.4);
+			ctx.font = "bold 10px sans-serif";
+			ctx.fillStyle = "#059669";
+			ctx.fillText("K(t)", plotX + 6, 71);
+			ctx.fillStyle = "#1D4ED8";
+			ctx.fillText("E_tot", plotX + 46, 71);
+			ctx.fillStyle = "#E11D48";
+			ctx.fillText("U(t)", plotX + 94, 71);
+			ctx.fillStyle = "#334155";
+			ctx.font = "10.5px sans-serif";
+			ctx.fillText(`ΔE/E₀: ${res.energyDriftPct.toFixed(3)}% | ΔLz: ${res.angMomentumDriftPct.toFixed(3)}%`, rightX + 14, pad + cardH - 28);
+			ctx.fillText(`Barycenter drift: ${res.barycenterDrift.toExponential(1)}`, rightX + 14, pad + cardH - 12);
+			return;
+		}
+		if (props.mode === "cel-cr3bp-lagrange-hill") {
+			const res = solveLagrangePointsAndHill({
+				massParamMu: props.massParamMu,
+				jacobiC: props.jacobiC,
+				preset: props.cr3bpPreset
+			});
+			drawCard(ctx, pad, pad, leftW, cardH);
+			drawCard(ctx, rightX, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("CR3BP Synodic & Hill Regions", 28, 37);
+			ctx.fillText("Jacobi Energy Gateways", rightX + 12, 37);
+			const mapSize = Math.min(leftW - 28, cardH - 48);
+			const mapX = pad + .5 * (leftW - mapSize);
+			const mapY = 48;
+			const toScreenX = (x) => mapX + (x - res.gridMin) / (res.gridMax - res.gridMin) * mapSize;
+			const toScreenY = (y) => mapY + (res.gridMax - y) / (res.gridMax - res.gridMin) * mapSize;
+			const n = res.gridSize;
+			const cell = mapSize / n;
+			if (props.showHillForbidden) for (let gy = 0; gy < n; gy++) for (let gx = 0; gx < n; gx++) {
+				const twoOm = res.twoOmegaGrid[gy * n + gx];
+				if (twoOm < props.jacobiC) {
+					ctx.fillStyle = `rgba(100, 116, 139, ${(.18 + .36 * Math.min(1, (props.jacobiC - twoOm) * 1.4)).toFixed(2)})`;
+					const sx = mapX + gx * cell;
+					const sy = mapY + (n - 1 - gy) * cell;
+					ctx.fillRect(sx, sy, cell + .6, cell + .6);
+				}
+			}
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1;
+			ctx.strokeRect(mapX, mapY, mapSize, mapSize);
+			ctx.beginPath();
+			ctx.moveTo(mapX, toScreenY(0));
+			ctx.lineTo(mapX + mapSize, toScreenY(0));
+			ctx.moveTo(toScreenX(0), mapY);
+			ctx.lineTo(toScreenX(0), mapY + mapSize);
+			ctx.stroke();
+			ctx.save();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 1.9;
+			ctx.beginPath();
+			res.trajectory.forEach((pt, idx) => {
+				const px = toScreenX(pt.x);
+				const py = toScreenY(pt.y);
+				if (idx === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			const tIdx = Math.floor((props.timeS * .25 % 1 + 1) % 1 * (res.trajectory.length - 1));
+			const pNow = res.trajectory[tIdx] ?? res.trajectory[0];
+			if (pNow) {
+				ctx.fillStyle = "#0284C7";
+				ctx.beginPath();
+				ctx.arc(toScreenX(pNow.x), toScreenY(pNow.y), 4.2, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.restore();
+			const p1x = toScreenX(res.primary1.x);
+			const p1y = toScreenY(0);
+			const p2x = toScreenX(res.primary2.x);
+			const p2y = toScreenY(0);
+			ctx.fillStyle = "#1D4ED8";
+			ctx.beginPath();
+			ctx.arc(p1x, p1y, 8, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#F59E0B";
+			ctx.beginPath();
+			ctx.arc(p2x, p2y, Math.max(4, 3 + 7 * Math.cbrt(res.mu)), 0, Math.PI * 2);
+			ctx.fill();
+			for (const lp of res.lagrangePoints) {
+				const lx = toScreenX(lp.x);
+				const ly = toScreenY(lp.y);
+				ctx.fillStyle = lp.linearlyStable ? "#059669" : "#DC2626";
+				ctx.beginPath();
+				ctx.arc(lx, ly, 3.6, 0, Math.PI * 2);
+				ctx.fill();
+				if (props.displayOptions.showVectorLabels) {
+					ctx.font = "bold 9.5px sans-serif";
+					ctx.fillText(lp.name, lx + 5, ly - 4);
+				}
+			}
+			const barX = rightX + 36;
+			const barW = 26;
+			const barTop = 64;
+			const barH = cardH - 120;
+			const cMax = 3.85;
+			const toCBarY = (c) => barTop + Math.max(0, Math.min(1, (cMax - c) / 1.1)) * barH;
+			ctx.fillStyle = "#E2E8F0";
+			ctx.fillRect(barX, barTop, barW, barH);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.strokeRect(barX, barTop, barW, barH);
+			res.lagrangePoints.slice(0, 4).forEach((lp) => {
+				const ly = toCBarY(lp.jacobiC);
+				ctx.strokeStyle = lp.name === "L4" ? "#059669" : "#64748B";
+				ctx.lineWidth = 1.6;
+				ctx.beginPath();
+				ctx.moveTo(barX - 6, ly);
+				ctx.lineTo(barX + barW + 10, ly);
+				ctx.stroke();
+				ctx.fillStyle = "#334155";
+				ctx.font = "bold 10px sans-serif";
+				const lbl = lp.name === "L4" ? "L₄,L₅" : lp.name;
+				ctx.fillText(`${lbl}: ${lp.jacobiC.toFixed(3)}`, barX + barW + 15, ly + 3);
+			});
+			const curCY = toCBarY(props.jacobiC);
+			ctx.fillStyle = "#2563EB";
+			ctx.fillRect(barX - 8, curCY - 2.5, 42, 5);
+			ctx.font = "bold 10.5px sans-serif";
+			ctx.fillText(`C_J = ${props.jacobiC.toFixed(2)}`, rightX + 14, pad + cardH - 42);
+			ctx.fillStyle = res.l4Stable ? "#047857" : "#B91C1C";
+			ctx.font = "10.5px sans-serif";
+			ctx.fillText(`L₄/L₅: ${res.l4Stable ? "Stable" : "Unstable"} (μ_R = ${res.routhCriticalMu.toFixed(4)})`, rightX + 14, pad + cardH - 24);
+			ctx.fillStyle = "#475569";
+			ctx.fillText(props.showHillForbidden ? "Shaded = 2Ω_eff < C_J (forbidden)" : "Hill shading hidden", rightX + 14, pad + cardH - 9);
+			return;
+		}
+		if (props.mode === "cel-roche-tides") {
+			const res = evaluateRocheAndTides({
+				densityRatio: props.densityRatio,
+				separationRp: props.separationRp,
+				loveNumberK2: props.loveNumberK2,
+				phaseLagDeg: props.phaseLagDeg,
+				eccentricity: props.tideEccentricity
+			});
+			drawCard(ctx, pad, pad, leftW, cardH);
+			drawCard(ctx, rightX, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Roche Zone & Tidal Bulge", 28, 37);
+			ctx.fillText("Tidal Dissipation & Torque", rightX + 12, 37);
+			const pxOrigin = 86;
+			const pyOrigin = pad + cardH * .52;
+			const rpPx = Math.max(24, (leftW - 110) / 4.6);
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1.2;
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(pxOrigin, pyOrigin);
+			ctx.lineTo(pxOrigin + 4.4 * rpPx, pyOrigin);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			const rRigPx = res.rigidRocheRp * rpPx;
+			const rFluPx = res.fluidRocheRp * rpPx;
+			ctx.save();
+			ctx.strokeStyle = "#DC2626";
+			ctx.lineWidth = 1.6;
+			ctx.setLineDash([5, 3]);
+			ctx.beginPath();
+			ctx.arc(pxOrigin, pyOrigin, rRigPx, -.75, .75);
+			ctx.stroke();
+			ctx.strokeStyle = "#D97706";
+			ctx.beginPath();
+			ctx.arc(pxOrigin, pyOrigin, rFluPx, -.68, .68);
+			ctx.stroke();
+			ctx.restore();
+			ctx.font = "bold 9.5px sans-serif";
+			ctx.fillStyle = "#DC2626";
+			ctx.fillText("d_rig", pxOrigin + rRigPx - 14, pyOrigin - rRigPx * .68 - 6);
+			ctx.fillStyle = "#D97706";
+			ctx.fillText("d_flu", pxOrigin + rFluPx - 14, pyOrigin - rFluPx * .65 - 6);
+			const deltaRad = props.phaseLagDeg * Math.PI / 180;
+			const stretch = 1 + Math.min(.45, res.bulgeAmplitude * 1.4);
+			ctx.save();
+			ctx.translate(pxOrigin, pyOrigin);
+			ctx.rotate(-deltaRad * 2);
+			ctx.fillStyle = "rgba(59, 130, 246, 0.24)";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 1.6;
+			ctx.beginPath();
+			ctx.ellipse(0, 0, rpPx * stretch, rpPx / Math.sqrt(stretch), 0, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.stroke();
+			ctx.restore();
+			ctx.fillStyle = "#1D4ED8";
+			ctx.beginPath();
+			ctx.arc(pxOrigin, pyOrigin, rpPx * .88, 0, Math.PI * 2);
+			ctx.fill();
+			const satX = pxOrigin + props.separationRp * rpPx;
+			const satBaseR = Math.max(9, rpPx * .36);
+			if (res.status === "Disrupted (< Rigid)") {
+				const spin = props.timeS * 1.1;
+				ctx.fillStyle = "#EF4444";
+				for (let k = 0; k < 14; k++) {
+					const ang = k / 14 * Math.PI * 2 + spin;
+					const dr = (k % 3 - 1) * 5;
+					const sx = satX + Math.cos(ang) * (satBaseR * .9 + dr);
+					const sy = pyOrigin + Math.sin(ang) * (satBaseR * 1.6 + dr);
+					ctx.beginPath();
+					ctx.arc(sx, sy, 2.8, 0, Math.PI * 2);
+					ctx.fill();
+				}
+			} else {
+				const satStretch = res.status === "Fluid Deformation Zone" ? 1.55 : 1 + Math.min(.28, .35 / props.separationRp ** 2);
+				ctx.fillStyle = res.status === "Fluid Deformation Zone" ? "#FBBF24" : "#10B981";
+				ctx.strokeStyle = "#0F172A";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.ellipse(satX, pyOrigin, satBaseR * satStretch, satBaseR / Math.sqrt(satStretch), 0, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 10.5px sans-serif";
+			ctx.fillText(`Status: ${res.status}`, 30, pad + cardH - 14);
+			const pX = rightX + 38;
+			const pY = 60;
+			const pW = rightW - 54;
+			const pH = cardH - 122;
+			const maxP = Math.max(.05, ...res.heatingCurve.map((c) => c.power));
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(pX, pY);
+			ctx.lineTo(pX, pY + pH);
+			ctx.lineTo(pX + pW, pY + pH);
+			ctx.stroke();
+			ctx.strokeStyle = "#E11D48";
+			ctx.lineWidth = 2.2;
+			ctx.beginPath();
+			res.heatingCurve.forEach((pt, i) => {
+				const x = pX + (pt.rRp - 1.15) / 3.35 * pW;
+				const y = pY + pH - pt.power / maxP * (pH - 8);
+				if (i === 0) ctx.moveTo(x, y);
+				else ctx.lineTo(x, y);
+			});
+			ctx.stroke();
+			const curX = pX + (Math.max(1.15, Math.min(4.5, props.separationRp)) - 1.15) / 3.35 * pW;
+			const curY = pY + pH - res.tidalHeatingNormalized / maxP * (pH - 8);
+			ctx.fillStyle = "#2563EB";
+			ctx.beginPath();
+			ctx.arc(curX, Math.max(64, curY), 4.8, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#334155";
+			ctx.font = "10.5px sans-serif";
+			ctx.fillText(`d_rig = ${res.rigidRocheRp.toFixed(2)} R_p | d_flu = ${res.fluidRocheRp.toFixed(2)} R_p`, rightX + 14, pad + cardH - 42);
+			ctx.fillText(`Migration: ${res.migrationDirection}`, rightX + 14, pad + cardH - 25);
+			ctx.fillText(`Tidal Torque τ_norm: ${res.tidalTorqueNormalized.toFixed(3)}`, rightX + 14, pad + cardH - 9);
+			return;
+		}
+		const res = simulatePerturbationsAndResonance({
+			j2Coeff: props.j2Coeff,
+			inclinationDeg: props.inclinationDeg,
+			eccentricity0: props.eccentricity0,
+			resonanceRatio: props.resonanceRatio,
+			resonanceDetuning: props.resonanceDetuning,
+			planetMassSumRatio: props.planetMassSumRatio,
+			semiMajorGapRatio: props.semiMajorGapRatio
+		});
+		drawCard(ctx, pad, pad, leftW, cardH);
+		drawCard(ctx, rightX, pad, rightW, cardH);
+		ctx.fillStyle = "#0F172A";
+		ctx.font = "bold 11.5px sans-serif";
+		ctx.fillText("Secular Kozai & J₂ Precession", 28, 37);
+		ctx.fillText("Resonance Phase & Hill Check", rightX + 12, 37);
+		const lx = 54;
+		const ly = 58;
+		const lw = leftW - 54;
+		const lh = cardH - 108;
+		ctx.strokeStyle = "#94A3B8";
+		ctx.lineWidth = 1.2;
+		ctx.beginPath();
+		ctx.moveTo(lx, ly);
+		ctx.lineTo(lx, ly + lh);
+		ctx.lineTo(lx + lw, ly + lh);
+		ctx.stroke();
+		ctx.strokeStyle = "#E11D48";
+		ctx.lineWidth = 2.2;
+		ctx.beginPath();
+		res.secularSeries.forEach((pt, idx) => {
+			const x = lx + idx / Math.max(1, res.secularSeries.length - 1) * lw;
+			const y = ly + lh - Math.min(1, pt.ecc) * (lh - 10);
+			if (idx === 0) ctx.moveTo(x, y);
+			else ctx.lineTo(x, y);
+		});
+		ctx.stroke();
+		ctx.strokeStyle = "#7C3AED";
+		ctx.lineWidth = 2;
+		ctx.setLineDash([4, 3]);
+		ctx.beginPath();
+		res.secularSeries.forEach((pt, idx) => {
+			const x = lx + idx / Math.max(1, res.secularSeries.length - 1) * lw;
+			const y = ly + lh - Math.min(1, pt.incDeg / 90) * (lh - 10);
+			if (idx === 0) ctx.moveTo(x, y);
+			else ctx.lineTo(x, y);
+		});
+		ctx.stroke();
+		ctx.setLineDash([]);
+		ctx.font = "bold 10px sans-serif";
+		ctx.fillStyle = "#E11D48";
+		ctx.fillText("e(t)", 62, 72);
+		ctx.fillStyle = "#7C3AED";
+		ctx.fillText("i(t)/90°", 100, 72);
+		ctx.fillStyle = "#334155";
+		ctx.font = "10.5px sans-serif";
+		ctx.fillText(`J₂ Ω̇ = ${res.nodalRate.toFixed(2)} | ω̇ = ${res.apsidalRate.toFixed(2)}`, 30, pad + cardH - 36);
+		ctx.fillText(`Kozai (>39.2°): ${res.kozaiActive ? "Active" : "Weak"} | i_crit = 63.4°`, 30, pad + cardH - 16);
+		const rx = rightX + 34;
+		const ry = 60;
+		const rw = rightW - 50;
+		const rh = cardH - 134;
+		const midY = ry + .5 * rh;
+		ctx.strokeStyle = "#94A3B8";
+		ctx.lineWidth = 1;
+		ctx.strokeRect(rx, ry, rw, rh);
+		ctx.beginPath();
+		ctx.moveTo(rx, midY);
+		ctx.lineTo(rx + rw, midY);
+		ctx.moveTo(rx + .5 * rw, ry);
+		ctx.lineTo(rx + .5 * rw, ry + rh);
+		ctx.stroke();
+		const omegaLib = 1.2;
+		const yScale = rh * .44 / 3.8;
+		const toPhiX = (deg) => rx + (deg + 180) / 360 * rw;
+		const toPhiY = (v) => midY - Math.max(-3.8, Math.min(3.8, v)) * yScale;
+		ctx.save();
+		ctx.strokeStyle = "#DC2626";
+		ctx.lineWidth = 1.4;
+		ctx.setLineDash([4, 3]);
+		for (const sign of [1, -1]) {
+			ctx.beginPath();
+			for (let d = -180; d <= 180; d += 6) {
+				const rad = d * Math.PI / 180;
+				const vSep = sign * 2 * omegaLib * Math.cos(.5 * rad);
+				const sx = toPhiX(d);
+				const sy = toPhiY(vSep);
+				if (d === -180) ctx.moveTo(sx, sy);
+				else ctx.lineTo(sx, sy);
+			}
+			ctx.stroke();
+		}
+		ctx.restore();
+		ctx.strokeStyle = res.isLibrating ? "#059669" : "#2563EB";
+		ctx.lineWidth = 2;
+		ctx.beginPath();
+		res.resonancePhaseSeries.forEach((pt, idx) => {
+			const sx = toPhiX(pt.phiDeg);
+			const sy = toPhiY(pt.phiDot);
+			const prev = res.resonancePhaseSeries[idx - 1];
+			if (idx === 0 || prev && Math.abs(pt.phiDeg - prev.phiDeg) > 160) ctx.moveTo(sx, sy);
+			else ctx.lineTo(sx, sy);
+		});
+		ctx.stroke();
+		const rIdx = Math.floor((props.timeS * .25 % 1 + 1) % 1 * (res.resonancePhaseSeries.length - 1));
+		const rNow = res.resonancePhaseSeries[rIdx] ?? res.resonancePhaseSeries[0];
+		if (rNow) {
+			ctx.fillStyle = res.isLibrating ? "#047857" : "#1D4ED8";
+			ctx.beginPath();
+			ctx.arc(toPhiX(rNow.phiDeg), toPhiY(rNow.phiDot), 4.5, 0, Math.PI * 2);
+			ctx.fill();
+		}
+		ctx.fillStyle = res.isLibrating ? "#047857" : "#1D4ED8";
+		ctx.font = "bold 10.5px sans-serif";
+		ctx.fillText(`Resonance ${props.resonanceRatio}: ${res.isLibrating ? "Librating (Locked)" : "Circulating"}`, rightX + 14, pad + cardH - 54);
+		ctx.fillStyle = res.hillStable ? "#047857" : "#B91C1C";
+		ctx.font = "10.5px sans-serif";
+		ctx.fillText(`Δa / R_H = ${res.deltaAOverHill.toFixed(2)} vs 2√3 = ${res.gladmanThreshold.toFixed(2)}`, rightX + 14, pad + cardH - 36);
+		ctx.fillStyle = "#334155";
+		ctx.fillText(res.hillStable ? "Two-planet Hill stable" : "Hill crossing risk (< 3.46 R_H)", rightX + 14, pad + cardH - 18);
+	}, [size, props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full overflow-hidden rounded-lg border border-slate-200 bg-white",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "block w-full"
+		})
+	});
+}
+// src/simulations/celestialMechanics/CelestialMechanicsLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function CelestialMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims34 = SIMULATIONS.filter((s) => s.chapterId === "celestial-mechanics");
+	const simConfig = sims34.find((s) => s.id === activeSimId) ?? getSimulationById("cel-nbody-three-body") ?? sims34[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [nbodyPreset, setNbodyPreset] = (0, import_react.useState)("figure-eight-3body");
+	const [massRatio, setMassRatio] = (0, import_react.useState)(1);
+	const [eccentricityFactor, setEccentricityFactor] = (0, import_react.useState)(1);
+	const [nbodyTimeSpan, setNbodyTimeSpan] = (0, import_react.useState)(8);
+	const [massParamMu, setMassParamMu] = (0, import_react.useState)(.025);
+	const [jacobiC, setJacobiC] = (0, import_react.useState)(3.18);
+	const [cr3bpPreset, setCr3bpPreset] = (0, import_react.useState)("tadpole-l4");
+	const [showHillForbidden, setShowHillForbidden] = (0, import_react.useState)(true);
+	const [densityRatio, setDensityRatio] = (0, import_react.useState)(1.4);
+	const [separationRp, setSeparationRp] = (0, import_react.useState)(2.2);
+	const [loveNumberK2, setLoveNumberK2] = (0, import_react.useState)(.32);
+	const [phaseLagDeg, setPhaseLagDeg] = (0, import_react.useState)(8);
+	const [tideEccentricity, setTideEccentricity] = (0, import_react.useState)(.06);
+	const [j2Coeff, setJ2Coeff] = (0, import_react.useState)(.005);
+	const [inclinationDeg, setInclinationDeg] = (0, import_react.useState)(48);
+	const [eccentricity0, setEccentricity0] = (0, import_react.useState)(.16);
+	const [resonanceRatio, setResonanceRatio] = (0, import_react.useState)("2:1");
+	const [resonanceDetuning, setResonanceDetuning] = (0, import_react.useState)(.55);
+	const [planetMassSumRatio, setPlanetMassSumRatio] = (0, import_react.useState)(1.2);
+	const [semiMajorGapRatio, setSemiMajorGapRatio] = (0, import_react.useState)(1);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+			last = now;
+			setTimeS((t) => t + dt * animationSpeed);
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	}, [isPlaying, animationSpeed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setNbodyPreset("figure-eight-3body");
+		setMassRatio(1);
+		setEccentricityFactor(1);
+		setNbodyTimeSpan(8);
+		setMassParamMu(.025);
+		setJacobiC(3.18);
+		setCr3bpPreset("tadpole-l4");
+		setShowHillForbidden(true);
+		setDensityRatio(1.4);
+		setSeparationRp(2.2);
+		setLoveNumberK2(.32);
+		setPhaseLagDeg(8);
+		setTideEccentricity(.06);
+		setJ2Coeff(.005);
+		setInclinationDeg(48);
+		setEccentricity0(.16);
+		setResonanceRatio("2:1");
+		setResonanceDetuning(.55);
+		setPlanetMassSumRatio(1.2);
+		setSemiMajorGapRatio(1);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "cel-nbody-three-body") {
+		const res = simulateNBodySystem({
+			preset: nbodyPreset,
+			massRatio,
+			eccentricityFactor,
+			totalTime: nbodyTimeSpan,
+			dt: .005
+		});
+		readoutLatex = `\\begin{aligned} E_0 &= ${res.initialTotalEnergy.toFixed(3)} \\\\ L_{z0} &= ${res.initialAngularMomentum.toFixed(3)} \\\\ |\\Delta E/E_0| &= ${res.energyDriftPct.toFixed(3)}\\% \\\\ \\Delta R_{\\text{cm}} &= ${res.barycenterDrift.toExponential(1)} \\end{aligned}`;
+		equationCaption = "Symplectic Velocity-Verlet preserves total energy, angular momentum, and exact barycenter across coupled multi-body orbits.";
+	} else if (simConfig.id === "cel-cr3bp-lagrange-hill") {
+		const res = solveLagrangePointsAndHill({
+			massParamMu,
+			jacobiC,
+			preset: cr3bpPreset
+		});
+		const l1 = res.lagrangePoints.find((p) => p.name === "L1");
+		const l2 = res.lagrangePoints.find((p) => p.name === "L2");
+		const l4 = res.lagrangePoints.find((p) => p.name === "L4");
+		readoutLatex = `\\begin{aligned} C_{L_1} &= ${l1.jacobiC.toFixed(3)} \\\\ C_{L_2} &= ${l2.jacobiC.toFixed(3)} \\\\ C_{L_4} &= ${l4.jacobiC.toFixed(3)} \\\\ L_4\\text{ stab.} &= ${res.l4Stable ? "\\text{Stable}" : "\\text{Unstable}"} \\end{aligned}`;
+		equationCaption = "Lowering Jacobi C_J sequentially opens L₁, L₂, and L₃ zero-velocity gateways; L₄/L₅ stabilize below Routh μ < 0.0385.";
+	} else if (simConfig.id === "cel-roche-tides") {
+		const res = evaluateRocheAndTides({
+			densityRatio,
+			separationRp,
+			loveNumberK2,
+			phaseLagDeg,
+			eccentricity: tideEccentricity
+		});
+		readoutLatex = `\\begin{aligned} d_{\\text{rig}} &= ${res.rigidRocheRp.toFixed(2)}\\,R_p \\\\ d_{\\text{flu}} &= ${res.fluidRocheRp.toFixed(2)}\\,R_p \\\\ d/d_{\\text{flu}} &= ${res.ratioToFluid.toFixed(2)} \\\\ \\dot{E}_{\\text{heat}} &= ${res.tidalHeatingNormalized.toFixed(3)} \\end{aligned}`;
+		equationCaption = "Inside d_fluid self-gravitating fluid moons elongate dramatically; inside d_rigid they break into planetary rings.";
+	} else {
+		const res = simulatePerturbationsAndResonance({
+			j2Coeff,
+			inclinationDeg,
+			eccentricity0,
+			resonanceRatio,
+			resonanceDetuning,
+			planetMassSumRatio,
+			semiMajorGapRatio
+		});
+		readoutLatex = `\\begin{aligned} \\dot{\\Omega}_{J_2} &= ${res.nodalRate.toFixed(2)} \\\\ \\dot{\\omega}_{J_2} &= ${res.apsidalRate.toFixed(2)} \\\\ a_2/a_1 &= ${res.outerSemiMajorA2.toFixed(3)} \\\\ \\Delta a/R_H &= ${res.deltaAOverHill.toFixed(2)} \\end{aligned}`;
+		equationCaption = "J₂ precession flips apsidal sign at 63.4°, Kozai cycles activate above 39.2°, and two-planet Hill stability holds above 3.46 R_H.";
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		simConfig,
+		siblingSimulations: sims34,
+		onSelectSimulation: onChangeSimId,
+		onNavigateTopicTitle,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		onReset: handleReset,
+		animationSpeed,
+		onChangeSpeed: setAnimationSpeed,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		canvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CelestialMechanicsCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			nbodyPreset,
+			massRatio,
+			eccentricityFactor,
+			nbodyTimeSpan,
+			massParamMu,
+			jacobiC,
+			cr3bpPreset,
+			showHillForbidden,
+			densityRatio,
+			separationRp,
+			loveNumberK2,
+			phaseLagDeg,
+			tideEccentricity,
+			j2Coeff,
+			inclinationDeg,
+			eccentricity0,
+			resonanceRatio,
+			resonanceDetuning,
+			planetMassSumRatio,
+			semiMajorGapRatio
+		}),
+		controls: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-4",
+			children: [
+				simConfig.id === "cel-nbody-three-body" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600",
+						children: "System Preset"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-1.5",
+						children: [
+							["two-body-barycenter", "2-Body Kepler"],
+							["figure-eight-3body", "Figure-8 3-Body"],
+							["lagrange-triangle", "Lagrange Triangle"],
+							["hierarchical-4body", "Hierarchical 4-Body"]
+						].map(([val, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setNbodyPreset(val),
+							className: `rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${nbodyPreset === val ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: lbl
+						}, val))
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Secondary / Perturber Mass Ratio",
+						value: massRatio,
+						min: .2,
+						max: 1.8,
+						step: .05,
+						onChange: setMassRatio
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Initial Velocity Scale",
+						value: eccentricityFactor,
+						min: .7,
+						max: 1.25,
+						step: .02,
+						onChange: setEccentricityFactor
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Integration Horizon T",
+						value: nbodyTimeSpan,
+						min: 3,
+						max: 18,
+						step: .5,
+						onChange: setNbodyTimeSpan
+					})
+				] }),
+				simConfig.id === "cel-cr3bp-lagrange-hill" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600",
+						children: "Trajectory Family"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-1.5",
+						children: [
+							["tadpole-l4", "Tadpole (L₄)"],
+							["horseshoe-orbit", "Horseshoe"],
+							["l1-gateway", "L₁ Gateway"],
+							["retrograde-halo", "m₂ Orbit"]
+						].map(([val, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setCr3bpPreset(val),
+							className: `rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${cr3bpPreset === val ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: lbl
+						}, val))
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Mass Ratio μ = m₂/(m₁+m₂)",
+						value: massParamMu,
+						min: .004,
+						max: .25,
+						step: .002,
+						onChange: setMassParamMu
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Jacobi Constant C_J",
+						value: jacobiC,
+						min: 2.85,
+						max: 3.75,
+						step: .02,
+						onChange: setJacobiC
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+						className: "flex items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Shade Hill Forbidden Regions" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "checkbox",
+							checked: showHillForbidden,
+							onChange: (e) => setShowHillForbidden(e.target.checked),
+							className: "h-4 w-4 rounded border-slate-300 text-blue-600"
+						})]
+					})
+				] }),
+				simConfig.id === "cel-roche-tides" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Orbital Separation d / R_p",
+						value: separationRp,
+						min: 1.2,
+						max: 4.2,
+						step: .05,
+						unit: "R_p",
+						onChange: setSeparationRp
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Density Ratio ρ_p / ρ_s",
+						value: densityRatio,
+						min: .5,
+						max: 4.5,
+						step: .1,
+						onChange: setDensityRatio
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Tidal Phase Lag δ",
+						value: phaseLagDeg,
+						min: -16,
+						max: 16,
+						step: 1,
+						unit: "°",
+						onChange: setPhaseLagDeg
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Love Number k₂",
+						value: loveNumberK2,
+						min: .05,
+						max: .75,
+						step: .02,
+						onChange: setLoveNumberK2
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Orbital Eccentricity e",
+						value: tideEccentricity,
+						min: 0,
+						max: .22,
+						step: .01,
+						onChange: setTideEccentricity
+					})
+				] }),
+				simConfig.id === "cel-perturbations-resonances" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600",
+						children: "Mean-Motion Ratio p : q"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-4 gap-1.5",
+						children: [
+							"2:1",
+							"3:2",
+							"4:3",
+							"5:2"
+						].map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setResonanceRatio(r),
+							className: `rounded-md py-1.5 text-xs font-medium transition-colors ${resonanceRatio === r ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: r
+						}, r))
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Oblateness J₂",
+						value: j2Coeff,
+						min: 0,
+						max: .015,
+						step: .001,
+						onChange: setJ2Coeff
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Inclination i₀",
+						value: inclinationDeg,
+						min: 5,
+						max: 82,
+						step: 1,
+						unit: "°",
+						onChange: setInclinationDeg
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Initial Eccentricity e₀",
+						value: eccentricity0,
+						min: .02,
+						max: .55,
+						step: .02,
+						onChange: setEccentricity0
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Resonance Detuning (φ̇ / φ̇_sep)",
+						value: resonanceDetuning,
+						min: .1,
+						max: 1.4,
+						step: .05,
+						onChange: setResonanceDetuning
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Planet Mass Sum (10⁻³ M_*)",
+						value: planetMassSumRatio,
+						min: .1,
+						max: 8,
+						step: .1,
+						onChange: setPlanetMassSumRatio
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+						label: "Spacing Scale Factor",
+						value: semiMajorGapRatio,
+						min: .4,
+						max: 1.6,
+						step: .05,
+						onChange: setSemiMajorGapRatio
+					})
+				] })
+			]
+		}),
+		readouts: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-3",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-lg border border-slate-200 bg-slate-50 p-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500",
+					children: "State Diagnostics"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "mt-2 overflow-x-auto text-sm text-slate-800",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: readoutLatex })
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs leading-relaxed text-slate-600",
+				children: equationCaption
+			})]
+		})
+	});
+}
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const activeChapterId = simConfig?.chapterId === "special-relativity" ? "special-relativity" : simConfig?.chapterId === "continuum-mechanics" ? "continuum-mechanics" : simConfig?.chapterId === "nonlinear-dynamics-chaos" ? "nonlinear-dynamics-chaos" : simConfig?.chapterId === "perturbation-theory" ? "perturbation-theory" : simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "celestial-mechanics" ? "celestial-mechanics" : simConfig?.chapterId === "molecular-dynamics" ? "molecular-dynamics" : simConfig?.chapterId === "numerical-methods" ? "numerical-methods" : simConfig?.chapterId === "statistical-mechanics" ? "statistical-mechanics" : simConfig?.chapterId === "special-relativity" ? "special-relativity" : simConfig?.chapterId === "continuum-mechanics" ? "continuum-mechanics" : simConfig?.chapterId === "nonlinear-dynamics-chaos" ? "nonlinear-dynamics-chaos" : simConfig?.chapterId === "perturbation-theory" ? "perturbation-theory" : simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
-	const labHeading = activeChapterId === "special-relativity" ? "Interactive Special Relativity Lab" : activeChapterId === "continuum-mechanics" ? "Interactive Continuum Mechanics Lab" : activeChapterId === "nonlinear-dynamics-chaos" ? "Interactive Nonlinear Dynamics & Chaos Lab" : activeChapterId === "perturbation-theory" ? "Interactive Perturbation Theory Lab" : activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
+	const labHeading = activeChapterId === "celestial-mechanics" ? "Interactive Celestial Mechanics Lab" : activeChapterId === "molecular-dynamics" ? "Interactive Classical Molecular Dynamics Lab" : activeChapterId === "numerical-methods" ? "Interactive Numerical Methods Lab" : activeChapterId === "statistical-mechanics" ? "Interactive Statistical Mechanics Lab" : activeChapterId === "special-relativity" ? "Interactive Special Relativity Lab" : activeChapterId === "continuum-mechanics" ? "Interactive Continuum Mechanics Lab" : activeChapterId === "nonlinear-dynamics-chaos" ? "Interactive Nonlinear Dynamics & Chaos Lab" : activeChapterId === "perturbation-theory" ? "Interactive Perturbation Theory Lab" : activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -219446,6 +236693,30 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 								onClick: () => onChangeSimId("sr-lorentz-minkowski"),
 								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "special-relativity" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
 								children: "Ch. 30 · Relativity"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("sm-phase-liouville"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "statistical-mechanics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 31 · Stat. Mech."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("nm-euler-rk4"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "numerical-methods" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 32 · Numerical"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("md-lennard-jones-forces"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "molecular-dynamics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 33 · Molecular Dyn."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("cel-nbody-three-body"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "celestial-mechanics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 34 · Celestial Mech."
 							})
 						]
 					}),
@@ -219473,7 +236744,23 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), activeChapterId === "special-relativity" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SpecialRelativityLab, {
+		}), activeChapterId === "celestial-mechanics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CelestialMechanicsLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "molecular-dynamics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MolecularDynamicsLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "numerical-methods" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericalMethodsLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "statistical-mechanics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StatisticalMechanicsLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "special-relativity" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SpecialRelativityLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -219675,7 +236962,11 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "special-relativity-lab-suite") onNavigate("simulations", { simId: "sr-lorentz-minkowski" });
+							if (res.id === "celestial-mechanics-lab-suite") onNavigate("simulations", { simId: "cel-nbody-three-body" });
+							else if (res.id === "molecular-dynamics-lab-suite") onNavigate("simulations", { simId: "md-lennard-jones-forces" });
+							else if (res.id === "numerical-methods-lab-suite") onNavigate("simulations", { simId: "nm-euler-rk4" });
+							else if (res.id === "statistical-mechanics-lab-suite") onNavigate("simulations", { simId: "sm-phase-liouville" });
+							else if (res.id === "special-relativity-lab-suite") onNavigate("simulations", { simId: "sr-lorentz-minkowski" });
 							else if (res.id === "continuum-mechanics-lab-suite") onNavigate("simulations", { simId: "cm-kinematics-strain" });
 							else if (res.id === "nonlinear-dynamics-lab-suite") onNavigate("simulations", { simId: "nd-phase-stability" });
 							else if (res.id === "perturbation-theory-lab-suite") onNavigate("simulations", { simId: "pt-regular-secular" });
@@ -219979,6 +237270,22 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "special-relativity",
 								label: "Ch. 30 · Relativity"
+							},
+							{
+								id: "statistical-mechanics",
+								label: "Ch. 31 · Stat. Mech."
+							},
+							{
+								id: "numerical-methods",
+								label: "Ch. 32 · Numerical"
+							},
+							{
+								id: "molecular-dynamics",
+								label: "Ch. 33 · Molecular Dyn."
+							},
+							{
+								id: "celestial-mechanics",
+								label: "Ch. 34 · Celestial Mech."
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

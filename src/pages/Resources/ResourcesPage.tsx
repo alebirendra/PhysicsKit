@@ -64,7 +64,13 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'statistical-mechanics-lab-suite') {
+                  if (res.id === 'celestial-mechanics-lab-suite') {
+                    onNavigate('simulations', { simId: 'cel-nbody-three-body' });
+                  } else if (res.id === 'molecular-dynamics-lab-suite') {
+                    onNavigate('simulations', { simId: 'md-lennard-jones-forces' });
+                  } else if (res.id === 'numerical-methods-lab-suite') {
+                    onNavigate('simulations', { simId: 'nm-euler-rk4' });
+                  } else if (res.id === 'statistical-mechanics-lab-suite') {
                     onNavigate('simulations', { simId: 'sm-phase-liouville' });
                   } else if (res.id === 'special-relativity-lab-suite') {
                     onNavigate('simulations', { simId: 'sr-lorentz-minkowski' });
