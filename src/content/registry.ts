@@ -79,6 +79,8 @@ import { ADVANCED_RIGID_BODY_TOPICS } from './subjects/classicalMechanics/advanc
 import { ADVANCED_RIGID_BODY_EXERCISES } from './subjects/classicalMechanics/advancedRigidBody/exercises';
 import { CONTACT_IMPACT_TOPICS } from './subjects/classicalMechanics/contactImpact/topics';
 import { CONTACT_IMPACT_EXERCISES } from './subjects/classicalMechanics/contactImpact/exercises';
+import { OSCILLATING_COUPLED_TOPICS } from './subjects/classicalMechanics/oscillatingCoupled/topics';
+import { OSCILLATING_COUPLED_EXERCISES } from './subjects/classicalMechanics/oscillatingCoupled/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -125,6 +127,7 @@ export const SUBJECTS: SubjectItem[] = [
       'celestial-mechanics',
       'advanced-rigid-body-dynamics',
       'contact-impact-mechanics',
+      'oscillating-coupled-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -164,6 +167,7 @@ export const SUBJECTS: SubjectItem[] = [
       'celestial-mechanics-lab-suite',
       'advanced-rigid-body-lab-suite',
       'contact-impact-lab-suite',
+      'oscillating-coupled-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -223,7 +227,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics', 'oscillating-coupled-mechanics'],
     status: 'available',
   },
   {
@@ -623,6 +627,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'oscillating-coupled-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Mechanics of Oscillating & Coupled Systems Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories covering Mathieu parametric resonance & Ince–Strutt tongues, Duffing hysteresis backbones & Van der Pol limit cycles, coupled nonlinear oscillators & Adler phase synchronization, and Poincaré Floquet unit-disk stability.',
+    chapterIds: ['oscillating-coupled-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -630,7 +645,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics', 'oscillating-coupled-mechanics'],
     status: 'available',
   },
 ];
@@ -3058,6 +3073,77 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Contact and Impact Mechanics Practice Set',
         refId: 'contact-impact-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'oscillating-coupled-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 37,
+    title: 'Mechanics of Oscillating and Coupled Systems',
+    summary:
+      'Master parametric excitation, Mathieu’s equation, Ince–Strutt instability tongues, and damping thresholds alongside nonlinear Duffing hysteresis, Van der Pol limit cycles, coupled nonlinear mode-locking and self-trapping breathers, Adler synchronization, and Floquet unit-disk stability of periodic orbits.',
+    estimatedMinutes: 125,
+    status: 'available',
+    learningObjectives: [
+      'Reduce time-periodic parameter modulation to the canonical Mathieu equation and map bounded vs. exponentially growing tongues on the Ince–Strutt chart.',
+      'Calculate the critical parametric modulation depth h_crit = 4ζ imposed by viscous damping at principal resonance Ω = 2ω₀.',
+      'Contrast driven Duffing hardening/softening resonance overhangs and jump hysteresis against self-excited Van der Pol limit cycles.',
+      'Quantify nonlinear self-trapping in coupled Duffing systems, Adler’s synchronization wedge K ≥ |Δω|, and Poincaré Floquet multipliers inside |μ| < 1.',
+    ],
+    keyEquations: [
+      {
+        label: 'Canonical Mathieu Equation',
+        latex: '\\frac{d^2 x}{d\\tau^2} + \\bigl(\\delta + \\varepsilon\\cos 2\\tau\\bigr)x = 0, \\quad \\varepsilon_{\\text{crit}} = 4\\zeta',
+        meaning: 'Principal parametric resonance occurs at δ = 1 (Ω = 2ω₀) whenever modulation overcomes viscous damping.',
+      },
+      {
+        label: 'Duffing Harmonic Balance',
+        latex: '\\left[\\left(\\alpha - \\Omega^2 + \\frac{3}{4}\\beta A^2\\right)^2 + (2\\zeta\\omega_0\\Omega)^2\\right]A^2 = F^2',
+        meaning: 'Backbone ridge bends with βA² to create multi-valued bistable hysteresis.',
+      },
+      {
+        label: 'Van der Pol Limit Cycle',
+        latex: '\\ddot{x} - \\mu(1 - x^2)\\dot{x} + \\omega_0^2 x = 0, \\quad \\dot{A} \\approx \\frac{\\mu}{2}A\\left(1 - \\frac{A^2}{4}\\right)',
+        meaning: 'Active pumping inside |x| < 1 and dissipation outside |x| > 1 attract orbits onto A* = 2.',
+      },
+      {
+        label: 'Adler Synchronization Criterion',
+        latex: '\\dot{\\psi} = \\Delta\\omega - K\\sin\\psi \\implies |\\Delta\\omega| \\le K \\;(\\text{Phase Locked})',
+        meaning: 'Mismatched self-sustained oscillators lock onto a shared compromise frequency inside the Arnold tongue.',
+      },
+      {
+        label: 'Floquet Stability Disk',
+        latex: '\\delta\\mathbf{x}_{k+1} = \\mathbf{M}\\,\\delta\\mathbf{x}_k, \\quad \\text{Orbitally Stable} \\iff |\\mu_i| < 1',
+        meaning: 'Poincaré monodromy crossings at μ = +1 (fold), −1 (flip), or e^{±iθ} (torus) classify periodic bifurcations.',
+      },
+    ],
+    topicIds: OSCILLATING_COUPLED_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'ocm-mathieu-parametric',
+      'ocm-duffing-vdp',
+      'ocm-coupled-sync',
+      'ocm-floquet-stability',
+    ],
+    modules: [
+      ...OSCILLATING_COUPLED_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-ocm-lab',
+        kind: 'simulation',
+        title: 'Interactive Oscillating & Coupled Systems Lab',
+        refId: 'ocm-mathieu-parametric',
+      },
+      {
+        id: 'mod-ocm-practice',
+        kind: 'exercise-set',
+        title: 'Oscillating and Coupled Systems Practice Set',
+        refId: 'oscillating-coupled-mechanics',
       },
     ],
   },
@@ -7374,6 +7460,127 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Pure rolling speed v_roll = v₀/(1 + k) decreases as rotational inertia factor k grows, so the sphere (5/7 v₀ ≈ 0.714 v₀) outpaces the hoop (0.500 v₀).',
     },
   },
+  {
+    id: 'ocm-mathieu-parametric',
+    chapterId: 'oscillating-coupled-mechanics',
+    title: 'Mathieu Parametric Resonance & Ince–Strutt Tongues Lab',
+    shortTitle: 'Mathieu & Parametric',
+    summary:
+      'Drive Mathieu’s parametric equation across the (δ, ε) Ince–Strutt plane to watch principal n = 1 (Ω = 2ω₀) and higher-order tongues destabilize a swinging pivot once modulation beats viscous damping 4ζ.',
+    dimension: '2D',
+    learningObjectives: [
+      'Locate principal (δ = 1), secondary (δ = 4), and tertiary (δ = 9) parametric instability wedges on the Ince–Strutt chart.',
+      'Observe how viscous damping lifts each tongue tip off ε = 0 to ε_crit = 4ζ and stabilizes weakly modulated systems.',
+    ],
+    relatedTopics: [
+      'Parametric oscillations',
+      'Mathieu equation',
+      'Parametric resonance',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} x\'\' + (\\delta + \\varepsilon\\cos 2\\tau)x &= 0 \\\\ \\varepsilon_{\\text{crit}} &= 4\\zeta \\end{aligned}',
+    quickCheck: {
+      prompt: 'Why does parametric instability vanish completely when modulation strength ε drops below 4ζ at δ = 1?',
+      options: [
+        'Viscous dissipation rate exceeds parametric energy pumping per half-cycle',
+        'Natural frequency ω₀ drops identically to zero',
+        'Floquet determinant det Φ jumps above 2',
+        'Cosine forcing shifts the equilibrium from x = 0 to x = 2',
+      ],
+      correctIndex: 0,
+      explanation: 'Parametric excitation scales with x and must beat viscous decay rate ζ; for ε < 4ζ, all multipliers stay inside the unit disk.',
+    },
+  },
+  {
+    id: 'ocm-duffing-vdp',
+    chapterId: 'oscillating-coupled-mechanics',
+    title: 'Duffing Resonance Overhang & Van der Pol Limit Cycles Lab',
+    shortTitle: 'Duffing & Van der Pol',
+    summary:
+      'Switch between a driven Duffing resonator (bending A(Ω) into bistable jump hysteresis) and a self-excited Van der Pol oscillator spiraling onto its attracting limit cycle.',
+    dimension: '2D',
+    learningObjectives: [
+      'See cubic hardening (β > 0) tilt the frequency-response curve toward higher Ω while softening (β < 0) tilts it downward.',
+      'Verify that Van der Pol trajectories converge onto the unique attracting limit cycle A* ≈ 2 from both tiny and large initial displacements.',
+    ],
+    relatedTopics: [
+      'Nonlinear oscillators',
+      'Duffing oscillator',
+      'Van der Pol oscillator',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\ddot{x}+2\\zeta\\dot{x}+x+\\beta x^3 &= F_0\\cos\\Omega t \\\\ \\ddot{x}-\\mu(1-x^2)\\dot{x}+x &= 0 \\end{aligned}}',
+    quickCheck: {
+      prompt: 'In the driven Duffing oscillator, why does the frequency-response curve develop three amplitude solutions over an interval of Ω?',
+      options: [
+        'The nonlinear backbone curve Ω² ≈ α + ¾βA² bends past vertical, folding into two stable branches and one unstable middle branch',
+        'Linear damping splits the single peak into three independent modes',
+        'External forcing F₀ oscillates between positive and negative signs',
+        'Phase space expands from 2D to 4D inside a single degree of freedom',
+      ],
+      correctIndex: 0,
+      explanation: 'Amplitude-dependent resonance frequency shifts the peak horizontally until it overhangs, yielding bistable upper and lower stable states.',
+    },
+  },
+  {
+    id: 'ocm-coupled-sync',
+    chapterId: 'oscillating-coupled-mechanics',
+    title: 'Coupled Nonlinear Oscillators & Adler Synchronization Lab',
+    shortTitle: 'Coupled & Sync',
+    summary:
+      'Explore Kuramoto–Adler mutual phase locking across mismatched oscillators (|Δω| ≤ K) alongside conservative coupled Duffing energy beating vs. nonlinear breather self-trapping.',
+    dimension: '2D',
+    learningObjectives: [
+      'Measure the exact Adler synchronization transition at K = |ω₁ − ω₂| using live phase rotors and order parameter r(t).',
+      'Demonstrate how strong cubic nonlinearity β suppresses full energy transfer in coupled Duffing oscillators via self-detuning.',
+    ],
+    relatedTopics: [
+      'Coupled nonlinear oscillators',
+      'Energy transfer and synchronization',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\dot{\\psi} &= \\Delta\\omega - K\\sin\\psi \\\\ r &= \\left|\\cos(\\psi/2)\\right| \\end{aligned}',
+    quickCheck: {
+      prompt: 'When two phase oscillators with ω₁ = 1.4 rad/s and ω₂ = 1.0 rad/s are coupled with K = 0.6 rad/s, what happens to their phase difference ψ = θ₁ − θ₂?',
+      options: [
+        'ψ converges to a constant locked offset arcsin(0.4/0.6) ≈ 41.8° inside the Arnold tongue',
+        'ψ grows monotonically without bound in continuous phase drift',
+        'Both oscillators freeze at zero instantaneous frequency',
+        'Order parameter r oscillates symmetrically down to zero every π seconds',
+      ],
+      correctIndex: 0,
+      explanation: 'Since K = 0.6 > |Δω| = 0.4, Adler’s equation possesses a stable fixed point ψ* = arcsin(Δω/K).',
+    },
+  },
+  {
+    id: 'ocm-floquet-stability',
+    chapterId: 'oscillating-coupled-mechanics',
+    title: 'Poincaré Maps & Floquet Unit-Disk Stability Lab',
+    shortTitle: 'Periodic Stability',
+    summary:
+      'Track eigenvalues (μ₁, μ₂) of the Poincaré return-map Jacobian inside and outside the complex unit disk |μ| = 1 and observe perturbation decay or bifurcation across drive cycles.',
+    dimension: '2D',
+    learningObjectives: [
+      'Connect asymptotic orbital stability directly to the Floquet multiplier bound |μ_max| < 1 (Re(λ) < 0).',
+      'Distinguish fold (+1), period-doubling (−1), and Neimark–Sacker torus crossings on the unit circle.',
+    ],
+    relatedTopics: [
+      'Stability of periodic solutions',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\delta\\mathbf{x}_{k+1} &= \\mathbf{M}\\,\\delta\\mathbf{x}_k \\\\ \\mu_i &= e^{\\lambda_i T} \\end{aligned}',
+    quickCheck: {
+      prompt: 'What does a complex conjugate pair of Floquet multipliers with magnitude |μ| = 0.82 signify about a periodic orbit?',
+      options: [
+        'The periodic orbit is asymptotically stable, and nearby perturbed states spiral back onto it across Poincaré cycles',
+        'The periodic orbit undergoes an immediate period-doubling flip to period 2T',
+        'Perturbations grow exponentially without bound',
+        'The system must be completely undamped and Hamiltonian',
+      ],
+      correctIndex: 0,
+      explanation: 'Because |μ| = 0.82 < 1, deviations shrink by 18% per drive period while rotating in angle on the Poincaré section.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -7413,6 +7620,7 @@ export const TOPICS: TopicItem[] = [
   ...CELESTIAL_MECHANICS_TOPICS,
   ...ADVANCED_RIGID_BODY_TOPICS,
   ...CONTACT_IMPACT_TOPICS,
+  ...OSCILLATING_COUPLED_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -7451,6 +7659,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...CELESTIAL_MECHANICS_EXERCISES,
   ...ADVANCED_RIGID_BODY_EXERCISES,
   ...CONTACT_IMPACT_EXERCISES,
+  ...OSCILLATING_COUPLED_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

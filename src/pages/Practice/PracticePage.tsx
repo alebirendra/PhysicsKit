@@ -186,6 +186,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'celestial-mechanics', label: 'Ch. 34 · Celestial Mech.' },
               { id: 'advanced-rigid-body-dynamics', label: 'Ch. 35 · Adv. Rigid-Body' },
               { id: 'contact-impact-mechanics', label: 'Ch. 36 · Contact & Impact' },
+              { id: 'oscillating-coupled-mechanics', label: 'Ch. 37 · Osc. & Coupled' },
             ].map((ch) => (
               <button
                 key={ch.id}

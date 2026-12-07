@@ -37,6 +37,7 @@ import { MolecularDynamicsLab } from '../../simulations/molecularDynamics/Molecu
 import { CelestialMechanicsLab } from '../../simulations/celestialMechanics/CelestialMechanicsLab';
 import { AdvancedRigidBodyLab } from '../../simulations/advancedRigidBody/AdvancedRigidBodyLab';
 import { ContactImpactLab } from '../../simulations/contactImpact/ContactImpactLab';
+import { OscillatingCoupledLab } from '../../simulations/oscillatingCoupled/OscillatingCoupledLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -50,7 +51,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'contact-impact-mechanics'
+    simConfig?.chapterId === 'oscillating-coupled-mechanics'
+      ? 'oscillating-coupled-mechanics'
+      : simConfig?.chapterId === 'contact-impact-mechanics'
       ? 'contact-impact-mechanics'
       : simConfig?.chapterId === 'advanced-rigid-body-dynamics'
       ? 'advanced-rigid-body-dynamics'
@@ -123,7 +126,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'contact-impact-mechanics'
+    activeChapterId === 'oscillating-coupled-mechanics'
+      ? 'Interactive Oscillating & Coupled Systems Lab'
+      : activeChapterId === 'contact-impact-mechanics'
       ? 'Interactive Contact and Impact Mechanics Lab'
       : activeChapterId === 'advanced-rigid-body-dynamics'
       ? 'Interactive Advanced Rigid-Body Dynamics Lab'
@@ -540,6 +545,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 36 · Contact &amp; Impact
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('ocm-mathieu-parametric')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'oscillating-coupled-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 37 · Osc. &amp; Coupled
+            </button>
           </div>
 
           <button
@@ -567,7 +581,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'contact-impact-mechanics' ? (
+      {activeChapterId === 'oscillating-coupled-mechanics' ? (
+        <OscillatingCoupledLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'contact-impact-mechanics' ? (
         <ContactImpactLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

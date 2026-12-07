@@ -1431,4 +1431,49 @@ test('searching "signorini", "stronge", "delassus", "rolling", and "36.9" finds 
   );
 });
 
+test('searching "mathieu", "duffing", "van der pol", "synchronization", and "37.9" finds Chapter 37 topics and simulations', () => {
+  const mathieuResults = searchPhysicsContent('mathieu');
+  assert.ok(
+    mathieuResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'ocm-mathieu-equation'),
+    'should find Section 37.2 Mathieu equation topic',
+  );
+  assert.ok(
+    mathieuResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'ocm-mathieu-parametric'),
+    'should find ocm-mathieu-parametric simulation',
+  );
+
+  const duffingResults = searchPhysicsContent('duffing oscillator');
+  assert.ok(
+    duffingResults.some((r) => r.params?.topicId === 'ocm-duffing-oscillator'),
+    'should find Section 37.5 Duffing oscillator topic',
+  );
+  assert.ok(
+    duffingResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'ocm-duffing-vdp'),
+    'should find ocm-duffing-vdp simulation',
+  );
+
+  const vdpResults = searchPhysicsContent('van der pol');
+  assert.ok(
+    vdpResults.some((r) => r.params?.topicId === 'ocm-van-der-pol'),
+    'should find Section 37.6 Van der Pol oscillator topic',
+  );
+
+  const syncResults = searchPhysicsContent('synchronization');
+  assert.ok(
+    syncResults.some((r) => r.params?.topicId === 'ocm-energy-synchronization'),
+    'should find Section 37.8 Energy transfer and synchronization topic',
+  );
+  assert.ok(
+    syncResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'ocm-coupled-sync'),
+    'should find ocm-coupled-sync simulation',
+  );
+
+  const sec37Results = searchPhysicsContent('37.9');
+  assert.ok(
+    sec37Results.some((r) => r.params?.topicId === 'ocm-periodic-stability'),
+    'should match Section 37.9 Stability of periodic solutions topic',
+  );
+});
+
+
 

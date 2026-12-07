@@ -158,7 +158,11 @@ export type SimulationId =
   | 'cim-unilateral-friction'
   | 'cim-impulse-restitution'
   | 'cim-simultaneous-cradle'
-  | 'cim-rolling-slip-contact';
+  | 'cim-rolling-slip-contact'
+  | 'ocm-mathieu-parametric'
+  | 'ocm-duffing-vdp'
+  | 'ocm-coupled-sync'
+  | 'ocm-floquet-stability';
 
 export interface Vector2D {
   x: number;
@@ -759,7 +763,16 @@ export interface TopicDiagramSpec {
     | 'cim-restitution-laws'
     | 'cim-simultaneous-impacts'
     | 'cim-rolling-slipping'
-    | 'cim-rigid-body-contact';
+    | 'cim-rigid-body-contact'
+    | 'ocm-parametric-oscillations'
+    | 'ocm-mathieu-equation'
+    | 'ocm-parametric-resonance'
+    | 'ocm-nonlinear-oscillators'
+    | 'ocm-duffing-oscillator'
+    | 'ocm-van-der-pol'
+    | 'ocm-coupled-nonlinear'
+    | 'ocm-energy-synchronization'
+    | 'ocm-periodic-stability';
   caption: string;
 }
 
@@ -939,7 +952,10 @@ export interface PracticeQuestion {
           | 'arg-heavy-top-nutation-q'
           | 'cim-signorini-cone-q'
           | 'cim-eccentric-impulse-q'
-          | 'cim-rolling-transition-q';
+          | 'cim-rolling-transition-q'
+          | 'ocm-ince-strutt-q'
+          | 'ocm-duffing-vdp-q'
+          | 'ocm-floquet-unit-circle-q';
         title: string;
       };
   options?: string[];

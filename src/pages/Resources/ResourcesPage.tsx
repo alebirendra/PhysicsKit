@@ -64,7 +64,9 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'contact-impact-lab-suite') {
+                  if (res.id === 'oscillating-coupled-lab-suite') {
+                    onNavigate('simulations', { simId: 'ocm-mathieu-parametric' });
+                  } else if (res.id === 'contact-impact-lab-suite') {
                     onNavigate('simulations', { simId: 'cim-unilateral-friction' });
                   } else if (res.id === 'advanced-rigid-body-lab-suite') {
                     onNavigate('simulations', { simId: 'arg-attitude-kinematics' });
