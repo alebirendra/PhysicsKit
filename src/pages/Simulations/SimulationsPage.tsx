@@ -36,6 +36,7 @@ import { NumericalMethodsLab } from '../../simulations/numericalMethods/Numerica
 import { MolecularDynamicsLab } from '../../simulations/molecularDynamics/MolecularDynamicsLab';
 import { CelestialMechanicsLab } from '../../simulations/celestialMechanics/CelestialMechanicsLab';
 import { AdvancedRigidBodyLab } from '../../simulations/advancedRigidBody/AdvancedRigidBodyLab';
+import { ContactImpactLab } from '../../simulations/contactImpact/ContactImpactLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -49,7 +50,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'advanced-rigid-body-dynamics'
+    simConfig?.chapterId === 'contact-impact-mechanics'
+      ? 'contact-impact-mechanics'
+      : simConfig?.chapterId === 'advanced-rigid-body-dynamics'
       ? 'advanced-rigid-body-dynamics'
       : simConfig?.chapterId === 'celestial-mechanics'
       ? 'celestial-mechanics'
@@ -120,7 +123,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'advanced-rigid-body-dynamics'
+    activeChapterId === 'contact-impact-mechanics'
+      ? 'Interactive Contact and Impact Mechanics Lab'
+      : activeChapterId === 'advanced-rigid-body-dynamics'
       ? 'Interactive Advanced Rigid-Body Dynamics Lab'
       : activeChapterId === 'celestial-mechanics'
       ? 'Interactive Celestial Mechanics Lab'
@@ -526,6 +531,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 35 · Adv. Rigid-Body
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('cim-unilateral-friction')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'contact-impact-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 36 · Contact &amp; Impact
+            </button>
           </div>
 
           <button
@@ -553,7 +567,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'advanced-rigid-body-dynamics' ? (
+      {activeChapterId === 'contact-impact-mechanics' ? (
+        <ContactImpactLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'advanced-rigid-body-dynamics' ? (
         <AdvancedRigidBodyLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

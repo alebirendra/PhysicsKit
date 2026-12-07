@@ -149,6 +149,11 @@ import {
   AdvancedRigidBodyPracticeSvgContent,
   AdvancedRigidBodyTopicSvgContent,
 } from './AdvancedRigidBodyDiagrams';
+import {
+  CONTACT_IMPACT_DIAGRAM_KINDS,
+  ContactImpactPracticeSvgContent,
+  ContactImpactTopicSvgContent,
+} from './ContactImpactDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1339,6 +1344,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isMolecularDynamics = MOLECULAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
   const isCelestialMechanics = CELESTIAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
   const isAdvancedRigidBody = ADVANCED_RIGID_BODY_DIAGRAM_KINDS.has(spec.kind);
+  const isContactImpact = CONTACT_IMPACT_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1423,6 +1429,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <CelestialMechanicsTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isAdvancedRigidBody ? (
           <AdvancedRigidBodyTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isContactImpact ? (
+          <ContactImpactTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1917,6 +1925,11 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'arg-poinsot-dzhanibekov-q' ||
             diagram.kind === 'arg-heavy-top-nutation-q') && (
             <AdvancedRigidBodyPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'cim-signorini-cone-q' ||
+            diagram.kind === 'cim-eccentric-impulse-q' ||
+            diagram.kind === 'cim-rolling-transition-q') && (
+            <ContactImpactPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

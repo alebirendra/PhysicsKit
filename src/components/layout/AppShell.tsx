@@ -412,6 +412,14 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               <div className="text-[11px] text-slate-500">Classical Mechanics</div>
               <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 35 · Adv. Rigid-Body</div>
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'contact-impact-mechanics' })}
+              className="w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+            >
+              <div className="text-[11px] text-slate-500">Classical Mechanics</div>
+              <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 36 · Contact &amp; Impact</div>
+            </button>
           </div>
         )}
       </aside>
@@ -847,6 +855,13 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               className="hover:text-slate-900 transition-colors"
             >
               Ch. 35 · Adv. Rigid-Body
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'contact-impact-mechanics' })}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Ch. 36 · Contact &amp; Impact
             </button>
             <button
               type="button"

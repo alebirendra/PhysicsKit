@@ -51304,6 +51304,732 @@ var ADVANCED_RIGID_BODY_EXERCISES = [
 		explanation: "Conservation of internal angular momentum gives I_s |ω_s| = I_w Ω_w, so |ω_s| = (0.20 × 40) / 80 = 0.10 rad/s."
 	}
 ];
+// src/content/subjects/classicalMechanics/contactImpact/topics.ts
+var CONTACT_IMPACT_TOPICS = [
+	{
+		id: "cim-unilateral-constraints",
+		chapterId: "contact-impact-mechanics",
+		order: 1,
+		sectionNumber: "36.1",
+		title: "Unilateral constraints",
+		shortDescription: "Replace bilateral equality constraints with inequality non-penetration bounds g_n(q) ≥ 0 and the Signorini–Fichera complementarity condition.",
+		conceptIntro: "Unlike a bead fixed on a rigid wire (g(q) = 0), a body resting on a table or inside a funnel can lift off whenever the surface would otherwise have to pull rather than push. Mathematically, this is an inequality or unilateral constraint g_n(q) ≥ 0 where the normal gap function measures the signed distance along the outward surface normal.",
+		physicalInterpretation: "A unilateral constraint acts as a one-way mechanical switch: either a non-negative gap separates the bodies with zero normal reaction (free flight), or the gap closes to zero while a non-negative compressive force pushes them apart. Tension/adhesion is forbidden, giving rise to non-smooth switching events at touchdown and liftoff.",
+		mathematicalFormulation: {
+			summary: "Using the gap function g_n(q) and Lagrange multiplier λ_n, unilateral non-penetration obeys the Signorini–Fichera complementarity law:",
+			equations: [{
+				label: "Signorini–Fichera Complementarity",
+				latex: "g_n(\\mathbf{q}) \\ge 0, \\quad \\lambda_n \\ge 0, \\quad g_n(\\mathbf{q})\\,\\lambda_n = 0",
+				context: "At least one of gap g_n or compressive multiplier λ_n must vanish identically at all times."
+			}, {
+				label: "Velocity-Level Complementarity (on g_n = 0)",
+				latex: "\\dot{g}_n = \\mathbf{W}_n^T \\dot{\\mathbf{q}} \\ge 0, \\quad \\lambda_n \\ge 0, \\quad \\dot{g}_n\\lambda_n = 0",
+				context: "When contact is closed, separating normal velocity prevents sustained reaction."
+			}]
+		},
+		visualExplanation: {
+			description: "Plot of the gap function g_n versus normal force λ_n forming the classic L-shaped complementarity graph along the positive axes.",
+			diagram: {
+				kind: "cim-unilateral-constraints",
+				caption: "Signorini complementarity: non-penetration g_n ≥ 0, compressive reaction λ_n ≥ 0, and g_n λ_n = 0."
+			}
+		},
+		workedExample: {
+			title: "Liftoff threshold on a vertical harmonic shaker",
+			problem: "A small block of mass m = 0.5 kg rests unattached on a horizontal plate oscillating vertically with displacement y_p(t) = A sin(ωt), where ω = 20 rad/s and g = 9.81 m/s². Find the maximum amplitude A_crit before unilateral liftoff occurs.",
+			given: [
+				"m = 0.5 kg",
+				"ω = 20 rad/s",
+				"g = 9.81 m/s²",
+				"Unilateral gap g_n = y_b − y_p ≥ 0"
+			],
+			steps: [{
+				explanation: "While in contact (g_n = 0), the normal reaction must sustain the downward plate acceleration:",
+				math: "\\lambda_n(t) = m(g + \\ddot{y}_p) = m(g - A\\omega^2\\sin\\omega t)"
+			}, {
+				explanation: "Enforce the unilateral sign bound λ_n(t) ≥ 0 at peak downward plate acceleration (sin ωt = +1):",
+				math: "g - A_{\\text{crit}}\\omega^2 = 0 \\implies A_{\\text{crit}} = \\frac{g}{\\omega^2} = \\frac{9.81}{400}"
+			}],
+			answer: "A_crit = 0.0245 m (2.45 cm); for larger amplitudes λ_n drops to zero and the block enters ballistic flight."
+		},
+		simulationId: "cim-unilateral-friction",
+		checkYourUnderstanding: {
+			prompt: "In the Signorini complementarity law g_n ≥ 0, λ_n ≥ 0, g_n λ_n = 0, what physically happens if λ_n = +12 N?",
+			options: [
+				"The normal gap must satisfy g_n = 0 (active compressive contact)",
+				"The body accelerates upward through the obstacle",
+				"The gap must be strictly positive (g_n > 0)",
+				"Tangential friction becomes negative"
+			],
+			correctIndex: 0,
+			explanation: "Because g_n λ_n = 0 and λ_n > 0, the gap function g_n must be identically zero."
+		},
+		keywords: [
+			"unilateral constraints",
+			"Signorini",
+			"complementarity",
+			"gap function",
+			"36.1"
+		]
+	},
+	{
+		id: "cim-contact-forces",
+		chapterId: "contact-impact-mechanics",
+		order: 2,
+		sectionNumber: "36.2",
+		title: "Contact forces",
+		shortDescription: "Compare rigid Lagrange-multiplier contact reactions against compliant Hertzian and Hunt–Crossley penalty contact models.",
+		conceptIntro: "Contact forces can be modeled either as infinitely stiff constraint reactions λ_n deduced from inverse dynamics (the rigid-body Limit), or as local constitutive laws relating small elastic indentation δ = max(0, −g_n) and indentation speed δ̇ to normal force.",
+		physicalInterpretation: "Real solids deform microscopically over tiny contact patches. Hertzian elasticity predicts a nonlinear spring law F_n = k δ^(3/2) between curved spheres, while Hunt–Crossley damping adds hysteresis k_c δ^(3/2) δ̇ so force vanishes smoothly at both touchdown (δ = 0) and separation without unphysical tensile jumps.",
+		mathematicalFormulation: {
+			summary: "Depending on whether rigidity or surface compliance dominates, contact forces follow either constraint projection or nonlinear viscoelastic constitutive relations:",
+			equations: [{
+				label: "Hertz–Hunt–Crossley Normal Contact",
+				latex: "F_n(\\delta,\\dot{\\delta}) = k_H\\delta^{3/2}\\!\\left(1 + \\frac{3(1 - e)}{4}\\frac{\\dot{\\delta}}{v_{\\text{in}}}\\right)_+, \\quad k_H = \\frac{4}{3}E^*\\sqrt{R^*}",
+				context: "Nonlinear elastic indentation combined with velocity-proportional viscoelastic dissipation."
+			}, {
+				label: "Rigid Constrained Force Balance",
+				latex: "M(\\mathbf{q})\\ddot{\\mathbf{q}} + \\mathbf{h}(\\mathbf{q},\\dot{\\mathbf{q}}) = \\mathbf{W}_n\\lambda_n + \\mathbf{W}_t\\lambda_t",
+				context: "Generalized inertia balanced against constraint Jacobian columns W_n and W_t."
+			}]
+		},
+		visualExplanation: {
+			description: "Cross-section of an elastic contact patch of radius a under indentation δ contrasting rigid point contact with Hertzian pressure distribution.",
+			diagram: {
+				kind: "cim-contact-forces",
+				caption: "Hertzian contact ellipse p(r) = p₀√(1 − r²/a²) vs. rigid point constraint reaction λ_n."
+			}
+		},
+		workedExample: {
+			title: "Effective modulus and peak Hertz indentation",
+			problem: "Two identical steel spheres (R = 0.05 m, E = 200 GPa, ν = 0.30) compress under a normal force F_n = 1000 N. Compute the reduced radius R*, effective modulus E*, and static indentation depth δ.",
+			given: [
+				"R₁ = R₂ = 0.05 m",
+				"E = 2.0 × 10¹¹ Pa",
+				"ν = 0.30",
+				"F_n = 1000 N"
+			],
+			steps: [{
+				explanation: "Compute reduced radius R* and effective plane-strain contact modulus E*:",
+				math: "R^* = \\frac{R}{2} = 0.025\\text{ m}, \\quad \\frac{1}{E^*} = \\frac{2(1-\\nu^2)}{E} \\implies E^* = \\frac{200\\text{ GPa}}{2(0.91)} \\approx 109.9\\text{ GPa}"
+			}, {
+				explanation: "Invert F_n = (4/3) E* √R* δ^(3/2):",
+				math: "k_H = \\frac{4}{3}(1.099\\times 10^{11})\\sqrt{0.025} \\approx 2.32\\times 10^{10}\\text{ N/m}^{3/2}, \\quad \\delta = (F_n/k_H)^{2/3} \\approx 12.3\\,\\mu\\text{m}"
+			}],
+			answer: "R* = 2.5 cm, E* ≈ 109.9 GPa, and elastic indentation δ ≈ 12.3 μm."
+		},
+		simulationId: "cim-unilateral-friction",
+		checkYourUnderstanding: {
+			prompt: "Why is Hunt–Crossley damping (c δ^(3/2) δ̇) preferred over linear Kelvin–Voigt damping (kδ + cδ̇) for compliant impacts?",
+			options: [
+				"It avoids an unphysical tensile \"sticky\" force jump at initial impact and liftoff where δ = 0",
+				"It makes the spring constant linear in δ",
+				"It eliminates the need to track g_n ≥ 0",
+				"It violates Newton’s third law during compression"
+			],
+			correctIndex: 0,
+			explanation: "At δ = 0, linear Kelvin–Voigt damping produces nonzero -c v_out tension right before separation; multiplying by δ^(3/2) ensures F_n → 0 smoothly at the boundary."
+		},
+		keywords: [
+			"contact forces",
+			"Hertz contact",
+			"Hunt-Crossley",
+			"compliance",
+			"penalty method",
+			"36.2"
+		]
+	},
+	{
+		id: "cim-frictional-contact",
+		chapterId: "contact-impact-mechanics",
+		order: 3,
+		sectionNumber: "36.3",
+		title: "Frictional contact",
+		shortDescription: "Formulate Coulomb’s dry friction cone, sticking versus slipping set-valued inclusions, and Painlevé wedging paradoxes.",
+		conceptIntro: "Dry friction resists relative tangential motion up to a threshold proportional to the normal contact force λ_n. Rather than a smooth function of slip speed, ideal Coulomb friction is a maximal dissipation set-valued law forming a conical boundary in (F_t, λ_n) force space.",
+		physicalInterpretation: "Inside the static cone (|λ_t| < μ_s λ_n), the contact sticks with zero relative tangential velocity (v_t = 0) and λ_t acts as a constraint force. On the boundary of the cone, sliding ensues with kinetic friction opposing the slip direction v_t/|v_t|. In certain asymmetric tilted-rod geometries, friction-normal coupling can even trigger Painlevé non-uniqueness or self-locking.",
+		mathematicalFormulation: {
+			summary: "Coulomb’s law expresses maximal tangential dissipation inside the friction cone K_μ:",
+			equations: [{
+				label: "2D/3D Coulomb Friction Cone",
+				latex: "\\|\\boldsymbol{\\lambda}_t\\| \\le \\mu\\,\\lambda_n, \\qquad \\mathbf{v}_t \\neq \\mathbf{0} \\implies \\boldsymbol{\\lambda}_t = -\\mu\\,\\lambda_n\\frac{\\mathbf{v}_t}{\\|\\mathbf{v}_t\\|}",
+				context: "Tangential reaction lies inside or on the cone boundary opposite to relative slip."
+			}, {
+				label: "Maximum Dissipation Principle",
+				latex: "\\boldsymbol{\\lambda}_t \\in \\arg\\min_{\\|\\mathbf{f}\\| \\le \\mu\\lambda_n} \\mathbf{f} \\cdot \\mathbf{v}_t",
+				context: "Frictional force selects the admissible cone point maximizing energy dissipation rate."
+			}]
+		},
+		visualExplanation: {
+			description: "The 3D Coulomb friction cone in (λ_tx, λ_ty, λ_n) force space illustrating interior stick states versus sliding vectors on the conical boundary.",
+			diagram: {
+				kind: "cim-frictional-contact",
+				caption: "Coulomb friction cone ||λ_t|| ≤ μ λ_n: interior stick states vs. boundary sliding reactions."
+			}
+		},
+		workedExample: {
+			title: "Critical incline angle and kinetic slip acceleration",
+			problem: "A 4.0 kg block sits on a ramp inclined at θ = 30° with μ_s = 0.50 and μ_k = 0.35. Determine whether it slides, and if so, compute its down-ramp acceleration.",
+			given: [
+				"m = 4.0 kg",
+				"θ = 30°",
+				"μ_s = 0.50",
+				"μ_k = 0.35",
+				"g = 9.81 m/s²"
+			],
+			steps: [{
+				explanation: "Compare required down-slope holding force mg sin θ to static cone capacity μ_s mg cos θ:",
+				math: "\\tan 30^\\circ = 0.5774 > \\mu_s = 0.50 \\implies \\text{exceeds static friction cone (slips)}"
+			}, {
+				explanation: "During slip, evaluate normal reaction and net down-ramp acceleration using μ_k:",
+				math: "a = g(\\sin 30^\\circ - \\mu_k\\cos 30^\\circ) = 9.81(0.500 - 0.35\\times 0.866) \\approx 1.93\\text{ m/s}^2"
+			}],
+			answer: "The block exceeds the critical angle arctan(0.50) = 26.6° and accelerates down the ramp at 1.93 m/s²."
+		},
+		simulationId: "cim-unilateral-friction",
+		checkYourUnderstanding: {
+			prompt: "When a block is in static sticking contact (v_t = 0) on a 15° ramp with μ_s = 0.60, what is the magnitude of the friction force?",
+			options: [
+				"Exactly mg sin 15°, strictly inside the cone (< μ_s mg cos 15°)",
+				"Always equal to μ_s mg cos 15°",
+				"Zero whenever v_t = 0",
+				"Equal to μ_k mg cos 15°"
+			],
+			correctIndex: 0,
+			explanation: "Static friction is a reactive constraint force matching the applied tangential load mg sin θ as long as it remains within the cone μ_s λ_n."
+		},
+		keywords: [
+			"Coulomb friction",
+			"friction cone",
+			"stick-slip",
+			"Painleve paradox",
+			"36.3"
+		]
+	},
+	{
+		id: "cim-impact-dynamics",
+		chapterId: "contact-impact-mechanics",
+		order: 4,
+		sectionNumber: "36.4",
+		title: "Impact dynamics",
+		shortDescription: "Analyze singular velocity jumps, Dirac-like collision forces, and the rigid-body impact limit Δt → 0.",
+		conceptIntro: "When two stiff bodies collide with nonzero closing speed (g_n = 0, ġ_n < 0), contact occurs over milliseconds with peak stresses far exceeding static weights. Impact dynamics takes the asymptotic limit Δt → 0 where positions remain fixed while generalized velocities undergo an instantaneous finite discontinuity.",
+		physicalInterpretation: "Integrating Newton’s second law over the infinitesimal impact interval [t^−, t^+] turns bounded non-impulsive forces (like gravity or springs) to zero impulse while concentrating the diverging contact force into a finite impulse P = ∫ F dt. Compression absorbs relative kinetic energy into local deformation, and restitution partially recovers it.",
+		mathematicalFormulation: {
+			summary: "Integrating the equation of motion across the impact duration Δt → 0 converts differential acceleration into an algebraic velocity jump:",
+			equations: [{
+				label: "Impulse–Momentum Jump Law",
+				latex: "M(\\mathbf{q})\\!\\left(\\dot{\\mathbf{q}}^+ - \\dot{\\mathbf{q}}^-\\right) = \\mathbf{W}_n\\,P_n + \\mathbf{W}_t\\,P_t",
+				context: "Positions q remain frozen while velocities jump instantaneously via normal and tangential impulses."
+			}, {
+				label: "Effective Normal Inertia (Delassus Scalar)",
+				latex: "m_{\\text{eff}}^{-1} = \\mathbf{W}_n^T M^{-1} \\mathbf{W}_n = \\frac{1}{m_1} + \\frac{(\\mathbf{r}_1\\times\\hat{\\mathbf{n}})^2}{I_1} + \\frac{1}{m_2} + \\frac{(\\mathbf{r}_2\\times\\hat{\\mathbf{n}})^2}{I_2}",
+				context: "Inverse apparent inertia at the contact point combining linear and rotational compliance."
+			}]
+		},
+		visualExplanation: {
+			description: "Narrow high-amplitude force pulse F_n(t) during Δt → 0 contrasted against a smooth step discontinuity in normal velocity v_n(t).",
+			diagram: {
+				kind: "cim-impact-dynamics",
+				caption: "Asymptotic rigid impact limit: finite impulse P_n = ∫F_n dt produces instantaneous velocity jump Δv_n."
+			}
+		},
+		workedExample: {
+			title: "Effective normal mass of an eccentric rod collision",
+			problem: "A uniform slender rod of mass m = 3.0 kg and length L = 1.2 m strikes a rigid anvil at distance d = 0.40 m from its center of mass perpendicular to the rod axis. Find its effective contact mass m_eff.",
+			given: [
+				"m = 3.0 kg",
+				"L = 1.2 m",
+				"d = 0.40 m",
+				"I_cm = mL²/12"
+			],
+			steps: [{
+				explanation: "Compute centroidal moment of inertia I_cm:",
+				math: "I_{\\text{cm}} = \\frac{1}{12}(3.0)(1.2)^2 = 0.36\\text{ kg}\\cdot\\text{m}^2"
+			}, {
+				explanation: "Apply the single-point Delassus inverse-mass formula m_eff⁻¹ = 1/m + d²/I_cm:",
+				math: "\\frac{1}{m_{\\text{eff}}} = \\frac{1}{3.0} + \\frac{0.40^2}{0.36} = 0.3333 + 0.4444 = 0.7778\\text{ kg}^{-1} \\implies m_{\\text{eff}} \\approx 1.29\\text{ kg}"
+			}],
+			answer: "m_eff = 1.29 kg — less than half the rod’s actual mass because eccentric impact diverts momentum into angular spin."
+		},
+		simulationId: "cim-impulse-restitution",
+		checkYourUnderstanding: {
+			prompt: "During an idealized rigid-body impact as duration Δt → 0, what happens to the impulse contributed by gravity mg?",
+			options: [
+				"Its impulse mg Δt vanishes as Δt → 0 compared to the finite collision impulse P_n",
+				"Gravity dominates the velocity jump",
+				"Gravity doubles the restitution coefficient",
+				"Positions jump linearly with g Δt"
+			],
+			correctIndex: 0,
+			explanation: "Non-impulsive finite forces integrate to zero over an infinitesimal impact duration Δt → 0."
+		},
+		keywords: [
+			"impact dynamics",
+			"velocity jump",
+			"effective mass",
+			"Delassus scalar",
+			"36.4"
+		]
+	},
+	{
+		id: "cim-impulse-collision",
+		chapterId: "contact-impact-mechanics",
+		order: 5,
+		sectionNumber: "36.5",
+		title: "Impulse-based collision models",
+		shortDescription: "Track normal-tangential impulse evolution in P_n pseudo-time (Darboux–Keller) to resolve sticking, slip deceleration, and slip reversal.",
+		conceptIntro: "In a rough eccentric collision, normal impulse P_n and tangential friction impulse P_t are coupled through rotation: normal force torques the body and alters tangential contact velocity v_t, sometimes stopping sliding mid-impact or even reversing the slip direction.",
+		physicalInterpretation: "Rather than solving a single algebraic equation with fixed sliding sign, Darboux–Keller incremental impulse dynamics uses the strictly increasing normal impulse P_n as a pseudo-time variable. Integrating dv/dP_n = W(n + sgn_t μ t) reveals exact switching instants where sliding halts (stick) or crosses zero (slip reversal).",
+		mathematicalFormulation: {
+			summary: "In normal-impulse space P_n, contact velocity evolves linearly along each constant-slip segment via the 2×2 Delassus matrix W:",
+			equations: [{
+				label: "Darboux–Keller Differential Impulse Law",
+				latex: "\\frac{d}{dP_n}\\begin{pmatrix}v_n\\\\v_t\\end{pmatrix} = \\begin{pmatrix}W_{nn} & W_{nt}\\\\W_{nt} & W_{tt}\\end{pmatrix}\\begin{pmatrix}1\\\\\\gamma\\end{pmatrix}, \\quad \\gamma = \\frac{dP_t}{dP_n}",
+				context: "Here γ = −μ sign(v_t) while slipping, or γ = −W_nt/W_tt if |W_nt/W_tt| ≤ μ during stick."
+			}, {
+				label: "Impulse-Space Stick Condition",
+				latex: "v_t = 0 \\;\\land\\; \\left|\\frac{W_{nt}}{W_{tt}}\\right| \\le \\mu \\implies P_t \\text{ locks contact at } v_t = 0",
+				context: "If off-diagonal coupling stays within the friction cone, the contact sticks permanently."
+			}]
+		},
+		visualExplanation: {
+			description: "Hodograph trajectory of contact velocity (v_t, v_n) plotted across compression and restitution showing a kink when hitting the v_t = 0 stick line.",
+			diagram: {
+				kind: "cim-impulse-collision",
+				caption: "Velocity-space impact trajectory (v_t, v_n): compression (v_n < 0), v_t = 0 stick or slip reversal, and restitution."
+			}
+		},
+		workedExample: {
+			title: "Deciding stick vs. slip reversal in impulse space",
+			problem: "An eccentric impact produces Delassus entries W_nt = 0.60 kg⁻¹ and W_tt = 1.50 kg⁻¹. If the contact reaches v_t = 0 mid-compression with friction μ = 0.30, does it stick or reverse slip?",
+			given: [
+				"W_nt = 0.60 kg⁻¹",
+				"W_tt = 1.50 kg⁻¹",
+				"μ = 0.30"
+			],
+			steps: [{
+				explanation: "Compute the tangential-to-normal impulse ratio required to maintain v_t = 0:",
+				math: "|\\gamma_{\\text{stick}}| = \\frac{|W_{nt}|}{W_{tt}} = \\frac{0.60}{1.50} = 0.40"
+			}, {
+				explanation: "Compare |γ_stick| with the friction cone slope μ = 0.30:",
+				math: "0.40 > \\mu = 0.30 \\implies \\text{cannot stick; tangential slip reverses direction!}"
+			}],
+			answer: "Because |W_nt/W_tt| = 0.40 > μ = 0.30, the contact immediately enters slip reversal."
+		},
+		simulationId: "cim-impulse-restitution",
+		checkYourUnderstanding: {
+			prompt: "Why is the normal impulse P_n used as the integration variable instead of physical time t in Darboux–Keller impact modeling?",
+			options: [
+				"P_n increases monotonically during impact even in the rigid limit Δt → 0 without knowing microscopic contact stiffness",
+				"Physical time t becomes negative during restitution",
+				"P_n eliminates tangential impulses automatically",
+				"Energy cannot change in P_n space"
+			],
+			correctIndex: 0,
+			explanation: "Using normal impulse P_n avoids needing microscopic force-time curves while resolving intermediate stick and slip reversals accurately."
+		},
+		keywords: [
+			"impulse-based collision",
+			"Darboux-Keller",
+			"Delassus matrix",
+			"slip reversal",
+			"36.5"
+		]
+	},
+	{
+		id: "cim-restitution-laws",
+		chapterId: "contact-impact-mechanics",
+		order: 6,
+		sectionNumber: "36.6",
+		title: "Restitution laws",
+		shortDescription: "Contrast Newton (kinematic), Poisson (kinetic/impulse), and Stronge (energetic) restitution laws under friction and eccentricity.",
+		conceptIntro: "Three classical closure hypotheses determine when restitution stops: Newton fixes the exit-to-entry normal speed ratio, Poisson fixes the restitution-to-compression impulse ratio, and Stronge fixes the recovered-to-absorbed normal work ratio.",
+		physicalInterpretation: "For central frictionless collisions, Newton, Poisson, and Stronge are mathematically identical. Once friction couples with eccentricity (W_nt ≠ 0), however, Newton and Poisson can spuriously create kinetic energy if slip reverses mid-impact. Only Stronge’s energetic coefficient guarantees thermodynamic passivity (ΔKE ≤ 0) for every passive collision.",
+		mathematicalFormulation: {
+			summary: "Let P_c mark the end of compression (where v_n = 0) and W_n = ∫ v_n dP_n measure normal impulse work:",
+			equations: [{
+				label: "Newton (Kinematic) & Poisson (Impulse) Laws",
+				latex: "e_N = -\\frac{v_n^+}{v_n^-}, \\qquad e_P = \\frac{P_n^+ - P_c}{P_c} = \\frac{P_r}{P_c}",
+				context: "Kinematic velocity ratio vs. impulse-phase ratio; can diverge when slip reverses."
+			}, {
+				label: "Stronge (Energetic) Restitution Law",
+				latex: "e_*^2 = -\\frac{W_{n,r}}{W_{n,c}} = -\\frac{\\int_{P_c}^{P_f} v_n\\,dP_n}{\\int_0^{P_c} v_n\\,dP_n} \\implies \\Delta T \\le 0",
+				context: "Strictly bounds recovered normal work by e_*² times absorbed compression work, guaranteeing energy dissipation."
+			}]
+		},
+		visualExplanation: {
+			description: "Work-impulse area diagram v_n(P_n) comparing compression area |W_c|, restitution area W_r, and Poisson P_r = e P_c termination.",
+			diagram: {
+				kind: "cim-restitution-laws",
+				caption: "Stronge energetic ratio e_*² = W_r/|W_c| in v_n vs. P_n work space guarantees passive energy loss."
+			}
+		},
+		workedExample: {
+			title: "Calculating Stronge energetic rebound work",
+			problem: "During compression of an eccentric rough impact, normal deformation absorbs |W_c| = 12.0 J. Using Stronge’s energetic restitution coefficient e_* = 0.80, compute the normal work W_r released during restitution and total normal energy dissipated.",
+			given: ["|W_c| = 12.0 J", "e_* = 0.80"],
+			steps: [{
+				explanation: "Apply Stronge’s work-ratio definition W_r = e_*² |W_c|:",
+				math: "W_r = (0.80)^2(12.0\\text{ J}) = 0.64 \\times 12.0 = 7.68\\text{ J}"
+			}, {
+				explanation: "Subtract recovered work from absorbed compression work for the normal hysteresis loss:",
+				math: "\\Delta E_{\\text{normal}} = |W_c| - W_r = 12.0 - 7.68 = 4.32\\text{ J}"
+			}],
+			answer: "W_r = 7.68 J is returned during restitution while 4.32 J is irreversibly dissipated in normal deformation."
+		},
+		simulationId: "cim-impulse-restitution",
+		checkYourUnderstanding: {
+			prompt: "Which restitution law is guaranteed never to increase total mechanical kinetic energy during a rough eccentric impact with slip reversal?",
+			options: [
+				"Stronge’s energetic restitution law (e_*² = W_r / |W_c|)",
+				"Newton’s kinematic restitution law (e_N = −v_n⁺ / v_n⁻)",
+				"Zero-friction approximation",
+				"Anti-restitution negative impulse"
+			],
+			correctIndex: 0,
+			explanation: "Newton and Poisson can occasionally violate energy passivity during rough slip reversal, whereas Stronge’s normal-work ratio strictly enforces ΔKE ≤ 0."
+		},
+		keywords: [
+			"restitution laws",
+			"Newton",
+			"Poisson",
+			"Stronge",
+			"energetic restitution",
+			"36.6"
+		]
+	},
+	{
+		id: "cim-simultaneous-impacts",
+		chapterId: "contact-impact-mechanics",
+		order: 7,
+		sectionNumber: "36.7",
+		title: "Multiple simultaneous impacts",
+		shortDescription: "Solve multi-contact Delassus Linear Complementarity Problems (LCP) and contrast simultaneous rigid approximations with sequential Newton’s cradle wave propagation.",
+		conceptIntro: "When a body impacts a corner (touching floor and wall simultaneously) or a ball strikes a row of touching spheres in a Newton’s cradle, multiple contacts go active at once. How the impulses distribute across the network depends critically on compliance and contact-wave ordering.",
+		physicalInterpretation: "In a rigid Linear Complementarity Problem (Moreau–Jean LCP), all active contacts couple through a global symmetric positive semidefinite Delassus matrix W = J M⁻¹ J^T. For Newton’s cradle with steel spheres, tiny elastic Hertzian wave delays mean spheres interact sequentially pair-by-pair—explaining why K incoming balls cleanly eject K outgoing balls.",
+		mathematicalFormulation: {
+			summary: "Simultaneous multi-contact rigid impacts satisfy a coupled Linear Complementarity Problem over contact impulses Λ:",
+			equations: [{
+				label: "Delassus Multi-Contact LCP",
+				latex: "\\mathbf{v}_n^+ + e\\,\\mathbf{v}_n^- = \\mathbf{W}\\boldsymbol{\\Lambda} + (1+e)\\mathbf{v}_n^- \\ge \\mathbf{0}, \\quad \\boldsymbol{\\Lambda} \\ge \\mathbf{0}, \\quad \\boldsymbol{\\Lambda}^T(\\mathbf{v}_n^+ + e\\mathbf{v}_n^-) = 0",
+				context: "Each contact either separates with zero impulse (Λ_i = 0) or rebounds at its restitution bound."
+			}, {
+				label: "Projected Gauss–Seidel Iteration",
+				latex: "\\Lambda_i^{(k+1)} = \\max\\!\\left(0,\\; -\\frac{b_i + \\sum_{j\\neq i} W_{ij}\\Lambda_j^{(k+)}}{W_{ii}}\\right)",
+				context: "Iterative solver sweeping across contacts while clamping non-tensile impulses Λ_i ≥ 0."
+			}]
+		},
+		visualExplanation: {
+			description: "Five-sphere Newton’s cradle comparing sequential elastic wave transmission (K spheres eject cleanly) against simultaneous coupled Delassus matrix coupling.",
+			diagram: {
+				kind: "cim-simultaneous-impacts",
+				caption: "Multi-body impact chain: K colliding spheres exchange momentum via tridiagonal Delassus matrix W_ij."
+			}
+		},
+		workedExample: {
+			title: "Tridiagonal Delassus matrix for 3 equal spheres",
+			problem: "Three identical spheres of mass m sit in line along x with two contacts (c₁ between 1–2, c₂ between 2–3). Construct the 2×2 normal Delassus matrix W = J M⁻¹ J^T.",
+			given: ["m₁ = m₂ = m₃ = m", "Contact gaps g₁ = x₂ − x₁, g₂ = x₃ − x₂"],
+			steps: [{
+				explanation: "Write the constraint Jacobian rows J₁ = [−1, +1, 0] and J₂ = [0, −1, +1]:",
+				math: "J = \\begin{pmatrix}-1 & 1 & 0\\\\0 & -1 & 1\\end{pmatrix}, \\quad M^{-1} = \\frac{1}{m}I_3"
+			}, {
+				explanation: "Multiply W = J M⁻¹ J^T:",
+				math: "\\mathbf{W} = \\frac{1}{m}\\begin{pmatrix}2 & -1\\\\-1 & 2\\end{pmatrix}"
+			}],
+			answer: "W is tridiagonal symmetric positive definite with diagonal 2/m and nearest-neighbor coupling −1/m."
+		},
+		simulationId: "cim-simultaneous-cradle",
+		checkYourUnderstanding: {
+			prompt: "Why does a real steel Newton’s cradle with 2 incoming spheres cleanly launch 2 spheres at the far end rather than splitting momentum among all resting spheres?",
+			options: [
+				"Small finite Hertzian compliance propagates pairwise compression pulses sequentially faster than sphere separation",
+				"Air drag stops the middle spheres from moving",
+				"Gravity locks the middle contacts",
+				"Elastic steel balls have e = 0"
+			],
+			correctIndex: 0,
+			explanation: "Sequential pairwise wave propagation transmits each incoming pulse cleanly down the line of identical spheres, whereas an infinitely rigid simultaneous solve couples all balls instantaneously."
+		},
+		keywords: [
+			"simultaneous impacts",
+			"Delassus matrix",
+			"LCP",
+			"Newtons cradle",
+			"Gauss-Seidel",
+			"36.7"
+		]
+	},
+	{
+		id: "cim-rolling-slipping",
+		chapterId: "contact-impact-mechanics",
+		order: 8,
+		sectionNumber: "36.8",
+		title: "Rolling and slipping contact",
+		shortDescription: "Analyze how kinetic friction couples linear deceleration with angular spin until contact velocity v_c = v − Rω vanishes into pure rolling.",
+		conceptIntro: "When a bowling ball, coin, or cue ball lands on a rough floor with arbitrary linear speed v₀ and spin ω₀, its bottom contact point generally slips (v_c = v₀ − Rω₀ ≠ 0). Kinetic friction then simultaneously alters center-of-mass speed and applies torque about the center until v − Rω = 0.",
+		physicalInterpretation: "Because kinetic friction always dissipates energy toward zero relative slip, the transition to pure rolling ends as soon as v_c crosses zero—at which point static rolling friction (which does zero work in ideal rigid rolling) smoothly takes over, conserving mechanical energy thereafter.",
+		mathematicalFormulation: {
+			summary: "For an axisymmetric body with dimensionless inertia factor β = I/(mR²), kinetic friction μ_k mg drives both v and ω toward pure rolling:",
+			equations: [{
+				label: "Contact Slip Evolution & Transition Time",
+				latex: "v_c(t) = v(t) - R\\omega(t), \\qquad t_{\\text{roll}} = \\frac{|v_0 - R\\omega_0|}{\\mu_k g(1 + 1/\\beta)}",
+				context: "Slip velocity decays linearly at rate μ_k g(1 + 1/β) independently of body mass m."
+			}, {
+				label: "Pure Rolling Final Speed",
+				latex: "v_f = R\\omega_f = \\frac{v_0 + \\beta R\\omega_0}{1 + \\beta}",
+				context: "Follows directly from angular momentum conservation about any point on the contact plane!"
+			}]
+		},
+		visualExplanation: {
+			description: "Transition of translational speed v(t) and rim speed Rω(t) converging exponentially-linearly onto the pure rolling speed v_f with v_c → 0.",
+			diagram: {
+				kind: "cim-rolling-slipping",
+				caption: "Slip-to-roll transition: v(t) and Rω(t) meet at t_roll with conserved angular momentum about ground contact."
+			}
+		},
+		workedExample: {
+			title: "Cue ball pushed without initial spin",
+			problem: "A solid billiard ball (β = 2/5, radius R = 0.03 m) is struck horizontally at height R so it begins sliding with v₀ = 7.0 m/s and ω₀ = 0 across felt with μ_k = 0.25. Find its final rolling velocity v_f, time t_roll, and fraction of kinetic energy lost.",
+			given: [
+				"β = 2/5 = 0.4",
+				"v₀ = 7.0 m/s",
+				"ω₀ = 0",
+				"μ_k = 0.25",
+				"g = 9.81 m/s²"
+			],
+			steps: [{
+				explanation: "Evaluate v_f = (v₀ + βRω₀)/(1 + β):",
+				math: "v_f = \\frac{7.0}{1 + 0.4} = 5.0\\text{ m/s}"
+			}, {
+				explanation: "Evaluate transition time t_roll and energy ratio KE_f/KE_i = v_f²(1+β)/v₀²:",
+				math: "t_{\\text{roll}} = \\frac{7.0}{0.25(9.81)(1 + 2.5)} \\approx 0.815\\text{ s}, \\quad \\frac{K_f}{K_i} = \\frac{5}{7} \\implies \\text{Loss} = 28.6\\%"
+			}],
+			answer: "The sphere reaches pure rolling at v_f = 5.0 m/s after 0.815 s, having dissipated 2/7 (28.6%) of its initial kinetic energy."
+		},
+		simulationId: "cim-rolling-slip-contact",
+		checkYourUnderstanding: {
+			prompt: "A solid sphere (β = 2/5) and a hollow hoop (β = 1) start sliding with the same speed v₀ and ω₀ = 0 on identical rough floors. Which reaches a higher final rolling speed v_f?",
+			options: [
+				"The solid sphere (v_f = 5v₀/7 ≈ 0.714 v₀ vs. 0.500 v₀ for the hoop)",
+				"The hollow hoop because its inertia is larger",
+				"Both reach identical speed v₀/2",
+				"Neither can reach pure rolling without static friction"
+			],
+			correctIndex: 0,
+			explanation: "From v_f = v₀/(1 + β), smaller dimensionless inertia β requires less translational momentum loss to spin up the body."
+		},
+		keywords: [
+			"rolling and slipping",
+			"pure rolling",
+			"cue ball",
+			"angular momentum about contact",
+			"36.8"
+		]
+	},
+	{
+		id: "cim-rigid-body-contact",
+		chapterId: "contact-impact-mechanics",
+		order: 9,
+		sectionNumber: "36.9",
+		title: "Rigid-body contact dynamics",
+		shortDescription: "Unify multi-point rigid-body contact kinematics, rolling resistance, superball spin-reversal bounces, and time-stepping hybrid simulation.",
+		conceptIntro: "Full 3D and 2D rigid-body simulation engines (from robotics grasping to granular assemblies) combine non-smooth unilateral normal forces, Coulomb cones, rolling/spinning torques, and event-driven or Moreau time-stepping integrators into a unified hybrid dynamical system.",
+		physicalInterpretation: "Every contact point maps the body twist (v_cm, ω) to local normal and tangential contact velocities via the contact Jacobian J_c, while contact reactions map back to generalized forces and torques J_c^T λ. Even everyday objects like a bouncing rubber superball exhibit dramatic spin-coupled reversal when tangential compliance/restitution reflects angular velocity.",
+		mathematicalFormulation: {
+			summary: "A rigid body subject to m contact points obeys a measure-differential inclusion (Moreau’s sweeping process) unifying smooth dynamics and impacts:",
+			equations: [{
+				label: "Twist-to-Contact Velocity Map",
+				latex: "\\mathbf{v}_{c,i} = \\mathbf{v}_{\\text{cm}} + \\boldsymbol{\\omega} \\times \\mathbf{r}_{c,i} = \\mathbf{J}_{c,i}\\begin{pmatrix}\\mathbf{v}_{\\text{cm}}\\\\\\boldsymbol{\\omega}\\end{pmatrix}",
+				context: "Projects 6-DOF body twist onto normal and tangential planes of the i-th contact patch."
+			}, {
+				label: "Moreau Measure-Differential Inclusion",
+				latex: "M\\,d\\mathbf{v} - \\mathbf{f}(t,\\mathbf{q},\\mathbf{v})\\,dt = \\sum_{i \\in \\mathcal{A}} \\mathbf{J}_{c,i}^T\\,d\\boldsymbol{\\Lambda}_i",
+				context: "Captures continuous contact pressure dt and impulsive velocity jumps simultaneously."
+			}]
+		},
+		visualExplanation: {
+			description: "Rigid block/cylinder interacting with an obstacle via lever arm r_c, normal reaction λ_n, friction cone λ_t, and restoring torque r_c × λ.",
+			diagram: {
+				kind: "cim-rigid-body-contact",
+				caption: "Unified rigid-body contact dynamics: contact Jacobian J_c couples body twist (v_cm, ω) with wrench (λ, r_c × λ)."
+			}
+		},
+		workedExample: {
+			title: "Torque and tip velocity via the contact Jacobian",
+			problem: "A uniform disk (R = 0.25 m) translates at v_x = 3.0 m/s, v_y = 0 and spins at ω = 8.0 rad/s (clockwise) while experiencing contact impulse Λ = (Λ_t, Λ_n) = (−1.2, +4.0) N·s at r_c = (0, −R). Find pre-contact slip velocity v_c,x and the angular momentum change ΔL_cm.",
+			given: [
+				"R = 0.25 m",
+				"v_x = 3.0 m/s",
+				"ω = 8.0 rad/s (CW)",
+				"r_c = (0, −0.25) m",
+				"Λ = (−1.2, +4.0) N·s"
+			],
+			steps: [{
+				explanation: "Evaluate bottom contact tangential speed v_c,x = v_x − Rω (CW rotation moves bottom leftward):",
+				math: "v_{c,x} = 3.0 - (0.25)(8.0) = +1.0\\text{ m/s (slipping rightward)}"
+			}, {
+				explanation: "Compute impulse torque r_c × Λ (since r_c = (0, −R), torque = x_c Λ_n − y_c Λ_t = R Λ_t):",
+				math: "\\Delta L_{\\text{cm}} = (-R)(-\\Lambda_t) = +R\\Lambda_t = (0.25)(-1.2) = -0.30\\text{ N}\\cdot\\text{m}\\cdot\\text{s}"
+			}],
+			answer: "Pre-contact slip is +1.0 m/s rightward, and the leftward friction impulse (−1.2 N·s) applies −0.30 N·m·s clockwise torque (increasing CW spin by 0.30/I)."
+		},
+		simulationId: "cim-rolling-slip-contact",
+		checkYourUnderstanding: {
+			prompt: "In Moreau’s time-stepping framework for rigid-body dynamics, why is dΛ expressed as a measure (continuous forces + impulses)?",
+			options: [
+				"It handles smooth persistent contact, liftoff, and abrupt impact velocity jumps inside one unified discretization without tiny time steps",
+				"It assumes every body is infinitely soft",
+				"It disables friction whenever ω ≠ 0",
+				"It replaces mass with velocity"
+			],
+			correctIndex: 0,
+			explanation: "Measure-differential inclusions treat smooth reaction dt and impulsive collisions seamlessly within fixed step sizes."
+		},
+		keywords: [
+			"rigid-body contact",
+			"contact Jacobian",
+			"Moreau time stepping",
+			"hybrid dynamics",
+			"36.9"
+		]
+	}
+];
+// src/content/subjects/classicalMechanics/contactImpact/exercises.ts
+var CONTACT_IMPACT_EXERCISES = [
+	{
+		id: "cim-q1",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-unilateral-constraints",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "Under Signorini–Fichera unilateral complementarity ($g_n \\ge 0,\\; \\lambda_n \\ge 0,\\; g_n\\lambda_n = 0$), which state is physically impossible for a non-adhesive block resting on a rigid floor?",
+		diagram: {
+			kind: "cim-signorini-cone-q",
+			title: "Signorini complementarity (g_n, λ_n) & Coulomb friction cone"
+		},
+		options: [
+			"Positive gap $g_n > 0$ with positive downward tensile floor pull $\\lambda_n < 0$",
+			"Zero gap $g_n = 0$ with positive normal push $\\lambda_n = mg > 0$",
+			"Positive gap $g_n > 0$ with zero floor force $\\lambda_n = 0$",
+			"Zero gap $g_n = 0$ right at impending liftoff with $\\lambda_n = 0$"
+		],
+		correctOptionIndex: 0,
+		explanation: "A unilateral non-adhesive floor cannot pull ($lambda_n < 0$) and cannot exert force across an open gap ($g_n > 0$)."
+	},
+	{
+		id: "cim-q2",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-unilateral-constraints",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A coin rests unattached on a piston oscillating vertically at $\\omega = 25\\text{ rad/s}$ ($g = 9.81\\text{ m/s}^2$). What maximum oscillation amplitude $A_{\\text{max}}$ (in millimeters) allows the coin to stay in continuous unilateral contact?",
+		numericAnswer: 15.7,
+		numericTolerance: .3,
+		unit: "mm",
+		explanation: "Liftoff occurs when peak downward plate acceleration equals g: $A_{\\text{max}} = g/\\omega^2 = 9.81 / 625 = 0.0157\\text{ m} = 15.7\\text{ mm}$."
+	},
+	{
+		id: "cim-q3",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-frictional-contact",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A crate sits on a flat steel ramp whose static friction coefficient is $\\mu_s = 0.58$. At what critical tilt angle $\\theta_c$ (in degrees) does the crate reach the boundary of the Coulomb friction cone and begin slipping?",
+		numericAnswer: 30.1,
+		numericTolerance: .4,
+		unit: "°",
+		explanation: "Slipping begins when $\\tan\\theta_c = \\mu_s = 0.58$, giving $\\theta_c = \\arctan(0.58) \\approx 30.1^\\circ$."
+	},
+	{
+		id: "cim-q4",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-impact-dynamics",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A uniform rod ($m = 4.0\\text{ kg}$, $I_{\\text{cm}} = 0.48\\text{ kg}\\cdot\\text{m}^2$) hits a rigid peg vertically at lever distance $d = 0.40\\text{ m}$ from its center of mass. What is the effective normal contact mass $m_{\\text{eff}}$ (in kg)?",
+		diagram: {
+			kind: "cim-eccentric-impulse-q",
+			title: "Eccentric rigid-body normal impact with lever arm d"
+		},
+		numericAnswer: 1.71,
+		numericTolerance: .05,
+		unit: "kg",
+		explanation: "$m_{\\text{eff}}^{-1} = 1/m + d^2/I_{\\text{cm}} = 1/4 + 0.16/0.48 = 0.25 + 0.3333 = 0.5833\\text{ kg}^{-1} \\implies m_{\\text{eff}} = 12/7 \\approx 1.714\\text{ kg}$."
+	},
+	{
+		id: "cim-q5",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-impulse-collision",
+		difficulty: "Hard",
+		type: "multiple-choice",
+		prompt: "In Darboux–Keller incremental impact space, an eccentric rough impact reaches $v_t = 0$ mid-compression with Delassus coupling $|W_{nt}/W_{tt}| = 0.55$. If the friction coefficient is $\\mu = 0.35$, what happens immediately afterward?",
+		options: [
+			"Slip reverses direction ($v_t$ crosses zero) because the required sticking ratio $0.55$ exceeds $\\mu = 0.35$",
+			"The contact remains permanently stuck at $v_t = 0$",
+			"Normal impulse $P_n$ becomes negative",
+			"Both $v_n$ and $v_t$ drop to zero permanently"
+		],
+		correctOptionIndex: 0,
+		explanation: "Sticking requires $|dP_t/dP_n| = |W_{nt}/W_{tt}| \\le \\mu$. Since $0.55 > 0.35$, friction saturates and drives slip reversal."
+	},
+	{
+		id: "cim-q6",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-restitution-laws",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "Using Stronge’s energetic restitution law ($e_* = 0.75$), an impact absorbs $|W_c| = 16.0\\text{ J}$ of normal deformation work during compression. How much normal work $W_r$ (in Joules) is recovered during restitution?",
+		numericAnswer: 9,
+		numericTolerance: .1,
+		unit: "J",
+		explanation: "Stronge’s energetic definition sets $W_r / |W_c| = e_*^2$, so $W_r = (0.75)^2(16.0) = 0.5625 \\times 16.0 = 9.0\\text{ J}$."
+	},
+	{
+		id: "cim-q7",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-simultaneous-impacts",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "For a 1D chain of 4 identical spheres ($m$ each) with 3 internal contacts, what is the $(1,2)$ off-diagonal coupling term $W_{12}$ of the symmetric Delassus matrix $\\mathbf{W} = \\mathbf{J}M^{-1}\\mathbf{J}^T$?",
+		options: [
+			"$-1/m$ (because sphere 2 sits between contacts 1 and 2 with opposite sign entries $+1$ and $-1$)",
+			"$+2/m$",
+			"$0$",
+			"$-2/m$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Row 1 of $\\mathbf{J}$ has $+1$ on mass 2 and Row 2 has $-1$ on mass 2, yielding $W_{12} = (+1)(-1)/m = -1/m$."
+	},
+	{
+		id: "cim-q8",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-rolling-slipping",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A uniform solid cylinder ($\\beta = I/(mR^2) = 0.50$) is launched along a rough horizontal floor at $v_0 = 9.0\\text{ m/s}$ with zero initial spin ($\\omega_0 = 0$). What is its constant center-of-mass speed $v_f$ (in m/s) once pure rolling begins?",
+		diagram: {
+			kind: "cim-rolling-transition-q",
+			title: "Slip-to-roll transition under kinetic friction μ_k mg"
+		},
+		numericAnswer: 6,
+		numericTolerance: .05,
+		unit: "m/s",
+		explanation: "Conserving angular momentum about the floor contact point gives $v_f = (v_0 + \\beta R\\omega_0)/(1 + \\beta) = 9.0 / (1 + 0.50) = 6.0\\text{ m/s}$."
+	},
+	{
+		id: "cim-q9",
+		chapterId: "contact-impact-mechanics",
+		topicId: "cim-rigid-body-contact",
+		difficulty: "Hard",
+		type: "true-false",
+		prompt: "True or False: When a solid billiard ball ($\\beta = 2/5$) is launched sliding without spin ($\\omega_0 = 0$) until pure rolling begins, exactly 2/7 (about 28.6%) of its initial kinetic energy is dissipated by kinetic friction regardless of the value of $\\mu_k > 0$.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True! $K_f / K_i = \\frac{1}{2}m(1+\\beta)v_f^2 / (\\frac{1}{2}mv_0^2) = 1/(1+\\beta) = 5/7$, so fraction lost is $\\beta/(1+\\beta) = 2/7$, independent of $\\mu_k$ and $g$."
+	}
+];
 // src/content/registry.ts
 var SUBJECTS = [
 	{
@@ -51347,7 +52073,8 @@ var SUBJECTS = [
 			"numerical-methods",
 			"molecular-dynamics",
 			"celestial-mechanics",
-			"advanced-rigid-body-dynamics"
+			"advanced-rigid-body-dynamics",
+			"contact-impact-mechanics"
 		],
 		resourceIds: [
 			"cm-foundations-text",
@@ -51386,6 +52113,7 @@ var SUBJECTS = [
 			"molecular-dynamics-lab-suite",
 			"celestial-mechanics-lab-suite",
 			"advanced-rigid-body-lab-suite",
+			"contact-impact-lab-suite",
 			"cm-problem-bank"
 		],
 		accentColor: "#2563EB"
@@ -51474,7 +52202,8 @@ var LEARNING_RESOURCES = [
 			"numerical-methods",
 			"molecular-dynamics",
 			"celestial-mechanics",
-			"advanced-rigid-body-dynamics"
+			"advanced-rigid-body-dynamics",
+			"contact-impact-mechanics"
 		],
 		status: "available"
 	},
@@ -51829,6 +52558,16 @@ var LEARNING_RESOURCES = [
 		status: "available"
 	},
 	{
+		id: "contact-impact-lab-suite",
+		subjectId: "classical-mechanics",
+		title: "Contact and Impact Mechanics Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive nonsmooth mechanics laboratories exploring Signorini unilateral complementarity and Coulomb friction cones, Darboux–Keller impulse trajectories across Newton/Poisson/Stronge restitution laws, simultaneous multi-body Delassus LCP cradle impacts, and rolling-slipping kinematics.",
+		chapterIds: ["contact-impact-mechanics"],
+		status: "available"
+	},
+	{
 		id: "cm-problem-bank",
 		subjectId: "classical-mechanics",
 		title: "Applied Mechanics Problem Companion",
@@ -51870,7 +52609,8 @@ var LEARNING_RESOURCES = [
 			"numerical-methods",
 			"molecular-dynamics",
 			"celestial-mechanics",
-			"advanced-rigid-body-dynamics"
+			"advanced-rigid-body-dynamics",
+			"contact-impact-mechanics"
 		],
 		status: "available"
 	}
@@ -54192,6 +54932,76 @@ var CHAPTERS = [
 				kind: "exercise-set",
 				title: "Advanced Rigid-Body Dynamics Practice Set",
 				refId: "advanced-rigid-body-dynamics"
+			}
+		]
+	},
+	{
+		id: "contact-impact-mechanics",
+		subjectId: "classical-mechanics",
+		resourceId: "cm-foundations-text",
+		number: 36,
+		title: "Contact and Impact Mechanics",
+		summary: "Master nonsmooth rigid-body and compliant contact dynamics from Signorini unilateral complementarity, Hertzian normal contact, and Coulomb friction cones through impulse-momentum jumps, Newton/Poisson/Stronge restitution laws, multi-contact Delassus LCP networks, rolling-slipping transitions, and contact-Jacobian rigid-body solvers.",
+		estimatedMinutes: 120,
+		status: "available",
+		learningObjectives: [
+			"Formulate unilateral contact gaps and non-negative normal reactions using the Signorini complementarity relation gₙ ≥ 0, λₙ ≥ 0, gₙλₙ = 0.",
+			"Analyze Coulomb static-kinetic friction cones and Hertzian / Kelvin–Voigt compliant contact force laws.",
+			"Solve 2D eccentric rigid-body collisions in impulse space and compare Newton kinematic, Poisson kinetic, and Stronge energetic restitution.",
+			"Compute simultaneous multi-contact impulses via the Delassus matrix and track rolling-slipping convergence and contact-Jacobian rigid-body dynamics."
+		],
+		keyEquations: [
+			{
+				label: "Signorini Complementarity",
+				latex: "g_n \\ge 0, \\quad \\lambda_n \\ge 0, \\quad g_n\\lambda_n = 0",
+				meaning: "Bodies never interpenetrate, normal contact only pushes, and force vanishes whenever a gap opens."
+			},
+			{
+				label: "Coulomb Friction Cone",
+				latex: "\\|\\boldsymbol{\\lambda}_T\\| \\le \\mu_s \\lambda_n \\;(\\mathbf{v}_T = 0), \\quad \\boldsymbol{\\lambda}_T = -\\mu_k \\lambda_n \\frac{\\mathbf{v}_T}{\\|\\mathbf{v}_T\\|}",
+				meaning: "Tangential reaction lies inside the static cone at stick and opposes slip on the boundary."
+			},
+			{
+				label: "Delassus Effective Mass & Impulse",
+				latex: "\\mathbf{v}_c^+ = \\mathbf{v}_c^- + \\mathbf{G}\\,\\boldsymbol{\\Lambda}, \\quad \\mathbf{G} = \\mathbf{J}\\mathbf{M}^{-1}\\mathbf{J}^T",
+				meaning: "Inverse Delassus operator maps impulsive contact reactions to instantaneous contact-velocity jumps."
+			},
+			{
+				label: "Stronge Energetic Restitution",
+				latex: "e_*^2 = -\\frac{W_{\\text{rest}}}{W_{\\text{comp}}}, \\quad \\Delta E \\le 0",
+				meaning: "Work-ratio restitution guarantees strictly non-positive energy dissipation even during eccentric frictional slip reversal."
+			},
+			{
+				label: "Rolling Transition Time",
+				latex: "t_{\\text{roll}} = \\frac{|v_0 - R\\omega_0|}{\\mu_k g\\,(1 + 1/k)}, \\quad I = k m R^2",
+				meaning: "Slip velocity decays linearly under constant kinetic friction until pure rolling v = Rω begins."
+			}
+		],
+		topicIds: CONTACT_IMPACT_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"cim-unilateral-friction",
+			"cim-impulse-restitution",
+			"cim-simultaneous-cradle",
+			"cim-rolling-slip-contact"
+		],
+		modules: [
+			...CONTACT_IMPACT_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-cim-lab",
+				kind: "simulation",
+				title: "Interactive Contact and Impact Mechanics Lab",
+				refId: "cim-unilateral-friction"
+			},
+			{
+				id: "mod-cim-practice",
+				kind: "exercise-set",
+				title: "Contact and Impact Mechanics Practice Set",
+				refId: "contact-impact-mechanics"
 			}
 		]
 	}
@@ -57903,6 +58713,102 @@ var SIMULATIONS = [
 			correctIndex: 0,
 			explanation: "Internal viscoelastic flexing cannot exert an external torque (so |L| stays fixed), so draining energy drives the body to its minimum-energy state I_max."
 		}
+	},
+	{
+		id: "cim-unilateral-friction",
+		chapterId: "contact-impact-mechanics",
+		title: "Signorini Complementarity & Coulomb Friction Cone Lab",
+		shortTitle: "Unilateral & Friction",
+		summary: "Drive a block across a rough ramp with harmonic normal forcing to inspect Signorini gap-reaction complementarity (gₙλₙ = 0), Hertzian micro-indentation, and transitions between static stick, slip, and liftoff.",
+		dimension: "2D",
+		learningObjectives: ["Verify that the unilateral gap gₙ and normal reaction λₙ never coexist strictly positive at the same instant.", "Observe the contact reaction vector (λ_T, λ_n) remaining inside the static cone |λ_T| ≤ μ_s λ_n during stick and locking onto the kinetic cone boundary during slip."],
+		relatedTopics: [
+			"Unilateral constraints",
+			"Contact forces",
+			"Frictional contact"
+		],
+		keyEquationLatex: "\\begin{aligned} g_n \\ge 0,\\;\\lambda_n \\ge 0,\\;g_n\\lambda_n &= 0 \\\\ |\\lambda_T| &\\le \\mu_s \\lambda_n \\end{aligned}",
+		quickCheck: {
+			prompt: "For a block on an incline of angle θ with static friction coefficient μs, what happens as soon as tan θ exceeds μs?",
+			options: [
+				"Static friction saturates at μs N and the block breaks away into kinetic slip down the ramp",
+				"Normal reaction λn becomes negative to pull the block onto the ramp",
+				"Gap distance gₙ jumps upward instantaneously without external lift",
+				"Tangential reaction reverses direction while velocity stays zero"
+			],
+			correctIndex: 0,
+			explanation: "Required static hold force mg sin θ exceeds the cone cap μs mg cos θ when tan θ > μs, triggering slip along the ramp."
+		}
+	},
+	{
+		id: "cim-impulse-restitution",
+		chapterId: "contact-impact-mechanics",
+		title: "2D Eccentric Impact & Restitution Laws Lab",
+		shortTitle: "Impulse & Restitution",
+		summary: "Compare Newton kinematic, Poisson kinetic, and Stronge energetic restitution on an eccentric colliding rod/block and trace the Darboux–Keller impulse trajectory (P_T, P_n) across stick and slip-reversal regimes.",
+		dimension: "2D",
+		learningObjectives: ["See how offset contact lever arm d couples linear and angular impulses via the effective normal mass m_eff.", "Identify why Newton restitution can create unphysical energy gain during slip reversal whereas Stronge energetic restitution always satisfies ΔE ≤ 0."],
+		relatedTopics: [
+			"Impact dynamics",
+			"Impulse-based collision models",
+			"Restitution laws"
+		],
+		keyEquationLatex: "\\begin{aligned} \\Delta v_n &= \\left(\\frac{1}{m} + \\frac{d^2}{I}\\right) P_n \\\\ e_*^2 &= -\\frac{W_{\\text{rest}}}{W_{\\text{comp}}} \\end{aligned}",
+		quickCheck: {
+			prompt: "How does Stronge’s energetic restitution coefficient e* guarantee thermodynamic consistency even when tangential slip reverses mid-impact?",
+			options: [
+				"It defines e*² as the ratio of normal restitution work released to compression work absorbed, forcing ΔE ≤ 0",
+				"It assumes friction coefficient μ equals zero during compression",
+				"It forces post-impact angular velocity ω⁺ to equal zero",
+				"It replaces normal impulse with elastic spring stiffness k"
+			],
+			correctIndex: 0,
+			explanation: "Defining restitution through mechanical work (-W_rest / W_comp = e*²) prevents Newton-law energy artifacts under coupled normal-tangential slip reversal."
+		}
+	},
+	{
+		id: "cim-simultaneous-cradle",
+		chapterId: "contact-impact-mechanics",
+		title: "Multi-Body Simultaneous Impacts & Delassus LCP Lab",
+		shortTitle: "Multi-Body Impacts",
+		summary: "Contrast sequential pairwise impulse propagation against a coupled Delassus linear complementarity (LCP) solve across a chain of N spheres with adjustable restitution and gap spacing.",
+		dimension: "2D",
+		learningObjectives: ["Observe crisp momentum transfer across N touching spheres vs. dispersed trailing velocities when finite initial gaps decouple impacts.", "Inspect how the Delassus matrix G = J M⁻¹ Jᵀ couples neighboring contacts into an algebraic LCP system."],
+		relatedTopics: ["Multiple simultaneous impacts", "Impulse-based collision models"],
+		keyEquationLatex: "\\begin{aligned} \\mathbf{v}_c^+ &= \\mathbf{v}_c^- + \\mathbf{G}\\boldsymbol{\\Lambda} \\\\ \\mathbf{G} &= \\mathbf{J}\\mathbf{M}^{-1}\\mathbf{J}^T \\end{aligned}",
+		quickCheck: {
+			prompt: "When three identical elastic spheres sit in tight simultaneous contact and sphere 1 strikes sphere 2, what must be solved instead of an isolated two-body formula?",
+			options: [
+				"A coupled Delassus linear complementarity problem (LCP) linking contact impulses Λ₁ and Λ₂ simultaneously",
+				"A single-particle conservation of angular momentum equation",
+				"Hertzian static equilibrium with zero impulse",
+				"Coulomb rolling resistance independent of mass"
+			],
+			correctIndex: 0,
+			explanation: "Zero initial gaps mean adjacent contacts couple instantaneously through off-diagonal terms of the Delassus matrix G = J M⁻¹ Jᵀ."
+		}
+	},
+	{
+		id: "cim-rolling-slip-contact",
+		chapterId: "contact-impact-mechanics",
+		title: "Rolling-Slipping Transition & Rigid-Body Contact Lab",
+		shortTitle: "Rolling & Rigid Contact",
+		summary: "Launch a solid sphere, disk, spherical shell, or hoop with independent initial translational speed v₀ and spin ω₀ to track kinetic friction decaying slip v_c = v − Rω to pure rolling.",
+		dimension: "2D",
+		learningObjectives: ["Measure how the dimensionless inertia factor k = I/(mR²) sets both transition time t_roll and asymptotic rolling speed v_roll.", "Compare kinetic energy dissipated by slip friction across low-inertia spheres (k = 2/5) and high-inertia hoops (k = 1)."],
+		relatedTopics: ["Rolling and slipping contact", "Rigid-body contact dynamics"],
+		keyEquationLatex: "\\begin{aligned} v_c(t) &= v(t) - R\\omega(t) \\\\ v_{\\text{roll}} &= \\frac{v_0 + k R\\omega_0}{1 + k} \\end{aligned}",
+		quickCheck: {
+			prompt: "A solid sphere (k = 2/5) and a thin hoop (k = 1) of equal mass and radius are launched purely sliding at speed v₀ without initial spin on a flat table. Which reaches a faster final rolling speed?",
+			options: [
+				"The solid sphere reaches 5/7 v₀, faster than the hoop at 1/2 v₀",
+				"The thin hoop reaches 5/7 v₀, faster than the solid sphere",
+				"Both settle to exactly v₀ regardless of inertia factor k",
+				"Both stop completely before rolling begins"
+			],
+			correctIndex: 0,
+			explanation: "Pure rolling speed v_roll = v₀/(1 + k) decreases as rotational inertia factor k grows, so the sphere (5/7 v₀ ≈ 0.714 v₀) outpaces the hoop (0.500 v₀)."
+		}
 	}
 ];
 var TOPICS = [
@@ -57940,7 +58846,8 @@ var TOPICS = [
 	...NUMERICAL_METHODS_TOPICS,
 	...MOLECULAR_DYNAMICS_TOPICS,
 	...CELESTIAL_MECHANICS_TOPICS,
-	...ADVANCED_RIGID_BODY_TOPICS
+	...ADVANCED_RIGID_BODY_TOPICS,
+	...CONTACT_IMPACT_TOPICS
 ];
 var PRACTICE_QUESTIONS = [
 	...VECTORS_EXERCISES,
@@ -57977,7 +58884,8 @@ var PRACTICE_QUESTIONS = [
 	...NUMERICAL_METHODS_EXERCISES,
 	...MOLECULAR_DYNAMICS_EXERCISES,
 	...CELESTIAL_MECHANICS_EXERCISES,
-	...ADVANCED_RIGID_BODY_EXERCISES
+	...ADVANCED_RIGID_BODY_EXERCISES,
+	...CONTACT_IMPACT_EXERCISES
 ];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
@@ -58684,6 +59592,18 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 35 · Adv. Rigid-Body"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "contact-impact-mechanics" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-slate-500",
+								children: "Classical Mechanics"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 36 · Contact & Impact"
+							})]
 						})
 					]
 				})
@@ -59089,6 +60009,12 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "contact-impact-mechanics" }),
+								className: "hover:text-slate-900 transition-colors",
+								children: "Ch. 36 · Contact & Impact"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -59145,11 +60071,12 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const molecularDynamicsChapter = CHAPTERS.find((c) => c.id === "molecular-dynamics");
 	const celestialMechanicsChapter = CHAPTERS.find((c) => c.id === "celestial-mechanics");
 	const advancedRigidBodyChapter = CHAPTERS.find((c) => c.id === "advanced-rigid-body-dynamics");
+	const contactImpactChapter = CHAPTERS.find((c) => c.id === "contact-impact-mechanics");
 	const featuredSims = SIMULATIONS.filter((s) => [
-		"nm-euler-rk4",
 		"md-lennard-jones-forces",
 		"cel-cr3bp-lagrange-hill",
-		"arg-heavy-top-nutation"
+		"arg-heavy-top-nutation",
+		"cim-impulse-restitution"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
@@ -59222,6 +60149,8 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const celProgressPct = celestialMechanicsChapter ? Math.round(celestialMechanicsDone / Math.max(1, celestialMechanicsChapter.topicIds.length) * 100) : 0;
 	const advancedRigidBodyDone = advancedRigidBodyChapter ? advancedRigidBodyChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const argProgressPct = advancedRigidBodyChapter ? Math.round(advancedRigidBodyDone / Math.max(1, advancedRigidBodyChapter.topicIds.length) * 100) : 0;
+	const contactImpactDone = contactImpactChapter ? contactImpactChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const cimProgressPct = contactImpactChapter ? Math.round(contactImpactDone / Math.max(1, contactImpactChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -59244,7 +60173,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, Torque & Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian & Orbital Mechanics, Simple Harmonic Motion, Damped & Forced Oscillations, Coupled Oscillations & Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry & Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics & Chaos, Continuum Mechanics, Special Relativity, Statistical Mechanics, Numerical Methods, Classical Molecular Dynamics, Celestial Mechanics, and Advanced Rigid-Body & Gyroscopic Dynamics."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D & 2D Kinematics, Circular Motion, Newton's Laws, Common Forces, Work & Energy, Linear Momentum, Rotational Kinematics, Torque & Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian & Orbital Mechanics, Simple Harmonic Motion, Damped & Forced Oscillations, Coupled Oscillations & Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry & Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics & Chaos, Continuum Mechanics, Special Relativity, Statistical Mechanics, Numerical Methods, Classical Molecular Dynamics, Celestial Mechanics, Advanced Rigid-Body & Gyroscopic Dynamics, and Contact & Impact Mechanics."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -59308,9 +60237,9 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onNavigate("chapter", { chapterId: "advanced-rigid-body-dynamics" }),
+								onClick: () => onNavigate("chapter", { chapterId: "contact-impact-mechanics" }),
 								className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 35: Adv. Rigid-Body Dynamics" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ch. 36: Contact & Impact Mechanics" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-4 h-4 text-blue-600",
 									"aria-hidden": "true"
 								})]
@@ -59528,6 +60457,12 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 							ch: advancedRigidBodyChapter,
 							pct: argProgressPct,
 							unit: "sections",
+							featured: false
+						},
+						{
+							ch: contactImpactChapter,
+							pct: cimProgressPct,
+							unit: "sections",
 							featured: true
 						}
 					].map(({ ch, pct, unit, featured }) => ch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -59603,7 +60538,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : sim.chapterId === "celestial-mechanics" ? "Celestial Mechanics Lab" : sim.chapterId === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : sim.chapterId === "numerical-methods" ? "Numerical Methods Lab" : sim.chapterId === "statistical-mechanics" ? "Statistical Mechanics Lab" : sim.chapterId === "special-relativity" ? "Special Relativity Lab" : sim.chapterId === "continuum-mechanics" ? "Continuum Mechanics Lab" : sim.chapterId === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : sim.chapterId === "perturbation-theory" ? "Perturbation Theory Lab" : sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "contact-impact-mechanics" ? "Contact & Impact Lab" : sim.chapterId === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : sim.chapterId === "celestial-mechanics" ? "Celestial Mechanics Lab" : sim.chapterId === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : sim.chapterId === "numerical-methods" ? "Numerical Methods Lab" : sim.chapterId === "statistical-mechanics" ? "Statistical Mechanics Lab" : sim.chapterId === "special-relativity" ? "Special Relativity Lab" : sim.chapterId === "continuum-mechanics" ? "Continuum Mechanics Lab" : sim.chapterId === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : sim.chapterId === "perturbation-theory" ? "Perturbation Theory Lab" : sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -126885,7 +127820,7 @@ var SPECIAL_RELATIVITY_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"sr-newtonian-limit",
 	"sr-particle-dynamics"
 ]);
-function Arrow$5({ x1, y1, x2, y2, color, strokeWidth = 2.4, dashed = false, id }) {
+function Arrow$6({ x1, y1, x2, y2, color, strokeWidth = 2.4, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -126921,7 +127856,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Galilean Frame Translation: x' = x − vt, t' = t"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 48,
 			y1: 164,
 			x2: 48,
@@ -126929,7 +127864,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			color: "#2563EB",
 			id: "srg-ys"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 48,
 			y1: 164,
 			x2: 148,
@@ -126953,7 +127888,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "end",
 			children: "x"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 174,
 			y1: 164,
 			x2: 174,
@@ -126961,7 +127896,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			color: "#059669",
 			id: "srg-ysp"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 174,
 			y1: 164,
 			x2: 292,
@@ -126969,7 +127904,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			color: "#059669",
 			id: "srg-xsp"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 182,
 			y1: 72,
 			x2: 236,
@@ -127000,7 +127935,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			fill: "#DC2626",
 			children: "Event P(x, t)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 48,
 			y1: 134,
 			x2: 174,
@@ -127063,7 +127998,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#D97706"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 57,
 			y1: 108,
 			x2: 146,
@@ -127113,7 +128048,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#D97706"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 223,
 			y1: 108,
 			x2: 312,
@@ -127233,7 +128168,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Minkowski Axis Scissoring & Invariant Hyperbola"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 180,
 			y1: 174,
 			x2: 180,
@@ -127242,7 +128177,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.8,
 			id: "srlt-ct"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 48,
 			y1: 152,
 			x2: 316,
@@ -127293,7 +128228,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			fill: "#D97706",
 			children: "x = ct"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 180,
 			y1: 152,
 			x2: 228,
@@ -127302,7 +128237,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 2.4,
 			id: "srlt-ctp"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 180,
 			y1: 152,
 			x2: 296,
@@ -127398,7 +128333,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "B (t=0)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 70,
 			y1: 174,
 			x2: 300,
@@ -127477,7 +128412,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			stroke: "#334155",
 			strokeWidth: "3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 89,
 			y1: 144,
 			x2: 89,
@@ -127618,7 +128553,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "L = 0.6 L₀"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 202,
 			y1: 144,
 			x2: 266,
@@ -127664,7 +128599,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Ship S' at v = 0.6c"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 232,
 			y1: 90,
 			x2: 292,
@@ -127678,7 +128613,7 @@ function SpecialRelativityTopicSvgContent({ kind, w, h }) {
 			r: "5",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 157,
 			y1: 102,
 			x2: 216,
@@ -128170,7 +129105,7 @@ function SpecialRelativityPracticeSvgContent({ diagram, w, h }) {
 			r: "7",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$6, {
 			x1: 90,
 			y1: 86,
 			x2: 220,
@@ -128267,7 +129202,7 @@ var STATISTICAL_MECHANICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"sm-boltzmann-entropy",
 	"sm-stat-interp-mechanics"
 ]);
-function Arrow$4({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
+function Arrow$5({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -128348,7 +129283,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			stroke: "#60A5FA",
 			strokeWidth: "1.5"
 		})] }, idx)),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 174,
 			y1: 105,
 			x2: 208,
@@ -128506,7 +129441,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Ensemble Density ρ(q, p, t) in Γ-Space (∫ ρ dΓ = 1)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 52,
 			y1: 164,
 			x2: 316,
@@ -128515,7 +129450,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.6,
 			id: "smpsd-q"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 52,
 			y1: 164,
 			x2: 52,
@@ -128606,7 +129541,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Liouville Theorem: Exact Area Preservation Under Shearing Flow"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 40,
 			y1: 164,
 			x2: 326,
@@ -128615,7 +129550,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.5,
 			id: "sml-q"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 180,
 			y1: 164,
 			x2: 180,
@@ -128784,7 +129719,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Microcanonical Energy Shell: E ≤ H(q, p) ≤ E + ΔE"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 48,
 			y1: 104,
 			x2: 316,
@@ -128793,7 +129728,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.4,
 			id: "smmc-q"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 180,
 			y1: 174,
 			x2: 180,
@@ -128980,7 +129915,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "P ∝ e^(-β(E−μN))"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 116,
 			y1: 94,
 			x2: 152,
@@ -128988,7 +129923,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			color: "#DC2626",
 			id: "smgc-e"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 152,
 			y1: 118,
 			x2: 116,
@@ -129082,7 +130017,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 				color: "#D97706"
 			}
 		].map((t, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 				x1: 138,
 				y1: 107,
 				x2: 196,
@@ -129187,7 +130122,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Maxwell–Boltzmann Speed Curve: v_p < ⟨v⟩ < v_rms"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 46,
 			y1: 164,
 			x2: 326,
@@ -129196,7 +130131,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.6,
 			id: "smmb-v"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 46,
 			y1: 164,
 			x2: 46,
@@ -129366,7 +130301,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Boltzmann Entropy S = k_B ln Ω Relaxes Toward S_max"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 50,
 			y1: 164,
 			x2: 326,
@@ -129375,7 +130310,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			strokeWidth: 1.6,
 			id: "smbe-t"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 50,
 			y1: 164,
 			x2: 50,
@@ -129463,7 +130398,7 @@ function StatisticalMechanicsTopicSvgContent({ kind, w, h }) {
 			textAnchor: "middle",
 			children: "Initial low S_coarse"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 158,
 			y1: 99,
 			x2: 198,
@@ -129518,7 +130453,7 @@ function StatisticalMechanicsPracticeSvgContent({ diagram, w, h }) {
 			textAnchor: "middle",
 			children: "Liouville Patch Evolution: Δq₀ = 1.2 m, Δp₀ = 0.8 kg·m/s"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 42,
 			y1: 164,
 			x2: 326,
@@ -129527,7 +130462,7 @@ function StatisticalMechanicsPracticeSvgContent({ diagram, w, h }) {
 			strokeWidth: 1.4,
 			id: "pq-sml-q"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 180,
 			y1: 164,
 			x2: 180,
@@ -129662,7 +130597,7 @@ function StatisticalMechanicsPracticeSvgContent({ diagram, w, h }) {
 			textAnchor: "middle",
 			children: "Maxwell–Boltzmann Gas with Peak Speed v_p = 400 m/s"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 48,
 			y1: 164,
 			x2: 322,
@@ -129671,7 +130606,7 @@ function StatisticalMechanicsPracticeSvgContent({ diagram, w, h }) {
 			strokeWidth: 1.6,
 			id: "pq-smm-v"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$5, {
 			x1: 48,
 			y1: 164,
 			x2: 48,
@@ -129744,7 +130679,7 @@ var NUMERICAL_METHODS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"nm-chaos-sensitivity",
 	"nm-computational-vis"
 ]);
-function Arrow$3({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
+function Arrow$4({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -129825,7 +130760,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "ẏ = (v, a(q, v))"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 154,
 			y1: 101,
 			x2: 182,
@@ -129992,7 +130927,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			fill: "#047857",
 			children: "y₀⁽²⁾"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 184,
 			y1: 56,
 			x2: 206,
@@ -130162,7 +131097,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			strokeWidth: "2",
 			strokeDasharray: "5 4"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 76,
 			y1: 142,
 			x2: 150,
@@ -130171,7 +131106,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.3,
 			id: "nm-me-k1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 286,
 			y1: 112,
 			x2: 326,
@@ -130405,7 +131340,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			strokeWidth: "1.5",
 			strokeDasharray: "4 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 60,
 			y1: 136,
 			x2: 108,
@@ -130414,7 +131349,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.4,
 			id: "nm-rk4-1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 180,
 			y1: 108,
 			x2: 228,
@@ -130423,7 +131358,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.4,
 			id: "nm-rk4-2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 180,
 			y1: 96,
 			x2: 228,
@@ -130432,7 +131367,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.4,
 			id: "nm-rk4-3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 300,
 			y1: 48,
 			x2: 336,
@@ -130796,7 +131731,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			strokeWidth: "2",
 			strokeDasharray: "4 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 145,
 			y1: 112,
 			x2: 145,
@@ -130983,7 +131918,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "t → t + h/2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 120,
 			y1: 90,
 			x2: 134,
@@ -131026,7 +131961,7 @@ function NumericalMethodsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "1 force eval aₙ₊₁"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 228,
 			y1: 90,
 			x2: 242,
@@ -131563,7 +132498,7 @@ function NumericalMethodsPracticeSvgContent({ diagram }) {
 			textAnchor: "middle",
 			children: "A₀ = 2.50"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$4, {
 			x1: 122,
 			y1: 91,
 			x2: 170,
@@ -131691,7 +132626,7 @@ var MOLECULAR_DYNAMICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"md-diffusion-transport",
 	"md-statistical-analysis"
 ]);
-function Arrow$2({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
+function Arrow$3({ x1, y1, x2, y2, color, strokeWidth = 2.2, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -131754,7 +132689,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "r(0), v(0) ~ Maxwell"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 148,
 			y1: 64,
 			x2: 208,
@@ -131789,7 +132724,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "F_i = −∇_i U(r^N)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 274,
 			y1: 89,
 			x2: 274,
@@ -131824,7 +132759,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "Advance r, v by Δt"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 210,
 			y1: 142,
 			x2: 148,
@@ -131859,7 +132794,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "T, P, g(r), MSD, D"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 180,
 			y1: 114,
 			x2: 212,
@@ -132394,7 +133329,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			strokeWidth: "1.5",
 			strokeDasharray: "4 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 92,
 			y1: 104,
 			x2: 38,
@@ -132403,7 +133338,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.6,
 			id: "md-eom-fij"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 268,
 			y1: 104,
 			x2: 322,
@@ -132607,7 +133542,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			stroke: "#64748B",
 			strokeDasharray: "2 2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 192,
 			y1: 94,
 			x2: 164,
@@ -132987,7 +133922,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "Compressed P > P₀"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 148,
 			y1: 96,
 			x2: 188,
@@ -133074,7 +134009,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "⟨K⟩ = ½ N_f k_B T"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 58,
 			y1: 134,
 			x2: 92,
@@ -133082,7 +134017,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			color: "#2563EB",
 			id: "md-tp-v1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 128,
 			y1: 120,
 			x2: 104,
@@ -133138,7 +134073,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			r: "6",
 			fill: "#DC2626"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 236,
 			y1: 128,
 			x2: 212,
@@ -133146,7 +134081,7 @@ function MolecularDynamicsTopicSvgContent({ kind, w }) {
 			color: "#DC2626",
 			id: "md-tp-f1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$3, {
 			x1: 290,
 			y1: 128,
 			x2: 314,
@@ -133761,7 +134696,7 @@ var CELESTIAL_MECHANICS_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"cel-orbital-resonances",
 	"cel-planetary-stability"
 ]);
-function Arrow$1({ x1, y1, x2, y2, color, strokeWidth = 2.1, dashed = false, id }) {
+function Arrow$2({ x1, y1, x2, y2, color, strokeWidth = 2.1, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -134218,7 +135153,7 @@ function CelestialMechanicsTopicSvgContent({ kind, w }) {
 			fill: "#D97706",
 			children: "r₂"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
 			x1: 212,
 			y1: 60,
 			x2: 176,
@@ -134703,7 +135638,7 @@ function CelestialMechanicsTopicSvgContent({ kind, w }) {
 			r: "11",
 			fill: "#F59E0B"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
 			x1: 286,
 			y1: 110,
 			x2: 286,
@@ -134779,7 +135714,7 @@ function CelestialMechanicsTopicSvgContent({ kind, w }) {
 			r: "5",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
 			x1: 236,
 			y1: 71,
 			x2: 278,
@@ -134787,7 +135722,7 @@ function CelestialMechanicsTopicSvgContent({ kind, w }) {
 			color: "#DC2626",
 			id: "rtn-r"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
 			x1: 236,
 			y1: 71,
 			x2: 212,
@@ -134795,7 +135730,7 @@ function CelestialMechanicsTopicSvgContent({ kind, w }) {
 			color: "#059669",
 			id: "rtn-t"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
 			x1: 236,
 			y1: 71,
 			x2: 236,
@@ -135315,7 +136250,7 @@ function CelestialMechanicsPracticeSvgContent({ diagram }) {
 			r: "10",
 			fill: "#F59E0B"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$2, {
 			x1: 258,
 			y1: 98,
 			x2: 258,
@@ -135413,7 +136348,7 @@ var ADVANCED_RIGID_BODY_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
 	"arg-stability-rotation",
 	"arg-aerospace-applications"
 ]);
-function Arrow({ x1, y1, x2, y2, color, strokeWidth = 2.1, dashed = false, id }) {
+function Arrow$1({ x1, y1, x2, y2, color, strokeWidth = 2.1, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
 		id,
 		viewBox: "0 0 10 10",
@@ -135473,7 +136408,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			r: "3.5",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 84,
 			y1: 126,
 			x2: 152,
@@ -135483,7 +136418,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			dashed: true,
 			id: "rm-e1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 84,
 			y1: 126,
 			x2: 84,
@@ -135493,7 +136428,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			dashed: true,
 			id: "rm-e3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 84,
 			y1: 126,
 			x2: 52,
@@ -135503,7 +136438,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			dashed: true,
 			id: "rm-e2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 84,
 			y1: 126,
 			x2: 140,
@@ -135512,7 +136447,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.4,
 			id: "rm-b1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 84,
 			y1: 126,
 			x2: 108,
@@ -135521,7 +136456,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.4,
 			id: "rm-b3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 84,
 			y1: 126,
 			x2: 44,
@@ -135580,7 +136515,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			textAnchor: "middle",
 			children: "Rodrigues Axis-Angle (n̂, θ)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 230,
 			y1: 144,
 			x2: 300,
@@ -135662,7 +136597,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: "1.8",
 			transform: "rotate(-28 97 128)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 97,
 			y1: 142,
 			x2: 97,
@@ -135671,7 +136606,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.1,
 			id: "ea-Z"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 97,
 			y1: 128,
 			x2: 132,
@@ -135756,7 +136691,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: "1.8",
 			strokeDasharray: "4 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 267,
 			y1: 134,
 			x2: 267,
@@ -135964,7 +136899,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			r: "3.5",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 88,
 			y1: 128,
 			x2: 88,
@@ -135973,7 +136908,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.2,
 			id: "av-phi"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 88,
 			y1: 128,
 			x2: 138,
@@ -135982,7 +136917,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.2,
 			id: "av-psi"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 88,
 			y1: 128,
 			x2: 144,
@@ -136104,7 +137039,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: "2",
 			transform: "rotate(-18 110 112)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 110,
 			y1: 112,
 			x2: 170,
@@ -136113,7 +137048,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.2,
 			id: "ee-b1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 110,
 			y1: 112,
 			x2: 92,
@@ -136122,7 +137057,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.2,
 			id: "ee-b3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 110,
 			y1: 112,
 			x2: 154,
@@ -136131,7 +137066,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.5,
 			id: "ee-w"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 110,
 			y1: 112,
 			x2: 132,
@@ -136437,7 +137372,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			stroke: "#059669",
 			strokeWidth: "2.5"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 150,
 			y1: 168,
 			x2: 174,
@@ -136533,7 +137468,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: "1.8",
 			transform: "rotate(21 116 96)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 116,
 			y1: 96,
 			x2: 116,
@@ -136673,7 +137608,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			r: "4",
 			fill: "#0F172A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 170,
 			y1: 112,
 			x2: 264,
@@ -136682,7 +137617,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.7,
 			id: "gp-L1"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 170,
 			y1: 112,
 			x2: 252,
@@ -136692,7 +137627,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			dashed: true,
 			id: "gp-L2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 264,
 			y1: 112,
 			x2: 252,
@@ -136701,7 +137636,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			strokeWidth: 2.5,
 			id: "gp-dL"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 170,
 			y1: 112,
 			x2: 170,
@@ -137021,7 +137956,7 @@ function AdvancedRigidBodyTopicSvgContent({ kind, w }) {
 			stroke: "#EA580C",
 			strokeWidth: "2.2"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 95,
 			y1: 102,
 			x2: 95,
@@ -137140,7 +138075,7 @@ function AdvancedRigidBodyPracticeSvgContent({ diagram }) {
 			strokeWidth: "2.2",
 			strokeDasharray: "5 3"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 120,
 			y1: 150,
 			x2: 120,
@@ -137149,7 +138084,7 @@ function AdvancedRigidBodyPracticeSvgContent({ diagram }) {
 			strokeWidth: 2.4,
 			id: "pq-gl-z"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow$1, {
 			x1: 128,
 			y1: 150,
 			x2: 128,
@@ -137362,6 +138297,1159 @@ function AdvancedRigidBodyPracticeSvgContent({ diagram }) {
 			fill: "#EA580C",
 			textAnchor: "middle",
 			children: "C: Looping"
+		})
+	] });
+}
+// src/components/equations/ContactImpactDiagrams.tsx
+var CONTACT_IMPACT_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"cim-unilateral-constraints",
+	"cim-contact-forces",
+	"cim-frictional-contact",
+	"cim-impact-dynamics",
+	"cim-impulse-collision",
+	"cim-restitution-laws",
+	"cim-simultaneous-impacts",
+	"cim-rolling-slipping",
+	"cim-rigid-body-contact"
+]);
+function Arrow({ x1, y1, x2, y2, color, strokeWidth = 2.2, id }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
+		id,
+		viewBox: "0 0 10 10",
+		refX: "8",
+		refY: "5",
+		markerWidth: "6",
+		markerHeight: "6",
+		orient: "auto-start-reverse",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 0 1 L 10 5 L 0 9 z",
+			fill: color
+		})
+	}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: color,
+		strokeWidth,
+		markerEnd: `url(#${id})`
+	})] });
+}
+function ContactImpactTopicSvgContent({ kind, w, h }) {
+	if (kind === "cim-unilateral-constraints") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "24",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Signorini Complementarity (g_n ≥ 0, λ_n ≥ 0, g_n λ_n = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "24",
+			y: "138",
+			width: "128",
+			height: "16",
+			rx: "2",
+			fill: "#E2E8F0",
+			stroke: "#64748B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "76",
+			width: "48",
+			height: "36",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "112",
+			x2: "88",
+			y2: "138",
+			stroke: "#059669",
+			strokeWidth: "1.6",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "95",
+			y: "129",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "g_n ≥ 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 88,
+			y1: 146,
+			x2: 88,
+			y2: 116,
+			color: "#DC2626",
+			id: "cim-uc-ln"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "26",
+			y: "128",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "λ_n ≥ 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "24",
+			y: "176",
+			fontSize: "9.5",
+			fill: "#475569",
+			children: "No penetration / No adhesion"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "204",
+			y1: "156",
+			x2: "336",
+			y2: "156",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "204",
+			y1: "44",
+			x2: "204",
+			y2: "156",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "204",
+			y1: "54",
+			x2: "204",
+			y2: "156",
+			stroke: "#2563EB",
+			strokeWidth: "4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "204",
+			y1: "156",
+			x2: "326",
+			y2: "156",
+			stroke: "#2563EB",
+			strokeWidth: "4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "204",
+			cy: "156",
+			r: "4.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "316",
+			y: "172",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "g_n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "178",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "λ_n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "214",
+			y: "76",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#1D4ED8",
+			children: "Contact (g_n = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "146",
+			fontSize: "9.5",
+			fontWeight: "600",
+			fill: "#1D4ED8",
+			children: "Flight (λ_n = 0)"
+		})
+	] });
+	if (kind === "cim-contact-forces") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "24",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Hertz–Hunt–Crossley Compliant Contact Patch"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "44",
+			y: "136",
+			width: "272",
+			height: "20",
+			rx: "2",
+			fill: "#E2E8F0",
+			stroke: "#64748B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 108 58 A 72 72 0 1 1 252 58 A 72 72 0 0 1 232 136 L 128 136 A 72 72 0 0 1 108 58 Z",
+			fill: "#DBEAFE",
+			fillOpacity: "0.65",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 128 136 Q 180 160 232 136",
+			fill: "none",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 130 136 Q 180 92 230 136",
+			fill: "#FEE2E2",
+			fillOpacity: "0.8",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 180,
+			y1: 136,
+			x2: 180,
+			y2: 98,
+			color: "#DC2626",
+			id: "cim-cf-p"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "186",
+			y: "114",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "p(r) = p₀√(1−r²/a²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "128",
+			y1: "168",
+			x2: "232",
+			y2: "168",
+			stroke: "#0F172A",
+			strokeWidth: "1.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "166",
+			y: "182",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "2a (patch)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "150",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "δ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "28",
+			y: "196",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "F_n = k_H δ^(3/2)(1 + c_hc δ̇)"
+		})
+	] });
+	if (kind === "cim-frictional-contact") {
+		const apexX = 166;
+		const apexY = 164;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "18",
+				y: "24",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Coulomb Friction Cone (||λ_t|| ≤ μ λ_n)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: `${apexX},${apexY} 96,58 236,58`,
+				fill: "#DBEAFE",
+				fillOpacity: "0.5",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: apexX,
+				cy: "58",
+				rx: "70",
+				ry: "16",
+				fill: "#EFF6FF",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: apexX,
+				y1: apexY,
+				x2: apexX,
+				y2: "38",
+				stroke: "#64748B",
+				strokeWidth: "1.5",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: 170,
+				y: "42",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#475569",
+				children: "λ_n"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+				x1: apexX,
+				y1: apexY,
+				x2: 148,
+				y2: 88,
+				color: "#059669",
+				id: "cim-fc-stick"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "106",
+				y: "114",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "Stick (Interior)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+				x1: apexX,
+				y1: apexY,
+				x2: 224,
+				y2: 68,
+				color: "#DC2626",
+				id: "cim-fc-slip"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "234",
+				y: "88",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Slip (Boundary)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "242",
+				y: "114",
+				fontSize: "9.5",
+				fill: "#475569",
+				children: "tan α = μ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "20",
+				y: "188",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: "Sliding sets λ_t = −μ λ_n (v_t / ||v_t||)"
+			})
+		] });
+	}
+	if (kind === "cim-impact-dynamics") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "24",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Asymptotic Impact Limit (Δt → 0) & Velocity Jump"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "28",
+			y1: "156",
+			x2: "164",
+			y2: "156",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "38",
+			y1: "42",
+			x2: "38",
+			y2: "156",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 38 156 L 82 156 Q 94 46 106 156 L 154 156",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "106",
+			y: "64",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "P_n = ∫F_n dt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "84",
+			y: "172",
+			fontSize: "9.5",
+			fill: "#475569",
+			children: "Δt → 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "26",
+			y: "50",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "F_n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "196",
+			y1: "110",
+			x2: "338",
+			y2: "110",
+			stroke: "#94A3B8",
+			strokeWidth: "1.2",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "206",
+			y1: "42",
+			x2: "206",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "206",
+			y1: "162",
+			x2: "338",
+			y2: "162",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 206 144 L 268 144 L 268 64 L 330 64",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "214",
+			y: "138",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "v_n⁻ < 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "276",
+			y: "56",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "v_n⁺ > 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "182",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "M(q̇⁺ − q̇⁻) = W_n P_n + W_t P_t"
+		})
+	] });
+	if (kind === "cim-impulse-collision") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "24",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Darboux–Keller Velocity Space (v_t, v_n)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "180",
+			y1: "38",
+			x2: "180",
+			y2: "180",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "40",
+			y1: "112",
+			x2: "328",
+			y2: "112",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "314",
+			y: "126",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "v_t"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "186",
+			y: "46",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "v_n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 284 166 L 180 120 L 180 58",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 180 120 L 118 58",
+			fill: "none",
+			stroke: "#DC2626",
+			strokeWidth: "2",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "284",
+			cy: "166",
+			r: "4.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "180",
+			cy: "120",
+			r: "4.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "246",
+			y: "178",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "(v_t⁻, v_n⁻)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "128",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Stick (v_t = 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "188",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "|W_nt/W_tt| ≤ μ"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "58",
+			y: "64",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "Slip reversal"
+		})
+	] });
+	if (kind === "cim-restitution-laws") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "24",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Normal Velocity vs. Impulse Work (Stronge e_*² = W_r / |W_c|)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "106",
+			x2: "332",
+			y2: "106",
+			stroke: "#475569",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "42",
+			x2: "48",
+			y2: "176",
+			stroke: "#475569",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "48,166 196,106 48,106",
+			fill: "#FEE2E2",
+			fillOpacity: "0.85",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "196,106 286,58 286,106",
+			fill: "#D1FAE5",
+			fillOpacity: "0.85",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "196",
+			y1: "106",
+			x2: "286",
+			y2: "58",
+			stroke: "#059669",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "86",
+			y: "124",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#B91C1C",
+			children: "|W_c| (Comp.)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "96",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "W_r = e_*²|W_c|"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "190",
+			y: "122",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "P_c"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "282",
+			y: "122",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "P_f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "314",
+			y: "120",
+			fontSize: "10",
+			fill: "#475569",
+			children: "P_n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "54",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "v_n"
+		})
+	] });
+	if (kind === "cim-simultaneous-impacts") {
+		const ys = 96;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "18",
+				y: "24",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Multi-Body Cradle & Delassus Coupling W Λ + b ≥ 0"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "42",
+				x2: "312",
+				y2: "42",
+				stroke: "#475569",
+				strokeWidth: "3"
+			}),
+			[
+				64,
+				122,
+				166,
+				210,
+				294
+			].map((cx, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+					x1: cx,
+					y1: "42",
+					x2: cx,
+					y2: ys,
+					stroke: "#94A3B8",
+					strokeWidth: "1.4"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx,
+					cy: ys,
+					r: "21",
+					fill: i === 0 ? "#DBEAFE" : i === 4 ? "#D1FAE5" : "#F1F5F9",
+					stroke: i === 0 ? "#2563EB" : i === 4 ? "#059669" : "#475569",
+					strokeWidth: "2"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: cx - 4,
+					y: 100,
+					fontSize: "10",
+					fontWeight: "700",
+					fill: "#0F172A",
+					children: i + 1
+				})
+			] }, i)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+				x1: 88,
+				y1: ys,
+				x2: 116,
+				y2: ys,
+				color: "#2563EB",
+				id: "cim-si-in"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+				x1: 318,
+				y1: ys,
+				x2: 346,
+				y2: ys,
+				color: "#059669",
+				id: "cim-si-out"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "48",
+				y: "138",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "v⁻"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "314",
+				y: "138",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "v⁺"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("text", {
+				x: "34",
+				y: "168",
+				fontSize: "9.5",
+				fill: "#334155",
+				children: ["Tridiagonal W_ii = 2/m, W_ij = −1/m couples contacts Λ₁…Λ_", 4]
+			})
+		] });
+	}
+	if (kind === "cim-rolling-slipping") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "24",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Slip-to-Roll Transition: v(t) & Rω(t) → v_f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "164",
+			x2: "332",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "48",
+			y1: "42",
+			x2: "48",
+			y2: "164",
+			stroke: "#64748B",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 58 L 210 104 L 324 104",
+			fill: "none",
+			stroke: "#2563EB",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M 48 164 L 210 104 L 324 104",
+			fill: "none",
+			stroke: "#059669",
+			strokeWidth: "2.5",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "210",
+			y1: "54",
+			x2: "210",
+			y2: "164",
+			stroke: "#94A3B8",
+			strokeWidth: "1.4",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "210",
+			cy: "104",
+			r: "4.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "58",
+			y: "58",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "v(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "72",
+			y: "142",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Rω(t)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "180",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "t_roll"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "228",
+			y: "96",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "v_f = Rω_f"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "146",
+			fontSize: "9.5",
+			fill: "#475569",
+			children: "Pure Rolling (v_c = 0)"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "18",
+			y: "24",
+			fontSize: "11",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "Unified Rigid-Body Contact Kinematics (J_c Twist & Wrench)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "36",
+			y1: "164",
+			x2: "324",
+			y2: "164",
+			stroke: "#475569",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "108",
+			r: "56",
+			fill: "#DBEAFE",
+			fillOpacity: "0.65",
+			stroke: "#2563EB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "108",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "176",
+			cy: "164",
+			r: "4",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 176,
+			y1: 108,
+			x2: 176,
+			y2: 159,
+			color: "#475569",
+			id: "cim-rbc-rc"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 176,
+			y1: 164,
+			x2: 176,
+			y2: 122,
+			color: "#059669",
+			id: "cim-rbc-ln"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 176,
+			y1: 164,
+			x2: 116,
+			y2: 164,
+			color: "#DC2626",
+			id: "cim-rbc-lt"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 176,
+			y1: 108,
+			x2: 252,
+			y2: 108,
+			color: "#2563EB",
+			id: "cim-rbc-v"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "256",
+			y: "112",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "v_cm, ω"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "184",
+			y: "138",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "r_c, λ_n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "108",
+			y: "180",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "λ_t"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "234",
+			y: "182",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "v_c = J_c (v_cm, ω)ᵀ"
+		})
+	] });
+}
+function ContactImpactPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "cim-signorini-cone-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "28",
+			y: "130",
+			width: "136",
+			height: "16",
+			fill: "#E2E8F0",
+			stroke: "#64748B"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "72",
+			y: "72",
+			width: "48",
+			height: "36",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "96",
+			y1: "108",
+			x2: "96",
+			y2: "130",
+			stroke: "#059669",
+			strokeWidth: "1.6",
+			strokeDasharray: "3 2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "102",
+			y: "122",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "g_n ≥ 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 96,
+			y1: 142,
+			x2: 96,
+			y2: 112,
+			color: "#DC2626",
+			id: "cim-pq-sc"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "42",
+			y: "122",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "λ_n ≥ 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "202",
+			y1: "146",
+			x2: "316",
+			y2: "146",
+			stroke: "#2563EB",
+			strokeWidth: "3.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "202",
+			y1: "54",
+			x2: "202",
+			y2: "146",
+			stroke: "#2563EB",
+			strokeWidth: "3.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "210",
+			y: "68",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#1D4ED8",
+			children: "g_n λ_n = 0"
+		})
+	] });
+	if (diagram.kind === "cim-eccentric-impulse-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "64",
+			y: "76",
+			width: "212",
+			height: "18",
+			rx: "4",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "170",
+			cy: "85",
+			r: "4",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "164",
+			y: "68",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "CM"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "238,94 228,128 248,128",
+			fill: "#E2E8F0",
+			stroke: "#475569",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 238,
+			y1: 134,
+			x2: 238,
+			y2: 98,
+			color: "#DC2626",
+			id: "cim-pq-imp"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "246",
+			y: "114",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "P_n"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "170",
+			y1: "108",
+			x2: "238",
+			y2: "108",
+			stroke: "#059669",
+			strokeWidth: "1.6"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "196",
+			y: "122",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "d = 0.4 m"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "36",
+			y1: "146",
+			x2: "308",
+			y2: "146",
+			stroke: "#475569",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "114",
+			cy: "108",
+			r: "38",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "114",
+			cy: "108",
+			r: "3.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 114,
+			y1: 108,
+			x2: 182,
+			y2: 108,
+			color: "#2563EB",
+			id: "cim-pq-v0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {
+			x1: 114,
+			y1: 146,
+			x2: 68,
+			y2: 146,
+			color: "#DC2626",
+			id: "cim-pq-fk"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "186",
+			y: "112",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#2563EB",
+			children: "v₀ = 9 m/s, ω₀ = 0"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "58",
+			y: "164",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#DC2626",
+			children: "f_k = μ_k mg"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "210",
+			y: "140",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "→ v_f = Rω_f"
 		})
 	] });
 }
@@ -141945,6 +144033,7 @@ function TopicDiagramSvg({ spec }) {
 	const isMolecularDynamics = MOLECULAR_DYNAMICS_DIAGRAM_KINDS.has(spec.kind);
 	const isCelestialMechanics = CELESTIAL_MECHANICS_DIAGRAM_KINDS.has(spec.kind);
 	const isAdvancedRigidBody = ADVANCED_RIGID_BODY_DIAGRAM_KINDS.has(spec.kind);
+	const isContactImpact = CONTACT_IMPACT_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -142092,6 +144181,10 @@ function TopicDiagramSvg({ spec }) {
 					w,
 					h
 				}) : isAdvancedRigidBody ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdvancedRigidBodyTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isContactImpact ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactImpactTopicSvgContent, {
 					kind: spec.kind,
 					w,
 					h
@@ -143855,7 +145948,8 @@ function PracticeDiagramSvg({ diagram }) {
 					(diagram.kind === "nm-euler-rk4-step-q" || diagram.kind === "nm-verlet-symplectic-q" || diagram.kind === "nm-stability-region-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericalMethodsPracticeSvgContent, { diagram }),
 					(diagram.kind === "md-lj-well-q" || diagram.kind === "md-pbc-min-image-q" || diagram.kind === "md-msd-rdf-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MolecularDynamicsPracticeSvgContent, { diagram }),
 					(diagram.kind === "cel-cr3bp-hill-q" || diagram.kind === "cel-roche-tides-q" || diagram.kind === "cel-resonance-secular-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CelestialMechanicsPracticeSvgContent, { diagram }),
-					(diagram.kind === "arg-euler-gimbal-q" || diagram.kind === "arg-poinsot-dzhanibekov-q" || diagram.kind === "arg-heavy-top-nutation-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdvancedRigidBodyPracticeSvgContent, { diagram })
+					(diagram.kind === "arg-euler-gimbal-q" || diagram.kind === "arg-poinsot-dzhanibekov-q" || diagram.kind === "arg-heavy-top-nutation-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdvancedRigidBodyPracticeSvgContent, { diagram }),
+					(diagram.kind === "cim-signorini-cone-q" || diagram.kind === "cim-eccentric-impulse-q" || diagram.kind === "cim-rolling-transition-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactImpactPracticeSvgContent, { diagram })
 				]
 			})
 		});
@@ -143970,7 +146064,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const chapter = getChapterById(chapterId) ?? getChapterById("vectors");
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
-	const labName = chapter.id === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : chapter.id === "celestial-mechanics" ? "Celestial Mechanics Lab" : chapter.id === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : chapter.id === "numerical-methods" ? "Numerical Methods Lab" : chapter.id === "statistical-mechanics" ? "Statistical Mechanics Lab" : chapter.id === "special-relativity" ? "Special Relativity Lab" : chapter.id === "continuum-mechanics" ? "Continuum Mechanics Lab" : chapter.id === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : chapter.id === "perturbation-theory" ? "Perturbation Theory Lab" : chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "contact-impact-mechanics" ? "Contact & Impact Lab" : chapter.id === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : chapter.id === "celestial-mechanics" ? "Celestial Mechanics Lab" : chapter.id === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : chapter.id === "numerical-methods" ? "Numerical Methods Lab" : chapter.id === "statistical-mechanics" ? "Statistical Mechanics Lab" : chapter.id === "special-relativity" ? "Special Relativity Lab" : chapter.id === "continuum-mechanics" ? "Continuum Mechanics Lab" : chapter.id === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : chapter.id === "perturbation-theory" ? "Perturbation Theory Lab" : chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -181903,7 +183997,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$34 = {
+var DEFAULT_DISPLAY$35 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -181913,7 +184007,7 @@ var DEFAULT_DISPLAY$34 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$34);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$35);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -181972,7 +184066,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$34);
+		setDisplayOptions(DEFAULT_DISPLAY$35);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -184392,7 +186486,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY$33 = {
+var DEFAULT_DISPLAY$34 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -184403,7 +186497,7 @@ var DEFAULT_DISPLAY$33 = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$33);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$34);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -184441,7 +186535,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$33);
+		setDisplayOptions(DEFAULT_DISPLAY$34);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -185822,7 +187916,7 @@ function Kinematics2DCanvas(props) {
 	});
 }
 // src/simulations/kinematics2d/Kinematics2DLab.tsx
-var DEFAULT_DISPLAY$32 = {
+var DEFAULT_DISPLAY$33 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -185833,7 +187927,7 @@ var DEFAULT_DISPLAY$32 = {
 function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
 	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$32);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$33);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -185887,7 +187981,7 @@ function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$32);
+		setDisplayOptions(DEFAULT_DISPLAY$33);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "kinematics2d-vectors") {
@@ -187490,7 +189584,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 	});
 }
 // src/simulations/circular/CircularMotionLab.tsx
-var DEFAULT_DISPLAY$31 = {
+var DEFAULT_DISPLAY$32 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -187501,7 +189595,7 @@ var DEFAULT_DISPLAY$31 = {
 function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
 	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$31);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$32);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -187547,7 +189641,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$31);
+		setDisplayOptions(DEFAULT_DISPLAY$32);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "circular-polar-vectors") {
@@ -189620,7 +191714,7 @@ function NewtonsLawsCanvas(props) {
 	});
 }
 // src/simulations/newtonsLaws/NewtonsLawsLab.tsx
-var DEFAULT_DISPLAY$30 = {
+var DEFAULT_DISPLAY$31 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -189631,7 +191725,7 @@ var DEFAULT_DISPLAY$30 = {
 function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims5 = SIMULATIONS.filter((s) => s.chapterId === "dynamics");
 	const simConfig = sims5.find((s) => s.id === activeSimId) ?? getSimulationById("newton-force-mass") ?? sims5[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$30);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$31);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -189698,7 +191792,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$30);
+		setDisplayOptions(DEFAULT_DISPLAY$31);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "newton-force-mass") {
@@ -192020,7 +194114,7 @@ function CommonForcesCanvas(props) {
 	});
 }
 // src/simulations/commonForces/CommonForcesLab.tsx
-var DEFAULT_DISPLAY$29 = {
+var DEFAULT_DISPLAY$30 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -192031,7 +194125,7 @@ var DEFAULT_DISPLAY$29 = {
 function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims6 = SIMULATIONS.filter((s) => s.chapterId === "common-forces");
 	const simConfig = sims6.find((s) => s.id === activeSimId) ?? getSimulationById("forces-gravity-tension") ?? sims6[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$29);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$30);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -192098,7 +194192,7 @@ function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$29);
+		setDisplayOptions(DEFAULT_DISPLAY$30);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "forces-gravity-tension") {
@@ -193297,7 +195391,7 @@ function drawTag$5(ctx, text, x, y, color, align = "center") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawGrid$12(ctx, w, h, zoom) {
+function drawGrid$13(ctx, w, h, zoom) {
 	const step = 36 * Math.max(.75, Math.min(1.4, zoom));
 	ctx.save();
 	ctx.strokeStyle = "#F1F5F9";
@@ -193375,7 +195469,7 @@ function WorkEnergyCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillRect(0, 0, w, h);
-		if (props.showGrid) drawGrid$12(ctx, w, h, props.zoom);
+		if (props.showGrid) drawGrid$13(ctx, w, h, props.zoom);
 		if (props.mode === "energy-work-theorem") {
 			if (props.workSubMode === "constant") {
 				const cRes = constantForceWork(props.constForceN, props.constDispM, props.constAngleDeg);
@@ -194007,7 +196101,7 @@ function WorkEnergyCanvas(props) {
 	});
 }
 // src/simulations/workEnergy/WorkEnergyLab.tsx
-var DEFAULT_DISPLAY$28 = {
+var DEFAULT_DISPLAY$29 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -194018,7 +196112,7 @@ var DEFAULT_DISPLAY$28 = {
 function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims7 = SIMULATIONS.filter((s) => s.chapterId === "work-energy");
 	const simConfig = sims7.find((s) => s.id === activeSimId) ?? getSimulationById("energy-work-theorem") ?? sims7[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$28);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$29);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -194078,7 +196172,7 @@ function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return Number((xMid + amp * Math.cos(tNow * 2.6)).toFixed(2));
 	})() : wellProbeX;
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$28);
+		setDisplayOptions(DEFAULT_DISPLAY$29);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "energy-work-theorem") {
@@ -195070,7 +197164,7 @@ function drawTag$4(ctx, text, x, y, color, align = "center") {
 	ctx.fillText(text, x, y);
 	ctx.restore();
 }
-function drawGrid$11(ctx, w, h, zoom) {
+function drawGrid$12(ctx, w, h, zoom) {
 	const step = 36 * Math.max(.75, Math.min(1.4, zoom));
 	ctx.save();
 	ctx.strokeStyle = "#F1F5F9";
@@ -195148,7 +197242,7 @@ function MomentumCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillRect(0, 0, w, h);
-		if (props.showGrid) drawGrid$11(ctx, w, h, props.zoom);
+		if (props.showGrid) drawGrid$12(ctx, w, h, props.zoom);
 		if (props.mode === "momentum-impulse-conservation") {
 			if (props.impulseSubMode === "impulse") {
 				const res = impulseMomentumTheorem(props.impMassKg, props.impVInitMs, props.impPeakForceN, props.impDurationS, props.impShape);
@@ -195751,7 +197845,7 @@ function MomentumCanvas(props) {
 	});
 }
 // src/simulations/momentum/MomentumLab.tsx
-var DEFAULT_DISPLAY$27 = {
+var DEFAULT_DISPLAY$28 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -195762,7 +197856,7 @@ var DEFAULT_DISPLAY$27 = {
 function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims8 = SIMULATIONS.filter((s) => s.chapterId === "momentum");
 	const simConfig = sims8.find((s) => s.id === activeSimId) ?? getSimulationById("momentum-impulse-conservation") ?? sims8[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$27);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$28);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -195819,7 +197913,7 @@ function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$27);
+		setDisplayOptions(DEFAULT_DISPLAY$28);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "momentum-impulse-conservation") {
@@ -197600,7 +199694,7 @@ function RotationalCanvas(props) {
 	});
 }
 // src/simulations/rotational/RotationalLab.tsx
-var DEFAULT_DISPLAY$26 = {
+var DEFAULT_DISPLAY$27 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -197611,7 +199705,7 @@ var DEFAULT_DISPLAY$26 = {
 function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims9 = SIMULATIONS.filter((s) => s.chapterId === "rotational-motion");
 	const simConfig = sims9.find((s) => s.id === activeSimId) ?? getSimulationById("rotational-angular-kinematics") ?? sims9[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$26);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$27);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.6);
@@ -197657,7 +199751,7 @@ function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$26);
+		setDisplayOptions(DEFAULT_DISPLAY$27);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "rotational-angular-kinematics") {
@@ -199296,7 +201390,7 @@ function TorqueAngularCanvas(props) {
 	});
 }
 // src/simulations/torqueAngular/TorqueAngularLab.tsx
-var DEFAULT_DISPLAY$25 = {
+var DEFAULT_DISPLAY$26 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -199307,7 +201401,7 @@ var DEFAULT_DISPLAY$25 = {
 function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims10 = SIMULATIONS.filter((s) => s.chapterId === "torque-angular-momentum");
 	const simConfig = sims10.find((s) => s.id === activeSimId) ?? getSimulationById("torque-moment-arm") ?? sims10[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$26);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -199361,7 +201455,7 @@ function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) 
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$25);
+		setDisplayOptions(DEFAULT_DISPLAY$26);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "torque-moment-arm") {
@@ -201296,7 +203390,7 @@ function MomentOfInertiaCanvas(props) {
 	});
 }
 // src/simulations/momentOfInertia/MomentOfInertiaLab.tsx
-var DEFAULT_DISPLAY$24 = {
+var DEFAULT_DISPLAY$25 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -201307,7 +203401,7 @@ var DEFAULT_DISPLAY$24 = {
 function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims11 = SIMULATIONS.filter((s) => s.chapterId === "moment-of-inertia");
 	const simConfig = sims11.find((s) => s.id === activeSimId) ?? getSimulationById("inertia-discrete-continuous") ?? sims11[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -201364,7 +203458,7 @@ function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$24);
+		setDisplayOptions(DEFAULT_DISPLAY$25);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(1.2);
@@ -203448,7 +205542,7 @@ function RigidBodyCanvas(props) {
 	});
 }
 // src/simulations/rigidBody/RigidBodyLab.tsx
-var DEFAULT_DISPLAY$23 = {
+var DEFAULT_DISPLAY$24 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -203459,7 +205553,7 @@ var DEFAULT_DISPLAY$23 = {
 function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims12 = SIMULATIONS.filter((s) => s.chapterId === "rigid-body-dynamics");
 	const simConfig = sims12.find((s) => s.id === activeSimId) ?? getSimulationById("rb-translation-rolling") ?? sims12[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -203515,7 +205609,7 @@ function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		simConfig.id
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$23);
+		setDisplayOptions(DEFAULT_DISPLAY$24);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(simConfig.id === "rb-euler-dzhanibekov" ? 1.6 : .8);
@@ -205195,7 +207289,7 @@ function StaticsCanvas(props) {
 	});
 }
 // src/simulations/statics/StaticsLab.tsx
-var DEFAULT_DISPLAY$22 = {
+var DEFAULT_DISPLAY$23 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -205206,7 +207300,7 @@ var DEFAULT_DISPLAY$22 = {
 function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims13 = SIMULATIONS.filter((s) => s.chapterId === "statics");
 	const simConfig = sims13.find((s) => s.id === activeSimId) ?? getSimulationById("statics-concurrent-couples") ?? sims13[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
 	const [concSubMode, setConcSubMode] = (0, import_react.useState)("concurrent-cables");
 	const [cableMass, setCableMass] = (0, import_react.useState)(12);
 	const [alphaDeg, setAlphaDeg] = (0, import_react.useState)(37);
@@ -205246,7 +207340,7 @@ function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [blockSlopeDeg, setBlockSlopeDeg] = (0, import_react.useState)(22);
 	const [blockMu, setBlockMu] = (0, import_react.useState)(.55);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$22);
+		setDisplayOptions(DEFAULT_DISPLAY$23);
 		if (simConfig.id === "statics-concurrent-couples") {
 			setConcSubMode("concurrent-cables");
 			setCableMass(12);
@@ -207273,7 +209367,7 @@ function ElasticityCanvas(props) {
 	});
 }
 // src/simulations/elasticity/ElasticityLab.tsx
-var DEFAULT_DISPLAY$21 = {
+var DEFAULT_DISPLAY$22 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -207284,7 +209378,7 @@ var DEFAULT_DISPLAY$21 = {
 function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims14 = SIMULATIONS.filter((s) => s.chapterId === "elasticity");
 	const simConfig = sims14.find((s) => s.id === activeSimId) ?? getSimulationById("elasticity-stress-poisson") ?? sims14[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
 	const [stressSubMode, setStressSubMode] = (0, import_react.useState)("tensile-poisson");
 	const [axialForceKN, setAxialForceKN] = (0, import_react.useState)(40);
 	const [barLengthM, setBarLengthM] = (0, import_react.useState)(2);
@@ -207313,7 +209407,7 @@ function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [colWidthMm, setColWidthMm] = (0, import_react.useState)(24);
 	const [colLoadKN, setColLoadKN] = (0, import_react.useState)(18);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$21);
+		setDisplayOptions(DEFAULT_DISPLAY$22);
 		if (simConfig.id === "elasticity-stress-poisson") {
 			setStressSubMode("tensile-poisson");
 			setAxialForceKN(40);
@@ -209280,7 +211374,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 	});
 }
 // src/simulations/gravitation/GravitationLab.tsx
-var DEFAULT_DISPLAY$20 = {
+var DEFAULT_DISPLAY$21 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -209291,7 +211385,7 @@ var DEFAULT_DISPLAY$20 = {
 function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims15 = SIMULATIONS.filter((s) => s.chapterId === "gravitation");
 	const simConfig = sims15.find((s) => s.id === activeSimId) ?? getSimulationById("grav-universal-field") ?? sims15[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
 	const [univSubMode, setUnivSubMode] = (0, import_react.useState)("two-body");
 	const [planetMass_1e24, setPlanetMass_1e24] = (0, import_react.useState)(5.97);
 	const [probeMassKg, setProbeMassKg] = (0, import_react.useState)(500);
@@ -209310,7 +211404,7 @@ function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [poissonModel, setPoissonModel] = (0, import_react.useState)("central-cavity");
 	const [selfModel, setSelfModel] = (0, import_react.useState)("uniform-sphere");
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$20);
+		setDisplayOptions(DEFAULT_DISPLAY$21);
 		if (simConfig.id === "grav-universal-field") {
 			setUnivSubMode("two-body");
 			setPlanetMass_1e24(5.97);
@@ -211110,7 +213204,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 	});
 }
 // src/simulations/centralForce/CentralForceLab.tsx
-var DEFAULT_DISPLAY$19 = {
+var DEFAULT_DISPLAY$20 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -211121,7 +213215,7 @@ var DEFAULT_DISPLAY$19 = {
 function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims16 = SIMULATIONS.filter((s) => s.chapterId === "central-force-motion");
 	const simConfig = sims16.find((s) => s.id === activeSimId) ?? getSimulationById("cf-areal-effective") ?? sims16[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
 	const [arealSubMode, setArealSubMode] = (0, import_react.useState)("areal-conservation");
 	const [massKg, setMassKg] = (0, import_react.useState)(1.5);
 	const [radiusM, setRadiusM] = (0, import_react.useState)(2);
@@ -211141,7 +213235,7 @@ function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [impactParamB, setImpactParamB] = (0, import_react.useState)(1.4);
 	const [scatRepulsive, setScatRepulsive] = (0, import_react.useState)(true);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$19);
+		setDisplayOptions(DEFAULT_DISPLAY$20);
 		if (simConfig.id === "cf-areal-effective") {
 			setArealSubMode("areal-conservation");
 			setMassKg(1.5);
@@ -212787,7 +214881,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 	});
 }
 // src/simulations/orbitalMechanics/OrbitalMechanicsLab.tsx
-var DEFAULT_DISPLAY$18 = {
+var DEFAULT_DISPLAY$19 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -212798,7 +214892,7 @@ var DEFAULT_DISPLAY$18 = {
 function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims17 = SIMULATIONS.filter((s) => s.chapterId === "orbital-mechanics");
 	const simConfig = sims17.find((s) => s.id === activeSimId) ?? getSimulationById("orb-two-body-kepler") ?? sims17[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
 	const [tbSubMode, setTbSubMode] = (0, import_react.useState)("two-body");
 	const [m1Solar, setM1Solar] = (0, import_react.useState)(2.4);
 	const [m2Solar, setM2Solar] = (0, import_react.useState)(.8);
@@ -212827,7 +214921,7 @@ function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle 
 	const [precAdvanceDeg, setPrecAdvanceDeg] = (0, import_react.useState)(18);
 	const [precOrbits, setPrecOrbits] = (0, import_react.useState)(5);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$18);
+		setDisplayOptions(DEFAULT_DISPLAY$19);
 		if (simConfig.id === "orb-two-body-kepler") {
 			setTbSubMode("two-body");
 			setM1Solar(2.4);
@@ -214539,7 +216633,7 @@ function ShmCanvas(props) {
 	});
 }
 // src/simulations/shm/ShmLab.tsx
-var DEFAULT_DISPLAY$17 = {
+var DEFAULT_DISPLAY$18 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -214550,7 +216644,7 @@ var DEFAULT_DISPLAY$17 = {
 function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims18 = SIMULATIONS.filter((s) => s.chapterId === "oscillations");
 	const simConfig = sims18.find((s) => s.id === activeSimId) ?? getSimulationById("shm-kinematics-energy") ?? sims18[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.4);
@@ -214595,7 +216689,7 @@ function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$17);
+		setDisplayOptions(DEFAULT_DISPLAY$18);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.4);
@@ -216035,7 +218129,7 @@ function DampedForcedCanvas(props) {
 	});
 }
 // src/simulations/dampedForced/DampedForcedLab.tsx
-var DEFAULT_DISPLAY$16 = {
+var DEFAULT_DISPLAY$17 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -216046,7 +218140,7 @@ var DEFAULT_DISPLAY$16 = {
 function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims19 = SIMULATIONS.filter((s) => s.chapterId === "damped-forced-oscillations");
 	const simConfig = sims19.find((s) => s.id === activeSimId) ?? getSimulationById("df-damped-regimes") ?? sims19[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.5);
@@ -216073,7 +218167,7 @@ function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$16);
+		setDisplayOptions(DEFAULT_DISPLAY$17);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.5);
@@ -217341,7 +219435,7 @@ function CoupledOscillationsCanvas(props) {
 	});
 }
 // src/simulations/coupledOscillations/CoupledOscillationsLab.tsx
-var DEFAULT_DISPLAY$15 = {
+var DEFAULT_DISPLAY$16 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -217352,7 +219446,7 @@ var DEFAULT_DISPLAY$15 = {
 function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims20 = SIMULATIONS.filter((s) => s.chapterId === "coupled-oscillations");
 	const simConfig = sims20.find((s) => s.id === activeSimId) ?? getSimulationById("co-two-spring-modes") ?? sims20[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -217386,7 +219480,7 @@ function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTit
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$15);
+		setDisplayOptions(DEFAULT_DISPLAY$16);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -218662,7 +220756,7 @@ function MechanicalWavesCanvas(props) {
 	});
 }
 // src/simulations/mechanicalWaves/MechanicalWavesLab.tsx
-var DEFAULT_DISPLAY$14 = {
+var DEFAULT_DISPLAY$15 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -218673,7 +220767,7 @@ var DEFAULT_DISPLAY$14 = {
 function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims21 = SIMULATIONS.filter((s) => s.chapterId === "mechanical-waves");
 	const simConfig = sims21.find((s) => s.id === activeSimId) ?? getSimulationById("mw-traveling-string") ?? sims21[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -218720,7 +220814,7 @@ function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$14);
+		setDisplayOptions(DEFAULT_DISPLAY$15);
 		setIsPlaying(true);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -220115,7 +222209,7 @@ function AcceleratingFramesCanvas(props) {
 	});
 }
 // src/simulations/acceleratingFrames/AcceleratingFramesLab.tsx
-var DEFAULT_DISPLAY$13 = {
+var DEFAULT_DISPLAY$14 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -220126,7 +222220,7 @@ var DEFAULT_DISPLAY$13 = {
 function AcceleratingFramesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims22 = SIMULATIONS.filter((s) => s.chapterId === "accelerating-frames");
 	const simConfig = sims22.find((s) => s.id === activeSimId) ?? getSimulationById("af-translating-elevator") ?? sims22[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -221703,7 +223797,7 @@ function CalculusVariationsCanvas(props) {
 	});
 }
 // src/simulations/calculusVariations/CalculusVariationsLab.tsx
-var DEFAULT_DISPLAY$12 = {
+var DEFAULT_DISPLAY$13 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -221714,7 +223808,7 @@ var DEFAULT_DISPLAY$12 = {
 function CalculusVariationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims23 = SIMULATIONS.filter((s) => s.chapterId === "calculus-of-variations");
 	const simConfig = sims23.find((s) => s.id === activeSimId) ?? getSimulationById("cv-functionals-variation") ?? sims23[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -223637,7 +225731,7 @@ function LagrangianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/lagrangianMechanics/LagrangianMechanicsLab.tsx
-var DEFAULT_DISPLAY$11 = {
+var DEFAULT_DISPLAY$12 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -223648,7 +225742,7 @@ var DEFAULT_DISPLAY$11 = {
 function LagrangianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims24 = SIMULATIONS.filter((s) => s.chapterId === "lagrangian-mechanics");
 	const simConfig = sims24.find((s) => s.id === activeSimId) ?? getSimulationById("lm-coords-virtual-work") ?? sims24[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -224980,7 +227074,7 @@ function drawSpringSegment(ctx, x1, y1, x2, y2, coils, amplitudePx, color) {
 	ctx.stroke();
 	ctx.restore();
 }
-function drawGrid$10(ctx, w, h, step = 32) {
+function drawGrid$11(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -225038,7 +227132,7 @@ function SymmetryConservationCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$10(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$11(ctx, w, h);
 		ctx.font = "600 11px system-ui, -apple-system, sans-serif";
 		const pad = 16;
 		if (props.mode === "sc-continuous-noether") {
@@ -225814,7 +227908,7 @@ function SymmetryConservationCanvas(props) {
 	});
 }
 // src/simulations/symmetryConservation/SymmetryConservationLab.tsx
-var DEFAULT_DISPLAY$10 = {
+var DEFAULT_DISPLAY$11 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -225830,7 +227924,7 @@ function getSampleIndex$5(tS, tMax, length) {
 function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims25 = SIMULATIONS.filter((s) => s.chapterId === "symmetry-conservation");
 	const simConfig = sims25.find((s) => s.id === activeSimId) ?? getSimulationById("sc-continuous-noether") ?? sims25[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -226781,7 +228875,7 @@ function drawArrow$2(ctx, x1, y1, x2, y2, color, width = 2, dashed = false) {
 	ctx.fill();
 	ctx.restore();
 }
-function drawGrid$9(ctx, w, h, step = 32) {
+function drawGrid$10(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -226799,7 +228893,7 @@ function drawGrid$9(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$9(ctx, x, y, w, h) {
+function drawCard$10(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -226850,7 +228944,7 @@ function HamiltonianMechanicsCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$9(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$10(ctx, w, h);
 		ctx.font = "600 11px system-ui, -apple-system, sans-serif";
 		const pad = 16;
 		if (props.mode === "hm-phase-portrait") {
@@ -226870,7 +228964,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const topX = pad;
 			const topY = pad;
 			const topW = w - 32;
-			drawCard$9(ctx, topX, topY, topW, topH);
+			drawCard$10(ctx, topX, topY, topW, topH);
 			const qRange = Math.max(res.qMax - res.qMin, Math.max(...res.points.map((pt) => Math.abs(pt.q))) * 2.2);
 			const qCenter = 0;
 			const qSpan = qRange;
@@ -226974,7 +229068,7 @@ function HamiltonianMechanicsCanvas(props) {
 			ctx.restore();
 			const botY = topY + topH + pad;
 			const botH = h - botY - pad;
-			drawCard$9(ctx, topX, botY, topW, botH);
+			drawCard$10(ctx, topX, botY, topW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -227048,7 +229142,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const topX = pad;
 			const topY = pad;
 			const topW = w - 32;
-			drawCard$9(ctx, topX, topY, topW, topH);
+			drawCard$10(ctx, topX, topY, topW, topH);
 			const qSpan = 6.2;
 			const pSpan = 8.4;
 			const ox = topX + topW / 2;
@@ -227117,7 +229211,7 @@ function HamiltonianMechanicsCanvas(props) {
 			ctx.restore();
 			const botY = topY + topH + pad;
 			const botH = h - botY - pad;
-			drawCard$9(ctx, topX, botY, topW, botH);
+			drawCard$10(ctx, topX, botY, topW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -227185,8 +229279,8 @@ function HamiltonianMechanicsCanvas(props) {
 			const cur = res.points[idx];
 			const halfW = (w - 48) / 2;
 			const topH = Math.round((h - 48) * .56);
-			drawCard$9(ctx, pad, pad, halfW, topH);
-			drawCard$9(ctx, 32 + halfW, pad, halfW, topH);
+			drawCard$10(ctx, pad, pad, halfW, topH);
+			drawCard$10(ctx, 32 + halfW, pad, halfW, topH);
 			const qMaxAbs = Math.max(1.5, Math.max(...res.points.map((pt) => Math.abs(pt.q))) * 1.25);
 			const pMaxAbs = Math.max(2, Math.max(...res.points.map((pt) => Math.abs(pt.p))) * 1.25);
 			const PMaxAbs = Math.max(2, Math.max(...res.points.map((pt) => Math.abs(pt.transformedP))) * 1.25);
@@ -227258,7 +229352,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const botY = 32 + topH;
 			const botH = h - botY - pad;
 			const botW = w - 32;
-			drawCard$9(ctx, pad, botY, botW, botH);
+			drawCard$10(ctx, pad, botY, botW, botH);
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -227314,7 +229408,7 @@ function HamiltonianMechanicsCanvas(props) {
 				const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const topH = Math.round((h - 48) * .62);
-				drawCard$9(ctx, pad, pad, w - 32, topH);
+				drawCard$10(ctx, pad, pad, w - 32, topH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -227380,7 +229474,7 @@ function HamiltonianMechanicsCanvas(props) {
 				ctx.restore();
 				const botY = 32 + topH;
 				const botH = h - botY - pad;
-				drawCard$9(ctx, pad, botY, w - 32, botH);
+				drawCard$10(ctx, pad, botY, w - 32, botH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -227444,7 +229538,7 @@ function HamiltonianMechanicsCanvas(props) {
 				const idx = getSampleIndex$4(props.timeS, tMax, res.points.length);
 				const cur = res.points[idx];
 				const topH = Math.round((h - 48) * .6);
-				drawCard$9(ctx, pad, pad, w - 32, topH);
+				drawCard$10(ctx, pad, pad, w - 32, topH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -227477,7 +229571,7 @@ function HamiltonianMechanicsCanvas(props) {
 				ctx.restore();
 				const botY = 32 + topH;
 				const botH = h - botY - pad;
-				drawCard$9(ctx, pad, botY, w - 32, botH);
+				drawCard$10(ctx, pad, botY, w - 32, botH);
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 11px system-ui, -apple-system, sans-serif";
@@ -227541,7 +229635,7 @@ function HamiltonianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/hamiltonianMechanics/HamiltonianMechanicsLab.tsx
-var DEFAULT_DISPLAY$9 = {
+var DEFAULT_DISPLAY$10 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -227557,7 +229651,7 @@ function getSampleIndex$3(tS, tMax, length) {
 function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims26 = SIMULATIONS.filter((s) => s.chapterId === "hamiltonian-mechanics");
 	const simConfig = sims26.find((s) => s.id === activeSimId) ?? getSimulationById("hm-phase-portrait") ?? sims26[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -228586,7 +230680,7 @@ function solveNonlinearDuffingResonance(params) {
 	};
 }
 // src/simulations/perturbationTheory/PerturbationTheoryCanvas.tsx
-function drawGrid$8(ctx, w, h, step = 32) {
+function drawGrid$9(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -228604,7 +230698,7 @@ function drawGrid$8(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$8(ctx, x, y, w, h) {
+function drawCard$9(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -228655,7 +230749,7 @@ function PerturbationTheoryCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$8(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$9(ctx, w, h);
 		const pad = 14;
 		const gap = 12;
 		const cardY = pad;
@@ -228672,7 +230766,7 @@ function PerturbationTheoryCanvas(props) {
 			const leftW = Math.round((w - 28 - gap) * .6);
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
-			drawCard$8(ctx, pad, cardY, leftW, cardH);
+			drawCard$9(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Duffing x(t)", 26, 34);
@@ -228778,7 +230872,7 @@ function PerturbationTheoryCanvas(props) {
 				ctx.fillText(`t = ${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
 				ctx.textAlign = "left";
 			}
-			drawCard$8(ctx, rightX, cardY, rightW, cardH);
+			drawCard$9(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Secular Error", rightX + 12, 34);
@@ -228854,7 +230948,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$8(ctx, pad, cardY, leftW, cardH);
+				drawCard$9(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Lindstedt vs Exact", 26, 34);
@@ -228934,7 +231028,7 @@ function PerturbationTheoryCanvas(props) {
 					ctx.fillText(`t = ${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
 					ctx.textAlign = "left";
 				}
-				drawCard$8(ctx, rightX, cardY, rightW, cardH);
+				drawCard$9(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Phase Orbit (x, v/ω)", rightX + 12, 34);
@@ -228986,7 +231080,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$8(ctx, pad, cardY, leftW, cardH);
+				drawCard$9(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Van der Pol x(t)", 26, 34);
@@ -229052,7 +231146,7 @@ function PerturbationTheoryCanvas(props) {
 				ctx.restore();
 				ctx.strokeStyle = "#94A3B8";
 				ctx.strokeRect(px0, py0, pw, ph);
-				drawCard$8(ctx, rightX, cardY, rightW, cardH);
+				drawCard$9(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Phase Limit Cycle", rightX + 12, 34);
@@ -229108,7 +231202,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$8(ctx, pad, cardY, leftW, cardH);
+				drawCard$9(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Adiabatic Action I & E", 26, 34);
@@ -229197,7 +231291,7 @@ function PerturbationTheoryCanvas(props) {
 					ctx.fillText(`${res.tMax.toFixed(0)} s`, px0 + pw, py0 + ph + 14);
 					ctx.textAlign = "left";
 				}
-				drawCard$8(ctx, rightX, cardY, rightW, cardH);
+				drawCard$9(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Phase-Space Ellipse", rightX + 12, 34);
@@ -229256,7 +231350,7 @@ function PerturbationTheoryCanvas(props) {
 				});
 				const idx = getSampleIndex$2(props.timeS, res.tMax, res.samples.length);
 				const cur = res.samples[idx];
-				drawCard$8(ctx, pad, cardY, leftW, cardH);
+				drawCard$9(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Bare J vs Canonical J'", 26, 34);
@@ -229321,7 +231415,7 @@ function PerturbationTheoryCanvas(props) {
 					ctx.fillText(hi.toFixed(2), 20, 70);
 					ctx.fillText(lo.toFixed(2), 20, py0 + ph - 2);
 				}
-				drawCard$8(ctx, rightX, cardY, rightW, cardH);
+				drawCard$9(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "700 12px system-ui, sans-serif";
 				ctx.fillText("Perturbed Phase Orbit", rightX + 12, 34);
@@ -229372,7 +231466,7 @@ function PerturbationTheoryCanvas(props) {
 			const leftW = Math.round((w - 28 - gap) * .58);
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
-			drawCard$8(ctx, pad, cardY, leftW, cardH);
+			drawCard$9(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Duffing Response A(Ω)", 26, 34);
@@ -229470,7 +231564,7 @@ function PerturbationTheoryCanvas(props) {
 				ctx.fillText(`${res.omegaMax.toFixed(1)}`, px0 + pw, py0 + ph + 14);
 				ctx.textAlign = "left";
 			}
-			drawCard$8(ctx, rightX, cardY, rightW, cardH);
+			drawCard$9(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "700 12px system-ui, sans-serif";
 			ctx.fillText("Steady-State x(t)", rightX + 12, 34);
@@ -229545,7 +231639,7 @@ function PerturbationTheoryCanvas(props) {
 	});
 }
 // src/simulations/perturbationTheory/PerturbationTheoryLab.tsx
-var DEFAULT_DISPLAY$8 = {
+var DEFAULT_DISPLAY$9 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -229561,7 +231655,7 @@ function getSampleIndex$1(tS, tMax, length) {
 function PerturbationTheoryLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims27 = SIMULATIONS.filter((s) => s.chapterId === "perturbation-theory");
 	const simConfig = sims27.find((s) => s.id === activeSimId) ?? getSimulationById("pt-regular-secular") ?? sims27[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -230848,7 +232942,7 @@ function solveChirikovStandardMap(params) {
 	};
 }
 // src/simulations/nonlinearDynamics/NonlinearDynamicsCanvas.tsx
-function drawGrid$7(ctx, w, h, step = 32) {
+function drawGrid$8(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -230866,7 +232960,7 @@ function drawGrid$7(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$7(ctx, x, y, w, h) {
+function drawCard$8(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -230917,7 +233011,7 @@ function NonlinearDynamicsCanvas(props) {
 		ctx.scale(dpr, dpr);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$7(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$8(ctx, w, h);
 		const pad = 14;
 		const gap = 12;
 		const cardY = pad;
@@ -230934,7 +233028,7 @@ function NonlinearDynamicsCanvas(props) {
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
 			const idx = getSampleIndex(props.timeS, res.tMax, res.primaryTrajectory.length);
-			drawCard$7(ctx, pad, cardY, leftW, cardH);
+			drawCard$8(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText(res.kind === "van-der-pol" ? "Van der Pol Phase Plane" : "Double-Well Phase Plane", 26, 34);
@@ -231031,7 +233125,7 @@ function NonlinearDynamicsCanvas(props) {
 				ctx.fillText("x", pad + leftW - 22, cy - 5);
 				ctx.fillText("v", cx + 6, 56);
 			}
-			drawCard$7(ctx, rightX, cardY, rightW, cardH);
+			drawCard$8(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Jacobian (τ, Δ) Plane", rightX + 12, 34);
@@ -231117,7 +233211,7 @@ function NonlinearDynamicsCanvas(props) {
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
 			const idx = getSampleIndex(props.timeS, res.tMax, res.orbit.length);
-			drawCard$7(ctx, pad, cardY, leftW, cardH);
+			drawCard$8(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText({
@@ -231168,7 +233262,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.font = "10px Inter, system-ui, sans-serif";
 			ctx.fillText("r = 0", rToX(0) + 4, 58);
 			ctx.fillText(`r = ${res.r.toFixed(2)}`, Math.min(gx1 - 46, activeRx + 5), cardY + cardH - 12);
-			drawCard$7(ctx, rightX, cardY, rightW, cardH);
+			drawCard$8(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText(res.kind === "hopf" ? "Hopf Phase Orbit" : "Live Flow x(t)", rightX + 12, 34);
@@ -231259,7 +233353,7 @@ function NonlinearDynamicsCanvas(props) {
 				const rightX = pad + leftW + gap;
 				const rightW = w - rightX - pad;
 				const idx = getSampleIndex(props.timeS, res.tMax, res.samples.length);
-				drawCard$7(ctx, pad, cardY, leftW, cardH);
+				drawCard$8(ctx, pad, cardY, leftW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 12px Inter, system-ui, sans-serif";
 				ctx.fillText("Lorenz Attractor (x, z)", 26, 34);
@@ -231303,7 +233397,7 @@ function NonlinearDynamicsCanvas(props) {
 					ctx.arc(toPxX(cur.xA), toPxZ(cur.zA), 4.8, 0, Math.PI * 2);
 					ctx.fill();
 				}
-				drawCard$7(ctx, rightX, cardY, rightW, cardH);
+				drawCard$8(ctx, rightX, cardY, rightW, cardH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 12px Inter, system-ui, sans-serif";
 				ctx.fillText("Sensitivity ln(δ / δ₀)", rightX + 12, 34);
@@ -231365,7 +233459,7 @@ function NonlinearDynamicsCanvas(props) {
 			const leftW = Math.round((w - 28 - gap) * .56);
 			const rightX = pad + leftW + gap;
 			const rightW = w - rightX - pad;
-			drawCard$7(ctx, pad, cardY, leftW, cardH);
+			drawCard$8(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Feigenbaum Cascade", 26, 34);
@@ -231399,7 +233493,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.fillText("2.5", gx0, cardY + cardH - 10);
 			ctx.fillText("3.57", rToX(3.57) - 10, cardY + cardH - 10);
 			ctx.fillText("4.0", gx1 - 16, cardY + cardH - 10);
-			drawCard$7(ctx, rightX, cardY, rightW, cardH);
+			drawCard$8(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Cobweb Map", rightX + 12, 34);
@@ -231460,7 +233554,7 @@ function NonlinearDynamicsCanvas(props) {
 			const tSpan = res.samples.length > 0 ? res.samples[res.samples.length - 1].t - res.samples[0].t : 10;
 			const idx = getSampleIndex(props.timeS, Math.max(2, tSpan), res.samples.length);
 			const cur = res.samples[idx];
-			drawCard$7(ctx, pad, cardY, leftW, cardH);
+			drawCard$8(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Driven Pendulum", 26, 34);
@@ -231490,7 +233584,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(bobX, bobY, 10, 0, Math.PI * 2);
 			ctx.fill();
-			drawCard$7(ctx, rightX, cardY, rightW, cardH);
+			drawCard$8(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Poincaré Section", rightX + 12, 34);
@@ -231547,7 +233641,7 @@ function NonlinearDynamicsCanvas(props) {
 			const rightW = w - rightX - pad;
 			const idx = getSampleIndex(props.timeS, res.tMax, res.samples.length);
 			const cur = res.samples[idx];
-			drawCard$7(ctx, pad, cardY, leftW, cardH);
+			drawCard$8(ctx, pad, cardY, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Twin Double Pendulums", 26, 34);
@@ -231605,7 +233699,7 @@ function NonlinearDynamicsCanvas(props) {
 				ctx.arc(ax2, ay2, 7.5, 0, Math.PI * 2);
 				ctx.fill();
 			}
-			drawCard$7(ctx, rightX, cardY, rightW, cardH);
+			drawCard$8(ctx, rightX, cardY, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px Inter, system-ui, sans-serif";
 			ctx.fillText("Phase Divergence", rightX + 12, 34);
@@ -231653,7 +233747,7 @@ function NonlinearDynamicsCanvas(props) {
 		const leftW = Math.round((w - 28 - gap) * .72);
 		const rightX = pad + leftW + gap;
 		const rightW = w - rightX - pad;
-		drawCard$7(ctx, pad, cardY, leftW, cardH);
+		drawCard$8(ctx, pad, cardY, leftW, cardH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 12px Inter, system-ui, sans-serif";
 		ctx.fillText("Chirikov Standard Map", 26, 34);
@@ -231676,7 +233770,7 @@ function NonlinearDynamicsCanvas(props) {
 			ctx.fillStyle = pt.isRegularHint ? "#2563EB" : "#DC2626";
 			ctx.fillRect(mapX(pt.theta), mapY(pt.p), 1.8, 1.8);
 		}
-		drawCard$7(ctx, rightX, cardY, rightW, cardH);
+		drawCard$8(ctx, rightX, cardY, rightW, cardH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 12px Inter, system-ui, sans-serif";
 		ctx.fillText("KAM Tori Share", rightX + 12, 34);
@@ -231705,7 +233799,7 @@ function NonlinearDynamicsCanvas(props) {
 	});
 }
 // src/simulations/nonlinearDynamics/NonlinearDynamicsLab.tsx
-var DEFAULT_DISPLAY$7 = {
+var DEFAULT_DISPLAY$8 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -231716,7 +233810,7 @@ var DEFAULT_DISPLAY$7 = {
 function NonlinearDynamicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims28 = SIMULATIONS.filter((s) => s.chapterId === "nonlinear-dynamics-chaos");
 	const simConfig = sims28.find((s) => s.id === activeSimId) ?? getSimulationById("nd-phase-stability") ?? sims28[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -232318,7 +234412,7 @@ function solveContinuumWaveSpeeds(input) {
 	};
 }
 // src/simulations/continuumMechanics/ContinuumMechanicsCanvas.tsx
-function drawGrid$6(ctx, w, h, step = 32) {
+function drawGrid$7(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -232336,7 +234430,7 @@ function drawGrid$6(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$6(ctx, x, y, w, h) {
+function drawCard$7(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -232406,7 +234500,7 @@ function ContinuumMechanicsCanvas(props) {
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$6(ctx, w, h);
+		if (props.displayOptions.showGrid) drawGrid$7(ctx, w, h);
 		const pad = 12;
 		if (props.mode === "cm-kinematics-strain") {
 			const animFrac = .5 + .5 * Math.sin(props.timeS * 1.3);
@@ -232418,7 +234512,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .57);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$6(ctx, pad, pad, leftW, cardH);
+			drawCard$7(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Deformation Gradient x = F X", 24, 32);
@@ -232495,7 +234589,7 @@ function ContinuumMechanicsCanvas(props) {
 				ctx.fillText("Fiber dx = F dX", defTip.x - 36, Math.max(50, defTip.y - 8));
 			}
 			const rx = 24 + leftW;
-			drawCard$6(ctx, rx, pad, rightW, cardH);
+			drawCard$7(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Finite E vs Linear ε", rx + 12, 32);
@@ -232559,7 +234653,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .5);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$6(ctx, pad, pad, leftW, cardH);
+			drawCard$7(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Cauchy Cut Plane t = σ n̂", 24, 32);
@@ -232606,7 +234700,7 @@ function ContinuumMechanicsCanvas(props) {
 				ctx.fillText(`τ_n = ${res.tauN.toFixed(1)} MPa`, 24, pad + cardH - 12);
 			}
 			const rx = 24 + leftW;
-			drawCard$6(ctx, rx, pad, rightW, cardH);
+			drawCard$7(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Mohr's Stress Circle", rx + 12, 32);
@@ -232664,7 +234758,7 @@ function ContinuumMechanicsCanvas(props) {
 				const topH = Math.round((h - 36) * .52);
 				const botH = h - 36 - topH;
 				const fullW = w - 24;
-				drawCard$6(ctx, pad, pad, fullW, topH);
+				drawCard$7(ctx, pad, pad, fullW, topH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 				ctx.fillText("Venturi Continuity (A₁v₁ = A₂v₂)", 24, 32);
@@ -232729,7 +234823,7 @@ function ContinuumMechanicsCanvas(props) {
 					}
 				}
 				const by = 24 + topH;
-				drawCard$6(ctx, pad, by, fullW, botH);
+				drawCard$7(ctx, pad, by, fullW, botH);
 				ctx.fillStyle = "#0F172A";
 				ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 				ctx.fillText("Bernoulli Trade-Off: Static p(x) vs Dynamic ½ρv²", 24, by + 20);
@@ -232772,7 +234866,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .54);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$6(ctx, pad, pad, leftW, cardH);
+			drawCard$7(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Rankine Vortex & Circulation Γ", 24, 32);
@@ -232816,7 +234910,7 @@ function ContinuumMechanicsCanvas(props) {
 			ctx.font = "bold 10px Inter, system-ui, sans-serif";
 			ctx.fillText(`Core ω_z = ${vRes.coreVorticity.toFixed(2)} s⁻¹`, 24, pad + cardH - 12);
 			const rx = 24 + leftW;
-			drawCard$6(ctx, rx, pad, rightW, cardH);
+			drawCard$7(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Speed Profile v_θ(r)", rx + 12, 32);
@@ -232859,7 +234953,7 @@ function ContinuumMechanicsCanvas(props) {
 			const leftW = Math.round((w - 36) * .58);
 			const rightW = w - 36 - leftW;
 			const cardH = h - 24;
-			drawCard$6(ctx, pad, pad, leftW, cardH);
+			drawCard$7(ctx, pad, pad, leftW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Navier-Stokes Channel u(y)", 24, 32);
@@ -232925,7 +235019,7 @@ function ContinuumMechanicsCanvas(props) {
 			ctx.font = "10px Inter, system-ui, sans-serif";
 			ctx.fillText("No-slip wall: u(-h) = 0", 26, pad + cardH - 12);
 			const rx = 24 + leftW;
-			drawCard$6(ctx, rx, pad, rightW, cardH);
+			drawCard$7(ctx, rx, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 			ctx.fillText("Shear Stress τ(y)", rx + 12, 32);
@@ -232960,7 +235054,7 @@ function ContinuumMechanicsCanvas(props) {
 		});
 		const fullW = w - 24;
 		const halfH = Math.round((h - 36) * .5);
-		drawCard$6(ctx, pad, pad, fullW, halfH);
+		drawCard$7(ctx, pad, pad, fullW, halfH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 		ctx.fillText(`Longitudinal P-Wave (c_P = ${wRes.cP.toFixed(0)} m/s)`, 24, 32);
@@ -232981,7 +235075,7 @@ function ContinuumMechanicsCanvas(props) {
 			ctx.stroke();
 		}
 		const by = 24 + halfH;
-		drawCard$6(ctx, pad, by, fullW, halfH);
+		drawCard$7(ctx, pad, by, fullW, halfH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 11.5px Inter, system-ui, sans-serif";
 		ctx.fillText(`Transverse Shear S-Wave (c_S = ${wRes.cS.toFixed(0)} m/s)`, 24, by + 20);
@@ -233022,7 +235116,7 @@ function ContinuumMechanicsCanvas(props) {
 	});
 }
 // src/simulations/continuumMechanics/ContinuumMechanicsLab.tsx
-var DEFAULT_DISPLAY$6 = {
+var DEFAULT_DISPLAY$7 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -233033,7 +235127,7 @@ var DEFAULT_DISPLAY$6 = {
 function ContinuumMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims29 = SIMULATIONS.filter((s) => s.chapterId === "continuum-mechanics");
 	const simConfig = sims29.find((s) => s.id === activeSimId) ?? getSimulationById("cm-kinematics-strain") ?? sims29[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -233465,7 +235559,7 @@ function solveRelativisticDynamics(input) {
 	};
 }
 // src/simulations/specialRelativity/SpecialRelativityCanvas.tsx
-function drawGrid$5(ctx, w, h, step = 32) {
+function drawGrid$6(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -233483,7 +235577,7 @@ function drawGrid$5(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$5(ctx, x, y, w, h) {
+function drawCard$6(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -233557,7 +235651,7 @@ function SpecialRelativityCanvas(props) {
 		const H = size.height;
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, W, H);
-		if (props.displayOptions.showGrid) drawGrid$5(ctx, W, H, 32);
+		if (props.displayOptions.showGrid) drawGrid$6(ctx, W, H, 32);
 		if (props.mode === "sr-lorentz-minkowski") {
 			const res = solveLorentzBoost({
 				x: props.eventX,
@@ -233567,7 +235661,7 @@ function SpecialRelativityCanvas(props) {
 			const pad = 16;
 			const plotW = W - 32;
 			const plotH = H - 32;
-			drawCard$5(ctx, pad, pad, plotW, plotH);
+			drawCard$6(ctx, pad, pad, plotW, plotH);
 			const cx = pad + plotW * .5;
 			const cy = pad + plotH * .54;
 			const range = 7.5;
@@ -233713,7 +235807,7 @@ function SpecialRelativityCanvas(props) {
 			const leftW = (W - 48) * .42;
 			const rightX = 32 + leftW;
 			const rightW = W - rightX - pad;
-			drawCard$5(ctx, pad, pad, leftW, topH);
+			drawCard$6(ctx, pad, pad, leftW, topH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText(`Rest Light Clock (τ₀ = ${props.properTimeTau.toFixed(2)} s)`, 30, 38);
@@ -233737,7 +235831,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(midX, photonRestY, 6, 0, Math.PI * 2);
 			ctx.fill();
-			drawCard$5(ctx, rightX, pad, rightW, topH);
+			drawCard$6(ctx, rightX, pad, rightW, topH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText(`Moving Clock (β = ${res.beta.toFixed(2)}, γ = ${res.gamma.toFixed(2)}, Δt = ${res.dilatedTimeT.toFixed(2)} s)`, rightX + 14, 38);
@@ -233775,7 +235869,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(clockCenter, py, 6, 0, Math.PI * 2);
 			ctx.fill();
-			drawCard$5(ctx, pad, botY, W - 32, botH);
+			drawCard$6(ctx, pad, botY, W - 32, botH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText(`Length Contraction: Rest L₀ = ${props.properLengthL0.toFixed(0)} m vs Moving L = L₀/γ = ${res.contractedLengthL.toFixed(1)} m`, 30, botY + 22);
@@ -233813,7 +235907,7 @@ function SpecialRelativityCanvas(props) {
 			const pad = 16;
 			const cardW = (W - 48) / 2;
 			const cardH = H - 32;
-			drawCard$5(ctx, pad, pad, cardW, cardH);
+			drawCard$6(ctx, pad, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Velocity Sum: u/c vs Frame β", 28, 38);
@@ -233876,7 +235970,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.font = "bold 11px system-ui, sans-serif";
 			ctx.fillText(`u = ${velRes.relativisticSumC.toFixed(3)}c`, 68, gy + gh - 12);
 			const rx = 32 + cardW;
-			drawCard$5(ctx, rx, pad, cardW, cardH);
+			drawCard$6(ctx, rx, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Momentum p/(m₀c) vs Classical β", rx + 12, 38);
@@ -233935,7 +236029,7 @@ function SpecialRelativityCanvas(props) {
 			const pad = 16;
 			const cardW = (W - 48) / 2;
 			const cardH = H - 32;
-			drawCard$5(ctx, pad, pad, cardW, cardH);
+			drawCard$6(ctx, pad, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Energy-Momentum Mass Shell", 28, 38);
@@ -233992,7 +236086,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.fillStyle = "#DC2626";
 			ctx.fillText(`E = ${eCur.toFixed(2)} MeV`, 68, 92);
 			const rx = 32 + cardW;
-			drawCard$5(ctx, rx, pad, cardW, cardH);
+			drawCard$6(ctx, rx, pad, cardW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px system-ui, sans-serif";
 			ctx.fillText("Low-Speed K & Hyperbolic v(t)", rx + 12, 38);
@@ -234097,7 +236191,7 @@ function SpecialRelativityCanvas(props) {
 	});
 }
 // src/simulations/specialRelativity/SpecialRelativityLab.tsx
-var DEFAULT_DISPLAY$5 = {
+var DEFAULT_DISPLAY$6 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -234108,7 +236202,7 @@ var DEFAULT_DISPLAY$5 = {
 function SpecialRelativityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims30 = SIMULATIONS.filter((s) => s.chapterId === "special-relativity");
 	const simConfig = sims30.find((s) => s.id === activeSimId) ?? getSimulationById("sr-lorentz-minkowski") ?? sims30[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -234571,7 +236665,7 @@ function solveErgodicAndEntropy(input) {
 	};
 }
 // src/simulations/statisticalMechanics/StatisticalMechanicsCanvas.tsx
-function drawGrid$4(ctx, w, h, step = 32) {
+function drawGrid$5(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -234589,7 +236683,7 @@ function drawGrid$4(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$4(ctx, x, y, w, h) {
+function drawCard$5(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -234637,7 +236731,7 @@ function StatisticalMechanicsCanvas(props) {
 		const H = size.height;
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, W, H);
-		if (props.displayOptions.showGrid) drawGrid$4(ctx, W, H, 32);
+		if (props.displayOptions.showGrid) drawGrid$5(ctx, W, H, 32);
 		const pad = 16;
 		if (props.mode === "sm-phase-liouville") {
 			const tAnim = props.timeS % 12;
@@ -234653,8 +236747,8 @@ function StatisticalMechanicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .62);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$4(ctx, pad, pad, leftW, cardH);
-			drawCard$4(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 13px sans-serif";
 			ctx.fillText("Phase Plane (q, p) & Liouville Flow", 30, 40);
@@ -234811,8 +236905,8 @@ function StatisticalMechanicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .54);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$4(ctx, pad, pad, leftW, cardH);
-			drawCard$4(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 13px sans-serif";
 			const leftTitle = props.ensembleMode === "microcanonical" ? "Microstate Multiplicity ln Ω(N, n_L)" : "Boltzmann Level Weights P_n";
@@ -234944,8 +237038,8 @@ function StatisticalMechanicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .62);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$4(ctx, pad, pad, leftW, cardH);
-			drawCard$4(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 13px sans-serif";
 			ctx.fillText("Maxwell–Boltzmann Speed Distribution f(v)", 30, 40);
@@ -235060,8 +237154,8 @@ function StatisticalMechanicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .48);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$4(ctx, pad, pad, leftW, cardH);
-			drawCard$4(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$5(ctx, pad, pad, leftW, cardH);
+			drawCard$5(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 13px sans-serif";
 			ctx.fillText(erg.isCommensurate ? "Commensurate Orbit (Locked)" : "Irrational Torus (Ergodic)", 30, 40);
@@ -235155,7 +237249,7 @@ function StatisticalMechanicsCanvas(props) {
 	});
 }
 // src/simulations/statisticalMechanics/StatisticalMechanicsLab.tsx
-var DEFAULT_DISPLAY$4 = {
+var DEFAULT_DISPLAY$5 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -235166,7 +237260,7 @@ var DEFAULT_DISPLAY$4 = {
 function StatisticalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims31 = SIMULATIONS.filter((s) => s.chapterId === "statistical-mechanics");
 	const simConfig = sims31.find((s) => s.id === activeSimId) ?? getSimulationById("sm-phase-liouville") ?? sims31[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -235896,7 +237990,7 @@ function solveCentralForceAndChaos(input) {
 	};
 }
 // src/simulations/numericalMethods/NumericalMethodsCanvas.tsx
-function drawGrid$3(ctx, w, h, step = 32) {
+function drawGrid$4(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -235914,7 +238008,7 @@ function drawGrid$3(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$3(ctx, x, y, w, h) {
+function drawCard$4(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -235962,7 +238056,7 @@ function NumericalMethodsCanvas(props) {
 		const H = size.height;
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, W, H);
-		if (props.displayOptions.showGrid) drawGrid$3(ctx, W, H, 32);
+		if (props.displayOptions.showGrid) drawGrid$4(ctx, W, H, 32);
 		const pad = 16;
 		if (props.mode === "nm-euler-rk4") {
 			const res = solveEulerVsRk4({
@@ -235973,8 +238067,8 @@ function NumericalMethodsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .58);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$3(ctx, pad, pad, leftW, cardH);
-			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$4(ctx, pad, pad, leftW, cardH);
+			drawCard$4(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px sans-serif";
 			ctx.fillText("Oscillator x(t): Euler, Heun & RK4", 30, 40);
@@ -236129,8 +238223,8 @@ function NumericalMethodsCanvas(props) {
 			const topH = Math.floor((H - 48) * .57);
 			const botH = H - 48 - topH;
 			const fullW = W - 32;
-			drawCard$3(ctx, pad, pad, fullW, topH);
-			drawCard$3(ctx, pad, 32 + topH, fullW, botH);
+			drawCard$4(ctx, pad, pad, fullW, topH);
+			drawCard$4(ctx, pad, 32 + topH, fullW, botH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 13px sans-serif";
 			ctx.fillText("Nonlinear Duffing Oscillator x(t) & Adaptive Mesh Points", 30, 40);
@@ -236219,8 +238313,8 @@ function NumericalMethodsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .58);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$3(ctx, pad, pad, leftW, cardH);
-			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$4(ctx, pad, pad, leftW, cardH);
+			drawCard$4(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px sans-serif";
 			ctx.fillText("Relative Energy Drift ΔE / E₀", 30, 40);
@@ -236315,8 +238409,8 @@ function NumericalMethodsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .48);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$3(ctx, pad, pad, leftW, cardH);
-			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$4(ctx, pad, pad, leftW, cardH);
+			drawCard$4(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 12px sans-serif";
 			ctx.fillText("Kepler Orbit: Verlet vs. Euler", 30, 40);
@@ -236427,7 +238521,7 @@ function NumericalMethodsCanvas(props) {
 	});
 }
 // src/simulations/numericalMethods/NumericalMethodsLab.tsx
-var DEFAULT_DISPLAY$3 = {
+var DEFAULT_DISPLAY$4 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -236438,7 +238532,7 @@ var DEFAULT_DISPLAY$3 = {
 function NumericalMethodsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims32 = SIMULATIONS.filter((s) => s.chapterId === "numerical-methods");
 	const simConfig = sims32.find((s) => s.id === activeSimId) ?? getSimulationById("nm-euler-rk4") ?? sims32[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -237112,7 +239206,7 @@ function computeStructureAndTransport(input) {
 	};
 }
 // src/simulations/molecularDynamics/MolecularDynamicsCanvas.tsx
-function drawGrid$2(ctx, w, h, step = 32) {
+function drawGrid$3(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -237130,7 +239224,7 @@ function drawGrid$2(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$2(ctx, x, y, w, h) {
+function drawCard$3(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -237178,7 +239272,7 @@ function MolecularDynamicsCanvas(props) {
 		const H = size.height;
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, W, H);
-		if (props.displayOptions.showGrid) drawGrid$2(ctx, W, H, 32);
+		if (props.displayOptions.showGrid) drawGrid$3(ctx, W, H, 32);
 		const pad = 16;
 		if (props.mode === "md-lennard-jones-forces") {
 			const res = evaluateLJCoulomb({
@@ -237191,8 +239285,8 @@ function MolecularDynamicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .56);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$2(ctx, pad, pad, leftW, cardH);
-			drawCard$2(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
 			const lx = 58;
 			const ly = 60;
 			const lw = leftW - 58;
@@ -237318,8 +239412,8 @@ function MolecularDynamicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .52);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$2(ctx, pad, pad, leftW, cardH);
-			drawCard$2(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText(props.usePbc ? "2D LJ Periodic Box (PBC)" : "2D LJ Reflecting Box", 30, 40);
@@ -237448,8 +239542,8 @@ function MolecularDynamicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .5);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$2(ctx, pad, pad, leftW, cardH);
-			drawCard$2(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
 			const lx = 58;
 			const ly = 60;
 			const lw = leftW - 58;
@@ -237562,8 +239656,8 @@ function MolecularDynamicsCanvas(props) {
 			const leftW = Math.floor((W - 48) * .5);
 			const rightW = W - 48 - leftW;
 			const cardH = H - 32;
-			drawCard$2(ctx, pad, pad, leftW, cardH);
-			drawCard$2(ctx, 32 + leftW, pad, rightW, cardH);
+			drawCard$3(ctx, pad, pad, leftW, cardH);
+			drawCard$3(ctx, 32 + leftW, pad, rightW, cardH);
 			const lx = 58;
 			const ly = 60;
 			const lw = leftW - 58;
@@ -237681,7 +239775,7 @@ function MolecularDynamicsCanvas(props) {
 	});
 }
 // src/simulations/molecularDynamics/MolecularDynamicsLab.tsx
-var DEFAULT_DISPLAY$2 = {
+var DEFAULT_DISPLAY$3 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -237692,7 +239786,7 @@ var DEFAULT_DISPLAY$2 = {
 function MolecularDynamicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims33 = SIMULATIONS.filter((s) => s.chapterId === "molecular-dynamics");
 	const simConfig = sims33.find((s) => s.id === activeSimId) ?? getSimulationById("md-lennard-jones-forces") ?? sims33[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -238627,7 +240721,7 @@ function simulatePerturbationsAndResonance(input) {
 	};
 }
 // src/simulations/celestialMechanics/CelestialMechanicsCanvas.tsx
-function drawGrid$1(ctx, w, h, step = 32) {
+function drawGrid$2(ctx, w, h, step = 32) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -238645,7 +240739,7 @@ function drawGrid$1(ctx, w, h, step = 32) {
 	}
 	ctx.restore();
 }
-function drawCard$1(ctx, x, y, w, h) {
+function drawCard$2(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -238693,7 +240787,7 @@ function CelestialMechanicsCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid$1(ctx, w, h, 36);
+		if (props.displayOptions.showGrid) drawGrid$2(ctx, w, h, 36);
 		const pad = 16;
 		const gap = 14;
 		const leftW = Math.round((w - 32 - gap) * .53);
@@ -238708,8 +240802,8 @@ function CelestialMechanicsCanvas(props) {
 				totalTime: props.nbodyTimeSpan,
 				dt: .005
 			});
-			drawCard$1(ctx, pad, pad, leftW, cardH);
-			drawCard$1(ctx, rightX, pad, rightW, cardH);
+			drawCard$2(ctx, pad, pad, leftW, cardH);
+			drawCard$2(ctx, rightX, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText("Barycentric N-Body Orbits", 28, 37);
@@ -238841,8 +240935,8 @@ function CelestialMechanicsCanvas(props) {
 				jacobiC: props.jacobiC,
 				preset: props.cr3bpPreset
 			});
-			drawCard$1(ctx, pad, pad, leftW, cardH);
-			drawCard$1(ctx, rightX, pad, rightW, cardH);
+			drawCard$2(ctx, pad, pad, leftW, cardH);
+			drawCard$2(ctx, rightX, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText("CR3BP Synodic & Hill Regions", 28, 37);
@@ -238966,8 +241060,8 @@ function CelestialMechanicsCanvas(props) {
 				phaseLagDeg: props.phaseLagDeg,
 				eccentricity: props.tideEccentricity
 			});
-			drawCard$1(ctx, pad, pad, leftW, cardH);
-			drawCard$1(ctx, rightX, pad, rightW, cardH);
+			drawCard$2(ctx, pad, pad, leftW, cardH);
+			drawCard$2(ctx, rightX, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText("Roche Zone & Tidal Bulge", 28, 37);
@@ -239090,8 +241184,8 @@ function CelestialMechanicsCanvas(props) {
 			planetMassSumRatio: props.planetMassSumRatio,
 			semiMajorGapRatio: props.semiMajorGapRatio
 		});
-		drawCard$1(ctx, pad, pad, leftW, cardH);
-		drawCard$1(ctx, rightX, pad, rightW, cardH);
+		drawCard$2(ctx, pad, pad, leftW, cardH);
+		drawCard$2(ctx, rightX, pad, rightW, cardH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 11.5px sans-serif";
 		ctx.fillText("Secular Kozai & J₂ Precession", 28, 37);
@@ -239215,7 +241309,7 @@ function CelestialMechanicsCanvas(props) {
 	});
 }
 // src/simulations/celestialMechanics/CelestialMechanicsLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$2 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -239226,7 +241320,7 @@ var DEFAULT_DISPLAY$1 = {
 function CelestialMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims34 = SIMULATIONS.filter((s) => s.chapterId === "celestial-mechanics");
 	const simConfig = sims34.find((s) => s.id === activeSimId) ?? getSimulationById("cel-nbody-three-body") ?? sims34[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -240297,7 +242391,7 @@ function simulateAerospaceControl(params) {
 	};
 }
 // src/simulations/advancedRigidBody/AdvancedRigidBodyCanvas.tsx
-function drawGrid(ctx, w, h, step = 36) {
+function drawGrid$1(ctx, w, h, step = 36) {
 	ctx.save();
 	ctx.strokeStyle = "#E2E8F0";
 	ctx.lineWidth = 1;
@@ -240315,7 +242409,7 @@ function drawGrid(ctx, w, h, step = 36) {
 	}
 	ctx.restore();
 }
-function drawCard(ctx, x, y, w, h) {
+function drawCard$1(ctx, x, y, w, h) {
 	ctx.save();
 	ctx.fillStyle = "#FFFFFF";
 	ctx.strokeStyle = "#CBD5E1";
@@ -240342,7 +242436,7 @@ function project3D(v, cx, cy, scale, yaw = -.62, pitch = .42) {
 		depth
 	};
 }
-function drawArrow2D(ctx, x1, y1, x2, y2, color, lineWidth = 2) {
+function drawArrow2D$1(ctx, x1, y1, x2, y2, color, lineWidth = 2) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -240403,7 +242497,7 @@ function AdvancedRigidBodyCanvas(props) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.fillStyle = "#F8FAFC";
 		ctx.fillRect(0, 0, w, h);
-		if (props.displayOptions.showGrid) drawGrid(ctx, w, h, 36);
+		if (props.displayOptions.showGrid) drawGrid$1(ctx, w, h, 36);
 		const pad = 16;
 		const gap = 14;
 		const leftW = Math.round((w - 32 - gap) * .53);
@@ -240417,8 +242511,8 @@ function AdvancedRigidBodyCanvas(props) {
 				thetaDeg: props.thetaDeg,
 				psiDeg: props.psiDeg
 			});
-			drawCard(ctx, pad, pad, leftW, cardH);
-			drawCard(ctx, rightX, pad, rightW, cardH);
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, rightX, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText("3D Body Frame & Gimbal Rings (SLERP)", 28, 37);
@@ -240615,7 +242709,7 @@ function AdvancedRigidBodyCanvas(props) {
 			ctx.restore();
 			for (const b of bodyBasis) {
 				const pRot = project3D(rotateVecByQuat(qNow, b.v), cx, cy, scale);
-				drawArrow2D(ctx, cx, cy, pRot.x, pRot.y, b.color, 2.3);
+				drawArrow2D$1(ctx, cx, cy, pRot.x, pRot.y, b.color, 2.3);
 				if (props.displayOptions.showVectorLabels) {
 					ctx.fillStyle = b.color;
 					ctx.font = "bold 10.5px sans-serif";
@@ -240704,8 +242798,8 @@ function AdvancedRigidBodyCanvas(props) {
 				totalTime: 10,
 				dt: .015
 			});
-			drawCard(ctx, pad, pad, leftW, cardH);
-			drawCard(ctx, rightX, pad, rightW, cardH);
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, rightX, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText("Poinsot Inertia Ellipsoid & Polhode", 28, 37);
@@ -240814,7 +242908,7 @@ function AdvancedRigidBodyCanvas(props) {
 					y: cur.wy,
 					z: cur.wz
 				}, cx, cy, scale);
-				drawArrow2D(ctx, cx, cy, pTip.x, pTip.y, "#0F172A", 2.4);
+				drawArrow2D$1(ctx, cx, cy, pTip.x, pTip.y, "#0F172A", 2.4);
 				ctx.fillStyle = sim.isIntermediateAxisDominant ? "#BE123C" : "#1D4ED8";
 				ctx.beginPath();
 				ctx.arc(pTip.x, pTip.y, 4.5, 0, Math.PI * 2);
@@ -240922,8 +243016,8 @@ function AdvancedRigidBodyCanvas(props) {
 				totalTime: 8,
 				dt: .004
 			});
-			drawCard(ctx, pad, pad, leftW, cardH);
-			drawCard(ctx, rightX, pad, rightW, cardH);
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, rightX, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText("3D Heavy Top & Nutation Trace", 28, 37);
@@ -241123,8 +243217,8 @@ function AdvancedRigidBodyCanvas(props) {
 				spinRate: props.spinRateW0,
 				totalTime: 12
 			});
-			drawCard(ctx, pad, pad, leftW, cardH);
-			drawCard(ctx, rightX, pad, rightW, cardH);
+			drawCard$1(ctx, pad, pad, leftW, cardH);
+			drawCard$1(ctx, rightX, pad, rightW, cardH);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 11.5px sans-serif";
 			ctx.fillText("Explorer-1 Spin Axis & Nutation Cone", 28, 37);
@@ -241134,7 +243228,7 @@ function AdvancedRigidBodyCanvas(props) {
 			const frac = (props.timeS * .14 % 1 + 1) % 1;
 			const idx = Math.min(sim.samples.length - 1, Math.floor(frac * (sim.samples.length - 1)));
 			const cur = sim.samples[idx] ?? sim.samples[0];
-			drawArrow2D(ctx, cx, cy + 75, cx, cy - 95, "#64748B", 1.6);
+			drawArrow2D$1(ctx, cx, cy + 75, cx, cy - 95, "#64748B", 1.6);
 			ctx.fillStyle = "#475569";
 			ctx.font = "bold 10px sans-serif";
 			ctx.fillText("L (const)", cx - 54, cy - 86);
@@ -241165,7 +243259,7 @@ function AdvancedRigidBodyCanvas(props) {
 				ctx.fillRect(-52, -16, 34, 14);
 				ctx.fillRect(18, -16, 34, 14);
 				ctx.restore();
-				drawArrow2D(ctx, cx, cy, tipX, tipY, "#2563EB", 2.2);
+				drawArrow2D$1(ctx, cx, cy, tipX, tipY, "#2563EB", 2.2);
 				ctx.fillStyle = "#2563EB";
 				ctx.font = "bold 10px sans-serif";
 				const spinLabelX = Math.min(pad + leftW - 72, Math.max(cx + 8, tipX + 6));
@@ -241221,8 +243315,8 @@ function AdvancedRigidBodyCanvas(props) {
 			dampingKd: props.controlKd,
 			totalTime: 14
 		});
-		drawCard(ctx, pad, pad, leftW, cardH);
-		drawCard(ctx, rightX, pad, rightW, cardH);
+		drawCard$1(ctx, pad, pad, leftW, cardH);
+		drawCard$1(ctx, rightX, pad, rightW, cardH);
 		ctx.fillStyle = "#0F172A";
 		ctx.font = "bold 11.5px sans-serif";
 		ctx.fillText(aeroMode === "reaction-wheel-slew" ? "Spacecraft Reaction Wheel Slew" : "Gravity-Gradient Libration", 28, 37);
@@ -241363,7 +243457,7 @@ function AdvancedRigidBodyCanvas(props) {
 	});
 }
 // src/simulations/advancedRigidBody/AdvancedRigidBodyLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$1 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -241374,7 +243468,7 @@ var DEFAULT_DISPLAY = {
 function AdvancedRigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims35 = SIMULATIONS.filter((s) => s.chapterId === "advanced-rigid-body-dynamics");
 	const simConfig = sims35.find((s) => s.id === activeSimId) ?? getSimulationById("arg-attitude-kinematics") ?? sims35[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -241903,12 +243997,1427 @@ function AdvancedRigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle
 		onNavigateTopic: onNavigateTopicTitle
 	});
 }
+// src/services/physics/contactImpactMath.ts
+function getShapeInertiaFactor(shape) {
+	switch (shape) {
+		case "solid-sphere": return .4;
+		case "solid-disk": return .5;
+		case "hollow-sphere": return 2 / 3;
+		case "hollow-ring": return 1;
+	}
+}
+function simulateSignoriniFriction(input) {
+	const dt = input.dt ?? .01;
+	const steps = Math.max(20, Math.round(input.totalTime / dt));
+	const theta = input.inclineDeg * Math.PI / 180;
+	const gN = input.gravity * Math.cos(theta);
+	const gT = input.gravity * Math.sin(theta);
+	const steadyNormalForce = Math.max(0, input.mass * gN);
+	const maxFrictionStatic = input.muStatic * steadyNormalForce;
+	const requiredTangentialForce = input.mass * gT + input.externalTangentialForce;
+	const slipRatio = maxFrictionStatic > 1e-6 ? Math.abs(requiredTangentialForce) / maxFrictionStatic : 99;
+	const criticalAngleDeg = Math.atan(input.muStatic) * 180 / Math.PI;
+	const willSlip = Math.abs(requiredTangentialForce) > maxFrictionStatic + 1e-9;
+	let gap = Math.max(0, input.initialGap);
+	let vn = input.initialVelN;
+	let pt = 0;
+	let vt = input.initialVelT;
+	const samples = [];
+	let complementarityProductMax = 0;
+	const cContact = 1.65 * Math.sqrt(Math.max(1, input.mass * input.complianceStiffness));
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dt;
+		const gapTrial = gap + vn * dt - .5 * gN * dt * dt;
+		let lambdaN = 0;
+		let fFriction = 0;
+		let regime = "separated";
+		if (gap <= 1e-4 && gapTrial <= 1e-5) {
+			const penetration = Math.max(0, -gapTrial);
+			lambdaN = Math.max(0, input.mass * gN + (penetration > 0 ? input.complianceStiffness * penetration - cContact * vn : -input.mass * (vn / dt) * .25));
+			if (gap <= 0) lambdaN = Math.max(0, input.mass * gN + Math.max(0, -vn) * input.mass * 25);
+			const fDrive = input.mass * gT + input.externalTangentialForce;
+			const staticCap = input.muStatic * lambdaN;
+			const kineticCap = input.muKinetic * lambdaN;
+			if (Math.abs(vt) < .001 && Math.abs(fDrive) <= staticCap) {
+				fFriction = -fDrive;
+				vt = 0;
+				regime = "stick";
+			} else {
+				fFriction = -(Math.abs(vt) >= .001 ? Math.sign(vt) : Math.sign(fDrive || 1)) * kineticCap;
+				regime = "slip";
+			}
+			gap = 0;
+			vn = 0;
+		} else {
+			lambdaN = 0;
+			fFriction = 0;
+			regime = "separated";
+		}
+		const compProd = Math.abs(gap * lambdaN);
+		if (compProd > complementarityProductMax) complementarityProductMax = compProd;
+		samples.push({
+			t,
+			gap,
+			velN: vn,
+			posT: pt,
+			velT: vt,
+			normalForce: lambdaN,
+			frictionForce: fFriction,
+			regime
+		});
+		if (i < steps) {
+			if (regime === "separated") {
+				const vnNext = vn - gN * dt;
+				const gapNext = gap + .5 * (vn + vnNext) * dt;
+				if (gapNext <= 0) {
+					gap = 0;
+					vn = 0;
+				} else {
+					gap = gapNext;
+					vn = vnNext;
+				}
+			}
+			const at = (input.mass * gT + input.externalTangentialForce + fFriction) / input.mass;
+			if (regime === "stick") vt = 0;
+			else {
+				const vtNext = vt + at * dt;
+				if (regime === "slip" && vt !== 0 && Math.sign(vtNext) !== Math.sign(vt) && Math.abs(input.mass * gT + input.externalTangentialForce) <= input.muStatic * lambdaN) vt = 0;
+				else vt = vtNext;
+				pt += .5 * (samples[samples.length - 1].velT + vt) * dt;
+			}
+		}
+	}
+	return {
+		samples,
+		steadyNormalForce,
+		maxFrictionStatic,
+		requiredTangentialForce,
+		slipRatio,
+		criticalAngleDeg,
+		willSlip,
+		complementarityProductMax
+	};
+}
+/**
+* Solves 2D planar eccentric rigid-body impact against a fixed rough plane (z-axis rotation, +y outward normal, +x tangent).
+* Contact point velocity: v_n = v_{cy}, v_t = v_{cx} + d * omega (with lever arm r_c = (0, -R) + horizontal offset d,
+* generalized here so normal impulse P_n creates torque +d * P_n and tangential impulse P_t along +x yields Delassus matrix:
+*   W_nn = 1/m + d^2/I,   W_tt = 1/m + h^2/I (taking lever height h=R=0.4m for typical rigid body),  W_nt = -(d*h)/I).
+* Here we adopt the clean canonical eccentric rod/body Delassus inverse-inertia formulation:
+*   r_c = (d, -h) relative to CM =>
+*     dv_n/dt_imp = W_nn P_n + W_nt P_t
+*     dv_t/dt_imp = W_nt P_n + W_tt P_t
+* where W_nn = 1/m + d^2/I, W_tt = 1/m + h^2/I, W_nt = (d * h) / I (choosing sign convention r_c x n = d, r_c x t = h).
+* Wait: let's keep standard right-handed coordinates:
+*   r_c = (d, -h, 0), n = (0, 1, 0), t = (1, 0, 0).
+*   Velocity at contact: v_c = v_cm + omega x r_c = (v_x + omega * h, v_y + omega * d).
+*   Impulse J = (P_t, P_n, 0):
+*     dv_x = P_t / m, dv_y = P_n / m
+*     d(omega) = (r_c x J)_z / I = (d * P_n - (-h) * P_t) / I = (d * P_n + h * P_t) / I.
+*   Therefore:
+*     dv_n = dv_y + d * d(omega) = (1/m + d^2/I) P_n + (d*h/I) P_t
+*     dv_t = dv_x + h * d(omega) = (d*h/I) P_n + (1/m + h^2/I) P_t
+* Notice that W = [[W_nn, W_nt], [W_nt, W_tt]] is symmetric positive definite!
+* That cleanly exposes Painlevé / Stronge slip-reversal coupling where W_nt != 0 makes Newton's law violate energy conservation
+* for rough eccentric impacts while Stronge's energetic restitution guarantees deltaKE <= 0!
+*/
+function solveEccentricImpact(input) {
+	const m = Math.max(.05, input.mass);
+	const I = Math.max(1e-4, input.inertia);
+	const d = input.impactOffset;
+	const h = .45;
+	const Wnn = 1 / m + d * d / I;
+	const Wtt = 1 / m + h * h / I;
+	const Wnt = d * h / I;
+	const mEff = 1 / Wnn;
+	const vn0 = -Math.abs(input.vnPre);
+	const vt0 = input.vtPre + h * input.omegaPre;
+	const vy0 = vn0 - d * input.omegaPre;
+	const vx0 = vt0 - h * input.omegaPre;
+	const omega0 = input.omegaPre;
+	const kePre = .5 * m * (vx0 * vx0 + vy0 * vy0) + .5 * I * omega0 * omega0;
+	const steps = 400;
+	const dPnGuess = Math.max(1e-4, Math.abs(vn0) / Wnn * (1 / 120));
+	let vn = vn0;
+	let vt = vt0;
+	let pn = 0;
+	let pt = 0;
+	let workNc = 0;
+	let workNr = 0;
+	let pnComp = 0;
+	let phase = "compression";
+	let slipReversed = false;
+	let stuckAtSomePoint = false;
+	const trajectory = [{
+		pn: 0,
+		pt: 0,
+		vn: vn0,
+		vt: vt0,
+		workN: 0
+	}];
+	const advanceStep = (dpn) => {
+		const vnOld = vn;
+		const vtOld = vt;
+		const dptStick = -(Wnt / Wtt) * dpn;
+		let dpt = 0;
+		if (Math.abs(vt) <= 1e-5) {
+			stuckAtSomePoint = true;
+			if (Math.abs(dptStick) <= input.muFriction * dpn) dpt = dptStick;
+			else dpt = Math.sign(dptStick) * input.muFriction * dpn;
+		} else {
+			const slipDir = Math.sign(vt);
+			const dptMax = -slipDir * input.muFriction * dpn;
+			const dvtFull = Wnt * dpn + Wtt * dptMax;
+			if (vt + dvtFull === 0 || Math.sign(vt + dvtFull) !== slipDir) {
+				stuckAtSomePoint = true;
+				if (Math.abs(dptStick) <= input.muFriction * dpn) {
+					dpt = -vt / Wtt - Wnt / Wtt * dpn;
+					if (Math.abs(dpt) > input.muFriction * dpn) dpt = Math.sign(dpt) * input.muFriction * dpn;
+				} else {
+					slipReversed = true;
+					dpt = Math.sign(dptStick) * input.muFriction * dpn;
+				}
+			} else dpt = dptMax;
+		}
+		const dvn = Wnn * dpn + Wnt * dpt;
+		const dvt = Wnt * dpn + Wtt * dpt;
+		vn += dvn;
+		vt += dvt;
+		if (Math.abs(vt) < 1e-5 && Math.abs(dptStick) <= input.muFriction * dpn) vt = 0;
+		else if (vtOld !== 0 && Math.sign(vt) !== Math.sign(vtOld) && Math.abs(vt) > 1e-4) slipReversed = true;
+		pn += dpn;
+		pt += dpt;
+		const dwN = .5 * (vnOld + vn) * dpn;
+		if (phase === "compression") workNc += dwN;
+		else workNr += dwN;
+	};
+	const maxIter = 5e3;
+	for (let iter = 0; iter < maxIter && vn < 0; iter++) {
+		advanceStep(Math.min(dPnGuess, Math.max(1e-6, -vn / Wnn)));
+		if (iter % Math.max(1, Math.floor(steps / 40)) === 0) trajectory.push({
+			pn,
+			pt,
+			vn,
+			vt,
+			workN: workNc
+		});
+	}
+	pnComp = pn;
+	trajectory.push({
+		pn,
+		pt,
+		vn,
+		vt,
+		workN: workNc
+	});
+	phase = "restitution";
+	const e = Math.max(0, Math.min(1, input.restitution));
+	const vnTargetNewton = -e * vn0;
+	const pnTotalPoisson = (1 + e) * pnComp;
+	const workTargetStronge = e * e * Math.abs(workNc);
+	if (e > 0) for (let iter = 0; iter < maxIter; iter++) {
+		if (input.law === "newton" && vn >= vnTargetNewton) break;
+		if (input.law === "poisson" && pn >= pnTotalPoisson) break;
+		if (input.law === "stronge" && workNr >= workTargetStronge) break;
+		let stepDpn = dPnGuess;
+		if (input.law === "poisson") stepDpn = Math.min(stepDpn, Math.max(1e-7, pnTotalPoisson - pn));
+		else if (input.law === "newton") stepDpn = Math.min(stepDpn, Math.max(1e-7, (vnTargetNewton - vn) / Wnn));
+		else {
+			const remW = Math.max(0, workTargetStronge - workNr);
+			if (vn > 1e-5) stepDpn = Math.min(stepDpn, Math.max(1e-7, remW / vn));
+		}
+		advanceStep(stepDpn);
+		if (iter % Math.max(1, Math.floor(steps / 40)) === 0) trajectory.push({
+			pn,
+			pt,
+			vn,
+			vt,
+			workN: workNc + workNr
+		});
+		if (vn <= 0 && iter > 20) break;
+	}
+	trajectory.push({
+		pn,
+		pt,
+		vn,
+		vt,
+		workN: workNc + workNr
+	});
+	const vxPost = vx0 + pt / m;
+	const vyPost = vy0 + pn / m;
+	const omegaPost = omega0 + (d * pn + h * pt) / I;
+	const kePost = .5 * m * (vxPost * vxPost + vyPost * vyPost) + .5 * I * omegaPost * omegaPost;
+	const energyDissipated = kePre - kePost;
+	const tangentialRegime = slipReversed ? "slip-reversal" : Math.abs(vt) < .001 || stuckAtSomePoint ? "stick" : "slip-forward";
+	return {
+		law: input.law,
+		effectiveNormalMass: mEff,
+		normalImpulseCompression: pnComp,
+		normalImpulseTotal: pn,
+		tangentialImpulse: pt,
+		vnPost: vn,
+		vtPost: vt,
+		omegaPost,
+		tangentialRegime,
+		kineticEnergyPre: kePre,
+		kineticEnergyPost: kePost,
+		energyDissipated,
+		energyIncreaseViolation: kePost > kePre + 1e-6,
+		strongeWorkRatio: Math.abs(workNc) > 1e-9 ? Math.sqrt(Math.max(0, workNr / Math.abs(workNc))) : e,
+		impulseTrajectory: trajectory
+	};
+}
+/**
+* Multi-body simultaneous impact solver (Newton's Cradle / 1D stacked elastic spheres) comparing:
+* 1) Simultaneous rigid Delassus LCP: A * lambda + b >= 0, lambda >= 0, lambda^T (A * lambda + b) = 0
+*    Wait: A pure rigid simultaneous impulse at zero gap on N identical spheres distributes impulse across all resting contacts.
+*    We contrast true Newton's cradle sequential/elastic-wave propagation vs simultaneous rigid Delassus LCP!
+*/
+function solveSimultaneousImpacts(input) {
+	const N = Math.max(2, Math.min(7, Math.round(input.sphereCount)));
+	const K = Math.max(1, Math.min(N - 1, Math.round(input.movingCount)));
+	const m = Math.max(.1, input.mass);
+	const e = Math.max(0, Math.min(1, input.restitution));
+	const v0 = Math.max(.1, input.vImpact);
+	const preVel = Array.from({ length: N }, (_, i) => i < K ? v0 : 0);
+	const initialMomentum = preVel.reduce((s, v) => s + m * v, 0);
+	const initialEnergy = preVel.reduce((s, v) => s + .5 * m * v * v, 0);
+	const C = N - 1;
+	const A = Array.from({ length: C }, (_, i) => Array.from({ length: C }, (__, j) => {
+		if (i === j) return 2 / m;
+		if (Math.abs(i - j) === 1) return -1 / m;
+		return 0;
+	}));
+	let postVel = [...preVel];
+	const impulses = new Array(C).fill(0);
+	let lcpResidual = 0;
+	if (input.solverMode === "sequential-pairwise") {
+		const maxSweeps = 18;
+		for (let sweep = 0; sweep < maxSweeps; sweep++) {
+			let anyHit = false;
+			for (let i = C - 1; i >= 0; i--) {
+				const vRel = postVel[i + 1] - postVel[i];
+				if (vRel < -1e-6) {
+					const jImp = -(1 + e) * vRel / (2 / m);
+					postVel[i] -= jImp / m;
+					postVel[i + 1] += jImp / m;
+					impulses[i] += jImp;
+					anyHit = true;
+				}
+			}
+			if (!anyHit) break;
+		}
+	} else {
+		const b = Array.from({ length: C }, (_, i) => (1 + e) * (preVel[i + 1] - preVel[i]));
+		for (let iter = 0; iter < 150; iter++) for (let i = 0; i < C; i++) {
+			let off = 0;
+			for (let j = 0; j < C; j++) if (j !== i) off += A[i][j] * impulses[j];
+			const cand = -(b[i] + off) / A[i][i];
+			impulses[i] = Math.max(0, cand);
+		}
+		for (let i = 0; i < C; i++) {
+			postVel[i] -= impulses[i] / m;
+			postVel[i + 1] += impulses[i] / m;
+		}
+		for (let i = 0; i < C; i++) {
+			let w = b[i];
+			for (let j = 0; j < C; j++) w += A[i][j] * impulses[j];
+			lcpResidual = Math.max(lcpResidual, Math.abs(impulses[i] * Math.max(0, w)));
+		}
+	}
+	const finalMomentum = postVel.reduce((s, v) => s + m * v, 0);
+	const finalEnergy = postVel.reduce((s, v) => s + .5 * m * v * v, 0);
+	const momentumError = Math.abs(finalMomentum - initialMomentum);
+	const energyRetentionPct = initialEnergy > 1e-9 ? finalEnergy / initialEnergy * 100 : 100;
+	const reboundCount = postVel.filter((v) => v > .1 * v0).length;
+	const spacing = .62;
+	const originStart = -((N - 1) * spacing) / 2;
+	const frames = [];
+	for (const t of [
+		-1,
+		-.75,
+		-.5,
+		-.25,
+		0,
+		.25,
+		.5,
+		.75,
+		1
+	]) {
+		const positions = Array.from({ length: N }, (_, i) => {
+			const restX = originStart + i * spacing;
+			return t < 0 ? restX + preVel[i] * t : restX + postVel[i] * t;
+		});
+		frames.push({
+			t,
+			positions,
+			velocities: t < 0 ? [...preVel] : [...postVel]
+		});
+	}
+	return {
+		postVelocities: postVel,
+		contactImpulses: impulses,
+		delassusMatrix: A,
+		initialMomentum,
+		finalMomentum,
+		momentumError,
+		initialEnergy,
+		finalEnergy,
+		energyRetentionPct,
+		lcpComplementarityResidual: lcpResidual,
+		reboundCount,
+		trajectoryFrames: frames
+	};
+}
+function simulateRollingSlipTransition(input) {
+	const g = input.gravity ?? 9.81;
+	const m = Math.max(.1, input.mass);
+	const R = Math.max(.05, input.radius);
+	const beta = getShapeInertiaFactor(input.shape);
+	const inertia = beta * m * R * R;
+	const mu = Math.max(.01, input.muKinetic);
+	const vc0 = input.v0 - R * input.omega0;
+	const absVc0 = Math.abs(vc0);
+	const transitionTime = absVc0 / (mu * g * (1 + 1 / beta));
+	const sign0 = vc0 >= 0 ? 1 : -1;
+	const finalLinearVel = (input.v0 + beta * R * input.omega0) / (1 + beta);
+	const finalAngularVel = finalLinearVel / R;
+	const transitionDistance = input.v0 * transitionTime - .5 * sign0 * mu * g * transitionTime * transitionTime;
+	const initialKE = .5 * m * input.v0 * input.v0 + .5 * inertia * input.omega0 * input.omega0;
+	const finalKE = .5 * m * (1 + beta) * finalLinearVel * finalLinearVel;
+	const energyDissipated = Math.max(0, initialKE - finalKE);
+	const energyLossPct = initialKE > 1e-9 ? energyDissipated / initialKE * 100 : 0;
+	const totalT = Math.max(input.totalTime ?? 2.4, transitionTime * 1.45, .8);
+	const steps = 120;
+	const dt = totalT / steps;
+	const samples = [];
+	for (let i = 0; i <= steps; i++) {
+		const t = i * dt;
+		if (t < transitionTime && absVc0 > 1e-6) {
+			const v = input.v0 - sign0 * mu * g * t;
+			const omega = input.omega0 + sign0 * mu * g * t / (beta * R);
+			const x = input.v0 * t - .5 * sign0 * mu * g * t * t;
+			const theta = input.omega0 * t + .5 * sign0 * mu * g * t * t / (beta * R);
+			const vc = v - R * omega;
+			const ke = .5 * m * v * v + .5 * inertia * omega * omega;
+			samples.push({
+				t,
+				x,
+				theta,
+				v,
+				omega,
+				vContact: vc,
+				frictionForce: -sign0 * mu * m * g,
+				kineticEnergy: ke,
+				isPureRolling: false
+			});
+		} else {
+			const tRem = Math.max(0, t - transitionTime);
+			const x = transitionDistance + finalLinearVel * tRem;
+			const theta = input.omega0 * transitionTime + (absVc0 > 1e-6 ? .5 * sign0 * mu * g * transitionTime * transitionTime / (beta * R) : 0) + finalAngularVel * tRem;
+			samples.push({
+				t,
+				x,
+				theta,
+				v: finalLinearVel,
+				omega: finalAngularVel,
+				vContact: 0,
+				frictionForce: 0,
+				kineticEnergy: finalKE,
+				isPureRolling: true
+			});
+		}
+	}
+	return {
+		beta,
+		inertia,
+		initialSlipSpeed: vc0,
+		transitionTime,
+		transitionDistance,
+		finalLinearVel,
+		finalAngularVel,
+		initialKE,
+		finalKE,
+		energyDissipated,
+		energyLossPct,
+		samples
+	};
+}
+// src/simulations/contactImpact/ContactImpactCanvas.tsx
+function drawGrid(ctx, w, h, step = 36) {
+	ctx.save();
+	ctx.strokeStyle = "#E2E8F0";
+	ctx.lineWidth = 1;
+	for (let x = step; x < w; x += step) {
+		ctx.beginPath();
+		ctx.moveTo(x, 0);
+		ctx.lineTo(x, h);
+		ctx.stroke();
+	}
+	for (let y = step; y < h; y += step) {
+		ctx.beginPath();
+		ctx.moveTo(0, y);
+		ctx.lineTo(w, y);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+function drawCard(ctx, x, y, w, h) {
+	ctx.save();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 8);
+	ctx.fill();
+	ctx.stroke();
+	ctx.restore();
+}
+function drawArrow2D(ctx, x1, y1, x2, y2, color, lineWidth = 2.2) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const ux = dx / len;
+	const uy = dy / len;
+	const head = Math.min(8, Math.max(5, len * .22));
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = lineWidth;
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2, y2);
+	ctx.stroke();
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - head * (ux + .42 * uy), y2 - head * (uy - .42 * ux));
+	ctx.lineTo(x2 - head * (ux - .42 * uy), y2 - head * (uy + .42 * ux));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+}
+function ContactImpactCanvas(props) {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const [size, setSize] = (0, import_react.useState)({
+		width: 760,
+		height: 430
+	});
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const ro = new ResizeObserver((entries) => {
+			for (const entry of entries) {
+				const w = Math.max(360, Math.round(entry.contentRect.width));
+				const h = Math.max(350, Math.min(470, Math.round(w * .55)));
+				setSize({
+					width: w,
+					height: h
+				});
+			}
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const dpr = Math.min(2, window.devicePixelRatio || 1);
+		canvas.width = Math.round(size.width * dpr);
+		canvas.height = Math.round(size.height * dpr);
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const w = size.width;
+		const h = size.height;
+		ctx.clearRect(0, 0, w, h);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, w, h);
+		if (props.displayOptions.showGrid) drawGrid(ctx, w, h, 36);
+		const pad = 16;
+		const gap = 14;
+		const leftW = Math.round((w - 32 - gap) * .53);
+		const rightX = pad + leftW + gap;
+		const rightW = w - pad - rightX;
+		const cardH = h - 32;
+		if (props.mode === "cim-unilateral-friction") {
+			const sim = simulateSignoriniFriction({
+				mass: 2,
+				gravity: 9.81,
+				inclineDeg: props.inclineDeg,
+				externalTangentialForce: props.externalTangentialForce,
+				muStatic: props.muStatic,
+				muKinetic: props.muKinetic,
+				initialGap: props.initialGap,
+				initialVelN: 0,
+				initialVelT: 0,
+				complianceStiffness: 4e3,
+				totalTime: 2.2
+			});
+			drawCard(ctx, pad, pad, leftW, cardH);
+			drawCard(ctx, rightX, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("Unilateral Ramp Contact & Normal/Friction Vectors", 28, 37, leftW - 24);
+			ctx.fillText("Coulomb Friction Cone & Signorini State", rightX + 12, 37, rightW - 24);
+			const frac = (props.timeS * .35 % 1 + 1) % 1;
+			const idx = Math.min(sim.samples.length - 1, Math.floor(frac * (sim.samples.length - 1)));
+			const cur = sim.samples[idx] ?? sim.samples[0];
+			const cx = pad + leftW * .5;
+			const cy = pad + cardH * .58;
+			const theta = props.inclineDeg * Math.PI / 180;
+			const rampLen = Math.min(leftW, cardH) * .68;
+			ctx.save();
+			ctx.translate(cx, cy);
+			ctx.rotate(theta);
+			ctx.fillStyle = "#E2E8F0";
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 1.6;
+			ctx.fillRect(-rampLen * .55, 0, rampLen * 1.1, 14);
+			ctx.strokeRect(-rampLen * .55, 0, rampLen * 1.1, 14);
+			const slidePx = Math.max(-rampLen * .32, Math.min(rampLen * .36, cur.posT % 1.4 * 42));
+			const gapPx = Math.min(64, cur.gap * 95);
+			const bx = slidePx;
+			const by = -gapPx;
+			ctx.fillStyle = cur.regime === "separated" ? "#FEF3C7" : cur.regime === "stick" ? "#D1FAE5" : "#FEE2E2";
+			ctx.strokeStyle = cur.regime === "separated" ? "#D97706" : cur.regime === "stick" ? "#059669" : "#DC2626";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(bx - 24, by - 32, 48, 32, 5);
+			ctx.fill();
+			ctx.stroke();
+			if (gapPx > 2) {
+				ctx.strokeStyle = "#D97706";
+				ctx.setLineDash([3, 3]);
+				ctx.beginPath();
+				ctx.moveTo(bx, 0);
+				ctx.lineTo(bx, by);
+				ctx.stroke();
+				ctx.setLineDash([]);
+			}
+			if (cur.normalForce > .1) {
+				const nLen = Math.min(68, 22 + cur.normalForce * 1.8);
+				drawArrow2D(ctx, bx, by, bx, by - nLen, "#2563EB", 2.4);
+				if (props.displayOptions.showVectorLabels) {
+					ctx.fillStyle = "#2563EB";
+					ctx.font = "bold 10px sans-serif";
+					ctx.fillText("λ_n", bx + 6, by - nLen + 8);
+				}
+			}
+			if (Math.abs(cur.frictionForce) > .1) {
+				const fLen = Math.sign(cur.frictionForce) * Math.min(54, 16 + Math.abs(cur.frictionForce) * 2.2);
+				drawArrow2D(ctx, bx, by - 3, bx + fLen, by - 3, "#DC2626", 2.2);
+				if (props.displayOptions.showVectorLabels) {
+					ctx.fillStyle = "#DC2626";
+					ctx.font = "bold 10px sans-serif";
+					ctx.fillText("λ_t", bx + fLen + (fLen > 0 ? 4 : -22), by - 8);
+				}
+			}
+			ctx.restore();
+			ctx.fillStyle = cur.regime === "stick" ? "#047857" : cur.regime === "slip" ? "#B91C1C" : "#B45309";
+			ctx.font = "bold 10.5px sans-serif";
+			ctx.fillText(cur.regime === "separated" ? `Flight Phase: g_n = ${cur.gap.toFixed(3)} m, λ_n = 0` : cur.regime === "stick" ? `Active Stick: g_n = 0, |λ_t| ≤ μ_s λ_n (v_t = 0)` : `Kinetic Slip: v_t = ${cur.velT.toFixed(2)} m/s, λ_t = ±μ_k λ_n`, 30, pad + cardH - 14, leftW - 28);
+			const cxR = rightX + rightW * .5;
+			const baseYR = pad + cardH - 72;
+			const topYR = 64;
+			const coneH = baseYR - topYR;
+			const maxLoad = Math.max(25, sim.steadyNormalForce * 1.35);
+			const maxTan = maxLoad * Math.max(.85, props.muStatic * 1.35);
+			const scaleN = coneH / maxLoad;
+			const scaleT = rightW * .38 / maxTan;
+			const xConeEdge = props.muStatic * maxLoad * scaleT;
+			ctx.fillStyle = "rgba(37, 99, 235, 0.08)";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			ctx.moveTo(cxR, baseYR);
+			ctx.lineTo(cxR - xConeEdge, topYR);
+			ctx.lineTo(cxR + xConeEdge, topYR);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.1;
+			ctx.beginPath();
+			ctx.moveTo(rightX + 24, baseYR);
+			ctx.lineTo(rightX + rightW - 24, baseYR);
+			ctx.moveTo(cxR, baseYR);
+			ctx.lineTo(cxR, 56);
+			ctx.stroke();
+			const pxF = cxR + cur.frictionForce * scaleT;
+			const pyF = baseYR - cur.normalForce * scaleN;
+			ctx.fillStyle = cur.regime === "stick" ? "#059669" : "#DC2626";
+			ctx.beginPath();
+			ctx.arc(pxF, pyF, 5.2, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#1D4ED8";
+			ctx.font = "bold 10px sans-serif";
+			ctx.fillText("Stick Cone |λ_t| ≤ μ_s λ_n", cxR - 58, 80);
+			ctx.fillStyle = "#334155";
+			ctx.font = "10.5px sans-serif";
+			ctx.fillText(`max(g_n λ_n) = ${sim.complementarityProductMax.toExponential(1)} | θ_crit = ${sim.criticalAngleDeg.toFixed(1)}°`, rightX + 14, pad + cardH - 36, rightW - 28);
+			ctx.fillText(`λ_n = ${cur.normalForce.toFixed(1)} N | f_drive = ${sim.requiredTangentialForce.toFixed(1)} N | cap = ${sim.maxFrictionStatic.toFixed(1)} N`, rightX + 14, pad + cardH - 16, rightW - 28);
+			return;
+		}
+		if (props.mode === "cim-impulse-restitution") {
+			const imp = solveEccentricImpact({
+				mass: 2,
+				inertia: .25,
+				impactOffset: props.impactOffset,
+				muFriction: props.impactMu,
+				restitution: props.restitutionE,
+				law: props.restitutionLaw,
+				vnPre: -4,
+				vtPre: .4,
+				omegaPre: props.impactOmega0
+			});
+			drawCard(ctx, pad, pad, leftW, cardH);
+			drawCard(ctx, rightX, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText("2D Eccentric Rigid Body Impact", 28, 37, leftW - 24);
+			ctx.fillText(`Darboux–Keller v_n(P_n) [${props.restitutionLaw.toUpperCase()}]`, rightX + 12, 37, rightW - 24);
+			const cx = pad + leftW * .5;
+			const groundY = pad + cardH * .72;
+			const cycle = (props.timeS * .55 % 1 + 1) % 1;
+			const sPhase = cycle < .48 ? -(.48 - cycle) / .48 : (cycle - .48) / .52;
+			const isPost = cycle >= .48;
+			ctx.strokeStyle = "#475569";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.moveTo(40, groundY);
+			ctx.lineTo(pad + leftW - 24, groundY);
+			ctx.stroke();
+			const pegX = cx + props.impactOffset * 120;
+			ctx.fillStyle = "#CBD5E1";
+			ctx.strokeStyle = "#475569";
+			ctx.beginPath();
+			ctx.moveTo(pegX, groundY - 26);
+			ctx.lineTo(pegX - 10, groundY);
+			ctx.lineTo(pegX + 10, groundY);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			const hLift = isPost ? Math.max(0, imp.vnPost * sPhase * 12) : Math.max(0, -sPhase * 42);
+			const tilt = isPost ? Math.max(-.48, Math.min(.48, imp.omegaPost * sPhase * .09)) : Math.max(-.25, Math.min(.25, props.impactOmega0 * sPhase * .05));
+			const cmX = cx + (isPost ? Math.max(-40, Math.min(40, imp.vtPost * sPhase * 6)) : 0);
+			const cmY = groundY - 38 - hLift;
+			ctx.save();
+			ctx.translate(cmX, cmY);
+			ctx.rotate(-tilt);
+			ctx.fillStyle = "#DBEAFE";
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.roundRect(-72, -11, 144, 22, 5);
+			ctx.fill();
+			ctx.stroke();
+			ctx.fillStyle = "#0F172A";
+			ctx.beginPath();
+			ctx.arc(0, 0, 3.8, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.restore();
+			if (cycle > .42 && cycle < .65) {
+				drawArrow2D(ctx, pegX, groundY - 26, pegX + Math.max(-35, Math.min(35, imp.tangentialImpulse * 8)), groundY - 76, "#DC2626", 2.6);
+				if (props.displayOptions.showVectorLabels) {
+					ctx.fillStyle = "#DC2626";
+					ctx.font = "bold 10px sans-serif";
+					ctx.fillText("P = (P_t, P_n)", pegX + 8, groundY - 68);
+				}
+			}
+			ctx.strokeStyle = "#059669";
+			ctx.setLineDash([3, 3]);
+			ctx.beginPath();
+			ctx.moveTo(cx, groundY + 14);
+			ctx.lineTo(pegX, groundY + 14);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.fillStyle = "#047857";
+			ctx.font = "bold 10px sans-serif";
+			ctx.fillText(`d = ${props.impactOffset.toFixed(2)} m | m_eff = ${imp.effectiveNormalMass.toFixed(2)} kg`, 30, pad + cardH - 14, leftW - 28);
+			const rx = rightX + 40;
+			const ry = 58;
+			const rw = rightW - 56;
+			const rh = cardH - 120;
+			const midY = ry + rh * .52;
+			const maxPn = Math.max(.5, imp.normalImpulseTotal * 1.12);
+			const maxVn = Math.max(4.5, Math.abs(imp.vnPost) * 1.25);
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.1;
+			ctx.beginPath();
+			ctx.moveTo(rx, ry);
+			ctx.lineTo(rx, ry + rh);
+			ctx.moveTo(rx, midY);
+			ctx.lineTo(rx + rw, midY);
+			ctx.stroke();
+			const toPx = (pn) => rx + pn / maxPn * rw;
+			const toPy = (vn) => midY - vn / maxVn * (rh * .45);
+			ctx.fillStyle = "rgba(220, 38, 38, 0.14)";
+			ctx.beginPath();
+			ctx.moveTo(toPx(0), midY);
+			imp.impulseTrajectory.forEach((pt) => {
+				if (pt.pn <= imp.normalImpulseCompression + 1e-6) ctx.lineTo(toPx(pt.pn), toPy(pt.vn));
+			});
+			ctx.lineTo(toPx(imp.normalImpulseCompression), midY);
+			ctx.closePath();
+			ctx.fill();
+			ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+			ctx.beginPath();
+			ctx.moveTo(toPx(imp.normalImpulseCompression), midY);
+			imp.impulseTrajectory.forEach((pt) => {
+				if (pt.pn >= imp.normalImpulseCompression - 1e-6) ctx.lineTo(toPx(pt.pn), toPy(pt.vn));
+			});
+			ctx.lineTo(toPx(imp.normalImpulseTotal), midY);
+			ctx.closePath();
+			ctx.fill();
+			ctx.strokeStyle = "#2563EB";
+			ctx.lineWidth = 2.3;
+			ctx.beginPath();
+			imp.impulseTrajectory.forEach((pt, idxT) => {
+				const px = toPx(pt.pn);
+				const py = toPy(pt.vn);
+				if (idxT === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			ctx.fillStyle = "#B91C1C";
+			ctx.font = "bold 10px sans-serif";
+			ctx.fillText("|W_c|", toPx(imp.normalImpulseCompression * .32), midY + 20);
+			ctx.fillStyle = "#047857";
+			ctx.fillText("W_r", toPx(imp.normalImpulseCompression + (imp.normalImpulseTotal - imp.normalImpulseCompression) * .42), midY - 14);
+			ctx.fillStyle = imp.energyIncreaseViolation ? "#B91C1C" : "#334155";
+			ctx.font = "10.5px sans-serif";
+			ctx.fillText(`ΔKE = ${(-imp.energyDissipated).toFixed(2)} J (${imp.energyIncreaseViolation ? "ENERGY VIOLATION!" : "Passive ΔKE ≤ 0"})`, rightX + 14, pad + cardH - 36, rightW - 28);
+			ctx.fillText(`Slip: ${imp.tangentialRegime} | v_n⁺ = ${imp.vnPost.toFixed(2)} m/s | e_* = ${imp.strongeWorkRatio.toFixed(2)}`, rightX + 14, pad + cardH - 16, rightW - 28);
+			return;
+		}
+		if (props.mode === "cim-simultaneous-cradle") {
+			const sim = solveSimultaneousImpacts({
+				sphereCount: props.sphereCount,
+				mass: 1,
+				movingCount: props.movingCount,
+				vImpact: 3,
+				restitution: props.cradleRestitution,
+				solverMode: props.solverMode
+			});
+			drawCard(ctx, pad, pad, leftW, cardH);
+			drawCard(ctx, rightX, pad, rightW, cardH);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 11.5px sans-serif";
+			ctx.fillText(props.solverMode === "sequential-pairwise" ? "Newton Cradle (Sequential Elastic Wave)" : "Simultaneous Rigid Delassus LCP Solve", 28, 37, leftW - 24);
+			ctx.fillText("Post-Impact Velocity Distribution vᵢ⁺", rightX + 12, 37, rightW - 24);
+			const tAnim = -.65 + (props.timeS * .45 % 1 + 1) % 1 * 1.3;
+			const N = sim.postVelocities.length;
+			const rPx = Math.min(20, (leftW - 90) / (N * 2.4));
+			const spacingPx = rPx * 2.02;
+			const cx = pad + leftW * .5;
+			const topBarY = 70;
+			const ballY = pad + cardH * .62;
+			const startX = cx - (N - 1) * spacingPx / 2;
+			ctx.strokeStyle = "#64748B";
+			ctx.lineWidth = 3;
+			ctx.beginPath();
+			ctx.moveTo(48, topBarY);
+			ctx.lineTo(pad + leftW - 32, topBarY);
+			ctx.stroke();
+			const preVel = Array.from({ length: N }, (_, i) => i < props.movingCount ? 3 : 0);
+			for (let i = 0; i < N; i++) {
+				const restX = startX + i * spacingPx;
+				const vel = tAnim < 0 ? preVel[i] : sim.postVelocities[i];
+				const bx = restX + vel * tAnim * 26;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(restX, topBarY);
+				ctx.lineTo(bx, ballY);
+				ctx.stroke();
+				ctx.fillStyle = i < props.movingCount ? "#DBEAFE" : vel > .3 ? "#D1FAE5" : "#F1F5F9";
+				ctx.strokeStyle = i < props.movingCount ? "#2563EB" : vel > .3 ? "#059669" : "#475569";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.arc(bx, ballY, rPx, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "bold 10px sans-serif";
+				ctx.fillText(`${i + 1}`, bx - 3, ballY + 4);
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "bold 10.5px sans-serif";
+			ctx.fillText(`N = ${N} spheres | K = ${props.movingCount} incoming | Active rebounds: ${sim.reboundCount}`, 30, pad + cardH - 14, leftW - 28);
+			const rx = rightX + 36;
+			const ry = 60;
+			const rw = rightW - 54;
+			const rh = cardH - 122;
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.1;
+			ctx.beginPath();
+			ctx.moveTo(rx, ry);
+			ctx.lineTo(rx, ry + rh);
+			ctx.lineTo(rx + rw, ry + rh);
+			ctx.stroke();
+			const maxV = Math.max(3.2, ...sim.postVelocities.map((v) => Math.abs(v)));
+			const barSlot = rw / N;
+			sim.postVelocities.forEach((v, i) => {
+				const bh = Math.max(0, v) / maxV * (rh - 18);
+				const bx = rx + i * barSlot + barSlot * .2;
+				const bw = barSlot * .6;
+				ctx.fillStyle = v > .2 ? "#2563EB" : "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(bx, ry + rh - bh, bw, Math.max(3, bh), [
+					4,
+					4,
+					0,
+					0
+				]);
+				ctx.fill();
+				ctx.fillStyle = "#334155";
+				ctx.font = "10px sans-serif";
+				ctx.fillText(`m${i + 1}`, bx + bw * .25, ry + rh + 14);
+			});
+			ctx.fillStyle = "#334155";
+			ctx.font = "10.5px sans-serif";
+			ctx.fillText(`Momentum Drift ΔP = ${sim.momentumError.toExponential(1)} | KE Retained = ${sim.energyRetentionPct.toFixed(1)}%`, rightX + 14, pad + cardH - 36, rightW - 28);
+			ctx.fillText(`LCP Complementarity Residual: ${sim.lcpComplementarityResidual.toExponential(1)}`, rightX + 14, pad + cardH - 16, rightW - 28);
+			return;
+		}
+		const sim = simulateRollingSlipTransition({
+			shape: props.rollingShape,
+			mass: 1.5,
+			radius: .25,
+			v0: props.rollingV0,
+			omega0: props.rollingOmega0,
+			muKinetic: props.rollingMu
+		});
+		drawCard(ctx, pad, pad, leftW, cardH);
+		drawCard(ctx, rightX, pad, rightW, cardH);
+		ctx.fillStyle = "#0F172A";
+		ctx.font = "bold 11.5px sans-serif";
+		ctx.fillText("Rolling-to-Slipping Contact Kinematics", 28, 37, leftW - 24);
+		ctx.fillText("Linear v(t) vs. Rim Speed Rω(t)", rightX + 12, 37, rightW - 24);
+		const frac = (props.timeS * .28 % 1 + 1) % 1;
+		const idx = Math.min(sim.samples.length - 1, Math.floor(frac * (sim.samples.length - 1)));
+		const cur = sim.samples[idx] ?? sim.samples[0];
+		const floorY = pad + cardH * .68;
+		ctx.strokeStyle = "#475569";
+		ctx.lineWidth = 2.2;
+		ctx.beginPath();
+		ctx.moveTo(38, floorY);
+		ctx.lineTo(pad + leftW - 22, floorY);
+		ctx.stroke();
+		const rPx = 42;
+		const trackLen = leftW - 120;
+		const maxPos = Math.max(.001, ...sim.samples.map((s) => Math.abs(s.x)));
+		const wheelX = 76 + (cur.x % maxPos + maxPos) % maxPos / maxPos * (trackLen * .85);
+		const wheelY = floorY - rPx;
+		ctx.save();
+		ctx.translate(wheelX, wheelY);
+		ctx.rotate(cur.theta);
+		ctx.fillStyle = cur.isPureRolling ? "#D1FAE5" : "#DBEAFE";
+		ctx.strokeStyle = cur.isPureRolling ? "#059669" : "#2563EB";
+		ctx.lineWidth = 2.4;
+		ctx.beginPath();
+		ctx.arc(0, 0, rPx, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.stroke();
+		ctx.strokeStyle = "#334155";
+		ctx.lineWidth = 1.6;
+		for (let k = 0; k < 4; k++) {
+			const ang = k * Math.PI / 4;
+			ctx.beginPath();
+			ctx.moveTo(-42 * Math.cos(ang), -42 * Math.sin(ang));
+			ctx.lineTo(rPx * Math.cos(ang), rPx * Math.sin(ang));
+			ctx.stroke();
+		}
+		ctx.restore();
+		drawArrow2D(ctx, wheelX, wheelY, wheelX + Math.max(-50, Math.min(64, cur.v * 7)), wheelY, "#2563EB", 2.4);
+		if (!cur.isPureRolling && Math.abs(cur.frictionForce) > .05) {
+			const fArrow = Math.sign(cur.frictionForce) * 44;
+			drawArrow2D(ctx, wheelX, floorY, wheelX + fArrow, floorY, "#DC2626", 2.6);
+			if (props.displayOptions.showVectorLabels) {
+				ctx.fillStyle = "#DC2626";
+				ctx.font = "bold 10px sans-serif";
+				ctx.fillText("f_k", wheelX + fArrow + (fArrow > 0 ? 4 : -18), floorY + 14);
+			}
+		}
+		ctx.fillStyle = cur.isPureRolling ? "#047857" : "#B91C1C";
+		ctx.font = "bold 10.5px sans-serif";
+		ctx.fillText(cur.isPureRolling ? `Pure Rolling Locked (v_c = 0): v_f = ${cur.v.toFixed(2)} m/s` : `Slipping: v_c = v − Rω = ${cur.vContact.toFixed(2)} m/s`, 30, pad + cardH - 14, leftW - 28);
+		const rx = rightX + 38;
+		const ry = 58;
+		const rw = rightW - 54;
+		const rh = cardH - 120;
+		const R = .25;
+		const vVals = sim.samples.flatMap((s) => [s.v, R * s.omega]);
+		const vMin = Math.min(0, ...vVals) - .5;
+		const vMax = Math.max(1, ...vVals) + .5;
+		const toPx = (t) => rx + t / Math.max(.001, sim.samples[sim.samples.length - 1].t) * rw;
+		const toPy = (val) => ry + rh - (val - vMin) / Math.max(.001, vMax - vMin) * (rh - 8);
+		ctx.strokeStyle = "#94A3B8";
+		ctx.lineWidth = 1.1;
+		ctx.beginPath();
+		ctx.moveTo(rx, ry);
+		ctx.lineTo(rx, ry + rh);
+		ctx.lineTo(rx + rw, ry + rh);
+		ctx.stroke();
+		ctx.strokeStyle = "#2563EB";
+		ctx.lineWidth = 2.3;
+		ctx.beginPath();
+		sim.samples.forEach((s, i) => {
+			const px = toPx(s.t);
+			const py = toPy(s.v);
+			if (i === 0) ctx.moveTo(px, py);
+			else ctx.lineTo(px, py);
+		});
+		ctx.stroke();
+		ctx.strokeStyle = "#059669";
+		ctx.lineWidth = 2.3;
+		ctx.setLineDash([5, 3]);
+		ctx.beginPath();
+		sim.samples.forEach((s, i) => {
+			const px = toPx(s.t);
+			const py = toPy(R * s.omega);
+			if (i === 0) ctx.moveTo(px, py);
+			else ctx.lineTo(px, py);
+		});
+		ctx.stroke();
+		ctx.setLineDash([]);
+		const curX = toPx(cur.t);
+		ctx.fillStyle = "#DC2626";
+		ctx.beginPath();
+		ctx.arc(curX, toPy(cur.v), 4, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.font = "bold 10px sans-serif";
+		ctx.fillStyle = "#2563EB";
+		ctx.fillText("v(t)", rx + 6, 71);
+		ctx.fillStyle = "#059669";
+		ctx.fillText("Rω(t)", rx + 42, 71);
+		ctx.fillStyle = "#334155";
+		ctx.font = "10.5px sans-serif";
+		ctx.fillText(`t_roll = ${sim.transitionTime.toFixed(2)} s | v_f = ${sim.finalLinearVel.toFixed(2)} m/s | β = ${sim.beta.toFixed(2)}`, rightX + 14, pad + cardH - 36, rightW - 28);
+		ctx.fillText(`KE Lost to Slip: ${sim.energyDissipated.toFixed(1)} J (${sim.energyLossPct.toFixed(1)}%)`, rightX + 14, pad + cardH - 16, rightW - 28);
+	}, [size, props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: containerRef,
+		className: "w-full overflow-hidden rounded-lg border border-slate-200 bg-white",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			"data-testid": "cim-simulation-canvas",
+			style: {
+				width: size.width,
+				height: size.height
+			},
+			className: "block w-full"
+		})
+	});
+}
+// src/simulations/contactImpact/ContactImpactLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function ContactImpactLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const sims36 = SIMULATIONS.filter((s) => s.chapterId === "contact-impact-mechanics");
+	const simConfig = sims36.find((s) => s.id === activeSimId) ?? getSimulationById("cim-unilateral-friction") ?? sims36[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [inclineDeg, setInclineDeg] = (0, import_react.useState)(28);
+	const [muStatic, setMuStatic] = (0, import_react.useState)(.45);
+	const [muKinetic, setMuKinetic] = (0, import_react.useState)(.35);
+	const [externalTangentialForce, setExternalTangentialForce] = (0, import_react.useState)(0);
+	const [initialGap, setInitialGap] = (0, import_react.useState)(.05);
+	const [impactOffset, setImpactOffset] = (0, import_react.useState)(.35);
+	const [restitutionLaw, setRestitutionLaw] = (0, import_react.useState)("stronge");
+	const [restitutionE, setRestitutionE] = (0, import_react.useState)(.85);
+	const [impactMu, setImpactMu] = (0, import_react.useState)(.45);
+	const [impactOmega0, setImpactOmega0] = (0, import_react.useState)(3.5);
+	const [sphereCount, setSphereCount] = (0, import_react.useState)(5);
+	const [movingCount, setMovingCount] = (0, import_react.useState)(2);
+	const [cradleRestitution, setCradleRestitution] = (0, import_react.useState)(1);
+	const [solverMode, setSolverMode] = (0, import_react.useState)("sequential-pairwise");
+	const [rollingShape, setRollingShape] = (0, import_react.useState)("solid-sphere");
+	const [rollingV0, setRollingV0] = (0, import_react.useState)(7);
+	const [rollingOmega0, setRollingOmega0] = (0, import_react.useState)(-6);
+	const [rollingMu, setRollingMu] = (0, import_react.useState)(.3);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+			last = now;
+			setTimeS((t) => t + dt * animationSpeed);
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	}, [isPlaying, animationSpeed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setInclineDeg(28);
+		setMuStatic(.45);
+		setMuKinetic(.35);
+		setExternalTangentialForce(0);
+		setInitialGap(.05);
+		setImpactOffset(.35);
+		setRestitutionLaw("stronge");
+		setRestitutionE(.85);
+		setImpactMu(.45);
+		setImpactOmega0(3.5);
+		setSphereCount(5);
+		setMovingCount(2);
+		setCradleRestitution(1);
+		setSolverMode("sequential-pairwise");
+		setRollingShape("solid-sphere");
+		setRollingV0(7);
+		setRollingOmega0(-6);
+		setRollingMu(.3);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "cim-unilateral-friction") {
+		const res = simulateSignoriniFriction({
+			mass: 2,
+			gravity: 9.81,
+			inclineDeg,
+			externalTangentialForce,
+			muStatic,
+			muKinetic,
+			initialGap,
+			initialVelN: 0,
+			initialVelT: 0,
+			complianceStiffness: 4e3,
+			totalTime: 2.2
+		});
+		readoutLatex = `\\begin{aligned} \\lambda_n &= ${res.steadyNormalForce.toFixed(1)}\\text{ N} \\\\ f_{\\text{max}} &= ${res.maxFrictionStatic.toFixed(1)}\\text{ N} \\\\ \\theta_{\\text{crit}} &= ${res.criticalAngleDeg.toFixed(1)}^\\circ \\\\ \\text{Regime} &= \\text{${res.willSlip ? "Slipping" : "Sticking"}} \\end{aligned}`;
+		equationCaption = "Signorini complementarity locks normal gap g_n = 0 whenever normal reaction λ_n > 0, while dry friction sticks inside ||λ_t|| ≤ μ_s λ_n.";
+	} else if (simConfig.id === "cim-impulse-restitution") {
+		const imp = solveEccentricImpact({
+			mass: 2,
+			inertia: .25,
+			impactOffset,
+			muFriction: impactMu,
+			restitution: restitutionE,
+			law: restitutionLaw,
+			vnPre: -4,
+			vtPre: .4,
+			omegaPre: impactOmega0
+		});
+		readoutLatex = `\\begin{aligned} m_{\\text{eff}} &= ${imp.effectiveNormalMass.toFixed(2)}\\text{ kg} \\\\ P_n &= ${imp.normalImpulseTotal.toFixed(2)}\\text{ N}\\cdot\\text{s} \\\\ v_n^+ &= ${imp.vnPost.toFixed(2)}\\text{ m/s} \\\\ \\Delta T &= ${(-imp.energyDissipated).toFixed(2)}\\text{ J} \\end{aligned}`;
+		equationCaption = "Only Stronge’s energetic law (e_*² = W_r/|W_c|) guarantees ΔT ≤ 0 across all rough eccentric impacts with slip reversal.";
+	} else if (simConfig.id === "cim-simultaneous-cradle") {
+		const cradle = solveSimultaneousImpacts({
+			sphereCount,
+			mass: 1,
+			movingCount: Math.min(movingCount, sphereCount - 1),
+			vImpact: 3,
+			restitution: cradleRestitution,
+			solverMode
+		});
+		readoutLatex = `\\begin{aligned} P_{\\text{init}} &= ${cradle.initialMomentum.toFixed(2)}\\text{ N}\\cdot\\text{s} \\\\ \\Delta P &= ${cradle.momentumError.toExponential(1)} \\\\ T^+/T^- &= ${cradle.energyRetentionPct.toFixed(1)}\\% \\\\ \\text{Rebounds} &= ${cradle.reboundCount} \\end{aligned}`;
+		equationCaption = "Sequential pairwise wave transmission cleanly ejects K outgoing spheres, whereas simultaneous Delassus LCP distributes impulses instantaneously.";
+	} else {
+		const roll = simulateRollingSlipTransition({
+			shape: rollingShape,
+			mass: 1.5,
+			radius: .25,
+			v0: rollingV0,
+			omega0: rollingOmega0,
+			muKinetic: rollingMu
+		});
+		readoutLatex = `\\begin{aligned} \\beta &= ${roll.beta.toFixed(2)} \\\\ t_{\\text{roll}} &= ${roll.transitionTime.toFixed(2)}\\text{ s} \\\\ v_f &= ${roll.finalLinearVel.toFixed(2)}\\text{ m/s} \\\\ \\text{Loss} &= ${roll.energyLossPct.toFixed(1)}\\% \\end{aligned}`;
+		equationCaption = "Conserving angular momentum about the contact plane uniquely determines v_f = (v₀ + βRω₀)/(1 + β) regardless of μ_k.";
+	}
+	const controlsNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "cim-unilateral-friction" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-inc",
+					label: "Ramp Tilt θ",
+					value: inclineDeg,
+					min: 0,
+					max: 45,
+					step: 1,
+					unit: "°",
+					onChange: setInclineDeg
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-mus",
+					label: "Static Friction μ_s",
+					value: muStatic,
+					min: .1,
+					max: 1,
+					step: .05,
+					onChange: setMuStatic
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-muk",
+					label: "Kinetic Friction μ_k",
+					value: muKinetic,
+					min: .05,
+					max: .9,
+					step: .05,
+					onChange: setMuKinetic
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-fext",
+					label: "External Drive F_ext",
+					value: externalTangentialForce,
+					min: -15,
+					max: 15,
+					step: .5,
+					unit: "N",
+					onChange: setExternalTangentialForce
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-gap",
+					label: "Initial Drop Gap g₀",
+					value: initialGap,
+					min: 0,
+					max: .4,
+					step: .02,
+					unit: "m",
+					onChange: setInitialGap
+				})
+			] }),
+			simConfig.id === "cim-impulse-restitution" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs font-semibold uppercase tracking-wide text-slate-500",
+						children: "Restitution Closure Law"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-3 gap-1.5",
+						children: [
+							["newton", "Newton"],
+							["poisson", "Poisson"],
+							["stronge", "Stronge"]
+						].map(([law, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setRestitutionLaw(law),
+							className: `rounded-md py-1.5 text-xs font-medium transition-colors ${restitutionLaw === law ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: lbl
+						}, law))
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-off",
+					label: "Lever Offset d",
+					value: impactOffset,
+					min: -.6,
+					max: .6,
+					step: .05,
+					unit: "m",
+					onChange: setImpactOffset
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-rest",
+					label: "Restitution e",
+					value: restitutionE,
+					min: 0,
+					max: 1,
+					step: .05,
+					onChange: setRestitutionE
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-imu",
+					label: "Impact Friction μ",
+					value: impactMu,
+					min: 0,
+					max: .9,
+					step: .05,
+					onChange: setImpactMu
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-w0",
+					label: "Pre-Impact Spin ω⁻",
+					value: impactOmega0,
+					min: -8,
+					max: 8,
+					step: .5,
+					unit: "rad/s",
+					onChange: setImpactOmega0
+				})
+			] }),
+			simConfig.id === "cim-simultaneous-cradle" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs font-semibold uppercase tracking-wide text-slate-500",
+						children: "Multi-Contact Solver"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-1 gap-1.5",
+						children: [["sequential-pairwise", "Sequential Elastic Wave"], ["simultaneous-lcp", "Simultaneous Delassus LCP"]].map(([m, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSolverMode(m),
+							className: `rounded-md px-3 py-1.5 text-left text-xs font-medium transition-colors ${solverMode === m ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: lbl
+						}, m))
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-nsph",
+					label: "Total Spheres N",
+					value: sphereCount,
+					min: 3,
+					max: 6,
+					step: 1,
+					onChange: (val) => {
+						setSphereCount(val);
+						if (movingCount >= val) setMovingCount(val - 1);
+					}
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-ksph",
+					label: "Incoming Spheres K",
+					value: Math.min(movingCount, sphereCount - 1),
+					min: 1,
+					max: sphereCount - 1,
+					step: 1,
+					onChange: setMovingCount
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-crest",
+					label: "Sphere Restitution e",
+					value: cradleRestitution,
+					min: .2,
+					max: 1,
+					step: .05,
+					onChange: setCradleRestitution
+				})
+			] }),
+			simConfig.id === "cim-rolling-slip-contact" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs font-semibold uppercase tracking-wide text-slate-500",
+						children: "Body Geometry (β = I/mR²)"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-1.5",
+						children: [
+							["solid-sphere", "Sphere (0.40)"],
+							["solid-disk", "Disk (0.50)"],
+							["hollow-sphere", "Shell (0.67)"],
+							["hollow-ring", "Hoop (1.00)"]
+						].map(([sh, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setRollingShape(sh),
+							className: `rounded-md py-1.5 text-xs font-medium transition-colors ${rollingShape === sh ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: lbl
+						}, sh))
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-rv0",
+					label: "Initial Launch Speed v₀",
+					value: rollingV0,
+					min: 1,
+					max: 12,
+					step: .5,
+					unit: "m/s",
+					onChange: setRollingV0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-rw0",
+					label: "Initial Spin ω₀ (Back < 0)",
+					value: rollingOmega0,
+					min: -25,
+					max: 35,
+					step: 1,
+					unit: "rad/s",
+					onChange: setRollingOmega0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "cim-rmu",
+					label: "Kinetic Friction μ_k",
+					value: rollingMu,
+					min: .05,
+					max: .8,
+					step: .05,
+					onChange: setRollingMu
+				})
+			] })
+		]
+	});
+	const readoutNode = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "rounded-lg border border-slate-200 bg-slate-50 p-3 overflow-x-auto",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500",
+				children: "State Diagnostics"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-2 text-sm text-slate-800",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, {
+					latex: readoutLatex,
+					displayMode: false
+				})
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs leading-relaxed text-slate-600",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: sims36,
+		onSelectSimulation: (id) => {
+			onChangeSimId(id);
+			setTimeS(0);
+		},
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed,
+		onChangeAnimationSpeed: setAnimationSpeed,
+		supportsZoom: false,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls: controlsNode,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactImpactCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			inclineDeg,
+			muStatic,
+			muKinetic,
+			externalTangentialForce,
+			initialGap,
+			impactOffset,
+			restitutionLaw,
+			restitutionE,
+			impactMu,
+			impactOmega0,
+			sphereCount,
+			movingCount,
+			cradleRestitution,
+			solverMode,
+			rollingShape,
+			rollingV0,
+			rollingOmega0,
+			rollingMu
+		}),
+		rightCalculations: readoutNode,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const activeChapterId = simConfig?.chapterId === "advanced-rigid-body-dynamics" ? "advanced-rigid-body-dynamics" : simConfig?.chapterId === "celestial-mechanics" ? "celestial-mechanics" : simConfig?.chapterId === "molecular-dynamics" ? "molecular-dynamics" : simConfig?.chapterId === "numerical-methods" ? "numerical-methods" : simConfig?.chapterId === "statistical-mechanics" ? "statistical-mechanics" : simConfig?.chapterId === "special-relativity" ? "special-relativity" : simConfig?.chapterId === "continuum-mechanics" ? "continuum-mechanics" : simConfig?.chapterId === "nonlinear-dynamics-chaos" ? "nonlinear-dynamics-chaos" : simConfig?.chapterId === "perturbation-theory" ? "perturbation-theory" : simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "contact-impact-mechanics" ? "contact-impact-mechanics" : simConfig?.chapterId === "advanced-rigid-body-dynamics" ? "advanced-rigid-body-dynamics" : simConfig?.chapterId === "celestial-mechanics" ? "celestial-mechanics" : simConfig?.chapterId === "molecular-dynamics" ? "molecular-dynamics" : simConfig?.chapterId === "numerical-methods" ? "numerical-methods" : simConfig?.chapterId === "statistical-mechanics" ? "statistical-mechanics" : simConfig?.chapterId === "special-relativity" ? "special-relativity" : simConfig?.chapterId === "continuum-mechanics" ? "continuum-mechanics" : simConfig?.chapterId === "nonlinear-dynamics-chaos" ? "nonlinear-dynamics-chaos" : simConfig?.chapterId === "perturbation-theory" ? "perturbation-theory" : simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
-	const labHeading = activeChapterId === "advanced-rigid-body-dynamics" ? "Interactive Advanced Rigid-Body Dynamics Lab" : activeChapterId === "celestial-mechanics" ? "Interactive Celestial Mechanics Lab" : activeChapterId === "molecular-dynamics" ? "Interactive Classical Molecular Dynamics Lab" : activeChapterId === "numerical-methods" ? "Interactive Numerical Methods Lab" : activeChapterId === "statistical-mechanics" ? "Interactive Statistical Mechanics Lab" : activeChapterId === "special-relativity" ? "Interactive Special Relativity Lab" : activeChapterId === "continuum-mechanics" ? "Interactive Continuum Mechanics Lab" : activeChapterId === "nonlinear-dynamics-chaos" ? "Interactive Nonlinear Dynamics & Chaos Lab" : activeChapterId === "perturbation-theory" ? "Interactive Perturbation Theory Lab" : activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
+	const labHeading = activeChapterId === "contact-impact-mechanics" ? "Interactive Contact and Impact Mechanics Lab" : activeChapterId === "advanced-rigid-body-dynamics" ? "Interactive Advanced Rigid-Body Dynamics Lab" : activeChapterId === "celestial-mechanics" ? "Interactive Celestial Mechanics Lab" : activeChapterId === "molecular-dynamics" ? "Interactive Classical Molecular Dynamics Lab" : activeChapterId === "numerical-methods" ? "Interactive Numerical Methods Lab" : activeChapterId === "statistical-mechanics" ? "Interactive Statistical Mechanics Lab" : activeChapterId === "special-relativity" ? "Interactive Special Relativity Lab" : activeChapterId === "continuum-mechanics" ? "Interactive Continuum Mechanics Lab" : activeChapterId === "nonlinear-dynamics-chaos" ? "Interactive Nonlinear Dynamics & Chaos Lab" : activeChapterId === "perturbation-theory" ? "Interactive Perturbation Theory Lab" : activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -242149,6 +245658,12 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 								onClick: () => onChangeSimId("arg-attitude-kinematics"),
 								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "advanced-rigid-body-dynamics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
 								children: "Ch. 35 · Adv. Rigid-Body"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("cim-unilateral-friction"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "contact-impact-mechanics" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "Ch. 36 · Contact & Impact"
 							})
 						]
 					}),
@@ -242176,7 +245691,11 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), activeChapterId === "advanced-rigid-body-dynamics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdvancedRigidBodyLab, {
+		}), activeChapterId === "contact-impact-mechanics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactImpactLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "advanced-rigid-body-dynamics" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdvancedRigidBodyLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -242398,7 +245917,8 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "advanced-rigid-body-lab-suite") onNavigate("simulations", { simId: "arg-attitude-kinematics" });
+							if (res.id === "contact-impact-lab-suite") onNavigate("simulations", { simId: "cim-unilateral-friction" });
+							else if (res.id === "advanced-rigid-body-lab-suite") onNavigate("simulations", { simId: "arg-attitude-kinematics" });
 							else if (res.id === "celestial-mechanics-lab-suite") onNavigate("simulations", { simId: "cel-nbody-three-body" });
 							else if (res.id === "molecular-dynamics-lab-suite") onNavigate("simulations", { simId: "md-lennard-jones-forces" });
 							else if (res.id === "numerical-methods-lab-suite") onNavigate("simulations", { simId: "nm-euler-rk4" });
@@ -242727,6 +246247,10 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "advanced-rigid-body-dynamics",
 								label: "Ch. 35 · Adv. Rigid-Body"
+							},
+							{
+								id: "contact-impact-mechanics",
+								label: "Ch. 36 · Contact & Impact"
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

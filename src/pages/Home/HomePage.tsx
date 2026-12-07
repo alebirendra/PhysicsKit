@@ -61,8 +61,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const molecularDynamicsChapter = CHAPTERS.find((c) => c.id === 'molecular-dynamics');
   const celestialMechanicsChapter = CHAPTERS.find((c) => c.id === 'celestial-mechanics');
   const advancedRigidBodyChapter = CHAPTERS.find((c) => c.id === 'advanced-rigid-body-dynamics');
+  const contactImpactChapter = CHAPTERS.find((c) => c.id === 'contact-impact-mechanics');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['nm-euler-rk4', 'md-lennard-jones-forces', 'cel-cr3bp-lagrange-hill', 'arg-heavy-top-nutation'].includes(s.id),
+    ['md-lennard-jones-forces', 'cel-cr3bp-lagrange-hill', 'arg-heavy-top-nutation', 'cim-impulse-restitution'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -278,6 +279,12 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const argProgressPct = advancedRigidBodyChapter
     ? Math.round((advancedRigidBodyDone / Math.max(1, advancedRigidBodyChapter.topicIds.length)) * 100)
     : 0;
+  const contactImpactDone = contactImpactChapter
+    ? contactImpactChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const cimProgressPct = contactImpactChapter
+    ? Math.round((contactImpactDone / Math.max(1, contactImpactChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -296,7 +303,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian &amp; Orbital Mechanics, Simple Harmonic Motion, Damped &amp; Forced Oscillations, Coupled Oscillations &amp; Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry &amp; Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics &amp; Chaos, Continuum Mechanics, Special Relativity, Statistical Mechanics, Numerical Methods, Classical Molecular Dynamics, Celestial Mechanics, and Advanced Rigid-Body &amp; Gyroscopic Dynamics.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian &amp; Orbital Mechanics, Simple Harmonic Motion, Damped &amp; Forced Oscillations, Coupled Oscillations &amp; Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry &amp; Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics &amp; Chaos, Continuum Mechanics, Special Relativity, Statistical Mechanics, Numerical Methods, Classical Molecular Dynamics, Celestial Mechanics, Advanced Rigid-Body &amp; Gyroscopic Dynamics, and Contact &amp; Impact Mechanics.
           </p>
 
           {/* Hero Search Bar */}
@@ -354,10 +361,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('chapter', { chapterId: 'advanced-rigid-body-dynamics' })}
+              onClick={() => onNavigate('chapter', { chapterId: 'contact-impact-mechanics' })}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>Ch. 35: Adv. Rigid-Body Dynamics</span>
+              <span>Ch. 36: Contact &amp; Impact Mechanics</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
           </div>
@@ -400,7 +407,8 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: numericalMethodsChapter, pct: nmProgressPct, unit: 'sections', featured: false },
             { ch: molecularDynamicsChapter, pct: mdProgressPct, unit: 'sections', featured: false },
             { ch: celestialMechanicsChapter, pct: celProgressPct, unit: 'sections', featured: false },
-            { ch: advancedRigidBodyChapter, pct: argProgressPct, unit: 'sections', featured: true },
+            { ch: advancedRigidBodyChapter, pct: argProgressPct, unit: 'sections', featured: false },
+            { ch: contactImpactChapter, pct: cimProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -469,7 +477,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'advanced-rigid-body-dynamics'
+                    {sim.chapterId === 'contact-impact-mechanics'
+                      ? 'Contact & Impact Lab'
+                      : sim.chapterId === 'advanced-rigid-body-dynamics'
                       ? 'Advanced Rigid-Body Lab'
                       : sim.chapterId === 'celestial-mechanics'
                       ? 'Celestial Mechanics Lab'

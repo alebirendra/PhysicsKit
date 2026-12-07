@@ -77,6 +77,8 @@ import { CELESTIAL_MECHANICS_TOPICS } from './subjects/classicalMechanics/celest
 import { CELESTIAL_MECHANICS_EXERCISES } from './subjects/classicalMechanics/celestialMechanics/exercises';
 import { ADVANCED_RIGID_BODY_TOPICS } from './subjects/classicalMechanics/advancedRigidBody/topics';
 import { ADVANCED_RIGID_BODY_EXERCISES } from './subjects/classicalMechanics/advancedRigidBody/exercises';
+import { CONTACT_IMPACT_TOPICS } from './subjects/classicalMechanics/contactImpact/topics';
+import { CONTACT_IMPACT_EXERCISES } from './subjects/classicalMechanics/contactImpact/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -122,6 +124,7 @@ export const SUBJECTS: SubjectItem[] = [
       'molecular-dynamics',
       'celestial-mechanics',
       'advanced-rigid-body-dynamics',
+      'contact-impact-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -160,6 +163,7 @@ export const SUBJECTS: SubjectItem[] = [
       'molecular-dynamics-lab-suite',
       'celestial-mechanics-lab-suite',
       'advanced-rigid-body-lab-suite',
+      'contact-impact-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -219,7 +223,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics'],
     status: 'available',
   },
   {
@@ -608,6 +612,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'contact-impact-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Contact and Impact Mechanics Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive nonsmooth mechanics laboratories exploring Signorini unilateral complementarity and Coulomb friction cones, Darboux–Keller impulse trajectories across Newton/Poisson/Stronge restitution laws, simultaneous multi-body Delassus LCP cradle impacts, and rolling-slipping kinematics.',
+    chapterIds: ['contact-impact-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -615,7 +630,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics'],
     status: 'available',
   },
 ];
@@ -2972,6 +2987,77 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Advanced Rigid-Body Dynamics Practice Set',
         refId: 'advanced-rigid-body-dynamics',
+      },
+    ],
+  },
+  {
+    id: 'contact-impact-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 36,
+    title: 'Contact and Impact Mechanics',
+    summary:
+      'Master nonsmooth rigid-body and compliant contact dynamics from Signorini unilateral complementarity, Hertzian normal contact, and Coulomb friction cones through impulse-momentum jumps, Newton/Poisson/Stronge restitution laws, multi-contact Delassus LCP networks, rolling-slipping transitions, and contact-Jacobian rigid-body solvers.',
+    estimatedMinutes: 120,
+    status: 'available',
+    learningObjectives: [
+      'Formulate unilateral contact gaps and non-negative normal reactions using the Signorini complementarity relation gₙ ≥ 0, λₙ ≥ 0, gₙλₙ = 0.',
+      'Analyze Coulomb static-kinetic friction cones and Hertzian / Kelvin–Voigt compliant contact force laws.',
+      'Solve 2D eccentric rigid-body collisions in impulse space and compare Newton kinematic, Poisson kinetic, and Stronge energetic restitution.',
+      'Compute simultaneous multi-contact impulses via the Delassus matrix and track rolling-slipping convergence and contact-Jacobian rigid-body dynamics.',
+    ],
+    keyEquations: [
+      {
+        label: 'Signorini Complementarity',
+        latex: 'g_n \\ge 0, \\quad \\lambda_n \\ge 0, \\quad g_n\\lambda_n = 0',
+        meaning: 'Bodies never interpenetrate, normal contact only pushes, and force vanishes whenever a gap opens.',
+      },
+      {
+        label: 'Coulomb Friction Cone',
+        latex: '\\|\\boldsymbol{\\lambda}_T\\| \\le \\mu_s \\lambda_n \\;(\\mathbf{v}_T = 0), \\quad \\boldsymbol{\\lambda}_T = -\\mu_k \\lambda_n \\frac{\\mathbf{v}_T}{\\|\\mathbf{v}_T\\|}',
+        meaning: 'Tangential reaction lies inside the static cone at stick and opposes slip on the boundary.',
+      },
+      {
+        label: 'Delassus Effective Mass & Impulse',
+        latex: '\\mathbf{v}_c^+ = \\mathbf{v}_c^- + \\mathbf{G}\\,\\boldsymbol{\\Lambda}, \\quad \\mathbf{G} = \\mathbf{J}\\mathbf{M}^{-1}\\mathbf{J}^T',
+        meaning: 'Inverse Delassus operator maps impulsive contact reactions to instantaneous contact-velocity jumps.',
+      },
+      {
+        label: 'Stronge Energetic Restitution',
+        latex: 'e_*^2 = -\\frac{W_{\\text{rest}}}{W_{\\text{comp}}}, \\quad \\Delta E \\le 0',
+        meaning: 'Work-ratio restitution guarantees strictly non-positive energy dissipation even during eccentric frictional slip reversal.',
+      },
+      {
+        label: 'Rolling Transition Time',
+        latex: 't_{\\text{roll}} = \\frac{|v_0 - R\\omega_0|}{\\mu_k g\\,(1 + 1/k)}, \\quad I = k m R^2',
+        meaning: 'Slip velocity decays linearly under constant kinetic friction until pure rolling v = Rω begins.',
+      },
+    ],
+    topicIds: CONTACT_IMPACT_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'cim-unilateral-friction',
+      'cim-impulse-restitution',
+      'cim-simultaneous-cradle',
+      'cim-rolling-slip-contact',
+    ],
+    modules: [
+      ...CONTACT_IMPACT_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-cim-lab',
+        kind: 'simulation',
+        title: 'Interactive Contact and Impact Mechanics Lab',
+        refId: 'cim-unilateral-friction',
+      },
+      {
+        id: 'mod-cim-practice',
+        kind: 'exercise-set',
+        title: 'Contact and Impact Mechanics Practice Set',
+        refId: 'contact-impact-mechanics',
       },
     ],
   },
@@ -7166,6 +7252,128 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Internal viscoelastic flexing cannot exert an external torque (so |L| stays fixed), so draining energy drives the body to its minimum-energy state I_max.',
     },
   },
+  {
+    id: 'cim-unilateral-friction',
+    chapterId: 'contact-impact-mechanics',
+    title: 'Signorini Complementarity & Coulomb Friction Cone Lab',
+    shortTitle: 'Unilateral & Friction',
+    summary:
+      'Drive a block across a rough ramp with harmonic normal forcing to inspect Signorini gap-reaction complementarity (gₙλₙ = 0), Hertzian micro-indentation, and transitions between static stick, slip, and liftoff.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify that the unilateral gap gₙ and normal reaction λₙ never coexist strictly positive at the same instant.',
+      'Observe the contact reaction vector (λ_T, λ_n) remaining inside the static cone |λ_T| ≤ μ_s λ_n during stick and locking onto the kinetic cone boundary during slip.',
+    ],
+    relatedTopics: [
+      'Unilateral constraints',
+      'Contact forces',
+      'Frictional contact',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} g_n \\ge 0,\\;\\lambda_n \\ge 0,\\;g_n\\lambda_n &= 0 \\\\ |\\lambda_T| &\\le \\mu_s \\lambda_n \\end{aligned}',
+    quickCheck: {
+      prompt: 'For a block on an incline of angle θ with static friction coefficient μs, what happens as soon as tan θ exceeds μs?',
+      options: [
+        'Static friction saturates at μs N and the block breaks away into kinetic slip down the ramp',
+        'Normal reaction λn becomes negative to pull the block onto the ramp',
+        'Gap distance gₙ jumps upward instantaneously without external lift',
+        'Tangential reaction reverses direction while velocity stays zero',
+      ],
+      correctIndex: 0,
+      explanation: 'Required static hold force mg sin θ exceeds the cone cap μs mg cos θ when tan θ > μs, triggering slip along the ramp.',
+    },
+  },
+  {
+    id: 'cim-impulse-restitution',
+    chapterId: 'contact-impact-mechanics',
+    title: '2D Eccentric Impact & Restitution Laws Lab',
+    shortTitle: 'Impulse & Restitution',
+    summary:
+      'Compare Newton kinematic, Poisson kinetic, and Stronge energetic restitution on an eccentric colliding rod/block and trace the Darboux–Keller impulse trajectory (P_T, P_n) across stick and slip-reversal regimes.',
+    dimension: '2D',
+    learningObjectives: [
+      'See how offset contact lever arm d couples linear and angular impulses via the effective normal mass m_eff.',
+      'Identify why Newton restitution can create unphysical energy gain during slip reversal whereas Stronge energetic restitution always satisfies ΔE ≤ 0.',
+    ],
+    relatedTopics: [
+      'Impact dynamics',
+      'Impulse-based collision models',
+      'Restitution laws',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\Delta v_n &= \\left(\\frac{1}{m} + \\frac{d^2}{I}\\right) P_n \\\\ e_*^2 &= -\\frac{W_{\\text{rest}}}{W_{\\text{comp}}} \\end{aligned}',
+    quickCheck: {
+      prompt: 'How does Stronge’s energetic restitution coefficient e* guarantee thermodynamic consistency even when tangential slip reverses mid-impact?',
+      options: [
+        'It defines e*² as the ratio of normal restitution work released to compression work absorbed, forcing ΔE ≤ 0',
+        'It assumes friction coefficient μ equals zero during compression',
+        'It forces post-impact angular velocity ω⁺ to equal zero',
+        'It replaces normal impulse with elastic spring stiffness k',
+      ],
+      correctIndex: 0,
+      explanation: 'Defining restitution through mechanical work (-W_rest / W_comp = e*²) prevents Newton-law energy artifacts under coupled normal-tangential slip reversal.',
+    },
+  },
+  {
+    id: 'cim-simultaneous-cradle',
+    chapterId: 'contact-impact-mechanics',
+    title: 'Multi-Body Simultaneous Impacts & Delassus LCP Lab',
+    shortTitle: 'Multi-Body Impacts',
+    summary:
+      'Contrast sequential pairwise impulse propagation against a coupled Delassus linear complementarity (LCP) solve across a chain of N spheres with adjustable restitution and gap spacing.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe crisp momentum transfer across N touching spheres vs. dispersed trailing velocities when finite initial gaps decouple impacts.',
+      'Inspect how the Delassus matrix G = J M⁻¹ Jᵀ couples neighboring contacts into an algebraic LCP system.',
+    ],
+    relatedTopics: [
+      'Multiple simultaneous impacts',
+      'Impulse-based collision models',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} \\mathbf{v}_c^+ &= \\mathbf{v}_c^- + \\mathbf{G}\\boldsymbol{\\Lambda} \\\\ \\mathbf{G} &= \\mathbf{J}\\mathbf{M}^{-1}\\mathbf{J}^T \\end{aligned}',
+    quickCheck: {
+      prompt: 'When three identical elastic spheres sit in tight simultaneous contact and sphere 1 strikes sphere 2, what must be solved instead of an isolated two-body formula?',
+      options: [
+        'A coupled Delassus linear complementarity problem (LCP) linking contact impulses Λ₁ and Λ₂ simultaneously',
+        'A single-particle conservation of angular momentum equation',
+        'Hertzian static equilibrium with zero impulse',
+        'Coulomb rolling resistance independent of mass',
+      ],
+      correctIndex: 0,
+      explanation: 'Zero initial gaps mean adjacent contacts couple instantaneously through off-diagonal terms of the Delassus matrix G = J M⁻¹ Jᵀ.',
+    },
+  },
+  {
+    id: 'cim-rolling-slip-contact',
+    chapterId: 'contact-impact-mechanics',
+    title: 'Rolling-Slipping Transition & Rigid-Body Contact Lab',
+    shortTitle: 'Rolling & Rigid Contact',
+    summary:
+      'Launch a solid sphere, disk, spherical shell, or hoop with independent initial translational speed v₀ and spin ω₀ to track kinetic friction decaying slip v_c = v − Rω to pure rolling.',
+    dimension: '2D',
+    learningObjectives: [
+      'Measure how the dimensionless inertia factor k = I/(mR²) sets both transition time t_roll and asymptotic rolling speed v_roll.',
+      'Compare kinetic energy dissipated by slip friction across low-inertia spheres (k = 2/5) and high-inertia hoops (k = 1).',
+    ],
+    relatedTopics: [
+      'Rolling and slipping contact',
+      'Rigid-body contact dynamics',
+    ],
+    keyEquationLatex:
+      '\\begin{aligned} v_c(t) &= v(t) - R\\omega(t) \\\\ v_{\\text{roll}} &= \\frac{v_0 + k R\\omega_0}{1 + k} \\end{aligned}',
+    quickCheck: {
+      prompt: 'A solid sphere (k = 2/5) and a thin hoop (k = 1) of equal mass and radius are launched purely sliding at speed v₀ without initial spin on a flat table. Which reaches a faster final rolling speed?',
+      options: [
+        'The solid sphere reaches 5/7 v₀, faster than the hoop at 1/2 v₀',
+        'The thin hoop reaches 5/7 v₀, faster than the solid sphere',
+        'Both settle to exactly v₀ regardless of inertia factor k',
+        'Both stop completely before rolling begins',
+      ],
+      correctIndex: 0,
+      explanation: 'Pure rolling speed v_roll = v₀/(1 + k) decreases as rotational inertia factor k grows, so the sphere (5/7 v₀ ≈ 0.714 v₀) outpaces the hoop (0.500 v₀).',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -7204,6 +7412,7 @@ export const TOPICS: TopicItem[] = [
   ...MOLECULAR_DYNAMICS_TOPICS,
   ...CELESTIAL_MECHANICS_TOPICS,
   ...ADVANCED_RIGID_BODY_TOPICS,
+  ...CONTACT_IMPACT_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -7241,6 +7450,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...MOLECULAR_DYNAMICS_EXERCISES,
   ...CELESTIAL_MECHANICS_EXERCISES,
   ...ADVANCED_RIGID_BODY_EXERCISES,
+  ...CONTACT_IMPACT_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

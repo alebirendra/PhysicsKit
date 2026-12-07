@@ -1383,3 +1383,52 @@ test('searching "quaternions", "gimbal lock", "dzhanibekov", "nutation", and "35
   );
 });
 
+test('searching "signorini", "stronge", "delassus", "rolling", and "36.9" finds Chapter 36 topics and simulations', () => {
+  const sigResults = searchPhysicsContent('signorini');
+  assert.ok(
+    sigResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'cim-unilateral-constraints'),
+    'should find Section 36.1 Unilateral constraints topic via signorini',
+  );
+  assert.ok(
+    sigResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cim-unilateral-friction'),
+    'should find cim-unilateral-friction simulation',
+  );
+
+  const strongeResults = searchPhysicsContent('stronge');
+  assert.ok(
+    strongeResults.some((r) => r.params?.topicId === 'cim-restitution-laws'),
+    'should find Section 36.6 Restitution laws topic via stronge',
+  );
+  assert.ok(
+    strongeResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cim-impulse-restitution'),
+    'should find cim-impulse-restitution simulation',
+  );
+
+  const delassusResults = searchPhysicsContent('delassus');
+  assert.ok(
+    delassusResults.some((r) => r.params?.topicId === 'cim-simultaneous-impacts'),
+    'should find Section 36.7 Multiple simultaneous impacts topic via delassus',
+  );
+  assert.ok(
+    delassusResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cim-simultaneous-cradle'),
+    'should find cim-simultaneous-cradle simulation',
+  );
+
+  const rollResults = searchPhysicsContent('rolling and slipping');
+  assert.ok(
+    rollResults.some((r) => r.params?.topicId === 'cim-rolling-slipping'),
+    'should find Section 36.8 Rolling and slipping contact topic',
+  );
+  assert.ok(
+    rollResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'cim-rolling-slip-contact'),
+    'should find cim-rolling-slip-contact simulation',
+  );
+
+  const sec36Results = searchPhysicsContent('36.9');
+  assert.ok(
+    sec36Results.some((r) => r.params?.topicId === 'cim-rigid-body-contact'),
+    'should match Section 36.9 Rigid-body contact dynamics topic',
+  );
+});
+
+

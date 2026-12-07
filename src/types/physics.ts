@@ -154,7 +154,11 @@ export type SimulationId =
   | 'arg-attitude-kinematics'
   | 'arg-torque-free-polhode'
   | 'arg-heavy-top-nutation'
-  | 'arg-aerospace-stability';
+  | 'arg-aerospace-stability'
+  | 'cim-unilateral-friction'
+  | 'cim-impulse-restitution'
+  | 'cim-simultaneous-cradle'
+  | 'cim-rolling-slip-contact';
 
 export interface Vector2D {
   x: number;
@@ -746,7 +750,16 @@ export interface TopicDiagramSpec {
     | 'arg-gyroscopic-precession'
     | 'arg-nutation'
     | 'arg-stability-rotation'
-    | 'arg-aerospace-applications';
+    | 'arg-aerospace-applications'
+    | 'cim-unilateral-constraints'
+    | 'cim-contact-forces'
+    | 'cim-frictional-contact'
+    | 'cim-impact-dynamics'
+    | 'cim-impulse-collision'
+    | 'cim-restitution-laws'
+    | 'cim-simultaneous-impacts'
+    | 'cim-rolling-slipping'
+    | 'cim-rigid-body-contact';
   caption: string;
 }
 
@@ -923,7 +936,10 @@ export interface PracticeQuestion {
           | 'cel-resonance-secular-q'
           | 'arg-euler-gimbal-q'
           | 'arg-poinsot-dzhanibekov-q'
-          | 'arg-heavy-top-nutation-q';
+          | 'arg-heavy-top-nutation-q'
+          | 'cim-signorini-cone-q'
+          | 'cim-eccentric-impulse-q'
+          | 'cim-rolling-transition-q';
         title: string;
       };
   options?: string[];
