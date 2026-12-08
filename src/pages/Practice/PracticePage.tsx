@@ -190,6 +190,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'variational-geometric-mechanics', label: 'Ch. 38 · Variational & Geom.' },
               { id: 'em-intro', label: 'E&M Ch. 1 · Intro' },
               { id: 'em-math-tools', label: 'E&M Ch. 2 · Math Tools' },
+              { id: 'em-coulomb', label: 'E&M Ch. 3 · Coulomb' },
+              { id: 'em-electric-field', label: 'E&M Ch. 4 · Electric Field' },
             ].map((ch) => (
               <button
                 key={ch.id}

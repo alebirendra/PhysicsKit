@@ -452,6 +452,22 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               <div className="text-[11px] text-sky-700 font-medium">Electricity &amp; Magnetism</div>
               <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 2 · Math Tools</div>
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-coulomb' })}
+              className="w-full text-left p-2.5 rounded-lg border border-sky-200 bg-sky-50/40 hover:border-sky-300 hover:bg-sky-50 transition-colors"
+            >
+              <div className="text-[11px] text-sky-700 font-medium">Electricity &amp; Magnetism</div>
+              <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 3 · Coulomb&apos;s Law</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-electric-field' })}
+              className="w-full text-left p-2.5 rounded-lg border border-sky-200 bg-sky-50/40 hover:border-sky-300 hover:bg-sky-50 transition-colors"
+            >
+              <div className="text-[11px] text-sky-700 font-medium">Electricity &amp; Magnetism</div>
+              <div className="text-sm font-semibold text-slate-900 mt-0.5">Ch. 4 · Electric Field</div>
+            </button>
           </div>
         )}
       </aside>
@@ -922,6 +938,20 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
               className="hover:text-slate-900 transition-colors font-medium text-sky-700"
             >
               E&amp;M Ch. 2 · Math Tools
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-coulomb' })}
+              className="hover:text-slate-900 transition-colors font-medium text-sky-700"
+            >
+              E&amp;M Ch. 3 · Coulomb
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-electric-field' })}
+              className="hover:text-slate-900 transition-colors font-medium text-sky-700"
+            >
+              E&amp;M Ch. 4 · Electric Field
             </button>
             <button
               type="button"

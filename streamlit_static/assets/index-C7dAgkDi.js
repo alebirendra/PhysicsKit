@@ -56519,6 +56519,2755 @@ var EM_MATH_TOOLS_EXERCISES = [
 		explanation: "Laplace’s discrete 5-point stencil sets $V_C = \\frac{1}{4}(V_N + V_S + V_E + V_W) = \\frac{1}{4}(12 + 4 + 0 + 8) = 6\\text{ V}$."
 	}
 ];
+// src/content/subjects/electricityMagnetism/emCoulomb/topics.ts
+var EM_COULOMB_TOPICS = [
+	{
+		id: "em-coulomb-electric-charge",
+		chapterId: "em-coulomb",
+		order: 1,
+		sectionNumber: "3.1",
+		title: "Electric charge",
+		shortDescription: "Discover electric charge as the intrinsic scalar property responsible for electrostatic attraction, repulsion, and electromagnetic coupling.",
+		conceptIntro: "Electric charge $q$ is a fundamental intrinsic property of elementary particles—on par with inertial mass $m$—that dictates how strongly matter couples to electric and magnetic fields. Unlike mass, which is always positive and purely attractive under Newtonian gravity, electric charge appears in two opposite algebraic polarities (positive protons $+e$ and negative electrons $-e$), allowing macroscopic neutral atoms to cancel internal forces until excess carriers are separated.",
+		physicalInterpretation: "When two glass rods rubbed with silk repel each other while attracting a rubbed ebonite rod, they demonstrate two distinct charge states rather than mechanical adhesion. The neutral atom houses a dense positively charged nucleus surrounded by a light negative electron cloud; electrical phenomena occur whenever those balanced populations separate across materials or migrate through conductors.",
+		mathematicalFormulation: {
+			summary: "Net signed charge $Q$ on any body counts the imbalance between proton number $N_p$ and electron number $N_e$:",
+			equations: [{
+				label: "Net Atomic Charge Balance",
+				latex: "Q = (N_p - N_e)\\,e, \\quad e = 1.602\\times 10^{-19}\\text{ C}",
+				context: "Balanced atoms ($N_p = N_e$) yield zero net charge even though internal charges are enormous."
+			}, {
+				label: "SI Coulomb Definition",
+				latex: "1\\text{ C} \\approx 6.2415\\times 10^{18}\\,e",
+				context: "Everyday static charges typically lie in the nanocoulomb ($10^{-9}\\text{ C}$) to microcoulomb ($10^{-6}\\text{ C}$) range."
+			}]
+		},
+		visualExplanation: {
+			description: "A neutral atom balances $+Ze$ nuclear charge against $-Ze$ orbital electrons, while removing one electron leaves a positive ion ($+e$) and adding one yields a negative ion ($-e$).",
+			diagram: {
+				kind: "em-coulomb-electric-charge",
+				caption: "Neutral balance (Np = Ne) compared with electron-deficit (+q) and electron-excess (−q) charged ions."
+			}
+		},
+		workedExample: {
+			title: "Electron population inside a tiny copper coin",
+			problem: "A copper sample contains $N_{\\text{Cu}} = 2.0\\times 10^{22}$ neutral copper atoms ($Z = 29$). Calculate the magnitude of negative electron charge alone, and explain why the coin feels electrically neutral.",
+			given: [
+				"$N_{\\text{Cu}} = 2.0\\times 10^{22}$",
+				"$Z = 29$",
+				"$e = 1.602\\times 10^{-19}\\text{ C}$"
+			],
+			steps: [{
+				explanation: "Multiply total atoms by $Z = 29$ electrons per atom to find electron count $N_e$:",
+				math: "N_e = 29\\,(2.0\\times 10^{22}) = 5.8\\times 10^{23}"
+			}, {
+				explanation: "Multiply $N_e$ by $-e$ to evaluate total negative charge:",
+				math: "Q_- = -N_e e = -(5.8\\times 10^{23})(1.602\\times 10^{-19}\\text{ C}) \\approx -9.29\\times 10^{4}\\text{ C}"
+			}],
+			answer: "The coin contains $-9.29\\times 10^4\\text{ C}$ of electrons balanced by $+9.29\\times 10^4\\text{ C}$ of protons, giving zero net charge $Q_{\\text{net}} = 0$."
+		},
+		simulationId: "em-coulomb-charge-charging",
+		checkYourUnderstanding: {
+			prompt: "When an originally neutral aluminum sphere acquires a net charge of $+3.2\\text{ }\\mu\\text{C}$, what physically occurred?",
+			options: [
+				"Approximately $2.0\\times 10^{13}$ electrons were removed from the sphere",
+				"Protons migrated out of a neighboring rod into the aluminum lattice",
+				"Mass increased because positive charge weighs more than neutral matter",
+				"New charge was created from mechanical vacuum energy"
+			],
+			correctIndex: 0,
+			explanation: "Solid conductors transfer mobile valence electrons rather than tightly bound atomic nuclei; removing $2.0\\times 10^{13}$ electrons leaves net $+3.2\\text{ }\\mu\\text{C}$."
+		},
+		keywords: [
+			"electric charge",
+			"polarity",
+			"proton",
+			"electron",
+			"ion",
+			"3.1"
+		]
+	},
+	{
+		id: "em-coulomb-charge-properties",
+		chapterId: "em-coulomb",
+		order: 2,
+		sectionNumber: "3.2",
+		title: "Properties of electric charge",
+		shortDescription: "Master the four structural laws governing electric charge: algebraic additivity, relativistic invariance, quantization, and strict global conservation.",
+		conceptIntro: "Beyond existing in positive and negative forms, electric charge obeys four universal structural properties: (1) additivity—total charge on a system equals the ordinary scalar algebraic sum of constituent charges; (2) relativistic invariance—unlike relativistic mass-energy or length, measured charge $q$ is identical across all inertial frames ($q' = q$); (3) quantization in multiples of $e$; and (4) conservation in closed systems.",
+		physicalInterpretation: "Because charge is a Lorentz scalar invariant, fast-moving electrons in a metallic wire still exactly cancel stationary positive copper ions in the lab frame: a wire carrying steady current remains macroscopically neutral (though relativistic length contraction explains magnetic interaction!). Meanwhile, scalar additivity means $+5\\text{ }\\mu\\text{C}$ and $-5\\text{ }\\mu\\text{C}$ placed together exert zero monopole force far away.",
+		mathematicalFormulation: {
+			summary: "Summary of scalar additivity and frame invariance across observers moving at velocity $\\mathbf{v}$:",
+			equations: [{
+				label: "Algebraic Additivity",
+				latex: "Q_{\\text{sys}} = \\sum_{i=1}^{N} q_i = q_1 + q_2 + \\dots + q_N",
+				context: "Unlike 3D vectors, charges combine by signed scalar arithmetic."
+			}, {
+				label: "Lorentz Frame Invariance",
+				latex: "q_{\\text{moving}}(\\mathbf{v}) = q_{\\text{rest}}",
+				context: "Observed particle charge never scales by Lorentz factor $\\gamma$."
+			}]
+		},
+		visualExplanation: {
+			description: "A dashed closed boundary containing $+5q$, $-2q$, and $+1q$ presents an algebraic sum $+4q$, while an identical charge moving at $0.8c$ retains invariant charge $q' = q$.",
+			diagram: {
+				kind: "em-coulomb-charge-properties",
+				caption: "Scalar algebraic summation inside a system boundary alongside Lorentz invariance q' = q across moving frames."
+			}
+		},
+		workedExample: {
+			title: "Net charge and frame invariance of an ion beam",
+			problem: "An ion trap encloses $q_1 = +6.4\\text{ nC}$, $q_2 = -2.1\\text{ nC}$, and $q_3 = -1.3\\text{ nC}$, all accelerated past a detector at $v = 0.6c$. Find the net charge measured in the detector frame.",
+			given: [
+				"$q_1 = +6.4\\text{ nC}$",
+				"$q_2 = -2.1\\text{ nC}$",
+				"$q_3 = -1.3\\text{ nC}$",
+				"$v = 0.6c$"
+			],
+			steps: [{
+				explanation: "Apply scalar additivity for the three trapped components:",
+				math: "Q_{\\text{rest}} = (+6.4 - 2.1 - 1.3)\\text{ nC} = +3.0\\text{ nC}"
+			}, {
+				explanation: "Invoke Lorentz invariance of electric charge ($q' = q$ independent of $\\gamma = 1.25$):",
+				math: "Q_{\\text{lab}} = Q_{\\text{rest}} = +3.0\\text{ nC}"
+			}],
+			answer: "The detector measures $+3.0\\text{ nC}$ regardless of beam speed."
+		},
+		simulationId: "em-coulomb-charge-charging",
+		checkYourUnderstanding: {
+			prompt: "If a proton is accelerated to $\\gamma = 100$ inside a synchrotron, how does its electric charge compare to a proton at rest?",
+			options: [
+				"It remains strictly $+e$ because electric charge is a Lorentz invariant scalar",
+				"It increases to $+100e$ alongside relativistic energy $\\gamma m_0 c^2$",
+				"It decreases to $+e/100$ due to length contraction",
+				"It oscillates between $+e$ and $-e$ every cyclotron orbit"
+			],
+			correctIndex: 0,
+			explanation: "Charge $q$ does not depend on velocity; experiments confirm proton–electron neutrality to parts in $10^{21}$ despite high electron thermal/orbital speeds."
+		},
+		keywords: [
+			"additivity",
+			"invariance",
+			"Lorentz invariant",
+			"properties of charge",
+			"3.2"
+		]
+	},
+	{
+		id: "em-coulomb-quantization",
+		chapterId: "em-coulomb",
+		order: 3,
+		sectionNumber: "3.3",
+		title: "Quantization of charge",
+		shortDescription: "Analyze discrete charge packets $q = n e$, Millikan’s oil-drop evidence, and the crossover from granular steps to continuous density.",
+		conceptIntro: "Nature does not permit free observable charge in arbitrary continuous amounts. Every isolated free particle or macroscopic charged body carries an exact integer multiple $q = \\pm n e$ of the fundamental quantum $e = 1.602176634\\times 10^{-19}\\text{ C}$. Although quarks inside hadrons carry fractional charges $\\pm\\tfrac{1}{3}e$ and $\\pm\\tfrac{2}{3}e$, color confinement prevents isolated fractional charges from appearing freely.",
+		physicalInterpretation: "Robert Millikan’s oil-drop experiment suspended tiny charged droplets in balanced electric and gravitational fields and discovered that every measured droplet charge was an integer multiple of $e$. On macroscopic objects carrying microcoulombs ($n \\sim 10^{13}$), adding or removing one electron changes $q$ by only $10^{-13}$ relative fraction, creating the illusion of smooth fluid continuity.",
+		mathematicalFormulation: {
+			summary: "Quantization enforces discrete charge steps $\\Delta q = e$ and tiny accompanying electron mass shifts:",
+			equations: [{
+				label: "Discrete Charge Spectrum",
+				latex: "q = n e, \\quad n \\in \\mathbb{Z}, \\quad e = 1.602176634\\times 10^{-19}\\text{ C}",
+				context: "Observed free charges always sit on integer rungs of $e$."
+			}, {
+				label: "Granularity & Mass Transfer",
+				latex: "\\frac{\\Delta q}{|q|} = \\frac{1}{|n|}, \\quad \\Delta m = -n\\,m_e",
+				context: "Positive charging ($n > 0$) removes electrons and lowers total mass by $n m_e$."
+			}]
+		},
+		visualExplanation: {
+			description: "Stepped energy-like ladder rungs show allowed charges $q = 0, \\pm 1e, \\pm 2e, \\pm 3e$ while forbidden fractional gaps lie between rungs.",
+			diagram: {
+				kind: "em-coulomb-quantization",
+				caption: "Discrete quantization staircase q = n·e: free charges occupy only exact integer steps."
+			}
+		},
+		workedExample: {
+			title: "Checking if a proposed charge value is physically permitted",
+			problem: "Determine whether an isolated oil drop can carry $q = +4.0\\times 10^{-18}\\text{ C}$, and find the closest permitted integer state.",
+			given: ["$q_{\\text{test}} = +4.0\\times 10^{-18}\\text{ C}$", "$e = 1.602\\times 10^{-19}\\text{ C}$"],
+			steps: [{
+				explanation: "Divide the test charge by $e$ to extract the effective quantum number $n$:",
+				math: "n = \\frac{4.0\\times 10^{-18}}{1.602\\times 10^{-19}} \\approx 24.97"
+			}, {
+				explanation: "Since $n = 24.97$ is close to integer $25$, evaluate exact allowed charge $25e$:",
+				math: "q_{25} = 25\\,(1.602\\times 10^{-19}\\text{ C}) = 4.005\\times 10^{-18}\\text{ C}"
+			}],
+			answer: "Exactly $4.000\\times 10^{-18}\\text{ C}$ is forbidden ($n$ non-integer); the true integer step with $25$ missing electrons is $4.005\\times 10^{-18}\\text{ C}$."
+		},
+		simulationId: "em-coulomb-charge-charging",
+		checkYourUnderstanding: {
+			prompt: "Why is charge quantization practically invisible when charging a $10\\text{ nC}$ capacitor plate?",
+			options: [
+				"One electron changes $10\\text{ nC}$ by roughly $1.6\\times 10^{-11}$, making discrete steps imperceptibly fine",
+				"Quantization breaks down once charge exceeds $1\\text{ pC}$",
+				"Electrons smear continuously into fractional charges inside metals",
+				"Capacitors only store magnetic flux rather than discrete electrons"
+			],
+			correctIndex: 0,
+			explanation: "At $10\\text{ nC}$, $n \\approx 6.24\\times 10^{10}$ electrons, so $\\Delta q/q = 1/n \\sim 1.6\\times 10^{-11}$, effectively indistinguishable from a continuum."
+		},
+		keywords: [
+			"quantization",
+			"Millikan",
+			"elementary charge",
+			"discrete",
+			"3.3"
+		]
+	},
+	{
+		id: "em-coulomb-conservation",
+		chapterId: "em-coulomb",
+		order: 4,
+		sectionNumber: "3.4",
+		title: "Conservation of charge",
+		shortDescription: "Trace global and local continuity of net electric charge across contact sharing, pair creation, and particle annihilation.",
+		conceptIntro: "In any electrically isolated system, the algebraic sum of all electric charges remains strictly invariant through every mechanical, chemical, nuclear, or relativistic interaction. Even when high-energy gamma photons create matter–antimatter pairs ($\\gamma \\to e^- + e^+$) or neutrons beta-decay ($n \\to p^+ + e^- + \\bar{\\nu}_e$), opposite charges always appear or disappear in exact neutralizing pairs so $\\Delta Q_{\\text{net}} = 0$.",
+		physicalInterpretation: "Charge conservation is even stronger than global bookkeeping: it holds locally via the continuity equation $\\partial\\rho/\\partial t + \\nabla\\cdot\\mathbf{J} = 0$. Charge cannot teleport from one sphere to an unconnected room; any drop of charge inside a closed surface must pass smoothly outward as current flux through its boundary.",
+		mathematicalFormulation: {
+			summary: "Closed-system total charge stays fixed while local charge density evolves strictly through boundary current flux:",
+			equations: [{
+				label: "Global Conservation Law",
+				latex: "\\sum_i q_{i,\\text{initial}} = \\sum_j q_{j,\\text{final}} = Q_{\\text{const}}",
+				context: "Individual carriers may be created or transferred, but net charge never alters."
+			}, {
+				label: "Local Continuity Equation",
+				latex: "\\frac{\\partial\\rho}{\\partial t} + \\nabla\\cdot\\mathbf{J} = 0",
+				context: "Outward current $\\mathbf{J}$ across a closed surface equals the rate of interior charge decrease."
+			}]
+		},
+		visualExplanation: {
+			description: "Gamma pair creation splits a neutral photon into $(-e) + (+e) = 0$, while two touched metal spheres redistribute $+12\\text{ }\\mu\\text{C}$ and $-4\\text{ }\\mu\\text{C}$ to $+4\\text{ }\\mu\\text{C}$ each.",
+			diagram: {
+				kind: "em-coulomb-conservation",
+				caption: "Equal conserved sum before and after contact redistribution (+8 μC) and neutral pair creation (−e + e = 0)."
+			}
+		},
+		workedExample: {
+			title: "Beta decay and closed-sphere contact verification",
+			problem: "In neutron beta decay $n \\to p^+ + e^- + \\bar{\\nu}_e$, verify charge conservation; then find final charges if spheres carrying $+14\\text{ }\\mu\\text{C}$ and $-6\\text{ }\\mu\\text{C}$ (equal radii) touch and separate.",
+			given: [
+				"$q_n = 0$",
+				"$q_p = +e$",
+				"$q_e = -e$",
+				"$q_{\\bar{\\nu}} = 0$",
+				"$Q_1 = +14\\text{ }\\mu\\text{C}$",
+				"$Q_2 = -6\\text{ }\\mu\\text{C}$"
+			],
+			steps: [{
+				explanation: "Compare initial and final charge totals in beta decay:",
+				math: "Q_i = 0 \\quad \\longrightarrow \\quad Q_f = (+e) + (-e) + 0 = 0"
+			}, {
+				explanation: "Conserve total charge during symmetric sphere contact:",
+				math: "Q_{\\text{tot}} = 14 - 6 = +8\\text{ }\\mu\\text{C} \\implies Q_1' = Q_2' = +4\\text{ }\\mu\\text{C}"
+			}],
+			answer: "Net charge remains $0$ in beta decay and $+8\\text{ }\\mu\\text{C}$ total ($+4\\text{ }\\mu\\text{C}$ on each identical sphere) after contact."
+		},
+		simulationId: "em-coulomb-charge-charging",
+		checkYourUnderstanding: {
+			prompt: "During electron–positron annihilation ($e^- + e^+ \\to \\gamma + \\gamma$), why is charge conservation NOT violated when both charged particles vanish?",
+			options: [
+				"Initial net charge is $(-e) + (+e) = 0$ and the final two photons also have total charge $0 + 0 = 0$",
+				"The two gamma photons each carry half-charge $\\pm e/2$",
+				"Conservation only holds below the speed of light",
+				"Charge turns into gravitational mass inside the photons"
+			],
+			correctIndex: 0,
+			explanation: "Conservation governs the net algebraic charge, which begins at $0$ and ends at $0$ as neutral radiation carries away energy and momentum."
+		},
+		keywords: [
+			"conservation of charge",
+			"continuity equation",
+			"pair production",
+			"3.4"
+		]
+	},
+	{
+		id: "em-coulomb-charging-friction",
+		chapterId: "em-coulomb",
+		order: 5,
+		sectionNumber: "3.5",
+		title: "Charging by friction",
+		shortDescription: "Explain triboelectric charge separation across insulating interfaces using electron affinity and the triboelectric series.",
+		conceptIntro: "When two dissimilar insulators—such as glass and silk, or amber and wool—are pressed and rubbed together, microscopic surface asperities make intimate molecular contact. Electrons with lower work function or binding energy hop across the interface toward the material with stronger electron affinity, leaving the donor positively charged ($+Q$) and the acceptor negatively charged ($-Q$).",
+		physicalInterpretation: "Rubbing does not create new charge; rather, friction dramatically increases true contact area and provides thermal/mechanical activation so surface electrons jump across sub-nanometer contact junctions. Upon separation, because insulators inhibit back-flow, opposite charges remain trapped on the two rubbed surfaces.",
+		mathematicalFormulation: {
+			summary: "Triboelectric exchange always builds equal and opposite surface charges governed by electron work-function difference:",
+			equations: [{
+				label: "Opposite Triboelectric Balance",
+				latex: "q_{\\text{donor}} = +N_{\\text{tr}}\\,e, \\quad q_{\\text{acceptor}} = -N_{\\text{tr}}\\,e",
+				context: "Every electron transferred leaves one hole $+e$ behind on the donor insulator."
+			}, {
+				label: "Zero Net Creation",
+				latex: "q_{\\text{donor}} + q_{\\text{acceptor}} = 0",
+				context: "Starting from two neutral insulators preserves zero total system charge."
+			}]
+		},
+		visualExplanation: {
+			description: "A glass rod rubbed with a silk cloth transfers electrons into silk, leaving equal $+q$ distributed on the glass surface and $-q$ on silk.",
+			diagram: {
+				kind: "em-coulomb-charging-friction",
+				caption: "Triboelectric electron transfer from low-affinity glass (+Q) onto higher-affinity silk (−Q)."
+			}
+		},
+		workedExample: {
+			title: "Plastic comb brushed through dry hair",
+			problem: "Brushing dry hair transfers $N_{\\text{tr}} = 5.0\\times 10^{11}$ electrons from the hair onto an initially neutral plastic comb. Determine the final charges on both objects.",
+			given: ["$N_{\\text{tr}} = 5.0\\times 10^{11}$", "$e = 1.602\\times 10^{-19}\\text{ C}$"],
+			steps: [{
+				explanation: "Compute transferred charge magnitude:",
+				math: "|Q| = N_{\\text{tr}}\\,e = (5.0\\times 10^{11})(1.602\\times 10^{-19}\\text{ C}) = 8.01\\times 10^{-8}\\text{ C}"
+			}, {
+				explanation: "Assign negative sign to electron-gaining comb and positive sign to hair:",
+				math: "q_{\\text{comb}} = -80.1\\text{ nC}, \\quad q_{\\text{hair}} = +80.1\\text{ nC}"
+			}],
+			answer: "The comb acquires $-80.1\\text{ nC}$ and the hair acquires $+80.1\\text{ nC}$."
+		},
+		simulationId: "em-coulomb-charge-charging",
+		checkYourUnderstanding: {
+			prompt: "After rubbing a neutral balloon on a wool sweater, the balloon acquires $-1.2\\text{ }\\mu\\text{C}$. What is the charge on the wool sweater?",
+			options: [
+				"$+1.2\\text{ }\\mu\\text{C}$, because electrons left the wool to coat the balloon",
+				"$-1.2\\text{ }\\mu\\text{C}$, shared equally by contact",
+				"$0\\text{ }\\mu\\text{C}$, because wool is an insulator",
+				"$+2.4\\text{ }\\mu\\text{C}$, due to induction amplification"
+			],
+			correctIndex: 0,
+			explanation: "Charge conservation ensures the sweater loses exactly as many electrons as the balloon gains, leaving $+1.2\\text{ }\\mu\\text{C}$ on the sweater."
+		},
+		keywords: [
+			"charging by friction",
+			"triboelectric",
+			"electron affinity",
+			"insulators",
+			"3.5"
+		]
+	},
+	{
+		id: "em-coulomb-charging-conduction",
+		chapterId: "em-coulomb",
+		order: 6,
+		sectionNumber: "3.6",
+		title: "Charging by conduction",
+		shortDescription: "Compute equilibrium charge sharing between touching conductors of equal or unequal radii via electrostatic potential matching.",
+		conceptIntro: "When a charged conductor directly touches a second conductor, mobile electrons flow between them until both reach the same electrostatic potential $V_1 = V_2$. Unlike charging by friction (which yields opposite signs), charging by conduction imparts the same charge polarity as the originally dominant conductor, permanently splitting the combined total charge $Q_{\\text{tot}}$ in proportion to each conductor’s capacitance.",
+		physicalInterpretation: "For isolated conducting spheres of radii $R_1$ and $R_2$ separated far apart after contact, surface potential scales as $V = k_e q / R$. Setting $q_1'/R_1 = q_2'/R_2$ shows that the larger sphere stores more charge ($q_i' \\propto R_i$), while if $R_1 = R_2$ they split $Q_{\\text{tot}}$ cleanly in half.",
+		mathematicalFormulation: {
+			summary: "Potential equalization ($V_1' = V_2'$) plus charge conservation yields exact post-contact fractions:",
+			equations: [{
+				label: "Equipotential Condition",
+				latex: "\\frac{k_e q_1'}{R_1} = \\frac{k_e q_2'}{R_2} \\implies \\frac{q_1'}{q_2'} = \\frac{R_1}{R_2}",
+				context: "Flow ceases once both conducting surfaces stand at identical electric potential."
+			}, {
+				label: "Radius-Weighted Split",
+				latex: "{\\small \\begin{aligned} q_1' &= \\frac{R_1}{R_1 + R_2}\\,(q_1 + q_2) \\\\ q_2' &= \\frac{R_2}{R_1 + R_2}\\,(q_1 + q_2) \\end{aligned}}",
+				context: "Reduces to $(q_1 + q_2)/2$ when $R_1 = R_2$."
+			}]
+		},
+		visualExplanation: {
+			description: "Connecting two spheres of radii $R_A$ and $R_B = 2R_A$ drives mobile charge until $q_B' = 2q_A'$, keeping surface potential $V$ identical across the wire.",
+			diagram: {
+				kind: "em-coulomb-charging-conduction",
+				caption: "Direct conduction equilibrates potential VA = VB, sharing total charge in proportion to sphere radius."
+			}
+		},
+		workedExample: {
+			title: "Unequal conducting spheres touched by a wire",
+			problem: "A small sphere ($R_1 = 2\\text{ cm}$) carrying $+9.0\\text{ }\\mu\\text{C}$ is briefly connected by a thin wire to a larger neutral sphere ($R_2 = 4\\text{ cm}$). Find the final charge on each sphere.",
+			given: [
+				"$R_1 = 2\\text{ cm}$",
+				"$R_2 = 4\\text{ cm}$",
+				"$q_1 = +9.0\\text{ }\\mu\\text{C}$",
+				"$q_2 = 0$"
+			],
+			steps: [{
+				explanation: "Compute total conserved charge $Q_{\\text{tot}}$ and radius ratio:",
+				math: "Q_{\\text{tot}} = +9.0\\text{ }\\mu\\text{C}, \\quad R_1 + R_2 = 6\\text{ cm}"
+			}, {
+				explanation: "Allocate $q_1'$ and $q_2'$ proportional to radii:",
+				math: "q_1' = \\frac{2}{6}(9.0) = +3.0\\text{ }\\mu\\text{C}, \\quad q_2' = \\frac{4}{6}(9.0) = +6.0\\text{ }\\mu\\text{C}"
+			}],
+			answer: "The $2\\text{ cm}$ sphere retains $+3.0\\text{ }\\mu\\text{C}$ and the $4\\text{ cm}$ sphere acquires $+6.0\\text{ }\\mu\\text{C}$."
+		},
+		simulationId: "em-coulomb-charge-charging",
+		checkYourUnderstanding: {
+			prompt: "When a negatively charged rod touches a neutral metal electroscope knob, what charge remains on the electroscope leaves after the rod is withdrawn?",
+			options: [
+				"Negative charge, because excess electrons flowed directly from the rod onto the electroscope",
+				"Positive charge, because protons jumped onto the leaves",
+				"Zero charge, because conductors immediately neutralize",
+				"Alternating positive and negative patches along the knob"
+			],
+			correctIndex: 0,
+			explanation: "Charging by conduction transfers like-sign mobile electrons directly onto the contacted conductor."
+		},
+		keywords: [
+			"charging by conduction",
+			"equipotential",
+			"charge sharing",
+			"capacitance",
+			"3.6"
+		]
+	},
+	{
+		id: "em-coulomb-charging-induction",
+		chapterId: "em-coulomb",
+		order: 7,
+		sectionNumber: "3.7",
+		title: "Charging by induction",
+		shortDescription: "Polarize a neutral conductor and use temporary grounding to trap permanent opposite charge without touching the inducing body.",
+		conceptIntro: "Charging by induction charges a conductor without ever touching it with the inducing source—and leaves the target with the OPPOSITE polarity. When a negatively charged rod approaches a neutral metal sphere, mobile electrons inside the sphere flee to the far side while the near face becomes positively polarized. Briefly grounding the sphere lets repelled electrons escape to Earth; cutting the ground wire before withdrawing the rod locks in a net positive charge.",
+		physicalInterpretation: "Order of steps is critical! If you withdraw the charged rod BEFORE disconnecting the ground wire, the attracted bound charge flows back through the wire and returns the sphere to neutrality. Because the inducing rod never transfers charge across the air gap, the same charged rod can induce charge onto an arbitrary number of conductors without losing its own $q_0$.",
+		mathematicalFormulation: {
+			summary: "Ground connection sets target sphere potential $V = 0$, trapping induced opposite charge $q_{\\text{ind}}$:",
+			equations: [{
+				label: "Grounded Potential Balance",
+				latex: "V_{\\text{sphere}} = \\frac{k_e q_{\\text{ind}}}{R} + \\frac{k_e q_0}{d} = 0 \\implies q_{\\text{ind}} = -q_0\\frac{R}{d}",
+				context: "Approximation for a grounded sphere of radius $R$ at distance $d > R$ from point charge $q_0$."
+			}, {
+				label: "Induced Polarity Rule",
+				latex: "\\operatorname{sgn}(q_{\\text{ind}}) = -\\operatorname{sgn}(q_0)",
+				context: "Induced net charge is always opposite in sign to the inducing charge $q_0$."
+			}]
+		},
+		visualExplanation: {
+			description: "Four-stage induction cycle: (1) approach $+q_0$ rod to polarize neutral sphere, (2) attach ground so electrons enter from Earth, (3) cut ground while rod stays near, (4) remove rod so $-q_{\\text{ind}}$ spreads uniformly.",
+			diagram: {
+				kind: "em-coulomb-charging-induction",
+				caption: "Temporary grounding drains same-sign charge while +q₀ binds opposite −q_ind, locking net charge once ungrounded."
+			}
+		},
+		workedExample: {
+			title: "Two touching neutral spheres separated during induction",
+			problem: "Two identical neutral insulated metal spheres $A$ and $B$ touch each other. A negatively charged rod ($-Q$) is held close to $A$ without touching. While the rod stays fixed, $B$ is moved away from $A$, and finally the rod is removed. What are the final charges on $A$ and $B$?",
+			given: [
+				"Initially $q_A = q_B = 0$",
+				"Rod holds $-Q$ near $A$",
+				"$B$ separated while rod present"
+			],
+			steps: [{
+				explanation: "While $A$ and $B$ touch near $-Q$, conduction electrons are repelled into far sphere $B$:",
+				math: "q_A = +q_{\\text{sep}}, \\quad q_B = -q_{\\text{sep}}"
+			}, {
+				explanation: "Separating $A$ and $B$ traps those polarized halves before removing the rod:",
+				math: "q_A > 0, \\quad q_B = -q_A < 0, \\quad q_A + q_B = 0"
+			}],
+			answer: "Sphere $A$ ends positively charged ($+q_{\\text{sep}}$) and sphere $B$ ends equally negatively charged ($-q_{\\text{sep}}$)."
+		},
+		simulationId: "em-coulomb-charge-charging",
+		checkYourUnderstanding: {
+			prompt: "During induction with a grounded metal sphere, what goes wrong if you remove the nearby charged rod BEFORE disconnecting the grounding wire?",
+			options: [
+				"All induced charge neutralizes back through the ground wire, leaving the sphere uncharged",
+				"The sphere acquires twice the charge of the rod",
+				"The induced charge reverses its algebraic sign",
+				"The sphere explodes from electrostatic pressure"
+			],
+			correctIndex: 0,
+			explanation: "While grounded, Earth keeps the sphere at $V = 0$; once the inducing rod leaves, $V = 0$ corresponds to zero net charge on the isolated sphere."
+		},
+		keywords: [
+			"charging by induction",
+			"grounding",
+			"polarization",
+			"opposite sign",
+			"3.7"
+		]
+	},
+	{
+		id: "em-coulomb-law-scalar",
+		chapterId: "em-coulomb",
+		order: 8,
+		sectionNumber: "3.8",
+		title: "Coulomb's law",
+		shortDescription: "Measure and calculate the inverse-square electrostatic force magnitude between two stationary point charges.",
+		conceptIntro: "Using a sensitive torsion balance in 1785, Charles-Augustin de Coulomb established that the electrostatic force between two stationary point charges is directly proportional to the product of their charge magnitudes $|q_1 q_2|$ and inversely proportional to the square of their center-to-center distance $r^2$. The force acts along the straight line joining the two charges: repulsive if $q_1 q_2 > 0$, attractive if $q_1 q_2 < 0$.",
+		physicalInterpretation: "In vacuum, the electrostatic constant $k_e = (4\\pi\\varepsilon_0)^{-1} \\approx 8.988\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$ is staggeringly large compared to Newton’s $G \\approx 6.674\\times 10^{-11}$. Doubling separation $r \\to 2r$ reduces force to one-quarter ($F/4$), whereas halving separation quadruples force ($4F$). When immersed in a linear dielectric medium of relative permittivity $\\varepsilon_r$, effective force weakens by factor $1/\\varepsilon_r$.",
+		mathematicalFormulation: {
+			summary: "Scalar magnitude of mutual electrostatic force in vacuum and linear dielectrics:",
+			equations: [{
+				label: "Coulomb's Inverse-Square Law",
+				latex: "F = k_e \\frac{|q_1 q_2|}{r^2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2}",
+				context: "Exact for point charges or spherically symmetric non-overlapping charge shells in vacuum."
+			}, {
+				label: "Force in a Dielectric Medium",
+				latex: "F_{\\text{med}} = \\frac{1}{4\\pi\\varepsilon_0\\varepsilon_r}\\frac{|q_1 q_2|}{r^2} = \\frac{F_{\\text{vac}}}{\\varepsilon_r}",
+				context: "Polarized medium dipoles partially screen bare point charges ($\\varepsilon_r > 1$)."
+			}]
+		},
+		visualExplanation: {
+			description: "Plot of $F(r) \\propto 1/r^2$ alongside opposite-sign attractive pairs and like-sign repulsive pairs separated by distance $r$.",
+			diagram: {
+				kind: "em-coulomb-law-scalar",
+				caption: "Inverse-square decay F ∝ 1/r²: doubling separation drops force to F/4."
+			}
+		},
+		workedExample: {
+			title: "Vacuum vs. dielectric scaling of Coulomb repulsion",
+			problem: "Two charges $q_1 = +3.0\\text{ }\\mu\\text{C}$ and $q_2 = +6.0\\text{ }\\mu\\text{C}$ sit $r = 0.30\\text{ m}$ apart. Find the force magnitude in vacuum, and find the new separation $r'$ in vacuum needed to drop the force by factor $9$.",
+			given: [
+				"$q_1 = 3.0\\times 10^{-6}\\text{ C}$",
+				"$q_2 = 6.0\\times 10^{-6}\\text{ C}$",
+				"$r = 0.30\\text{ m}$",
+				"$k_e = 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$"
+			],
+			steps: [{
+				explanation: "Evaluate $F$ at $r = 0.30\\text{ m}$:",
+				math: "F = \\frac{(8.99\\times 10^9)(3.0\\times 10^{-6})(6.0\\times 10^{-6})}{(0.30)^2} \\approx 1.80\\text{ N}"
+			}, {
+				explanation: "Use inverse-square scaling $F' / F = (r / r')^2 = 1/9$:",
+				math: "r' = 3r = 0.90\\text{ m}"
+			}],
+			answer: "The initial repulsive force is $1.80\\text{ N}$; tripling the separation to $0.90\\text{ m}$ reduces it nine-fold to $0.20\\text{ N}$."
+		},
+		simulationId: "em-coulomb-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "If both charges $q_1$ and $q_2$ are doubled AND their separation distance $r$ is doubled, how does the Coulomb force change?",
+			options: [
+				"It stays unchanged because $(2\\cdot 2)/2^2 = 1$",
+				"It increases by a factor of $2$",
+				"It decreases to $1/4$ of its original value",
+				"It increases by a factor of $4$"
+			],
+			correctIndex: 0,
+			explanation: "Numerator scales by $2\\times 2 = 4$ and denominator $r^2$ also scales by $2^2 = 4$, leaving $F' = F$."
+		},
+		keywords: [
+			"Coulomb's law",
+			"inverse square",
+			"permittivity",
+			"dielectric",
+			"3.8"
+		]
+	},
+	{
+		id: "em-coulomb-law-vector",
+		chapterId: "em-coulomb",
+		order: 9,
+		sectionNumber: "3.9",
+		title: "Vector form of Coulomb's law",
+		shortDescription: "Write full 3D Coulomb interactions using displacement vectors $\\mathbf{r}_2 - \\mathbf{r}_1$ and verify Newton’s Third Law.",
+		conceptIntro: "In 2D and 3D configurations, direction is encoded automatically by expressing Coulomb’s law in vector form. Letting $\\mathbf{r}_1$ and $\\mathbf{r}_2$ locate charges $q_1$ and $q_2$ from a chosen origin, the displacement vector pointing FROM source $1$ TO target $2$ is $\\mathbf{r}_{12} = \\mathbf{r}_2 - \\mathbf{r}_1$, with unit vector $\\hat{r}_{12} = \\mathbf{r}_{12} / |\\mathbf{r}_{12}|$. Multiplying by the algebraic product $q_1 q_2$ naturally points $\\mathbf{F}_{12}$ away from $q_1$ for like signs and back toward $q_1$ for opposite signs.",
+		physicalInterpretation: "Notice the denominator cube when writing $\\mathbf{r}_2 - \\mathbf{r}_1$ directly instead of $\\hat{r}_{12}$: $\\mathbf{F}_{12} = k_e q_1 q_2 (\\mathbf{r}_2 - \\mathbf{r}_1) / |\\mathbf{r}_2 - \\mathbf{r}_1|^3$. That is still an inverse-square force because one factor of $|\\mathbf{r}_2 - \\mathbf{r}_1|$ sits in the numerator. Swapping indices $1 \\leftrightarrow 2$ reverses the displacement vector, proving $\\mathbf{F}_{21} = -\\mathbf{F}_{12}$ automatically obeys Newton’s Third Law.",
+		mathematicalFormulation: {
+			summary: "Vector Coulomb law using unit-vector form and displacement-cubed coordinate form:",
+			equations: [{
+				label: "Force on Charge 2 Due to 1",
+				latex: "{\\small \\begin{aligned} \\mathbf{F}_{12} &= \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{|\\mathbf{r}_2 - \\mathbf{r}_1|^2}\\hat{r}_{12} \\\\ &= \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2 (\\mathbf{r}_2 - \\mathbf{r}_1)}{|\\mathbf{r}_2 - \\mathbf{r}_1|^3} \\end{aligned}}",
+				context: "Always verify the arrow head points from source $1$ toward target $2$ before plugging signed $q_1 q_2$."
+			}, {
+				label: "Action–Reaction Symmetry",
+				latex: "\\mathbf{F}_{21} = -\\mathbf{F}_{12}",
+				context: "Mutual electrostatic forces are central, equal in magnitude, and collinearly opposite."
+			}]
+		},
+		visualExplanation: {
+			description: "Position vectors $\\mathbf{r}_1, \\mathbf{r}_2$ from origin $O$ span difference arrow $\\mathbf{r}_{12} = \\mathbf{r}_2 - \\mathbf{r}_1$, setting unit direction $\\hat{r}_{12}$ for $\\mathbf{F}_{12}$ and $-\\mathbf{F}_{12}$.",
+			diagram: {
+				kind: "em-coulomb-law-vector",
+				caption: "Vector triangle r₁₂ = r₂ − r₁ automatically directs F₁₂ and equal-opposite F₂₁."
+			}
+		},
+		workedExample: {
+			title: "3D Coulomb force vector on an off-axis charge",
+			problem: "Charge $q_1 = +4.0\\text{ }\\mu\\text{C}$ sits at $\\mathbf{r}_1 = (1, 0, 0)\\text{ m}$ and $q_2 = -2.0\\text{ }\\mu\\text{C}$ sits at $\\mathbf{r}_2 = (4, 4, 0)\\text{ m}$. Find $\\mathbf{F}_{12}$ acting on $q_2$.",
+			given: [
+				"$q_1 = +4.0\\times 10^{-6}\\text{ C}$",
+				"$q_2 = -2.0\\times 10^{-6}\\text{ C}$",
+				"$\\mathbf{r}_{12} = (3, 4, 0)\\text{ m}$"
+			],
+			steps: [{
+				explanation: "Find separation magnitude $r = |\\mathbf{r}_2 - \\mathbf{r}_1|$:",
+				math: "r = \\sqrt{3^2 + 4^2 + 0^2} = 5.0\\text{ m}, \\quad r^3 = 125\\text{ m}^3"
+			}, {
+				explanation: "Evaluate $\\mathbf{F}_{12} = k_e q_1 q_2 \\mathbf{r}_{12} / r^3$ with $k_e \\approx 8.99\\times 10^9$:",
+				math: "\\mathbf{F}_{12} = \\frac{(8.99\\times 10^9)(4\\times 10^{-6})(-2\\times 10^{-6})}{125}(3\\hat{i} + 4\\hat{j}) = (-1.73\\hat{i} - 2.30\\hat{j})\\text{ mN}"
+			}],
+			answer: "$\\mathbf{F}_{12} = (-1.73\\hat{i} - 2.30\\hat{j})\\text{ mN}$ pulling $q_2$ back toward $q_1$."
+		},
+		simulationId: "em-coulomb-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "Why does the denominator of $\\mathbf{F}_{12} = k_e q_1 q_2 (\\mathbf{r}_2 - \\mathbf{r}_1)/|\\mathbf{r}_2 - \\mathbf{r}_1|^3$ contain the distance cubed instead of squared?",
+			options: [
+				"Because the unnormalized vector $(\\mathbf{r}_2 - \\mathbf{r}_1)$ carries one factor of distance $r$, making the net law $r/r^3 = 1/r^2$",
+				"Because vector electric fields decay as inverse-cube rather than inverse-square",
+				"Because 3D coordinates add an extra geometric dimension to electrostatic force",
+				"Because unit vectors have magnitude equal to $r$"
+			],
+			correctIndex: 0,
+			explanation: "Writing $\\hat{r}_{12} = \\mathbf{r}_{12}/r$ combines one factor of $r$ with $1/r^2$ to yield $\\mathbf{r}_{12}/r^3$."
+		},
+		keywords: [
+			"vector Coulomb law",
+			"unit vector",
+			"Newton's third law",
+			"displacement",
+			"3.9"
+		]
+	},
+	{
+		id: "em-coulomb-superposition",
+		chapterId: "em-coulomb",
+		order: 10,
+		sectionNumber: "3.10",
+		title: "Superposition principle",
+		shortDescription: "Add pairwise electrostatic force vectors independently because Maxwell’s vacuum equations are strictly linear.",
+		conceptIntro: "Electrostatic interactions obey the Principle of Superposition: the total force acting on any test charge $q_0$ due to a collection of source charges $q_1, q_2, \\dots, q_N$ is simply the vector sum of the individual pairwise Coulomb forces each source would exert if all other charges were absent. Neighboring charges neither shield nor distort each other’s vacuum force contribution.",
+		physicalInterpretation: "Linearity is an empirical pillar of classical electromagnetism (holding up to extreme QED Schwinger field limits around $10^{18}\\text{ V/m}$). Notice, however, that if conductors or polarizable dielectrics sit nearby, those materials rearrange their own induced charges, which then contribute extra terms to the net superposition sum.",
+		mathematicalFormulation: {
+			summary: "Total force decomposes into a linear sum over $i = 1 \\dots N$ independent pairwise vectors:",
+			equations: [{
+				label: "Vector Superposition Law",
+				latex: "\\mathbf{F}_{\\text{net}}(\\mathbf{r}_0) = \\sum_{i=1}^{N} \\mathbf{F}_{i0} = \\frac{q_0}{4\\pi\\varepsilon_0}\\sum_{i=1}^{N} q_i \\frac{\\mathbf{r}_0 - \\mathbf{r}_i}{|\\mathbf{r}_0 - \\mathbf{r}_i|^3}",
+				context: "Always resolve every $\\mathbf{F}_{i0}$ into $(F_x, F_y, F_z)$ components before summing."
+			}, {
+				label: "Axis Component Sums",
+				latex: "{\\small \\begin{aligned} F_{\\text{net},x} &= \\sum_i F_{i0,x}, \\quad F_{\\text{net},y} = \\sum_i F_{i0,y} \\\\ |\\mathbf{F}_{\\text{net}}| &= \\sqrt{F_{\\text{net},x}^2 + F_{\\text{net},y}^2 + F_{\\text{net},z}^2} \\end{aligned}}",
+				context: "Never add scalar magnitudes directly unless all pairwise vectors point along the same line."
+			}]
+		},
+		visualExplanation: {
+			description: "Two source charges $q_1$ and $q_2$ exert forces $\\mathbf{F}_{10}$ and $\\mathbf{F}_{20}$ on target $q_0$; parallelogram addition builds $\\mathbf{F}_{\\text{net}} = \\mathbf{F}_{10} + \\mathbf{F}_{20}$.",
+			diagram: {
+				kind: "em-coulomb-superposition",
+				caption: "Vector parallelogram summing independent pairwise interactions F₁₀ and F₂₀ onto F_net."
+			}
+		},
+		workedExample: {
+			title: "Perpendicular superposition at a corner charge",
+			problem: "Equal charges $q_1 = +2.0\\text{ }\\mu\\text{C}$ at $(0, 0)$ and $q_2 = -2.0\\text{ }\\mu\\text{C}$ at $(0.30, 0.30)\\text{ m}$ act on $q_0 = +1.0\\text{ }\\mu\\text{C}$ at $(0.30, 0)\\text{ m}$. Find $\\mathbf{F}_{\\text{net}}$ on $q_0$.",
+			given: [
+				"$q_1 = +2.0\\text{ }\\mu\\text{C}$",
+				"$q_2 = -2.0\\text{ }\\mu\\text{C}$",
+				"$q_0 = +1.0\\text{ }\\mu\\text{C}$",
+				"$a = 0.30\\text{ m}$"
+			],
+			steps: [{
+				explanation: "Compute horizontal repulsion $\\mathbf{F}_{10}$ along $+\\hat{i}$ and vertical attraction $\\mathbf{F}_{20}$ along $+\\hat{j}$ (each distance $a = 0.30\\text{ m}$):",
+				math: "F_0 = \\frac{(8.99\\times 10^9)(2.0\\times 10^{-6})(1.0\\times 10^{-6})}{(0.30)^2} \\approx 0.200\\text{ N}"
+			}, {
+				explanation: "Combine orthogonal components vectorially:",
+				math: "\\mathbf{F}_{\\text{net}} = (0.200\\hat{i} + 0.200\\hat{j})\\text{ N}, \\quad |\\mathbf{F}_{\\text{net}}| = 0.200\\sqrt{2} \\approx 0.283\\text{ N}"
+			}],
+			answer: "$\\mathbf{F}_{\\text{net}} = 0.283\\text{ N}$ directed at $+45^\\circ$ above the $+x$-axis."
+		},
+		simulationId: "em-coulomb-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "If a third charge $q_3$ is placed near $q_1$ and $q_2$, how does the direct force $\\mathbf{F}_{12}$ exerted by $q_1$ on $q_2$ change?",
+			options: [
+				"The direct force $\\mathbf{F}_{12}$ stays completely unchanged; only the total net force on $q_2$ adds the new vector $\\mathbf{F}_{32}$",
+				"It doubles because the vacuum field becomes nonlinear",
+				"It vanishes whenever $q_3$ lies between $q_1$ and $q_2$",
+				"It reverses direction to stay perpendicular to $q_3$"
+			],
+			correctIndex: 0,
+			explanation: "Superposition guarantees each pairwise vacuum interaction $\\mathbf{F}_{12}$ is unaffected by the mere presence of $q_3$."
+		},
+		keywords: [
+			"superposition",
+			"linearity",
+			"parallelogram rule",
+			"net force",
+			"3.10"
+		]
+	},
+	{
+		id: "em-coulomb-multiple-charges",
+		chapterId: "em-coulomb",
+		order: 11,
+		sectionNumber: "3.11",
+		title: "Forces between multiple point charges",
+		shortDescription: "Use symmetry cancellation, component decomposition, and multipole cancellation in triangles, squares, and dipole arrays.",
+		conceptIntro: "When analyzing clusters of three, four, or $N$ discrete charges—such as charges placed on equilateral triangles, squares, or crystal lattice rows—exploit geometric symmetry before plugging numbers. Opposite charges placed symmetrically about a target cancel entire coordinate axes, leaving only a clean resultant aligned along the symmetry axis.",
+		physicalInterpretation: "Symmetry simplifies multi-charge calculations and explains why neutral crystals hold zero long-range monopole pull: $+q$ and $-q$ corners cancel at $O(1/r^2)$ order, leaving weaker $O(1/r^3)$ dipole or $O(1/r^4)$ quadrupole residual forces. Breaking symmetry slightly instantly tilts the net force toward the unbalanced neighbor.",
+		mathematicalFormulation: {
+			summary: "Exploiting symmetry and component summation across multi-charge polygons:",
+			equations: [{
+				label: "Symmetric Pair Cancellation",
+				latex: "q_A = q_B,\\; y_A = -y_B \\implies F_{\\text{net},y} = 0, \\quad F_{\\text{net},x} = 2 F_{A,x}",
+				context: "Mirror pairs about the $x$-axis double the $x$-component and cancel $y$ exactly."
+			}, {
+				label: "Total System Electrostatic Energy Pair Count",
+				latex: "N_{\\text{pairs}} = \\frac{N(N-1)}{2}",
+				context: "A 4-charge square contains $4\\times 3/2 = 6$ distinct pairwise force links."
+			}]
+		},
+		visualExplanation: {
+			description: "Charges at corners of an equilateral triangle or square resolve symmetrically so off-axis $y$-components cancel while diagonal forces reinforce.",
+			diagram: {
+				kind: "em-coulomb-multiple-charges",
+				caption: "Square charge array where opposite horizontal/vertical symmetry cancels lateral pulls onto a diagonal resultant."
+			}
+		},
+		workedExample: {
+			title: "Net force on one charge at a square corner",
+			problem: "Four identical charges $+q$ occupy the corners of a square of side $a$. Find the net electrostatic force magnitude acting on the top-right corner charge.",
+			given: [
+				"Square side $a$",
+				"All four charges $= +q$",
+				"Diagonal distance $= a\\sqrt{2}$"
+			],
+			steps: [{
+				explanation: "Adjacent charges push along $+\\hat{i}$ and $+\\hat{j}$ each with magnitude $F_a = k_e q^2 / a^2$, combining diagonally to $\\sqrt{2}\\,F_a$:",
+				math: "\\mathbf{F}_{\\text{adj}} = F_a\\hat{i} + F_a\\hat{j} \\implies |\\mathbf{F}_{\\text{adj}}| = \\sqrt{2}\\frac{k_e q^2}{a^2}"
+			}, {
+				explanation: "Add the opposite-corner diagonal charge at distance $a\\sqrt{2}$ ($F_{\\text{diag}} = k_e q^2 / (2a^2)$) pointing along the same $45^\\circ$ line:",
+				math: "F_{\\text{net}} = \\left(\\sqrt{2} + \\frac{1}{2}\\right)\\frac{k_e q^2}{a^2} \\approx 1.914\\,\\frac{k_e q^2}{a^2}"
+			}],
+			answer: "$F_{\\text{net}} = \\left(\\sqrt{2} + \\tfrac{1}{2}\\right)\\dfrac{k_e q^2}{a^2}$ directed radially outward at $45^\\circ$."
+		},
+		simulationId: "em-coulomb-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "Three equal charges $+q$ occupy the corners of an equilateral triangle, and a fourth charge $Q$ sits at the exact centroid. What is the net force on $Q$?",
+			options: [
+				"Zero by $120^\\circ$ rotational symmetry ($\\sum \\hat{r}_i = \\mathbf{0}$)",
+				"$3 k_e q Q / a^2$ upward",
+				"$k_e q Q / a^2$ downward",
+				"Infinite because distances cancel"
+			],
+			correctIndex: 0,
+			explanation: "Three equal-magnitude vectors spaced by $120^\\circ$ form a closed triangle and sum identically to zero."
+		},
+		keywords: [
+			"multiple charges",
+			"symmetry",
+			"square",
+			"triangle",
+			"3.11"
+		]
+	},
+	{
+		id: "em-coulomb-continuous-force",
+		chapterId: "em-coulomb",
+		order: 12,
+		sectionNumber: "3.12",
+		title: "Electric force in continuous charge distributions",
+		shortDescription: "Replace discrete sums over elementary charges by infinitesimal differential force integrals $d\\mathbf{F}$ over geometry.",
+		conceptIntro: "When an object carries trillions of electrons spread smoothly along a wire, across a plate, or throughout an insulating sphere, summing individual pairwise vectors becomes impractical. Instead, we partition the charged body into infinitesimal elements carrying charge $dq$, compute the differential Coulomb force $d\\mathbf{F}$ each element exerts on point charge $q_0$, and integrate component-by-component over the entire source domain.",
+		physicalInterpretation: "Because $d\\mathbf{F}$ is a vector whose direction changes across every slice $dq$ of the body, you must never integrate the scalar magnitude $|d\\mathbf{F}|$! Always project onto fixed Cartesian components $(dF_x, dF_y, dF_z)$—or exploit symmetry so perpendicular components cancel—before integrating.",
+		mathematicalFormulation: {
+			summary: "Universal differential Coulomb recipe bridging discrete superposition to 1D/2D/3D calculus:",
+			equations: [{
+				label: "Differential Force Integral",
+				latex: "\\mathbf{F} = \\frac{q_0}{4\\pi\\varepsilon_0}\\int \\frac{\\mathbf{r} - \\mathbf{r}'}{|\\mathbf{r} - \\mathbf{r}'|^3}\\,dq'",
+				context: "Here $\\mathbf{r}$ locates target $q_0$ and $\\mathbf{r}'$ sweeps across every source element $dq'$."
+			}, {
+				label: "Three Charge Density Classes",
+				latex: "{\\small dq' = \\lambda\\,dl' \\;\\text{(1D)}, \\quad dq' = \\sigma\\,dA' \\;\\text{(2D)}, \\quad dq' = \\rho\\,dV' \\;\\text{(3D)}}",
+				context: "Units: $\\lambda\\,[\\text{C/m}]$, $\\sigma\\,[\\text{C/m}^2]$, and $\\rho\\,[\\text{C/m}^3]$."
+			}]
+		},
+		visualExplanation: {
+			description: "Partitioning a curved charged blob into tiny differential packets $dq'$ at $\\mathbf{r}'$, each aiming vector $d\\mathbf{F}$ toward test charge $q_0$ at $\\mathbf{r}$.",
+			diagram: {
+				kind: "em-coulomb-continuous-force",
+				caption: "Infinitesimal element dq' at r' exerts dF along r − r' before component integration."
+			}
+		},
+		workedExample: {
+			title: "Why component projection precedes integration",
+			problem: "A semicircle of radius $R$ carries uniform positive charge $Q$ spanning angles $\\theta \\in [-\\pi/2, +\\pi/2]$ in the right half-plane, with $q_0 > 0$ at the origin. Explain why integrating $|d\\mathbf{F}|$ gives the wrong answer and write the true $x$-component integrand.",
+			given: [
+				"Radius $R$",
+				"Arc length $dl' = R\\,d\\theta$",
+				"$\\lambda = Q/(\\pi R)$",
+				"$q_0$ at $(0, 0)$"
+			],
+			steps: [{
+				explanation: "Integrating scalar $|dF|$ ignores cancellation along $y$, overestimating the true resultant magnitude:",
+				math: "dF_y(-\\theta) = -dF_y(+\\theta) \\implies F_y = 0"
+			}, {
+				explanation: "Project along $-\\hat{i}$ ($dF_x = -|dF|\\cos\\theta$) and integrate $\\theta$ from $-\\pi/2$ to $+\\pi/2$:",
+				math: "F_x = -\\frac{k_e q_0 \\lambda}{R}\\int_{-\\pi/2}^{\\pi/2}\\cos\\theta\\,d\\theta = -\\frac{2 k_e q_0 Q}{\\pi R^2}"
+			}],
+			answer: "Exact vector integration yields $F_x = -\\dfrac{2 k_e q_0 Q}{\\pi R^2}$ ($F_y = 0$), smaller than scalar integration by factor $2/\\pi$."
+		},
+		simulationId: "em-coulomb-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "What error occurs if a student computes the force from a charged rod by simply integrating $\\int |d\\mathbf{F}|$ directly instead of separating $dF_x$ and $dF_y$?",
+			options: [
+				"Because direction $\\hat{r}$ varies along the rod, opposing components fail to cancel and the scalar integral overestimates the true force magnitude",
+				"The units change from newtons to joules",
+				"It underestimates the force to zero whenever the rod is uniform",
+				"Scalar integration is only valid for spherical volumes"
+			],
+			correctIndex: 0,
+			explanation: "Only vector components sharing a fixed direction can be added as scalars; integrating magnitudes treats non-collinear arrows as if they pointed the same way."
+		},
+		keywords: [
+			"continuous charge",
+			"differential dq",
+			"charge density",
+			"vector integral",
+			"3.12"
+		]
+	},
+	{
+		id: "em-coulomb-line-charge",
+		chapterId: "em-coulomb",
+		order: 13,
+		sectionNumber: "3.13",
+		title: "Line charge distributions",
+		shortDescription: "Integrate linear charge density $\\lambda = dq/dl$ along straight finite rods, rings, and arcs in axial and perpendicular geometries.",
+		conceptIntro: "When charge is distributed along a thin wire, rod, or circular loop whose thickness is negligible compared to distance, linear charge density $\\lambda(l) = dq/dl$ (measured in $\\text{C/m}$) specifies charge per unit length. Symmetry about the perpendicular bisector of a finite rod or along the axis of a circular ring cancels transverse components cleanly.",
+		physicalInterpretation: "Watch the asymptotic regimes of a finite charged rod of length $L$ at perpendicular distance $y$: very close ($y \\ll L$), end caps become infinitely distant and force falls off as $1/y$ (like an infinite line); very far ($y \\gg L$), the rod looks like a single point charge $Q$ and force reverts cleanly to $k_e q_0 Q / y^2$!",
+		mathematicalFormulation: {
+			summary: "Closed-form Coulomb force formulas for a uniform rod ($Q, L$) and circular ring ($Q, R$):",
+			equations: [{
+				label: "Finite Rod (Perpendicular Bisector)",
+				latex: "F_y = \\frac{k_e q_0 Q}{y\\sqrt{y^2 + (L/2)^2}}, \\quad \\lambda = \\frac{Q}{L}",
+				context: "Approaches point-charge limit $k_e q_0 Q/y^2$ when $y \\gg L$ and $2k_e q_0 \\lambda/y$ when $L \\gg y$."
+			}, {
+				label: "Circular Ring (On Symmetry Axis)",
+				latex: "F_z = \\frac{k_e q_0 Q z}{(R^2 + z^2)^{3/2}}",
+				context: "Vanishes at $z = 0$ by radial symmetry and peaks at $|z| = R/\\sqrt{2}$."
+			}]
+		},
+		visualExplanation: {
+			description: "Symmetric elements $dq = \\lambda\\,dx'$ at $\\pm x'$ on a horizontal rod exert diagonal forces whose $x$-parts cancel and $y$-parts add upward.",
+			diagram: {
+				kind: "em-coulomb-line-charge",
+				caption: "Symmetric rod pairs ±x' cancel horizontal force components while summing vertical pull Fy."
+			}
+		},
+		workedExample: {
+			title: "Force on the axis of a charged ring and peak position",
+			problem: "A thin plastic ring of radius $R = 0.20\\text{ m}$ carries uniform charge $Q = +4.0\\text{ }\\mu\\text{C}$. Compute the force on $q_0 = +1.0\\text{ }\\mu\\text{C}$ placed on the axis at $z = 0.15\\text{ m}$.",
+			given: [
+				"$R = 0.20\\text{ m}$",
+				"$z = 0.15\\text{ m}$",
+				"$Q = 4.0\\times 10^{-6}\\text{ C}$",
+				"$q_0 = 1.0\\times 10^{-6}\\text{ C}$"
+			],
+			steps: [{
+				explanation: "Evaluate denominator distance $\\sqrt{R^2 + z^2}$:",
+				math: "\\sqrt{0.20^2 + 0.15^2} = 0.25\\text{ m} \\implies (R^2 + z^2)^{3/2} = (0.25)^3 = 0.015625\\text{ m}^3"
+			}, {
+				explanation: "Substitute into the ring force formula:",
+				math: "F_z = \\frac{(8.99\\times 10^9)(1.0\\times 10^{-6})(4.0\\times 10^{-6})(0.15)}{0.015625} \\approx 0.345\\text{ N}"
+			}],
+			answer: "$F_z = 0.345\\text{ N}$ directed away from the ring along $+\\hat{k}$."
+		},
+		simulationId: "em-coulomb-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "For a uniformly charged circular ring of radius $R$, at what axial height $z > 0$ does the Coulomb force on a test charge reach its maximum?",
+			options: [
+				"At $z = R/\\sqrt{2}$, where $dF_z/dz = 0$",
+				"At $z = 0$ at the center of the ring",
+				"At $z = R$",
+				"As $z \\to \\infty$"
+			],
+			correctIndex: 0,
+			explanation: "At $z = 0$, $F_z = 0$; differentiating $z(R^2 + z^2)^{-3/2}$ yields $R^2 - 2z^2 = 0 \\implies z = R/\\sqrt{2}$."
+		},
+		keywords: [
+			"line charge",
+			"linear density lambda",
+			"finite rod",
+			"charged ring",
+			"3.13"
+		]
+	},
+	{
+		id: "em-coulomb-surface-charge",
+		chapterId: "em-coulomb",
+		order: 14,
+		sectionNumber: "3.14",
+		title: "Surface charge distributions",
+		shortDescription: "Integrate surface charge density $\\sigma = dq/dA$ across concentric ring elements on disks, infinite sheets, and spherical shells.",
+		conceptIntro: "When charge spreads thinly over a 2D sheet, metallic foil, or sphere boundary, surface charge density $\\sigma(x,y) = dq/dA$ (measured in $\\text{C/m}^2$) governs the differential element $dq = \\sigma\\,dA$. By slicing a circular disk of radius $R$ into concentric rings of radius $r'$ and area $dA' = 2\\pi r'\\,dr'$, we integrate ring forces directly to obtain the exact axial disk force.",
+		physicalInterpretation: "As disk radius $R \\to \\infty$ (or test height $|z| \\ll R$), the geometric ratio $|z|/\\sqrt{R^2 + z^2} \\to 0$ and the force becomes a constant value $F_z = \\frac{q_0 \\sigma}{2\\varepsilon_0}\\operatorname{sgn}(z)$ independent of distance! Near an infinite plane sheet, the $1/r^2$ weakening of distant patches is exactly offset by the growing area $2\\pi r'\\,dr'$ contributing.",
+		mathematicalFormulation: {
+			summary: "Disk surface integration over concentric rings and its infinite-sheet limit:",
+			equations: [{
+				label: "Uniformly Charged Disk (On Axis)",
+				latex: "F_z = \\frac{q_0\\sigma}{2\\varepsilon_0}\\operatorname{sgn}(z)\\left(1 - \\frac{|z|}{\\sqrt{R^2 + z^2}}\\right), \\quad \\sigma = \\frac{Q}{\\pi R^2}",
+				context: "Discontinuous jump of $q_0 \\sigma / \\varepsilon_0$ occurs as $q_0$ crosses the charged surface $z = 0$."
+			}, {
+				label: "Infinite Plane Limit (R → ∞)",
+				latex: "F_z \\longrightarrow \\operatorname{sgn}(z)\\,\\frac{q_0\\sigma}{2\\varepsilon_0}",
+				context: "Uniform force field everywhere on either side of a large sheet."
+			}]
+		},
+		visualExplanation: {
+			description: "A uniformly charged disk of radius $R$ sliced into an annular ring element $dA' = 2\\pi r'\\,dr'$ pushing $q_0$ along the $z$-axis.",
+			diagram: {
+				kind: "em-coulomb-surface-charge",
+				caption: "Concentric annular strip dq = σ(2πr' dr') acts identically to a charged ring at height z."
+			}
+		},
+		workedExample: {
+			title: "Uniform disk force compared to infinite sheet limit",
+			problem: "A disk of radius $R = 0.40\\text{ m}$ carries uniform surface density $\\sigma = +5.0\\text{ }\\mu\\text{C/m}^2$. Find the force on $q_0 = +2.0\\text{ nC}$ at $z = 0.30\\text{ m}$, and compare with the infinite sheet limit.",
+			given: [
+				"$R = 0.40\\text{ m}$",
+				"$z = 0.30\\text{ m}$",
+				"$\\sigma = 5.0\\times 10^{-6}\\text{ C/m}^2$",
+				"$q_0 = 2.0\\times 10^{-9}\\text{ C}$"
+			],
+			steps: [{
+				explanation: "Evaluate the infinite sheet scale factor $q_0\\sigma / (2\\varepsilon_0)$:",
+				math: "F_\\infty = \\frac{(2.0\\times 10^{-9})(5.0\\times 10^{-6})}{2(8.854\\times 10^{-12})} \\approx 5.65\\times 10^{-4}\\text{ N}"
+			}, {
+				explanation: "Multiply by geometric disk correction $1 - z/\\sqrt{R^2 + z^2}$:",
+				math: "F_z = 5.65\\times 10^{-4}\\left(1 - \\frac{0.30}{0.50}\\right) = 0.40\\,(5.65\\times 10^{-4}) \\approx 2.26\\times 10^{-4}\\text{ N}"
+			}],
+			answer: "The disk exerts $2.26\\times 10^{-4}\\text{ N}$ ($40\\%$ of the $5.65\\times 10^{-4}\\text{ N}$ infinite-sheet limit)."
+		},
+		simulationId: "em-coulomb-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "What happens to the electrostatic force on a charge $q_0$ hovering $1\\text{ mm}$ above the center of a $2\\text{ m}$-wide uniformly charged sheet if its height doubles to $2\\text{ mm}$?",
+			options: [
+				"It stays virtually constant ($F_z \\approx q_0\\sigma/(2\\varepsilon_0)$) because $|z| \\ll R$ puts it in the infinite-sheet regime",
+				"It drops to $1/4$ because Coulomb’s law is inverse-square",
+				"It halves because the area grows linearly",
+				"It reverses sign due to boundary edge effects"
+			],
+			correctIndex: 0,
+			explanation: "At $z \\ll R$, $|z|/\\sqrt{R^2+z^2} \\approx 0.001 \\ll 1$, so force remains practically constant across small height changes."
+		},
+		keywords: [
+			"surface charge",
+			"sigma",
+			"charged disk",
+			"infinite sheet",
+			"3.14"
+		]
+	},
+	{
+		id: "em-coulomb-volume-charge",
+		chapterId: "em-coulomb",
+		order: 15,
+		sectionNumber: "3.15",
+		title: "Volume charge distributions",
+		shortDescription: "Compute interior linear growth and exterior inverse-square Coulomb force using volume charge density $\\rho = dq/dV$ and spherical shells.",
+		conceptIntro: "Insulators, plasmas, and atomic electron clouds distribute charge throughout a full 3D volume, characterized by volume charge density $\\rho(\\mathbf{r}) = dq/dV$ (in $\\text{C/m}^3$). Integrating a uniform sphere or spherical shell over polar slices proves the electrostatic Shell Theorem: every uniform spherical shell outside radius $r$ exerts ZERO net force inside ($r < R$), while all charge inside radius $r$ pulls or pushes identically to a point charge $Q_{\\text{enc}}(r)$ at the center!",
+		physicalInterpretation: "Inside a uniform sphere ($r \\le R$) of constant $\\rho$, enclosed charge grows as $r^3$ while inverse-square attenuation drops as $1/r^2$, leaving a linear restoring or repelling force $F(r) \\propto r$—just like a 3D harmonic oscillator when $q_0$ and $\\rho$ carry opposite signs (the classical Thomson atom)! Outside ($r \\ge R$), all shells lie enclosed, recovering exact point-charge $1/r^2$ scaling.",
+		mathematicalFormulation: {
+			summary: "Coulomb force inside and outside a sphere of total charge $Q$ and radius $R$:",
+			equations: [{
+				label: "Uniform Solid Sphere (ρ = 3Q / 4πR³)",
+				latex: "F_r(r) = \\begin{cases} \\dfrac{k_e q_0 Q}{R^3}\\,r & r \\le R \\\\[6pt] \\dfrac{k_e q_0 Q}{r^2} & r > R \\end{cases}",
+				context: "Continuous at surface $r = R$ and proportional to $r$ inside the volume."
+			}, {
+				label: "Thin Spherical Shell (σ = Q / 4πR²)",
+				latex: "F_r(r) = \\begin{cases} 0 & r < R \\\\[4pt] \\dfrac{k_e q_0 Q}{r^2} & r > R \\end{cases}",
+				context: "Opposing solid-angle patches completely cancel anywhere inside the hollow shell."
+			}]
+		},
+		visualExplanation: {
+			description: "Radial force profile $F(r)$ rises linearly from $0$ at center to peak at $r = R$ inside a solid sphere, contrasting with zero interior force for a hollow shell.",
+			diagram: {
+				kind: "em-coulomb-volume-charge",
+				caption: "Shell Theorem contrast: solid sphere grows linearly (F ∝ r) to r = R, whereas a hollow shell gives F = 0 inside."
+			}
+		},
+		workedExample: {
+			title: "Electron oscillation inside a positive nuclear sphere",
+			problem: "A small sphere of radius $R = 1.0\\text{ cm}$ has uniform volume charge $Q = +8.0\\text{ nC}$. Compare the force on a test charge $q_0 = +1.0\\text{ nC}$ at $r = 0.50\\text{ cm}$ versus $r = 2.0\\text{ cm}$.",
+			given: [
+				"$R = 0.010\\text{ m}$",
+				"$Q = 8.0\\times 10^{-9}\\text{ C}$",
+				"$q_0 = 1.0\\times 10^{-9}\\text{ C}$"
+			],
+			steps: [{
+				explanation: "Evaluate enclosed charge at $r = R/2 = 0.50\\text{ cm}$ ($Q_{\\text{enc}} = Q(1/2)^3 = Q/8 = 1.0\\text{ nC}$):",
+				math: "F(0.5\\text{ cm}) = \\frac{(8.99\\times 10^9)(10^{-9})(10^{-9})}{(0.005)^2} \\approx 3.60\\times 10^{-4}\\text{ N}"
+			}, {
+				explanation: "Outside at $r = 2.0\\text{ cm}$, full $Q = 8.0\\text{ nC}$ is enclosed:",
+				math: "F(2.0\\text{ cm}) = \\frac{(8.99\\times 10^9)(10^{-9})(8\\times 10^{-9})}{(0.020)^2} \\approx 1.80\\times 10^{-4}\\text{ N}"
+			}],
+			answer: "At $r = 0.50\\text{ cm}$ inside, $F = 3.60\\times 10^{-4}\\text{ N}$ ($\\tfrac{1}{2}F_{\\text{surf}}$); at $r = 2.0\\text{ cm}$ outside, $F = 1.80\\times 10^{-4}\\text{ N}$ ($\\tfrac{1}{4}F_{\\text{surf}}$)."
+		},
+		simulationId: "em-coulomb-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "If a non-uniform insulating sphere has volume density $\\rho(r) = \\rho_0 (r/R)$, how does the electrostatic force on an interior test charge $q_0$ scale with $r$ for $r < R$?",
+			options: [
+				"Proportional to $r^2$, since $Q_{\\text{enc}} \\propto \\int_0^r r'^3 dr' \\propto r^4$ divided by $r^2$",
+				"Linearly as $r$, same as uniform density",
+				"Constant independent of $r$",
+				"Inversely as $1/r^2$ inside the sphere"
+			],
+			correctIndex: 0,
+			explanation: "Integrating $\\rho(r') 4\\pi r'^2 dr' \\propto r'^3 dr'$ gives $Q_{\\text{enc}} \\propto r^4$, so $F \\propto Q_{\\text{enc}}/r^2 \\propto r^2$."
+		},
+		keywords: [
+			"volume charge",
+			"rho",
+			"shell theorem",
+			"solid sphere",
+			"3.15"
+		]
+	},
+	{
+		id: "em-coulomb-electrostatic-equilibrium",
+		chapterId: "em-coulomb",
+		order: 16,
+		sectionNumber: "3.16",
+		title: "Electrostatic equilibrium",
+		shortDescription: "Solve zero-net-force conditions in collinear multi-charge rows and hanging charged pendulums, and examine Earnshaw’s saddle stability limit.",
+		conceptIntro: "A charge is in electrostatic equilibrium when the vector sum of all electric forces—and any mechanical tensions or weights—vanishes: $\\sum \\mathbf{F}_i = \\mathbf{0}$. For a free third charge $q_3$ placed along the line between two same-sign charges $q_1, q_2$, the balance point lies closer to the smaller charge at $x_{\\text{eq}} = d / (1 + \\sqrt{q_2/q_1})$. Yet Earnshaw’s theorem proves that in free 3D space no static charge configuration alone can create a true 3D stable minimum: axial stability always pairs with transverse instability (or vice versa).",
+		physicalInterpretation: "Adding a non-electric constraint—such as string tension $T$ on two charged pith balls hanging from a pivot—creates genuine mechanical stability! Balancing vertical gravity $T\\cos\\theta = mg$ against horizontal Coulomb repulsion $T\\sin\\theta = k_e q_1 q_2 / (2L\\sin\\theta)^2$ yields a stable equilibrium angle $\\theta$ satisfying $\\tan\\theta\\sin^2\\theta = k_e q_1 q_2 / (4mgL^2)$.",
+		mathematicalFormulation: {
+			summary: "Force-balance equations for free collinear charges and constrained hanging pendulums:",
+			equations: [{
+				label: "Collinear Balance (Same-Sign q₁, q₂)",
+				latex: "\\frac{q_1}{x^2} = \\frac{q_2}{(d - x)^2} \\implies x_{\\text{eq}} = \\frac{d}{1 + \\sqrt{q_2 / q_1}}",
+				context: "Independent of probe sign or magnitude $q_3$, though $q_3$ sits at an Earnshaw saddle."
+			}, {
+				label: "Hanging Charged Spheres Equilibrium",
+				latex: "{\\small \\begin{aligned} T\\sin\\theta &= \\frac{k_e |q_1 q_2|}{(2L\\sin\\theta)^2}, \\quad T\\cos\\theta = mg \\\\ \\tan\\theta\\sin^2\\theta &= \\frac{k_e |q_1 q_2|}{4 m g L^2} \\end{aligned}}",
+				context: "Small angles ($\\sin\\theta \\approx \\tan\\theta \\approx \\theta$) simplify to $\\theta \\approx [k_e q^2/(4mgL^2)]^{1/3}$."
+			}]
+		},
+		visualExplanation: {
+			description: "Left: collinear balance point $x_{\\text{eq}}$ between $+q_1$ and $+4q_1$ showing Earnshaw axial stability vs. transverse instability. Right: twin pith balls deflected to equilibrium half-angle $\\theta$.",
+			diagram: {
+				kind: "em-coulomb-electrostatic-equilibrium",
+				caption: "Free collinear saddle balance alongside constrained string-tension pith-ball equilibrium (T, mg, Fₑ)."
+			}
+		},
+		workedExample: {
+			title: "Three-charge full system equilibrium",
+			problem: "Charges $q_1 = +1.0\\text{ }\\mu\\text{C}$ ($x=0$) and $q_2 = +4.0\\text{ }\\mu\\text{C}$ ($x=3.0\\text{ m}$) are initially free. Find the position $x_{\\text{eq}}$ AND the required charge $q_3$ so that ALL THREE charges simultaneously sit in equilibrium.",
+			given: [
+				"$q_1 = +1.0\\text{ }\\mu\\text{C}$",
+				"$q_2 = +4.0\\text{ }\\mu\\text{C}$",
+				"$d = 3.0\\text{ m}$"
+			],
+			steps: [{
+				explanation: "Locate the zero-force point for $q_3$ between $q_1$ and $q_2$:",
+				math: "x_{\\text{eq}} = \\frac{3.0}{1 + \\sqrt{4/1}} = \\frac{3.0}{3} = 1.0\\text{ m}"
+			}, {
+				explanation: "Balance forces on $q_1$ ($F_{31} + F_{21} = 0$ so $q_3$ must be negative to attract $+q_1$):",
+				math: "\\frac{|q_3|}{(1.0)^2} = \\frac{4.0}{(3.0)^2} \\implies q_3 = -\\frac{4}{9}\\text{ }\\mu\\text{C} \\approx -0.444\\text{ }\\mu\\text{C}"
+			}],
+			answer: "Place $q_3 = -\\tfrac{4}{9}\\text{ }\\mu\\text{C}$ at $x = 1.0\\text{ m}$ so all three charges experience zero net force (unstable equilibrium)."
+		},
+		simulationId: "em-coulomb-equilibrium-apps",
+		checkYourUnderstanding: {
+			prompt: "For two fixed equal charges $+q$ at $x = \\pm a$, a third positive charge $+q_0$ sits in equilibrium at the origin. What happens if $+q_0$ is displaced slightly perpendicular to the line ($+y$ direction)?",
+			options: [
+				"Net force pushes $+q_0$ further away from the axis, demonstrating transverse Earnshaw instability",
+				"Restoring force pulls $+q_0$ smoothly back to the origin",
+				"Force vanishes along all $y$ displacements",
+				"Charge $+q_0$ orbits in a stable circle around $+q$"
+			],
+			correctIndex: 0,
+			explanation: "At $y > 0$, both $+q$ charges push upward in $+y$, accelerating $+q_0$ away from the equilibrium line."
+		},
+		keywords: [
+			"electrostatic equilibrium",
+			"Earnshaw's theorem",
+			"pith balls",
+			"force balance",
+			"3.16"
+		]
+	},
+	{
+		id: "em-coulomb-applications",
+		chapterId: "em-coulomb",
+		order: 17,
+		sectionNumber: "3.17",
+		title: "Applications of Coulomb's law",
+		shortDescription: "Analyze electrostatic inkjet printing, xerographic laser drums, electrostatic precipitators, and Coulomb scattering.",
+		conceptIntro: "Coulomb’s force law powers precision industrial and scientific technology wherever sub-milligram particles must be steered without mechanical contact. Continuous inkjet printers charge micro-droplets accurately and steer them between high-voltage deflection plates; xerographic photocopiers pin charged toner grains onto latent light-patterned drums; and coal/industrial electrostatic precipitators scrub micron fly-ash particulates out of flue exhaust.",
+		physicalInterpretation: "Across plate deflection systems of length $L$ and transverse electric field $E$, a droplet of charge-to-mass ratio $q/m$ moving at horizontal speed $v_0$ undergoes constant vertical acceleration $a_y = qE/m$ for transit time $t = L/v_0$. Increasing drive voltage or lowering $v_0$ expands deflection quadratically as $1/v_0^2$, enabling microsecond droplet placement on paper.",
+		mathematicalFormulation: {
+			summary: "Parabolic plate deflection and linear free-flight magnification onto an imaging target:",
+			equations: [{
+				label: "Plate Deflection & Exit Angle",
+				latex: "y_{\\text{exit}} = \\frac{1}{2}\\frac{q E}{m}\\left(\\frac{L}{v_0}\\right)^2, \\quad \\tan\\alpha = \\frac{v_y}{v_0} = \\frac{q E L}{m v_0^2}",
+				context: "Kinematics mirrors horizontal projectile motion with constant vertical acceleration $a_y = qE/m$."
+			}, {
+				label: "Total Screen Displacement (Drift D)",
+				latex: "Y_{\\text{tot}} = y_{\\text{exit}} + D\\tan\\alpha = \\frac{q E L}{m v_0^2}\\left(\\frac{L}{2} + D\\right)",
+				context: "Deflection scales linearly with charge-to-mass ratio $q/m$ and plate field $E$."
+			}]
+		},
+		visualExplanation: {
+			description: "An inkjet micro-droplet of charge $+q$ enters horizontal deflection plates ($L$, vertical field $E$), curves parabolically, then glides straight across drift distance $D$ onto the paper.",
+			diagram: {
+				kind: "em-coulomb-applications",
+				caption: "Electrostatic inkjet deflection: parabolic plate acceleration (y_exit) followed by linear drift magnification (D tan α)."
+			}
+		},
+		workedExample: {
+			title: "Electrostatic inkjet droplet steering onto paper",
+			problem: "An ink droplet ($m = 1.0\\times 10^{-10}\\text{ kg}$, $q = +2.0\\times 10^{-13}\\text{ C}$) enters plates of length $L = 2.0\\text{ cm}$ at $v_0 = 20\\text{ m/s}$ with vertical field $E = 1.5\\times 10^6\\text{ V/m}$, then drifts $D = 4.0\\text{ cm}$ to paper. Find total deflection $Y_{\\text{tot}}$.",
+			given: [
+				"$q/m = 2.0\\times 10^{-3}\\text{ C/kg}$",
+				"$E = 1.5\\times 10^6\\text{ V/m}$",
+				"$L = 0.020\\text{ m}$",
+				"$D = 0.040\\text{ m}$",
+				"$v_0 = 20\\text{ m/s}$"
+			],
+			steps: [{
+				explanation: "Calculate vertical acceleration $a_y = (q/m)E$ and transit time $t = L/v_0$:",
+				math: "a_y = (2.0\\times 10^{-3})(1.5\\times 10^6) = 3000\\text{ m/s}^2, \\quad t = \\frac{0.020}{20} = 1.0\\times 10^{-3}\\text{ s}"
+			}, {
+				explanation: "Evaluate total vertical deflection $Y_{\\text{tot}} = \\tfrac{1}{2}a_y t^2 + (a_y t / v_0) D$:",
+				math: "Y_{\\text{tot}} = \\tfrac{1}{2}(3000)(10^{-3})^2 + \\frac{3.0}{20}(0.040) = 1.5\\text{ mm} + 6.0\\text{ mm} = 7.5\\text{ mm}"
+			}],
+			answer: "The ink droplet strikes the paper $7.5\\text{ mm}$ above the axis."
+		},
+		simulationId: "em-coulomb-equilibrium-apps",
+		checkYourUnderstanding: {
+			prompt: "Why does an industrial electrostatic precipitator give smoke ash particles a net negative charge using a corona wire before they enter grounded collector plates?",
+			options: [
+				"Charging each ash grain lets the plate’s strong transverse electric field apply an electrostatic Coulomb force pushing ash out of the gas stream onto the grounded wall",
+				"Negative charge makes the ash lighter than air so it floats out",
+				"Gravity pulls negatively charged particles downward faster",
+				"Charging causes the ash to evaporate harmlessly into helium"
+			],
+			correctIndex: 0,
+			explanation: "Charged particulates experience $F = qE$ perpendicular to the gas flow, driving them onto collector plates where neutral gas passes freely."
+		},
+		keywords: [
+			"inkjet printing",
+			"xerography",
+			"electrostatic precipitator",
+			"deflection",
+			"3.17"
+		]
+	}
+];
+// src/content/subjects/electricityMagnetism/emCoulomb/exercises.ts
+var EM_COULOMB_EXERCISES = [
+	{
+		id: "em-coulomb-q1",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-quantization",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "A latex balloon rubbed against wool acquires a net negative charge of $Q = -6.408\\times 10^{-16}\\text{ C}$. Using $e = 1.602\\times 10^{-19}\\text{ C}$, how many excess electrons sit on the balloon?",
+		numericAnswer: 4e3,
+		numericTolerance: 10,
+		unit: "electrons",
+		explanation: "Dividing net charge by electron charge $-e$ gives $n = (-6.408\\times 10^{-16})/(-1.602\\times 10^{-19}) = 4000$ excess electrons."
+	},
+	{
+		id: "em-coulomb-q2",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-charge-properties",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: Unlike relativistic mass-energy or length, the measured electric charge of a proton moving at $0.95c$ in a particle accelerator equals the exact same $+e$ value measured when it is at rest.",
+		options: ["True", "False"],
+		correctOptionIndex: 0,
+		explanation: "True. Electric charge is a relativistic Lorentz scalar invariant; high speed never alters total charge."
+	},
+	{
+		id: "em-coulomb-q3",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-charging-conduction",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "As shown, sphere $A$ ($R_A = 2\\text{ cm}$, initial $q_A = +15\\text{ }\\mu\\text{C}$) and sphere $B$ ($R_B = 4\\text{ cm}$, initial $q_B = -3\\text{ }\\mu\\text{C}$) are connected briefly by a thin wire until electrostatic equilibrium is reached. What is the final charge on larger sphere $B$?",
+		diagram: {
+			kind: "em-coulomb-charging-spheres-q",
+			title: "Two unequal conducting spheres joined by a thin conducting wire"
+		},
+		numericAnswer: 8,
+		numericTolerance: .1,
+		unit: "μC",
+		explanation: "Total conserved charge is $+15 - 3 = +12\\text{ }\\mu\\text{C}$. Equating surface potentials $q_A'/R_A = q_B'/R_B$ gives $q_B' = \\frac{4}{2+4}(12) = +8.0\\text{ }\\mu\\text{C}$."
+	},
+	{
+		id: "em-coulomb-q4",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-charging-induction",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "You want to give an isolated neutral metal sphere a permanent POSITIVE charge using a negatively charged rubber rod by induction. Which step sequence succeeds?",
+		options: [
+			"Hold the negative rod near the sphere, touch the far side with a ground wire, remove the ground wire first, then remove the rod",
+			"Hold the negative rod near the sphere, remove the rod first, then disconnect the ground wire",
+			"Touch the sphere directly with the negative rod while grounded, then lift the rod",
+			"Ground the rod while keeping the sphere completely isolated from Earth"
+		],
+		correctOptionIndex: 0,
+		explanation: "Disconnecting ground while the negative rod still holds repelled electrons away traps the bound positive charge on the sphere."
+	},
+	{
+		id: "em-coulomb-q5",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-law-scalar",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Two point charges attract each other with force $0.72\\text{ N}$ when separated by distance $r$ in vacuum. If both charges are unchanged and immersed in a dielectric oil with $\\varepsilon_r = 2.0$ at separation $r' = 2r$, what is the new force magnitude?",
+		numericAnswer: .09,
+		numericTolerance: .005,
+		unit: "N",
+		explanation: "Doubling separation lowers force by $2^2 = 4$, and oil permittivity $\\varepsilon_r = 2.0$ divides by another $2$: $F' = 0.72 / (4\\times 2) = 0.090\\text{ N}$."
+	},
+	{
+		id: "em-coulomb-q6",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-law-vector",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "Charge $q_1 = +5.0\\text{ }\\mu\\text{C}$ sits at $(0, 0)\\text{ m}$ and $q_2 = -4.0\\text{ }\\mu\\text{C}$ sits at $(0.30, 0.40)\\text{ m}$ ($k_e = 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$). Calculate the $x$-component $F_{12,x}$ of the force exerted BY $q_1$ ON $q_2$. (Include sign.)",
+		numericAnswer: -.432,
+		numericTolerance: .01,
+		unit: "N",
+		explanation: "Distance $r = \\sqrt{0.3^2+0.4^2} = 0.50\\text{ m}$ and $\\hat{r}_{12,x} = 0.30/0.50 = 0.60$. Force magnitude is $k_e(5\\times 10^{-6})(4\\times 10^{-6})/0.25 = 0.719\\text{ N}$; attractive sign along $-\\hat{r}_{12}$ gives $F_{12,x} = -0.719(0.60) = -0.432\\text{ N}$."
+	},
+	{
+		id: "em-coulomb-q7",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-multiple-charges",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "As depicted, two equal charges $q_1 = q_2 = +3.0\\text{ }\\mu\\text{C}$ lie symmetrically on the $y$-axis at $(0, \\pm 0.30)\\text{ m}$, acting on target $q_0 = +2.0\\text{ }\\mu\\text{C}$ at $(0.40, 0)\\text{ m}$. Using $k_e = 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$, calculate the net force $F_{\\text{net},x}$ on $q_0$.",
+		diagram: {
+			kind: "em-coulomb-triangle-superposition-q",
+			title: "Symmetric two-charge triangle pushing along the x-axis"
+		},
+		numericAnswer: .345,
+		numericTolerance: .015,
+		unit: "N",
+		explanation: "Each diagonal separation is $\\sqrt{0.40^2 + 0.30^2} = 0.50\\text{ m}$, giving single force $F = 0.2158\\text{ N}$. Symmetry cancels $y$-components and leaves $F_{\\text{net},x} = 2 F (0.40/0.50) = 0.345\\text{ N}$."
+	},
+	{
+		id: "em-coulomb-q8",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-line-charge",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "A uniform finite rod of length $L$ and total charge $+Q$ lies along $x \\in [-L/2, +L/2]$. Which expression correctly gives the electrostatic force $F_y$ on point charge $+q_0$ located on the perpendicular bisector at $(0, y)$ with $y > 0$?",
+		options: [
+			"$\\dfrac{k_e q_0 Q}{y\\sqrt{y^2 + (L/2)^2}}$",
+			"$\\dfrac{k_e q_0 Q}{y^2}$",
+			"$\\dfrac{k_e q_0 Q}{y^2 + (L/2)^2}$",
+			"$\\dfrac{k_e q_0 Q L}{2 y^3}$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Integrating $\\lambda\\cos\\theta\\,dx / (x^2+y^2)$ along $[-L/2, L/2]$ yields $F_y = k_e q_0 Q / [y\\sqrt{y^2 + (L/2)^2}]$, approaching $k_e q_0 Q/y^2$ when $y \\gg L$."
+	},
+	{
+		id: "em-coulomb-q9",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-surface-charge",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A uniformly charged flat circular disk of radius $R = 0.30\\text{ m}$ carries surface charge density $\\sigma = +4.0\\text{ }\\mu\\text{C/m}^2$. Using $\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ C}^2/(\\text{N}\\cdot\\text{m}^2)$, find the axial force magnitude (in $\\text{N}$) on $q_0 = +1.0\\text{ }\\mu\\text{C}$ placed at height $z = 0.40\\text{ m}$ above the center.",
+		numericAnswer: .0452,
+		numericTolerance: .002,
+		unit: "N",
+		explanation: "$F_z = \\frac{q_0\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{z}{\\sqrt{R^2 + z^2}}\\right) = (0.2259\\text{ N})(1 - 0.40/0.50) = 0.2259\\times 0.20 = 0.0452\\text{ N}$."
+	},
+	{
+		id: "em-coulomb-q10",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-volume-charge",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "Compare the electrostatic force on a test charge $q_0$ placed halfway out from the center ($r = R/2$) inside (I) a uniform solid sphere of charge $+Q$ and (II) a thin spherical shell of radius $R$ carrying the same total charge $+Q$ on its surface.",
+		options: [
+			"In solid sphere (I), $F(R/2)$ equals half the surface force $F(R)$; in hollow shell (II), $F(R/2) = 0$",
+			"Both spheres produce the same inward force $k_e q_0 Q / (R/2)^2$",
+			"Solid sphere (I) yields zero interior force while shell (II) yields $F(R)/2$",
+			"Solid sphere (I) yields $F(R)/8$ because enclosed charge scales as $(1/2)^3$"
+		],
+		correctOptionIndex: 0,
+		explanation: "By the Shell Theorem, enclosed charge $Q(R/2)^3$ divided by $(R/2)^2$ gives linear growth $F(R/2) = \\frac{1}{2}F(R)$ for a solid sphere, while zero enclosed charge inside a hollow shell leaves $F = 0$."
+	},
+	{
+		id: "em-coulomb-q11",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-electrostatic-equilibrium",
+		difficulty: "Hard",
+		type: "diagram",
+		prompt: "Two identical $10\\text{ g}$ pith balls ($m = 0.010\\text{ kg}$) hang from insulating threads of length $L = 1.0\\text{ m}$ from a common pivot. Equal charges $+q$ repel until each thread sits at equilibrium half-angle $\\theta = 30^\\circ$ ($g = 9.81\\text{ m/s}^2$, $k_e = 8.99\\times 10^9$). Find the charge $q$ on each ball in $\\mu\\text{C}$.",
+		diagram: {
+			kind: "em-coulomb-hanging-equilibrium-q",
+			title: "Two identically charged hanging pith balls at 30 degree half-angle"
+		},
+		numericAnswer: 2.51,
+		numericTolerance: .08,
+		unit: "μC",
+		explanation: "Horizontal balance gives $F_e = mg\\tan 30^\\circ = 0.05664\\text{ N}$ at separation $r = 2L\\sin 30^\\circ = 1.0\\text{ m}$. Solving $k_e q^2 / r^2 = 0.05664$ yields $q = \\sqrt{0.05664/(8.99\\times 10^9)} = 2.51\\text{ }\\mu\\text{C}$."
+	},
+	{
+		id: "em-coulomb-q12",
+		chapterId: "em-coulomb",
+		topicId: "em-coulomb-applications",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "An inkjet micro-droplet ($m = 2.0\\times 10^{-10}\\text{ kg}$, $q = +4.0\\times 10^{-13}\\text{ C}$) enters horizontal deflection plates of length $L = 0.020\\text{ m}$ at $v_0 = 20\\text{ m/s}$ with uniform upward electric field $E = 2.0\\times 10^6\\text{ V/m}$. What is its vertical deflection $y_{\\text{exit}}$ (in $\\text{mm}$) just as it leaves the plates?",
+		numericAnswer: 2,
+		numericTolerance: .1,
+		unit: "mm",
+		explanation: "Acceleration $a_y = qE/m = 4000\\text{ m/s}^2$ acts over transit time $t = L/v_0 = 1.0\\times 10^{-3}\\text{ s}$, giving $y_{\\text{exit}} = \\tfrac{1}{2}a_y t^2 = 0.5(4000)(10^{-6}) = 2.0\\times 10^{-3}\\text{ m} = 2.0\\text{ mm}$."
+	}
+];
+// src/content/subjects/electricityMagnetism/emElectricField/topics.ts
+var EM_ELECTRIC_FIELD_TOPICS = [
+	{
+		id: "em-ef-concept",
+		chapterId: "em-electric-field",
+		order: 1,
+		sectionNumber: "4.1",
+		title: "Concept of electric field",
+		shortDescription: "Replace spooky action-at-a-distance with a real, continuous physical vector field $\\vec{E}(\\vec{r})$ that carries energy and momentum across space.",
+		conceptIntro: "Michael Faraday introduced the electric field to resolve how a charge at one location pushes or pulls a second charge across empty space without physical contact. Instead of jumping instantaneously across vacuum, source charge $Q$ alters the surrounding space by establishing an electric field $\\vec{E}(\\vec{r})$ everywhere; any test charge placed at $\\vec{r}$ interacts locally with the field right at that spot.",
+		physicalInterpretation: "Because field disturbances propagate outward at the finite speed of light $c$ and carry electromagnetic energy density $u_E = \\frac{1}{2}\\varepsilon_0 E^2$, the electric field is an independent physical entity—not merely a mathematical bookkeeping trick.",
+		mathematicalFormulation: {
+			summary: "Two-stage local interaction splitting source generation from test-charge force:",
+			equations: [{
+				label: "Local Force Law",
+				latex: "\\vec{F}(\\vec{r}) = q_0\\,\\vec{E}(\\vec{r})",
+				context: "Source charges create E(r); test charge q₀ feels force locally from E(r)."
+			}, {
+				label: "Electrostatic Field Energy Density",
+				latex: "u_E = \\frac{1}{2}\\varepsilon_0 |\\vec{E}|^2",
+				context: "Energy per unit volume stored directly inside electric fields in vacuum."
+			}]
+		},
+		visualExplanation: {
+			description: "Source charge +Q modifies surrounding space with concentric field rings and vectors E(r); distant probe +q₀ responds locally to E right at its own coordinate.",
+			diagram: {
+				kind: "em-ef-concept",
+				caption: "Source charge +Q generates local field E(r), which exerts force F = q₀E on test probe +q₀."
+			}
+		},
+		workedExample: {
+			title: "Why Electric Fields Resolve Relativistic Causality",
+			problem: "Suppose source charge $Q$ suddenly shifts position by $1.0\\text{ m}$, while a detector sits $300\\text{ m}$ away. Does the detector force change instantaneously?",
+			given: ["d = 300 m", "c = 3.0 × 10⁸ m/s"],
+			steps: [{
+				explanation: "A field disturbance travels outward at the speed of light $c$.",
+				math: "\\Delta t = \\frac{d}{c} = \\frac{300}{3.0\\times 10^8} = 1.0\\times 10^{-6}\\text{ s} = 1.0\\,\\mu\\text{s}"
+			}],
+			answer: "No; the force changes 1.0 μs later as the updated electromagnetic field arrives."
+		},
+		simulationId: "em-ef-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "If a test charge $q_0$ is removed from point $P$ in empty space while all source charges stay fixed, what happens to the electric field $\\vec{E}(P)$?",
+			options: [
+				"It remains completely unchanged; the field exists independently of any test probe",
+				"It immediately drops to zero at point $P$",
+				"It flips direction to point opposite the missing probe",
+				"It doubles in strength"
+			],
+			correctIndex: 0,
+			explanation: "Electric field $\\vec{E}(P)$ depends solely on source charges and position $P$, not on whether a test charge happens to be placed there."
+		},
+		keywords: [
+			"electric field",
+			"faraday",
+			"local interaction",
+			"energy density",
+			"4.1"
+		]
+	},
+	{
+		id: "em-ef-intensity",
+		chapterId: "em-electric-field",
+		order: 2,
+		sectionNumber: "4.2",
+		title: "Electric field intensity",
+		shortDescription: "Define electric field intensity $\\vec{E}$ operationally as electrostatic force per unit positive test charge in the zero-perturbation limit $q_0 \\to 0$.",
+		conceptIntro: "Electric field intensity (or field strength) $\\vec{E}(\\vec{r})$ measures the electrostatic force exerted on a small stationary positive test charge $q_0$ divided by $q_0$. Taking the formal limit $q_0 \\to 0$ guarantees that the test probe does not disturb the source charges—especially on nearby conductors where a large probe would induce image polarization.",
+		physicalInterpretation: "In SI units, electric field intensity carries units of newtons per coulomb ($\\text{N/C}$), identically equal to volts per meter ($\\text{V/m}$). Positive probes accelerate parallel to $\\vec{E}$, whereas negative charges (such as electrons) accelerate opposite to $\\vec{E}$.",
+		mathematicalFormulation: {
+			summary: "Operational limit definition and vector force-to-field conversion:",
+			equations: [{
+				label: "Operational Definition",
+				latex: "\\vec{E}(\\vec{r}) = \\lim_{q_0 \\to 0} \\frac{\\vec{F}(\\vec{r})}{q_0}",
+				context: "Vanishing test charge prevents distorting surrounding source charge distributions."
+			}, {
+				label: "Unit Equivalence & Charge Force",
+				latex: "1\\,\\frac{\\text{N}}{\\text{C}} = 1\\,\\frac{\\text{V}}{\\text{m}}, \\qquad \\vec{a} = \\frac{q\\vec{E}}{m}",
+				context: "Particle acceleration equals charge-to-mass ratio times local field intensity."
+			}]
+		},
+		visualExplanation: {
+			description: "Side-by-side comparison showing a positive probe pushed parallel to E and a negative probe pulled opposite to E within the same field.",
+			diagram: {
+				kind: "em-ef-intensity",
+				caption: "Force direction relative to E flips sign when test charge changes from +q₀ to −q₀."
+			}
+		},
+		workedExample: {
+			title: "Electron Acceleration in a Uniform Field",
+			problem: "A uniform vertical electric field $\\vec{E} = -4.0\\times 10^3\\,\\hat{y}\\text{ N/C}$ acts on an electron ($q = -1.602\\times 10^{-19}\\text{ C}$, $m_e = 9.11\\times 10^{-31}\\text{ kg}$). Find its acceleration.",
+			given: [
+				"E_y = −4000 N/C",
+				"q = −1.602 × 10⁻¹⁹ C",
+				"m_e = 9.11 × 10⁻³¹ kg"
+			],
+			steps: [{
+				explanation: "Multiply signed charge by signed field component to obtain net upward force.",
+				math: "F_y = q E_y = (-1.602\\times 10^{-19})(-4000) = +6.408\\times 10^{-16}\\text{ N}"
+			}, {
+				explanation: "Divide by electron mass using Newton’s second law.",
+				math: "a_y = \\frac{F_y}{m_e} = \\frac{6.408\\times 10^{-16}}{9.11\\times 10^{-31}} \\approx +7.03\\times 10^{14}\\text{ m/s}^2"
+			}],
+			answer: "+7.03 × 10¹⁴ m/s² along +ŷ (upward)."
+		},
+		simulationId: "em-ef-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "Why is the limit $q_0 \\to 0$ included in the rigorous definition $\\vec{E} = \\lim_{q_0 \\to 0}(\\vec{F}/q_0)$?",
+			options: [
+				"So the test probe itself does not polarize or shift the source charges whose field is being measured",
+				"Because electric charge cannot exceed $1\\text{ C}$",
+				"Because forces vanish when $q_0$ is finite",
+				"To make SI units cancel into meters"
+			],
+			correctIndex: 0,
+			explanation: "A large test charge pushes nearby conductors and alters the original charge configuration; taking $q_0 \\to 0$ isolates the unperturbed field."
+		},
+		keywords: [
+			"electric field intensity",
+			"test charge",
+			"N/C",
+			"V/m",
+			"4.2"
+		]
+	},
+	{
+		id: "em-ef-point-charge",
+		chapterId: "em-electric-field",
+		order: 3,
+		sectionNumber: "4.3",
+		title: "Electric field due to a point charge",
+		shortDescription: "Derive the inverse-square radial vector field $\\vec{E}(\\vec{r}) = \\frac{k_e q}{r^2}\\hat{r}$ pointing outward from positive charges and inward toward negative charges.",
+		conceptIntro: "Dividing Coulomb’s pairwise force $\\vec{F} = \\frac{k_e q q_0}{r^2}\\hat{r}$ by test charge $q_0$ isolates the single point-charge electric field. Its magnitude decreases smoothly as $1/r^2$ in three-dimensional space, while its direction lies strictly along the radial separation vector between the source charge $q$ and field evaluation point $\\vec{r}$.",
+		physicalInterpretation: "Positive point charges act as radial field sources (diverging outward along $+\\hat{r}$), whereas negative point charges act as radial field sinks (converging inward along $-\\hat{r}$). Writing $\\vec{r} - \\vec{r}_s$ explicitly keeps signs automatic in any coordinate system.",
+		mathematicalFormulation: {
+			summary: "Radial point-charge electric field in scalar magnitude and general 3D vector form:",
+			equations: [{
+				label: "Point-Charge Field (Origin Source)",
+				latex: "\\vec{E}(\\vec{r}) = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r^2}\\hat{r} = \\frac{k_e q}{r^2}\\hat{r}",
+				context: "Outward along +r̂ for q > 0; inward along −r̂ for q < 0."
+			}, {
+				label: "Shifted Source Position",
+				latex: "\\vec{E}(\\vec{r}) = \\frac{k_e q\\,(\\vec{r} - \\vec{r}_s)}{|\\vec{r} - \\vec{r}_s|^3}",
+				context: "Cubic denominator accounts for unit-vector normalization (r − r_s)/|r − r_s|."
+			}]
+		},
+		visualExplanation: {
+			description: "Radial arrows diverging from +q alongside an inverse-square |E| versus r decay plot showing how doubling distance cuts field strength to one-quarter.",
+			diagram: {
+				kind: "em-ef-point-charge",
+				caption: "Isotropic radial field vectors around +q paired with 1/r² radial attenuation curve."
+			}
+		},
+		workedExample: {
+			title: "Vector Field from an Off-Origin Negative Charge",
+			problem: "Point charge $q = -5.0\\text{ }\\mu\\text{C}$ is fixed at $\\vec{r}_s = (1.0, 2.0)\\text{ m}$. Find $\\vec{E}$ at $P = (4.0, -2.0)\\text{ m}$.",
+			given: [
+				"q = −5.0 × 10⁻⁶ C",
+				"r_s = (1.0, 2.0) m",
+				"r = (4.0, −2.0) m"
+			],
+			steps: [{
+				explanation: "Compute displacement vector $\\Delta\\vec{r} = \\vec{r} - \\vec{r}_s$ and distance $r$.",
+				math: "\\Delta\\vec{r} = (3.0, -4.0)\\text{ m}, \\qquad r = \\sqrt{3^2 + (-4)^2} = 5.0\\text{ m}"
+			}, {
+				explanation: "Apply the vector inverse-cube formula.",
+				math: "\\vec{E} = \\frac{(8.99\\times 10^9)(-5.0\\times 10^{-6})(3.0\\hat{x} - 4.0\\hat{y})}{5.0^3} = (-1079\\hat{x} + 1438\\hat{y})\\text{ N/C}"
+			}],
+			answer: "E = −1079 x̂ + 1438 ŷ N/C (|E| = 1798 N/C pointing back toward q)."
+		},
+		simulationId: "em-ef-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "If the distance from a single isolated point charge increases from $r = 2.0\\text{ m}$ to $r = 6.0\\text{ m}$, by what factor does $|\\vec{E}|$ change?",
+			options: [
+				"It shrinks by a factor of $1/9$",
+				"It shrinks by a factor of $1/3$",
+				"It grows by a factor of $3$",
+				"It shrinks by a factor of $1/27$"
+			],
+			correctIndex: 0,
+			explanation: "Because $E \\propto 1/r^2$, tripling $r$ reduces field magnitude by $3^2 = 9$."
+		},
+		keywords: [
+			"point charge",
+			"inverse square law",
+			"radial field",
+			"4.3"
+		]
+	},
+	{
+		id: "em-ef-multiple-charges",
+		chapterId: "em-electric-field",
+		order: 4,
+		sectionNumber: "4.4",
+		title: "Electric field due to multiple charges",
+		shortDescription: "Construct resultant fields around assemblies of discrete point charges by tracking vector contributions from every individual source.",
+		conceptIntro: "Real physical systems—such as ionic crystals, water molecules, or capacitor electrodes—contain multiple charges rather than a single source. At every observation point $P$, each source $q_i$ establishes its own vector contribution $\\vec{E}_i(P)$ directed radially from $q_i$ to $P$ as if no other charges existed.",
+		physicalInterpretation: "Opposite-sign charges can cancel one component while reinforcing another, whereas same-sign charges create zero-field null points (stagnation points) between them where opposing pushes balance exactly.",
+		mathematicalFormulation: {
+			summary: "Component-wise discrete assembly summation over N point sources:",
+			equations: [{
+				label: "Discrete Multi-Charge Vector Field",
+				latex: "{\\small \\begin{aligned} \\vec{E}(P) &= \\sum_{i=1}^N \\frac{k_e q_i (\\vec{r}_P - \\vec{r}_i)}{|\\vec{r}_P - \\vec{r}_i|^3} \\\\ E_x &= \\sum_{i=1}^N E_{i,x}, \\quad E_y = \\sum_{i=1}^N E_{i,y} \\end{aligned}}",
+				context: "Evaluate x and y components separately before computing net magnitude and angle."
+			}]
+		},
+		visualExplanation: {
+			description: "Point +q₁ and −q₂ emit independent field vectors E₁ and E₂ at evaluation point P, adding tail-to-tip into resultant E_net.",
+			diagram: {
+				kind: "em-ef-multiple-charges",
+				caption: "Pairwise fields E₁ (from +q₁) and E₂ (toward −q₂) add vectorially at point P."
+			}
+		},
+		workedExample: {
+			title: "Null Point Between Two Unequal Positive Charges",
+			problem: "Charges $q_1 = +4.0\\text{ }\\mu\\text{C}$ at $x = 0$ and $q_2 = +9.0\\text{ }\\mu\\text{C}$ at $x = 5.0\\text{ m}$ lie along the $x$-axis. Where between them is $\\vec{E} = \\vec{0}$?",
+			given: ["q₁ = +4 μC at x = 0", "q₂ = +9 μC at x = 5.0 m"],
+			steps: [{
+				explanation: "Equate magnitudes of opposing rightward $E_1$ and leftward $E_2$ at position $x \\in (0, 5)$.",
+				math: "\\frac{k_e (4)}{x^2} = \\frac{k_e (9)}{(5 - x)^2} \\implies \\frac{2}{x} = \\frac{3}{5 - x}"
+			}, {
+				explanation: "Solve linearly for $x$.",
+				math: "3x = 10 - 2x \\implies 5x = 10 \\implies x = 2.0\\text{ m}"
+			}],
+			answer: "x = 2.0 m from q₁ (closer to the weaker +4 μC charge)."
+		},
+		simulationId: "em-ef-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "For $q_1 = +1\\text{ }\\mu\\text{C}$ at $x = 0$ and $q_2 = -4\\text{ }\\mu\\text{C}$ at $x = 1.0\\text{ m}$, in which region can $\\vec{E} = \\vec{0}$ occur?",
+			options: [
+				"To the left of $q_1$ ($x < 0$), closer to the smaller-magnitude charge",
+				"Between $q_1$ and $q_2$ ($0 < x < 1.0\\text{ m}$)",
+				"To the right of $q_2$ ($x > 1.0\\text{ m}$)",
+				"Only at $x = 0.5\\text{ m}$"
+			],
+			correctIndex: 0,
+			explanation: "Between opposite charges, both fields point right (cannot cancel). Cancellation requires being outside and closer to smaller $|q_1| = 1\\text{ }\\mu\\text{C}$."
+		},
+		keywords: [
+			"multiple charges",
+			"null point",
+			"vector components",
+			"4.4"
+		]
+	},
+	{
+		id: "em-ef-superposition",
+		chapterId: "em-electric-field",
+		order: 5,
+		sectionNumber: "4.5",
+		title: "Superposition of electric fields",
+		shortDescription: "Apply the linearity of Maxwell’s equations so total electric field equals the exact vector sum of individual source fields.",
+		conceptIntro: "Because classical electrodynamics is linear in vacuum (no photon-photon scattering at ordinary field strengths), the presence of a second charge never alters the electric field generated by a first charge. Consequently, the principle of superposition guarantees that the net field of any system is strictly the linear vector sum $\\vec{E} = \\sum_i \\vec{E}_i$.",
+		physicalInterpretation: "Superposition unlocks both symmetry shortcuts (canceling transverse components on bisectors before integrating) and decomposition into simple building blocks such as opposing sheets, dipoles, or cavity cutouts.",
+		mathematicalFormulation: {
+			summary: "Linear vector operator property and positive/negative cavity subtraction:",
+			equations: [{
+				label: "Linear Superposition Principle",
+				latex: "\\vec{E}_{\\text{tot}}(\\vec{r}; q_1, \\dots, q_N) = \\sum_{i=1}^N \\vec{E}_i(\\vec{r}; q_i)",
+				context: "Allows breaking complex bodies into summed or subtracted symmetric shapes."
+			}, {
+				label: "Cavity Subtraction Shortcut",
+				latex: "\\vec{E}_{\\text{with cavity}} = \\vec{E}_{\\text{solid}}(+\\rho) + \\vec{E}_{\\text{cavity}}(-\\rho)",
+				context: "Model a spherical hole inside uniform charge as solid +ρ plus overlapping −ρ."
+			}]
+		},
+		visualExplanation: {
+			description: "Symmetric +q pair cancels vertical components E₁y + E₂y = 0 along the horizontal bisector while doubling horizontal field along +x.",
+			diagram: {
+				kind: "em-ef-superposition",
+				caption: "Equal +q charges cancel vertical field components on the symmetry axis, doubling Eₓ."
+			}
+		},
+		workedExample: {
+			title: "Off-Center Spherical Cavity Field by Superposition",
+			problem: "A solid sphere of uniform charge density $+\\rho$ has a spherical cavity of radius $b$ centered at offset $\\vec{d}$ from the sphere center. Find the constant electric field inside the cavity.",
+			given: ["Solid field inside = ρr/(3ε₀)", "Overlap cavity density = −ρ centered at d"],
+			steps: [{
+				explanation: "Write the solid-sphere field at position $\\vec{r}$ relative to the main center.",
+				math: "\\vec{E}_{\\text{solid}} = \\frac{\\rho}{3\\varepsilon_0}\\vec{r}"
+			}, {
+				explanation: "Add an equal-and-opposite sphere $-\\rho$ centered at $\\vec{d}$ (position $\\vec{r}-\\vec{d}$).",
+				math: "\\vec{E}_{\\text{cav}} = \\frac{\\rho}{3\\varepsilon_0}\\vec{r} - \\frac{\\rho}{3\\varepsilon_0}(\\vec{r} - \\vec{d}) = \\frac{\\rho\\vec{d}}{3\\varepsilon_0}"
+			}],
+			answer: "Uniform vector field ρd/(3ε₀) everywhere inside the spherical cavity!"
+		},
+		simulationId: "em-ef-point-superposition",
+		checkYourUnderstanding: {
+			prompt: "How do we model the electric field inside a hollow cylindrical or spherical cavity bored out of a uniformly charged insulator ($+\\rho$)?",
+			options: [
+				"Superpose the full solid insulator ($+\\rho$) with an overlapping shape filled with negative density ($-\\rho$) at the cavity location",
+				"Assume the field inside any cavity is zero regardless of symmetry",
+				"Multiply the solid field by the cavity radius squared",
+				"Add scalar magnitudes without vector signs"
+			],
+			correctIndex: 0,
+			explanation: "Linear superposition allows subtracting a hole cleanly by adding an overlapping $-\\rho$ region."
+		},
+		keywords: [
+			"superposition",
+			"linearity",
+			"cavity",
+			"symmetry",
+			"4.5"
+		]
+	},
+	{
+		id: "em-ef-continuous-dist",
+		chapterId: "em-electric-field",
+		order: 6,
+		sectionNumber: "4.6",
+		title: "Electric field of continuous charge distributions",
+		shortDescription: "Bridge discrete point-charge sums to smooth calculus integrals over linear ($\\lambda$), surface ($\\sigma$), and volume ($\\rho$) charge densities.",
+		conceptIntro: "Macroscopic charged rods, plates, and spheres hold trillions of elementary charges spaced nanometers apart. On centimeter scales we treat the charge as smoothly smeared with line density $\\lambda = dq/dl$, surface density $\\sigma = dq/dA$, or volume density $\\rho = dq/dV$, converting summation $\\sum$ into a vector integral $\\int d\\vec{E}$.",
+		physicalInterpretation: "Crucially, because $d\\vec{E}$ is a vector whose direction varies across the charge body, one must resolve components $dE_x, dE_y, dE_z$ BEFORE integrating—never integrate scalar $|dE|$ directly unless every element pushes in the exact same direction.",
+		mathematicalFormulation: {
+			summary: "Differential Coulomb field integrals across 1D, 2D, and 3D continuous densities:",
+			equations: [{
+				label: "General Continuous Field Integral",
+				latex: "\\vec{E}(\\vec{r}) = \\frac{1}{4\\pi\\varepsilon_0} \\int \\frac{\\vec{r} - \\vec{r}'}{|\\vec{r} - \\vec{r}'|^3}\\,dq",
+				context: "Always resolve vector components (r − r′) before integrating dq."
+			}, {
+				label: "Three Charge Density Elements",
+				latex: "dq = \\lambda\\,dl \\;\\;(\\text{1D}), \\quad dq = \\sigma\\,dA \\;\\;(\\text{2D}), \\quad dq = \\rho\\,dV \\;\\;(\\text{3D})",
+				context: "Choose λ (C/m), σ (C/m²), or ρ (C/m³) matching geometry dimensionality."
+			}]
+		},
+		visualExplanation: {
+			description: "Differential source element dq at r′ inside a continuous body emits field increment dE toward evaluation point r along separation r − r′.",
+			diagram: {
+				kind: "em-ef-continuous-dist",
+				caption: "Integrating differential elements dq = λ dl, σ dA, or ρ dV vectorially over the source domain."
+			}
+		},
+		workedExample: {
+			title: "Setting Up Non-Uniform Rod Charge Total Q",
+			problem: "A rod of length $L = 2.0\\text{ m}$ lies on $x \\in [0, L]$ with linearly increasing density $\\lambda(x) = \\alpha x$, where $\\alpha = 3.0\\text{ }\\mu\\text{C/m}^2$. Find total charge $Q$.",
+			given: [
+				"λ(x) = αx",
+				"α = 3.0 μC/m²",
+				"L = 2.0 m"
+			],
+			steps: [{
+				explanation: "Integrate $dq = \\lambda(x)\\,dx$ across the rod domain.",
+				math: "Q = \\int_0^L \\alpha x\\,dx = \\left[\\frac{1}{2}\\alpha x^2\\right]_0^{2.0} = 0.5(3.0)(4.0) = 6.0\\text{ }\\mu\\text{C}"
+			}],
+			answer: "Total charge Q = 6.0 μC."
+		},
+		simulationId: "em-ef-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "What is the essential mistake if a student computes $|\\vec{E}|$ by integrating $\\int k_e\\,dq/r^2$ directly along a finite charged rod?",
+			options: [
+				"Scalar integration ignores changing vector directions of $d\\vec{E}$ from different segments, failing to capture component cancellation",
+				"Coulomb’s constant $k_e$ depends on length $L$",
+				"Charge density $\\lambda$ only applies to hollow spheres",
+				"Integrals cannot be evaluated on open intervals"
+			],
+			correctIndex: 0,
+			explanation: "Each slice pushes at a different angle; components must be resolved into unit vectors before integrating."
+		},
+		keywords: [
+			"continuous charge",
+			"lambda",
+			"sigma",
+			"rho",
+			"vector integral",
+			"4.6"
+		]
+	},
+	{
+		id: "em-ef-charged-rod",
+		chapterId: "em-electric-field",
+		order: 7,
+		sectionNumber: "4.7",
+		title: "Electric field of a uniformly charged rod",
+		shortDescription: "Integrate differential slices along a finite uniform rod to obtain exact bisector and end-axis electric fields and verify point vs. line limits.",
+		conceptIntro: "Consider a thin uniform rod of length $L$ and total charge $Q = \\lambda L$ placed along $[-L/2, +L/2]$. At any point $(0, y)$ on its perpendicular bisector, symmetric slices at $+x$ and $-x$ produce equal and opposite horizontal $dE_x$ components that cancel identically, leaving pure vertical $E_y$. Along the rod’s axis outside an end ($x > L/2$), every slice pushes in the same direction.",
+		physicalInterpretation: "Far from the rod ($y \\gg L$), $\\sqrt{y^2 + (L/2)^2} \\approx y$ recovers the point-charge law $E \\approx k_e Q / y^2$. Very close to the midpoint ($y \\ll L$), $\\sqrt{y^2 + (L/2)^2} \\approx L/2$ recovers the infinite-line law $E \\approx 2k_e\\lambda / y$.",
+		mathematicalFormulation: {
+			summary: "Closed-form perpendicular bisector and collinear axis formulas for a uniform finite rod:",
+			equations: [{
+				label: "Perpendicular Bisector (0, y)",
+				latex: "E_y = \\frac{k_e Q}{y\\sqrt{y^2 + (L/2)^2}} = \\frac{2k_e \\lambda}{y}\\frac{L/2}{\\sqrt{y^2 + (L/2)^2}}",
+				context: "Bridges short-range λ/(2πε₀y) and far-field point-charge k_e Q/y² limits."
+			}, {
+				label: "Collinear Axis Outside End (x > L/2)",
+				latex: "E_x = \\frac{k_e Q}{x^2 - (L/2)^2} = \\frac{k_e Q}{(x - L/2)(x + L/2)}",
+				context: "Geometric mean of distances to near and far ends replaces r²."
+			}]
+		},
+		visualExplanation: {
+			description: "Symmetric slices at −x and +x along a horizontal rod cancel horizontal dE_x at (0, y), leaving pure vertical E_y.",
+			diagram: {
+				kind: "em-ef-charged-rod",
+				caption: "Symmetric rod pairs −x and +x cancel horizontal dEₓ on the perpendicular bisector."
+			}
+		},
+		workedExample: {
+			title: "Bisector vs. End-Axis Field of a 2 m Rod",
+			problem: "A uniform rod of length $L = 2.0\\text{ m}$ carries $Q = +10\\text{ }\\mu\\text{C}$. Find $E_y$ at $(0, 1.0)\\text{ m}$ on its bisector.",
+			given: [
+				"L = 2.0 m (L/2 = 1.0 m)",
+				"Q = +10 μC",
+				"y = 1.0 m"
+			],
+			steps: [{
+				explanation: "Substitute directly into the perpendicular bisector formula.",
+				math: "E_y = \\frac{(8.99\\times 10^9)(10\\times 10^{-6})}{1.0\\sqrt{1.0^2 + 1.0^2}} = \\frac{8.99\\times 10^4}{\\sqrt{2}} \\approx 6.36\\times 10^4\\text{ N/C}"
+			}],
+			answer: "E_y = 63.6 kN/C upward along +ŷ."
+		},
+		simulationId: "em-ef-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "For a finite uniform rod of length $L$ and total charge $Q$, what does the bisector field $E_y$ simplify to when distance $y \\gg L$?",
+			options: [
+				"$k_e Q / y^2$ (behaves like a point charge $Q$)",
+				"$2k_e \\lambda / y$ (infinite line limit)",
+				"Zero because opposite halves cancel at infinity faster than $1/y^2$",
+				"Constant independent of $y$"
+			],
+			correctIndex: 0,
+			explanation: "At $y \\gg L$, $\\sqrt{y^2+(L/2)^2} \\to y$, reducing the rod formula cleanly to $k_e Q / y^2$."
+		},
+		keywords: [
+			"charged rod",
+			"bisector",
+			"line charge",
+			"finite rod",
+			"4.7"
+		]
+	},
+	{
+		id: "em-ef-circular-ring",
+		chapterId: "em-electric-field",
+		order: 8,
+		sectionNumber: "4.8",
+		title: "Electric field of a circular ring",
+		shortDescription: "Analyze the axial electric field of a uniformly charged ring of radius $R$, locating its center zero and off-center peak at $|z| = R/\\sqrt{2}$.",
+		conceptIntro: "Every arc element $dq$ around a circular ring of radius $R$ sits at identical slant distance $r = \\sqrt{R^2 + z^2}$ from an axial point $(0, 0, z)$. By azimuthal symmetry around the axis, all radial components perpendicular to the $z$-axis cancel in opposite pairs, while axial projections $\\cos\\alpha = z / \\sqrt{R^2+z^2}$ add directly.",
+		physicalInterpretation: "At the ring center ($z = 0$), opposing arc elements pull in exact opposition so $E_z(0) = 0$. Moving along $+z$, the cosine projection factor initially increases the field until reaching a maximum at $z = R/\\sqrt{2}$, after which $1/r^2$ dilution takes over.",
+		mathematicalFormulation: {
+			summary: "Closed-form axial ring field and calculus peak location:",
+			equations: [{
+				label: "Axial Ring Electric Field",
+				latex: "E_z(z) = \\frac{k_e Q\\,z}{(R^2 + z^2)^{3/2}}",
+				context: "Zero at z = 0; reverses sign across z = 0; decays as k_e Q/z² when |z| ≫ R."
+			}, {
+				label: "Peak Axial Field Location",
+				latex: "\\frac{dE_z}{dz} = 0 \\implies z_{\\text{peak}} = \\pm\\frac{R}{\\sqrt{2}} \\approx \\pm 0.707 R",
+				context: "Maximum field magnitude equals k_e Q / (3√3 R² / 2) ≈ 0.385 k_e Q / R²."
+			}]
+		},
+		visualExplanation: {
+			description: "Ring of radius R creates slanted dE vectors from top and bottom arcs whose transverse pieces cancel, leaving net axial E_z peaking at z = R/√2.",
+			diagram: {
+				kind: "em-ef-circular-ring",
+				caption: "Axial ring symmetry cancels perpendicular components and maximizes E_z at z = R/√2."
+			}
+		},
+		workedExample: {
+			title: "Maximum Electric Field Along a Ring Axis",
+			problem: "A ring of radius $R = 0.50\\text{ m}$ carries $Q = +4.0\\text{ }\\mu\\text{C}$. Find $z_{\\text{peak}}$ and the maximum axial field $E_{\\max}$.",
+			given: ["R = 0.50 m", "Q = +4.0 μC"],
+			steps: [{
+				explanation: "Locate the positive-axis field maximum.",
+				math: "z_{\\text{peak}} = \\frac{R}{\\sqrt{2}} = \\frac{0.50}{1.4142} \\approx 0.354\\text{ m}"
+			}, {
+				explanation: "Evaluate $E_z(z_{\\text{peak}})$ using $R^2 + z_{\\text{peak}}^2 = \\frac{3}{2}R^2$.",
+				math: "E_{\\max} = \\frac{2\\,k_e Q}{3\\sqrt{3}\\,R^2} = \\frac{2(8.99\\times 10^9)(4\\times 10^{-6})}{3\\sqrt{3}(0.25)} \\approx 55.4\\text{ kN/C}"
+			}],
+			answer: "z_peak = 0.354 m with E_max = 55.4 kN/C."
+		},
+		simulationId: "em-ef-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "If an electron ($q < 0$) is placed on the axis of a positively charged ring ($Q > 0$) slightly displaced to $z \\ll R$, how does it move?",
+			options: [
+				"It undergoes simple harmonic oscillation back and forth through the ring center $z = 0$",
+				"It escapes to infinity monotonically",
+				"It remains stationary because the ring is hollow",
+				"It accelerates radially outward into the ring"
+			],
+			correctIndex: 0,
+			explanation: "For $|z| \\ll R$, $E_z \\approx k_e Q z / R^3$, exerting a linear Hooke-like restoring force $F_z = -k_{\\text{eff}} z$ on negative charges."
+		},
+		keywords: [
+			"charged ring",
+			"axial field",
+			"maximum field",
+			"harmonic oscillation",
+			"4.8"
+		]
+	},
+	{
+		id: "em-ef-charged-disk",
+		chapterId: "em-electric-field",
+		order: 9,
+		sectionNumber: "4.9",
+		title: "Electric field of a uniformly charged disk",
+		shortDescription: "Build a flat uniformly charged disk out of concentric rings to bridge close-range plane-sheet behavior and long-range point-charge decay.",
+		conceptIntro: "Decomposing a flat circular disk of radius $R$ and uniform surface charge density $\\sigma = Q/(\\pi R^2)$ into concentric thin rings of radius $r'$ and charge $dq = \\sigma(2\\pi r'\\,dr')$ lets us reuse the ring formula directly. Integrating $r'$ from $0$ to $R$ produces a clean closed-form expression along the symmetry axis $z$.",
+		physicalInterpretation: "Just above the disk ($|z| \\ll R$), the disk looks infinitely wide and produces the constant sheet field $E_z \\approx \\sigma/(2\\varepsilon_0)$. Far away ($|z| \\gg R$), binomial expansion of $1 - z/\\sqrt{R^2+z^2} \\approx R^2/(2z^2)$ smoothly recovers the point-charge field $k_e Q/z^2$.",
+		mathematicalFormulation: {
+			summary: "Ring-integral construction of the exact axial charged disk field:",
+			equations: [{
+				label: "Concentric Ring Sum to Disk Field",
+				latex: "E_z(z) = \\int_0^R \\frac{k_e z\\,(2\\pi\\sigma r'\\,dr')}{(r'^2 + z^2)^{3/2}} = \\frac{\\sigma}{2\\varepsilon_0}\\operatorname{sgn}(z)\\!\\left(1 - \\frac{|z|}{\\sqrt{R^2 + z^2}}\\right)",
+				context: "Discontinuous sign jump ΔE_z = σ/ε₀ across the charged disk surface z = 0."
+			}]
+		},
+		visualExplanation: {
+			description: "Flat disk of radius R partitioned into concentric rings dq = σ 2πr dr integrating along the central z-axis.",
+			diagram: {
+				kind: "em-ef-charged-disk",
+				caption: "Integrating concentric charged rings over r′ ∈ [0, R] yields the finite disk electric field."
+			}
+		},
+		workedExample: {
+			title: "Fraction of Infinite-Sheet Field Near a Disk",
+			problem: "At what axial distance $z > 0$ from a charged disk of radius $R$ does the electric field drop to half its surface value $\\sigma / (2\\varepsilon_0)$?",
+			given: ["E_z(z) = 0.5 × (σ / 2ε₀)"],
+			steps: [{
+				explanation: "Equate $1 - z / \\sqrt{R^2 + z^2} = 0.5$.",
+				math: "\\frac{z}{\\sqrt{R^2 + z^2}} = \\frac{1}{2} \\implies 4z^2 = R^2 + z^2 \\implies 3z^2 = R^2"
+			}, {
+				explanation: "Take the positive square root.",
+				math: "z = \\frac{R}{\\sqrt{3}} \\approx 0.577 R"
+			}],
+			answer: "At z = R / √3 ≈ 0.577 R, the field equals half the infinite-sheet limit."
+		},
+		simulationId: "em-ef-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "Across a charged flat disk ($\\sigma > 0$) in the $xy$-plane, what is the discontinuous jump $E_z(0^+) - E_z(0^-)$ as you cross from just below to just above the disk?",
+			options: [
+				"$\\sigma / \\varepsilon_0$",
+				"$\\sigma / (2\\varepsilon_0)$",
+				"Zero; the electric field is always continuous everywhere",
+				"$2\\sigma / \\varepsilon_0$"
+			],
+			correctIndex: 0,
+			explanation: "On top $E_z = +\\sigma/(2\\varepsilon_0)$ and underneath $E_z = -\\sigma/(2\\varepsilon_0)$, giving a net normal discontinuity of $\\sigma/\\varepsilon_0$."
+		},
+		keywords: [
+			"charged disk",
+			"surface density",
+			"concentric rings",
+			"4.9"
+		]
+	},
+	{
+		id: "em-ef-infinite-line",
+		chapterId: "em-electric-field",
+		order: 10,
+		sectionNumber: "4.10",
+		title: "Electric field of an infinite line charge",
+		shortDescription: "Analyze cylindrical $1/r$ radial attenuation around a long line charge $\\lambda$, connecting the $L \\to \\infty$ rod integral and cylindrical symmetry.",
+		conceptIntro: "When a straight wire with uniform linear charge density $\\lambda$ is much longer than the radial observation distance $r$, longitudinal components along the wire cancel completely for every pair of equidistant elements. By translational invariance along the wire and rotational symmetry around it, $\\vec{E}$ must point purely radially outward ($+\\hat{\\rho}$ for $\\lambda > 0$).",
+		physicalInterpretation: "In 3D space around a 1D line, flux spreads across cylindrical circumferences $2\\pi r$ rather than spherical areas $4\\pi r^2$. Consequently, the electric field drops gently as $1/r$ rather than $1/r^2$.",
+		mathematicalFormulation: {
+			summary: "Cylindrical radial electric field from infinite-rod limit or Gauss symmetry:",
+			equations: [{
+				label: "Infinite Line Charge Field",
+				latex: "\\vec{E}(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\hat{\\rho} = \\frac{2k_e \\lambda}{r}\\hat{\\rho}",
+				context: "Decays as 1/r with radial perpendicular distance r from the wire axis."
+			}]
+		},
+		visualExplanation: {
+			description: "Long uniform wire +λ surrounded by a cylindrical surface with uniform radial electric field lines decaying as 1/r.",
+			diagram: {
+				kind: "em-ef-infinite-line",
+				caption: "Infinite line charge produces purely radial field E = λ/(2πε₀r) spreading over cylindrical shells."
+			}
+		},
+		workedExample: {
+			title: "Radial Electric Field Near a Charged Transmission Line",
+			problem: "A long straight wire carries $\\lambda = +6.0\\text{ nC/m}$. Find the electric field magnitude $r = 0.20\\text{ m}$ from the wire.",
+			given: ["λ = +6.0 × 10⁻⁹ C/m", "r = 0.20 m"],
+			steps: [{
+				explanation: "Evaluate $E = 2k_e|\\lambda|/r$.",
+				math: "E = \\frac{2(8.99\\times 10^9)(6.0\\times 10^{-9})}{0.20} = 539.4\\text{ N/C}"
+			}],
+			answer: "E = 539 N/C radially outward from the wire."
+		},
+		simulationId: "em-ef-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "If the perpendicular radial distance from a very long straight charged wire doubles from $r$ to $2r$, how does the electric field strength change?",
+			options: [
+				"It drops to $1/2$ its previous value ($E \\propto 1/r$)",
+				"It drops to $1/4$ its previous value ($E \\propto 1/r^2$)",
+				"It remains constant independent of $r$",
+				"It drops to $1/8$ its previous value"
+			],
+			correctIndex: 0,
+			explanation: "Cylindrical geometry gives $E = \\lambda/(2\\pi\\varepsilon_0 r)$, scaling inversely with the first power of radial distance $r$."
+		},
+		keywords: [
+			"infinite line charge",
+			"linear density",
+			"cylindrical symmetry",
+			"4.10"
+		]
+	},
+	{
+		id: "em-ef-infinite-sheet",
+		chapterId: "em-electric-field",
+		order: 11,
+		sectionNumber: "4.11",
+		title: "Electric field of an infinite plane sheet",
+		shortDescription: "Discover why an infinite flat sheet of uniform charge $\\sigma$ creates a completely uniform field $E = |\\sigma|/(2\\varepsilon_0)$ independent of distance.",
+		conceptIntro: "Taking the large-radius limit $R \\to \\infty$ in the circular disk formula eliminates the geometric fraction $|z|/\\sqrt{R^2+z^2} \\to 0$, leaving a constant electric field perpendicular to the sheet on both sides. Remarkably, moving farther from an infinite sheet does not weaken the field at all.",
+		physicalInterpretation: "Why does the field stay constant with distance $z$? Moving away increases $1/r^2$ attenuation per patch, but simultaneously expands the solid-angle circle of sheet area pushing straight along the normal ($r \\propto z$, area $\\propto z^2$), so $z^2 / z^2$ cancels identically! Superposing two oppositely charged parallel sheets ($+\\sigma, -\\sigma$) creates $E = \\sigma/\\varepsilon_0$ between capacitor plates and zero outside.",
+		mathematicalFormulation: {
+			summary: "Single infinite insulating sheet vs. parallel-plate capacitor superposition:",
+			equations: [{
+				label: "Single Infinite Sheet",
+				latex: "\\vec{E} = \\frac{\\sigma}{2\\varepsilon_0}\\operatorname{sgn}(z)\\hat{z}",
+				context: "Constant perpendicular field pointing away from +σ (or toward −σ) on both sides."
+			}, {
+				label: "Two Oppositely Charged Parallel Sheets",
+				latex: "E_{\\text{between}} = \\frac{\\sigma}{2\\varepsilon_0} + \\frac{\\sigma}{2\\varepsilon_0} = \\frac{\\sigma}{\\varepsilon_0}, \\qquad E_{\\text{outside}} = 0",
+				context: "Foundation of parallel-plate capacitors."
+			}]
+		},
+		visualExplanation: {
+			description: "Flat sheet with uniform surface charge +σ radiating parallel, equidistant field arrows E = σ/(2ε₀) in both +z and −z directions.",
+			diagram: {
+				kind: "em-ef-infinite-sheet",
+				caption: "Infinite plane sheet generates uniform perpendicular field E = σ/(2ε₀) independent of distance."
+			}
+		},
+		workedExample: {
+			title: "Two Parallel Sheets with Unequal Surface Densities",
+			problem: "Infinite parallel sheets carry $\\sigma_1 = +6.0\\text{ nC/m}^2$ at $x = 0$ and $\\sigma_2 = -2.0\\text{ nC/m}^2$ at $x = 1.0\\text{ m}$. Find $E_x$ between them ($0 < x < 1.0\\text{ m}$).",
+			given: [
+				"σ₁ = +6.0 nC/m²",
+				"σ₂ = −2.0 nC/m²",
+				"ε₀ = 8.854 × 10⁻¹²"
+			],
+			steps: [{
+				explanation: "In the gap, sheet 1 pushes right ($+\\hat{x}$) and negative sheet 2 pulls right ($+\\hat{x}$).",
+				math: "E_x = \\frac{|\\sigma_1|}{2\\varepsilon_0} + \\frac{|\\sigma_2|}{2\\varepsilon_0} = \\frac{(6.0 + 2.0)\\times 10^{-9}}{2(8.854\\times 10^{-12})} \\approx 452\\text{ N/C}"
+			}],
+			answer: "E = +452 N/C x̂ inside the gap (and +226 N/C x̂ outside to the right)."
+		},
+		simulationId: "em-ef-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "If a charged parallel-plate capacitor has surface densities $+\\sigma$ on the left plate and $-\\sigma$ on the right plate, what is the field magnitude outside both plates?",
+			options: [
+				"Zero, because the two equal fields point in opposite directions and cancel outside the plates",
+				"$\\sigma / \\varepsilon_0$",
+				"$\\sigma / (2\\varepsilon_0)$",
+				"It grows linearly with distance"
+			],
+			correctIndex: 0,
+			explanation: "Outside the plates, $+\\sigma$ pushes outward while $-\\sigma$ pulls inward with identical magnitude $\\sigma/(2\\varepsilon_0)$, yielding zero net field."
+		},
+		keywords: [
+			"infinite sheet",
+			"plane charge",
+			"parallel plates",
+			"uniform field",
+			"4.11"
+		]
+	},
+	{
+		id: "em-ef-spherical-dist",
+		chapterId: "em-electric-field",
+		order: 12,
+		sectionNumber: "4.12",
+		title: "Electric field of spherical charge distributions",
+		shortDescription: "Contrast Newton–Gauss Shell Theorem inside and outside hollow spherical shells versus uniformly filled insulating spheres.",
+		conceptIntro: "Spherical symmetry yields two landmark electrostatic results. First, any spherically symmetric charge shell acts completely like a point charge $Q$ at the center for all exterior points $r > R$, while producing zero electric field everywhere inside the hollow cavity ($r < R$). Second, inside a uniformly charged insulating solid sphere ($\\rho = \\text{const}$), only the enclosed interior sphere of radius $r$ contributes ($Q_{\\text{enc}} = Q(r/R)^3$), making $E(r)$ grow linearly from zero at the center.",
+		physicalInterpretation: "Why does the hollow shell vanish everywhere inside—even near the inner wall? The tiny close patch of wall directly in front scales as area $\\propto d_1^2$, precisely canceling the $1/d_1^2$ Coulomb factor against the huge opposite wall cap scaling as $d_2^2 / d_2^2$.",
+		mathematicalFormulation: {
+			summary: "Piecewise radial fields for spherical shells and uniform solid spheres:",
+			equations: [{
+				label: "Hollow Spherical Shell (Radius R, Charge Q)",
+				latex: "E_{\\text{shell}}(r) = \\begin{cases} 0 & r < R \\\\ \\dfrac{k_e Q}{r^2} & r > R \\end{cases}",
+				context: "Identical to a conducting sphere at electrostatic equilibrium."
+			}, {
+				label: "Uniform Solid Sphere (Volume Density ρ)",
+				latex: "E_{\\text{solid}}(r) = \\begin{cases} \\dfrac{k_e Q\\,r}{R^3} = \\dfrac{\\rho r}{3\\varepsilon_0} & r \\le R \\\\ \\dfrac{k_e Q}{r^2} & r \\ge R \\end{cases}",
+				context: "Continuous linear ramp inside, peaking at surface r = R."
+			}]
+		},
+		visualExplanation: {
+			description: "Cross-section of spherical radius R paired with E(r) vs r graph showing linear growth for solid spheres vs flat zero inside hollow shells.",
+			diagram: {
+				kind: "em-ef-spherical-dist",
+				caption: "Solid uniform sphere ramps linearly E ∝ r inside R, whereas a hollow shell has E = 0 inside R."
+			}
+		},
+		workedExample: {
+			title: "Radial Profile Inside vs. Outside a Charged Insulating Sphere",
+			problem: "A solid plastic sphere of radius $R = 0.40\\text{ m}$ carries uniform charge $Q = +8.0\\text{ }\\mu\\text{C}$. Compare $E$ at $r_1 = 0.10\\text{ m}$ and $r_2 = 0.80\\text{ m}$.",
+			given: [
+				"R = 0.40 m",
+				"Q = +8.0 μC",
+				"r₁ = 0.10 m",
+				"r₂ = 0.80 m"
+			],
+			steps: [{
+				explanation: "Evaluate inside ($r_1 < R$) using linear formula $k_e Q r_1 / R^3$.",
+				math: "E(0.10) = \\frac{(8.99\\times 10^9)(8\\times 10^{-6})(0.10)}{0.40^3} = 1.12\\times 10^5\\text{ N/C}"
+			}, {
+				explanation: "Evaluate outside ($r_2 > R$) using inverse-square formula $k_e Q / r_2^2$.",
+				math: "E(0.80) = \\frac{(8.99\\times 10^9)(8\\times 10^{-6})}{0.80^2} = 1.12\\times 10^5\\text{ N/C}"
+			}],
+			answer: "Both equal 112 kN/C because r₁ = R/4 gives 1/4 of surface peak and r₂ = 2R also gives 1/4!"
+		},
+		simulationId: "em-ef-continuous-distributions",
+		checkYourUnderstanding: {
+			prompt: "For a uniformly charged solid insulating sphere of radius $R$, where is the electric field strength greatest?",
+			options: [
+				"Right at the outer surface $r = R$",
+				"At the exact center $r = 0$",
+				"At $r = R/2$ halfway out",
+				"At $r = 2R$ outside"
+			],
+			correctIndex: 0,
+			explanation: "Inside $r < R$, $E(r)$ increases linearly with $r$; outside $r > R$, it falls as $1/r^2$, placing the maximum right at $r = R$."
+		},
+		keywords: [
+			"spherical shell",
+			"solid sphere",
+			"shell theorem",
+			"4.12"
+		]
+	},
+	{
+		id: "em-ef-dipole",
+		chapterId: "em-electric-field",
+		order: 13,
+		sectionNumber: "4.13",
+		title: "Electric dipole",
+		shortDescription: "Define the electric dipole moment vector $\\vec{p} = q\\vec{d}$ pointing from negative pole $-q$ to positive pole $+q$.",
+		conceptIntro: "An electric dipole consists of two equal and opposite point charges $+q$ and $-q$ separated by a small displacement $\\vec{d}$. Even though the net total charge of the pair is zero ($+q - q = 0$), the spatial offset prevents complete cancellation and gives rise to a fundamental vector measure: the electric dipole moment $\\vec{p} = q\\vec{d}$.",
+		physicalInterpretation: "Polar molecules like $\\text{H}_2\\text{O}$ and $\\text{HCl}$ carry permanent electric dipole moments measured in debyes ($1\\text{ D} \\approx 3.336\\times 10^{-30}\\text{ C}\\cdot\\text{m}$), while neutral atoms develop induced dipole moments when polarized by external fields.",
+		mathematicalFormulation: {
+			summary: "Electric dipole moment convention and microscopic polarization scale:",
+			equations: [{
+				label: "Electric Dipole Moment Vector",
+				latex: "\\vec{p} = q\\,\\vec{d}, \\qquad |\\vec{p}| = q\\,d",
+				context: "Displacement d points strictly from −q toward +q (by physics convention)."
+			}, {
+				label: "Multi-Charge Dipole Moment",
+				latex: "\\vec{p} = \\sum_i q_i\\,\\vec{r}_i \\quad \\left(\\text{independent of origin when } \\sum q_i = 0\\right)",
+				context: "Zero net charge makes p translationally origin-invariant."
+			}]
+		},
+		visualExplanation: {
+			description: "Paired −q and +q charges separated by d, with green dipole moment vector p = qd pointing directly from −q to +q.",
+			diagram: {
+				kind: "em-ef-dipole",
+				caption: "Electric dipole moment vector p = qd points from −q toward +q."
+			}
+		},
+		workedExample: {
+			title: "Dipole Moment of a Polar Bond Model",
+			problem: "A simplified molecule places $+0.50e$ and $-0.50e$ separated by $d = 1.2\\times 10^{-10}\\text{ m}$. Find $|\\vec{p}|$ in $\\text{C}\\cdot\\text{m}$ and debyes.",
+			given: [
+				"q = 0.50 × 1.602 × 10⁻¹⁹ C",
+				"d = 1.2 × 10⁻¹⁰ m",
+				"1 D = 3.336 × 10⁻³⁰ C·m"
+			],
+			steps: [{
+				explanation: "Multiply charge magnitude by separation $d$.",
+				math: "p = (8.01\\times 10^{-20})(1.2\\times 10^{-10}) = 9.61\\times 10^{-30}\\text{ C}\\cdot\\text{m}"
+			}, {
+				explanation: "Convert to debye units.",
+				math: "p = \\frac{9.61\\times 10^{-30}}{3.336\\times 10^{-30}} \\approx 2.88\\text{ D}"
+			}],
+			answer: "p = 9.61 × 10⁻³⁰ C·m (2.88 D)."
+		},
+		simulationId: "em-ef-dipole-dynamics",
+		checkYourUnderstanding: {
+			prompt: "By universal physics convention, which way does the electric dipole moment vector $\\vec{p}$ point?",
+			options: [
+				"From the negative charge $-q$ toward the positive charge $+q$",
+				"From the positive charge $+q$ toward the negative charge $-q$",
+				"Perpendicular to the axis joining the two charges",
+				"Outward from the midpoint in all directions"
+			],
+			correctIndex: 0,
+			explanation: "Unlike electric field lines (which start on $+$ and end on $-$), the dipole vector $\\vec{p} = q\\vec{d}$ points from $-q$ to $+q$."
+		},
+		keywords: [
+			"electric dipole",
+			"dipole moment",
+			"debye",
+			"polar molecule",
+			"4.13"
+		]
+	},
+	{
+		id: "em-ef-dipole-field",
+		chapterId: "em-electric-field",
+		order: 14,
+		sectionNumber: "4.14",
+		title: "Electric field of a dipole",
+		shortDescription: "Derive the general far-field $1/r^3$ electric field of an electric dipole in polar coordinates $(r, \\theta)$ from its exact two-charge sum.",
+		conceptIntro: "Because a dipole carries zero net charge, its monopole $1/r^2$ fields cancel to leading order at large distances $r \\gg d$. What remains is a faster-decaying $1/r^3$ residual vector field proportional to the dipole moment $p = qd$ and modulated by polar angle $\\theta$ relative to $\\vec{p}$.",
+		physicalInterpretation: "The inverse-cube ($1/r^3$) falloff explains why neutral polar molecules interact much more weakly at long range than free ions ($1/r^2$), governing dipole-dipole forces and dielectric screening in matter.",
+		mathematicalFormulation: {
+			summary: "Polar components and coordinate-free vector formula in the dipole limit $r \\gg d$:",
+			equations: [{
+				label: "Polar Far-Field Dipole Components",
+				latex: "{\\small \\begin{aligned} E_r(r,\\theta) &= \\frac{2 k_e p \\cos\\theta}{r^3}, \\quad E_\\theta(r,\\theta) = \\frac{k_e p \\sin\\theta}{r^3} \\\\ |\\vec{E}(r,\\theta)| &= \\frac{k_e p}{r^3}\\sqrt{1 + 3\\cos^2\\theta} \\end{aligned}}",
+				context: "Angle θ is measured from dipole axis +p; magnitude falls off as 1/r³."
+			}, {
+				label: "Coordinate-Free Vector Form",
+				latex: "\\vec{E}(\\vec{r}) = \\frac{k_e}{r^3}\\bigl[3(\\vec{p}\\cdot\\hat{r})\\hat{r} - \\vec{p}\\bigr]",
+				context: "Compact basis-independent dipole field expression for r ≫ d."
+			}]
+		},
+		visualExplanation: {
+			description: "Dipole (−q, +q) generating a vector field at arbitrary polar point (r, θ) obeying the 1/r³ magnitude formula.",
+			diagram: {
+				kind: "em-ef-dipole-field",
+				caption: "Far-field dipole components E_r and E_θ decay as 1/r³ with polar angle θ from p."
+			}
+		},
+		workedExample: {
+			title: "General Angle Dipole Field Magnitude",
+			problem: "An ideal dipole has moment $p = 3.0\\times 10^{-8}\\text{ C}\\cdot\\text{m}$. Calculate $|\\vec{E}|$ at $r = 1.0\\text{ m}$ and $\\theta = 60^\\circ$.",
+			given: [
+				"p = 3.0 × 10⁻⁸ C·m",
+				"r = 1.0 m",
+				"θ = 60° (cos 60° = 0.5)"
+			],
+			steps: [{
+				explanation: "Evaluate angular factor $\\sqrt{1 + 3\\cos^2 60^\\circ}$.",
+				math: "\\sqrt{1 + 3(0.25)} = \\sqrt{1.75} \\approx 1.3229"
+			}, {
+				explanation: "Multiply by $k_e p / r^3$.",
+				math: "|\\vec{E}| = \\frac{(8.99\\times 10^9)(3.0\\times 10^{-8})}{1.0^3}(1.3229) \\approx 356.8\\text{ N/C}"
+			}],
+			answer: "|E| = 357 N/C at angle tan α = ½ tan θ from r̂."
+		},
+		simulationId: "em-ef-dipole-dynamics",
+		checkYourUnderstanding: {
+			prompt: "If the distance $r$ from a neutral electric dipole doubles in the far-field regime ($r \\gg d$), by what factor does $|\\vec{E}|$ drop?",
+			options: [
+				"It shrinks by a factor of $1/8$ ($1/r^3$ scaling)",
+				"It shrinks by a factor of $1/4$ ($1/r^2$ scaling)",
+				"It shrinks by a factor of $1/2$ ($1/r$ scaling)",
+				"It shrinks by a factor of $1/16$"
+			],
+			correctIndex: 0,
+			explanation: "Opposite poles cancel the $1/r^2$ term, leaving the dipole field proportional to $1/r^3$ ($2^3 = 8$)."
+		},
+		keywords: [
+			"dipole field",
+			"inverse cube",
+			"polar components",
+			"4.14"
+		]
+	},
+	{
+		id: "em-ef-dipole-axial-equatorial",
+		chapterId: "em-electric-field",
+		order: 15,
+		sectionNumber: "4.15",
+		title: "Electric field on axial and equatorial lines",
+		shortDescription: "Compare the two principal symmetry axes of a dipole: the axial line ($2k_e p/r^3$ parallel to $\\vec{p}$) and equatorial bisector ($k_e p/r^3$ opposite $\\vec{p}$).",
+		conceptIntro: "Along the axis connecting $-q$ and $+q$ (axial line, $\\theta = 0$), the closer charge dominates directly, aligning the net field along $+\\vec{p}$ with magnitude $2k_e p/r^3$ in the far limit. Along the perpendicular bisector (equatorial plane, $\\theta = 90^\\circ$), radial components toward/away cancel while components parallel to $-\\vec{p}$ reinforce, giving exactly half the axial strength.",
+		physicalInterpretation: "Notice the iconic $2:1$ axial-to-equatorial strength ratio at equal radial distance $r \\gg d$, and the clean directional reversal: $\\vec{E}_{\\text{axial}}$ aligns with $+\\vec{p}$, whereas $\\vec{E}_{\\text{equatorial}}$ aligns strictly opposite to $\\vec{p}$.",
+		mathematicalFormulation: {
+			summary: "Exact and far-field ($r \\gg d$) formulas along axial and equatorial lines:",
+			equations: [{
+				label: "Axial Line (θ = 0, Distance z > d/2)",
+				latex: "E_{\\text{ax}}(z) = \\frac{2 k_e p\\,z}{(z^2 - (d/2)^2)^2} \\xrightarrow{z \\gg d} +\\frac{2 k_e p}{z^3}\\,\\hat{p}",
+				context: "Points along +p on both +z and −z sides of the dipole axis."
+			}, {
+				label: "Equatorial Bisector (θ = 90°, Distance r)",
+				latex: "E_{\\text{eq}}(r) = \\frac{-k_e p}{(r^2 + (d/2)^2)^{3/2}} \\xrightarrow{r \\gg d} -\\frac{k_e p}{r^3}\\,\\hat{p}",
+				context: "Points antiparallel to p with half the axial magnitude at equal far distance."
+			}]
+		},
+		visualExplanation: {
+			description: "Dipole showing axial vector 2kₑp/r³ pointing parallel to p and equatorial vector kₑp/r³ pointing antiparallel to p.",
+			diagram: {
+				kind: "em-ef-dipole-axial-equatorial",
+				caption: "At equal large r, axial field equals 2× equatorial field and reverses direction relative to p."
+			}
+		},
+		workedExample: {
+			title: "Exact vs. Far-Field Axial Dipole Approximation",
+			problem: "A dipole has $q = 2.0\\text{ }\\mu\\text{C}$ and $d = 0.20\\text{ m}$ ($p = 0.40\\text{ }\\mu\\text{C}\\cdot\\text{m}$). Compare the exact axial field at $z = 1.0\\text{ m}$ with the far-field approximation $2k_e p/z^3$.",
+			given: [
+				"p = 4.0 × 10⁻⁷ C·m",
+				"d/2 = 0.10 m",
+				"z = 1.0 m"
+			],
+			steps: [{
+				explanation: "Compute the far-field $2k_e p/z^3$ estimate.",
+				math: "E_{\\text{far}} = \\frac{2(8.99\\times 10^9)(4.0\\times 10^{-7})}{1.0^3} = 7192\\text{ N/C}"
+			}, {
+				explanation: "Compute the exact denominator factor $(1 - (d/2z)^2)^2 = (1 - 0.01)^2 = 0.9801$.",
+				math: "E_{\\text{exact}} = \\frac{7192}{0.9801} \\approx 7338\\text{ N/C} \\;(\\text{2\\% difference})"
+			}],
+			answer: "E_exact = 7338 N/C vs. far-field 7192 N/C (agreement improves rapidly as z/d grows)."
+		},
+		simulationId: "em-ef-dipole-dynamics",
+		checkYourUnderstanding: {
+			prompt: "At the same large distance $r \\gg d$, if the axial field of a short dipole is $+800\\hat{x}\\text{ N/C}$, what is its equatorial field at distance $r$?",
+			options: [
+				"$-400\\hat{x}\\text{ N/C}$",
+				"$+400\\hat{x}\\text{ N/C}$",
+				"$-1600\\hat{x}\\text{ N/C}$",
+				"$+800\\hat{y}\\text{ N/C}$"
+			],
+			correctIndex: 0,
+			explanation: "The equatorial field has half the magnitude ($800/2 = 400\\text{ N/C}$) and points opposite to $\\vec{p}$ ($-\\hat{x}$)."
+		},
+		keywords: [
+			"axial field",
+			"equatorial field",
+			"dipole axis",
+			"4.15"
+		]
+	},
+	{
+		id: "em-ef-dipole-uniform",
+		chapterId: "em-electric-field",
+		order: 16,
+		sectionNumber: "4.16",
+		title: "Electric dipole in a uniform electric field",
+		shortDescription: "Analyze how a uniform field exerts zero net translational force on a dipole while twisting it via torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$ toward minimum potential energy $U = -\\vec{p}\\cdot\\vec{E}$.",
+		conceptIntro: "When an electric dipole sits in a spatially uniform electric field $\\vec{E}$, positive pole $+q$ feels $+q\\vec{E}$ while negative pole $-q$ feels $-q\\vec{E}$, so total translational force cancels identically ($\\vec{F}_{\\text{net}} = \\vec{0}$). However, because the opposing forces act along offset lines when angle $\\theta \\ne 0, \\pi$, they form a pure rotational couple whose restoring torque twists $\\vec{p}$ into alignment with $\\vec{E}$.",
+		physicalInterpretation: "Equilibrium occurs at $\\theta = 0$ (stable minimum energy $U = -pE$) and $\\theta = \\pi$ (unstable peak energy $U = +pE$). Near $\\theta = 0$, restoring torque $\\tau \\approx -(pE)\\theta$ drives harmonic angular oscillations at frequency $\\omega = \\sqrt{pE/I}$—the basis of microwave dielectric heating.",
+		mathematicalFormulation: {
+			summary: "Net force, rotational torque, and orientational potential energy in uniform E:",
+			equations: [{
+				label: "Zero Force & Restoring Torque",
+				latex: "\\vec{F}_{\\text{net}} = \\vec{0}, \\qquad \\vec{\\tau} = \\vec{p} \\times \\vec{E} \\implies \\tau = p E \\sin\\theta",
+				context: "Torque twists dipole moment p toward alignment with external E."
+			}, {
+				label: "Orientational Potential Energy & Oscillation",
+				latex: "U(\\theta) = -\\vec{p}\\cdot\\vec{E} = -p E \\cos\\theta, \\qquad \\omega_{\\text{small}} = \\sqrt{\\frac{p E}{I}}",
+				context: "Zero reference defined at θ = 90°; minimum U = −pE at stable θ = 0°."
+			}]
+		},
+		visualExplanation: {
+			description: "Tilted dipole in horizontal uniform field lines experiencing equal and opposite forces +qE and −qE that create clockwise restoring torque τ = p × E.",
+			diagram: {
+				kind: "em-ef-dipole-uniform",
+				caption: "Uniform field exerts zero net force (F_net = 0) but torque τ = pE sin θ toward θ = 0°."
+			}
+		},
+		workedExample: {
+			title: "Work Required to Flip a Dipole",
+			problem: "A dipole with $p = 5.0\\times 10^{-6}\\text{ C}\\cdot\\text{m}$ sits aligned at $\\theta_i = 0^\\circ$ in a uniform field $E = 2000\\text{ N/C}$. How much external work is needed to rotate it to $\\theta_f = 180^\\circ$?",
+			given: [
+				"p = 5.0 × 10⁻⁶ C·m",
+				"E = 2000 N/C",
+				"θ_i = 0°, θ_f = 180°"
+			],
+			steps: [{
+				explanation: "Compute change in potential energy $\\Delta U = U(\\theta_f) - U(\\theta_i)$.",
+				math: "W_{\\text{ext}} = U(180^\\circ) - U(0^\\circ) = (+pE) - (-pE) = 2 p E"
+			}, {
+				explanation: "Evaluate numerically.",
+				math: "W_{\\text{ext}} = 2(5.0\\times 10^{-6})(2000) = 0.020\\text{ J} = 20\\text{ mJ}"
+			}],
+			answer: "20 mJ of external work flips the dipole from stable alignment to unstable anti-alignment."
+		},
+		simulationId: "em-ef-dipole-dynamics",
+		checkYourUnderstanding: {
+			prompt: "For a dipole of moment $p$ in a uniform electric field $E$, at what orientation angle $\\theta$ are torque and potential energy simultaneously $+pE$ and $0$, respectively?",
+			options: [
+				"$\\theta = 90^\\circ$ (dipole perpendicular to $\\vec{E}$)",
+				"$\\theta = 0^\\circ$ (aligned with $\\vec{E}$)",
+				"$\\theta = 180^\\circ$ (antiparallel to $\\vec{E}$)",
+				"$\\theta = 45^\\circ$"
+			],
+			correctIndex: 0,
+			explanation: "At $\\theta = 90^\\circ$, $\\sin 90^\\circ = 1$ maximizes torque $\\tau = pE$, while $\\cos 90^\\circ = 0$ makes $U = 0$."
+		},
+		keywords: [
+			"dipole torque",
+			"uniform field",
+			"potential energy",
+			"oscillation",
+			"4.16"
+		]
+	},
+	{
+		id: "em-ef-dipole-nonuniform",
+		chapterId: "em-electric-field",
+		order: 17,
+		sectionNumber: "4.17",
+		title: "Electric dipole in a nonuniform electric field",
+		shortDescription: "Explain why spatially varying fields exert net translational force $\\vec{F} = (\\vec{p}\\cdot\\nabla)\\vec{E} = -\\nabla U$ that pulls neutral dipoles toward stronger field regions.",
+		conceptIntro: "If an external electric field varies from place to place, the positive and negative ends of a dipole experience slightly different field strengths: $\\vec{E}(\\vec{r} + \\vec{d}) \\ne \\vec{E}(\\vec{r})$. Consequently, the two forces no longer cancel! Expanding to first order in separation $\\vec{d}$ reveals a net translational force $\\vec{F} = (\\vec{p}\\cdot\\nabla)\\vec{E}$.",
+		physicalInterpretation: "This gradient force explains everyday static cling: a charged balloon creates a nonuniform $1/r^2$ field that polarizes neutral paper bits ($\\vec{p} \\parallel \\vec{E}$), and the resulting gradient force pulls every neutral bit straight toward the stronger field near the balloon.",
+		mathematicalFormulation: {
+			summary: "First-order Taylor force and aligned 1D gradient pull on an electric dipole:",
+			equations: [{
+				label: "General Gradient Dipole Force",
+				latex: "\\vec{F} = q\\bigl[\\vec{E}(\\vec{r}+\\vec{d}) - \\vec{E}(\\vec{r})\\bigr] \\approx (\\vec{p}\\cdot\\nabla)\\vec{E}",
+				context: "Matches −∇(−p·E) whenever external E is curl-free (electrostatic)."
+			}, {
+				label: "1D Nonuniform Field Along x",
+				latex: "F_x = p\\cos\\theta\\,\\frac{\\partial E_x}{\\partial x}",
+				context: "Dipole aligned along field gradient (cos θ > 0) is pulled toward stronger E."
+			}]
+		},
+		visualExplanation: {
+			description: "Converging field lines grow stronger rightward; +q end experiences larger force qE(x₂) than −q end −qE(x₁), yielding a net pull toward stronger E.",
+			diagram: {
+				kind: "em-ef-dipole-nonuniform",
+				caption: "Field gradient dE/dx > 0 creates unequal pole forces, pulling aligned dipoles toward stronger E."
+			}
+		},
+		workedExample: {
+			title: "Dipole Force Near a Charged Comb",
+			problem: "An aligned dipole $p = 1.5\\times 10^{-8}\\text{ C}\\cdot\\text{m}$ sits at $r = 0.05\\text{ m}$ from a $+2.0\\text{ }\\mu\\text{C}$ point charge ($E(r) = k_e Q/r^2$). Find the attractive gradient force $F_r$.",
+			given: [
+				"p = 1.5 × 10⁻⁸ C·m",
+				"Q = +2.0 μC",
+				"r = 0.05 m"
+			],
+			steps: [{
+				explanation: "Differentiate $E(r) = k_e Q r^{-2}$ radially.",
+				math: "\\frac{dE}{dr} = -\\frac{2 k_e Q}{r^3} = -\\frac{2(8.99\\times 10^9)(2\\times 10^{-6})}{0.05^3} = -2.877\\times 10^8\\text{ N/(C}\\cdot\\text{m)}"
+			}, {
+				explanation: "Multiply by $p$ ($\\theta = 0^\\circ$).",
+				math: "F_r = p\\,\\frac{dE}{dr} = (1.5\\times 10^{-8})(-2.877\\times 10^8) \\approx -4.32\\text{ N}"
+			}],
+			answer: "4.32 N inward attraction toward the point charge."
+		},
+		simulationId: "em-ef-dipole-dynamics",
+		checkYourUnderstanding: {
+			prompt: "Why does a charged plastic comb attract small uncharged bits of dry paper?",
+			options: [
+				"The comb’s nonuniform field induces dipoles in the paper aligned with $\\vec{E}$, then pulls them toward the stronger field near the comb",
+				"Paper naturally carries net positive static charge",
+				"Uniform electric fields exert large net forces on neutral objects",
+				"Gravitational attraction increases in plastic"
+			],
+			correctIndex: 0,
+			explanation: "Induced dipole alignment puts the opposite induced pole closer to the comb where $E$ is stronger, creating net attraction $F = p\\,dE/dr$."
+		},
+		keywords: [
+			"nonuniform field",
+			"dipole force",
+			"field gradient",
+			"static cling",
+			"4.17"
+		]
+	},
+	{
+		id: "em-ef-field-lines",
+		chapterId: "em-electric-field",
+		order: 18,
+		sectionNumber: "4.18",
+		title: "Electric field lines",
+		shortDescription: "Construct tangent field streamlines tracing the exact path of an infinitesimal test particle’s force direction from sources to sinks.",
+		conceptIntro: "An electric field line (or line of force) is an oriented smooth curve drawn through space such that its tangent vector at every point matches the exact direction of the resultant electric field $\\vec{E}(\\vec{r})$ there. First invented by Michael Faraday, field lines transform invisible 3D vector fields into intuitive geometric maps.",
+		physicalInterpretation: "Because field lines track the instantaneous tangent $\\hat{E}$, they satisfy the autonomous differential equation $d\\vec{r}/ds = \\vec{E}/|\\vec{E}|$—identical in structure to streamlines in steady fluid flow, except static electric lines originate on positive charges and terminate on negative charges or infinity.",
+		mathematicalFormulation: {
+			summary: "Differential curve equation for tracing smooth electrostatic field lines:",
+			equations: [{
+				label: "Streamline Differential Equation",
+				latex: "\\frac{d\\vec{r}}{ds} = \\frac{\\vec{E}(\\vec{r})}{|\\vec{E}(\\vec{r})|}, \\qquad \\frac{dx}{E_x} = \\frac{dy}{E_y} = \\frac{dz}{E_z}",
+				context: "Parameter s steps along normalized field direction Ê."
+			}]
+		},
+		visualExplanation: {
+			description: "Classic dipole field line arcs curving smoothly from positive source +q into negative sink −q with directional arrows tangent to E.",
+			diagram: {
+				kind: "em-ef-field-lines",
+				caption: "Oriented field lines begin on +q, curve tangentially along E(r), and terminate on −q."
+			}
+		},
+		workedExample: {
+			title: "Why Field Lines Differ from Particle Trajectories",
+			problem: "A positive charge with mass $m$ is released from rest on a curved dipole field line, or enters perpendicular to a curved field line at speed $v_0$. Does it follow the field line exactly?",
+			given: ["Newton II: a = qE/m (tangent along field line)", "Curved streamline path"],
+			steps: [{
+				explanation: "Acceleration $\\vec{a}$ always points tangent to the field line, not velocity $\\vec{v}$ when the line curves.",
+				math: "\\text{Curvature requires } \\vec{a}_{\\perp} = \\frac{v^2}{R_{\\text{curv}}}\\hat{n} \\ne \\vec{0}, \\;\\text{while } \\vec{a} \\parallel \\vec{E}"
+			}],
+			answer: "No; only massless overdamped probes or straight radial lines keep velocity locked onto a field line."
+		},
+		simulationId: "em-ef-lines-flux",
+		checkYourUnderstanding: {
+			prompt: "At any point $P$ on an electric field line, what geometric relationship holds between the field line and vector $\\vec{E}(P)$?",
+			options: [
+				"Vector $\\vec{E}(P)$ is strictly tangent to the field line and points in the arrow’s forward direction",
+				"Vector $\\vec{E}(P)$ is perpendicular to the field line",
+				"The field line always equals the exact trajectory of a fast-moving electron",
+				"Vector $\\vec{E}(P)$ vanishes wherever field lines curve"
+			],
+			correctIndex: 0,
+			explanation: "By construction, the tangent direction of a field line at every point gives the direction of $\\vec{E}$ at that point."
+		},
+		keywords: [
+			"electric field lines",
+			"lines of force",
+			"tangent curve",
+			"4.18"
+		]
+	},
+	{
+		id: "em-ef-field-line-properties",
+		chapterId: "em-electric-field",
+		order: 19,
+		sectionNumber: "4.19",
+		title: "Properties of electric field lines",
+		shortDescription: "Establish the core topological rules of electrostatic field lines: source-to-sink termination, density scaling with $|\\vec{E}|$, non-intersection, and zero closed loops.",
+		conceptIntro: "Electrostatic field lines obey four rigid geometric laws directly reflecting Maxwell’s equations $\\nabla\\cdot\\vec{E} = \\rho/\\varepsilon_0$ and $\\nabla\\times\\vec{E} = 0$: (1) lines originate only on $+q$ and end only on $-q$ (or infinity); (2) the number of lines anchored on a charge is proportional to $|q|$; (3) cross-sectional line density measures $|\\vec{E}|$; and (4) two lines never cross.",
+		physicalInterpretation: "Additionally, because static electric fields are conservative ($\\oint \\vec{E}\\cdot d\\vec{l} = 0$), electrostatic field lines can NEVER form closed loops without beginning/ending charges, and they always strike equilibrium conductor surfaces strictly at $90^\\circ$.",
+		mathematicalFormulation: {
+			summary: "Line-count conservation and curl-free electrostatic topology rules:",
+			equations: [{
+				label: "Proportional Line Budget & Density",
+				latex: "N_{\\text{lines}} \\propto |q|, \\qquad |\\vec{E}| \\propto \\frac{\\Delta N}{\\Delta A_{\\perp}}",
+				context: "Closer spacing indicates stronger field magnitude; non-crossing preserves unique E direction."
+			}, {
+				label: "No Closed Electrostatic Loops",
+				latex: "\\oint \\vec{E}\\cdot d\\vec{l} = 0 \\implies \\text{lines cannot close on themselves in electrostatics}",
+				context: "Only changing magnetic fields induce closed E loops (Faraday’s law)."
+			}]
+		},
+		visualExplanation: {
+			description: "Two-panel rule check contrasting high line density for strong E against a forbidden intersection where E direction would become ambiguous.",
+			diagram: {
+				kind: "em-ef-field-line-properties",
+				caption: "Line spacing encodes field strength |E|; non-intersection preserves unique vector direction."
+			}
+		},
+		workedExample: {
+			title: "Counting Escaping Field Lines in an Asymmetric Pair",
+			problem: "In a charge pair with $q_1 = +16\\text{ nC}$ and $q_2 = -4\\text{ nC}$, $32$ lines emerge radially from $q_1$. How many lines terminate on $q_2$, and how many escape to infinity?",
+			given: ["N₁ = 32 lines from +16 nC", "q₂ = −4 nC"],
+			steps: [{
+				explanation: "Find lines per nanocoulomb from $q_1$.",
+				math: "\\text{Ratio} = \\frac{32\\text{ lines}}{16\\text{ nC}} = 2\\text{ lines/nC}"
+			}, {
+				explanation: "Assign $2 \\times 4 = 8$ terminating lines to $q_2$; the remainder escapes to infinity.",
+				math: "N_{\\text{on }q_2} = 8, \\qquad N_{\\infty} = 32 - 8 = 24\\text{ lines}"
+			}],
+			answer: "8 lines end on −4 nC while 24 lines escape to infinity (reflecting net +12 nC)."
+		},
+		simulationId: "em-ef-lines-flux",
+		checkYourUnderstanding: {
+			prompt: "Suppose 12 field lines leave charge $q_1$, and 4 of them terminate on nearby charge $q_2$ while 8 escape to infinity (with no other lines entering $q_2$). What is the ratio $q_2 / q_1$?",
+			options: [
+				"$-1/3$",
+				"$+1/3$",
+				"$-2/3$",
+				"$-3$"
+			],
+			correctIndex: 0,
+			explanation: "Since $q_2$ absorbs lines ($-$ sign) and absorbs $4/12 = 1/3$ of the line budget, $q_2 = -\\tfrac{1}{3} q_1$."
+		},
+		keywords: [
+			"field line rules",
+			"line density",
+			"no intersection",
+			"closed loops",
+			"4.19"
+		]
+	},
+	{
+		id: "em-ef-flux",
+		chapterId: "em-electric-field",
+		order: 20,
+		sectionNumber: "4.20",
+		title: "Electric flux",
+		shortDescription: "Quantify the net flow of electric field lines piercing an oriented surface via $\\Phi_E = \\int \\vec{E}\\cdot d\\vec{A}$ and connect closed-surface flux to Gauss’s law.",
+		conceptIntro: "Electric flux $\\Phi_E$ measures the signed count of electric field lines passing through a chosen open or closed surface $S$. For a flat surface of area $A$ with unit normal $\\hat{n}$ tilted at angle $\\theta$ to uniform $\\vec{E}$, only the projected area perpendicular to the field ($A\\cos\\theta$) intercepts field lines, giving $\\Phi_E = E A \\cos\\theta = \\vec{E}\\cdot\\vec{A}$.",
+		physicalInterpretation: "On a closed Gaussian surface (with outward $\\hat{n}$ everywhere), field lines entering count negative and lines exiting count positive. Any line from an external charge passes both in and out (contributing zero net flux), so total closed flux equals $Q_{\\text{enclosed}} / \\varepsilon_0$—Gauss’s law!",
+		mathematicalFormulation: {
+			summary: "Flat-surface projection flux, general surface integral, and Gauss’s law:",
+			equations: [{
+				label: "Electric Flux Integral & Flat Limit",
+				latex: "\\Phi_E = \\iint_S \\vec{E}\\cdot d\\vec{A} \\xrightarrow{\\text{flat, uniform }\\vec{E}} E A \\cos\\theta",
+				context: "SI unit is N·m²/C (equivalently V·m). Zero when surface lies edge-on (θ = 90°)."
+			}, {
+				label: "Closed-Surface Flux (Gauss’s Law)",
+				latex: "\\Phi_{E,\\text{closed}} = \\oint_S \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}",
+				context: "Closed flux depends solely on total enclosed charge Q_enc, independent of surface shape."
+			}]
+		},
+		visualExplanation: {
+			description: "Uniform horizontal electric field rays piercing an angled rectangular surface whose outward normal n̂ tilts by angle θ from E.",
+			diagram: {
+				kind: "em-ef-flux",
+				caption: "Electric flux Φ_E = EA cos θ counts field lines crossing projected area perpendicular to n̂."
+			}
+		},
+		workedExample: {
+			title: "Flux Through a Tilted Disk vs. Closed Cube",
+			problem: "Uniform field $\\vec{E} = 600\\hat{x}\\text{ N/C}$ passes through a flat disk of radius $r = 0.50\\text{ m}$ whose normal tilts at $\\theta = 37^\\circ$ ($\\cos 37^\\circ \\approx 0.80$) to $+\\hat{x}$. Find $\\Phi_E$ through the disk and through a closed cube in the same uniform field.",
+			given: [
+				"E = 600 N/C",
+				"r = 0.50 m (A = π × 0.25 ≈ 0.7854 m²)",
+				"cos θ = 0.80"
+			],
+			steps: [{
+				explanation: "Compute flat-disk flux via $\\Phi_E = E A \\cos\\theta$.",
+				math: "\\Phi_{\\text{disk}} = (600)(0.7854)(0.80) \\approx 377\\text{ N}\\cdot\\text{m}^2/\\text{C}"
+			}, {
+				explanation: "For the closed cube in uniform $\\vec{E}$, flux entering left face cancels flux exiting right face.",
+				math: "\\Phi_{\\text{cube}} = 0 \\;\\;(Q_{\\text{enc}} = 0)"
+			}],
+			answer: "Disk flux is 377 N·m²/C; closed-cube net flux is identically 0."
+		},
+		simulationId: "em-ef-lines-flux",
+		checkYourUnderstanding: {
+			prompt: "A charge $+Q$ sits inside a spherical Gaussian surface of radius $R$, producing outward flux $\\Phi_E = Q/\\varepsilon_0$. If we replace the sphere with a giant irregular box of $10\\times$ larger volume still enclosing $+Q$, what happens to $\\Phi_E$?",
+			options: [
+				"It stays identically equal to $Q/\\varepsilon_0$",
+				"It drops to $1/100$ as surface area expands",
+				"It grows $10\\times$ larger",
+				"It drops to zero at the sharp corners"
+			],
+			correctIndex: 0,
+			explanation: "Every field line emerging from $+Q$ still pierces the surrounding closed box regardless of its size or shape, preserving total flux $Q/\\varepsilon_0$."
+		},
+		keywords: [
+			"electric flux",
+			"surface normal",
+			"gauss law",
+			"closed surface",
+			"4.20"
+		]
+	},
+	{
+		id: "em-ef-visualization",
+		chapterId: "em-electric-field",
+		order: 21,
+		sectionNumber: "4.21",
+		title: "Electric field visualization",
+		shortDescription: "Compare vector arrow lattices, continuous field streamlines, scalar heatmaps, and orthogonal equipotential contours for modern computational electrostatics.",
+		conceptIntro: "No single visualization shows everything about an electric field at once. Vector arrow grids preserve exact local direction and magnitude without hiding nulls, but can clutter near $1/r^2$ singularities; streamlines reveal global topology and dipole connectivity cleanly; scalar heatmaps and orthogonal equipotential contours ($\\vec{E} = -\\nabla V$) expose energy barriers and symmetry saddle points.",
+		physicalInterpretation: "By mathematical identity, electrostatic field lines always intersect equipotential surfaces at exact right angles ($90^\\circ$) and always flow downhill from higher electrostatic potential $V$ toward lower $V$.",
+		mathematicalFormulation: {
+			summary: "Complementary field representations and equipotential orthogonality:",
+			equations: [{
+				label: "Potential Gradient & Orthogonality",
+				latex: "\\vec{E} = -\\nabla V, \\qquad \\vec{E}\\cdot d\\vec{l}_{\\text{equipot}} = -dV = 0",
+				context: "Streamlines always cross constant-potential contours perpendicularly."
+			}, {
+				label: "Logarithmic Arrow Compression for 1/r² Dynamic Range",
+				latex: "L_{\\text{arrow}} = L_{\\max}\\,\\frac{\\ln(1 + |\\vec{E}|/E_{\\text{ref}})}{1 + \\ln(1 + |\\vec{E}|/E_{\\text{ref}})}",
+				context: "Keeps both near-charge spikes and far weak fields legible simultaneously."
+			}]
+		},
+		visualExplanation: {
+			description: "Combined field visualization overlaying dipole streamlines, orthogonal dashed equipotential circles, and directional sample glyphs.",
+			diagram: {
+				kind: "em-ef-visualization",
+				caption: "Combining field streamlines, orthogonal equipotentials, and sampled vector arrows reveals full field structure."
+			}
+		},
+		workedExample: {
+			title: "Reading Field Strength from Equipotential Spacing",
+			problem: "Equipotential contours are plotted at $10\\text{ V}$ steps ($V = 10, 20, 30\\text{ V}$). In Region A adjacent contours are $2.0\\text{ cm}$ apart; in Region B they are $0.50\\text{ cm}$ apart. Compare $|\\vec{E}_B| / |\\vec{E}_A|$.",
+			given: [
+				"ΔV = 10 V",
+				"Δs_A = 0.020 m",
+				"Δs_B = 0.0050 m"
+			],
+			steps: [{
+				explanation: "Approximate $|\\vec{E}| \\approx |\\Delta V / \\Delta s|$ perpendicular to contours.",
+				math: "E_A \\approx \\frac{10}{0.020} = 500\\text{ V/m}, \\qquad E_B \\approx \\frac{10}{0.0050} = 2000\\text{ V/m}"
+			}],
+			answer: "|E_B| is 4× stronger than |E_A| (2000 V/m vs. 500 V/m) because contours pack 4× tighter."
+		},
+		simulationId: "em-ef-lines-flux",
+		checkYourUnderstanding: {
+			prompt: "At what angle do electrostatic field lines always cross constant-potential (equipotential) contours?",
+			options: [
+				"At $90^\\circ$ (strictly perpendicular everywhere where $E \\ne 0$)",
+				"At $0^\\circ$ (strictly parallel to equipotentials)",
+				"At $45^\\circ$ near point charges",
+				"At varying random angles depending on distance"
+			],
+			correctIndex: 0,
+			explanation: "Since $\\vec{E} = -\\nabla V$, the gradient of a scalar function always points strictly normal to its level curves/surfaces ($dV = 0$)."
+		},
+		keywords: [
+			"field visualization",
+			"equipotentials",
+			"vector grid",
+			"streamlines",
+			"4.21"
+		]
+	}
+];
+// src/content/subjects/electricityMagnetism/emElectricField/exercises.ts
+var EM_ELECTRIC_FIELD_EXERCISES = [
+	{
+		id: "em-ef-q1",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-intensity",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "An electron ($q = -1.602\\times 10^{-19}\\text{ C}$) experiences an electrostatic force of magnitude $F = 8.01\\times 10^{-15}\\text{ N}$ directed toward $-\\hat{x}$. What is the magnitude of the electric field $E$ at the electron’s location?",
+		numericAnswer: 5e4,
+		numericTolerance: 250,
+		unit: "N/C",
+		explanation: "Electric field intensity is $E = F / |q| = (8.01\\times 10^{-15}) / (1.602\\times 10^{-19}) = 50000\\text{ N/C}$ pointing along $+\\hat{x}$ (opposite to the force on a negative charge)."
+	},
+	{
+		id: "em-ef-q2",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-concept",
+		difficulty: "Easy",
+		type: "true-false",
+		prompt: "True or False: Doubling the magnitude of a positive test charge $q_0$ placed at a fixed point $P$ (while keeping all source charges fixed) doubles the electric field magnitude $E(P)$ at that point.",
+		options: ["True", "False"],
+		correctOptionIndex: 1,
+		explanation: "False. Both the electrostatic force $F = q_0 E$ and $q_0$ double together, so their ratio $E = F/q_0$ remains strictly independent of the test charge."
+	},
+	{
+		id: "em-ef-q3",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-point-charge",
+		difficulty: "Easy",
+		type: "numerical",
+		prompt: "Calculate the electric field magnitude produced by a point charge $q = +4.0\\text{ }\\mu\\text{C}$ at a distance $r = 3.0\\text{ m}$ in vacuum ($k_e = 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$).",
+		numericAnswer: 3996,
+		numericTolerance: 40,
+		unit: "N/C",
+		explanation: "Using $E = k_e |q| / r^2 = (8.99\\times 10^9)(4.0\\times 10^{-6}) / 3.0^2 \\approx 3996\\text{ N/C}$."
+	},
+	{
+		id: "em-ef-q4",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-superposition",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "As illustrated, two equal charges $q_1 = q_2 = +4.0\\text{ }\\mu\\text{C}$ sit at $(0, \\pm 0.30)\\text{ m}$. Using $k_e = 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$, compute the magnitude of the net electric field $E_{\\text{net}}$ at $P = (0.40, 0)\\text{ m}$ in kN/C.",
+		diagram: {
+			kind: "em-ef-superposition-triangle-q",
+			title: "Symmetric two-charge electric field superposition on the x-axis"
+		},
+		numericAnswer: 230.1,
+		numericTolerance: 4,
+		unit: "kN/C",
+		explanation: "Each diagonal distance is $r = \\sqrt{0.40^2+0.30^2} = 0.50\\text{ m}$, giving $E_1 = E_2 = k_e(4\\times 10^{-6})/0.25 = 143.84\\text{ kN/C}$. Transverse $y$-components cancel, leaving $E_{\\text{net}} = 2 E_1 (0.40/0.50) = 230.1\\text{ kN/C}$."
+	},
+	{
+		id: "em-ef-q5",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-circular-ring",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "Along the symmetry axis of a uniformly charged circular ring of radius $R$ and total charge $+Q$, at what axial coordinate $|z|$ does the electric field magnitude $E_z(z)$ reach its maximum?",
+		options: [
+			"$|z| = R / \\sqrt{2}$",
+			"$|z| = 0$ (ring center)",
+			"$|z| = R$",
+			"$|z| = \\sqrt{2}\\,R$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Setting $\\frac{d}{dz}\\left[z(R^2+z^2)^{-3/2}\\right] = 0$ gives $R^2 - 2z^2 = 0$, or $|z| = R/\\sqrt{2} \\approx 0.707R$."
+	},
+	{
+		id: "em-ef-q6",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-infinite-sheet",
+		difficulty: "Medium",
+		type: "numerical",
+		prompt: "A large flat insulating sheet carries uniform surface charge density $\\sigma = +17.71\\text{ nC/m}^2$. Using $\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ C}^2/(\\text{N}\\cdot\\text{m}^2)$, find the uniform electric field magnitude $E$ just outside the sheet.",
+		numericAnswer: 1e3,
+		numericTolerance: 15,
+		unit: "N/C",
+		explanation: "For an infinite sheet of charge, $E = |\\sigma| / (2\\varepsilon_0) = (17.71\\times 10^{-9}) / (2\\times 8.854\\times 10^{-12}) = 1000\\text{ N/C}$."
+	},
+	{
+		id: "em-ef-q7",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-spherical-dist",
+		difficulty: "Medium",
+		type: "multiple-choice",
+		prompt: "A solid insulating sphere of radius $R$ carries uniform volume charge density $+\\rho$, while a hollow spherical shell of the same radius $R$ carries the same total charge $+Q$ on its surface. Comparing fields at $r = R/2$ inside each object:",
+		options: [
+			"The solid sphere has $E(R/2) = \\tfrac{1}{2} E_{\\text{surface}}$, whereas the hollow shell has $E(R/2) = 0$",
+			"Both objects have $E(R/2) = 0$",
+			"The hollow shell has $E(R/2) = 4 E_{\\text{surface}}$",
+			"Both objects have $E(R/2) = \\tfrac{1}{2} E_{\\text{surface}}$"
+		],
+		correctOptionIndex: 0,
+		explanation: "Inside a solid uniform sphere $E(r) \\propto r$, so $r = R/2$ gives half the surface field; inside a spherical shell, enclosed charge is zero so $E = 0$."
+	},
+	{
+		id: "em-ef-q8",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-dipole-axial-equatorial",
+		difficulty: "Medium",
+		type: "conceptual",
+		prompt: "For a short electric dipole of moment $\\vec{p}$ at a large distance $r \\gg d$, how do the far-field axial field $\\vec{E}_{\\text{ax}}(r)$ and equatorial field $\\vec{E}_{\\text{eq}}(r)$ compare?",
+		options: [
+			"$|\\vec{E}_{\\text{ax}}| = 2|\\vec{E}_{\\text{eq}}|$, with $\\vec{E}_{\\text{ax}}$ parallel to $+\\vec{p}$ and $\\vec{E}_{\\text{eq}}$ opposite to $\\vec{p}$ ($-\\vec{p}$)",
+			"$|\\vec{E}_{\\text{ax}}| = |\\vec{E}_{\\text{eq}}|$, both pointing parallel to $+\\vec{p}$",
+			"$|\\vec{E}_{\\text{ax}}| = \\tfrac{1}{2}|\\vec{E}_{\\text{eq}}|$, both perpendicular to $\\vec{p}$",
+			"Both fall off as $1/r^2$ like a single point charge"
+		],
+		correctOptionIndex: 0,
+		explanation: "Because opposing poles partially cancel, dipole fields decay as $1/r^3$, with $E_{\\text{ax}} = 2k_e p/r^3$ along $+\\vec{p}$ and $E_{\\text{eq}} = k_e p/r^3$ along $-\\vec{p}$."
+	},
+	{
+		id: "em-ef-q9",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-dipole-uniform",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "As shown, an electric dipole with dipole moment $p = 4.0\\times 10^{-6}\\text{ C}\\cdot\\text{m}$ is oriented at angle $\\theta = 30^\\circ$ to a uniform electric field $E = 500\\text{ N/C}$. Calculate the magnitude of the restoring torque $\\tau$ on the dipole in $\\text{mN}\\cdot\\text{m}$.",
+		diagram: {
+			kind: "em-ef-dipole-torque-q",
+			title: "Electric dipole tilted at 30 degrees in a uniform external electric field"
+		},
+		numericAnswer: 1,
+		numericTolerance: .05,
+		unit: "mN·m",
+		explanation: "Torque magnitude is $\\tau = pE\\sin\\theta = (4.0\\times 10^{-6})(500)\\sin 30^\\circ = 1.0\\times 10^{-3}\\text{ N}\\cdot\\text{m} = 1.0\\text{ mN}\\cdot\\text{m}$."
+	},
+	{
+		id: "em-ef-q10",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-dipole-nonuniform",
+		difficulty: "Hard",
+		type: "numerical",
+		prompt: "A tiny dipole of moment $p = 2.0\\times 10^{-6}\\text{ C}\\cdot\\text{m}$ is aligned parallel to $+\\hat{x}$ in a nonuniform field whose strength increases linearly as $E_x(x) = (400 + 600\\,x)\\text{ N/C}$ ($x$ in meters). What is the net translational force magnitude $F_x$ on the dipole in mN?",
+		numericAnswer: 1.2,
+		numericTolerance: .05,
+		unit: "mN",
+		explanation: "With dipole aligned along $+\\hat{x}$, the net force in a field gradient is $F_x = p\\,\\frac{dE_x}{dx} = (2.0\\times 10^{-6})(600) = 1.2\\times 10^{-3}\\text{ N} = 1.2\\text{ mN}$."
+	},
+	{
+		id: "em-ef-q11",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-field-line-properties",
+		difficulty: "Easy",
+		type: "conceptual",
+		prompt: "Why can two electrostatic field lines NEVER intersect at a point in empty space where $E \\ne 0$?",
+		options: [
+			"Intersecting lines would assign two conflicting directions to the unique resultant vector $\\vec{E}$ at that single point",
+			"Field lines repel each other magnetically at high density",
+			"Intersections only occur inside conductors where $E$ is infinite",
+			"Coulomb’s law prohibits positive and negative charges in the same plane"
+		],
+		correctOptionIndex: 0,
+		explanation: "Because $\\vec{E}(\\vec{r})$ is a single-valued vector field tangent to field lines, two lines crossing at one point would contradict the uniqueness of $\\vec{E}$ there."
+	},
+	{
+		id: "em-ef-q12",
+		chapterId: "em-electric-field",
+		topicId: "em-ef-flux",
+		difficulty: "Medium",
+		type: "diagram",
+		prompt: "As shown, a flat rectangular loop of area $A = 0.25\\text{ m}^2$ sits in a uniform electric field $E = 800\\text{ N/C}$ with its outward surface normal $\\hat{n}$ making an angle $\\theta = 60^\\circ$ to $\\vec{E}$. Calculate the electric flux $\\Phi_E$ through the surface.",
+		diagram: {
+			kind: "em-ef-tilted-flux-q",
+			title: "Flat surface tilted at 60 degrees between normal vector n̂ and uniform E"
+		},
+		numericAnswer: 100,
+		numericTolerance: 2,
+		unit: "N·m²/C",
+		explanation: "Flux equals $\\Phi_E = EA\\cos\\theta = (800)(0.25)\\cos 60^\\circ = 200 \\times 0.5 = 100\\text{ N}\\cdot\\text{m}^2/\\text{C}$."
+	}
+];
 // src/content/registry.ts
 var SUBJECTS = [
 	{
@@ -56615,13 +59364,20 @@ var SUBJECTS = [
 		id: "electricity-magnetism",
 		title: "Electricity and Magnetism",
 		subtitle: "Fields, Potential, Circuits & Maxwell’s Equations",
-		description: "Explore electric charge, Coulomb & Lorentz interactions, electromagnetic SI dimensions and vacuum constants, and relativistic field transformations.",
+		description: "Explore electric charge, Coulomb & Lorentz interactions, electric fields, continuous distributions, dipole mechanics, electric flux, and electromagnetic SI dimensions.",
 		status: "available",
-		chapterIds: ["em-intro", "em-math-tools"],
+		chapterIds: [
+			"em-intro",
+			"em-math-tools",
+			"em-coulomb",
+			"em-electric-field"
+		],
 		resourceIds: [
 			"em-foundations-text",
 			"em-intro-lab-suite",
 			"em-math-tools-lab-suite",
+			"em-coulomb-lab-suite",
+			"em-electric-field-lab-suite",
 			"em-problem-bank"
 		],
 		accentColor: "#0284C7"
@@ -57142,8 +59898,13 @@ var LEARNING_RESOURCES = [
 		title: "Foundations of Classical Electromagnetism",
 		authorOrSource: "PhysicsKit Open Curriculum",
 		type: "Interactive Textbook",
-		description: "Structured visual derivations of charge conservation & quantization, vector calculus & curvilinear coordinates, Coulomb & Lorentz forces, electromagnetic SI dimensions, and boundary-value theorems.",
-		chapterIds: ["em-intro", "em-math-tools"],
+		description: "Structured visual derivations of charge conservation & quantization, vector calculus & curvilinear coordinates, Coulomb & Lorentz forces, electric fields, continuous charge geometries, dipole dynamics, and electric flux.",
+		chapterIds: [
+			"em-intro",
+			"em-math-tools",
+			"em-coulomb",
+			"em-electric-field"
+		],
 		status: "available"
 	},
 	{
@@ -57167,13 +59928,38 @@ var LEARNING_RESOURCES = [
 		status: "available"
 	},
 	{
+		id: "em-coulomb-lab-suite",
+		subjectId: "electricity-magnetism",
+		title: "Electric Charge & Coulomb's Law Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive laboratories exploring charge quantization & friction/conduction/induction transfer, 2D vector superposition, continuous line/disk/sphere integrations, and electrostatic equilibrium & inkjet deflection.",
+		chapterIds: ["em-coulomb"],
+		status: "available"
+	},
+	{
+		id: "em-electric-field-lab-suite",
+		subjectId: "electricity-magnetism",
+		title: "Electric Field Lab",
+		authorOrSource: "PhysicsKit Simulation Engine",
+		type: "Simulation Suite",
+		description: "Four interactive laboratories exploring multi-charge E-field superposition, continuous rod/ring/disk/line/sheet/sphere fields, electric dipole torque & gradient forces, and electric field lines & flux.",
+		chapterIds: ["em-electric-field"],
+		status: "available"
+	},
+	{
 		id: "em-problem-bank",
 		subjectId: "electricity-magnetism",
 		title: "Electromagnetism Problem Companion",
 		authorOrSource: "PhysicsKit Assessment Bank",
 		type: "Problem Bank",
-		description: "Graded conceptual, numerical, and diagram exercises spanning charge foundations, vector calculus theorems, curvilinear coordinates, tensors, and boundary-value equations.",
-		chapterIds: ["em-intro", "em-math-tools"],
+		description: "Graded conceptual, numerical, and diagram exercises spanning charge foundations, vector calculus theorems, Coulomb superposition, continuous charge distributions, dipole mechanics, and electric flux.",
+		chapterIds: [
+			"em-intro",
+			"em-math-tools",
+			"em-coulomb",
+			"em-electric-field"
+		],
 		status: "available"
 	}
 ];
@@ -59829,6 +62615,136 @@ var CHAPTERS = [
 				kind: "exercise-set",
 				title: "Mathematical Tools for Electromagnetism Practice Set",
 				refId: "em-math-tools"
+			}
+		]
+	},
+	{
+		id: "em-coulomb",
+		subjectId: "electricity-magnetism",
+		resourceId: "em-foundations-text",
+		number: 3,
+		title: "Electric Charge and Coulomb's Law",
+		summary: "Explore electric charge properties, quantization, conservation, charging by friction/conduction/induction, scalar and vector Coulomb’s law, multi-charge superposition, continuous line/surface/volume integrations, electrostatic equilibrium, and industrial electrostatic applications.",
+		estimatedMinutes: 175,
+		status: "available",
+		learningObjectives: [
+			"Explain charge quantization ($q = ne$), Lorentz frame invariance, scalar additivity, and closed-system charge conservation.",
+			"Contrast triboelectric friction, equipotential conduction sharing, and grounded electrostatic induction.",
+			"Apply vector Coulomb’s law and linear superposition across 2D and 3D point-charge clusters and symmetry axes.",
+			"Integrate continuous linear ($\\lambda$), surface ($\\sigma$), and volume ($\\rho$) charge distributions and solve electrostatic equilibrium and deflection applications."
+		],
+		keyEquations: [
+			{
+				label: "Quantization & Conservation",
+				latex: "{\\small \\begin{aligned} q &= n\\,e, \\quad \\sum_i q_{i,\\text{init}} = \\sum_j q_{j,\\text{final}} \\\\ \\frac{\\partial\\rho}{\\partial t} + \\nabla\\cdot\\mathbf{J} &= 0 \\end{aligned}}",
+				meaning: "Free charges appear in exact integer quanta of e while global and local total charge never alter."
+			},
+			{
+				label: "Vector Coulomb's Law & Superposition",
+				latex: "{\\small \\mathbf{F}_{\\text{net}}(\\mathbf{r}_0) = \\frac{q_0}{4\\pi\\varepsilon_0}\\sum_{i=1}^N q_i \\frac{\\mathbf{r}_0 - \\mathbf{r}_i}{|\\mathbf{r}_0 - \\mathbf{r}_i|^3}}",
+				meaning: "Sums independent inverse-square central force vectors across all discrete source charges."
+			},
+			{
+				label: "Continuous Charge Force Integral",
+				latex: "{\\small \\begin{aligned} \\mathbf{F} &= \\frac{q_0}{4\\pi\\varepsilon_0}\\int \\frac{\\mathbf{r} - \\mathbf{r}'}{|\\mathbf{r} - \\mathbf{r}'|^3}\\,dq' \\\\ dq' &\\in \\{\\lambda\\,dl',\\; \\sigma\\,dA',\\; \\rho\\,dV'\\} \\end{aligned}}",
+				meaning: "Projects differential Coulomb elements into fixed components before integrating across rods, disks, and spheres."
+			},
+			{
+				label: "Equilibrium & Electrostatic Deflection",
+				latex: "{\\small \\begin{aligned} x_{\\text{eq}} &= \\frac{d}{1 + \\sqrt{q_2/q_1}} \\\\ \\tan\\theta\\sin^2\\theta &= \\frac{k_e |q_1 q_2|}{4 m g L^2} \\\\ Y_{\\text{tot}} &= \\frac{q E L}{m v_0^2}\\left(\\frac{L}{2} + D\\right) \\end{aligned}}",
+				meaning: "Governs collinear balance, hanging charged pendulums, and inkjet/precipitator beam steering."
+			}
+		],
+		topicIds: EM_COULOMB_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"em-coulomb-charge-charging",
+			"em-coulomb-point-superposition",
+			"em-coulomb-continuous-distributions",
+			"em-coulomb-equilibrium-apps"
+		],
+		modules: [
+			...EM_COULOMB_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-em-coulomb-lab",
+				kind: "simulation",
+				title: "Interactive Electric Charge & Coulomb's Law Lab",
+				refId: "em-coulomb-charge-charging"
+			},
+			{
+				id: "mod-em-coulomb-practice",
+				kind: "exercise-set",
+				title: "Electric Charge and Coulomb's Law Practice Set",
+				refId: "em-coulomb"
+			}
+		]
+	},
+	{
+		id: "em-electric-field",
+		subjectId: "electricity-magnetism",
+		resourceId: "em-foundations-text",
+		number: 4,
+		title: "Electric Field",
+		summary: "Develop the local field paradigm from point charges and superposition through uniformly charged rods, rings, disks, infinite lines, plane sheets, spherical shells, electric dipoles in uniform and nonuniform fields, field line geometry, and electric flux.",
+		estimatedMinutes: 205,
+		status: "available",
+		learningObjectives: [
+			"Define electric field intensity E = F/q0 and compute net field vectors by linear superposition over discrete point charges.",
+			"Integrate continuous charge geometries—finite rods, rings, disks, infinite lines, infinite sheets, and spheres—along symmetry axes.",
+			"Derive axial, equatorial, and polar electric dipole fields, uniform-field torque τ = p × E, and nonuniform gradient forces F = (p · ∇)E.",
+			"Interpret field-line rules, topological flux conservation, tilted-surface flux Φₑ = ∫ E · dA, and equipotential field visualization."
+		],
+		keyEquations: [
+			{
+				label: "Electric Field Intensity & Superposition",
+				latex: "{\\small \\begin{aligned} \\mathbf{E}(\\mathbf{r}) &= \\lim_{q_0\\to 0}\\frac{\\mathbf{F}}{q_0} \\\\ &= \\frac{1}{4\\pi\\varepsilon_0}\\sum_{i=1}^N q_i\\frac{\\mathbf{r}-\\mathbf{r}_i}{|\\mathbf{r}-\\mathbf{r}_i|^3} \\end{aligned}}",
+				meaning: "Local force per unit positive test charge summed linearly over discrete source charges."
+			},
+			{
+				label: "Continuous Symmetry Benchmarks",
+				latex: "{\\small \\begin{aligned} E_{\\text{ring}} &= \\frac{k_e Q z}{(z^2+R^2)^{3/2}}, \\quad E_{\\text{line}} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} \\\\ E_{\\text{disk}} &= \\frac{\\sigma}{2\\varepsilon_0}\\left(1-\\frac{z}{\\sqrt{z^2+R^2}}\\right), \\quad E_{\\text{sheet}} = \\frac{\\sigma}{2\\varepsilon_0} \\end{aligned}}",
+				meaning: "Exact on-axis and asymptotic fields linking finite rings/disks to infinite plane sheets and wires."
+			},
+			{
+				label: "Dipole Field, Torque & Gradient Force",
+				latex: "{\\small \\begin{aligned} \\mathbf{E}_{\\text{dip}} &= \\frac{p}{4\\pi\\varepsilon_0 r^3}(2\\cos\\theta\\,\\hat{\\mathbf{r}} + \\sin\\theta\\,\\hat{\\boldsymbol{\\theta}}) \\\\ \\boldsymbol{\\tau} &= \\mathbf{p}\\times\\mathbf{E}, \\quad U = -\\mathbf{p}\\cdot\\mathbf{E}, \\quad \\mathbf{F} = (\\mathbf{p}\\cdot\\nabla)\\mathbf{E} \\end{aligned}}",
+				meaning: "Far-field 1/r³ dipole pattern, alignment torque in uniform fields, and net attraction in field gradients."
+			},
+			{
+				label: "Electric Flux & Field Line Topology",
+				latex: "{\\small \\Phi_E = \\int_S \\mathbf{E}\\cdot d\\mathbf{A} = \\int_S E\\cos\\theta\\,dA, \\qquad \\Phi_{\\text{closed}} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}}",
+				meaning: "Surface integral counting net field lines piercing oriented area elements and closed Gaussian enclosures."
+			}
+		],
+		topicIds: EM_ELECTRIC_FIELD_TOPICS.map((t) => t.id),
+		simulationIds: [
+			"em-ef-point-superposition",
+			"em-ef-continuous-distributions",
+			"em-ef-dipole-dynamics",
+			"em-ef-lines-flux"
+		],
+		modules: [
+			...EM_ELECTRIC_FIELD_TOPICS.map((t) => ({
+				id: `mod-${t.id}`,
+				kind: "lesson",
+				title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+				refId: t.id
+			})),
+			{
+				id: "mod-em-ef-lab",
+				kind: "simulation",
+				title: "Interactive Electric Field Lab",
+				refId: "em-ef-point-superposition"
+			},
+			{
+				id: "mod-em-ef-practice",
+				kind: "exercise-set",
+				title: "Electric Field Practice Set",
+				refId: "em-electric-field"
 			}
 		]
 	}
@@ -64044,6 +66960,225 @@ var SIMULATIONS = [
 			correctIndex: 0,
 			explanation: "Negative interior charge gives positive curvature ∇²V > 0, creating a downward potential dip relative to surrounding walls."
 		}
+	},
+	{
+		id: "em-coulomb-charge-charging",
+		chapterId: "em-coulomb",
+		title: "Quantization, Conservation & Charging Mechanisms Lab",
+		shortTitle: "Charge & Charging",
+		summary: "Step electron imbalances along discrete Millikan quantum rungs q = n·e and compare triboelectric friction, equipotential sphere conduction, and grounded induction.",
+		dimension: "2D",
+		learningObjectives: ["Verify discrete quantization q = n·e and electron mass shift Δm = −n m_e.", "Track exact closed-system charge conservation across friction, unequal-radius conduction sharing, and grounded induction."],
+		relatedTopics: [
+			"Electric charge",
+			"Properties of electric charge",
+			"Quantization of charge",
+			"Conservation of charge",
+			"Charging by friction",
+			"Charging by conduction",
+			"Charging by induction"
+		],
+		keyEquationLatex: "{\\small \\begin{aligned} q &= n\\,e \\\\ q_B' &= \\frac{R_B}{R_A + R_B}(q_A + q_B) \\end{aligned}}",
+		quickCheck: {
+			prompt: "When a +12 μC conducting sphere of radius R touches a neutral conducting sphere of radius 2R, how does total charge split at equilibrium?",
+			options: [
+				"+4 μC on the radius-R sphere and +8 μC on the radius-2R sphere so both reach equal potential V = k_e q / R",
+				"+6 μC on each sphere because charge always splits half-and-half regardless of radius",
+				"+12 μC stays on the original sphere",
+				"+9.6 μC on the radius-R sphere and +2.4 μC on the 2R sphere"
+			],
+			correctIndex: 0,
+			explanation: "Equating V_A = k_e q_A'/R = V_B = k_e q_B'/(2R) demands q_B' = 2 q_A', splitting +12 μC into +4 μC and +8 μC."
+		}
+	},
+	{
+		id: "em-coulomb-point-superposition",
+		chapterId: "em-coulomb",
+		title: "Vector Coulomb's Law & Multi-Charge Superposition Lab",
+		shortTitle: "Vector & Superposition",
+		summary: "Adjust source charges q₁, q₂ and target position (x₀, y₀) to visualize pairwise force vectors F₁₀, F₂₀, parallelogram construction, and resultant F_net.",
+		dimension: "2D",
+		learningObjectives: ["Verify inverse-square attenuation and automatic attractive/repulsive direction reversal from signed products q₁ q₀.", "Observe lateral component cancellation on symmetry axes and vector parallelogram summation in 2D space."],
+		relatedTopics: [
+			"Coulomb's law",
+			"Vector form of Coulomb's law",
+			"Superposition principle",
+			"Forces between multiple point charges"
+		],
+		keyEquationLatex: "{\\small \\begin{aligned} \\mathbf{F}_{10} &= \\frac{k_e q_1 q_0 (\\mathbf{r}_0 - \\mathbf{r}_1)}{|\\mathbf{r}_0 - \\mathbf{r}_1|^3} \\\\ \\mathbf{F}_{\\text{net}} &= \\mathbf{F}_{10} + \\mathbf{F}_{20} \\end{aligned}}",
+		quickCheck: {
+			prompt: "With q₁ = +4 μC at (−1.4, +1.0) m and q₂ = +4 μC at (−1.4, −1.0) m, where does F_net point when q₀ = +2 μC sits on the x-axis (y₀ = 0)?",
+			options: [
+				"Purely along +x̂ because symmetric vertical pushes F₁₀,y and F₂₀,y cancel identically",
+				"Purely along +ŷ toward the upper source charge",
+				"Zero everywhere along the x-axis",
+				"At 45 degrees above the x-axis"
+			],
+			correctIndex: 0,
+			explanation: "Mirror symmetry across y = 0 makes y-components equal and opposite, leaving only the doubled horizontal push along +x̂."
+		}
+	},
+	{
+		id: "em-coulomb-continuous-distributions",
+		chapterId: "em-coulomb",
+		title: "Continuous Charge Integration Lab (Line λ, Surface σ, Volume ρ)",
+		shortTitle: "Continuous λ/σ/ρ",
+		summary: "Compare numerical slice integration against closed-form Coulomb formulas for a finite charged rod, circular ring/disk, hollow spherical shell, and uniform solid sphere.",
+		dimension: "2D/3D",
+		learningObjectives: ["See horizontal differential pairs dF_x cancel along a finite rod bisector while dF_y integrates cleanly.", "Compare the axial ring peak at z = R/√2, constant near-sheet disk force, and Shell Theorem zero interior shell force vs. linear solid-sphere force."],
+		relatedTopics: [
+			"Electric force in continuous charge distributions",
+			"Line charge distributions",
+			"Surface charge distributions",
+			"Volume charge distributions"
+		],
+		keyEquationLatex: "{\\small \\begin{aligned} F_{\\text{rod}} &= \\frac{k_e q_0 Q}{y\\sqrt{y^2 + (L/2)^2}} \\\\ F_{\\text{disk}} &= \\frac{q_0\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{|z|}{\\sqrt{R^2+z^2}}\\right) \\end{aligned}}",
+		quickCheck: {
+			prompt: "Using the Shell Theorem slider in Sphere mode, how does force inside a hollow spherical shell (r < R) differ from inside a uniform solid sphere?",
+			options: [
+				"A hollow shell produces F = 0 everywhere inside (r < R), whereas a uniform solid sphere grows linearly F ∝ r from the center",
+				"Both produce zero force everywhere inside r < R",
+				"A hollow shell produces 1/r^2 force inside while a solid sphere produces zero",
+				"Both peak at infinity as r approaches zero"
+			],
+			correctIndex: 0,
+			explanation: "Zero charge lies enclosed inside r < R for a hollow shell (F = 0), whereas enclosed charge Q(r/R)^3 inside a solid sphere yields linear force F ∝ r."
+		}
+	},
+	{
+		id: "em-coulomb-equilibrium-apps",
+		chapterId: "em-coulomb",
+		title: "Electrostatic Equilibrium, Hanging Spheres & Inkjet Lab",
+		shortTitle: "Equilibrium & Apps",
+		summary: "Locate collinear 3-charge Earnshaw saddle equilibria, solve hanging charged pith-ball tension-Coulomb angles, and steer inkjet micro-droplets through deflection plates.",
+		dimension: "2D",
+		learningObjectives: ["Locate zero-force balance points between same-sign and opposite-sign collinear source pairs.", "Solve string-stabilized pith-ball angles and compute parabolic plate deflection + drift magnification."],
+		relatedTopics: ["Electrostatic equilibrium", "Applications of Coulomb's law"],
+		keyEquationLatex: "{\\small \\begin{aligned} x_{\\text{eq}} &= \\frac{d}{1 + \\sqrt{q_2/q_1}} \\\\ Y_{\\text{tot}} &= \\frac{q E L}{m v_0^2}\\left(\\frac{L}{2} + D\\right) \\end{aligned}}",
+		quickCheck: {
+			prompt: "In the inkjet plate deflection mode, what happens to final screen deflection Y_tot if horizontal droplet speed v₀ is doubled while field E stays fixed?",
+			options: [
+				"Y_tot shrinks to 1/4 of its prior value because deflection scales inversely with v₀²",
+				"Y_tot halves linearly with 1/v₀",
+				"Y_tot doubles because kinetic energy quadruples",
+				"Y_tot stays unchanged because transit distance L is constant"
+			],
+			correctIndex: 0,
+			explanation: "Transit time t = L/v₀ halves, so both y_exit ∝ t² and exit slope v_y/v₀ ∝ E L / v₀² shrink by factor 1/4."
+		}
+	},
+	{
+		id: "em-ef-point-superposition",
+		chapterId: "em-electric-field",
+		title: "Point Charge & Superposition Field Lab",
+		shortTitle: "Point & Superposition E",
+		summary: "Manipulate two source charges and a live test probe P on the xy-plane to inspect vector superposition, test-charge force F = q₀E, and equilibrium null points.",
+		dimension: "2D",
+		learningObjectives: ["Relate electric field intensity E(r) to the force per unit positive test charge F = q₀E.", "Compare individual source contributions E₁, E₂ with the net resultant field E_net and field magnitude contours."],
+		relatedTopics: [
+			"Concept of electric field",
+			"Electric field intensity",
+			"Electric field due to a point charge",
+			"Electric field due to multiple charges",
+			"Superposition of electric fields"
+		],
+		keyEquationLatex: "{\\footnotesize \\begin{aligned} \\mathbf{E}_{\\text{net}} &= \\sum_{i=1}^2 \\frac{k_e q_i (\\mathbf{r}-\\mathbf{r}_i)}{|\\mathbf{r}-\\mathbf{r}_i|^3} \\\\ \\mathbf{F} &= q_0\\mathbf{E}_{\\text{net}} \\end{aligned}}",
+		quickCheck: {
+			prompt: "At a probe point P in a two-charge field, how does E_net change if you triple the positive test charge q₀ without moving q₁ or q₂?",
+			options: [
+				"E_net stays unchanged while force F triples",
+				"Both E_net and force F triple",
+				"E_net drops to 1/3 while force F stays constant",
+				"E_net reverses direction when q₀ exceeds q₁"
+			],
+			correctIndex: 0,
+			explanation: "Electric field intensity E depends solely on source charges and position; doubling or tripling test charge q₀ only scales F = q₀E."
+		}
+	},
+	{
+		id: "em-ef-continuous-distributions",
+		chapterId: "em-electric-field",
+		title: "Continuous Distributions Field Lab",
+		shortTitle: "Continuous E-Fields",
+		summary: "Switch between uniformly charged rod, ring, disk, infinite line, infinite plane sheet, and insulating/conducting sphere geometries to compare analytic field laws and axial profiles.",
+		dimension: "2D",
+		learningObjectives: ["Compare finite rod, ring, and disk formulas against their infinite-line and infinite-sheet asymptotic limits.", "Distinguish linear interior growth E ∝ r inside a uniform insulating sphere from 1/r² exterior falloff and conductor interior zero."],
+		relatedTopics: [
+			"Electric field of continuous charge distributions",
+			"Electric field of a uniformly charged rod",
+			"Electric field of a circular ring",
+			"Electric field of a uniformly charged disk",
+			"Electric field of an infinite line charge",
+			"Electric field of an infinite plane sheet",
+			"Electric field of spherical charge distributions"
+		],
+		keyEquationLatex: "{\\footnotesize \\begin{aligned} E_{\\text{ring}} &= \\frac{k_e Q z}{(z^2+R^2)^{3/2}} \\\\ E_{\\text{disk}} &= \\frac{\\sigma}{2\\varepsilon_0}\\!\\left(1-\\frac{z}{\\sqrt{z^2+R^2}}\\right) \\\\ E_{\\text{line}} &= \\frac{\\lambda}{2\\pi\\varepsilon_0 r},\\; E_{\\text{in}} = \\frac{k_e Q r}{R^3} \\end{aligned}}",
+		quickCheck: {
+			prompt: "For a uniformly charged circular ring of radius R, at what axial distance z does |E_z| reach its maximum?",
+			options: [
+				"At z = R / √2 ≈ 0.707 R",
+				"At z = 0 right at the center of the ring",
+				"At z = R equal to the ring radius",
+				"At z = √2 R beyond the ring radius"
+			],
+			correctIndex: 0,
+			explanation: "Setting d/dz [z (z² + R²)⁻³/²] = 0 yields R² − 2z² = 0, giving z = R / √2."
+		}
+	},
+	{
+		id: "em-ef-dipole-dynamics",
+		chapterId: "em-electric-field",
+		title: "Electric Dipole Field, Torque & Gradient Lab",
+		shortTitle: "Dipole & Torque",
+		summary: "Inspect exact and far-field dipole vectors on axial, equatorial, and general polar angles, measure restoring torque τ = p × E in uniform fields, and observe gradient pull F = p ∂E/∂x.",
+		dimension: "2D",
+		learningObjectives: ["Verify why axial dipole fields are twice as strong as equatorial dipole fields at equal distance r >> d.", "Compute dipole torque τ = pE sinθ, potential energy U = −pE cosθ, and net translational pull in nonuniform field gradients."],
+		relatedTopics: [
+			"Electric dipole",
+			"Electric field of a dipole",
+			"Electric field on axial and equatorial lines",
+			"Electric dipole in a uniform electric field",
+			"Electric dipole in a nonuniform electric field"
+		],
+		keyEquationLatex: "{\\footnotesize \\begin{aligned} E_{\\text{ax}} &\\approx \\frac{2k_e p}{r^3},\\quad E_{\\text{eq}} \\approx \\frac{k_e p}{r^3} \\\\ \\tau &= -pE\\sin\\theta,\\; U = -pE\\cos\\theta \\\\ F_x &= p\\cos\\theta\\,\\frac{\\partial E_x}{\\partial x} \\end{aligned}}",
+		quickCheck: {
+			prompt: "An electric dipole is oriented perpendicular to a uniform electric field (θ = 90°). What are the net force and net torque magnitude on it?",
+			options: [
+				"Net force is zero; torque magnitude is maximum (τ = pE)",
+				"Both net force and net torque are zero",
+				"Net force is qE along E; torque is zero",
+				"Potential energy U = −pE is at its minimum"
+			],
+			correctIndex: 0,
+			explanation: "Equal and opposite forces ±qE cancel in a uniform field (F_net = 0), while lever arm sin 90° = 1 maximizes torque τ = pE."
+		}
+	},
+	{
+		id: "em-ef-lines-flux",
+		chapterId: "em-electric-field",
+		title: "Field Lines, Equipotentials & Electric Flux Lab",
+		shortTitle: "Field Lines & Flux",
+		summary: "Trace streamlines and equipotential contours for asymmetric charge pairs (seeing field-line density rules and zero-crossing topology) or tilt a planar area element to measure electric flux Φₑ = E A cosθ.",
+		dimension: "2D",
+		learningObjectives: ["Observe how field lines originate on + charges, terminate on − charges in proportion to |q|, and cross equipotential contours orthogonally.", "Relate tilted area projection A_eff = A cosθ directly to electric flux Φₑ = E A cosθ."],
+		relatedTopics: [
+			"Electric field lines",
+			"Properties of electric field lines",
+			"Electric flux",
+			"Electric field visualization"
+		],
+		keyEquationLatex: "{\\footnotesize \\begin{aligned} \\Phi_E &= \\mathbf{E}\\cdot\\mathbf{A} = E A\\cos\\theta \\\\ \\frac{N_1}{N_2} &= \\frac{|q_1|}{|q_2|} \\end{aligned}}",
+		quickCheck: {
+			prompt: "If a flat square loop of area A is rotated until its plane lies parallel to a uniform electric field E, what is the electric flux Φₑ through it?",
+			options: [
+				"Zero, because the normal vector n̂ is at θ = 90° to E (cos 90° = 0)",
+				"Maximum (+EA), because the entire loop sits inside the field",
+				"Half maximum (0.5 EA)",
+				"Infinite, because field lines skim the whole surface"
+			],
+			correctIndex: 0,
+			explanation: "Flux counts field lines piercing the surface along its normal n̂; when the surface is edge-on (θ = 90°), zero lines pass through."
+		}
 	}
 ];
 var TOPICS = [
@@ -64086,7 +67221,9 @@ var TOPICS = [
 	...OSCILLATING_COUPLED_TOPICS,
 	...VARIATIONAL_GEOMETRIC_TOPICS,
 	...EM_INTRO_TOPICS,
-	...EM_MATH_TOOLS_TOPICS
+	...EM_MATH_TOOLS_TOPICS,
+	...EM_COULOMB_TOPICS,
+	...EM_ELECTRIC_FIELD_TOPICS
 ];
 var PRACTICE_QUESTIONS = [
 	...VECTORS_EXERCISES,
@@ -64128,7 +67265,9 @@ var PRACTICE_QUESTIONS = [
 	...OSCILLATING_COUPLED_EXERCISES,
 	...VARIATIONAL_GEOMETRIC_EXERCISES,
 	...EM_INTRO_EXERCISES,
-	...EM_MATH_TOOLS_EXERCISES
+	...EM_MATH_TOOLS_EXERCISES,
+	...EM_COULOMB_EXERCISES,
+	...EM_ELECTRIC_FIELD_EXERCISES
 ];
 function getSubjectById(id) {
 	return SUBJECTS.find((s) => s.id === id);
@@ -64895,6 +68034,30 @@ function AppShell({ currentRoute, onNavigate, children }) {
 								className: "text-sm font-semibold text-slate-900 mt-0.5",
 								children: "Ch. 2 · Math Tools"
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "em-coulomb" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-sky-200 bg-sky-50/40 hover:border-sky-300 hover:bg-sky-50 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-sky-700 font-medium",
+								children: "Electricity & Magnetism"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 3 · Coulomb's Law"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("chapter", { chapterId: "em-electric-field" }),
+							className: "w-full text-left p-2.5 rounded-lg border border-sky-200 bg-sky-50/40 hover:border-sky-300 hover:bg-sky-50 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-sky-700 font-medium",
+								children: "Electricity & Magnetism"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900 mt-0.5",
+								children: "Ch. 4 · Electric Field"
+							})]
 						})
 					]
 				})
@@ -65330,6 +68493,18 @@ function AppShell({ currentRoute, onNavigate, children }) {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "em-coulomb" }),
+								className: "hover:text-slate-900 transition-colors font-medium text-sky-700",
+								children: "E&M Ch. 3 · Coulomb"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate("chapter", { chapterId: "em-electric-field" }),
+								className: "hover:text-slate-900 transition-colors font-medium text-sky-700",
+								children: "E&M Ch. 4 · Electric Field"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => onNavigate("simulations"),
 								className: "hover:text-slate-900 transition-colors",
 								children: "Simulation Lab"
@@ -65391,11 +68566,13 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const variationalGeometricChapter = CHAPTERS.find((c) => c.id === "variational-geometric-mechanics");
 	const emIntroChapter = CHAPTERS.find((c) => c.id === "em-intro");
 	const emMathToolsChapter = CHAPTERS.find((c) => c.id === "em-math-tools");
+	const emCoulombChapter = CHAPTERS.find((c) => c.id === "em-coulomb");
+	const emElectricFieldChapter = CHAPTERS.find((c) => c.id === "em-electric-field");
 	const featuredSims = SIMULATIONS.filter((s) => [
-		"em-intro-coulomb-lorentz",
-		"em-math-vector-calculus",
-		"em-math-coordinates",
-		"em-math-helmholtz-bvp"
+		"em-ef-point-superposition",
+		"em-ef-continuous-distributions",
+		"em-ef-dipole-dynamics",
+		"em-ef-lines-flux"
 	].includes(s.id));
 	const recentSims = recentSimIds.map((id) => SIMULATIONS.find((s) => s.id === id)).filter((s) => Boolean(s));
 	const vectorsDone = vectorsChapter ? vectorsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
@@ -65478,6 +68655,10 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 	const emIntroProgressPct = emIntroChapter ? Math.round(emIntroDone / Math.max(1, emIntroChapter.topicIds.length) * 100) : 0;
 	const emMathToolsDone = emMathToolsChapter ? emMathToolsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
 	const emMathToolsProgressPct = emMathToolsChapter ? Math.round(emMathToolsDone / Math.max(1, emMathToolsChapter.topicIds.length) * 100) : 0;
+	const emCoulombDone = emCoulombChapter ? emCoulombChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const emCoulombProgressPct = emCoulombChapter ? Math.round(emCoulombDone / Math.max(1, emCoulombChapter.topicIds.length) * 100) : 0;
+	const emElectricFieldDone = emElectricFieldChapter ? emElectricFieldChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length : 0;
+	const emElectricFieldProgressPct = emElectricFieldChapter ? Math.round(emElectricFieldDone / Math.max(1, emElectricFieldChapter.topicIds.length) * 100) : 0;
 	const handleSelectSearch = (item) => {
 		setHeroQuery("");
 		onNavigate(item.route, item.params);
@@ -65500,7 +68681,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-base text-slate-600 leading-relaxed max-w-2xl",
-							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Classical Mechanics (Vectors through Further Variational & Geometric Mechanics) and Electricity and Magnetism (Chapters 1–2: Introduction & Mathematical Tools for Electromagnetism)."
+							children: "PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Classical Mechanics (Vectors through Further Variational & Geometric Mechanics) and Electricity and Magnetism (Chapters 1–4: Intro, Mathematical Tools, Coulomb's Law, & Electric Field)."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative max-w-xl pt-1",
@@ -65588,6 +68769,24 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 									className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "E&M Ch. 2: Mathematical Tools" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 										className: "w-4 h-4 text-blue-600",
+										"aria-hidden": "true"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("chapter", { chapterId: "em-coulomb" }),
+									className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-sky-200 bg-sky-50/70 hover:bg-sky-50 text-sky-900 text-sm font-semibold transition-colors whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "E&M Ch. 3: Charge & Coulomb's Law" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+										className: "w-4 h-4 text-sky-600",
+										"aria-hidden": "true"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("chapter", { chapterId: "em-electric-field" }),
+									className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-950 text-sm font-semibold transition-colors whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "E&M Ch. 4: Electric Field" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+										className: "w-4 h-4 text-sky-700",
 										"aria-hidden": "true"
 									})]
 								})
@@ -65835,6 +69034,18 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 							ch: emMathToolsChapter,
 							pct: emMathToolsProgressPct,
 							unit: "sections",
+							featured: false
+						},
+						{
+							ch: emCoulombChapter,
+							pct: emCoulombProgressPct,
+							unit: "sections",
+							featured: false
+						},
+						{
+							ch: emElectricFieldChapter,
+							pct: emElectricFieldProgressPct,
+							unit: "sections",
 							featured: true
 						}
 					].map(({ ch, pct, unit, featured }) => ch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -65914,7 +69125,7 @@ function HomePage({ recentSimIds, completedTopicIds, onNavigate }) {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between text-xs text-slate-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "em-math-tools" ? "E&M Math Tools Lab" : sim.chapterId === "em-intro" ? "Intro to E&M Lab" : sim.chapterId === "variational-geometric-mechanics" ? "Variational & Geometric Lab" : sim.chapterId === "oscillating-coupled-mechanics" ? "Oscillating & Coupled Lab" : sim.chapterId === "contact-impact-mechanics" ? "Contact & Impact Lab" : sim.chapterId === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : sim.chapterId === "celestial-mechanics" ? "Celestial Mechanics Lab" : sim.chapterId === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : sim.chapterId === "numerical-methods" ? "Numerical Methods Lab" : sim.chapterId === "statistical-mechanics" ? "Statistical Mechanics Lab" : sim.chapterId === "special-relativity" ? "Special Relativity Lab" : sim.chapterId === "continuum-mechanics" ? "Continuum Mechanics Lab" : sim.chapterId === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : sim.chapterId === "perturbation-theory" ? "Perturbation Theory Lab" : sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sim.chapterId === "em-electric-field" ? "E&M Electric Field Lab" : sim.chapterId === "em-coulomb" ? "E&M Coulomb Lab" : sim.chapterId === "em-math-tools" ? "E&M Math Tools Lab" : sim.chapterId === "em-intro" ? "Intro to E&M Lab" : sim.chapterId === "variational-geometric-mechanics" ? "Variational & Geometric Lab" : sim.chapterId === "oscillating-coupled-mechanics" ? "Oscillating & Coupled Lab" : sim.chapterId === "contact-impact-mechanics" ? "Contact & Impact Lab" : sim.chapterId === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : sim.chapterId === "celestial-mechanics" ? "Celestial Mechanics Lab" : sim.chapterId === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : sim.chapterId === "numerical-methods" ? "Numerical Methods Lab" : sim.chapterId === "statistical-mechanics" ? "Statistical Mechanics Lab" : sim.chapterId === "special-relativity" ? "Special Relativity Lab" : sim.chapterId === "continuum-mechanics" ? "Continuum Mechanics Lab" : sim.chapterId === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : sim.chapterId === "perturbation-theory" ? "Perturbation Theory Lab" : sim.chapterId === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : sim.chapterId === "symmetry-conservation" ? "Symmetry & Conservation Lab" : sim.chapterId === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : sim.chapterId === "calculus-of-variations" ? "Calculus of Variations Lab" : sim.chapterId === "accelerating-frames" ? "Accelerating Frames Lab" : sim.chapterId === "mechanical-waves" ? "Mechanical Waves Lab" : sim.chapterId === "coupled-oscillations" ? "Coupled Oscillations Lab" : sim.chapterId === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : sim.chapterId === "oscillations" ? "Simple Harmonic Motion Lab" : sim.chapterId === "orbital-mechanics" ? "Orbital Mechanics Lab" : sim.chapterId === "central-force-motion" ? "Central-Force Lab" : sim.chapterId === "gravitation" ? "Gravitation Lab" : sim.chapterId === "elasticity" ? "Elasticity Lab" : sim.chapterId === "statics" ? "Statics Lab" : sim.chapterId === "rigid-body-dynamics" ? "Rigid-Body Lab" : sim.chapterId === "moment-of-inertia" ? "Moment of Inertia Lab" : sim.chapterId === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : sim.chapterId === "rotational-motion" ? "Rotational Kinematics Lab" : sim.chapterId === "momentum" ? "Momentum & Collisions Lab" : sim.chapterId === "work-energy" ? "Work & Energy Lab" : sim.chapterId === "common-forces" ? "Common Forces Lab" : sim.chapterId === "dynamics" ? "Newton's Laws Lab" : sim.chapterId === "circular-motion" ? "Circular Motion Lab" : sim.chapterId === "kinematics-2d" ? "2D Kinematics Lab" : sim.chapterId === "kinematics" ? "1D Kinematics Lab" : "Vector Lab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono text-blue-700 font-medium",
 									children: sim.dimension
 								})]
@@ -152006,6 +155217,4177 @@ function EmMathToolsPracticeSvgContent({ diagram }) {
 		})
 	] });
 }
+// src/components/equations/EmCoulombDiagrams.tsx
+var EM_COULOMB_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"em-coulomb-electric-charge",
+	"em-coulomb-charge-properties",
+	"em-coulomb-quantization",
+	"em-coulomb-conservation",
+	"em-coulomb-charging-friction",
+	"em-coulomb-charging-conduction",
+	"em-coulomb-charging-induction",
+	"em-coulomb-law-scalar",
+	"em-coulomb-law-vector",
+	"em-coulomb-superposition",
+	"em-coulomb-multiple-charges",
+	"em-coulomb-continuous-force",
+	"em-coulomb-line-charge",
+	"em-coulomb-surface-charge",
+	"em-coulomb-volume-charge",
+	"em-coulomb-electrostatic-equilibrium",
+	"em-coulomb-applications"
+]);
+function EmCoulombTopicSvgContent({ kind, w, h }) {
+	switch (kind) {
+		case "em-coulomb-electric-charge": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "22",
+				width: "90",
+				height: "148",
+				rx: "8",
+				fill: "#F8FAFC",
+				stroke: "#CBD5E1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "65",
+				cy: "92",
+				r: "32",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "65",
+				cy: "92",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "35",
+				cy: "82",
+				r: "4.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "95",
+				cy: "102",
+				r: "4.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "65",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Neutral"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "65",
+				y: "156",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "Nₚ = Nₑ (Q=0)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "125",
+				y: "22",
+				width: "90",
+				height: "148",
+				rx: "8",
+				fill: "#FEF2F2",
+				stroke: "#FCA5A5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "170",
+				cy: "92",
+				r: "32",
+				fill: "none",
+				stroke: "#F87171",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "170",
+				cy: "92",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "144",
+				cy: "76",
+				r: "4.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "170",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+ Ion"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "170",
+				y: "156",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#B91C1C",
+				children: "Nₑ < Nₚ (+e)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "230",
+				y: "22",
+				width: "90",
+				height: "148",
+				rx: "8",
+				fill: "#EFF6FF",
+				stroke: "#93C5FD"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "275",
+				cy: "92",
+				r: "32",
+				fill: "none",
+				stroke: "#60A5FA",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "275",
+				cy: "92",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "246",
+				cy: "76",
+				r: "4.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "304",
+				cy: "76",
+				r: "4.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "275",
+				cy: "124",
+				r: "4.5",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "275",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "− Ion"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "275",
+				y: "156",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#1D4ED8",
+				children: "Nₑ > Nₚ (−e)"
+			})
+		] });
+		case "em-coulomb-charge-properties": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "100",
+				cy: "96",
+				rx: "72",
+				ry: "56",
+				fill: "#EFF6FF",
+				stroke: "#2563EB",
+				strokeWidth: "1.5",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "72",
+				cy: "76",
+				r: "11",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "72",
+				y: "80",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+5q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "126",
+				cy: "82",
+				r: "11",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "126",
+				y: "86",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "−2q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "120",
+				r: "11",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "124",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+1q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "100",
+				y: "170",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "Q = +4q (Additive)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "190",
+				y1: "30",
+				x2: "190",
+				y2: "170",
+				stroke: "#CBD5E1",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "205",
+				y: "46",
+				width: "118",
+				height: "44",
+				rx: "8",
+				fill: "#F8FAFC",
+				stroke: "#94A3B8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "264",
+				y: "65",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Rest Frame S"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "264",
+				y: "81",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#059669",
+				children: "q = +e"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "205",
+				y: "110",
+				width: "118",
+				height: "44",
+				rx: "8",
+				fill: "#ECFDF5",
+				stroke: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "264",
+				y: "129",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#065F46",
+				children: "Moving S' (v=0.8c)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "264",
+				y: "145",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "q' = q = +e"
+			})
+		] });
+		case "em-coulomb-quantization": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "56",
+				y1: "24",
+				x2: "56",
+				y2: "172",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			[
+				0,
+				1,
+				2,
+				3,
+				4
+			].map((n) => {
+				const y = 156 - n * 28;
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+					x1: "56",
+					y1: y,
+					x2: "210",
+					y2: y,
+					stroke: n === 0 ? "#64748B" : "#2563EB",
+					strokeWidth: "2.5"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("text", {
+					x: "22",
+					y: y + 4,
+					fontSize: "10",
+					fontWeight: "700",
+					fill: "#0F172A",
+					children: [
+						"+",
+						n,
+						"e"
+					]
+				})] }, n);
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "132",
+				cy: "72",
+				r: "5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "220",
+				y: "76",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Allowed (q = 3e)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "70",
+				y1: "86",
+				x2: "196",
+				y2: "86",
+				stroke: "#DC2626",
+				strokeDasharray: "3 3",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "220",
+				y: "90",
+				fontSize: "10",
+				fontWeight: "600",
+				fill: "#DC2626",
+				children: "Forbidden (2.5e)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "172",
+				y: "182",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "Discrete Quantum Ladder q = n·e"
+			})
+		] });
+		case "em-coulomb-conservation": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "26",
+				width: "136",
+				height: "142",
+				rx: "10",
+				fill: "#F8FAFC",
+				stroke: "#94A3B8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "88",
+				y: "45",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Before Contact"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "58",
+				cy: "96",
+				r: "22",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "58",
+				y: "100",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+12 μC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "118",
+				cy: "96",
+				r: "22",
+				fill: "#DBEAFE",
+				stroke: "#2563EB",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "118",
+				y: "100",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "−4 μC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "88",
+				y: "152",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Sum = +8 μC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "162",
+				y1: "96",
+				x2: "180",
+				y2: "96",
+				stroke: "#0F172A",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "180,91 190,96 180,101",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "194",
+				y: "26",
+				width: "136",
+				height: "142",
+				rx: "10",
+				fill: "#ECFDF5",
+				stroke: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "262",
+				y: "45",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#065F46",
+				children: "After Separation"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "232",
+				cy: "96",
+				r: "22",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "232",
+				y: "100",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+4 μC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "292",
+				cy: "96",
+				r: "22",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "292",
+				y: "100",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+4 μC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "262",
+				y: "152",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Sum = +8 μC"
+			})
+		] });
+		case "em-coulomb-charging-friction": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "34",
+				y: "48",
+				width: "110",
+				height: "38",
+				rx: "12",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "89",
+				y: "71",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "Glass Rod (+Q)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 192 48 Q 254 34 304 54 L 296 138 Q 238 152 186 134 Z",
+				fill: "#DBEAFE",
+				stroke: "#2563EB",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "246",
+				y: "96",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "Silk Cloth (−Q)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "148",
+				y1: "68",
+				x2: "188",
+				y2: "86",
+				stroke: "#D97706",
+				strokeWidth: "2.5",
+				strokeDasharray: "4 2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "184,90 194,89 188,80",
+				fill: "#D97706"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "150",
+				y: "42",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "e⁻ transfer"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "172",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "Triboelectric Series: q(glass) + q(silk) = 0"
+			})
+		] });
+		case "em-coulomb-charging-conduction": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "96",
+				r: "24",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "93",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "Rₐ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "106",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#991B1B",
+				children: "+3 μC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "120",
+				y1: "96",
+				x2: "210",
+				y2: "96",
+				stroke: "#0F172A",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "165",
+				y: "88",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "Vₐ = Vᵦ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "252",
+				cy: "96",
+				r: "42",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "252",
+				y: "92",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "Rᵦ = 2Rₐ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "252",
+				y: "108",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#991B1B",
+				children: "+6 μC"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "170",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "Potential match splits total charge: q' ∝ R"
+			})
+		] });
+		case "em-coulomb-charging-induction": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "20",
+				y: "72",
+				width: "62",
+				height: "36",
+				rx: "6",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "51",
+				y: "94",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q₀ Rod"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "182",
+				cy: "90",
+				r: "42",
+				fill: "#F8FAFC",
+				stroke: "#334155",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 140 90 A 42 42 0 0 1 182 48 L 182 132 A 42 42 0 0 1 140 90",
+				fill: "#DBEAFE",
+				fillOpacity: "0.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "158",
+				y: "94",
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				children: "−q_ind"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "224",
+				y1: "90",
+				x2: "278",
+				y2: "90",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "278",
+				y1: "90",
+				x2: "278",
+				y2: "132",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "264",
+				y1: "132",
+				x2: "292",
+				y2: "132",
+				stroke: "#059669",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "269",
+				y1: "138",
+				x2: "287",
+				y2: "138",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "274",
+				y1: "144",
+				x2: "282",
+				y2: "144",
+				stroke: "#059669",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: "78",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "Ground"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "172",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "Cut ground before removing rod → net −q_ind trapped"
+			})
+		] });
+		case "em-coulomb-law-scalar": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "154",
+				x2: "310",
+				y2: "154",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "22",
+				x2: "48",
+				y2: "154",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 74 30 Q 112 118 296 146",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "70",
+				r: "4",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "152",
+				cy: "126",
+				r: "4",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "96",
+				y1: "70",
+				x2: "96",
+				y2: "154",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "152",
+				y1: "126",
+				x2: "152",
+				y2: "154",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#DC2626",
+				children: "r"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "152",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#059669",
+				children: "2r"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "108",
+				y: "64",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "F₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "164",
+				y: "118",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "F₀ / 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "210",
+				y: "54",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#1D4ED8",
+				children: "F(r) ∝ 1 / r²"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "18",
+				y: "34",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F"
+			})
+		] });
+		case "em-coulomb-law-vector": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "46",
+				cy: "156",
+				r: "3.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "34",
+				y: "168",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "O"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "46",
+				y1: "156",
+				x2: "132",
+				y2: "108",
+				stroke: "#64748B",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "46",
+				y1: "156",
+				x2: "242",
+				y2: "70",
+				stroke: "#64748B",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "132",
+				y1: "108",
+				x2: "242",
+				y2: "70",
+				stroke: "#059669",
+				strokeWidth: "2.5",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "242",
+				y1: "70",
+				x2: "296",
+				y2: "51",
+				stroke: "#DC2626",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "292,46 303,48 296,57",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "132",
+				y1: "108",
+				x2: "78",
+				y2: "127",
+				stroke: "#DC2626",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "82,132 71,130 78,121",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "132",
+				cy: "108",
+				r: "8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "132",
+				y: "111.5",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "242",
+				cy: "70",
+				r: "8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "242",
+				y: "73.5",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "76",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "r₁₂ = r₂ − r₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "284",
+				y: "38",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "F₁₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "72",
+				y: "146",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "F₂₁ = −F₁₂"
+			})
+		] });
+		case "em-coulomb-superposition": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "64",
+				cy: "144",
+				r: "8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "48",
+				y: "160",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "152",
+				cy: "156",
+				r: "8",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "152",
+				y: "175",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "−q₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "152",
+				cy: "96",
+				r: "9",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "136",
+				y: "88",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#065F46",
+				children: "+q₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "152",
+				y1: "96",
+				x2: "226",
+				y2: "54",
+				stroke: "#DC2626",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "222,49 233,50 227,59",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "152",
+				y1: "96",
+				x2: "152",
+				y2: "134",
+				stroke: "#2563EB",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "147,132 152,142 157,132",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "226",
+				y1: "54",
+				x2: "226",
+				y2: "96",
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "152",
+				y1: "138",
+				x2: "226",
+				y2: "96",
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "152",
+				y1: "96",
+				x2: "226",
+				y2: "96",
+				stroke: "#0F172A",
+				strokeWidth: "3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "222,91 232,96 222,101",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "202",
+				y: "44",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "F₁₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "160",
+				y: "130",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "F₂₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "242",
+				y: "100",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F_net = F₁₀ + F₂₀"
+			})
+		] });
+		case "em-coulomb-multiple-charges": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "96",
+				y: "42",
+				width: "104",
+				height: "104",
+				fill: "#F8FAFC",
+				stroke: "#CBD5E1",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "42",
+				r: "8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "146",
+				r: "8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "200",
+				cy: "146",
+				r: "8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "200",
+				cy: "42",
+				r: "9",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "82",
+				y: "45",
+				textAnchor: "end",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "82",
+				y: "149",
+				textAnchor: "end",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "214",
+				y: "149",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "212",
+				y: "54",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#065F46",
+				children: "+q₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "200",
+				y1: "42",
+				x2: "262",
+				y2: "42",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "200",
+				y1: "42",
+				x2: "200",
+				y2: "12",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "200",
+				y1: "42",
+				x2: "278",
+				y2: "12",
+				stroke: "#0F172A",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "274,7 285,9 278,18",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "288",
+				y: "22",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F_net (45°)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "148",
+				y: "174",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "Symmetric Corner Square Superposition"
+			})
+		] });
+		case "em-coulomb-continuous-force": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 48 92 Q 56 42 126 50 Q 178 56 156 128 Q 124 162 66 138 Z",
+				fill: "#EFF6FF",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "108",
+				y: "84",
+				width: "16",
+				height: "16",
+				fill: "#F59E0B",
+				stroke: "#B45309",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "116",
+				y: "76",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "dq'"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "272",
+				cy: "70",
+				r: "7",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "272",
+				y: "92",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "q₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "124",
+				y1: "90",
+				x2: "264",
+				y2: "71",
+				stroke: "#64748B",
+				strokeDasharray: "4 3",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "272",
+				y1: "70",
+				x2: "318",
+				y2: "63",
+				stroke: "#059669",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "315,58 326,62 317,69",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "200",
+				y: "68",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "r − r'"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "298",
+				y: "54",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#059669",
+				children: "dF"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "170",
+				y: "176",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "F = ∫ dF (component-wise integration over dq')"
+			})
+		] });
+		case "em-coulomb-line-charge": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "54",
+				y1: "142",
+				x2: "286",
+				y2: "142",
+				stroke: "#2563EB",
+				strokeWidth: "6",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "92",
+				y: "136",
+				width: "12",
+				height: "12",
+				fill: "#F59E0B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "236",
+				y: "136",
+				width: "12",
+				height: "12",
+				fill: "#F59E0B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "98",
+				y: "160",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "−x'"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "242",
+				y: "160",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "+x'"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "170",
+				y: "160",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#1D4ED8",
+				children: "λ = Q / L"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "170",
+				cy: "64",
+				r: "6.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "184",
+				y: "68",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "98",
+				y1: "136",
+				x2: "170",
+				y2: "64",
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "242",
+				y1: "136",
+				x2: "170",
+				y2: "64",
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "170",
+				y1: "64",
+				x2: "206",
+				y2: "28",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "170",
+				y1: "64",
+				x2: "134",
+				y2: "28",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "170",
+				y1: "64",
+				x2: "170",
+				y2: "18",
+				stroke: "#0F172A",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "165,20 170,10 175,20",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "184",
+				y: "24",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F_y (dF_x cancels)"
+			})
+		] });
+		case "em-coulomb-surface-charge": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "140",
+				cy: "128",
+				rx: "100",
+				ry: "30",
+				fill: "#DBEAFE",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "140",
+				cy: "128",
+				rx: "64",
+				ry: "19",
+				fill: "none",
+				stroke: "#F59E0B",
+				strokeWidth: "5",
+				strokeOpacity: "0.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "140",
+				cy: "48",
+				r: "6.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "140",
+				y1: "128",
+				x2: "140",
+				y2: "22",
+				stroke: "#64748B",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "140",
+				y1: "48",
+				x2: "140",
+				y2: "16",
+				stroke: "#0F172A",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "135,18 140,8 145,18",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "154",
+				y: "24",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F_z"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "154",
+				y: "52",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q₀ at z"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "262",
+				y: "106",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#B45309",
+				children: "dA = 2πr' dr'"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "262",
+				y: "122",
+				fontSize: "10",
+				fill: "#1D4ED8",
+				children: "σ = Q / (πR²)"
+			})
+		] });
+		case "em-coulomb-volume-charge": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "150",
+				x2: "314",
+				y2: "150",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "22",
+				x2: "48",
+				y2: "150",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "146",
+				y1: "36",
+				x2: "146",
+				y2: "150",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "146",
+				y: "164",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "r = R"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+				points: "48,150 146,42",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 146 42 Q 190 118 304 140",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "48",
+				y1: "148",
+				x2: "146",
+				y2: "148",
+				stroke: "#DC2626",
+				strokeWidth: "2.5",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "192",
+				y: "48",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Solid Sphere (F ∝ r)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "60",
+				y: "138",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Shell (F = 0)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "24",
+				y: "34",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F"
+			})
+		] });
+		case "em-coulomb-electrostatic-equilibrium": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "18",
+				y1: "96",
+				x2: "164",
+				y2: "96",
+				stroke: "#94A3B8",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "32",
+				cy: "96",
+				r: "8",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "150",
+				cy: "96",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "71",
+				cy: "96",
+				r: "5.5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "32",
+				y: "118",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "71",
+				y: "82",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#065F46",
+				children: "x_eq"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "150",
+				y: "118",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+4q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "90",
+				y: "156",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#475569",
+				children: "Earnshaw Saddle"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "256",
+				cy: "24",
+				r: "3.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "256",
+				y1: "24",
+				x2: "216",
+				y2: "128",
+				stroke: "#475569",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "256",
+				y1: "24",
+				x2: "296",
+				y2: "128",
+				stroke: "#475569",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "256",
+				y1: "24",
+				x2: "256",
+				y2: "132",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "216",
+				cy: "128",
+				r: "7",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "296",
+				cy: "128",
+				r: "7",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "216",
+				y1: "128",
+				x2: "190",
+				y2: "128",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "216",
+				y1: "128",
+				x2: "216",
+				y2: "156",
+				stroke: "#0F172A",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "262",
+				y: "72",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#475569",
+				children: "θ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "192",
+				y: "122",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "F_e"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "222",
+				y: "156",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "mg"
+			})
+		] });
+		case "em-coulomb-applications": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "100",
+				y: "34",
+				width: "110",
+				height: "12",
+				rx: "2",
+				fill: "#FEE2E2",
+				stroke: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "100",
+				y: "134",
+				width: "110",
+				height: "12",
+				rx: "2",
+				fill: "#DBEAFE",
+				stroke: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "155",
+				y: "26",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+ Plate (E downward)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "155",
+				y: "162",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "− Plate (Length L)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "24",
+				y1: "90",
+				x2: "310",
+				y2: "90",
+				stroke: "#CBD5E1",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "308",
+				y1: "24",
+				x2: "308",
+				y2: "162",
+				stroke: "#0F172A",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "314",
+				y: "42",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Paper"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "34",
+				y1: "90",
+				x2: "100",
+				y2: "90",
+				stroke: "#059669",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 100 90 Q 155 92 210 110",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "210",
+				y1: "110",
+				x2: "308",
+				y2: "146",
+				stroke: "#059669",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "34",
+				cy: "90",
+				r: "5",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "308",
+				cy: "146",
+				r: "4.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "58",
+				y: "80",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#065F46",
+				children: "v₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "272",
+				y: "114",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Y_tot"
+			})
+		] });
+		default: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h / 2,
+			textAnchor: "middle",
+			fontSize: "12",
+			fill: "#64748B",
+			children: "Diagram preview unavailable"
+		});
+	}
+}
+function EmCoulombPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "em-coulomb-charging-spheres-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "88",
+			cy: "96",
+			r: "24",
+			fill: "#FEE2E2",
+			stroke: "#DC2626",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "88",
+			y: "92",
+			textAnchor: "middle",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "Rₐ = 2 cm"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "88",
+			y: "106",
+			textAnchor: "middle",
+			fontSize: "9.5",
+			fill: "#991B1B",
+			children: "+15 μC"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "112",
+			y1: "96",
+			x2: "196",
+			y2: "96",
+			stroke: "#0F172A",
+			strokeWidth: "2.5",
+			strokeDasharray: "5 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "154",
+			y: "86",
+			textAnchor: "middle",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "Thin Wire"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "240",
+			cy: "96",
+			r: "44",
+			fill: "#DBEAFE",
+			stroke: "#2563EB",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "240",
+			y: "92",
+			textAnchor: "middle",
+			fontSize: "10.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "Rᵦ = 4 cm"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "240",
+			y: "108",
+			textAnchor: "middle",
+			fontSize: "10",
+			fill: "#1E40AF",
+			children: "−3 μC"
+		})
+	] });
+	if (diagram.kind === "em-coulomb-triangle-superposition-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "64",
+			y1: "96",
+			x2: "292",
+			y2: "96",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "22",
+			x2: "88",
+			y2: "170",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "88",
+			cy: "46",
+			r: "8",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "88",
+			cy: "146",
+			r: "8",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "220",
+			cy: "96",
+			r: "8.5",
+			fill: "#059669"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "46",
+			x2: "220",
+			y2: "96",
+			stroke: "#CBD5E1",
+			strokeDasharray: "4 3",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "88",
+			y1: "146",
+			x2: "220",
+			y2: "96",
+			stroke: "#CBD5E1",
+			strokeDasharray: "4 3",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "220",
+			y1: "96",
+			x2: "278",
+			y2: "96",
+			stroke: "#0F172A",
+			strokeWidth: "2.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "274,91 285,96 274,101",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "58",
+			y: "48",
+			textAnchor: "end",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "+3 μC (0, 0.3)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "58",
+			y: "150",
+			textAnchor: "end",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "+3 μC (0, −0.3)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "116",
+			textAnchor: "middle",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#065F46",
+			children: "+2 μC (0.4, 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "272",
+			y: "84",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "F_net,x"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "72",
+			y1: "22",
+			x2: "248",
+			y2: "22",
+			stroke: "#475569",
+			strokeWidth: "2.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "160",
+			cy: "22",
+			r: "3.5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "160",
+			y1: "22",
+			x2: "108",
+			y2: "128",
+			stroke: "#334155",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "160",
+			y1: "22",
+			x2: "212",
+			y2: "128",
+			stroke: "#334155",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "160",
+			y1: "22",
+			x2: "160",
+			y2: "144",
+			stroke: "#CBD5E1",
+			strokeDasharray: "3 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "108",
+			cy: "128",
+			r: "8",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "212",
+			cy: "128",
+			r: "8",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "142",
+			y: "68",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "30°"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "166",
+			y: "68",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "30°"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "80",
+			fontSize: "9.5",
+			fill: "#334155",
+			children: "L = 1.0 m"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "108",
+			y: "150",
+			textAnchor: "middle",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "10 g, +q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "212",
+			y: "150",
+			textAnchor: "middle",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "10 g, +q"
+		})
+	] });
+}
+// src/components/equations/EmElectricFieldDiagrams.tsx
+var EM_ELECTRIC_FIELD_DIAGRAM_KINDS = /* @__PURE__ */ new Set([
+	"em-ef-concept",
+	"em-ef-intensity",
+	"em-ef-point-charge",
+	"em-ef-multiple-charges",
+	"em-ef-superposition",
+	"em-ef-continuous-dist",
+	"em-ef-charged-rod",
+	"em-ef-circular-ring",
+	"em-ef-charged-disk",
+	"em-ef-infinite-line",
+	"em-ef-infinite-sheet",
+	"em-ef-spherical-dist",
+	"em-ef-dipole",
+	"em-ef-dipole-field",
+	"em-ef-dipole-axial-equatorial",
+	"em-ef-dipole-uniform",
+	"em-ef-dipole-nonuniform",
+	"em-ef-field-lines",
+	"em-ef-field-line-properties",
+	"em-ef-flux",
+	"em-ef-visualization"
+]);
+function ArrowLine({ x1, y1, x2, y2, color, width = 2.2, dashed = false }) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 2) return null;
+	const ux = dx / len;
+	const uy = dy / len;
+	const hs = 6.5;
+	const bx = x2 - hs * ux;
+	const by = y2 - hs * uy;
+	const px = -uy * (hs * .55);
+	const py = ux * (hs * .55);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+		x1,
+		y1,
+		x2: bx,
+		y2: by,
+		stroke: color,
+		strokeWidth: width,
+		strokeDasharray: dashed ? "4 3" : void 0
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+		points: `${x2},${y2} ${bx + px},${by + py} ${bx - px},${by - py}`,
+		fill: color
+	})] });
+}
+function EmElectricFieldTopicSvgContent({ kind, w, h }) {
+	switch (kind) {
+		case "em-ef-concept": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "88",
+				cy: "100",
+				r: "18",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "88",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+Q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "88",
+				y: "138",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#64748B",
+				children: "Source creates E(r)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "88",
+				cy: "100",
+				r: "38",
+				fill: "none",
+				stroke: "#FCA5A5",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "88",
+				cy: "100",
+				r: "62",
+				fill: "none",
+				stroke: "#FECACA",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 116,
+				y1: 100,
+				x2: 228,
+				y2: 100,
+				color: "#0284C7",
+				width: 2.4
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "172",
+				y: "90",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "Field E(r)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "256",
+				cy: "100",
+				r: "9",
+				fill: "#059669"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "256",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 266,
+				y1: 100,
+				x2: 316,
+				y2: 100,
+				color: "#0F172A",
+				width: 2.5
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "292",
+				y: "88",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "F = q₀E"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "256",
+				y: "128",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#065F46",
+				children: "Local test probe"
+			})
+		] });
+		case "em-ef-intensity": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "26",
+				y: "34",
+				width: "142",
+				height: "132",
+				rx: "8",
+				fill: "#EFF6FF",
+				stroke: "#93C5FD"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "97",
+				y: "54",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "q₀ > 0 Probe"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 52,
+				y1: 86,
+				x2: 140,
+				y2: 86,
+				color: "#0284C7",
+				width: 2.2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "97",
+				y: "79",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0284C7",
+				children: "E (right)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "62",
+				cy: "122",
+				r: "9",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "62",
+				y: "125",
+				textAnchor: "middle",
+				fontSize: "8.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 74,
+				y1: 122,
+				x2: 140,
+				y2: 122,
+				color: "#059669",
+				width: 2.4
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "108",
+				y: "144",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "F ∥ +E"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "192",
+				y: "34",
+				width: "142",
+				height: "132",
+				rx: "8",
+				fill: "#FEF2F2",
+				stroke: "#FCA5A5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "263",
+				y: "54",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "q₀ < 0 Probe"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 218,
+				y1: 86,
+				x2: 306,
+				y2: 86,
+				color: "#0284C7",
+				width: 2.2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "263",
+				y: "79",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0284C7",
+				children: "E (right)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "294",
+				cy: "122",
+				r: "9",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "294",
+				y: "125",
+				textAnchor: "middle",
+				fontSize: "8.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "−q₀"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 282,
+				y1: 122,
+				x2: 216,
+				y2: 122,
+				color: "#DC2626",
+				width: 2.4
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "252",
+				y: "144",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B91C1C",
+				children: "F ∥ −E"
+			})
+		] });
+		case "em-ef-point-charge": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "100",
+				r: "14",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q"
+			}),
+			[
+				0,
+				45,
+				90,
+				135,
+				180,
+				225,
+				270,
+				315
+			].map((deg) => {
+				const rad = deg * Math.PI / 180;
+				const x1 = 96 + 20 * Math.cos(rad);
+				const y1 = 100 - 20 * Math.sin(rad);
+				const x2 = 96 + 52 * Math.cos(rad);
+				const y2 = 100 - 52 * Math.sin(rad);
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+					x1,
+					y1,
+					x2,
+					y2,
+					color: "#0284C7",
+					width: 1.7
+				}, deg);
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "184",
+				y1: "30",
+				x2: "184",
+				y2: "174",
+				stroke: "#CBD5E1",
+				strokeDasharray: "4 4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "202",
+				y1: "150",
+				x2: "332",
+				y2: "150",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "202",
+				y1: "42",
+				x2: "202",
+				y2: "150",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 214 48 Q 226 128 326 144",
+				fill: "none",
+				stroke: "#0284C7",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "272",
+				y: "88",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "|E| ∝ 1/r²"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "272",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "Distance r"
+			})
+		] });
+		case "em-ef-multiple-charges": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "72",
+				cy: "54",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "72",
+				y: "58",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "72",
+				cy: "146",
+				r: "10",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "72",
+				y: "150",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "−q₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "204",
+				cy: "100",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "200",
+				y: "86",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "P"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "82",
+				y1: "58",
+				x2: "200",
+				y2: "98",
+				stroke: "#CBD5E1",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "82",
+				y1: "142",
+				x2: "200",
+				y2: "102",
+				stroke: "#CBD5E1",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 204,
+				y1: 100,
+				x2: 278,
+				y2: 126,
+				color: "#DC2626",
+				width: 2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 204,
+				y1: 100,
+				x2: 148,
+				y2: 120,
+				color: "#2563EB",
+				width: 2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 204,
+				y1: 100,
+				x2: 222,
+				y2: 146,
+				color: "#0F172A",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "284",
+				y: "130",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "E₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "132",
+				y: "132",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "E₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "230",
+				y: "156",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "E_net = E₁ + E₂"
+			})
+		] });
+		case "em-ef-superposition": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "92",
+				cy: "54",
+				r: "9.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "92",
+				cy: "146",
+				r: "9.5",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "70",
+				y: "58",
+				textAnchor: "end",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "70",
+				y: "150",
+				textAnchor: "end",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "204",
+				cy: "100",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 204,
+				y1: 100,
+				x2: 272,
+				y2: 132,
+				color: "#94A3B8",
+				width: 1.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 204,
+				y1: 100,
+				x2: 272,
+				y2: 68,
+				color: "#94A3B8",
+				width: 1.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "272",
+				y1: "68",
+				x2: "272",
+				y2: "132",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 204,
+				y1: 100,
+				x2: 316,
+				y2: 100,
+				color: "#0284C7",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: "64",
+				fontSize: "9.5",
+				fontWeight: "600",
+				fill: "#64748B",
+				children: "E₂"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: "142",
+				fontSize: "9.5",
+				fontWeight: "600",
+				fill: "#64748B",
+				children: "E₁"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "260",
+				y: "92",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "E_net (y cancels)"
+			})
+		] });
+		case "em-ef-continuous-dist": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 46 132 C 58 68, 128 52, 152 104 C 170 144, 96 168, 46 132 Z",
+				fill: "#DBEAFE",
+				stroke: "#2563EB",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "92",
+				y: "88",
+				width: "16",
+				height: "16",
+				rx: "2",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "100",
+				y: "82",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "dq"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "108",
+				y1: "96",
+				x2: "236",
+				y2: "96",
+				stroke: "#64748B",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "172",
+				y: "86",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#475569",
+				children: "r − r′"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "236",
+				cy: "96",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 236,
+				y1: 96,
+				x2: 316,
+				y2: 96,
+				color: "#0284C7",
+				width: 2.6
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "276",
+				y: "84",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "dE = kₑdq r̂/r²"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "104",
+				y: "168",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#1E40AF",
+				children: "E = ∫ dE (λ, σ, ρ)"
+			})
+		] });
+		case "em-ef-charged-rod": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "64",
+				y: "144",
+				width: "232",
+				height: "12",
+				rx: "3",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "1.8"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "108",
+				y: "144",
+				width: "14",
+				height: "12",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "238",
+				y: "144",
+				width: "14",
+				height: "12",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "115",
+				y: "170",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#991B1B",
+				children: "−x: dq"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "245",
+				y: "170",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#991B1B",
+				children: "+x: dq"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "172",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Uniform Rod L, Q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "115",
+				y1: "144",
+				x2: "180",
+				y2: "78",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "245",
+				y1: "144",
+				x2: "180",
+				y2: "78",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "180",
+				cy: "78",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 180,
+				y1: 78,
+				x2: 220,
+				y2: 42,
+				color: "#94A3B8",
+				width: 1.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 180,
+				y1: 78,
+				x2: 140,
+				y2: 42,
+				color: "#94A3B8",
+				width: 1.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 180,
+				y1: 78,
+				x2: 180,
+				y2: 24,
+				color: "#0284C7",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "244",
+				y: "34",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "E_y = kₑQ / [y√(y²+L²/4)]"
+			})
+		] });
+		case "em-ef-circular-ring": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "96",
+				cy: "100",
+				rx: "22",
+				ry: "62",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "56",
+				y1: "100",
+				x2: "316",
+				y2: "100",
+				stroke: "#64748B",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "38",
+				r: "5",
+				fill: "#991B1B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "96",
+				cy: "162",
+				r: "5",
+				fill: "#991B1B"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "96",
+				y1: "38",
+				x2: "218",
+				y2: "100",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "96",
+				y1: "162",
+				x2: "218",
+				y2: "100",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "218",
+				cy: "100",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 218,
+				y1: 100,
+				x2: 294,
+				y2: 100,
+				color: "#0284C7",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "26",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "Ring R, Q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "258",
+				y: "88",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "E_z = kₑQz/(R²+z²)^(3/2)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "256",
+				y: "122",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#475569",
+				children: "Peak at z = R/√2"
+			})
+		] });
+		case "em-ef-charged-disk": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "92",
+				cy: "100",
+				rx: "20",
+				ry: "62",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "92",
+				cy: "100",
+				rx: "11",
+				ry: "34",
+				fill: "none",
+				stroke: "#B91C1C",
+				strokeWidth: "3.5",
+				strokeOpacity: "0.7"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "52",
+				y1: "100",
+				x2: "316",
+				y2: "100",
+				stroke: "#64748B",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "212",
+				cy: "100",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 212,
+				y1: 100,
+				x2: 294,
+				y2: 100,
+				color: "#0284C7",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "92",
+				y: "28",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "Disk R, σ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "148",
+				y: "138",
+				fontSize: "9.5",
+				fill: "#B91C1C",
+				children: "Ring dq = σ·2πr dr"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "246",
+				y: "84",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "σ/(2ε₀)[1 − z/√(R²+z²)]"
+			})
+		] });
+		case "em-ef-infinite-line": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "90",
+				y1: "22",
+				x2: "90",
+				y2: "178",
+				stroke: "#DC2626",
+				strokeWidth: "5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "72",
+				y: "42",
+				textAnchor: "end",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+λ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "90",
+				y: "56",
+				width: "108",
+				height: "88",
+				fill: "none",
+				stroke: "#059669",
+				strokeWidth: "1.6",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 198,
+				y1: 76,
+				x2: 252,
+				y2: 76,
+				color: "#0284C7",
+				width: 2.2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 198,
+				y1: 100,
+				x2: 252,
+				y2: 100,
+				color: "#0284C7",
+				width: 2.2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 198,
+				y1: 124,
+				x2: 252,
+				y2: 124,
+				color: "#0284C7",
+				width: 2.2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "282",
+				y: "96",
+				textAnchor: "middle",
+				fontSize: "10.5",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "E(r) = λ/(2πε₀r)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "144",
+				y: "160",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "600",
+				fill: "#047857",
+				children: "Radial 1/r decay"
+			})
+		] });
+		case "em-ef-infinite-sheet": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "154,28 204,46 204,172 154,154",
+				fill: "#FEE2E2",
+				stroke: "#DC2626",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "179",
+				y: "106",
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "+σ"
+			}),
+			[
+				58,
+				96,
+				134
+			].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 208,
+				y1: y,
+				x2: 288,
+				y2: y,
+				color: "#0284C7",
+				width: 2.2
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 150,
+				y1: y,
+				x2: 70,
+				y2: y,
+				color: "#0284C7",
+				width: 2.2
+			})] }, y)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "256",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "E = σ / (2ε₀)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "98",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "Uniform (no z dep.)"
+			})
+		] });
+		case "em-ef-spherical-dist": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "88",
+				cy: "100",
+				r: "46",
+				fill: "#DBEAFE",
+				stroke: "#2563EB",
+				strokeWidth: "2.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "88",
+				cy: "100",
+				r: "24",
+				fill: "none",
+				stroke: "#059669",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "88",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "R (Q)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "176",
+				y1: "150",
+				x2: "334",
+				y2: "150",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "176",
+				y1: "36",
+				x2: "176",
+				y2: "150",
+				stroke: "#64748B",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "234",
+				y1: "46",
+				x2: "234",
+				y2: "150",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "176",
+				y1: "150",
+				x2: "234",
+				y2: "52",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 234 52 Q 254 126 326 142",
+				fill: "none",
+				stroke: "#2563EB",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "176",
+				y1: "149",
+				x2: "234",
+				y2: "149",
+				stroke: "#DC2626",
+				strokeWidth: "2.4",
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "234",
+				y: "166",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "r = R"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "284",
+				y: "64",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "Solid: E ∝ r (r<R)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "278",
+				y: "80",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "Shell: E = 0 (r<R)"
+			})
+		] });
+		case "em-ef-dipole": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "110",
+				y1: "100",
+				x2: "250",
+				y2: "100",
+				stroke: "#CBD5E1",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "110",
+				cy: "100",
+				r: "14",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "110",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "−q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "250",
+				cy: "100",
+				r: "14",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "250",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 132,
+				y1: 72,
+				x2: 228,
+				y2: 72,
+				color: "#059669",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "60",
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "p = qd (from −q to +q)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "110",
+				y1: "130",
+				x2: "250",
+				y2: "130",
+				stroke: "#475569",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "146",
+				textAnchor: "middle",
+				fontSize: "10",
+				fill: "#334155",
+				children: "Separation d"
+			})
+		] });
+		case "em-ef-dipole-field": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "118",
+				cy: "100",
+				r: "11",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "118",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "−q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "188",
+				cy: "100",
+				r: "11",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "188",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "153",
+				y1: "100",
+				x2: "274",
+				y2: "48",
+				stroke: "#CBD5E1",
+				strokeDasharray: "4 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "274",
+				cy: "48",
+				r: "4.5",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 274,
+				y1: 48,
+				x2: 318,
+				y2: 28,
+				color: "#0284C7",
+				width: 2.4
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "218",
+				y: "64",
+				fontSize: "9.5",
+				fill: "#475569",
+				children: "r, θ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "260",
+				y: "138",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "|E| ≈ (kₑp/r³)√(1 + 3cos²θ)"
+			})
+		] });
+		case "em-ef-dipole-axial-equatorial": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "136",
+				cy: "108",
+				r: "10",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "188",
+				cy: "108",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "136",
+				y: "112",
+				textAnchor: "middle",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "−q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "188",
+				y: "112",
+				textAnchor: "middle",
+				fontSize: "9",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 148,
+				y1: 108,
+				x2: 176,
+				y2: 108,
+				color: "#059669",
+				width: 2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "268",
+				cy: "108",
+				r: "4",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 268,
+				y1: 108,
+				x2: 330,
+				y2: 108,
+				color: "#DC2626",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "292",
+				y: "96",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#B91C1C",
+				children: "Axial: 2kₑp/r³ (∥ p)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "162",
+				cy: "46",
+				r: "4",
+				fill: "#0F172A"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 162,
+				y1: 46,
+				x2: 116,
+				y2: 46,
+				color: "#0284C7",
+				width: 2.6
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "234",
+				y: "42",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "Equatorial: kₑp/r³ (∥ −p)"
+			})
+		] });
+		case "em-ef-dipole-uniform": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			[
+				46,
+				100,
+				154
+			].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 42,
+				y1: y,
+				x2: 318,
+				y2: y,
+				color: "#CBD5E1",
+				width: 1.8
+			}, y)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "314",
+				y: "38",
+				textAnchor: "end",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#64748B",
+				children: "Uniform E"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "138",
+				y1: "126",
+				x2: "222",
+				y2: "74",
+				stroke: "#0F172A",
+				strokeWidth: "3.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "138",
+				cy: "126",
+				r: "10",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "222",
+				cy: "74",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 222,
+				y1: 74,
+				x2: 278,
+				y2: 74,
+				color: "#DC2626",
+				width: 2.4
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 138,
+				y1: 126,
+				x2: 82,
+				y2: 126,
+				color: "#2563EB",
+				width: 2.4
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "254",
+				y: "64",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "+qE"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "98",
+				y: "142",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "−qE"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "172",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "F_net = 0, τ = p × E (pE sin θ)"
+			})
+		] });
+		case "em-ef-dipole-nonuniform": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 38 42 Q 170 64 316 74",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 38,
+				y1: 100,
+				x2: 316,
+				y2: 100,
+				color: "#94A3B8",
+				width: 1.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 38 158 Q 170 136 316 126",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				x1: "116",
+				y1: "100",
+				x2: "232",
+				y2: "100",
+				stroke: "#0F172A",
+				strokeWidth: "3.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "116",
+				cy: "100",
+				r: "10",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "232",
+				cy: "100",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 116,
+				y1: 100,
+				x2: 76,
+				y2: 100,
+				color: "#2563EB",
+				width: 2.4
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 232,
+				y1: 100,
+				x2: 304,
+				y2: 100,
+				color: "#DC2626",
+				width: 2.8
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "92",
+				y: "88",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#2563EB",
+				children: "qE(x₁)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "272",
+				y: "88",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#DC2626",
+				children: "qE(x₂) > qE(x₁)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "172",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "Net pull F = (p · ∇)E toward stronger E"
+			})
+		] });
+		case "em-ef-field-lines": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "110",
+				cy: "100",
+				r: "11",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "110",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "+q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "250",
+				cy: "100",
+				r: "11",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "250",
+				y: "104",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#FFF",
+				children: "−q"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 122,
+				y1: 100,
+				x2: 236,
+				y2: 100,
+				color: "#0284C7",
+				width: 2
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 115 89 Q 180 44 245 89",
+				fill: "none",
+				stroke: "#0284C7",
+				strokeWidth: "1.9"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 112 88 Q 180 18 248 88",
+				fill: "none",
+				stroke: "#0284C7",
+				strokeWidth: "1.9"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 115 111 Q 180 156 245 111",
+				fill: "none",
+				stroke: "#0284C7",
+				strokeWidth: "1.9"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 112 112 Q 180 182 248 112",
+				fill: "none",
+				stroke: "#0284C7",
+				strokeWidth: "1.9"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "184,54 176,50 176,58",
+				fill: "#0284C7"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "184,146 176,142 176,150",
+				fill: "#0284C7"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "178",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "Tangent = Ê; starts on +, ends on −"
+			})
+		] });
+		case "em-ef-field-line-properties": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "24",
+				y: "34",
+				width: "144",
+				height: "128",
+				rx: "8",
+				fill: "#EFF6FF",
+				stroke: "#93C5FD"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "54",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#1E40AF",
+				children: "Density ∝ |E|"
+			}),
+			[
+				76,
+				92,
+				108,
+				124
+			].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 44,
+				y1: y,
+				x2: 148,
+				y2: y,
+				color: "#0284C7",
+				width: 1.8
+			}, y)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "96",
+				y: "146",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#1D4ED8",
+				children: "Closer lines = stronger E"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "192",
+				y: "34",
+				width: "144",
+				height: "128",
+				rx: "8",
+				fill: "#FEF2F2",
+				stroke: "#FCA5A5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "264",
+				y: "54",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#991B1B",
+				children: "Never Cross"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 216 126 Q 264 96 312 72",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 216 74 Q 264 96 312 126",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "264",
+				cy: "96",
+				r: "14",
+				fill: "none",
+				stroke: "#DC2626",
+				strokeDasharray: "3 2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "264",
+				y: "146",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fill: "#B91C1C",
+				children: "Unique E direction at P"
+			})
+		] });
+		case "em-ef-flux": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			[
+				62,
+				96,
+				130
+			].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 44,
+				y1: y,
+				x2: 304,
+				y2: y,
+				color: "#0284C7",
+				width: 2
+			}, y)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: "154,50 198,38 220,142 176,154",
+				fill: "#D1FAE5",
+				fillOpacity: "0.65",
+				stroke: "#059669",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: 187,
+				y1: 96,
+				x2: 244,
+				y2: 82,
+				color: "#059669",
+				width: 2.6
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "252",
+				y: "80",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#047857",
+				children: "n̂ (A)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "224",
+				y: "114",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "θ"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "176",
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: "#0369A1",
+				children: "Φ_E = ∫ E · dA = EA cos θ = Q_enc / ε₀"
+			})
+		] });
+		case "em-ef-visualization": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "110",
+				cy: "100",
+				r: "10",
+				fill: "#DC2626"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "250",
+				cy: "100",
+				r: "10",
+				fill: "#2563EB"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "110",
+				cy: "100",
+				r: "28",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "110",
+				cy: "100",
+				r: "48",
+				fill: "none",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "250",
+				cy: "100",
+				r: "28",
+				fill: "none",
+				stroke: "#94A3B8",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "250",
+				cy: "100",
+				r: "48",
+				fill: "none",
+				stroke: "#CBD5E1",
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 118 90 Q 180 42 242 90",
+				fill: "none",
+				stroke: "#0284C7",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M 118 110 Q 180 158 242 110",
+				fill: "none",
+				stroke: "#0284C7",
+				strokeWidth: "2.4"
+			}),
+			[
+				56,
+				180,
+				304
+			].map((x) => [46, 154].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+				x1: x - 8,
+				y1: y,
+				x2: x + 8,
+				y2: y,
+				color: "#059669",
+				width: 1.6
+			}, `${x}-${y}`))),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				x: "180",
+				y: "178",
+				textAnchor: "middle",
+				fontSize: "9.5",
+				fontWeight: "700",
+				fill: "#0F172A",
+				children: "Field arrows + streamlines ⊥ equipotentials"
+			})
+		] });
+		default: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: w / 2,
+			y: h / 2,
+			textAnchor: "middle",
+			fontSize: "12",
+			fill: "#64748B",
+			children: "Diagram preview unavailable"
+		});
+	}
+}
+function EmElectricFieldPracticeSvgContent({ diagram }) {
+	if (diagram.kind === "em-ef-superposition-triangle-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "68",
+			y1: "96",
+			x2: "294",
+			y2: "96",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "96",
+			y1: "22",
+			x2: "96",
+			y2: "170",
+			stroke: "#94A3B8",
+			strokeWidth: "1.5"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "96",
+			cy: "44",
+			r: "8.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "96",
+			cy: "148",
+			r: "8.5",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "222",
+			cy: "96",
+			r: "5",
+			fill: "#0F172A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "96",
+			y1: "44",
+			x2: "222",
+			y2: "96",
+			stroke: "#CBD5E1",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "96",
+			y1: "148",
+			x2: "222",
+			y2: "96",
+			stroke: "#CBD5E1",
+			strokeDasharray: "4 3"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+			x1: 222,
+			y1: 96,
+			x2: 284,
+			y2: 96,
+			color: "#0284C7",
+			width: 2.8
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "80",
+			y: "44",
+			textAnchor: "end",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "+4 μC (0, +0.3)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "80",
+			y: "152",
+			textAnchor: "end",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "+4 μC (0, −0.3)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "116",
+			textAnchor: "middle",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "P (0.4, 0)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "276",
+			y: "84",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0369A1",
+			children: "E_net"
+		})
+	] });
+	if (diagram.kind === "em-ef-dipole-torque-q") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		[
+			46,
+			96,
+			146
+		].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+			x1: 48,
+			y1: y,
+			x2: 292,
+			y2: y,
+			color: "#CBD5E1",
+			width: 1.8
+		}, y)),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "288",
+			y: "38",
+			textAnchor: "end",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#475569",
+			children: "E = 500 N/C (+x)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			x1: "126",
+			y1: "120",
+			x2: "214",
+			y2: "72",
+			stroke: "#0F172A",
+			strokeWidth: "3.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "126",
+			cy: "120",
+			r: "9",
+			fill: "#2563EB"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "214",
+			cy: "72",
+			r: "9",
+			fill: "#DC2626"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "116",
+			y: "138",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#1E40AF",
+			children: "−q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "220",
+			y: "68",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#991B1B",
+			children: "+q"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "192",
+			y: "110",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#059669",
+			children: "θ = 30°"
+		})
+	] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		[
+			54,
+			96,
+			138
+		].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+			x1: 48,
+			y1: y,
+			x2: 292,
+			y2: y,
+			color: "#0284C7",
+			width: 2
+		}, y)),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			points: "150,48 188,36 208,144 170,156",
+			fill: "#D1FAE5",
+			fillOpacity: "0.65",
+			stroke: "#059669",
+			strokeWidth: "2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLine, {
+			x1: 179,
+			y1: 96,
+			x2: 236,
+			y2: 62,
+			color: "#059669",
+			width: 2.5
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "242",
+			y: "60",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#047857",
+			children: "n̂ (A = 0.25 m²)"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "218",
+			y: "88",
+			fontSize: "10",
+			fontWeight: "700",
+			fill: "#0F172A",
+			children: "θ = 60°"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+			x: "68",
+			y: "42",
+			fontSize: "9.5",
+			fontWeight: "700",
+			fill: "#0369A1",
+			children: "E = 800 N/C"
+		})
+	] });
+}
 // src/components/equations/VectorDiagramSvg.tsx
 function SvgArrow({ x1, y1, x2, y2, color, strokeWidth = 2.5, dashed = false, id }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("marker", {
@@ -156591,6 +163973,8 @@ function TopicDiagramSvg({ spec }) {
 	const isVariationalGeometric = VARIATIONAL_GEOMETRIC_DIAGRAM_KINDS.has(spec.kind);
 	const isEmIntro = EM_INTRO_DIAGRAM_KINDS.has(spec.kind);
 	const isEmMathTools = EM_MATH_TOOLS_DIAGRAM_KINDS.has(spec.kind);
+	const isEmCoulomb = EM_COULOMB_DIAGRAM_KINDS.has(spec.kind);
+	const isEmElectricField = EM_ELECTRIC_FIELD_DIAGRAM_KINDS.has(spec.kind);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: "rounded-lg border border-slate-200 bg-white p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
@@ -156758,6 +164142,14 @@ function TopicDiagramSvg({ spec }) {
 					w,
 					h
 				}) : isEmMathTools ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmMathToolsTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isEmCoulomb ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmCoulombTopicSvgContent, {
+					kind: spec.kind,
+					w,
+					h
+				}) : isEmElectricField ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmElectricFieldTopicSvgContent, {
 					kind: spec.kind,
 					w,
 					h
@@ -158526,7 +165918,9 @@ function PracticeDiagramSvg({ diagram }) {
 					(diagram.kind === "ocm-ince-strutt-q" || diagram.kind === "ocm-duffing-vdp-q" || diagram.kind === "ocm-floquet-unit-circle-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OscillatingCoupledPracticeSvgContent, { diagram }),
 					(diagram.kind === "vgm-jacobi-metric-q" || diagram.kind === "vgm-routhian-effective-q" || diagram.kind === "vgm-hannay-holonomy-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VariationalGeometricPracticeSvgContent, { diagram }),
 					(diagram.kind === "em-intro-charge-transfer-q" || diagram.kind === "em-intro-coulomb-lorentz-q" || diagram.kind === "em-intro-relativistic-boost-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmIntroPracticeSvgContent, { diagram }),
-					(diagram.kind === "em-math-flux-gauss-q" || diagram.kind === "em-math-spherical-jacobian-q" || diagram.kind === "em-math-laplace-bvp-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmMathToolsPracticeSvgContent, { diagram })
+					(diagram.kind === "em-math-flux-gauss-q" || diagram.kind === "em-math-spherical-jacobian-q" || diagram.kind === "em-math-laplace-bvp-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmMathToolsPracticeSvgContent, { diagram }),
+					(diagram.kind === "em-coulomb-charging-spheres-q" || diagram.kind === "em-coulomb-triangle-superposition-q" || diagram.kind === "em-coulomb-hanging-equilibrium-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmCoulombPracticeSvgContent, { diagram }),
+					(diagram.kind === "em-ef-superposition-triangle-q" || diagram.kind === "em-ef-dipole-torque-q" || diagram.kind === "em-ef-tilted-flux-q") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmElectricFieldPracticeSvgContent, { diagram })
 				]
 			})
 		});
@@ -158642,7 +166036,7 @@ function VectorsChapterPage({ chapterId, initialTopicId, completedTopicIds, onTo
 	const topics = getTopicsForChapter(chapter.id);
 	const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
 	const subjectTitle = getSubjectById(chapter.subjectId)?.title ?? "Classical Mechanics";
-	const labName = chapter.id === "em-math-tools" ? "E&M Math Tools Lab" : chapter.id === "em-intro" ? "Intro to E&M Lab" : chapter.id === "variational-geometric-mechanics" ? "Variational & Geometric Lab" : chapter.id === "oscillating-coupled-mechanics" ? "Oscillating & Coupled Lab" : chapter.id === "contact-impact-mechanics" ? "Contact & Impact Lab" : chapter.id === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : chapter.id === "celestial-mechanics" ? "Celestial Mechanics Lab" : chapter.id === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : chapter.id === "numerical-methods" ? "Numerical Methods Lab" : chapter.id === "statistical-mechanics" ? "Statistical Mechanics Lab" : chapter.id === "special-relativity" ? "Special Relativity Lab" : chapter.id === "continuum-mechanics" ? "Continuum Mechanics Lab" : chapter.id === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : chapter.id === "perturbation-theory" ? "Perturbation Theory Lab" : chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
+	const labName = chapter.id === "em-electric-field" ? "Electric Field Lab" : chapter.id === "em-coulomb" ? "Electric Charge & Coulomb's Law Lab" : chapter.id === "em-math-tools" ? "E&M Math Tools Lab" : chapter.id === "em-intro" ? "Intro to E&M Lab" : chapter.id === "variational-geometric-mechanics" ? "Variational & Geometric Lab" : chapter.id === "oscillating-coupled-mechanics" ? "Oscillating & Coupled Lab" : chapter.id === "contact-impact-mechanics" ? "Contact & Impact Lab" : chapter.id === "advanced-rigid-body-dynamics" ? "Advanced Rigid-Body Lab" : chapter.id === "celestial-mechanics" ? "Celestial Mechanics Lab" : chapter.id === "molecular-dynamics" ? "Classical Molecular Dynamics Lab" : chapter.id === "numerical-methods" ? "Numerical Methods Lab" : chapter.id === "statistical-mechanics" ? "Statistical Mechanics Lab" : chapter.id === "special-relativity" ? "Special Relativity Lab" : chapter.id === "continuum-mechanics" ? "Continuum Mechanics Lab" : chapter.id === "nonlinear-dynamics-chaos" ? "Nonlinear Dynamics & Chaos Lab" : chapter.id === "perturbation-theory" ? "Perturbation Theory Lab" : chapter.id === "hamiltonian-mechanics" ? "Hamiltonian Mechanics Lab" : chapter.id === "symmetry-conservation" ? "Symmetry & Conservation Lab" : chapter.id === "lagrangian-mechanics" ? "Lagrangian Mechanics Lab" : chapter.id === "calculus-of-variations" ? "Calculus of Variations Lab" : chapter.id === "accelerating-frames" ? "Accelerating Frames Lab" : chapter.id === "mechanical-waves" ? "Mechanical Waves Lab" : chapter.id === "coupled-oscillations" ? "Coupled Oscillations Lab" : chapter.id === "damped-forced-oscillations" ? "Damped & Forced Oscillations Lab" : chapter.id === "oscillations" ? "Simple Harmonic Motion Lab" : chapter.id === "orbital-mechanics" ? "Orbital Mechanics Lab" : chapter.id === "central-force-motion" ? "Central-Force Lab" : chapter.id === "gravitation" ? "Gravitation Lab" : chapter.id === "elasticity" ? "Elasticity Lab" : chapter.id === "statics" ? "Statics Lab" : chapter.id === "rigid-body-dynamics" ? "Rigid-Body Dynamics Lab" : chapter.id === "moment-of-inertia" ? "Moment of Inertia Lab" : chapter.id === "torque-angular-momentum" ? "Torque & Angular Momentum Lab" : chapter.id === "rotational-motion" ? "Rotational Kinematics Lab" : chapter.id === "momentum" ? "Momentum & Collisions Lab" : chapter.id === "work-energy" ? "Work, Energy & Power Lab" : chapter.id === "common-forces" ? "Common Forces Lab" : chapter.id === "dynamics" ? "Newton's Laws Lab" : chapter.id === "circular-motion" ? "Circular Motion Lab" : chapter.id === "kinematics-2d" ? "2D Kinematics Lab" : chapter.id === "kinematics" ? "1D Kinematics Lab" : "Vector Lab";
 	const defaultSimId = chapter.simulationIds[0] ?? "representation";
 	const [selectedTopicId, setSelectedTopicId] = (0, import_react.useState)(initialTopicId ?? null);
 	const [checkChoice, setCheckChoice] = (0, import_react.useState)(null);
@@ -196576,7 +203970,7 @@ function Vector3DCanvas({ vectors, showGrid, showAxisLabels, showParallelogram =
 	});
 }
 // src/simulations/vector/VectorLab.tsx
-var DEFAULT_DISPLAY$39 = {
+var DEFAULT_DISPLAY$41 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -196586,7 +203980,7 @@ var DEFAULT_DISPLAY$39 = {
 };
 function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const simConfig = getSimulationById(activeSimId) ?? SIMULATIONS[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$39);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$41);
 	const [repMag, setRepMag] = (0, import_react.useState)(5);
 	const [repAngle, setRepAngle] = (0, import_react.useState)(37);
 	const [vecA, setVecA] = (0, import_react.useState)({
@@ -196645,7 +204039,7 @@ function VectorLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		resSpeed
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$39);
+		setDisplayOptions(DEFAULT_DISPLAY$41);
 		if (activeSimId === "representation" || activeSimId === "resolution") {
 			setRepMag(5);
 			setRepAngle(37);
@@ -199065,7 +206459,7 @@ function KinematicsCanvas({ mode, x0, v0, a0, jerk, tMax, tNow, t1, t2, integral
 	});
 }
 // src/simulations/kinematics/KinematicsLab.tsx
-var DEFAULT_DISPLAY$38 = {
+var DEFAULT_DISPLAY$40 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -199076,7 +206470,7 @@ var DEFAULT_DISPLAY$38 = {
 function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const kinematicsSims = SIMULATIONS.filter((s) => s.chapterId === "kinematics");
 	const simConfig = kinematicsSims.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics-motion") ?? kinematicsSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$38);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$40);
 	const [x0, setX0] = (0, import_react.useState)(0);
 	const [v0, setV0] = (0, import_react.useState)(4);
 	const [a0, setA0] = (0, import_react.useState)(2);
@@ -199114,7 +206508,7 @@ function KinematicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$38);
+		setDisplayOptions(DEFAULT_DISPLAY$40);
 		setIsPlaying(false);
 		setX0(0);
 		setT1(1);
@@ -199874,7 +207268,7 @@ function drawVectorArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = f
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$9(ctx, x, y, text, color, align = "left") {
+function drawBadge$10(ctx, x, y, text, color, align = "left") {
 	ctx.save();
 	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -200048,8 +207442,8 @@ function Kinematics2DCanvas(props) {
 				drawVectorArrow(ctx, pNow.x, pNow.y, parTip.x, parTip.y, "#D97706", 2, true);
 				drawVectorArrow(ctx, pNow.x, pNow.y, perpTip.x, perpTip.y, "#4F46E5", 2, true);
 				if (showLabels) {
-					drawBadge$9(ctx, parTip.x + 8, parTip.y - 8, "a∥", "#B45309");
-					drawBadge$9(ctx, perpTip.x + 8, perpTip.y + 8, "a⊥", "#4F46E5");
+					drawBadge$10(ctx, parTip.x + 8, parTip.y - 8, "a∥", "#B45309");
+					drawBadge$10(ctx, perpTip.x + 8, perpTip.y + 8, "a⊥", "#4F46E5");
 				}
 			}
 			ctx.fillStyle = "#0F172A";
@@ -200060,11 +207454,11 @@ function Kinematics2DCanvas(props) {
 			ctx.lineWidth = 2;
 			ctx.stroke();
 			if (showLabels) {
-				drawBadge$9(ctx, p1.x - 6, p1.y - 12, `t₁=${formatNum(t1, 1)}s`, "#475569", "right");
-				drawBadge$9(ctx, p2.x + 6, p2.y - 12, `t₂=${formatNum(t2, 1)}s`, "#475569", "left");
-				if (showResultant) drawBadge$9(ctx, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 12, "Δr", "#6D28D9", "center");
-				drawBadge$9(ctx, vTip.x + 8, vTip.y, "v(t)", "#047857");
-				drawBadge$9(ctx, aTip.x + 8, aTip.y, "a", "#B91C1C");
+				drawBadge$10(ctx, p1.x - 6, p1.y - 12, `t₁=${formatNum(t1, 1)}s`, "#475569", "right");
+				drawBadge$10(ctx, p2.x + 6, p2.y - 12, `t₂=${formatNum(t2, 1)}s`, "#475569", "left");
+				if (showResultant) drawBadge$10(ctx, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 12, "Δr", "#6D28D9", "center");
+				drawBadge$10(ctx, vTip.x + 8, vTip.y, "v(t)", "#047857");
+				drawBadge$10(ctx, aTip.x + 8, aTip.y, "a", "#B91C1C");
 			}
 		} else if (mode === "projectile") {
 			const summary = projectileFlightSummary(launchSpeed, launchAngleDeg, launchHeight, gravity);
@@ -200172,8 +207566,8 @@ function Kinematics2DCanvas(props) {
 			ctx.arc(landPx.x, landPx.y, 4, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge$9(ctx, apexPx.x, Math.max(18, apexPx.y - 24), `H = ${formatNum(summary.maxHeight, 1)} m`, "#1D4ED8", "center");
-				drawBadge$9(ctx, landPx.x, groundY + 18, `R = ${formatNum(summary.horizontalRange, 1)} m`, "#0F172A", "center");
+				drawBadge$10(ctx, apexPx.x, Math.max(18, apexPx.y - 24), `H = ${formatNum(summary.maxHeight, 1)} m`, "#1D4ED8", "center");
+				drawBadge$10(ctx, landPx.x, groundY + 18, `R = ${formatNum(summary.horizontalRange, 1)} m`, "#0F172A", "center");
 			}
 			const clampedT = Math.min(tNow, summary.timeOfFlight);
 			const cur = projectileStateAtTime(launchSpeed, launchAngleDeg, launchHeight, gravity, clampedT);
@@ -200206,10 +207600,10 @@ function Kinematics2DCanvas(props) {
 			ctx.stroke();
 			if (showLabels) {
 				if (showComponents) {
-					drawBadge$9(ctx, vxEnd.x + 6, vxEnd.y, `vx=${formatNum(cur.vx, 1)}`, "#047857");
-					if (Math.abs(cur.vy) > .3) drawBadge$9(ctx, vyEnd.x - 8, vyEnd.y, `vy=${formatNum(cur.vy, 1)}`, "#B45309", "right");
+					drawBadge$10(ctx, vxEnd.x + 6, vxEnd.y, `vx=${formatNum(cur.vx, 1)}`, "#047857");
+					if (Math.abs(cur.vy) > .3) drawBadge$10(ctx, vyEnd.x - 8, vyEnd.y, `vy=${formatNum(cur.vy, 1)}`, "#B45309", "right");
 				}
-				drawBadge$9(ctx, curPx.x, curPx.y + 44, "g", "#B91C1C", "center");
+				drawBadge$10(ctx, curPx.x, curPx.y + 44, "g", "#B91C1C", "center");
 			}
 		} else if (mode === "circular") {
 			const cx = w / 2;
@@ -200328,13 +207722,13 @@ function Kinematics2DCanvas(props) {
 			if (showLabels) {
 				const rMidX = cx + st.x * meterToPx * .45;
 				const rMidY = cy - st.y * meterToPx * .45;
-				drawBadge$9(ctx, rMidX + 12, rMidY + 12, `R=${formatNum(radius, 1)}m`, "#475569", "left");
-				drawBadge$9(ctx, vTip.x + 6, vTip.y, `v=${formatNum(st.speed, 1)}`, "#047857");
+				drawBadge$10(ctx, rMidX + 12, rMidY + 12, `R=${formatNum(radius, 1)}m`, "#475569", "left");
+				drawBadge$10(ctx, vTip.x + 6, vTip.y, `v=${formatNum(st.speed, 1)}`, "#047857");
 				if (showComponents) {
-					drawBadge$9(ctx, acTip.x - 8, acTip.y - 12, `ac=${formatNum(st.ac, 1)}`, "#B91C1C", "right");
-					if (Math.abs(st.at) > .05) drawBadge$9(ctx, atTip.x + 6, atTip.y - 10, `at=${formatNum(st.at, 1)}`, "#B45309");
+					drawBadge$10(ctx, acTip.x - 8, acTip.y - 12, `ac=${formatNum(st.ac, 1)}`, "#B91C1C", "right");
+					if (Math.abs(st.at) > .05) drawBadge$10(ctx, atTip.x + 6, atTip.y - 10, `at=${formatNum(st.at, 1)}`, "#B45309");
 				}
-				if (showResultant && Math.abs(st.at) > .05) drawBadge$9(ctx, aNetTip.x, aNetTip.y - 12, `|a|=${formatNum(st.aTotal, 1)}`, "#4F46E5", "center");
+				if (showResultant && Math.abs(st.at) > .05) drawBadge$10(ctx, aNetTip.x, aNetTip.y - 12, `|a|=${formatNum(st.aTotal, 1)}`, "#4F46E5", "center");
 			}
 		} else {
 			const summary = riverCrossingSummary(riverWidth, boatSpeed, upstreamAngleDeg, currentSpeed);
@@ -200386,7 +207780,7 @@ function Kinematics2DCanvas(props) {
 			ctx.fillStyle = "#0F172A";
 			ctx.fillRect(startX - 10, 70, 20, 6);
 			if (showAxisLabels) {
-				drawBadge$9(ctx, startX, 54, "Target Dock (0 drift)", "#334155", "center");
+				drawBadge$10(ctx, startX, 54, "Target Dock (0 drift)", "#334155", "center");
 				ctx.fillStyle = "#475569";
 				ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
 				ctx.fillText(`River Width W = ${formatNum(riverWidth, 0)} m`, 18, 94);
@@ -200441,11 +207835,11 @@ function Kinematics2DCanvas(props) {
 			ctx.restore();
 			if (showLabels) {
 				if (showComponents) {
-					drawBadge$9(ctx, (bx + bwTip.x) / 2 - 10, (by + bwTip.y) / 2, "v_BW", "#1D4ED8", "right");
-					drawBadge$9(ctx, (bwTip.x + wgTip.x) / 2, bwTip.y - 12, "v_WG", "#047857", "center");
+					drawBadge$10(ctx, (bx + bwTip.x) / 2 - 10, (by + bwTip.y) / 2, "v_BW", "#1D4ED8", "right");
+					drawBadge$10(ctx, (bwTip.x + wgTip.x) / 2, bwTip.y - 12, "v_WG", "#047857", "center");
 				}
-				if (showResultant) drawBadge$9(ctx, bgTip.x + 8, bgTip.y, `v_BG=${formatNum(summary.groundSpeed, 1)}`, "#B91C1C");
-				if (Number.isFinite(summary.downstreamDrift)) drawBadge$9(ctx, Math.max(60, Math.min(w - 70, landX)), 70, `Drift: ${formatNum(summary.downstreamDrift, 1)} m`, "#B91C1C", "center");
+				if (showResultant) drawBadge$10(ctx, bgTip.x + 8, bgTip.y, `v_BG=${formatNum(summary.groundSpeed, 1)}`, "#B91C1C");
+				if (Number.isFinite(summary.downstreamDrift)) drawBadge$10(ctx, Math.max(60, Math.min(w - 70, landX)), 70, `Drift: ${formatNum(summary.downstreamDrift, 1)} m`, "#B91C1C", "center");
 			}
 		}
 		ctx.restore();
@@ -200495,7 +207889,7 @@ function Kinematics2DCanvas(props) {
 	});
 }
 // src/simulations/kinematics2d/Kinematics2DLab.tsx
-var DEFAULT_DISPLAY$37 = {
+var DEFAULT_DISPLAY$39 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -200506,7 +207900,7 @@ var DEFAULT_DISPLAY$37 = {
 function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims2D = SIMULATIONS.filter((s) => s.chapterId === "kinematics-2d");
 	const simConfig = sims2D.find((s) => s.id === activeSimId) ?? getSimulationById("kinematics2d-projectile") ?? sims2D[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$37);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$39);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -200560,7 +207954,7 @@ function Kinematics2DLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$37);
+		setDisplayOptions(DEFAULT_DISPLAY$39);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "kinematics2d-vectors") {
@@ -201441,7 +208835,7 @@ function conicOrbitRadius(eccentricity, semiLatusRectum, thetaRad) {
 	return semiLatusRectum / denom;
 }
 // src/simulations/circular/CircularMotionCanvas.tsx
-function drawArrow$26(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$28(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -201467,7 +208861,7 @@ function drawArrow$26(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = fals
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$8(ctx, x, y, text, color, align = "left") {
+function drawBadge$9(ctx, x, y, text, color, align = "left") {
 	ctx.save();
 	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -201587,27 +208981,27 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const p1y = oy - rPx * Math.sin(theta1);
 			const p2x = ox + rPx * Math.cos(theta2);
 			const p2y = oy - rPx * Math.sin(theta2);
-			drawArrow$26(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
+			drawArrow$28(ctx, ox, oy, p1x, p1y, "#1D4ED8", 2.4);
 			if (showResultant) {
-				drawArrow$26(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
-				drawArrow$26(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
+				drawArrow$28(ctx, ox, oy, p2x, p2y, "#94A3B8", 1.8, true);
+				drawArrow$28(ctx, p1x, p1y, p2x, p2y, "#DC2626", 2.5);
 				if (showLabels) {
 					const midX = (p1x + p2x) / 2;
 					const midY = (p1y + p2y) / 2;
 					const inDx = ox - midX;
 					const inDy = oy - midY;
 					const inLen = Math.max(1e-4, Math.hypot(inDx, inDy));
-					drawBadge$8(ctx, midX + inDx / inLen * 20, midY + inDy / inLen * 20, "Δr chord", "#DC2626", "center");
+					drawBadge$9(ctx, midX + inDx / inLen * 20, midY + inDy / inLen * 20, "Δr chord", "#DC2626", "center");
 				}
 			}
 			const { rHat, thetaHat } = polarUnitVectors(theta1);
 			const basisLen = sideBySide ? 44 : 38;
 			if (showComponents) {
-				drawArrow$26(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
-				drawArrow$26(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
+				drawArrow$28(ctx, p1x, p1y, p1x + rHat.x * basisLen, p1y - rHat.y * basisLen, "#0EA5E9", 2.6);
+				drawArrow$28(ctx, p1x, p1y, p1x + thetaHat.x * basisLen, p1y - thetaHat.y * basisLen, "#059669", 2.6);
 				if (showLabels) {
-					drawBadge$8(ctx, p1x + rHat.x * (basisLen + 14), p1y - rHat.y * (basisLen + 14), "r̂", "#0284C7", "center");
-					drawBadge$8(ctx, p1x + thetaHat.x * (basisLen + 15), p1y - thetaHat.y * (basisLen + 15), "θ̂", "#059669", "center");
+					drawBadge$9(ctx, p1x + rHat.x * (basisLen + 14), p1y - rHat.y * (basisLen + 14), "r̂", "#0284C7", "center");
+					drawBadge$9(ctx, p1x + thetaHat.x * (basisLen + 15), p1y - thetaHat.y * (basisLen + 15), "θ̂", "#059669", "center");
 				}
 			}
 			ctx.fillStyle = "#0F172A";
@@ -201621,7 +209015,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			if (showLabels) {
 				const midRx = (ox + p1x) / 2;
 				const midRy = (oy + p1y) / 2;
-				drawBadge$8(ctx, midRx + thetaHat.x * -16, midRy - thetaHat.y * -16, `r = ${formatNum(radius, 1)} m`, "#1D4ED8", "center");
+				drawBadge$9(ctx, midRx + thetaHat.x * -16, midRy - thetaHat.y * -16, `r = ${formatNum(radius, 1)} m`, "#1D4ED8", "center");
 			}
 			const b1 = polarUnitVectors(theta1).thetaHat;
 			const b2 = polarUnitVectors(theta2).thetaHat;
@@ -201649,12 +209043,12 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const v1y = vy0 - sign * b1.y * vLen;
 				const v2x = vx0 + sign * b2.x * vLen;
 				const v2y = vy0 - sign * b2.y * vLen;
-				drawArrow$26(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
-				drawArrow$26(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
-				drawArrow$26(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
-				drawBadge$8(ctx, v1x + sign * b1.x * 12, v1y - sign * b1.y * 12, "v₁", "#059669", "center");
-				drawBadge$8(ctx, v2x + sign * b2.x * 12, v2y - sign * b2.y * 12, "v₂", "#0284C7", "center");
-				drawBadge$8(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv → −r̂", "#DC2626", "center");
+				drawArrow$28(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$28(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$28(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawBadge$9(ctx, v1x + sign * b1.x * 12, v1y - sign * b1.y * 12, "v₁", "#059669", "center");
+				drawBadge$9(ctx, v2x + sign * b2.x * 12, v2y - sign * b2.y * 12, "v₂", "#0284C7", "center");
+				drawBadge$9(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv → −r̂", "#DC2626", "center");
 				const ux0 = panelX + panelW * .5;
 				const uy0 = h * .77;
 				ctx.strokeStyle = "#CBD5E1";
@@ -201662,9 +209056,9 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.beginPath();
 				ctx.arc(ux0, uy0, 34, 0, Math.PI * 2);
 				ctx.stroke();
-				drawArrow$26(ctx, ux0, uy0, ux0 + rHat.x * 34, uy0 - rHat.y * 34, "#0284C7", 2.2);
-				drawArrow$26(ctx, ux0, uy0, ux0 + thetaHat.x * 34, uy0 - thetaHat.y * 34, "#059669", 2.2);
-				drawBadge$8(ctx, panelX + panelW * .5, h - 28, "dr̂/dt = ω θ̂   ·   dθ̂/dt = −ω r̂", "#334155", "center");
+				drawArrow$28(ctx, ux0, uy0, ux0 + rHat.x * 34, uy0 - rHat.y * 34, "#0284C7", 2.2);
+				drawArrow$28(ctx, ux0, uy0, ux0 + thetaHat.x * 34, uy0 - thetaHat.y * 34, "#059669", 2.2);
+				drawBadge$9(ctx, panelX + panelW * .5, h - 28, "dr̂/dt = ω θ̂   ·   dθ̂/dt = −ω r̂", "#334155", "center");
 			} else {
 				const topY = plotH + 8;
 				const panelH = h - topY - 12;
@@ -201692,13 +209086,13 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const v1y = vy0 - sign * b1.y * vLen;
 				const v2x = vx0 + sign * b2.x * vLen;
 				const v2y = vy0 - sign * b2.y * vLen;
-				drawArrow$26(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
-				drawArrow$26(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
-				drawArrow$26(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
-				drawBadge$8(ctx, v1x + sign * b1.x * 13, v1y - sign * b1.y * 13, "v₁", "#059669", "center");
-				drawBadge$8(ctx, v2x + sign * b2.x * 13, v2y - sign * b2.y * 13, "v₂", "#0284C7", "center");
-				drawBadge$8(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv", "#DC2626", "center");
-				drawBadge$8(ctx, leftX + cardW * .5, topY + panelH - 18, "|Δv| ≈ v Δθ", "#DC2626", "center");
+				drawArrow$28(ctx, vx0, vy0, v1x, v1y, "#059669", 2.4);
+				drawArrow$28(ctx, vx0, vy0, v2x, v2y, "#0EA5E9", 2.4);
+				drawArrow$28(ctx, v1x, v1y, v2x, v2y, "#DC2626", 2.6);
+				drawBadge$9(ctx, v1x + sign * b1.x * 13, v1y - sign * b1.y * 13, "v₁", "#059669", "center");
+				drawBadge$9(ctx, v2x + sign * b2.x * 13, v2y - sign * b2.y * 13, "v₂", "#0284C7", "center");
+				drawBadge$9(ctx, (v1x + v2x) / 2, (v1y + v2y) / 2 - 15, "Δv", "#DC2626", "center");
+				drawBadge$9(ctx, leftX + cardW * .5, topY + panelH - 18, "|Δv| ≈ v Δθ", "#DC2626", "center");
 				ctx.fillStyle = "#F8FAFC";
 				ctx.strokeStyle = "#E2E8F0";
 				ctx.lineWidth = 1;
@@ -201720,11 +209114,11 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.beginPath();
 				ctx.arc(ux0, uy0, uRad, 0, Math.PI * 2);
 				ctx.stroke();
-				drawArrow$26(ctx, ux0, uy0, ux0 + rHat.x * uRad, uy0 - rHat.y * uRad, "#0284C7", 2.4);
-				drawArrow$26(ctx, ux0, uy0, ux0 + thetaHat.x * uRad, uy0 - thetaHat.y * uRad, "#059669", 2.4);
-				drawBadge$8(ctx, ux0 + rHat.x * (uRad + 14), uy0 - rHat.y * (uRad + 14), "r̂", "#0284C7", "center");
-				drawBadge$8(ctx, ux0 + thetaHat.x * (uRad + 14), uy0 - thetaHat.y * (uRad + 14), "θ̂", "#059669", "center");
-				drawBadge$8(ctx, rightX + cardW * .5, topY + panelH - 18, "dr̂/dt = ωθ̂ · dθ̂/dt = −ωr̂", "#334155", "center");
+				drawArrow$28(ctx, ux0, uy0, ux0 + rHat.x * uRad, uy0 - rHat.y * uRad, "#0284C7", 2.4);
+				drawArrow$28(ctx, ux0, uy0, ux0 + thetaHat.x * uRad, uy0 - thetaHat.y * uRad, "#059669", 2.4);
+				drawBadge$9(ctx, ux0 + rHat.x * (uRad + 14), uy0 - rHat.y * (uRad + 14), "r̂", "#0284C7", "center");
+				drawBadge$9(ctx, ux0 + thetaHat.x * (uRad + 14), uy0 - thetaHat.y * (uRad + 14), "θ̂", "#059669", "center");
+				drawBadge$9(ctx, rightX + cardW * .5, topY + panelH - 18, "dr̂/dt = ωθ̂ · dθ̂/dt = −ωr̂", "#334155", "center");
 			}
 			return;
 		}
@@ -201755,12 +209149,12 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			ctx.stroke();
 			const velScale = sideBySide ? 6.5 : 4.2;
 			const accScale = sideBySide ? 3.2 : 2.1;
-			drawArrow$26(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
+			drawArrow$28(ctx, px, py, px + comp.vVec.x * velScale, py - comp.vVec.y * velScale, "#059669", 2.6);
 			if (showComponents) {
-				drawArrow$26(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
-				drawArrow$26(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
+				drawArrow$28(ctx, px, py, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale, "#DC2626", 2.4);
+				drawArrow$28(ctx, px, py, px + comp.aTangentialVec.x * accScale, py - comp.aTangentialVec.y * accScale, "#D97706", 2.4);
 			}
-			if (showResultant) drawArrow$26(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
+			if (showResultant) drawArrow$28(ctx, px, py, px + comp.aNetVec.x * accScale, py - comp.aNetVec.y * accScale, "#4F46E5", 2.8);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
@@ -201769,14 +209163,14 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const vTipX = px + comp.vVec.x * velScale;
 				const vTipY = py - comp.vVec.y * velScale;
 				const vMag = Math.max(1e-4, Math.hypot(comp.vVec.x, comp.vVec.y));
-				drawBadge$8(ctx, vTipX + comp.vVec.x / vMag * 14, vTipY - comp.vVec.y / vMag * 14, "v", "#059669", "center");
+				drawBadge$9(ctx, vTipX + comp.vVec.x / vMag * 14, vTipY - comp.vVec.y / vMag * 14, "v", "#059669", "center");
 				const hasTangential = Math.abs(comp.aTangentialScalar) > .15;
 				if (showComponents && hasTangential) {
-					drawBadge$8(ctx, px + comp.aRadialVec.x * accScale - 6, py - comp.aRadialVec.y * accScale + 14, "a_r", "#DC2626", "center");
-					drawBadge$8(ctx, px + comp.aTangentialVec.x * accScale + 10, py - comp.aTangentialVec.y * accScale - 8, "a_θ", "#D97706");
-					if (showResultant) drawBadge$8(ctx, px + comp.aNetVec.x * accScale + 12, py - comp.aNetVec.y * accScale + 10, "a", "#4F46E5");
-				} else if (showResultant) drawBadge$8(ctx, px + comp.aNetVec.x * accScale + 12, py - comp.aNetVec.y * accScale + 6, showComponents ? "a = a_r" : "a", "#4F46E5");
-				else if (showComponents) drawBadge$8(ctx, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale + 14, "a_r", "#DC2626", "center");
+					drawBadge$9(ctx, px + comp.aRadialVec.x * accScale - 6, py - comp.aRadialVec.y * accScale + 14, "a_r", "#DC2626", "center");
+					drawBadge$9(ctx, px + comp.aTangentialVec.x * accScale + 10, py - comp.aTangentialVec.y * accScale - 8, "a_θ", "#D97706");
+					if (showResultant) drawBadge$9(ctx, px + comp.aNetVec.x * accScale + 12, py - comp.aNetVec.y * accScale + 10, "a", "#4F46E5");
+				} else if (showResultant) drawBadge$9(ctx, px + comp.aNetVec.x * accScale + 12, py - comp.aNetVec.y * accScale + 6, showComponents ? "a = a_r" : "a", "#4F46E5");
+				else if (showComponents) drawBadge$9(ctx, px + comp.aRadialVec.x * accScale, py - comp.aRadialVec.y * accScale + 14, "a_r", "#DC2626", "center");
 			}
 			const gx0 = sideBySide ? plotW + 18 : 14;
 			const gw = w - gx0 - 14;
@@ -201923,9 +209317,9 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			ctx.lineTo(axZTop.x, axZTop.y);
 			ctx.stroke();
 			if (showAxisLabels) {
-				drawBadge$8(ctx, axX.x + 8, axX.y, "+x", "#64748B");
-				drawBadge$8(ctx, axY.x + 8, axY.y, "+y", "#64748B");
-				drawBadge$8(ctx, axZTop.x + 10, axZTop.y, "+z (k̂)", "#334155");
+				drawBadge$9(ctx, axX.x + 8, axX.y, "+x", "#64748B");
+				drawBadge$9(ctx, axY.x + 8, axY.y, "+y", "#64748B");
+				drawBadge$9(ctx, axZTop.x + 10, axZTop.y, "+z (k̂)", "#334155");
 			}
 			const theta = omega * tNow;
 			const r3 = {
@@ -201936,7 +209330,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const base3d = rightHandCircular3D(rPerp, theta, omega, alphaZ);
 			const rPt = project(r3.x, r3.y, r3.z);
 			const centerRingPt = project(0, 0, zRing);
-			drawArrow$26(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
+			drawArrow$28(ctx, o.x, o.y, rPt.x, rPt.y, "#2563EB", 2.4);
 			if (Math.abs(zRing) > .05) {
 				ctx.strokeStyle = "#93C5FD";
 				ctx.lineWidth = 1.4;
@@ -201948,32 +209342,32 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				ctx.setLineDash([]);
 			}
 			const omegaTip = project(0, 0, Math.max(-3.2, Math.min(4, omega * .9)));
-			drawArrow$26(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
+			drawArrow$28(ctx, o.x, o.y, omegaTip.x, omegaTip.y, "#7C3AED", 3.2);
 			if (Math.abs(alphaZ) > .05) {
 				const aBase = project(.28, 0, 0);
 				const aTip = project(.28, 0, Math.max(-3, Math.min(3.8, alphaZ * .8)));
-				drawArrow$26(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
-				if (showLabels) drawBadge$8(ctx, aTip.x + 10, aTip.y, "α", "#D97706");
+				drawArrow$28(ctx, aBase.x, aBase.y, aTip.x, aTip.y, "#D97706", 2.6);
+				if (showLabels) drawBadge$9(ctx, aTip.x + 10, aTip.y, "α", "#D97706");
 			}
 			const vScale = .36;
 			const vTip = project(r3.x + base3d.v3.x * vScale, r3.y + base3d.v3.y * vScale, r3.z);
-			drawArrow$26(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
+			drawArrow$28(ctx, rPt.x, rPt.y, vTip.x, vTip.y, "#059669", 2.8);
 			if (showComponents) {
 				const acScale = .16;
 				const acTip = project(r3.x + base3d.aCentripetal3.x * acScale, r3.y + base3d.aCentripetal3.y * acScale, r3.z);
-				drawArrow$26(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
-				if (showLabels) drawBadge$8(ctx, acTip.x - 14, acTip.y - 12, "ω × v", "#DC2626", "center");
+				drawArrow$28(ctx, rPt.x, rPt.y, acTip.x, acTip.y, "#DC2626", 2.4);
+				if (showLabels) drawBadge$9(ctx, acTip.x - 14, acTip.y - 12, "ω × v", "#DC2626", "center");
 			}
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(rPt.x, rPt.y, 5.5, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge$8(ctx, omegaTip.x - 12, omegaTip.y, "ω (RHR)", "#7C3AED", "right");
-				drawBadge$8(ctx, vTip.x + 8, vTip.y, "v = ω × r", "#059669");
-				drawBadge$8(ctx, (o.x + rPt.x) / 2 + 6, (o.y + rPt.y) / 2 + 16, "r", "#2563EB", "center");
+				drawBadge$9(ctx, omegaTip.x - 12, omegaTip.y, "ω (RHR)", "#7C3AED", "right");
+				drawBadge$9(ctx, vTip.x + 8, vTip.y, "v = ω × r", "#059669");
+				drawBadge$9(ctx, (o.x + rPt.x) / 2 + 6, (o.y + rPt.y) / 2 + 16, "r", "#2563EB", "center");
 			}
-			drawBadge$8(ctx, 18, 22, "Drag canvas to orbit 3D view", "#64748B");
+			drawBadge$9(ctx, 18, 22, "Drag canvas to orbit 3D view", "#64748B");
 			return;
 		}
 		const ox = w * .5;
@@ -202013,22 +209407,22 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const cur = spiralStateAtTime(spiralType, r0, radialRate, omega, tNow);
 			const px = ox + cur.rVec.x * pxPerM;
 			const py = oy - cur.rVec.y * pxPerM;
-			drawArrow$26(ctx, ox, oy, px, py, "#2563EB", 2.2);
+			drawArrow$28(ctx, ox, oy, px, py, "#2563EB", 2.2);
 			const { rHat, thetaHat } = polarUnitVectors(cur.theta);
 			const vScale = 13;
 			const aScale = 4;
 			if (showComponents) {
-				drawArrow$26(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
-				drawArrow$26(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
+				drawArrow$28(ctx, px, py, px + cur.vRadial * rHat.x * vScale, py - cur.vRadial * rHat.y * vScale, "#0EA5E9", 2);
+				drawArrow$28(ctx, px, py, px + cur.vTheta * thetaHat.x * vScale, py - cur.vTheta * thetaHat.y * vScale, "#10B981", 2);
 			}
-			drawArrow$26(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
+			drawArrow$28(ctx, px, py, px + cur.vVec.x * vScale, py - cur.vVec.y * vScale, "#059669", 2.7);
 			const acTipX = px + cur.aCentripetalVec.x * aScale;
 			const acTipY = py - cur.aCentripetalVec.y * aScale;
 			const corTipX = px + cur.aCoriolisVec.x * aScale;
 			const corTipY = py - cur.aCoriolisVec.y * aScale;
-			drawArrow$26(ctx, px, py, acTipX, acTipY, "#DC2626", 2.3);
-			drawArrow$26(ctx, px, py, corTipX, corTipY, "#D97706", 2.8);
-			if (showResultant) drawArrow$26(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
+			drawArrow$28(ctx, px, py, acTipX, acTipY, "#DC2626", 2.3);
+			drawArrow$28(ctx, px, py, corTipX, corTipY, "#D97706", 2.8);
+			if (showResultant) drawArrow$28(ctx, px, py, px + cur.aVec.x * aScale, py - cur.aVec.y * aScale, "#4F46E5", 2.6, true);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(px, py, 5.5, 0, Math.PI * 2);
@@ -202037,16 +209431,16 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 				const vTipX = px + cur.vVec.x * vScale;
 				const vTipY = py - cur.vVec.y * vScale;
 				const vMag = Math.max(1e-4, Math.hypot(cur.vVec.x, cur.vVec.y));
-				drawBadge$8(ctx, vTipX + cur.vVec.x / vMag * 14, vTipY - cur.vVec.y / vMag * 14, "v", "#059669", "center");
+				drawBadge$9(ctx, vTipX + cur.vVec.x / vMag * 14, vTipY - cur.vVec.y / vMag * 14, "v", "#059669", "center");
 				const corDx = corTipX - px;
 				const corDy = corTipY - py;
 				const corLen = Math.max(1e-4, Math.hypot(corDx, corDy));
 				const corAlign = corDx >= 0 ? "left" : "right";
-				drawBadge$8(ctx, corTipX + corDx / corLen * 10, corTipY + corDy / corLen * 10, "2 ṙ θ̇ θ̂ (Coriolis)", "#D97706", corAlign);
+				drawBadge$9(ctx, corTipX + corDx / corLen * 10, corTipY + corDy / corLen * 10, "2 ṙ θ̇ θ̂ (Coriolis)", "#D97706", corAlign);
 				const perpSign = corDx * -rHat.y - corDy * rHat.x >= 0 ? -1 : 1;
 				const nx = -rHat.y * perpSign;
 				const ny = -rHat.x * perpSign;
-				drawBadge$8(ctx, acTipX + nx * 16 - rHat.x * 8, acTipY + ny * 16 + rHat.y * 8, "−r θ̇² r̂", "#DC2626", "center");
+				drawBadge$9(ctx, acTipX + nx * 16 - rHat.x * 8, acTipY + ny * 16 + rHat.y * 8, "−r θ̇² r̂", "#DC2626", "center");
 			}
 		} else {
 			const p = 3.2;
@@ -202085,14 +209479,14 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 			const len = Math.max(20, Math.min(64, 90 / Math.max(.8, curR * curR)));
 			const ux = xP / Math.max(1e-4, Math.hypot(xP, yP));
 			const uy = yP / Math.max(1e-4, Math.hypot(xP, yP));
-			drawArrow$26(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
+			drawArrow$28(ctx, sx, sy, sx + dir * ux * len, sy - dir * uy * len, "#DC2626", 2.6);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
 			ctx.fill();
 			if (showLabels) {
-				drawBadge$8(ctx, 18, 24, `Orbit Type: ${orbitKind} (e = ${formatNum(eccentricity, 2)})`, "#1E293B");
-				drawBadge$8(ctx, sx + dir * ux * len + 8, sy - dir * uy * len, eccentricity > 1 ? "F_r > 0 (repulsive)" : "F_r < 0 (attractive)", "#DC2626");
+				drawBadge$9(ctx, 18, 24, `Orbit Type: ${orbitKind} (e = ${formatNum(eccentricity, 2)})`, "#1E293B");
+				drawBadge$9(ctx, sx + dir * ux * len + 8, sy - dir * uy * len, eccentricity > 1 ? "F_r > 0 (repulsive)" : "F_r < 0 (attractive)", "#DC2626");
 			}
 		}
 	}, [
@@ -202163,7 +209557,7 @@ function CircularMotionCanvas({ mode, tNow, radius, omega, deltaT, omega0, alpha
 	});
 }
 // src/simulations/circular/CircularMotionLab.tsx
-var DEFAULT_DISPLAY$36 = {
+var DEFAULT_DISPLAY$38 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -202174,7 +209568,7 @@ var DEFAULT_DISPLAY$36 = {
 function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims4 = SIMULATIONS.filter((s) => s.chapterId === "circular-motion");
 	const simConfig = sims4.find((s) => s.id === activeSimId) ?? getSimulationById("circular-polar-vectors") ?? sims4[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$36);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$38);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -202220,7 +209614,7 @@ function CircularMotionLab({ activeSimId, onChangeSimId, onNavigateTopicTitle })
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$36);
+		setDisplayOptions(DEFAULT_DISPLAY$38);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "circular-polar-vectors") {
@@ -203231,7 +210625,7 @@ function twoBodyCoupledSystem(m1, m2, driveForceN, muK = 0, g = 9.8) {
 	};
 }
 // src/simulations/newtonsLaws/NewtonsLawsCanvas.tsx
-function drawArrow$25(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$27(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -203257,7 +210651,7 @@ function drawArrow$25(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = fals
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$7(ctx, x, y, text, color, align = "left") {
+function drawBadge$8(ctx, x, y, text, color, align = "left") {
 	ctx.save();
 	ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
 	ctx.textAlign = align;
@@ -203425,14 +210819,14 @@ function NewtonsLawsCanvas(props) {
 					const springEnd = Math.min(w - 30, bx + blockW / 2 + 44);
 					drawSpring$1(ctx, bx + blockW / 2, trackY - 4, springEnd, 6, 4.5, "#475569");
 					const forceArrowLen = Math.max(24, Math.min(72, appliedForceN * 5));
-					drawArrow$25(ctx, springEnd, trackY - 4, Math.min(w - 14, springEnd + forceArrowLen), trackY - 4, "#DC2626", 2.6);
+					drawArrow$27(ctx, springEnd, trackY - 4, Math.min(w - 14, springEnd + forceArrowLen), trackY - 4, "#DC2626", 2.6);
 					if (showComponents) {
 						const aLen = Math.max(16, Math.min(82, accelVal * 8.5));
-						drawArrow$25(ctx, bx, trackY + 38, Math.min(w - 18, bx + aLen), trackY + 38, color, 2.2);
+						drawArrow$27(ctx, bx, trackY + 38, Math.min(w - 18, bx + aLen), trackY + 38, color, 2.2);
 					}
 					if (showLabels) {
-						drawBadge$7(ctx, Math.min(w - 64, springEnd + 6), trackY - 22, `F = ${formatNum(appliedForceN, 1)} N`, "#DC2626");
-						drawBadge$7(ctx, bx, trackY + 56, `a = ${formatNum(accelVal, 2)} m/s²`, color, "center");
+						drawBadge$8(ctx, Math.min(w - 64, springEnd + 6), trackY - 22, `F = ${formatNum(appliedForceN, 1)} N`, "#DC2626");
+						drawBadge$8(ctx, bx, trackY + 56, `a = ${formatNum(accelVal, 2)} m/s²`, color, "center");
 					}
 				};
 				drawTrack(105, "Track 1: Standard Reference Body (m_s)", stdMassKg, aStd, "#2563EB", "rgba(37,99,235,0.28)");
@@ -203524,11 +210918,11 @@ function NewtonsLawsCanvas(props) {
 				ctx.stroke();
 				ctx.restore();
 			}
-			drawArrow$25(ctx, ox, oy, p1.x, p1.y, "#2563EB", 2.8);
-			drawArrow$25(ctx, ox, oy, p2.x, p2.y, "#059669", 2.8);
-			if (showResultant) drawArrow$25(ctx, ox, oy, pSum.x, pSum.y, "#F59E0B", 2.2, true);
+			drawArrow$27(ctx, ox, oy, p1.x, p1.y, "#2563EB", 2.8);
+			drawArrow$27(ctx, ox, oy, p2.x, p2.y, "#059669", 2.8);
+			if (showResultant) drawArrow$27(ctx, ox, oy, pSum.x, pSum.y, "#F59E0B", 2.2, true);
 			if (equilibriumEnabled) {
-				drawArrow$25(ctx, ox, oy, pEq.x, pEq.y, "#DC2626", 3);
+				drawArrow$27(ctx, ox, oy, pEq.x, pEq.y, "#DC2626", 3);
 				ctx.save();
 				ctx.strokeStyle = "rgba(220, 38, 38, 0.35)";
 				ctx.lineWidth = 2;
@@ -203545,10 +210939,10 @@ function NewtonsLawsCanvas(props) {
 			ctx.lineWidth = 2;
 			ctx.stroke();
 			if (showLabels) {
-				drawBadge$7(ctx, p1.x + (f1.x >= 0 ? 6 : -6), p1.y - 10, `F₁ (${formatNum(f1Mag, 0)} N)`, "#2563EB", f1.x >= 0 ? "left" : "right");
-				drawBadge$7(ctx, p2.x + (f2.x >= 0 ? 6 : -6), p2.y - 10, `F₂ (${formatNum(f2Mag, 0)} N)`, "#059669", f2.x >= 0 ? "left" : "right");
-				if (showResultant) drawBadge$7(ctx, pSum.x, pSum.y + 14, `F₁+F₂ (${formatNum(eqData.netMag, 1)} N)`, "#D97706", "center");
-				if (equilibriumEnabled) drawBadge$7(ctx, pEq.x + (fEq.x >= 0 ? 6 : -6), pEq.y + 12, `F_g (${formatNum(eqData.equilibrantMag, 1)} N)`, "#DC2626", fEq.x >= 0 ? "left" : "right");
+				drawBadge$8(ctx, p1.x + (f1.x >= 0 ? 6 : -6), p1.y - 10, `F₁ (${formatNum(f1Mag, 0)} N)`, "#2563EB", f1.x >= 0 ? "left" : "right");
+				drawBadge$8(ctx, p2.x + (f2.x >= 0 ? 6 : -6), p2.y - 10, `F₂ (${formatNum(f2Mag, 0)} N)`, "#059669", f2.x >= 0 ? "left" : "right");
+				if (showResultant) drawBadge$8(ctx, pSum.x, pSum.y + 14, `F₁+F₂ (${formatNum(eqData.netMag, 1)} N)`, "#D97706", "center");
+				if (equilibriumEnabled) drawBadge$8(ctx, pEq.x + (fEq.x >= 0 ? 6 : -6), pEq.y + 12, `F_g (${formatNum(eqData.equilibrantMag, 1)} N)`, "#DC2626", fEq.x >= 0 ? "left" : "right");
 			}
 			const polyX = sideBySide ? plotW + 8 : 12;
 			const polyY = sideBySide ? 12 : plotH + 6;
@@ -203597,14 +210991,14 @@ function NewtonsLawsCanvas(props) {
 			const s0 = subPt(0, 0);
 			const s1 = subPt(f1.x, f1.y);
 			const s2 = subPt(fNet.x, fNet.y);
-			drawArrow$25(ctx, s0.x, s0.y, s1.x, s1.y, "#2563EB", 2.4);
-			drawArrow$25(ctx, s1.x, s1.y, s2.x, s2.y, "#059669", 2.4);
-			if (equilibriumEnabled) drawArrow$25(ctx, s2.x, s2.y, s0.x, s0.y, "#DC2626", 2.6);
-			else drawArrow$25(ctx, s0.x, s0.y, s2.x, s2.y, "#D97706", 2.6, true);
+			drawArrow$27(ctx, s0.x, s0.y, s1.x, s1.y, "#2563EB", 2.4);
+			drawArrow$27(ctx, s1.x, s1.y, s2.x, s2.y, "#059669", 2.4);
+			if (equilibriumEnabled) drawArrow$27(ctx, s2.x, s2.y, s0.x, s0.y, "#DC2626", 2.6);
+			else drawArrow$27(ctx, s0.x, s0.y, s2.x, s2.y, "#D97706", 2.6, true);
 			if (showLabels) {
-				drawBadge$7(ctx, (s0.x + s1.x) / 2, (s0.y + s1.y) / 2 - 10, "F₁", "#2563EB", "center");
-				drawBadge$7(ctx, (s1.x + s2.x) / 2 + 8, (s1.y + s2.y) / 2, "F₂", "#059669", "left");
-				drawBadge$7(ctx, (s0.x + s2.x) / 2 - 8, (s0.y + s2.y) / 2 + 12, equilibriumEnabled ? "F_g closes loop" : "F_net ≠ 0", equilibriumEnabled ? "#DC2626" : "#D97706", "center");
+				drawBadge$8(ctx, (s0.x + s1.x) / 2, (s0.y + s1.y) / 2 - 10, "F₁", "#2563EB", "center");
+				drawBadge$8(ctx, (s1.x + s2.x) / 2 + 8, (s1.y + s2.y) / 2, "F₂", "#059669", "left");
+				drawBadge$8(ctx, (s0.x + s2.x) / 2 - 8, (s0.y + s2.y) / 2 + 12, equilibriumEnabled ? "F_g closes loop" : "F_net ≠ 0", equilibriumEnabled ? "#DC2626" : "#D97706", "center");
 			}
 			return;
 		}
@@ -203669,8 +211063,8 @@ function NewtonsLawsCanvas(props) {
 			ctx.beginPath();
 			ctx.roundRect(clampedPuckPx - 12, puckY - 12, 24, 16, 4);
 			ctx.fill();
-			drawArrow$25(ctx, clampedPuckPx, puckY - 18, clampedPuckPx + Math.min(48, trainV0 * 6), puckY - 18, "#2563EB", 2.2);
-			if (showLabels) drawBadge$7(ctx, clampedPuckPx, puckY - 34, `v = ${formatNum(trainV0, 1)} m/s, a = 0`, "#2563EB", "center");
+			drawArrow$27(ctx, clampedPuckPx, puckY - 18, clampedPuckPx + Math.min(48, trainV0 * 6), puckY - 18, "#2563EB", 2.2);
+			if (showLabels) drawBadge$8(ctx, clampedPuckPx, puckY - 34, `v = ${formatNum(trainV0, 1)} m/s, a = 0`, "#2563EB", "center");
 			ctx.fillStyle = gal.isInertial ? "#F0FDF4" : "#FEF2F2";
 			ctx.strokeStyle = gal.isInertial ? "#BBF7D0" : "#FECACA";
 			ctx.lineWidth = 1;
@@ -203711,10 +211105,10 @@ function NewtonsLawsCanvas(props) {
 			if (!gal.isInertial) {
 				const pseudoDir = gal.apparentPseudoForce >= 0 ? 1 : -1;
 				const arrowLen = Math.max(22, Math.min(64, Math.abs(gal.apparentPseudoForce) * 5.5));
-				drawArrow$25(ctx, puckPrimeX, puckPrimeY - 2, puckPrimeX + pseudoDir * arrowLen, puckPrimeY - 2, "#DC2626", 2.6, true);
-				if (showLabels) drawBadge$7(ctx, puckPrimeX + pseudoDir * (arrowLen * .5), puckPrimeY - 22, `F_pseudo = ${formatNum(gal.apparentPseudoForce, 2)} N`, "#DC2626", "center");
-			} else if (showLabels) drawBadge$7(ctx, cabinCenterX, puckPrimeY - 26, "Inertial Frame (A_frame = 0): Puck stays at x' = 0", "#059669", "center");
-			if (showLabels) drawBadge$7(ctx, w - 24, botY + 22, gal.isInertial ? "Inertial · Galileo Ship" : `Non-Inertial (a' = ${formatNum(gal.aPrime, 2)} m/s²)`, gal.isInertial ? "#059669" : "#DC2626", "right");
+				drawArrow$27(ctx, puckPrimeX, puckPrimeY - 2, puckPrimeX + pseudoDir * arrowLen, puckPrimeY - 2, "#DC2626", 2.6, true);
+				if (showLabels) drawBadge$8(ctx, puckPrimeX + pseudoDir * (arrowLen * .5), puckPrimeY - 22, `F_pseudo = ${formatNum(gal.apparentPseudoForce, 2)} N`, "#DC2626", "center");
+			} else if (showLabels) drawBadge$8(ctx, cabinCenterX, puckPrimeY - 26, "Inertial Frame (A_frame = 0): Puck stays at x' = 0", "#059669", "center");
+			if (showLabels) drawBadge$8(ctx, w - 24, botY + 22, gal.isInertial ? "Inertial · Galileo Ship" : `Non-Inertial (a' = ${formatNum(gal.aPrime, 2)} m/s²)`, gal.isInertial ? "#059669" : "#DC2626", "right");
 			return;
 		}
 		if (mode === "newton-impulse-constraints") {
@@ -203786,7 +211180,7 @@ function NewtonsLawsCanvas(props) {
 					ctx.textAlign = "right";
 					ctx.fillText("t (s)", gx + gw, zeroY + 14);
 				}
-				if (showLabels) drawBadge$7(ctx, gx + gw - 8, 46, `I(t) = ${formatNum(res.impulseAtT, 2)} N·s`, "#2563EB", "right");
+				if (showLabels) drawBadge$8(ctx, gx + gw - 8, 46, `I(t) = ${formatNum(res.impulseAtT, 2)} N·s`, "#2563EB", "right");
 				const trackY = topH + 58;
 				ctx.strokeStyle = "#CBD5E1";
 				ctx.lineWidth = 3;
@@ -203805,8 +211199,8 @@ function NewtonsLawsCanvas(props) {
 				ctx.textBaseline = "middle";
 				ctx.fillText(`${formatNum(cartMassKg, 1)} kg`, cartX, trackY);
 				const vLen = Math.max(16, Math.min(72, Math.abs(res.vAtT) * 5));
-				drawArrow$25(ctx, cartX + 26, trackY, cartX + 26 + Math.sign(res.vAtT || 1) * vLen, trackY, "#059669", 2.5);
-				if (showLabels) drawBadge$7(ctx, cartX, trackY - 30, `v(t) = ${formatNum(res.vAtT, 2)} m/s`, "#059669", "center");
+				drawArrow$27(ctx, cartX + 26, trackY, cartX + 26 + Math.sign(res.vAtT || 1) * vLen, trackY, "#059669", 2.5);
+				if (showLabels) drawBadge$8(ctx, cartX, trackY - 30, `v(t) = ${formatNum(res.vAtT, 2)} m/s`, "#059669", "center");
 				const barY = h - 78;
 				ctx.fillStyle = "#F8FAFC";
 				ctx.strokeStyle = "#E2E8F0";
@@ -203878,11 +211272,11 @@ function NewtonsLawsCanvas(props) {
 						ctx.stroke();
 					}
 				}
-				drawArrow$25(ctx, rightWallX - 4, boxY + boxH * .5, rightWallX - 52, boxY + boxH * .5, "#059669", 2.8);
-				drawArrow$25(ctx, rightWallX + 4, boxY + boxH * .5, rightWallX + 36, boxY + boxH * .5, "#DC2626", 2.6);
+				drawArrow$27(ctx, rightWallX - 4, boxY + boxH * .5, rightWallX - 52, boxY + boxH * .5, "#059669", 2.8);
+				drawArrow$27(ctx, rightWallX + 4, boxY + boxH * .5, rightWallX + 36, boxY + boxH * .5, "#DC2626", 2.6);
 				if (showLabels) {
-					drawBadge$7(ctx, 44, 26, `Gas Chamber L = ${formatNum(gasBoxLengthM, 2)} m · N = ${gasMoleculeCount}`, "#0F172A");
-					drawBadge$7(ctx, rightWallX - 10, boxY + boxH * .5 - 24, "Wall Constraint N(t)", "#059669", "right");
+					drawBadge$8(ctx, 44, 26, `Gas Chamber L = ${formatNum(gasBoxLengthM, 2)} m · N = ${gasMoleculeCount}`, "#0F172A");
+					drawBadge$8(ctx, rightWallX - 10, boxY + boxH * .5 - 24, "Wall Constraint N(t)", "#059669", "right");
 				}
 				const infoY = boxY + boxH + 18;
 				ctx.fillStyle = "#F8FAFC";
@@ -203940,19 +211334,19 @@ function NewtonsLawsCanvas(props) {
 				const fScale = Math.min(86, 68 * zoom) / Math.max(coupledDriveN, 20);
 				const driveLen = Math.max(24, coupledDriveN * fScale);
 				const tensLen = Math.max(16, sys.internalForce * fScale);
-				drawArrow$25(ctx, b2X + w2 / 2, trackY, Math.min(w - 16, b2X + w2 / 2 + driveLen), trackY, "#DC2626", 2.8);
-				drawArrow$25(ctx, b1X + w1 / 2, trackY - 12, b1X + w1 / 2 + tensLen, trackY - 12, "#059669", 2.4);
-				drawArrow$25(ctx, b2X - w2 / 2, trackY - 12, b2X - w2 / 2 - tensLen, trackY - 12, "#059669", 2.4);
+				drawArrow$27(ctx, b2X + w2 / 2, trackY, Math.min(w - 16, b2X + w2 / 2 + driveLen), trackY, "#DC2626", 2.8);
+				drawArrow$27(ctx, b1X + w1 / 2, trackY - 12, b1X + w1 / 2 + tensLen, trackY - 12, "#059669", 2.4);
+				drawArrow$27(ctx, b2X - w2 / 2, trackY - 12, b2X - w2 / 2 - tensLen, trackY - 12, "#059669", 2.4);
 				if (showComponents && muK > 0) {
 					const fk1Len = Math.max(12, sys.friction1 * fScale);
 					const fk2Len = Math.max(12, sys.friction2 * fScale);
-					drawArrow$25(ctx, b1X - w1 / 2, trackY + 14, b1X - w1 / 2 - fk1Len, trackY + 14, "#D97706", 2.2);
-					drawArrow$25(ctx, b2X - w2 / 2, trackY + 14, b2X - w2 / 2 - fk2Len, trackY + 14, "#D97706", 2.2);
+					drawArrow$27(ctx, b1X - w1 / 2, trackY + 14, b1X - w1 / 2 - fk1Len, trackY + 14, "#D97706", 2.2);
+					drawArrow$27(ctx, b2X - w2 / 2, trackY + 14, b2X - w2 / 2 - fk2Len, trackY + 14, "#D97706", 2.2);
 				}
 				if (showLabels) {
-					drawBadge$7(ctx, 20, 24, `Coupled Two-Block System (Sec 5.12): a = ${formatNum(sys.accel, 2)} m/s²`, "#0F172A");
-					drawBadge$7(ctx, (b1X + b2X) / 2, trackY - 30, `T = ${formatNum(sys.internalForce, 1)} N`, "#059669", "center");
-					drawBadge$7(ctx, Math.min(w - 50, b2X + w2 / 2 + driveLen * .5), trackY - 20, `F = ${formatNum(coupledDriveN, 0)} N`, "#DC2626", "center");
+					drawBadge$8(ctx, 20, 24, `Coupled Two-Block System (Sec 5.12): a = ${formatNum(sys.accel, 2)} m/s²`, "#0F172A");
+					drawBadge$8(ctx, (b1X + b2X) / 2, trackY - 30, `T = ${formatNum(sys.internalForce, 1)} N`, "#059669", "center");
+					drawBadge$8(ctx, Math.min(w - 50, b2X + w2 / 2 + driveLen * .5), trackY - 20, `F = ${formatNum(coupledDriveN, 0)} N`, "#DC2626", "center");
 				}
 				const cardY = h - 102;
 				ctx.fillStyle = "#F8FAFC";
@@ -204028,32 +211422,32 @@ function NewtonsLawsCanvas(props) {
 			const fScale = Math.min(110, 92 * zoom) / Math.max(cData.weight, 10);
 			const wLen = cData.weight * fScale;
 			const nLen = cData.normalMag * fScale;
-			drawArrow$25(ctx, bx, by, bx, by + wLen, "#0F172A", 2.8);
-			if (showLabels) drawBadge$7(ctx, bx + 8, by + wLen - 6, `mg = ${formatNum(cData.weight, 1)} N`, "#0F172A");
+			drawArrow$27(ctx, bx, by, bx, by + wLen, "#0F172A", 2.8);
+			if (showLabels) drawBadge$8(ctx, bx + 8, by + wLen - 6, `mg = ${formatNum(cData.weight, 1)} N`, "#0F172A");
 			if (nLen > 2) {
-				drawArrow$25(ctx, bx, by, bx + nx * nLen, by + ny * nLen, "#059669", 2.9);
-				if (showLabels) drawBadge$7(ctx, bx + nx * nLen + 8, by + ny * nLen, `N = ${formatNum(cData.normalMag, 1)} N`, "#059669");
-			} else if (showLabels) drawBadge$7(ctx, bx + 28, by - 26, "Lift-off! N = 0", "#DC2626");
+				drawArrow$27(ctx, bx, by, bx + nx * nLen, by + ny * nLen, "#059669", 2.9);
+				if (showLabels) drawBadge$8(ctx, bx + nx * nLen + 8, by + ny * nLen, `N = ${formatNum(cData.normalMag, 1)} N`, "#059669");
+			} else if (showLabels) drawBadge$8(ctx, bx + 28, by - 26, "Lift-off! N = 0", "#DC2626");
 			if (appliedUpForceN > .2) {
 				const upLen = appliedUpForceN * fScale;
-				drawArrow$25(ctx, bx, by, bx + nx * upLen, by + ny * upLen - 4, "#2563EB", 2.2, true);
-				if (showLabels) drawBadge$7(ctx, bx - 8, by - upLen * .6, `F_up = ${formatNum(appliedUpForceN, 1)} N`, "#2563EB", "right");
+				drawArrow$27(ctx, bx, by, bx + nx * upLen, by + ny * upLen - 4, "#2563EB", 2.2, true);
+				if (showLabels) drawBadge$8(ctx, bx - 8, by - upLen * .6, `F_up = ${formatNum(appliedUpForceN, 1)} N`, "#2563EB", "right");
 			}
 			if (thetaDeg > 0 && showComponents) {
 				const perpLen = cData.weight * Math.cos(thetaRad) * fScale;
 				const parLen = cData.parallelForce * fScale;
-				drawArrow$25(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, "#64748B", 1.9, true);
-				drawArrow$25(ctx, bx, by, bx + tx * parLen, by + ty * parLen, "#DC2626", 2.5);
+				drawArrow$27(ctx, bx, by, bx - nx * perpLen, by - ny * perpLen, "#64748B", 1.9, true);
+				drawArrow$27(ctx, bx, by, bx + tx * parLen, by + ty * parLen, "#DC2626", 2.5);
 				if (effectiveFk > .2) {
 					const fkLen = Math.min(parLen * 1.1, effectiveFk * fScale);
-					drawArrow$25(ctx, bx, by, bx - tx * fkLen, by - ty * fkLen, "#D97706", 2.5);
-					if (showLabels) drawBadge$7(ctx, bx - tx * fkLen - 6, by - ty * fkLen - 8, `f_k = ${formatNum(effectiveFk, 1)} N`, "#B45309", "right");
+					drawArrow$27(ctx, bx, by, bx - tx * fkLen, by - ty * fkLen, "#D97706", 2.5);
+					if (showLabels) drawBadge$8(ctx, bx - tx * fkLen - 6, by - ty * fkLen - 8, `f_k = ${formatNum(effectiveFk, 1)} N`, "#B45309", "right");
 				}
-				if (showLabels) drawBadge$7(ctx, bx + tx * parLen + 8, by + ty * parLen + 8, `mg sin θ = ${formatNum(cData.parallelForce, 1)} N`, "#DC2626");
+				if (showLabels) drawBadge$8(ctx, bx + tx * parLen + 8, by + ty * parLen + 8, `mg sin θ = ${formatNum(cData.parallelForce, 1)} N`, "#DC2626");
 			}
 			if (showLabels) {
 				const clampedAccel = fricData.isSliding || appliedUpForceN > 0 ? accelWithFriction : 0;
-				drawBadge$7(ctx, 20, 24, thetaDeg === 0 ? "Horizontal Table FBD (a_y = 0 -> N = mg − F_up)" : `Incline θ = ${thetaDeg}° (μ_k = ${formatNum(muK, 2)}) · a_∥ = ${formatNum(muK === 0 ? cData.parallelAccel : clampedAccel, 2)} m/s²`, "#1E293B");
+				drawBadge$8(ctx, 20, 24, thetaDeg === 0 ? "Horizontal Table FBD (a_y = 0 -> N = mg − F_up)" : `Incline θ = ${thetaDeg}° (μ_k = ${formatNum(muK, 2)}) · a_∥ = ${formatNum(muK === 0 ? cData.parallelAccel : clampedAccel, 2)} m/s²`, "#1E293B");
 			}
 			return;
 		}
@@ -204095,12 +211489,12 @@ function NewtonsLawsCanvas(props) {
 			ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, trackY);
 			const v1Now = isBefore ? collisionV1i : col.v1f;
 			const v2Now = isBefore ? 0 : col.v2f;
-			if (Math.abs(v1Now) > .05) drawArrow$25(ctx, c1X, trackY - 34, c1X + Math.sign(v1Now) * Math.min(72, Math.abs(v1Now) * 10), trackY - 34, "#2563EB", 2.6);
-			if (Math.abs(v2Now) > .05) drawArrow$25(ctx, c2X, trackY - 34, c2X + Math.sign(v2Now) * Math.min(72, Math.abs(v2Now) * 10), trackY - 34, "#DC2626", 2.6);
+			if (Math.abs(v1Now) > .05) drawArrow$27(ctx, c1X, trackY - 34, c1X + Math.sign(v1Now) * Math.min(72, Math.abs(v1Now) * 10), trackY - 34, "#2563EB", 2.6);
+			if (Math.abs(v2Now) > .05) drawArrow$27(ctx, c2X, trackY - 34, c2X + Math.sign(v2Now) * Math.min(72, Math.abs(v2Now) * 10), trackY - 34, "#DC2626", 2.6);
 			if (showLabels) {
-				drawBadge$7(ctx, centerX, 24, isBefore ? `Before Collision (t = ${formatNum(tNow, 2)} s): Total Momentum P = ${formatNum(col.pInitial, 1)} kg·m/s` : `After Collision (e = ${formatNum(collisionRestitution, 1)}): Total Momentum P = ${formatNum(col.pFinal, 1)} kg·m/s`, "#0F172A", "center");
-				drawBadge$7(ctx, c1X, trackY - 52, `v₁ = ${formatNum(v1Now, 2)} m/s`, "#2563EB", "center");
-				drawBadge$7(ctx, c2X, trackY + 46, `v₂ = ${formatNum(v2Now, 2)} m/s`, "#DC2626", "center");
+				drawBadge$8(ctx, centerX, 24, isBefore ? `Before Collision (t = ${formatNum(tNow, 2)} s): Total Momentum P = ${formatNum(col.pInitial, 1)} kg·m/s` : `After Collision (e = ${formatNum(collisionRestitution, 1)}): Total Momentum P = ${formatNum(col.pFinal, 1)} kg·m/s`, "#0F172A", "center");
+				drawBadge$8(ctx, c1X, trackY - 52, `v₁ = ${formatNum(v1Now, 2)} m/s`, "#2563EB", "center");
+				drawBadge$8(ctx, c2X, trackY + 46, `v₂ = ${formatNum(v2Now, 2)} m/s`, "#DC2626", "center");
 			}
 			const barBoxY = h - 98;
 			ctx.fillStyle = "#F8FAFC";
@@ -204181,24 +211575,24 @@ function NewtonsLawsCanvas(props) {
 		ctx.fillStyle = "#FFFFFF";
 		ctx.fillText(`m₂=${formatNum(mass2Kg, 0)}kg`, c2X, iceY);
 		const fArrowLen = Math.max(34, Math.min(76, pushForceN * .28));
-		drawArrow$25(ctx, c1X, iceY - 36, c1X - fArrowLen, iceY - 36, "#2563EB", isPushing ? 3 : 1.6, !isPushing);
-		drawArrow$25(ctx, c2X, iceY - 36, c2X + fArrowLen, iceY - 36, "#DC2626", isPushing ? 3 : 1.6, !isPushing);
+		drawArrow$27(ctx, c1X, iceY - 36, c1X - fArrowLen, iceY - 36, "#2563EB", isPushing ? 3 : 1.6, !isPushing);
+		drawArrow$27(ctx, c2X, iceY - 36, c2X + fArrowLen, iceY - 36, "#DC2626", isPushing ? 3 : 1.6, !isPushing);
 		if (showLabels) {
-			drawBadge$7(ctx, c1X - fArrowLen * .5, iceY - 56, `F₁,₂ = −${formatNum(pushForceN, 0)} N`, "#2563EB", "center");
-			drawBadge$7(ctx, c2X + fArrowLen * .5, iceY - 56, `F₂,₁ = +${formatNum(pushForceN, 0)} N`, "#DC2626", "center");
+			drawBadge$8(ctx, c1X - fArrowLen * .5, iceY - 56, `F₁,₂ = −${formatNum(pushForceN, 0)} N`, "#2563EB", "center");
+			drawBadge$8(ctx, c2X + fArrowLen * .5, iceY - 56, `F₂,₁ = +${formatNum(pushForceN, 0)} N`, "#DC2626", "center");
 		}
 		if (showComponents) {
 			const maxA = Math.max(Math.abs(pair.a1), Math.abs(pair.a2), 1);
 			const a1Len = Math.max(14, Math.abs(pair.a1) / maxA * 62);
 			const a2Len = Math.max(14, Math.abs(pair.a2) / maxA * 62);
-			drawArrow$25(ctx, c1X, iceY + 42, c1X - a1Len, iceY + 42, "#1D4ED8", 2.2);
-			drawArrow$25(ctx, c2X, iceY + 42, c2X + a2Len, iceY + 42, "#B91C1C", 2.2);
+			drawArrow$27(ctx, c1X, iceY + 42, c1X - a1Len, iceY + 42, "#1D4ED8", 2.2);
+			drawArrow$27(ctx, c2X, iceY + 42, c2X + a2Len, iceY + 42, "#B91C1C", 2.2);
 			if (showLabels) {
-				drawBadge$7(ctx, c1X, iceY + 62, `a₁ = ${formatNum(pair.a1, 2)} m/s²`, "#1D4ED8", "center");
-				drawBadge$7(ctx, c2X, iceY + 62, `a₂ = +${formatNum(pair.a2, 2)} m/s²`, "#B91C1C", "center");
+				drawBadge$8(ctx, c1X, iceY + 62, `a₁ = ${formatNum(pair.a1, 2)} m/s²`, "#1D4ED8", "center");
+				drawBadge$8(ctx, c2X, iceY + 62, `a₂ = +${formatNum(pair.a2, 2)} m/s²`, "#B91C1C", "center");
 			}
 		}
-		if (showLabels) drawBadge$7(ctx, centerX, 24, isPushing ? `Mutual Push Active (t = ${formatNum(activeT, 2)} / ${tPush} s): |F₁,₂| = |F₂,₁|` : `Coasting After Push (t = ${formatNum(tNow, 2)} s): p₁ + p₂ = 0`, "#0F172A", "center");
+		if (showLabels) drawBadge$8(ctx, centerX, 24, isPushing ? `Mutual Push Active (t = ${formatNum(activeT, 2)} / ${tPush} s): |F₁,₂| = |F₂,₁|` : `Coasting After Push (t = ${formatNum(tNow, 2)} s): p₁ + p₂ = 0`, "#0F172A", "center");
 		const barBoxY = h - 98;
 		ctx.fillStyle = "#F8FAFC";
 		ctx.strokeStyle = "#E2E8F0";
@@ -204293,7 +211687,7 @@ function NewtonsLawsCanvas(props) {
 	});
 }
 // src/simulations/newtonsLaws/NewtonsLawsLab.tsx
-var DEFAULT_DISPLAY$35 = {
+var DEFAULT_DISPLAY$37 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -204304,7 +211698,7 @@ var DEFAULT_DISPLAY$35 = {
 function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims5 = SIMULATIONS.filter((s) => s.chapterId === "dynamics");
 	const simConfig = sims5.find((s) => s.id === activeSimId) ?? getSimulationById("newton-force-mass") ?? sims5[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$35);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$37);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -204371,7 +211765,7 @@ function NewtonsLawsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$35);
+		setDisplayOptions(DEFAULT_DISPLAY$37);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "newton-force-mass") {
@@ -205797,7 +213191,7 @@ function curvedSurfaceDynamics(massKg, speedMs, radiusM, geometry, bankAngleDeg 
 	};
 }
 // src/simulations/commonForces/CommonForcesCanvas.tsx
-function drawArrow$24(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$26(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -205962,8 +213356,8 @@ function CommonForcesCanvas(props) {
 					ctx.fillStyle = "#991B1B";
 					ctx.fillText(`m₂ = ${formatNum(props.gravM2Kg, 1)}×10⁶ kg`, x2, cy - r2 - 10);
 				}
-				drawArrow$24(ctx, x1 + r1 + 4, cy, x1 + r1 + 4 + arrowLen, cy, "#2563EB", 3);
-				drawArrow$24(ctx, x2 - r2 - 4, cy, x2 - r2 - 4 - arrowLen, cy, "#DC2626", 3);
+				drawArrow$26(ctx, x1 + r1 + 4, cy, x1 + r1 + 4 + arrowLen, cy, "#2563EB", 3);
+				drawArrow$26(ctx, x2 - r2 - 4, cy, x2 - r2 - 4 - arrowLen, cy, "#DC2626", 3);
 				if (props.showLabels) {
 					drawTag$6(ctx, `F₁₂ = ${formatNum(res.forceMag, 2)} N`, x1 + r1 + 4 + arrowLen / 2, cy - 16, "#1D4ED8");
 					drawTag$6(ctx, `F₂₁ = ${formatNum(res.forceMag, 2)} N`, x2 - r2 - 4 - arrowLen / 2, cy + 28, "#B91C1C");
@@ -206072,9 +213466,9 @@ function CommonForcesCanvas(props) {
 				ctx.stroke();
 				ctx.restore();
 			}
-			drawArrow$24(ctx, knotX, knotY, t1EndX, t1EndY, "#059669", 3);
-			drawArrow$24(ctx, knotX, knotY, t2EndX, t2EndY, "#2563EB", 3);
-			drawArrow$24(ctx, knotX, knotY, knotX, wEndY, "#DC2626", 3);
+			drawArrow$26(ctx, knotX, knotY, t1EndX, t1EndY, "#059669", 3);
+			drawArrow$26(ctx, knotX, knotY, t2EndX, t2EndY, "#2563EB", 3);
+			drawArrow$26(ctx, knotX, knotY, knotX, wEndY, "#DC2626", 3);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(knotX, knotY, 5, 0, Math.PI * 2);
@@ -206127,7 +213521,7 @@ function CommonForcesCanvas(props) {
 				ctx.fillText(`${formatNum(props.springMassKg, 1)} kg`, blockX, floorY - 20);
 				const arrowPx = Math.max(-130, Math.min(130, sp.restoringForce * .85));
 				if (Math.abs(arrowPx) > 4) {
-					drawArrow$24(ctx, blockX, floorY - 24, blockX + arrowPx, floorY - 24, "#DC2626", 3);
+					drawArrow$26(ctx, blockX, floorY - 24, blockX + arrowPx, floorY - 24, "#DC2626", 3);
 					if (props.showLabels) drawTag$6(ctx, `Fₛ = ${formatNum(sp.restoringForce, 1)} N`, blockX + arrowPx * .6, floorY - 68, "#B91C1C");
 				}
 				const gx = w * .14;
@@ -206214,9 +213608,9 @@ function CommonForcesCanvas(props) {
 			const fScale = 1.1;
 			const pullLen = Math.min(140, props.fricPullN * fScale);
 			const fricLen = Math.min(140, fRes.activeFrictionMag * fScale);
-			drawArrow$24(ctx, bodyX + 34, floorY - 25, bodyX + 34 + pullLen, floorY - 25, "#2563EB", 3);
-			drawArrow$24(ctx, bodyX - 34, floorY - 12, bodyX - 34 - fricLen, floorY - 12, "#DC2626", 3);
-			drawArrow$24(ctx, bodyX, floorY - 50, bodyX, floorY - 102, "#059669", 2.4);
+			drawArrow$26(ctx, bodyX + 34, floorY - 25, bodyX + 34 + pullLen, floorY - 25, "#2563EB", 3);
+			drawArrow$26(ctx, bodyX - 34, floorY - 12, bodyX - 34 - fricLen, floorY - 12, "#DC2626", 3);
+			drawArrow$26(ctx, bodyX, floorY - 50, bodyX, floorY - 102, "#059669", 2.4);
 			if (props.showLabels) {
 				drawTag$6(ctx, `Fapp = ${formatNum(props.fricPullN, 1)} N`, bodyX + 44 + pullLen * .5, floorY - 40, "#1D4ED8");
 				drawTag$6(ctx, `f = ${formatNum(fRes.activeFrictionMag, 1)} N`, bodyX - 44 - fricLen * .5, floorY + 24, "#B91C1C");
@@ -206310,8 +213704,8 @@ function CommonForcesCanvas(props) {
 				ctx.fill();
 				ctx.stroke();
 				const fdLen = Math.min(48, lin.dragForce / Math.max(1, weight) * 42);
-				drawArrow$24(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
-				drawArrow$24(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
+				drawArrow$26(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
+				drawArrow$26(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
 				if (props.showLabels) drawTag$6(ctx, "Linear", sx, 44, "#1D4ED8");
 			}
 			if (props.dragLawMode === "both" || props.dragLawMode === "quadratic") {
@@ -206325,8 +213719,8 @@ function CommonForcesCanvas(props) {
 				ctx.fill();
 				ctx.stroke();
 				const fdLen = Math.min(48, quad.dragForce / Math.max(1, weight) * 42);
-				drawArrow$24(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
-				drawArrow$24(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
+				drawArrow$26(ctx, sx, sy + 14, sx, sy + 56, "#DC2626", 2.4);
+				drawArrow$26(ctx, sx, sy - 14, sx, sy - 14 - fdLen, "#059669", 2.4);
 				if (props.showLabels) drawTag$6(ctx, "Quadratic", sx, 44, "#047857");
 			}
 			const gx = dropX + dropW + 24;
@@ -206470,10 +213864,10 @@ function CommonForcesCanvas(props) {
 			ctx.textAlign = "center";
 			ctx.fillText(`m₁=${formatNum(props.atwoodM1Kg, 1)}`, px - pr, y1 + 25);
 			ctx.fillText(`m₂=${formatNum(props.atwoodM2Kg, 1)}`, px + pr, y2 + 25);
-			drawArrow$24(ctx, px - pr, y1, px - pr, y1 - 46, "#059669", 2.6);
-			drawArrow$24(ctx, px + pr, y2, px + pr, y2 - 46, "#059669", 2.6);
-			drawArrow$24(ctx, px - pr, y1 + 42, px - pr, y1 + 42 + props.atwoodM1Kg * 4.5, "#2563EB", 2.6);
-			drawArrow$24(ctx, px + pr, y2 + 42, px + pr, y2 + 42 + props.atwoodM2Kg * 4.5, "#DC2626", 2.6);
+			drawArrow$26(ctx, px - pr, y1, px - pr, y1 - 46, "#059669", 2.6);
+			drawArrow$26(ctx, px + pr, y2, px + pr, y2 - 46, "#059669", 2.6);
+			drawArrow$26(ctx, px - pr, y1 + 42, px - pr, y1 + 42 + props.atwoodM1Kg * 4.5, "#2563EB", 2.6);
+			drawArrow$26(ctx, px + pr, y2 + 42, px + pr, y2 + 42 + props.atwoodM2Kg * 4.5, "#DC2626", 2.6);
 			if (props.showLabels) {
 				drawTag$6(ctx, `T = ${formatNum(res.tension, 1)} N`, px - pr - 54, y1 - 24, "#047857");
 				drawTag$6(ctx, `T = ${formatNum(res.tension, 1)} N`, px + pr + 54, y2 - 24, "#047857");
@@ -206590,7 +213984,7 @@ function CommonForcesCanvas(props) {
 			ctx.moveTo(cx - 26, topY);
 			ctx.lineTo(cx - 76, 184);
 			ctx.stroke();
-			drawArrow$24(ctx, cx - 64, 158, cx - 84, 206, "#2563EB", 3);
+			drawArrow$26(ctx, cx - 64, 158, cx - 84, 206, "#2563EB", 3);
 			ctx.fillStyle = "#DBEAFE";
 			ctx.strokeStyle = "#2563EB";
 			ctx.lineWidth = 2.2;
@@ -206638,9 +214032,9 @@ function CommonForcesCanvas(props) {
 			const vecScale = 95 / Math.max(cRes.normalMag, cRes.weight);
 			const nx = -Math.sin(rad) * cRes.normalMag * vecScale;
 			const ny = -Math.cos(rad) * cRes.normalMag * vecScale;
-			drawArrow$24(ctx, cx, cy - 12, cx + nx, cy - 12 + ny, "#059669", 3);
-			drawArrow$24(ctx, cx, cy - 12, cx, cy - 12 + cRes.weight * vecScale, "#DC2626", 3);
-			if (props.showComponents) drawArrow$24(ctx, cx, cy - 12, cx + nx, cy - 12, "#2563EB", 2.4, true);
+			drawArrow$26(ctx, cx, cy - 12, cx + nx, cy - 12 + ny, "#059669", 3);
+			drawArrow$26(ctx, cx, cy - 12, cx, cy - 12 + cRes.weight * vecScale, "#DC2626", 3);
+			if (props.showComponents) drawArrow$26(ctx, cx, cy - 12, cx + nx, cy - 12, "#2563EB", 2.4, true);
 			if (props.showLabels) {
 				drawTag$6(ctx, `N = ${formatNum(cRes.normalMag, 0)} N`, cx + nx - 12, cy - 26 + ny, "#047857");
 				drawTag$6(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, cx + 52, cy + cRes.weight * vecScale - 10, "#B91C1C");
@@ -206669,8 +214063,8 @@ function CommonForcesCanvas(props) {
 		ctx.fill();
 		ctx.stroke();
 		const scale = 88 / Math.max(cRes.weight, cRes.normalMag, 1);
-		drawArrow$24(ctx, carX, carY, carX, carY + cRes.weight * scale, "#DC2626", 3);
-		if (!cRes.isContactLost) drawArrow$24(ctx, carX, carY, carX, carY - cRes.normalMag * scale, "#059669", 3);
+		drawArrow$26(ctx, carX, carY, carX, carY + cRes.weight * scale, "#DC2626", 3);
+		if (!cRes.isContactLost) drawArrow$26(ctx, carX, carY, carX, carY - cRes.normalMag * scale, "#059669", 3);
 		if (props.showLabels) {
 			drawTag$6(ctx, cRes.isContactLost ? "CONTACT LOST (N = 0)" : `N = ${formatNum(cRes.normalMag, 0)} N`, carX, carY - (cRes.isContactLost ? 28 : cRes.normalMag * scale + 18), cRes.isContactLost ? "#B91C1C" : "#047857");
 			drawTag$6(ctx, `mg = ${formatNum(cRes.weight, 0)} N`, carX + 54, carY + cRes.weight * scale, "#B91C1C");
@@ -206693,7 +214087,7 @@ function CommonForcesCanvas(props) {
 	});
 }
 // src/simulations/commonForces/CommonForcesLab.tsx
-var DEFAULT_DISPLAY$34 = {
+var DEFAULT_DISPLAY$36 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -206704,7 +214098,7 @@ var DEFAULT_DISPLAY$34 = {
 function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims6 = SIMULATIONS.filter((s) => s.chapterId === "common-forces");
 	const simConfig = sims6.find((s) => s.id === activeSimId) ?? getSimulationById("forces-gravity-tension") ?? sims6[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$34);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$36);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -206771,7 +214165,7 @@ function CommonForcesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		activeTMax
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$34);
+		setDisplayOptions(DEFAULT_DISPLAY$36);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "forces-gravity-tension") {
@@ -207931,7 +215325,7 @@ function effectivePotentialKepler(massKg, kGravityNm2, angMomentumL, rM, totalEn
 	};
 }
 // src/simulations/workEnergy/WorkEnergyCanvas.tsx
-function drawArrow$23(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$25(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -208077,7 +215471,7 @@ function WorkEnergyCanvas(props) {
 				ctx.strokeRect(trackX0, by, blockW, blockH);
 				ctx.setLineDash([]);
 				if (frac > .04) {
-					drawArrow$23(ctx, 77, trackY + 24, bx + blockW / 2, trackY + 24, "#059669", 2.4);
+					drawArrow$25(ctx, 77, trackY + 24, bx + blockW / 2, trackY + 24, "#059669", 2.4);
 					if (props.showLabels) drawTag$5(ctx, `d = ${formatNum(curDisp, 1)} m`, (trackX0 + bx + blockW) / 2, trackY + 42, "#059669");
 				}
 				ctx.fillStyle = "#DBEAFE";
@@ -208098,11 +215492,11 @@ function WorkEnergyCanvas(props) {
 				const fx1 = fx0 + fLen * Math.cos(rad);
 				const fy1 = fy0 - fLen * Math.sin(rad);
 				if (props.showComponents) {
-					drawArrow$23(ctx, fx0, fy0, fx1, fy0, "#D97706", 2, true);
-					drawArrow$23(ctx, fx0, fy0, fx0, fy1, "#64748B", 1.6, true);
+					drawArrow$25(ctx, fx0, fy0, fx1, fy0, "#D97706", 2, true);
+					drawArrow$25(ctx, fx0, fy0, fx0, fy1, "#64748B", 1.6, true);
 					if (props.showLabels) drawTag$5(ctx, `F cos θ = ${formatNum(cRes.parallelForceN, 1)} N`, fx0 + (fx1 - fx0) * .6, fy0 + 18, "#B45309");
 				}
-				drawArrow$23(ctx, fx0, fy0, fx1, fy1, "#DC2626", 2.8);
+				drawArrow$25(ctx, fx0, fy0, fx1, fy1, "#DC2626", 2.8);
 				if (props.showLabels) {
 					const fAlign = props.constAngleDeg < 70 && fx1 + 85 < w - 185 ? "left" : "center";
 					const fTagX = fAlign === "left" ? fx1 + 8 : fx1;
@@ -208200,7 +215594,7 @@ function WorkEnergyCanvas(props) {
 				ctx.moveTo(ox, oy + 12);
 				ctx.lineTo(ox, 48);
 				ctx.stroke();
-				drawArrow$23(ctx, ox, oy, pxEnd, pyEnd, "#2563EB", 2.6);
+				drawArrow$25(ctx, ox, oy, pxEnd, pyEnd, "#2563EB", 2.6);
 				ctx.strokeStyle = "#D97706";
 				ctx.lineWidth = 2.4;
 				ctx.setLineDash([5, 4]);
@@ -208301,8 +215695,8 @@ function WorkEnergyCanvas(props) {
 			});
 			const probePx = toPxX(props.wellProbeX);
 			const probePy = toPxY(Math.max(yMinPlot, Math.min(yMaxPlot, pt.uJ)));
-			if (pt.allowed) drawArrow$23(ctx, probePx, probePy, probePx, energyY, "#D97706", 2.4);
-			if (Math.abs(pt.forceN) > .1) drawArrow$23(ctx, probePx, probePy, probePx + Math.sign(pt.forceN) * Math.min(62, Math.max(18, Math.abs(pt.forceN) * 4)), probePy, "#DC2626", 2.8);
+			if (pt.allowed) drawArrow$25(ctx, probePx, probePy, probePx, energyY, "#D97706", 2.4);
+			if (Math.abs(pt.forceN) > .1) drawArrow$25(ctx, probePx, probePy, probePx + Math.sign(pt.forceN) * Math.min(62, Math.max(18, Math.abs(pt.forceN) * 4)), probePy, "#DC2626", 2.8);
 			ctx.fillStyle = pt.allowed ? "#0F172A" : "#DC2626";
 			ctx.beginPath();
 			ctx.arc(probePx, probePy, 7, 0, Math.PI * 2);
@@ -208470,8 +215864,8 @@ function WorkEnergyCanvas(props) {
 			ctx.fill();
 			const rad = props.powAngleDeg * Math.PI / 180;
 			const fLen = 40 + props.powForceN / 200 * 52;
-			drawArrow$23(ctx, cx + 66, roadY - 24, cx + 66 + fLen * Math.cos(rad), roadY - 24 - fLen * Math.sin(rad), "#DC2626", 2.8);
-			drawArrow$23(ctx, cx + 33, roadY - 54, cx + 33 + 30 + props.powVelMs * 4, roadY - 54, "#059669", 2.5);
+			drawArrow$25(ctx, cx + 66, roadY - 24, cx + 66 + fLen * Math.cos(rad), roadY - 24 - fLen * Math.sin(rad), "#DC2626", 2.8);
+			drawArrow$25(ctx, cx + 33, roadY - 54, cx + 33 + 30 + props.powVelMs * 4, roadY - 54, "#059669", 2.5);
 			if (props.showLabels) {
 				drawTag$5(ctx, `F = ${formatNum(props.powForceN, 0)} N`, cx + 66 + fLen * Math.cos(rad), roadY - 38 - fLen * Math.sin(rad), "#DC2626");
 				drawTag$5(ctx, `v = ${formatNum(props.powVelMs, 1)} m/s`, cx + 48, roadY - 72, "#059669");
@@ -208680,7 +216074,7 @@ function WorkEnergyCanvas(props) {
 	});
 }
 // src/simulations/workEnergy/WorkEnergyLab.tsx
-var DEFAULT_DISPLAY$33 = {
+var DEFAULT_DISPLAY$35 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -208691,7 +216085,7 @@ var DEFAULT_DISPLAY$33 = {
 function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims7 = SIMULATIONS.filter((s) => s.chapterId === "work-energy");
 	const simConfig = sims7.find((s) => s.id === activeSimId) ?? getSimulationById("energy-work-theorem") ?? sims7[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$33);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$35);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -208751,7 +216145,7 @@ function WorkEnergyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return Number((xMid + amp * Math.cos(tNow * 2.6)).toFixed(2));
 	})() : wellProbeX;
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$33);
+		setDisplayOptions(DEFAULT_DISPLAY$35);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "energy-work-theorem") {
@@ -209704,7 +217098,7 @@ function tsiolkovskyRocketState(initialMassKg, finalDryMassKg, exhaustSpeedMs, b
 	};
 }
 // src/simulations/momentum/MomentumCanvas.tsx
-function drawArrow$22(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$24(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -209906,7 +217300,7 @@ function MomentumCanvas(props) {
 				ctx.textAlign = "center";
 				ctx.fillText(`${formatNum(props.impMassKg, 1)} kg`, puckX, trackY - 12);
 				const vCur = props.impVInitMs + (res.vFinalMs - props.impVInitMs) * animFrac;
-				drawArrow$22(ctx, puckX + 24, trackY - 16, puckX + 24 + Math.min(72, Math.max(20, Math.abs(vCur) * 4.5)), trackY - 16, "#059669", 2.6);
+				drawArrow$24(ctx, puckX + 24, trackY - 16, puckX + 24 + Math.min(72, Math.max(20, Math.abs(vCur) * 4.5)), trackY - 16, "#059669", 2.6);
 				if (props.showLabels) {
 					drawTag$4(ctx, `v = ${formatNum(vCur, 2)} m/s`, puckX, trackY - 46, "#059669");
 					drawTag$4(ctx, `t = ${formatNum(tPulseCur, 2)} s`, 76, trackY + 18, "#475569", "left");
@@ -209972,11 +217366,11 @@ function MomentumCanvas(props) {
 				const v2Show = afterImpact ? res.v2Final : props.consV2InitMs;
 				if (Math.abs(v1Show) > .05) {
 					const dir = Math.sign(v1Show);
-					drawArrow$22(ctx, c1x, trackY - 52, c1x + dir * Math.min(60, 18 + Math.abs(v1Show) * 5), trackY - 52, "#2563EB", 2.5);
+					drawArrow$24(ctx, c1x, trackY - 52, c1x + dir * Math.min(60, 18 + Math.abs(v1Show) * 5), trackY - 52, "#2563EB", 2.5);
 				}
 				if (Math.abs(v2Show) > .05) {
 					const dir = Math.sign(v2Show);
-					drawArrow$22(ctx, c2x, trackY - 58, c2x + dir * Math.min(60, 18 + Math.abs(v2Show) * 5), trackY - 58, "#DC2626", 2.5);
+					drawArrow$24(ctx, c2x, trackY - 58, c2x + dir * Math.min(60, 18 + Math.abs(v2Show) * 5), trackY - 58, "#DC2626", 2.5);
 				}
 				if (props.showLabels) {
 					drawTag$4(ctx, `v₁ = ${formatNum(v1Show, 1)} m/s`, c1x, trackY - 72, "#2563EB");
@@ -210061,8 +217455,8 @@ function MomentumCanvas(props) {
 			ctx.lineTo(pxCm - 9, trackY);
 			ctx.closePath();
 			ctx.fill();
-			if (Math.abs(v1Disp) > .05) drawArrow$22(ctx, px1, trackY - r1 * 2 - 14, px1 + Math.sign(v1Disp) * Math.min(64, 16 + Math.abs(v1Disp) * 6), trackY - r1 * 2 - 14, "#2563EB", 2.4);
-			if (Math.abs(v2Disp) > .05) drawArrow$22(ctx, px2, trackY - r2 * 2 - 34, px2 + Math.sign(v2Disp) * Math.min(64, 16 + Math.abs(v2Disp) * 6), trackY - r2 * 2 - 34, "#DC2626", 2.4);
+			if (Math.abs(v1Disp) > .05) drawArrow$24(ctx, px1, trackY - r1 * 2 - 14, px1 + Math.sign(v1Disp) * Math.min(64, 16 + Math.abs(v1Disp) * 6), trackY - r1 * 2 - 14, "#2563EB", 2.4);
+			if (Math.abs(v2Disp) > .05) drawArrow$24(ctx, px2, trackY - r2 * 2 - 34, px2 + Math.sign(v2Disp) * Math.min(64, 16 + Math.abs(v2Disp) * 6), trackY - r2 * 2 - 34, "#DC2626", 2.4);
 			if (props.showLabels) {
 				drawTag$4(ctx, `m₁ (${formatNum(v1Disp, 1)} m/s)`, px1, trackY - r1 * 2 - 28, "#2563EB");
 				drawTag$4(ctx, `m₂ (${formatNum(v2Disp, 1)} m/s)`, px2, trackY - r2 * 2 - 50, "#DC2626");
@@ -210131,8 +217525,8 @@ function MomentumCanvas(props) {
 				ctx.fillText(`${formatNum(props.colM2Kg, 0)} kg`, cx2, trackY - r2 + 3);
 				const v1Now = post ? res.v1FinalMs : props.colV1Ms;
 				const v2Now = post ? res.v2FinalMs : props.colV2Ms;
-				if (Math.abs(v1Now) > .05) drawArrow$22(ctx, cx1, trackY - r1 * 2 - 14, cx1 + Math.sign(v1Now) * Math.min(58, 16 + Math.abs(v1Now) * 5), trackY - r1 * 2 - 14, "#2563EB", 2.4);
-				if (Math.abs(v2Now) > .05) drawArrow$22(ctx, cx2, trackY - r2 * 2 - 14, cx2 + Math.sign(v2Now) * Math.min(58, 16 + Math.abs(v2Now) * 5), trackY - r2 * 2 - 14, "#DC2626", 2.4);
+				if (Math.abs(v1Now) > .05) drawArrow$24(ctx, cx1, trackY - r1 * 2 - 14, cx1 + Math.sign(v1Now) * Math.min(58, 16 + Math.abs(v1Now) * 5), trackY - r1 * 2 - 14, "#2563EB", 2.4);
+				if (Math.abs(v2Now) > .05) drawArrow$24(ctx, cx2, trackY - r2 * 2 - 14, cx2 + Math.sign(v2Now) * Math.min(58, 16 + Math.abs(v2Now) * 5), trackY - r2 * 2 - 14, "#DC2626", 2.4);
 				if (props.showLabels) {
 					drawTag$4(ctx, `v₁ = ${formatNum(v1Now, 1)} m/s`, cx1, trackY - r1 * 2 - 32, "#2563EB");
 					drawTag$4(ctx, `v₂ = ${formatNum(v2Now, 1)} m/s`, cx2, trackY + 22, "#DC2626");
@@ -210205,9 +217599,9 @@ function MomentumCanvas(props) {
 				ctx.arc(Math.max(40, Math.min(leftW - 24, b2x)), Math.max(44, Math.min(h - 32, b2y)), 13, 0, Math.PI * 2);
 				ctx.fill();
 				ctx.stroke();
-				drawArrow$22(ctx, 42, cy, cx - 14, cy, "#2563EB", 2.4);
-				drawArrow$22(ctx, cx, cy, cx + 88 * Math.cos(th1), cy - 88 * Math.sin(th1), "#059669", 2.6);
-				drawArrow$22(ctx, cx, cy, cx + 88 * Math.cos(th2), cy + 88 * Math.sin(th2), "#DC2626", 2.6);
+				drawArrow$24(ctx, 42, cy, cx - 14, cy, "#2563EB", 2.4);
+				drawArrow$24(ctx, cx, cy, cx + 88 * Math.cos(th1), cy - 88 * Math.sin(th1), "#059669", 2.6);
+				drawArrow$24(ctx, cx, cy, cx + 88 * Math.cos(th2), cy + 88 * Math.sin(th2), "#DC2626", 2.6);
 				if (props.showLabels) {
 					drawTag$4(ctx, `p₁ᵢ`, 82, cy - 16, "#2563EB");
 					drawTag$4(ctx, `θ₁ = ${formatNum(props.col2DTheta1Deg, 0)}°`, cx + 92 * Math.cos(th1), cy - 92 * Math.sin(th1) - 14, "#059669");
@@ -210298,7 +217692,7 @@ function MomentumCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(bulletX, bulletY, 5, 0, Math.PI * 2);
 				ctx.fill();
-				drawArrow$22(ctx, bulletX + 6, bulletY, bulletX + 42, bulletY, "#DC2626", 2.2);
+				drawArrow$24(ctx, bulletX + 6, bulletY, bulletX + 42, bulletY, "#DC2626", 2.2);
 				if (props.showLabels) drawTag$4(ctx, `${formatNum(props.bpBulletMassG, 0)} g, ${formatNum(props.bpBulletSpeedMs, 0)} m/s`, bulletX, bulletY - 22, "#DC2626");
 			}
 			if (props.showAxisLabels) drawTag$4(ctx, "Ballistic Pendulum: Impact Momentum → Swing Energy (8.15)", leftW * .5, 22, "#0F172A");
@@ -210358,7 +217752,7 @@ function MomentumCanvas(props) {
 			const fuelFrac = (rkt.massCurrentKg - props.rktDryMassKg) / Math.max(1, props.rktM0Kg - props.rktDryMassKg);
 			ctx.fillStyle = "#059669";
 			ctx.fillRect(rx - 22, ry - 8, 40 * Math.max(0, fuelFrac), 16);
-			drawArrow$22(ctx, rx + 56, ry, rx + 102, ry, "#059669", 2.6);
+			drawArrow$24(ctx, rx + 56, ry, rx + 102, ry, "#059669", 2.6);
 			if (props.showLabels) {
 				drawTag$4(ctx, `m(t) = ${formatNum(rkt.massCurrentKg, 0)} kg`, rx, ry - 34, "#1E40AF");
 				drawTag$4(ctx, `Thrust = ${formatNum(rkt.thrustN / 1e3, 1)} kN`, rx + 54, ry + 32, "#059669");
@@ -210424,7 +217818,7 @@ function MomentumCanvas(props) {
 	});
 }
 // src/simulations/momentum/MomentumLab.tsx
-var DEFAULT_DISPLAY$32 = {
+var DEFAULT_DISPLAY$34 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -210435,7 +217829,7 @@ var DEFAULT_DISPLAY$32 = {
 function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims8 = SIMULATIONS.filter((s) => s.chapterId === "momentum");
 	const simConfig = sims8.find((s) => s.id === activeSimId) ?? getSimulationById("momentum-impulse-conservation") ?? sims8[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$32);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$34);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.8);
@@ -210492,7 +217886,7 @@ function MomentumLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$32);
+		setDisplayOptions(DEFAULT_DISPLAY$34);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "momentum-impulse-conservation") {
@@ -211512,7 +218906,7 @@ function relativeRotationalState(omegaARadS, omegaBRadS, radiusMeters, tSec) {
 	};
 }
 // src/simulations/rotational/RotationalCanvas.tsx
-function drawArrow$21(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$23(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -211831,12 +219225,12 @@ function RotationalCanvas(props) {
 				ctx.lineTo(x2, y2);
 				ctx.stroke();
 				const vScale = Math.min(55, 42 / Math.max(.5, Math.abs(p2.vt)));
-				drawArrow$21(ctx, x1, y1, x1 + tx * p1.vt * vScale, y1 + ty * p1.vt * vScale, "#059669", 2.4);
-				drawArrow$21(ctx, x2, y2, x2 + tx * p2.vt * vScale, y2 + ty * p2.vt * vScale, "#2563EB", 2.8);
+				drawArrow$23(ctx, x1, y1, x1 + tx * p1.vt * vScale, y1 + ty * p1.vt * vScale, "#059669", 2.4);
+				drawArrow$23(ctx, x2, y2, x2 + tx * p2.vt * vScale, y2 + ty * p2.vt * vScale, "#2563EB", 2.8);
 				if (props.showComponents) {
 					const aScale = Math.min(50, 40 / Math.max(1, p2.aTotal));
-					drawArrow$21(ctx, x2, y2, x2 - ux * p2.ac * aScale, y2 - uy * p2.ac * aScale, "#DC2626", 2.2);
-					if (Math.abs(p2.at) > .05) drawArrow$21(ctx, x2, y2, x2 + tx * p2.at * aScale, y2 + ty * p2.at * aScale, "#D97706", 2.2);
+					drawArrow$23(ctx, x2, y2, x2 - ux * p2.ac * aScale, y2 - uy * p2.ac * aScale, "#DC2626", 2.2);
+					if (Math.abs(p2.at) > .05) drawArrow$23(ctx, x2, y2, x2 + tx * p2.at * aScale, y2 + ty * p2.at * aScale, "#D97706", 2.2);
 				}
 				ctx.fillStyle = "#0F172A";
 				ctx.beginPath();
@@ -211971,8 +219365,8 @@ function RotationalCanvas(props) {
 				if (Math.abs(gear.omega2) > .05) drawCurvedSpinArrow$1(ctx, cx2, cy, r2Px + 12, gear.omega2 >= 0, "#DC2626", 20, 60);
 				const vLen = Math.min(52, Math.max(20, Math.abs(gear.vRim) * 14));
 				const vSign = gear.vRim >= 0 ? -1 : 1;
-				if (props.cplGearType === "meshing") drawArrow$21(ctx, cx1 + r1Px, cy, cx1 + r1Px, cy + vSign * vLen, "#059669", 2.8);
-				else drawArrow$21(ctx, (cx1 + cx2) / 2 - 20, cy - (r1Px + r2Px) / 2, (cx1 + cx2) / 2 + 24, cy - (r1Px + r2Px) / 2, "#059669", 2.8);
+				if (props.cplGearType === "meshing") drawArrow$23(ctx, cx1 + r1Px, cy, cx1 + r1Px, cy + vSign * vLen, "#059669", 2.8);
+				else drawArrow$23(ctx, (cx1 + cx2) / 2 - 20, cy - (r1Px + r2Px) / 2, (cx1 + cx2) / 2 + 24, cy - (r1Px + r2Px) / 2, "#059669", 2.8);
 				ctx.restore();
 				if (props.showLabels) {
 					drawTag$3(ctx, props.cplGearType === "meshing" ? "Meshing Gears: Opposite Spin · Equal Rim Speed" : "Belt Drive: Same Spin · Equal Belt Speed", w / 2, 26, "#0F172A");
@@ -212036,11 +219430,11 @@ function RotationalCanvas(props) {
 					ctx.stroke();
 				}
 				const arrowScale = Math.min(18, 80 / Math.max(4, Math.abs(res.vTop), Math.abs(res.vCm), 1));
-				drawArrow$21(ctx, cx, cy - Rpx, cx + res.vTop * arrowScale, cy - Rpx, "#2563EB", 2.8);
-				drawArrow$21(ctx, cx, cy, cx + res.vAxle * arrowScale, cy, "#059669", 2.6);
+				drawArrow$23(ctx, cx, cy - Rpx, cx + res.vTop * arrowScale, cy - Rpx, "#2563EB", 2.8);
+				drawArrow$23(ctx, cx, cy, cx + res.vAxle * arrowScale, cy, "#059669", 2.6);
 				const frontV = res.sampleRimVelocity(Math.PI / 2);
-				drawArrow$21(ctx, cx + Rpx, cy, cx + Rpx + frontV.vx * arrowScale, cy - frontV.vy * arrowScale, "#D97706", 2.2);
-				if (Math.abs(res.vBottom) > .08) drawArrow$21(ctx, cx, roadY, cx + res.vBottom * arrowScale, roadY, "#DC2626", 2.8);
+				drawArrow$23(ctx, cx + Rpx, cy, cx + Rpx + frontV.vx * arrowScale, cy - frontV.vy * arrowScale, "#D97706", 2.2);
+				if (Math.abs(res.vBottom) > .08) drawArrow$23(ctx, cx, roadY, cx + res.vBottom * arrowScale, roadY, "#DC2626", 2.8);
 				ctx.fillStyle = "#DC2626";
 				ctx.beginPath();
 				ctx.arc(cx, roadY, 5, 0, Math.PI * 2);
@@ -212088,7 +219482,7 @@ function RotationalCanvas(props) {
 					ctx.stroke();
 				}
 				if (st.frictionDir !== 0) {
-					drawArrow$21(ctx, cx, roadY + 6, cx + st.frictionDir * 44, roadY + 6, "#DC2626", 2.8);
+					drawArrow$23(ctx, cx, roadY + 6, cx + st.frictionDir * 44, roadY + 6, "#DC2626", 2.8);
 					if (props.showLabels) drawTag$3(ctx, "fk", cx + st.frictionDir * 22, roadY + 22, "#DC2626");
 				}
 				ctx.restore();
@@ -212181,10 +219575,10 @@ function RotationalCanvas(props) {
 				ctx.stroke();
 				const ax = cx + R * .86 * Math.cos(-angA);
 				const ay = cy + R * .86 * Math.sin(-angA);
-				drawArrow$21(ctx, cx, cy, ax, ay, "#2563EB", 2.8);
+				drawArrow$23(ctx, cx, cy, ax, ay, "#2563EB", 2.8);
 				const bx = cx + R * .94 * Math.cos(-angB);
 				const by = cy + R * .94 * Math.sin(-angB);
-				drawArrow$21(ctx, cx, cy, bx, by, "#DC2626", 2.8);
+				drawArrow$23(ctx, cx, cy, bx, by, "#DC2626", 2.8);
 				ctx.fillStyle = "#0F172A";
 				ctx.beginPath();
 				ctx.arc(cx, cy, 4, 0, Math.PI * 2);
@@ -212247,7 +219641,7 @@ function RotationalCanvas(props) {
 				const vrPx = props.relRadialSpeed * 18;
 				const vx = vrPx * Math.cos(spokeAng) + (rotateSpoke ? props.relOmegaA * (rNow / R) * 28 * Math.sin(spokeAng) : 0);
 				const vy = vrPx * Math.sin(spokeAng) - (rotateSpoke ? props.relOmegaA * (rNow / R) * 28 * Math.cos(spokeAng) : 0);
-				drawArrow$21(ctx, bx, by, bx + vx, by + vy, "#0F172A", 2.4);
+				drawArrow$23(ctx, bx, by, bx + vx, by + vy, "#0F172A", 2.4);
 				ctx.restore();
 				if (props.showLabels) drawTag$3(ctx, title, cx, 26, "#0F172A");
 			};
@@ -212273,7 +219667,7 @@ function RotationalCanvas(props) {
 	});
 }
 // src/simulations/rotational/RotationalLab.tsx
-var DEFAULT_DISPLAY$31 = {
+var DEFAULT_DISPLAY$33 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -212284,7 +219678,7 @@ var DEFAULT_DISPLAY$31 = {
 function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims9 = SIMULATIONS.filter((s) => s.chapterId === "rotational-motion");
 	const simConfig = sims9.find((s) => s.id === activeSimId) ?? getSimulationById("rotational-angular-kinematics") ?? sims9[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$31);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$33);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.6);
@@ -212330,7 +219724,7 @@ function RotationalLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$31);
+		setDisplayOptions(DEFAULT_DISPLAY$33);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "rotational-angular-kinematics") {
@@ -213155,7 +220549,7 @@ function ellipticalOrbitKeplerState(semiMajorA, eccentricity, trueAnomalyRad) {
 	};
 }
 // src/simulations/torqueAngular/TorqueAngularCanvas.tsx
-function drawArrow$20(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$22(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -213365,7 +220759,7 @@ function TorqueAngularCanvas(props) {
 			ctx.lineTo(pR.x, pR.y);
 			ctx.stroke();
 			ctx.restore();
-			drawArrow$20(ctx, pO.x, pO.y, pR.x, pR.y, "#059669", 3);
+			drawArrow$22(ctx, pO.x, pO.y, pR.x, pR.y, "#059669", 3);
 			if (showLabels && res.rMag > .1) drawTag$2(ctx, `r = ${formatNum(res.rMag, 2)} m`, (pO.x + pR.x) / 2 + 16, (pO.y + pR.y) / 2 + 20, "#059669");
 			if (showComponents && res.rMag > 1e-4 && res.fMag > 1e-4) {
 				const rUx = leverRx / res.rMag;
@@ -213376,11 +220770,11 @@ function TorqueAngularCanvas(props) {
 				const fPerpSigned = res.tauZ / res.rMag;
 				const pPar = toPx(leverRx + rUx * fRadSigned * forceDrawScale, leverRy + rUy * fRadSigned * forceDrawScale);
 				const pPerp = toPx(leverRx + tUx * fPerpSigned * forceDrawScale, leverRy + tUy * fPerpSigned * forceDrawScale);
-				drawArrow$20(ctx, pR.x, pR.y, pPar.x, pPar.y, "#94A3B8", 1.8, true);
-				drawArrow$20(ctx, pR.x, pR.y, pPerp.x, pPerp.y, "#D97706", 2.4, true);
+				drawArrow$22(ctx, pR.x, pR.y, pPar.x, pPar.y, "#94A3B8", 1.8, true);
+				drawArrow$22(ctx, pR.x, pR.y, pPerp.x, pPerp.y, "#D97706", 2.4, true);
 				if (showLabels && Math.abs(fPerpSigned) > 2) drawTag$2(ctx, `F⊥ = ${formatNum(Math.abs(fPerpSigned), 1)} N`, pPerp.x, pPerp.y - 12, "#B45309");
 			}
-			drawArrow$20(ctx, pR.x, pR.y, pFEnd.x, pFEnd.y, "#2563EB", 3.2);
+			drawArrow$22(ctx, pR.x, pR.y, pFEnd.x, pFEnd.y, "#2563EB", 3.2);
 			if (showLabels) drawTag$2(ctx, `F = ${formatNum(forceMag, 0)} N`, pFEnd.x + 8, pFEnd.y - 12, "#1D4ED8", "left");
 			ctx.save();
 			ctx.fillStyle = "#0F172A";
@@ -213448,10 +220842,10 @@ function TorqueAngularCanvas(props) {
 				ctx.stroke();
 				ctx.restore();
 				if (showLabels && Math.abs(ptY) > .25) drawTag$2(ctx, `d⊥ = ${formatNum(Math.abs(ptY), 1)} m`, pO.x - 42, (pO.y + pFoot.y) / 2, "#7C3AED");
-				drawArrow$20(ctx, pO.x, pO.y, pSegB.x, pSegB.y, "#059669", 2.4);
-				drawArrow$20(ctx, pOPrime.x, pOPrime.y, pSegB.x, pSegB.y, "#D97706", 2.2, true);
+				drawArrow$22(ctx, pO.x, pO.y, pSegB.x, pSegB.y, "#059669", 2.4);
+				drawArrow$22(ctx, pOPrime.x, pOPrime.y, pSegB.x, pSegB.y, "#D97706", 2.2, true);
 				const pVTip = toPx(xNow + Math.max(-2.6, Math.min(2.6, ptVx * .35)), ptY);
-				drawArrow$20(ctx, pSegB.x, pSegB.y, pVTip.x, pVTip.y, "#2563EB", 3);
+				drawArrow$22(ctx, pSegB.x, pSegB.y, pVTip.x, pVTip.y, "#2563EB", 3);
 				ctx.save();
 				ctx.fillStyle = "#1D4ED8";
 				ctx.beginPath();
@@ -213493,7 +220887,7 @@ function TorqueAngularCanvas(props) {
 				const pCm = toPx(xCm, yCm);
 				const rPx = orbRadius * scale;
 				const thetaSpin = orbOmegaSpin * tNow;
-				drawArrow$20(ctx, pO.x, pO.y, pCm.x, pCm.y, "#059669", 2.4, true);
+				drawArrow$22(ctx, pO.x, pO.y, pCm.x, pCm.y, "#059669", 2.4, true);
 				ctx.save();
 				ctx.fillStyle = "#DBEAFE";
 				ctx.strokeStyle = "#1D4ED8";
@@ -213513,7 +220907,7 @@ function TorqueAngularCanvas(props) {
 				}
 				ctx.restore();
 				const pVcmEnd = toPx(xCm + Math.max(-2.4, Math.min(2.4, orbVCm * .42)), yCm);
-				drawArrow$20(ctx, pCm.x, pCm.y, pVcmEnd.x, pVcmEnd.y, "#2563EB", 3);
+				drawArrow$22(ctx, pCm.x, pCm.y, pVcmEnd.x, pVcmEnd.y, "#2563EB", 3);
 				if (Math.abs(orbOmegaSpin) > .15) drawCurvedSpinArrow(ctx, pCm.x, pCm.y, rPx + 14, -Math.PI * .75, orbOmegaSpin > 0 ? -Math.PI * .75 : Math.PI * .75, "#7C3AED");
 				ctx.save();
 				ctx.fillStyle = "#0F172A";
@@ -213812,7 +221206,7 @@ function TorqueAngularCanvas(props) {
 			if (tNow <= tImpact) {
 				const bx = pxPivot - (tImpact - tNow) * 210;
 				const by = pyPivot + bulletImpactD * pxPerM;
-				drawArrow$20(ctx, bx - 44, by, bx - 10, by, "#DC2626", 2.4);
+				drawArrow$22(ctx, bx - 44, by, bx - 10, by, "#DC2626", 2.4);
 				ctx.save();
 				ctx.fillStyle = "#DC2626";
 				ctx.beginPath();
@@ -213891,13 +221285,13 @@ function TorqueAngularCanvas(props) {
 		const kep = ellipticalOrbitKeplerState(a, e, nu);
 		const px = sunX + kep.rNow * scale * Math.cos(nu);
 		const py = sunY - kep.rNow * scale * Math.sin(nu);
-		drawArrow$20(ctx, sunX, sunY, px, py, "#059669", 2.4);
+		drawArrow$22(ctx, sunX, sunY, px, py, "#059669", 2.4);
 		const drDnu = a * (1 - e * e) * e * Math.sin(nu) / Math.pow(1 + e * Math.cos(nu), 2);
 		const txRaw = drDnu * Math.cos(nu) - kep.rNow * Math.sin(nu);
 		const tyRaw = drDnu * Math.sin(nu) + kep.rNow * Math.cos(nu);
 		const tMag = Math.hypot(txRaw, tyRaw) || 1;
 		const vArrowLen = kep.speedFactorNow * 42;
-		drawArrow$20(ctx, px, py, px + txRaw / tMag * vArrowLen, py - tyRaw / tMag * vArrowLen, "#2563EB", 2.8);
+		drawArrow$22(ctx, px, py, px + txRaw / tMag * vArrowLen, py - tyRaw / tMag * vArrowLen, "#2563EB", 2.8);
 		ctx.save();
 		ctx.fillStyle = "#F59E0B";
 		ctx.beginPath();
@@ -213969,7 +221363,7 @@ function TorqueAngularCanvas(props) {
 	});
 }
 // src/simulations/torqueAngular/TorqueAngularLab.tsx
-var DEFAULT_DISPLAY$30 = {
+var DEFAULT_DISPLAY$32 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -213980,7 +221374,7 @@ var DEFAULT_DISPLAY$30 = {
 function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims10 = SIMULATIONS.filter((s) => s.chapterId === "torque-angular-momentum");
 	const simConfig = sims10.find((s) => s.id === activeSimId) ?? getSimulationById("torque-moment-arm") ?? sims10[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$30);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$32);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -214034,7 +221428,7 @@ function TorqueAngularLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) 
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$30);
+		setDisplayOptions(DEFAULT_DISPLAY$32);
 		setIsPlaying(false);
 		setSpeed(1);
 		if (simConfig.id === "torque-moment-arm") {
@@ -215032,7 +222426,7 @@ function inertiaTensorAndPrincipal(particles, omega = {
 	};
 }
 // src/simulations/momentOfInertia/MomentOfInertiaCanvas.tsx
-function drawArrow$19(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
+function drawArrow$21(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -215182,7 +222576,7 @@ function MomentOfInertiaCanvas(props) {
 					ctx.arc(pivotPx, oy, kPx, 0, Math.PI * 2);
 					ctx.stroke();
 					ctx.setLineDash([]);
-					drawArrow$19(ctx, pivotPx, oy, pivotPx, oy - kPx, "#D97706", 2);
+					drawArrow$21(ctx, pivotPx, oy, pivotPx, oy - kPx, "#D97706", 2);
 					if (showLabels) drawTag$1(ctx, `k = ${formatNum(res.radiusOfGyration, 2)} m`, pivotPx + 8, oy - kPx * .55, "#B45309", "left");
 				}
 				ctx.strokeStyle = "#64748B";
@@ -215444,7 +222838,7 @@ function MomentOfInertiaCanvas(props) {
 				ctx.arc(axPx, cy, 4.5, 0, Math.PI * 2);
 				ctx.fill();
 				if (Math.abs(shiftPx) > 8) {
-					drawArrow$19(ctx, cx, cy, axPx, cy, "#0F172A", 2);
+					drawArrow$21(ctx, cx, cy, axPx, cy, "#0F172A", 2);
 					if (showLabels) drawTag$1(ctx, `d = ${formatNum(parOffsetD, 2)} m`, (cx + axPx) / 2, cy - 14, "#0F172A");
 				}
 				const bx = 14;
@@ -215830,8 +223224,8 @@ function MomentOfInertiaCanvas(props) {
 		ctx.moveTo(negZ.sx, negZ.sy);
 		ctx.lineTo(axZ.sx, axZ.sy);
 		ctx.stroke();
-		drawArrow$19(ctx, cx, cy, axX.sx, axX.sy, "#94A3B8", 1.5);
-		drawArrow$19(ctx, cx, cy, axY.sx, axY.sy, "#94A3B8", 1.5);
+		drawArrow$21(ctx, cx, cy, axX.sx, axX.sy, "#94A3B8", 1.5);
+		drawArrow$21(ctx, cx, cy, axY.sx, axY.sy, "#94A3B8", 1.5);
 		if (showAxisLabels) {
 			ctx.fillStyle = "#64748B";
 			ctx.font = "600 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
@@ -215856,13 +223250,13 @@ function MomentOfInertiaCanvas(props) {
 			ctx.stroke();
 		});
 		const wEnd = project3D(0, 0, 1.35);
-		drawArrow$19(ctx, cx, cy, wEnd.sx, wEnd.sy, "#059669", 3);
+		drawArrow$21(ctx, cx, cy, wEnd.sx, wEnd.sy, "#059669", 3);
 		if (showLabels) drawTag$1(ctx, `ω = ${formatNum(omegaZ, 1)} k̂`, wEnd.sx - 12, wEnd.sy, "#047857", "right");
 		const lScale = 1.35 / Math.max(.01, Math.hypot(tensor.angularMomentum.x, tensor.angularMomentum.y, tensor.angularMomentum.z));
 		const lEnd = project3D(tensor.angularMomentum.x * lScale, tensor.angularMomentum.y * lScale, tensor.angularMomentum.z * lScale);
-		drawArrow$19(ctx, cx, cy, lEnd.sx, lEnd.sy, "#2563EB", 3.2);
+		drawArrow$21(ctx, cx, cy, lEnd.sx, lEnd.sy, "#2563EB", 3.2);
 		if (showLabels) drawTag$1(ctx, `L (tilt ${formatNum(tensor.misalignmentDeg, 1)}°)`, lEnd.sx + 10, lEnd.sy + 14, "#1D4ED8", "left");
-		if (showComponents && tensor.misalignmentDeg > 1) drawArrow$19(ctx, wEnd.sx, wEnd.sy, lEnd.sx, lEnd.sy, "#D97706", 2, true);
+		if (showComponents && tensor.misalignmentDeg > 1) drawArrow$21(ctx, wEnd.sx, wEnd.sy, lEnd.sx, lEnd.sy, "#D97706", 2, true);
 		const rx = viewW + 8;
 		const rw = W - rx - 14;
 		ctx.fillStyle = "#F8FAFC";
@@ -215969,7 +223363,7 @@ function MomentOfInertiaCanvas(props) {
 	});
 }
 // src/simulations/momentOfInertia/MomentOfInertiaLab.tsx
-var DEFAULT_DISPLAY$29 = {
+var DEFAULT_DISPLAY$31 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -215980,7 +223374,7 @@ var DEFAULT_DISPLAY$29 = {
 function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims11 = SIMULATIONS.filter((s) => s.chapterId === "moment-of-inertia");
 	const simConfig = sims11.find((s) => s.id === activeSimId) ?? getSimulationById("inertia-discrete-continuous") ?? sims11[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$29);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$31);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(1.2);
@@ -216037,7 +223431,7 @@ function MomentOfInertiaLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, speed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$29);
+		setDisplayOptions(DEFAULT_DISPLAY$31);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(1.2);
@@ -217083,7 +224477,7 @@ function intermediateAxisGrowthRate(inertiaPrincipal, omega0) {
 	};
 }
 // src/simulations/rigidBody/RigidBodyCanvas.tsx
-function drawArrow$18(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = false) {
+function drawArrow$20(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -217331,9 +224725,9 @@ function RigidBodyCanvas(props) {
 				ctx.restore();
 				const tx = Math.cos(effAngle);
 				const ty = Math.sin(effAngle);
-				drawArrow$18(ctx, wx, wy, wx, wy + 52, "#0F172A", 2.2);
-				drawArrow$18(ctx, cxSurface, cySurface, cxSurface - tx * 34, cySurface - ty * 34, "#DC2626", 2.4);
-				drawArrow$18(ctx, cxSurface, cySurface, cxSurface + nx * 40, cySurface + ny * 40, "#059669", 2);
+				drawArrow$20(ctx, wx, wy, wx, wy + 52, "#0F172A", 2.2);
+				drawArrow$20(ctx, cxSurface, cySurface, cxSurface - tx * 34, cySurface - ty * 34, "#DC2626", 2.4);
+				drawArrow$20(ctx, cxSurface, cySurface, cxSurface + nx * 40, cySurface + ny * 40, "#059669", 2);
 				if (showLabels) {
 					drawTag(ctx, "Mg", wx + 6, wy + 44, "#0F172A");
 					drawTag(ctx, dyn.isPureRolling ? "f_s" : "f_k (slip!)", cxSurface - tx * 36, cySurface - ty * 36 - 8, "#DC2626", "rgba(255,255,255,0.92)", "600 10px sans-serif", "right");
@@ -217412,8 +224806,8 @@ function RigidBodyCanvas(props) {
 				}
 				ctx.restore();
 				const arrowLen = Math.min(96, 22 + vCm * 7.5);
-				drawArrow$18(ctx, cx, cy, cx + arrowLen, cy, "#2563EB", 2.6);
-				drawArrow$18(ctx, cx, cy - wheelR, cx + 2 * arrowLen, cy - wheelR, "#059669", 2.8);
+				drawArrow$20(ctx, cx, cy, cx + arrowLen, cy, "#2563EB", 2.6);
+				drawArrow$20(ctx, cx, cy - wheelR, cx + 2 * arrowLen, cy - wheelR, "#059669", 2.8);
 				ctx.fillStyle = "#DC2626";
 				ctx.beginPath();
 				ctx.arc(cx, groundY, 5.5, 0, Math.PI * 2);
@@ -217790,8 +225184,8 @@ function RigidBodyCanvas(props) {
 				y: axisDir.y * 1.28,
 				z: axisDir.z * 1.28
 			}, cx, cy, scale, yaw, pitch);
-			drawArrow$18(ctx, pO.x, pO.y, lTip.x, lTip.y, "#059669", 2.6);
-			drawArrow$18(ctx, cmPos.x, cmPos.y, cmPos.x, cmPos.y + 42, "#0F172A", 2);
+			drawArrow$20(ctx, pO.x, pO.y, lTip.x, lTip.y, "#059669", 2.6);
+			drawArrow$20(ctx, cmPos.x, cmPos.y, cmPos.x, cmPos.y + 42, "#0F172A", 2);
 			if (showComponents) {
 				const tauVec = {
 					x: -axisDir.y * .42,
@@ -217803,7 +225197,7 @@ function RigidBodyCanvas(props) {
 					y: cmVec.y + tauVec.y,
 					z: cmVec.z
 				}, cx, cy, scale, yaw, pitch);
-				drawArrow$18(ctx, cmPos.x, cmPos.y, tauTip.x, tauTip.y, "#DC2626", 2.4);
+				drawArrow$20(ctx, cmPos.x, cmPos.y, tauTip.x, tauTip.y, "#DC2626", 2.4);
 				if (showLabels) drawTag(ctx, "τ = r×Mg", tauTip.x + 4, tauTip.y, "#DC2626");
 			}
 			if (showLabels) {
@@ -217962,7 +225356,7 @@ function RigidBodyCanvas(props) {
 			y: lWorld.y / lMag * 1.15,
 			z: lWorld.z / lMag * 1.15
 		}, cx3, cy3, sc3, yaw, pitch);
-		drawArrow$18(ctx, originP.x, originP.y, lEnd.x, lEnd.y, "#2563EB", 2.4);
+		drawArrow$20(ctx, originP.x, originP.y, lEnd.x, lEnd.y, "#2563EB", 2.4);
 		const wWorld = rotateMatVec(R, wCurr);
 		const wMag = Math.hypot(wWorld.x, wWorld.y, wWorld.z) || 1;
 		const wEnd = projectIso({
@@ -217970,7 +225364,7 @@ function RigidBodyCanvas(props) {
 			y: wWorld.y / wMag * 1.05,
 			z: wWorld.z / wMag * 1.05
 		}, cx3, cy3, sc3, yaw, pitch);
-		drawArrow$18(ctx, originP.x, originP.y, wEnd.x, wEnd.y, "#DC2626", 2.4);
+		drawArrow$20(ctx, originP.x, originP.y, wEnd.x, wEnd.y, "#DC2626", 2.4);
 		if (showLabels) {
 			const distLW = Math.hypot(lEnd.x - wEnd.x, lEnd.y - wEnd.y);
 			const lDy = distLW < 34 ? -15 : 0;
@@ -218121,7 +225515,7 @@ function RigidBodyCanvas(props) {
 	});
 }
 // src/simulations/rigidBody/RigidBodyLab.tsx
-var DEFAULT_DISPLAY$28 = {
+var DEFAULT_DISPLAY$30 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -218132,7 +225526,7 @@ var DEFAULT_DISPLAY$28 = {
 function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims12 = SIMULATIONS.filter((s) => s.chapterId === "rigid-body-dynamics");
 	const simConfig = sims12.find((s) => s.id === activeSimId) ?? getSimulationById("rb-translation-rolling") ?? sims12[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$28);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$30);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [tNow, setTNow] = (0, import_react.useState)(.8);
@@ -218188,7 +225582,7 @@ function RigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		simConfig.id
 	]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$28);
+		setDisplayOptions(DEFAULT_DISPLAY$30);
 		setIsPlaying(false);
 		setSpeed(1);
 		setTNow(simConfig.id === "rb-euler-dzhanibekov" ? 1.6 : .8);
@@ -219078,7 +226472,7 @@ function analyzeBlockStability(widthM, heightM, inclineDeg, muStatic) {
 	};
 }
 // src/simulations/statics/StaticsCanvas.tsx
-function drawArrow$17(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = false) {
+function drawArrow$19(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -219104,7 +226498,7 @@ function drawArrow$17(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = fals
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$6(ctx, x, y, text, bg, border, fg) {
+function drawBadge$7(ctx, x, y, text, bg, border, fg) {
 	ctx.save();
 	ctx.font = "700 10.5px \"IBM Plex Mono\", monospace";
 	const pw = ctx.measureText(text).width + 16;
@@ -219228,12 +226622,12 @@ function StaticsCanvas(props) {
 				const t1EndY = knotY - res.t1y * fScale;
 				const t2EndX = knotX + res.t2x * fScale;
 				const t2EndY = knotY - res.t2y * fScale;
-				drawArrow$17(ctx, knotX, knotY, t1EndX, t1EndY, "#2563EB", 2.8);
-				drawArrow$17(ctx, knotX, knotY, t2EndX, t2EndY, "#059669", 2.8);
-				drawArrow$17(ctx, knotX, knotY, knotX, knotY + res.weightN * fScale, "#DC2626", 2.8);
+				drawArrow$19(ctx, knotX, knotY, t1EndX, t1EndY, "#2563EB", 2.8);
+				drawArrow$19(ctx, knotX, knotY, t2EndX, t2EndY, "#059669", 2.8);
+				drawArrow$19(ctx, knotX, knotY, knotX, knotY + res.weightN * fScale, "#DC2626", 2.8);
 				if (showComponents) {
-					drawArrow$17(ctx, knotX, knotY, t1EndX, knotY, "#93C5FD", 1.6, true);
-					drawArrow$17(ctx, knotX, knotY, t2EndX, knotY, "#6EE7B7", 1.6, true);
+					drawArrow$19(ctx, knotX, knotY, t1EndX, knotY, "#93C5FD", 1.6, true);
+					drawArrow$19(ctx, knotX, knotY, t2EndX, knotY, "#6EE7B7", 1.6, true);
 				}
 				ctx.fillStyle = "#0F172A";
 				ctx.beginPath();
@@ -219267,9 +226661,9 @@ function StaticsCanvas(props) {
 				const p2Y = wEndY - res.t2y * polyScale;
 				const p3X = p2X + res.t1x * polyScale;
 				const p3Y = p2Y - res.t1y * polyScale;
-				drawArrow$17(ctx, triX0, triY0, triX0, wEndY, "#DC2626", 2.6);
-				drawArrow$17(ctx, triX0, wEndY, p2X, p2Y, "#059669", 2.6);
-				drawArrow$17(ctx, p2X, p2Y, p3X, p3Y, "#2563EB", 2.6);
+				drawArrow$19(ctx, triX0, triY0, triX0, wEndY, "#DC2626", 2.6);
+				drawArrow$19(ctx, triX0, wEndY, p2X, p2Y, "#059669", 2.6);
+				drawArrow$19(ctx, p2X, p2Y, p3X, p3Y, "#2563EB", 2.6);
 				ctx.save();
 				ctx.font = "700 11px \"IBM Plex Sans\", sans-serif";
 				ctx.fillStyle = "#0F172A";
@@ -219285,7 +226679,7 @@ function StaticsCanvas(props) {
 				ctx.fillStyle = "#2563EB";
 				ctx.fillText("T₁", (p2X + p3X) / 2 + 8, (p2Y + p3Y) / 2 - 4);
 				ctx.restore();
-				drawBadge$6(ctx, 16, 14, `● ΣFx=${formatNum(res.sumFx, 2)} N  ΣFy=${formatNum(res.sumFy, 2)} N`, "#ECFDF5", "#10B981", "#065F46");
+				drawBadge$7(ctx, 16, 14, `● ΣFx=${formatNum(res.sumFx, 2)} N  ΣFy=${formatNum(res.sumFy, 2)} N`, "#ECFDF5", "#10B981", "#065F46");
 			} else {
 				const cm = evaluateCoupleAndMoment(coupleForce, coupleSep, coupleAngleDeg, pivotX, pivotY, secondForceScale);
 				const cx = W * .5;
@@ -219337,8 +226731,8 @@ function StaticsCanvas(props) {
 					ctx.stroke();
 					ctx.restore();
 				}
-				drawArrow$17(ctx, x1, cy, x1 + dxF, cy + dyF, "#2563EB", 2.8);
-				drawArrow$17(ctx, x2, cy, x2 - secondForceScale * dxF, cy - secondForceScale * dyF, "#DC2626", 2.8);
+				drawArrow$19(ctx, x1, cy, x1 + dxF, cy + dyF, "#2563EB", 2.8);
+				drawArrow$19(ctx, x2, cy, x2 - secondForceScale * dxF, cy - secondForceScale * dyF, "#DC2626", 2.8);
 				ctx.save();
 				ctx.fillStyle = "#D97706";
 				ctx.strokeStyle = "#FFFFFF";
@@ -219357,7 +226751,7 @@ function StaticsCanvas(props) {
 					ctx.fillText(`−${formatNum(coupleForce * secondForceScale, 0)} N`, x2 - secondForceScale * dxF - 52, cy - secondForceScale * dyF);
 				}
 				ctx.restore();
-				drawBadge$6(ctx, 16, 14, cm.isPureCouple ? `● PURE COUPLE  τ_O=${formatNum(cm.torqueAboutOrigin, 1)} = τ_P=${formatNum(cm.torqueAboutPivot, 1)} N·m` : `▲ UNBALANCED  τ_O=${formatNum(cm.torqueAboutOrigin, 1)} ≠ τ_P=${formatNum(cm.torqueAboutPivot, 1)} N·m`, cm.isPureCouple ? "#EFF6FF" : "#FFFBEB", cm.isPureCouple ? "#3B82F6" : "#F59E0B", cm.isPureCouple ? "#1E40AF" : "#92400E");
+				drawBadge$7(ctx, 16, 14, cm.isPureCouple ? `● PURE COUPLE  τ_O=${formatNum(cm.torqueAboutOrigin, 1)} = τ_P=${formatNum(cm.torqueAboutPivot, 1)} N·m` : `▲ UNBALANCED  τ_O=${formatNum(cm.torqueAboutOrigin, 1)} ≠ τ_P=${formatNum(cm.torqueAboutPivot, 1)} N·m`, cm.isPureCouple ? "#EFF6FF" : "#FFFBEB", cm.isPureCouple ? "#3B82F6" : "#F59E0B", cm.isPureCouple ? "#1E40AF" : "#92400E");
 			}
 			return;
 		}
@@ -219424,7 +226818,7 @@ function StaticsCanvas(props) {
 					ctx.fillText("C₀", bPt.x + 8, bPt.y + 15);
 				}
 				ctx.restore();
-				drawBadge$6(ctx, 16, 14, `● Net Area = ${formatNum(res.totalArea, 2)} m²  Shift Δx = ${formatNum(res.xCentroid - res.baseCx, 2)} m`, "#ECFDF5", "#10B981", "#065F46");
+				drawBadge$7(ctx, 16, 14, `● Net Area = ${formatNum(res.totalArea, 2)} m²  Shift Δx = ${formatNum(res.xCentroid - res.baseCx, 2)} m`, "#ECFDF5", "#10B981", "#065F46");
 			} else {
 				const cg = computeNonUniformGravityCg(mastHeight, 100, gravityGrad);
 				const colW = 54;
@@ -219447,7 +226841,7 @@ function StaticsCanvas(props) {
 					const gLocal = 9.81 * (1 - gravityGrad * yM);
 					const arrowLen = Math.max(14, gLocal / 9.81 * 86);
 					const py = colBotY - frac * colH;
-					drawArrow$17(ctx, colX + colW + 10, py, colX + colW + 10 + arrowLen, py, "#D97706", 2.1);
+					drawArrow$19(ctx, colX + colW + 10, py, colX + colW + 10 + arrowLen, py, "#D97706", 2.1);
 					if (showLabels && (i === 0 || i === 6)) {
 						ctx.fillStyle = "#92400E";
 						ctx.font = "600 9.5px \"IBM Plex Mono\", monospace";
@@ -219473,7 +226867,7 @@ function StaticsCanvas(props) {
 					ctx.fillText(`CG = ${formatNum(cg.yCg, 2)} m`, colX - 10, Math.max(yCmPx + 18, yCgPx + 4));
 				}
 				ctx.restore();
-				drawBadge$6(ctx, 16, 14, gravityGrad > 1e-5 ? `▲ CG sits ${formatNum(Math.abs(cg.deltaY), 2)} m BELOW CM` : "● UNIFORM g: CG coincides with CM", gravityGrad > 1e-5 ? "#FEF2F2" : "#ECFDF5", gravityGrad > 1e-5 ? "#EF4444" : "#10B981", gravityGrad > 1e-5 ? "#991B1B" : "#065F46");
+				drawBadge$7(ctx, 16, 14, gravityGrad > 1e-5 ? `▲ CG sits ${formatNum(Math.abs(cg.deltaY), 2)} m BELOW CM` : "● UNIFORM g: CG coincides with CM", gravityGrad > 1e-5 ? "#FEF2F2" : "#ECFDF5", gravityGrad > 1e-5 ? "#EF4444" : "#10B981", gravityGrad > 1e-5 ? "#991B1B" : "#065F46");
 			}
 			return;
 		}
@@ -219510,11 +226904,11 @@ function StaticsCanvas(props) {
 				const midX = (wallX + baseX) / 2;
 				const midY = (topY + floorY) / 2;
 				const fScale = 58 / Math.max(res.normalFloor, 100);
-				drawArrow$17(ctx, wallX, topY, wallX + Math.min(82, res.normalWall * fScale), topY, "#059669", 2.6);
-				drawArrow$17(ctx, baseX, floorY, baseX, floorY - Math.min(84, res.normalFloor * fScale), "#059669", 2.6);
-				drawArrow$17(ctx, baseX, floorY, baseX - Math.min(82, res.frictionFloorRequired * fScale), floorY, "#DC2626", 2.8);
-				drawArrow$17(ctx, midX, midY, midX, midY + 40, "#475569", 2.1);
-				drawArrow$17(ctx, climbX, climbY, climbX, climbY + 52, "#D97706", 2.4);
+				drawArrow$19(ctx, wallX, topY, wallX + Math.min(82, res.normalWall * fScale), topY, "#059669", 2.6);
+				drawArrow$19(ctx, baseX, floorY, baseX, floorY - Math.min(84, res.normalFloor * fScale), "#059669", 2.6);
+				drawArrow$19(ctx, baseX, floorY, baseX - Math.min(82, res.frictionFloorRequired * fScale), floorY, "#DC2626", 2.8);
+				drawArrow$19(ctx, midX, midY, midX, midY + 40, "#475569", 2.1);
+				drawArrow$19(ctx, climbX, climbY, climbX, climbY + 52, "#D97706", 2.4);
 				if (showLabels) {
 					ctx.font = "700 10px \"IBM Plex Sans\", sans-serif";
 					ctx.fillStyle = "#059669";
@@ -219546,7 +226940,7 @@ function StaticsCanvas(props) {
 				ctx.font = "600 9.5px \"IBM Plex Mono\", monospace";
 				ctx.fillText(`θ_min = ${formatNum(res.minSafeAngleDeg, 1)}°`, gx, 86);
 				ctx.restore();
-				drawBadge$6(ctx, 16, 14, res.isStable ? `● STABLE (f_s ≤ μ_s N_f)` : `▲ SLIPPING! Need θ ≥ ${formatNum(res.minSafeAngleDeg, 1)}°`, res.isStable ? "#ECFDF5" : "#FEF2F2", res.isStable ? "#10B981" : "#EF4444", res.isStable ? "#065F46" : "#991B1B");
+				drawBadge$7(ctx, 16, 14, res.isStable ? `● STABLE (f_s ≤ μ_s N_f)` : `▲ SLIPPING! Need θ ≥ ${formatNum(res.minSafeAngleDeg, 1)}°`, res.isStable ? "#ECFDF5" : "#FEF2F2", res.isStable ? "#10B981" : "#EF4444", res.isStable ? "#065F46" : "#991B1B");
 			} else {
 				const beam = solveSimplySupportedBeam(beamSpan, beamPointLoad, beamPointX, beamDistLoad);
 				const x0 = 56;
@@ -219559,7 +226953,7 @@ function StaticsCanvas(props) {
 					ctx.fillRect(x0, 70, bw, 22);
 					for (let i = 0; i <= 8; i++) {
 						const lx = x0 + i / 8 * bw;
-						drawArrow$17(ctx, lx, 70, lx, 92, "#D97706", 1.6);
+						drawArrow$19(ctx, lx, 70, lx, 92, "#D97706", 1.6);
 					}
 				}
 				ctx.fillStyle = "#E2E8F0";
@@ -219580,9 +226974,9 @@ function StaticsCanvas(props) {
 				ctx.arc(x1, 111, 7, 0, Math.PI * 2);
 				ctx.fill();
 				ctx.stroke();
-				drawArrow$17(ctx, loadPx, 42, loadPx, 91, "#DC2626", 2.8);
-				drawArrow$17(ctx, x0, 152, x0, 120, "#059669", 2.6);
-				drawArrow$17(ctx, x1, 152, x1, 120, "#059669", 2.6);
+				drawArrow$19(ctx, loadPx, 42, loadPx, 91, "#DC2626", 2.8);
+				drawArrow$19(ctx, x0, 152, x0, 120, "#059669", 2.6);
+				drawArrow$19(ctx, x1, 152, x1, 120, "#059669", 2.6);
 				if (showLabels) {
 					ctx.font = "700 10px \"IBM Plex Sans\", sans-serif";
 					ctx.fillStyle = "#DC2626";
@@ -219644,7 +227038,7 @@ function StaticsCanvas(props) {
 				ctx.fillStyle = "#047857";
 				ctx.fillText(`Moment M(x) · Peak = ${formatNum(beam.maxMomentNm, 0)} N·m`, x0, mBaseY - 58);
 				ctx.restore();
-				drawBadge$6(ctx, 16, 14, `● ΣFy=0  R_A+R_B=${formatNum(beam.totalLoad, 0)} N`, "#ECFDF5", "#10B981", "#065F46");
+				drawBadge$7(ctx, 16, 14, `● ΣFy=0  R_A+R_B=${formatNum(beam.totalLoad, 0)} N`, "#ECFDF5", "#10B981", "#065F46");
 			}
 			return;
 		}
@@ -219717,15 +227111,15 @@ function StaticsCanvas(props) {
 				ctx.font = "700 10.5px \"IBM Plex Sans\", sans-serif";
 				ctx.fillText(name, jx + (name === "A" ? -14 : name === "C" ? 10 : -14), jy - 8);
 			}
-			if (trussApexLoad > 0) drawArrow$17(ctx, bx, by - 46, bx, by - 7, "#0F172A", 2.6);
+			if (trussApexLoad > 0) drawArrow$19(ctx, bx, by - 46, bx, by - 7, "#0F172A", 2.6);
 			if (trussWindLoad !== 0) {
 				const dir = trussWindLoad > 0 ? 1 : -1;
-				drawArrow$17(ctx, bx - dir * 48, by, bx - dir * 8, by, "#D97706", 2.5);
+				drawArrow$19(ctx, bx - dir * 48, by, bx - dir * 8, by, "#D97706", 2.5);
 			}
-			if (trussBottomLoad > 0) drawArrow$17(ctx, dx, baseY + 6, dx, baseY + 46, "#0F172A", 2.5);
-			drawArrow$17(ctx, ax, baseY + 44, ax, baseY + 8, "#059669", 2.5);
-			drawArrow$17(ctx, cx, baseY + 44, cx, baseY + 8, "#059669", 2.5);
-			drawBadge$6(ctx, 16, 14, `● m+r=8=2j  Zero-force: ${tr.zeroForceMembers.length > 0 ? tr.zeroForceMembers.join(", ") : "None"}`, "#EFF6FF", "#3B82F6", "#1E40AF");
+			if (trussBottomLoad > 0) drawArrow$19(ctx, dx, baseY + 6, dx, baseY + 46, "#0F172A", 2.5);
+			drawArrow$19(ctx, ax, baseY + 44, ax, baseY + 8, "#059669", 2.5);
+			drawArrow$19(ctx, cx, baseY + 44, cx, baseY + 8, "#059669", 2.5);
+			drawBadge$7(ctx, 16, 14, `● m+r=8=2j  Zero-force: ${tr.zeroForceMembers.length > 0 ? tr.zeroForceMembers.join(", ") : "None"}`, "#EFF6FF", "#3B82F6", "#1E40AF");
 		} else {
 			const st = analyzeBlockStability(blockW, blockH, blockSlopeDeg, blockMu);
 			const rad = blockSlopeDeg * Math.PI / 180;
@@ -219766,7 +227160,7 @@ function StaticsCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(cmWorldX, cmWorldY, 4.5, 0, Math.PI * 2);
 			ctx.fill();
-			drawArrow$17(ctx, cmWorldX, cmWorldY, cmWorldX, cmWorldY + 68, "#DC2626", 2.2, true);
+			drawArrow$19(ctx, cmWorldX, cmWorldY, cmWorldX, cmWorldY + 68, "#DC2626", 2.2, true);
 			if (showLabels) {
 				ctx.fillStyle = "#991B1B";
 				ctx.font = "700 10px \"IBM Plex Sans\", sans-serif";
@@ -219807,7 +227201,7 @@ function StaticsCanvas(props) {
 			ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 			ctx.fillText(st.willTip ? "d²U/dθ² < 0 (Unstable)" : "d²U/dθ² > 0 (Stable)", px0 + 8, pyBot + 18);
 			ctx.restore();
-			drawBadge$6(ctx, 16, 14, st.behavior === "stationary" ? `● STATIONARY (θ_slide=${formatNum(st.criticalSlideAngleDeg, 1)}°, θ_tip=${formatNum(st.criticalTipAngleDeg, 1)}°)` : st.behavior === "tips-first" ? `▲ TIPS FIRST (θ_tip=${formatNum(st.criticalTipAngleDeg, 1)}° < θ_slide=${formatNum(st.criticalSlideAngleDeg, 1)}°)` : `▲ SLIDES FIRST (θ_slide=${formatNum(st.criticalSlideAngleDeg, 1)}° < θ_tip=${formatNum(st.criticalTipAngleDeg, 1)}°)`, st.behavior === "stationary" ? "#ECFDF5" : "#FEF2F2", st.behavior === "stationary" ? "#10B981" : "#EF4444", st.behavior === "stationary" ? "#065F46" : "#991B1B");
+			drawBadge$7(ctx, 16, 14, st.behavior === "stationary" ? `● STATIONARY (θ_slide=${formatNum(st.criticalSlideAngleDeg, 1)}°, θ_tip=${formatNum(st.criticalTipAngleDeg, 1)}°)` : st.behavior === "tips-first" ? `▲ TIPS FIRST (θ_tip=${formatNum(st.criticalTipAngleDeg, 1)}° < θ_slide=${formatNum(st.criticalSlideAngleDeg, 1)}°)` : `▲ SLIDES FIRST (θ_slide=${formatNum(st.criticalSlideAngleDeg, 1)}° < θ_tip=${formatNum(st.criticalTipAngleDeg, 1)}°)`, st.behavior === "stationary" ? "#ECFDF5" : "#FEF2F2", st.behavior === "stationary" ? "#10B981" : "#EF4444", st.behavior === "stationary" ? "#065F46" : "#991B1B");
 		}
 	}, [
 		mode,
@@ -219868,7 +227262,7 @@ function StaticsCanvas(props) {
 	});
 }
 // src/simulations/statics/StaticsLab.tsx
-var DEFAULT_DISPLAY$27 = {
+var DEFAULT_DISPLAY$29 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -219879,7 +227273,7 @@ var DEFAULT_DISPLAY$27 = {
 function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims13 = SIMULATIONS.filter((s) => s.chapterId === "statics");
 	const simConfig = sims13.find((s) => s.id === activeSimId) ?? getSimulationById("statics-concurrent-couples") ?? sims13[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$27);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$29);
 	const [concSubMode, setConcSubMode] = (0, import_react.useState)("concurrent-cables");
 	const [cableMass, setCableMass] = (0, import_react.useState)(12);
 	const [alphaDeg, setAlphaDeg] = (0, import_react.useState)(37);
@@ -219919,7 +227313,7 @@ function StaticsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [blockSlopeDeg, setBlockSlopeDeg] = (0, import_react.useState)(22);
 	const [blockMu, setBlockMu] = (0, import_react.useState)(.55);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$27);
+		setDisplayOptions(DEFAULT_DISPLAY$29);
 		if (simConfig.id === "statics-concurrent-couples") {
 			setConcSubMode("concurrent-cables");
 			setCableMass(12);
@@ -220933,7 +228327,7 @@ function solveEulerBuckling(youngsGPa, widthMm, heightMm, lengthM, appliedLoadKN
 	};
 }
 // src/simulations/elasticity/ElasticityCanvas.tsx
-function drawArrow$16(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = false) {
+function drawArrow$18(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -220959,7 +228353,7 @@ function drawArrow$16(ctx, x1, y1, x2, y2, color, lineWidth = 2.4, dashed = fals
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$5(ctx, x, y, text, bg, border, fg) {
+function drawBadge$6(ctx, x, y, text, bg, border, fg) {
 	ctx.save();
 	ctx.font = "700 10.5px \"IBM Plex Mono\", monospace";
 	const pw = ctx.measureText(text).width + 16;
@@ -221035,7 +228429,7 @@ function ElasticityCanvas(props) {
 			if (stressSubMode === "tensile-poisson") {
 				const res = solveAxialAndPoisson(axialForceKN, barLengthM, barWidthMm, barWidthMm, youngsGPa, poissonNu);
 				const nearYield = res.normalStressMPa >= yieldMPa * .9;
-				drawBadge$5(ctx, 16, 14, nearYield ? "▲ NEAR YIELD LIMIT" : "● HOOKEAN ELASTIC REGIME", nearYield ? "#FEF2F2" : "#ECFDF5", nearYield ? "#FCA5A5" : "#A7F3D0", nearYield ? "#991B1B" : "#065F46");
+				drawBadge$6(ctx, 16, 14, nearYield ? "▲ NEAR YIELD LIMIT" : "● HOOKEAN ELASTIC REGIME", nearYield ? "#FEF2F2" : "#ECFDF5", nearYield ? "#FCA5A5" : "#A7F3D0", nearYield ? "#991B1B" : "#065F46");
 				const wallX = 44;
 				const barCenterY = h * .45;
 				const baseLenPx = Math.min(w * .25, 86 + barLengthM * 16) * Math.min(1.1, zoom);
@@ -221068,7 +228462,7 @@ function ElasticityCanvas(props) {
 				ctx.lineWidth = 2.4;
 				ctx.fillRect(wallX, barCenterY - newThickPx / 2, newLenPx, newThickPx);
 				ctx.strokeRect(wallX, barCenterY - newThickPx / 2, newLenPx, newThickPx);
-				drawArrow$16(ctx, wallX + newLenPx + 4, barCenterY, wallX + newLenPx + 46, barCenterY, "#DC2626", 3);
+				drawArrow$18(ctx, wallX + newLenPx + 4, barCenterY, wallX + newLenPx + 46, barCenterY, "#DC2626", 3);
 				if (showLabels) {
 					ctx.font = "700 10.5px \"IBM Plex Mono\", monospace";
 					ctx.fillStyle = "#DC2626";
@@ -221093,8 +228487,8 @@ function ElasticityCanvas(props) {
 					ctx.fillText(`+ΔL=${formatNum(res.deltaLMm, 2)}mm`, wallX + baseLenPx + 24, dimY + 32);
 					if (showComponents && poissonNu > .01) {
 						const latX = wallX + baseLenPx * .48;
-						drawArrow$16(ctx, latX, barCenterY - baseThickPx / 2 - 20, latX, barCenterY - newThickPx / 2 - 2, "#0D9488", 2);
-						drawArrow$16(ctx, latX, barCenterY + baseThickPx / 2 + 20, latX, barCenterY + newThickPx / 2 + 2, "#0D9488", 2);
+						drawArrow$18(ctx, latX, barCenterY - baseThickPx / 2 - 20, latX, barCenterY - newThickPx / 2 - 2, "#0D9488", 2);
+						drawArrow$18(ctx, latX, barCenterY + baseThickPx / 2 + 20, latX, barCenterY + newThickPx / 2 + 2, "#0D9488", 2);
 						ctx.fillStyle = "#0F766E";
 						ctx.textAlign = "center";
 						ctx.fillText(`Δw=${formatNum(res.deltaWMm, 3)}mm`, latX, barCenterY - baseThickPx / 2 - 26);
@@ -221182,7 +228576,7 @@ function ElasticityCanvas(props) {
 						fg: "#334155"
 					}
 				}[pt.regime];
-				drawBadge$5(ctx, 16, 14, bs.label, bs.bg, bs.border, bs.fg);
+				drawBadge$6(ctx, 16, 14, bs.label, bs.bg, bs.border, bs.fg);
 				const padL = 74;
 				const padR = 44;
 				const padT = 62;
@@ -221313,7 +228707,7 @@ function ElasticityCanvas(props) {
 		if (mode === "elasticity-moduli-bulk") {
 			const sb = solveShearAndBulk(shearForceKN, shearAreaCm2, shearHeightCm, youngsGPa, poissonNu, pressureMPa);
 			if (moduliSubMode === "shear-bulk") {
-				drawBadge$5(ctx, 16, 14, `● ISOTROPIC LINK: G = ${formatNum(sb.constants.shearGPa, 1)} GPa | K = ${formatNum(sb.constants.bulkGPa, 1)} GPa`, "#EFF6FF", "#BFDBFE", "#1E40AF");
+				drawBadge$6(ctx, 16, 14, `● ISOTROPIC LINK: G = ${formatNum(sb.constants.shearGPa, 1)} GPa | K = ${formatNum(sb.constants.bulkGPa, 1)} GPa`, "#EFF6FF", "#BFDBFE", "#1E40AF");
 				const midX = w * .5;
 				ctx.strokeStyle = "#E2E8F0";
 				ctx.lineWidth = 1.5;
@@ -221349,7 +228743,7 @@ function ElasticityCanvas(props) {
 				ctx.closePath();
 				ctx.fill();
 				ctx.stroke();
-				drawArrow$16(ctx, bx + visShiftPx + 6, by - bh - 14, bx + visShiftPx + 74, by - bh - 14, "#DC2626", 2.6);
+				drawArrow$18(ctx, bx + visShiftPx + 6, by - bh - 14, bx + visShiftPx + 74, by - bh - 14, "#DC2626", 2.6);
 				if (showLabels) {
 					ctx.font = "700 11px \"IBM Plex Mono\", monospace";
 					ctx.fillStyle = "#92400E";
@@ -221378,10 +228772,10 @@ function ElasticityCanvas(props) {
 				ctx.fillRect(cx - newSide / 2, cy - newSide / 2, newSide, newSide);
 				ctx.strokeRect(cx - newSide / 2, cy - newSide / 2, newSide, newSide);
 				const pGap = 28;
-				drawArrow$16(ctx, cx - sidePx / 2 - pGap, cy, cx - newSide / 2 - 4, cy, "#DC2626", 2.3);
-				drawArrow$16(ctx, cx + sidePx / 2 + pGap, cy, cx + newSide / 2 + 4, cy, "#DC2626", 2.3);
-				drawArrow$16(ctx, cx, cy - sidePx / 2 - pGap, cx, cy - newSide / 2 - 4, "#DC2626", 2.3);
-				drawArrow$16(ctx, cx, cy + sidePx / 2 + pGap, cx, cy + newSide / 2 + 4, "#DC2626", 2.3);
+				drawArrow$18(ctx, cx - sidePx / 2 - pGap, cy, cx - newSide / 2 - 4, cy, "#DC2626", 2.3);
+				drawArrow$18(ctx, cx + sidePx / 2 + pGap, cy, cx + newSide / 2 + 4, cy, "#DC2626", 2.3);
+				drawArrow$18(ctx, cx, cy - sidePx / 2 - pGap, cx, cy - newSide / 2 - 4, "#DC2626", 2.3);
+				drawArrow$18(ctx, cx, cy + sidePx / 2 + pGap, cx, cy + newSide / 2 + 4, "#DC2626", 2.3);
 				if (showLabels) {
 					ctx.font = "700 10.5px \"IBM Plex Mono\", monospace";
 					ctx.fillStyle = "#1E40AF";
@@ -221394,7 +228788,7 @@ function ElasticityCanvas(props) {
 					ctx.textAlign = "left";
 				}
 			} else {
-				drawBadge$5(ctx, 16, 14, sb.constants.nu >= .45 ? "▲ NEAR-INCOMPRESSIBLE LIMIT (K → ∞)" : "● ISOTROPIC ELASTIC CONSTANTS (2 DOF)", sb.constants.nu >= .45 ? "#FEF2F2" : "#ECFDF5", sb.constants.nu >= .45 ? "#FCA5A5" : "#A7F3D0", sb.constants.nu >= .45 ? "#991B1B" : "#065F46");
+				drawBadge$6(ctx, 16, 14, sb.constants.nu >= .45 ? "▲ NEAR-INCOMPRESSIBLE LIMIT (K → ∞)" : "● ISOTROPIC ELASTIC CONSTANTS (2 DOF)", sb.constants.nu >= .45 ? "#FEF2F2" : "#ECFDF5", sb.constants.nu >= .45 ? "#FCA5A5" : "#A7F3D0", sb.constants.nu >= .45 ? "#991B1B" : "#065F46");
 				const padL = 72;
 				const padR = 44;
 				const padT = 66;
@@ -221478,7 +228872,7 @@ function ElasticityCanvas(props) {
 		if (mode === "elasticity-beam-torsion") {
 			if (structSubMode === "beam-bending") {
 				const res = solveBeamBending(beamSpanM, beamLoadN, 10, beamHeightCm, youngsGPa, beamSupport);
-				drawBadge$5(ctx, 16, 14, beamSupport === "simply-supported" ? "● SIMPLY SUPPORTED BEAM (MIDSPAN LOAD)" : "● CANTILEVER BEAM (TIP LOAD)", "#EFF6FF", "#BFDBFE", "#1E40AF");
+				drawBadge$6(ctx, 16, 14, beamSupport === "simply-supported" ? "● SIMPLY SUPPORTED BEAM (MIDSPAN LOAD)" : "● CANTILEVER BEAM (TIP LOAD)", "#EFF6FF", "#BFDBFE", "#1E40AF");
 				const leftX = 52;
 				const rightX = w * .56;
 				const spanPx = rightX - leftX;
@@ -221501,8 +228895,8 @@ function ElasticityCanvas(props) {
 					ctx.arc(rightX, baseY + beamH / 2 + 10, 9, 0, Math.PI * 2);
 					ctx.fill();
 					ctx.stroke();
-					drawArrow$16(ctx, leftX, baseY + beamH / 2 + 52, leftX, baseY + beamH / 2 + 24, "#059669", 2.4);
-					drawArrow$16(ctx, rightX, baseY + beamH / 2 + 52, rightX, baseY + beamH / 2 + 22, "#059669", 2.4);
+					drawArrow$18(ctx, leftX, baseY + beamH / 2 + 52, leftX, baseY + beamH / 2 + 24, "#059669", 2.4);
+					drawArrow$18(ctx, rightX, baseY + beamH / 2 + 52, rightX, baseY + beamH / 2 + 22, "#059669", 2.4);
 				} else {
 					ctx.strokeStyle = "#334155";
 					ctx.lineWidth = 4;
@@ -221556,7 +228950,7 @@ function ElasticityCanvas(props) {
 				}
 				const loadX = beamSupport === "simply-supported" ? leftX + spanPx / 2 : rightX;
 				const loadYTip = baseY + (beamSupport === "simply-supported" ? res.profile[Math.floor(res.profile.length / 2)].deflectionMm : res.profile[res.profile.length - 1].deflectionMm) * normScale - beamH / 2;
-				drawArrow$16(ctx, loadX, loadYTip - 58, loadX, loadYTip - 2, "#DC2626", 3);
+				drawArrow$18(ctx, loadX, loadYTip - 58, loadX, loadYTip - 2, "#DC2626", 3);
 				if (showLabels) {
 					ctx.font = "700 10.5px \"IBM Plex Mono\", monospace";
 					ctx.fillStyle = "#DC2626";
@@ -221620,7 +229014,7 @@ function ElasticityCanvas(props) {
 				}
 			} else {
 				const res = solveCylinderTorsion(torqueNm, shaftRadiusMm, shaftLengthM, 80, hollowInnerFrac);
-				drawBadge$5(ctx, 16, 14, hollowInnerFrac > .05 ? `● HOLLOW SHAFT (r_i/R = ${formatNum(hollowInnerFrac, 2)})` : "● SOLID CIRCULAR SHAFT (J = πR⁴/2)", "#EFF6FF", "#BFDBFE", "#1E40AF");
+				drawBadge$6(ctx, 16, 14, hollowInnerFrac > .05 ? `● HOLLOW SHAFT (r_i/R = ${formatNum(hollowInnerFrac, 2)})` : "● SOLID CIRCULAR SHAFT (J = πR⁴/2)", "#EFF6FF", "#BFDBFE", "#1E40AF");
 				const wallX = 48;
 				const cylLenPx = Math.min(w * .33, 106 + shaftLengthM * 24);
 				const cylCy = h * .5;
@@ -221695,7 +229089,7 @@ function ElasticityCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(endX + 36, cylCy, 26, -Math.PI * .4, Math.PI * .45);
 				ctx.stroke();
-				drawArrow$16(ctx, endX + 46, cylCy + 20, endX + 38, cylCy + 25, "#059669", 2.4);
+				drawArrow$18(ctx, endX + 46, cylCy + 20, endX + 38, cylCy + 25, "#059669", 2.4);
 				if (showLabels) {
 					ctx.font = "700 10.5px \"IBM Plex Mono\", monospace";
 					ctx.fillStyle = "#DC2626";
@@ -221747,7 +229141,7 @@ function ElasticityCanvas(props) {
 			return;
 		}
 		const res = solveEulerBuckling(youngsGPa, colWidthMm, colWidthMm, colLengthM, colLoadKN, bucklingBc);
-		drawBadge$5(ctx, 16, 14, res.isBuckled ? `▲ COLUMN BUCKLED (P ≥ P_cr = ${formatNum(res.criticalLoadKN, 1)} kN)` : `● STABLE COMPRESSION (SF = ${formatNum(res.safetyFactor, 2)}×)`, res.isBuckled ? "#FEF2F2" : "#ECFDF5", res.isBuckled ? "#FCA5A5" : "#A7F3D0", res.isBuckled ? "#991B1B" : "#065F46");
+		drawBadge$6(ctx, 16, 14, res.isBuckled ? `▲ COLUMN BUCKLED (P ≥ P_cr = ${formatNum(res.criticalLoadKN, 1)} kN)` : `● STABLE COMPRESSION (SF = ${formatNum(res.safetyFactor, 2)}×)`, res.isBuckled ? "#FEF2F2" : "#ECFDF5", res.isBuckled ? "#FCA5A5" : "#A7F3D0", res.isBuckled ? "#991B1B" : "#065F46");
 		const colX = w * .22;
 		const botY = h * .84;
 		const topY = h * .22;
@@ -221816,7 +229210,7 @@ function ElasticityCanvas(props) {
 			else ctx.lineTo(px, py);
 		}
 		ctx.stroke();
-		drawArrow$16(ctx, colX + freeTopShift, topY - 48, colX + freeTopShift, topY - 8, res.isBuckled ? "#DC2626" : "#059669", 3);
+		drawArrow$18(ctx, colX + freeTopShift, topY - 48, colX + freeTopShift, topY - 8, res.isBuckled ? "#DC2626" : "#059669", 3);
 		if (showLabels) {
 			ctx.font = "700 10.5px \"IBM Plex Mono\", monospace";
 			ctx.fillStyle = res.isBuckled ? "#DC2626" : "#065F46";
@@ -221946,7 +229340,7 @@ function ElasticityCanvas(props) {
 	});
 }
 // src/simulations/elasticity/ElasticityLab.tsx
-var DEFAULT_DISPLAY$26 = {
+var DEFAULT_DISPLAY$28 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -221957,7 +229351,7 @@ var DEFAULT_DISPLAY$26 = {
 function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims14 = SIMULATIONS.filter((s) => s.chapterId === "elasticity");
 	const simConfig = sims14.find((s) => s.id === activeSimId) ?? getSimulationById("elasticity-stress-poisson") ?? sims14[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$26);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$28);
 	const [stressSubMode, setStressSubMode] = (0, import_react.useState)("tensile-poisson");
 	const [axialForceKN, setAxialForceKN] = (0, import_react.useState)(40);
 	const [barLengthM, setBarLengthM] = (0, import_react.useState)(2);
@@ -221986,7 +229380,7 @@ function ElasticityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [colWidthMm, setColWidthMm] = (0, import_react.useState)(24);
 	const [colLoadKN, setColLoadKN] = (0, import_react.useState)(18);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$26);
+		setDisplayOptions(DEFAULT_DISPLAY$28);
 		if (simConfig.id === "elasticity-stress-poisson") {
 			setStressSubMode("tensile-poisson");
 			setAxialForceKN(40);
@@ -223187,7 +230581,7 @@ function solveSelfAndBindingEnergy(model, mass_1e24Kg, radiusKm) {
 	};
 }
 // src/simulations/gravitation/GravitationCanvas.tsx
-function drawArrow$15(ctx, x1, y1, x2, y2, color, width = 2.4, head = 8, dashed = false) {
+function drawArrow$17(ctx, x1, y1, x2, y2, color, width = 2.4, head = 8, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	if (Math.hypot(dx, dy) < 3) return;
@@ -223210,7 +230604,7 @@ function drawArrow$15(ctx, x1, y1, x2, y2, color, width = 2.4, head = 8, dashed 
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$4(ctx, x, y, text, bg, border, fg) {
+function drawBadge$5(ctx, x, y, text, bg, border, fg) {
 	ctx.save();
 	ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 	const bw = ctx.measureText(text).width + 16;
@@ -223261,7 +230655,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 		if (mode === "grav-universal-field") {
 			if (univSubMode === "two-body") {
 				const res = solveUniversalGravitation(planetMass_1e24, probeMassKg, separationKm, planetRadiusKm);
-				drawBadge$4(ctx, 14, 12, `● INVERSE-SQUARE FIELD: g = ${formatNum(res.fieldAtM2MS2, 2)} m/s²`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
+				drawBadge$5(ctx, 14, 12, `● INVERSE-SQUARE FIELD: g = ${formatNum(res.fieldAtM2MS2, 2)} m/s²`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
 				const cy = h * .52;
 				const m1x = w * .14;
 				const m1r = Math.min(34, 18 + Math.cbrt(planetMass_1e24) * 5.5) * zoom;
@@ -223271,7 +230665,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 					const ang = a * Math.PI / 4;
 					const rOuter = m1r + 24;
 					const rInner = m1r + 5;
-					drawArrow$15(ctx, m1x + Math.cos(ang) * rOuter, cy + Math.sin(ang) * rOuter, m1x + Math.cos(ang) * rInner, cy + Math.sin(ang) * rInner, "rgba(37, 99, 235, 0.35)", 1.4, 5);
+					drawArrow$17(ctx, m1x + Math.cos(ang) * rOuter, cy + Math.sin(ang) * rOuter, m1x + Math.cos(ang) * rInner, cy + Math.sin(ang) * rInner, "rgba(37, 99, 235, 0.35)", 1.4, 5);
 				}
 				ctx.strokeStyle = "#94A3B8";
 				ctx.lineWidth = 1.4;
@@ -223296,8 +230690,8 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 				ctx.fill();
 				ctx.stroke();
 				const arrowLen = Math.min(48, Math.max(16, 16 + Math.sqrt(res.fieldAtM2MS2) * 9));
-				drawArrow$15(ctx, m1x + m1r + 3, cy, m1x + m1r + 3 + arrowLen, cy, "#059669", 2.4, 7);
-				drawArrow$15(ctx, m2x - m2r - 3, cy, m2x - m2r - 3 - arrowLen, cy, "#059669", 2.4, 7);
+				drawArrow$17(ctx, m1x + m1r + 3, cy, m1x + m1r + 3 + arrowLen, cy, "#059669", 2.4, 7);
+				drawArrow$17(ctx, m2x - m2r - 3, cy, m2x - m2r - 3 - arrowLen, cy, "#059669", 2.4, 7);
 				if (showLabels) {
 					ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 					ctx.fillStyle = "#1E40AF";
@@ -223363,7 +230757,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 				return;
 			}
 			const res = solveGravityPotentialAndEnergy(planetMass_1e24, planetRadiusKm, probeMassKg, rRatio, launchSpeedKmS);
-			drawBadge$4(ctx, 14, 12, res.isBound ? `● BOUND STATE (E = ${formatNum(res.totalEnergyGJ, 1)} GJ < 0)` : `▲ ESCAPE / UNBOUND (E = +${formatNum(res.totalEnergyGJ, 1)} GJ ≥ 0)`, res.isBound ? "#EFF6FF" : "#FEF2F2", res.isBound ? "#BFDBFE" : "#FECACA", res.isBound ? "#1D4ED8" : "#B91C1C");
+			drawBadge$5(ctx, 14, 12, res.isBound ? `● BOUND STATE (E = ${formatNum(res.totalEnergyGJ, 1)} GJ < 0)` : `▲ ESCAPE / UNBOUND (E = +${formatNum(res.totalEnergyGJ, 1)} GJ ≥ 0)`, res.isBound ? "#EFF6FF" : "#FEF2F2", res.isBound ? "#BFDBFE" : "#FECACA", res.isBound ? "#1D4ED8" : "#B91C1C");
 			const px = w * .22;
 			const py = h * .56;
 			const pRad = 32 * zoom;
@@ -223387,7 +230781,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 			ctx.beginPath();
 			ctx.arc(prbX, py, 5, 0, Math.PI * 2);
 			ctx.fill();
-			drawArrow$15(ctx, prbX, py, prbX, py - Math.min(52, launchSpeedKmS * 3.2), res.isBound ? "#059669" : "#DC2626", 2.3, 7);
+			drawArrow$17(ctx, prbX, py, prbX, py - Math.min(52, launchSpeedKmS * 3.2), res.isBound ? "#059669" : "#DC2626", 2.3, 7);
 			if (showLabels) {
 				ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 				ctx.fillStyle = "#1E40AF";
@@ -223462,7 +230856,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 		}
 		if (mode === "grav-continuous-shapes") {
 			const res = solveContinuousDistribution(contShape, Math.pow(10, contMassExp), contSizeM, contDistM);
-			drawBadge$4(ctx, 14, 12, `● ${contShape.toUpperCase()} ON AXIS: g / g_pt = ${formatNum(res.ratioToPointMass, 3)}`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
+			drawBadge$5(ctx, 14, 12, `● ${contShape.toUpperCase()} ON AXIS: g / g_pt = ${formatNum(res.ratioToPointMass, 3)}`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
 			const axisY = h * .56;
 			const srcX = w * .14;
 			ctx.strokeStyle = "#94A3B8";
@@ -223487,8 +230881,8 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 					ctx.arc(srcX, axisY - spanHalf, 4, 0, Math.PI * 2);
 					ctx.arc(srcX, axisY + spanHalf, 4, 0, Math.PI * 2);
 					ctx.fill();
-					drawArrow$15(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY - spanHalf * .36, "#D97706", 1.8, 6, true);
-					drawArrow$15(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY + spanHalf * .36, "#D97706", 1.8, 6, true);
+					drawArrow$17(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY - spanHalf * .36, "#D97706", 1.8, 6, true);
+					drawArrow$17(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY + spanHalf * .36, "#D97706", 1.8, 6, true);
 				}
 			} else if (contShape === "disk") {
 				ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
@@ -223499,8 +230893,8 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 				ctx.fill();
 				ctx.stroke();
 				if (showComponents) {
-					drawArrow$15(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY - spanHalf * .28, "#D97706", 1.8, 6, true);
-					drawArrow$15(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY + spanHalf * .28, "#D97706", 1.8, 6, true);
+					drawArrow$17(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY - spanHalf * .28, "#D97706", 1.8, 6, true);
+					drawArrow$17(ctx, probeX, axisY, (probeX + srcX) * .5 + 12, axisY + spanHalf * .28, "#D97706", 1.8, 6, true);
 				}
 			} else {
 				const rodLenPx = Math.min(72, 24 + contSizeM * 4.5);
@@ -223516,7 +230910,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 			ctx.beginPath();
 			ctx.arc(probeX, axisY, 5, 0, Math.PI * 2);
 			ctx.fill();
-			drawArrow$15(ctx, probeX, axisY, Math.max(srcX + 18, probeX - 42), axisY, "#059669", 2.8, 8);
+			drawArrow$17(ctx, probeX, axisY, Math.max(srcX + 18, probeX - 42), axisY, "#059669", 2.8, 8);
 			if (showLabels) {
 				ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 				ctx.fillStyle = "#059669";
@@ -223587,7 +230981,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 		}
 		if (mode === "grav-shell-gauss") {
 			const res = solveSphericalShellGauss(shellModel, planetMass_1e24, planetRadiusKm, shellInnerFrac, shellProbeRatio);
-			drawBadge$4(ctx, 14, 12, res.regionLabel === "cavity" ? "● INTERIOR CAVITY: M_enc = 0 ⇒ g = 0" : res.regionLabel === "material" ? `● INSIDE MATTER: M_enc = ${formatNum(res.enclosedMassFrac * 100, 1)}% M` : `● EXTERIOR (1/r²): Φ_g = −4πGM`, res.regionLabel === "cavity" ? "#ECFDF5" : "#EFF6FF", res.regionLabel === "cavity" ? "#A7F3D0" : "#BFDBFE", res.regionLabel === "cavity" ? "#047857" : "#1D4ED8");
+			drawBadge$5(ctx, 14, 12, res.regionLabel === "cavity" ? "● INTERIOR CAVITY: M_enc = 0 ⇒ g = 0" : res.regionLabel === "material" ? `● INSIDE MATTER: M_enc = ${formatNum(res.enclosedMassFrac * 100, 1)}% M` : `● EXTERIOR (1/r²): Φ_g = −4πGM`, res.regionLabel === "cavity" ? "#ECFDF5" : "#EFF6FF", res.regionLabel === "cavity" ? "#A7F3D0" : "#BFDBFE", res.regionLabel === "cavity" ? "#047857" : "#1D4ED8");
 			const cx = w * .25;
 			const cy = h * .56;
 			const outerPx = 64 * zoom;
@@ -223642,7 +231036,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 				].forEach((ang) => {
 					const sx = cx + Math.cos(ang) * gaussPx;
 					const sy = cy + Math.sin(ang) * gaussPx;
-					drawArrow$15(ctx, sx, sy, sx - Math.cos(ang) * len, sy - Math.sin(ang) * len, "#DC2626", 2, 6);
+					drawArrow$17(ctx, sx, sy, sx - Math.cos(ang) * len, sy - Math.sin(ang) * len, "#DC2626", 2, 6);
 				});
 			}
 			if (showLabels) {
@@ -223726,7 +231120,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 		}
 		if (fieldSubMode === "poisson-laplace") {
 			const res = solvePoissonLaplace(poissonModel, planetMass_1e24, planetRadiusKm, shellProbeRatio, .45);
-			drawBadge$4(ctx, 14, 12, res.isLaplaceVacuum ? "● LAPLACE REGION (ρ = 0 ⇒ ∇²Φ = 0)" : `▲ POISSON MATTER REGION (∇²Φ = ${formatNum(res.laplacianPhiS2, 3)}e-6 s⁻²)`, res.isLaplaceVacuum ? "#ECFDF5" : "#FEF3C7", res.isLaplaceVacuum ? "#A7F3D0" : "#FDE68A", res.isLaplaceVacuum ? "#047857" : "#B45309");
+			drawBadge$5(ctx, 14, 12, res.isLaplaceVacuum ? "● LAPLACE REGION (ρ = 0 ⇒ ∇²Φ = 0)" : `▲ POISSON MATTER REGION (∇²Φ = ${formatNum(res.laplacianPhiS2, 3)}e-6 s⁻²)`, res.isLaplaceVacuum ? "#ECFDF5" : "#FEF3C7", res.isLaplaceVacuum ? "#A7F3D0" : "#FDE68A", res.isLaplaceVacuum ? "#047857" : "#B45309");
 			const cx = w * .24;
 			const cy = h * .56;
 			const outerPx = 62 * zoom;
@@ -223825,7 +231219,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 			return;
 		}
 		const res = solveSelfAndBindingEnergy(selfModel, planetMass_1e24, planetRadiusKm);
-		drawBadge$4(ctx, 14, 12, `● SELF-ENERGY FACTOR k_g = ${formatNum(res.dimensionlessFactorKg, 3)} | E_b = ${formatNum(res.bindingEnergy_1e32J, 2)}e32 J`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
+		drawBadge$5(ctx, 14, 12, `● SELF-ENERGY FACTOR k_g = ${formatNum(res.dimensionlessFactorKg, 3)} | E_b = ${formatNum(res.bindingEnergy_1e32J, 2)}e32 J`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
 		const cx = w * .24;
 		const cy = h * .56;
 		const maxR = 62 * zoom;
@@ -223843,7 +231237,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 			ctx.fill();
 			ctx.stroke();
 		});
-		drawArrow$15(ctx, cx + maxR + 28, cy, cx + maxR + 4, cy, "#059669", 2.4, 7);
+		drawArrow$17(ctx, cx + maxR + 28, cy, cx + maxR + 4, cy, "#059669", 2.4, 7);
 		if (showLabels) {
 			ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 			ctx.fillStyle = "#059669";
@@ -223953,7 +231347,7 @@ function GravitationCanvas({ mode, univSubMode, planetMass_1e24, probeMassKg, se
 	});
 }
 // src/simulations/gravitation/GravitationLab.tsx
-var DEFAULT_DISPLAY$25 = {
+var DEFAULT_DISPLAY$27 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -223964,7 +231358,7 @@ var DEFAULT_DISPLAY$25 = {
 function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims15 = SIMULATIONS.filter((s) => s.chapterId === "gravitation");
 	const simConfig = sims15.find((s) => s.id === activeSimId) ?? getSimulationById("grav-universal-field") ?? sims15[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$27);
 	const [univSubMode, setUnivSubMode] = (0, import_react.useState)("two-body");
 	const [planetMass_1e24, setPlanetMass_1e24] = (0, import_react.useState)(5.97);
 	const [probeMassKg, setProbeMassKg] = (0, import_react.useState)(500);
@@ -223983,7 +231377,7 @@ function GravitationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [poissonModel, setPoissonModel] = (0, import_react.useState)("central-cavity");
 	const [selfModel, setSelfModel] = (0, import_react.useState)("uniform-sphere");
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$25);
+		setDisplayOptions(DEFAULT_DISPLAY$27);
 		if (simConfig.id === "grav-universal-field") {
 			setUnivSubMode("two-body");
 			setPlanetMass_1e24(5.97);
@@ -224938,7 +232332,7 @@ function solveCentralScattering(energyJ, impactParamB, strengthK, repulsive) {
 	};
 }
 // src/simulations/centralForce/CentralForceCanvas.tsx
-function drawArrow$14(ctx, x1, y1, x2, y2, color, width = 2.4, head = 8, dashed = false) {
+function drawArrow$16(ctx, x1, y1, x2, y2, color, width = 2.4, head = 8, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	if (Math.hypot(dx, dy) < 3) return;
@@ -224961,7 +232355,7 @@ function drawArrow$14(ctx, x1, y1, x2, y2, color, width = 2.4, head = 8, dashed 
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$3(ctx, x, y, text, bg, border, fg) {
+function drawBadge$4(ctx, x, y, text, bg, border, fg) {
 	ctx.save();
 	ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 	const bw = ctx.measureText(text).width + 16;
@@ -225116,21 +232510,21 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 				const rOrb = aPx * (1 - e * e) / (1 + e * Math.cos(thP));
 				const px = focusX + rOrb * Math.cos(thP);
 				const py = ellCy - rOrb * Math.sin(thP);
-				drawArrow$14(ctx, focusX, ellCy, px, py, "#0F172A", 2.2, 7);
-				drawArrow$14(ctx, px, py, px - 38 * Math.cos(thP), py + 38 * Math.sin(thP), "#DC2626", 2.2, 7);
+				drawArrow$16(ctx, focusX, ellCy, px, py, "#0F172A", 2.2, 7);
+				drawArrow$16(ctx, px, py, px - 38 * Math.cos(thP), py + 38 * Math.sin(thP), "#DC2626", 2.2, 7);
 				const vScale = Math.min(72, Math.max(28, speedMS * 10));
 				thP + (90 - phiDeg) * Math.PI / 180 + Math.PI / 2 - Math.PI / 2;
 				const vxDir = Math.cos(thP + phiDeg * Math.PI / 180);
 				const vyDir = -Math.sin(thP + phiDeg * Math.PI / 180);
 				const vxTip = px + vScale * vxDir;
 				const vyTip = py + vScale * vyDir;
-				drawArrow$14(ctx, px, py, vxTip, vyTip, "#2563EB", 2.6, 8);
+				drawArrow$16(ctx, px, py, vxTip, vyTip, "#2563EB", 2.6, 8);
 				if (showComponents) {
 					const vRadLen = vScale * Math.cos(phiDeg * Math.PI / 180);
 					const vRadX = px + vRadLen * Math.cos(thP);
 					const vRadY = py - vRadLen * Math.sin(thP);
-					drawArrow$14(ctx, px, py, vRadX, vRadY, "#94A3B8", 1.8, 6, true);
-					drawArrow$14(ctx, vRadX, vRadY, vxTip, vyTip, "#059669", 1.9, 6, true);
+					drawArrow$16(ctx, px, py, vRadX, vRadY, "#94A3B8", 1.8, 6, true);
+					drawArrow$16(ctx, vRadX, vRadY, vxTip, vyTip, "#059669", 1.9, 6, true);
 				}
 				ctx.fillStyle = "#0F172A";
 				ctx.beginPath();
@@ -225155,7 +232549,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 					const ny = -Math.cos(thP);
 					ctx.fillText("F = f(r)r̂", px - 26 * Math.cos(thP) + nx * 18, py + 26 * Math.sin(thP) + ny * 18);
 				}
-				drawBadge$3(ctx, 16, 14, `L = ${formatNum(cons.angularMomentumL, 2)} kg·m²/s   •   dA/dt = ${formatNum(cons.arealVelocityM2S, 2)} m²/s`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
+				drawBadge$4(ctx, 16, 14, `L = ${formatNum(cons.angularMomentumL, 2)} kg·m²/s   •   dA/dt = ${formatNum(cons.arealVelocityM2S, 2)} m²/s`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
 				const gx0 = splitX + 46;
 				const gx1 = w - 28;
 				const gy0 = 70;
@@ -225215,7 +232609,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 					ctx.fillText("v_⊥ = L / (mr)", 0, 0);
 					ctx.restore();
 				}
-				drawBadge$3(ctx, gx0 + 14, 78, `v_⊥ = ${formatNum(cons.transverseSpeedMS, 2)} m/s   •   θ̇ = ${formatNum(cons.angularRateRadS, 2)} rad/s`, "#ECFDF5", "#A7F3D0", "#065F46");
+				drawBadge$4(ctx, gx0 + 14, 78, `v_⊥ = ${formatNum(cons.transverseSpeedMS, 2)} m/s   •   θ̇ = ${formatNum(cons.angularRateRadS, 2)} rad/s`, "#ECFDF5", "#A7F3D0", "#065F46");
 				return;
 			}
 			const curve = solveEffectivePotentialCurve(massKg, angMomL, "inverse-square", strengthK, -2, .35, 5, 120);
@@ -225272,7 +232666,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 			ctx.beginPath();
 			ctx.arc(leftCx, leftCy, 6.5, 0, Math.PI * 2);
 			ctx.fill();
-			drawBadge$3(ctx, 16, 14, rMaxTurn ? `Allowed Range: r_min = ${formatNum(rMinTurn, 2)} m  to  r_max = ${formatNum(rMaxTurn, 2)} m` : `Unbound Trajectory: r_min = ${formatNum(rMinTurn, 2)} m`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
+			drawBadge$4(ctx, 16, 14, rMaxTurn ? `Allowed Range: r_min = ${formatNum(rMinTurn, 2)} m  to  r_max = ${formatNum(rMaxTurn, 2)} m` : `Unbound Trajectory: r_min = ${formatNum(rMinTurn, 2)} m`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
 			const gx0 = splitX + 46;
 			const gx1 = w - 24;
 			const gy0 = 62;
@@ -225363,7 +232757,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 				ctx.fillText("Energy / U_eff (J)", 0, 0);
 				ctx.restore();
 			}
-			drawBadge$3(ctx, gx0 + 12, 66, `E = ${formatNum(effEnergyJ, 2)} J   •   U_eff(r₀) = ${formatNum(uMin, 2)} J`, effEnergyJ < 0 ? "#ECFDF5" : "#FEF2F2", effEnergyJ < 0 ? "#A7F3D0" : "#FECACA", effEnergyJ < 0 ? "#065F46" : "#B91C1C");
+			drawBadge$4(ctx, gx0 + 12, 66, `E = ${formatNum(effEnergyJ, 2)} J   •   U_eff(r₀) = ${formatNum(uMin, 2)} J`, effEnergyJ < 0 ? "#ECFDF5" : "#FEF2F2", effEnergyJ < 0 ? "#A7F3D0" : "#FECACA", effEnergyJ < 0 ? "#065F46" : "#B91C1C");
 			return;
 		}
 		if (mode === "cf-circular-stability") {
@@ -225405,7 +232799,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 				border: "#FECACA",
 				fg: "#B91C1C"
 			};
-			drawBadge$3(ctx, 16, 14, `${res.classification} (n = ${formatNum(powerN, 2)})`, badgeColor.bg, badgeColor.border, badgeColor.fg);
+			drawBadge$4(ctx, 16, 14, `${res.classification} (n = ${formatNum(powerN, 2)})`, badgeColor.bg, badgeColor.border, badgeColor.fg);
 			const gx0 = splitX + 48;
 			const gx1 = w - 24;
 			const gy0 = 64;
@@ -225467,7 +232861,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 				ctx.fillText("U_eff(r) (J)", 0, 0);
 				ctx.restore();
 			}
-			drawBadge$3(ctx, gx0 + 14, 68, res.isStable ? `ω_r / ω_θ = ${formatNum(res.radialToOrbitalFreqRatio, 2)}   •   Δθ_aps = ${formatNum(res.apsidalAngleDeg, 1)}°` : `Unstable Ridge (n + 3 = ${formatNum(res.stabilityIndexNPlus3, 2)} ≤ 0)`, badgeColor.bg, badgeColor.border, badgeColor.fg);
+			drawBadge$4(ctx, gx0 + 14, 68, res.isStable ? `ω_r / ω_θ = ${formatNum(res.radialToOrbitalFreqRatio, 2)}   •   Δθ_aps = ${formatNum(res.apsidalAngleDeg, 1)}°` : `Unstable Ridge (n + 3 = ${formatNum(res.stabilityIndexNPlus3, 2)} ≤ 0)`, badgeColor.bg, badgeColor.border, badgeColor.fg);
 			return;
 		}
 		if (mode === "cf-binet-laws") {
@@ -225494,7 +232888,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 				ctx.textAlign = "center";
 				ctx.fillText(binetForce === "harmonic" ? "O (Center)" : "O (Focus)", leftCx, leftCy + 18);
 			}
-			drawBadge$3(ctx, 16, 14, binet.classification, "#EFF6FF", "#BFDBFE", "#1D4ED8");
+			drawBadge$4(ctx, 16, 14, binet.classification, "#EFF6FF", "#BFDBFE", "#1D4ED8");
 			const gx0 = splitX + 48;
 			const gx1 = w - 24;
 			const gy0 = 64;
@@ -225540,7 +232934,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 				ctx.fillText("u(θ) = 1 / r (m⁻¹)", 0, 0);
 				ctx.restore();
 			}
-			drawBadge$3(ctx, gx0 + 14, 68, `r_min = ${formatNum(binet.periapsisM, 2)} m   •   ${binet.apoapsisM ? `r_max = ${formatNum(binet.apoapsisM, 2)} m` : `β² = ${formatNum(binet.betaSquared, 2)}`}`, "#FEF2F2", "#FECACA", "#B91C1C");
+			drawBadge$4(ctx, gx0 + 14, 68, `r_min = ${formatNum(binet.periapsisM, 2)} m   •   ${binet.apoapsisM ? `r_max = ${formatNum(binet.apoapsisM, 2)} m` : `β² = ${formatNum(binet.betaSquared, 2)}`}`, "#FEF2F2", "#FECACA", "#B91C1C");
 			return;
 		}
 		if (bsSubMode === "bertrand-theorem") {
@@ -225562,7 +232956,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 			ctx.beginPath();
 			ctx.arc(leftCx, leftCy, 6.5, 0, Math.PI * 2);
 			ctx.fill();
-			drawBadge$3(ctx, 16, 14, isClosedExact ? `Bertrand Closed Orbit (n = ${bertrandN > 0 ? "+1" : "−2"})` : isStable ? `Open Precessing Rosette (n = ${formatNum(bertrandN, 2)})` : `Unstable Collapse (n = ${formatNum(bertrandN, 2)} ≤ −3)`, isClosedExact ? "#EFF6FF" : isStable ? "#FFFBEB" : "#FEF2F2", isClosedExact ? "#BFDBFE" : isStable ? "#FDE68A" : "#FECACA", isClosedExact ? "#1D4ED8" : isStable ? "#B45309" : "#B91C1C");
+			drawBadge$4(ctx, 16, 14, isClosedExact ? `Bertrand Closed Orbit (n = ${bertrandN > 0 ? "+1" : "−2"})` : isStable ? `Open Precessing Rosette (n = ${formatNum(bertrandN, 2)})` : `Unstable Collapse (n = ${formatNum(bertrandN, 2)} ≤ −3)`, isClosedExact ? "#EFF6FF" : isStable ? "#FFFBEB" : "#FEF2F2", isClosedExact ? "#BFDBFE" : isStable ? "#FDE68A" : "#FECACA", isClosedExact ? "#1D4ED8" : isStable ? "#B45309" : "#B91C1C");
 			const gx0 = splitX + 48;
 			const gx1 = w - 24;
 			const gy0 = 64;
@@ -225701,7 +233095,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 			ctx.fillText("O", ox, oy + 19);
 		}
 		ctx.restore();
-		drawBadge$3(ctx, 16, 14, `θ_scat = ${formatNum(scat.deflectionAngleDeg, 1)}°   •   r_min = ${formatNum(scat.closestApproachM, 2)} m`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
+		drawBadge$4(ctx, 16, 14, `θ_scat = ${formatNum(scat.deflectionAngleDeg, 1)}°   •   r_min = ${formatNum(scat.closestApproachM, 2)} m`, "#EFF6FF", "#BFDBFE", "#1D4ED8");
 		const gx0 = splitX + 48;
 		const gx1 = w - 24;
 		const gy0 = 64;
@@ -225749,7 +233143,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 			ctx.fillText("Deflection θ_scat (°)", 0, 0);
 			ctx.restore();
 		}
-		drawBadge$3(ctx, gx0 + 14, 68, `dσ/dΩ = ${formatNum(scat.differentialCrossSectionM2Sr, 2)} m²/sr`, "#FFFBEB", "#FDE68A", "#B45309");
+		drawBadge$4(ctx, gx0 + 14, 68, `dσ/dΩ = ${formatNum(scat.differentialCrossSectionM2Sr, 2)} m²/sr`, "#FFFBEB", "#FDE68A", "#B45309");
 	}, [
 		mode,
 		arealSubMode,
@@ -225783,7 +233177,7 @@ function CentralForceCanvas({ mode, arealSubMode, massKg, radiusM, speedMS, phiD
 	});
 }
 // src/simulations/centralForce/CentralForceLab.tsx
-var DEFAULT_DISPLAY$24 = {
+var DEFAULT_DISPLAY$26 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -225794,7 +233188,7 @@ var DEFAULT_DISPLAY$24 = {
 function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims16 = SIMULATIONS.filter((s) => s.chapterId === "central-force-motion");
 	const simConfig = sims16.find((s) => s.id === activeSimId) ?? getSimulationById("cf-areal-effective") ?? sims16[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$26);
 	const [arealSubMode, setArealSubMode] = (0, import_react.useState)("areal-conservation");
 	const [massKg, setMassKg] = (0, import_react.useState)(1.5);
 	const [radiusM, setRadiusM] = (0, import_react.useState)(2);
@@ -225814,7 +233208,7 @@ function CentralForceLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const [impactParamB, setImpactParamB] = (0, import_react.useState)(1.4);
 	const [scatRepulsive, setScatRepulsive] = (0, import_react.useState)(true);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$24);
+		setDisplayOptions(DEFAULT_DISPLAY$26);
 		if (simConfig.id === "cf-areal-effective") {
 			setArealSubMode("areal-conservation");
 			setMassKg(1.5);
@@ -226535,7 +233929,7 @@ function solveTidalAndPrecession(primaryMassKg, primaryRadiusKm, secondaryRadius
 	};
 }
 // src/simulations/orbitalMechanics/OrbitalMechanicsCanvas.tsx
-function drawArrow$13(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed = false) {
+function drawArrow$15(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	if (Math.hypot(dx, dy) < 3) return;
@@ -226558,7 +233952,7 @@ function drawArrow$13(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed 
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$2(ctx, x, y, text, bg, border, fg) {
+function drawBadge$3(ctx, x, y, text, bg, border, fg) {
 	ctx.save();
 	ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 	const bw = ctx.measureText(text).width + 14;
@@ -226663,8 +234057,8 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 				ctx.stroke();
 				const v2Len = Math.min(54, Math.max(22, 34 * (tb.r2Ratio / .7)));
 				const v1Len = v2Len * tb.speedRatioV1ToV2;
-				drawArrow$13(ctx, x1, y1, x1 - Math.sin(th) * v1Len, y1 - Math.cos(th) * v1Len, "#D97706", 2.2, 7);
-				drawArrow$13(ctx, x2, y2, x2 + Math.sin(th) * v2Len, y2 + Math.cos(th) * v2Len, "#059669", 2.2, 7);
+				drawArrow$15(ctx, x1, y1, x1 - Math.sin(th) * v1Len, y1 - Math.cos(th) * v1Len, "#D97706", 2.2, 7);
+				drawArrow$15(ctx, x2, y2, x2 + Math.sin(th) * v2Len, y2 + Math.cos(th) * v2Len, "#059669", 2.2, 7);
 				const rad1 = 8 + Math.min(10, m1Solar * 1.4);
 				const rad2 = 6 + Math.min(8, m2Solar * 1.4);
 				ctx.fillStyle = "#F59E0B";
@@ -226689,7 +234083,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 					ctx.fillStyle = "#1E40AF";
 					ctx.fillText(`m₂ (${formatNum(m2Solar, 1)})`, x2 + rad2 + 5, y2 + 4);
 				}
-				drawBadge$2(ctx, 16, 16, `Barycentric Frame (d = ${formatNum(separationAU, 1)} AU)`, "#EFF6FF", "#93C5FD", "#1E40AF");
+				drawBadge$3(ctx, 16, 16, `Barycentric Frame (d = ${formatNum(separationAU, 1)} AU)`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				ctx.font = "700 12px \"IBM Plex Sans\", sans-serif";
 				ctx.fillStyle = "#0F172A";
 				ctx.fillText("Equivalent One-Body Reduction", rx0, 28);
@@ -226815,13 +234209,13 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 					const vyWorld = vrFactor * Math.sin(thRad) + vtFactor * Math.cos(thRad);
 					const vNorm = Math.max(1e-5, Math.hypot(vxWorld, vyWorld));
 					const vLen = Math.min(60, Math.max(24, orb.currentSpeed * 12));
-					drawArrow$13(ctx, bx, by, bx + vxWorld / vNorm * vLen, by - vyWorld / vNorm * vLen, "#059669", 2.4, 7);
+					drawArrow$15(ctx, bx, by, bx + vxWorld / vNorm * vLen, by - vyWorld / vNorm * vLen, "#059669", 2.4, 7);
 					ctx.fillStyle = "#0F172A";
 					ctx.beginPath();
 					ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
 					ctx.fill();
 				}
-				drawBadge$2(ctx, 16, 16, `${orb.classification} (e = ${formatNum(orb.eccentricity, 2)})`, "#EFF6FF", "#93C5FD", "#1E40AF");
+				drawBadge$3(ctx, 16, 16, `${orb.classification} (e = ${formatNum(orb.eccentricity, 2)})`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				ctx.font = "700 12px \"IBM Plex Sans\", sans-serif";
 				ctx.fillStyle = "#0F172A";
 				ctx.fillText("Specific Energy ε vs U(r) = −μ/r", rx0, 28);
@@ -226925,8 +234319,8 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 			ctx.stroke();
 			const sx = leftCx + satPx;
 			const sy = leftCy;
-			drawArrow$13(ctx, sx, sy, sx, sy - Math.min(62, Math.max(26, sat.circularSpeedKmS * 6)), "#059669", 2.5, 7);
-			if (showComponents) drawArrow$13(ctx, sx, sy, sx - 32, sy, "#DC2626", 2, 6);
+			drawArrow$15(ctx, sx, sy, sx, sy - Math.min(62, Math.max(26, sat.circularSpeedKmS * 6)), "#059669", 2.5, 7);
+			if (showComponents) drawArrow$15(ctx, sx, sy, sx - 32, sy, "#DC2626", 2, 6);
 			ctx.fillStyle = "#DC2626";
 			ctx.fillRect(sx - 5, sy - 5, 10, 10);
 			if (showLabels) {
@@ -226939,7 +234333,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 				ctx.textAlign = "left";
 			}
 			const isNearGeo = Math.abs(sat.orbitalRadiusKm - sat.geostationaryRadiusKm) < 600;
-			drawBadge$2(ctx, 16, 16, isNearGeo ? "Synchronous Orbit Lock (1 rev/day)" : `T = ${formatNum(sat.orbitalPeriodHours, 2)} hr`, isNearGeo ? "#DCFCE7" : "#EFF6FF", isNearGeo ? "#10B981" : "#93C5FD", isNearGeo ? "#065F46" : "#1E40AF");
+			drawBadge$3(ctx, 16, 16, isNearGeo ? "Synchronous Orbit Lock (1 rev/day)" : `T = ${formatNum(sat.orbitalPeriodHours, 2)} hr`, isNearGeo ? "#DCFCE7" : "#EFF6FF", isNearGeo ? "#10B981" : "#93C5FD", isNearGeo ? "#065F46" : "#1E40AF");
 			ctx.font = "700 12px \"IBM Plex Sans\", sans-serif";
 			ctx.fillStyle = "#0F172A";
 			ctx.fillText("Orbital & Escape Speed vs r / R", rx0, 28);
@@ -227066,8 +234460,8 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 			const sx = leftCx + rShipKm * pxPerKm * Math.cos(angShip);
 			const sy = leftCy - rShipKm * pxPerKm * Math.sin(angShip);
 			if (showComponents) {
-				drawArrow$13(ctx, leftCx - r1Px, leftCy, leftCx - r1Px, leftCy - 32, "#DC2626", 2.2, 7);
-				drawArrow$13(ctx, leftCx + r2Px, leftCy, leftCx + r2Px, leftCy + 32, "#DC2626", 2.2, 7);
+				drawArrow$15(ctx, leftCx - r1Px, leftCy, leftCx - r1Px, leftCy - 32, "#DC2626", 2.2, 7);
+				drawArrow$15(ctx, leftCx + r2Px, leftCy, leftCx + r2Px, leftCy + 32, "#DC2626", 2.2, 7);
 			}
 			const targetSweep = Math.PI - hoh.phaseLeadDeg * Math.PI / 180;
 			const targetAng = (1 - transferFrac) * -targetSweep;
@@ -227091,7 +234485,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 				ctx.fillText("Δv₁", leftCx - r1Px - 26, leftCy - 20);
 				ctx.fillText("Δv₂", leftCx + r2Px + 8, leftCy + 26);
 			}
-			drawBadge$2(ctx, 16, 16, `Total Δv = ${formatNum(hoh.totalDeltaVKmS, 2)} km/s`, "#FEF2F2", "#FCA5A5", "#991B1B");
+			drawBadge$3(ctx, 16, 16, `Total Δv = ${formatNum(hoh.totalDeltaVKmS, 2)} km/s`, "#FEF2F2", "#FCA5A5", "#991B1B");
 			ctx.font = "700 12px \"IBM Plex Sans\", sans-serif";
 			ctx.fillStyle = "#0F172A";
 			ctx.fillText("Hohmann Δv / v₁ vs Ratio r₂ / r₁", rx0, 28);
@@ -227208,7 +234602,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 					ctx.fillText(lp.id, px - 6, py + dy);
 				}
 			}
-			drawBadge$2(ctx, 16, 16, lres.l4Stable ? `L₄/L₅ Stable (μ = ${formatNum(lres.mu, 3)})` : `L₄/L₅ Unstable (27μ(1−μ) ≥ 1)`, lres.l4Stable ? "#DCFCE7" : "#FEF2F2", lres.l4Stable ? "#10B981" : "#FCA5A5", lres.l4Stable ? "#065F46" : "#991B1B");
+			drawBadge$3(ctx, 16, 16, lres.l4Stable ? `L₄/L₅ Stable (μ = ${formatNum(lres.mu, 3)})` : `L₄/L₅ Unstable (27μ(1−μ) ≥ 1)`, lres.l4Stable ? "#DCFCE7" : "#FEF2F2", lres.l4Stable ? "#10B981" : "#FCA5A5", lres.l4Stable ? "#065F46" : "#991B1B");
 			ctx.font = "700 12px \"IBM Plex Sans\", sans-serif";
 			ctx.fillStyle = "#0F172A";
 			ctx.fillText("Effective Potential Ω(x, 0) on Axis", rx0, 28);
@@ -227306,11 +234700,11 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 			ctx.ellipse(moonX, leftCy, moonRx, moonRy, 0, 0, Math.PI * 2);
 			ctx.fill();
 			ctx.stroke();
-			drawArrow$13(ctx, moonX - moonRx, leftCy, moonX - moonRx - 22, leftCy, "#DC2626", 2, 6);
-			drawArrow$13(ctx, moonX + moonRx, leftCy, moonX + moonRx + 22, leftCy, "#DC2626", 2, 6);
-			drawArrow$13(ctx, moonX, leftCy - moonRy - 18, moonX, leftCy - moonRy, "#059669", 2, 6);
-			drawArrow$13(ctx, moonX, leftCy + moonRy + 18, moonX, leftCy + moonRy, "#059669", 2, 6);
-			drawBadge$2(ctx, 16, 16, insideRoche ? "Inside Roche Limit (Disruption!)" : `Safe Above Roche (${formatNum(tid.rocheLimitKm, 0)} km)`, insideRoche ? "#FEF2F2" : "#ECFDF5", insideRoche ? "#FCA5A5" : "#6EE7B7", insideRoche ? "#991B1B" : "#065F46");
+			drawArrow$15(ctx, moonX - moonRx, leftCy, moonX - moonRx - 22, leftCy, "#DC2626", 2, 6);
+			drawArrow$15(ctx, moonX + moonRx, leftCy, moonX + moonRx + 22, leftCy, "#DC2626", 2, 6);
+			drawArrow$15(ctx, moonX, leftCy - moonRy - 18, moonX, leftCy - moonRy, "#059669", 2, 6);
+			drawArrow$15(ctx, moonX, leftCy + moonRy + 18, moonX, leftCy + moonRy, "#059669", 2, 6);
+			drawBadge$3(ctx, 16, 16, insideRoche ? "Inside Roche Limit (Disruption!)" : `Safe Above Roche (${formatNum(tid.rocheLimitKm, 0)} km)`, insideRoche ? "#FEF2F2" : "#ECFDF5", insideRoche ? "#FCA5A5" : "#6EE7B7", insideRoche ? "#991B1B" : "#065F46");
 			ctx.font = "700 12px \"IBM Plex Sans\", sans-serif";
 			ctx.fillStyle = "#0F172A";
 			ctx.fillText("Tidal Stretching Δg ∝ 1/r³ vs Distance", rx0, 28);
@@ -227379,7 +234773,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 			ctx.fill();
 			ctx.restore();
 		}
-		drawBadge$2(ctx, 16, 16, `Prograde Rosette (Δφ = +${formatNum(precAdvanceDeg, 0)}°/orbit)`, "#FEF2F2", "#FCA5A5", "#991B1B");
+		drawBadge$3(ctx, 16, 16, `Prograde Rosette (Δφ = +${formatNum(precAdvanceDeg, 0)}°/orbit)`, "#FEF2F2", "#FCA5A5", "#991B1B");
 		ctx.font = "700 12px \"IBM Plex Sans\", sans-serif";
 		ctx.fillStyle = "#0F172A";
 		ctx.fillText("GR Advance Δφ_GR vs Eccentricity e", rx0, 28);
@@ -227460,7 +234854,7 @@ function OrbitalMechanicsCanvas({ mode, tbSubMode, m1Solar, m2Solar, separationA
 	});
 }
 // src/simulations/orbitalMechanics/OrbitalMechanicsLab.tsx
-var DEFAULT_DISPLAY$23 = {
+var DEFAULT_DISPLAY$25 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -227471,7 +234865,7 @@ var DEFAULT_DISPLAY$23 = {
 function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims17 = SIMULATIONS.filter((s) => s.chapterId === "orbital-mechanics");
 	const simConfig = sims17.find((s) => s.id === activeSimId) ?? getSimulationById("orb-two-body-kepler") ?? sims17[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$25);
 	const [tbSubMode, setTbSubMode] = (0, import_react.useState)("two-body");
 	const [m1Solar, setM1Solar] = (0, import_react.useState)(2.4);
 	const [m2Solar, setM2Solar] = (0, import_react.useState)(.8);
@@ -227500,7 +234894,7 @@ function OrbitalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle 
 	const [precAdvanceDeg, setPrecAdvanceDeg] = (0, import_react.useState)(18);
 	const [precOrbits, setPrecOrbits] = (0, import_react.useState)(5);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$23);
+		setDisplayOptions(DEFAULT_DISPLAY$25);
 		if (simConfig.id === "orb-two-body-kepler") {
 			setTbSubMode("two-body");
 			setM1Solar(2.4);
@@ -228337,7 +235731,7 @@ function solveShmSuperposition(mode, a1, a2, omega1, omega2, deltaDeg, timeS, tM
 	};
 }
 // src/simulations/shm/ShmCanvas.tsx
-function drawArrow$12(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed = false) {
+function drawArrow$14(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	if (Math.hypot(dx, dy) < 3) return;
@@ -228360,7 +235754,7 @@ function drawArrow$12(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed 
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge$1(ctx, x, y, text, bg, border, fg) {
+function drawBadge$2(ctx, x, y, text, bg, border, fg) {
 	ctx.save();
 	ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 	const bw = ctx.measureText(text).width + 14;
@@ -228475,7 +235869,7 @@ function ShmCanvas(props) {
 			const ph = res.totalPhaseRad;
 			const px = leftCx + rPx * Math.cos(ph);
 			const py = circCy - rPx * Math.sin(ph);
-			drawArrow$12(ctx, leftCx, circCy, px, py, "#2563EB", 2.6, 8);
+			drawArrow$14(ctx, leftCx, circCy, px, py, "#2563EB", 2.6, 8);
 			ctx.fillStyle = "#2563EB";
 			ctx.beginPath();
 			ctx.arc(px, py, 5, 0, 2 * Math.PI);
@@ -228524,8 +235918,8 @@ function ShmCanvas(props) {
 			if (props.showComponents) {
 				const vScale = res.vMaxMs > 1e-4 ? 46 / res.vMaxMs : 0;
 				const aScale = res.aMaxMs2 > 1e-4 ? 46 / res.aMaxMs2 : 0;
-				drawArrow$12(ctx, blockX, trackY - 34, blockX + res.vMs * vScale, trackY - 34, "#059669", 2.3, 7);
-				drawArrow$12(ctx, blockX, trackY - 46, blockX + res.aMs2 * aScale, trackY - 46, "#DC2626", 2.3, 7);
+				drawArrow$14(ctx, blockX, trackY - 34, blockX + res.vMs * vScale, trackY - 34, "#059669", 2.3, 7);
+				drawArrow$14(ctx, blockX, trackY - 46, blockX + res.aMs2 * aScale, trackY - 46, "#DC2626", 2.3, 7);
 				if (props.showLabels) {
 					ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 					ctx.fillStyle = "#059669";
@@ -228534,7 +235928,7 @@ function ShmCanvas(props) {
 					ctx.fillText("a", blockX + res.aMs2 * aScale, trackY - 56);
 				}
 			}
-			if (props.showLabels) drawBadge$1(ctx, 18, 16, `ω = ${formatNum(res.omegaRadS, 2)} rad/s • T = ${formatNum(res.periodS, 2)} s`, "#EFF6FF", "#93C5FD", "#1E40AF");
+			if (props.showLabels) drawBadge$2(ctx, 18, 16, `ω = ${formatNum(res.omegaRadS, 2)} rad/s • T = ${formatNum(res.periodS, 2)} s`, "#EFF6FF", "#93C5FD", "#1E40AF");
 			if (props.showAxisLabels) {
 				ctx.fillStyle = "#64748B";
 				ctx.font = "600 10px \"IBM Plex Mono\", monospace";
@@ -228580,7 +235974,7 @@ function ShmCanvas(props) {
 			ctx.lineTo(cursorX, waveY + waveH);
 			ctx.stroke();
 			ctx.setLineDash([]);
-			if (props.showLabels) drawBadge$1(ctx, rx0, 16, "Blue: x/A   Green: v/v_max   Red: a/a_max", "#F8FAFC", "#CBD5E1", "#334155");
+			if (props.showLabels) drawBadge$2(ctx, rx0, 16, "Blue: x/A   Green: v/v_max   Red: a/a_max", "#F8FAFC", "#CBD5E1", "#334155");
 			const wellCx = rx0 + rw * .44;
 			const wellBaseY = h - 36;
 			const wellW = rw * .36;
@@ -228697,7 +236091,7 @@ function ShmCanvas(props) {
 					ctx.fillText("L₀ (y = 0)", 44, 120);
 					ctx.fillStyle = "#059669";
 					ctx.fillText(`y_eq (+${formatNum(res.staticExtensionM, 2)} m)`, 44, eqY + 13);
-					drawBadge$1(ctx, 18, 16, `k = ${formatNum(res.kEffNm, 1)} N/m • Δy_eq = ${formatNum(res.staticExtensionM, 2)} m`, "#EFF6FF", "#93C5FD", "#1E40AF");
+					drawBadge$2(ctx, 18, 16, `k = ${formatNum(res.kEffNm, 1)} N/m • Δy_eq = ${formatNum(res.staticExtensionM, 2)} m`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				}
 			} else {
 				const trackY = h * .56;
@@ -228735,7 +236129,7 @@ function ShmCanvas(props) {
 				ctx.textAlign = "center";
 				ctx.textBaseline = "middle";
 				ctx.fillText(`${formatNum(props.springMassKg, 1)}kg`, blockX, trackY + 4);
-				if (props.showLabels) drawBadge$1(ctx, 18, 16, `k_eff = ${formatNum(res.kEffNm, 1)} N/m • ω = ${formatNum(res.omegaRadS, 2)} rad/s`, "#FEF3C7", "#FCD34D", "#92400E");
+				if (props.showLabels) drawBadge$2(ctx, 18, 16, `k_eff = ${formatNum(res.kEffNm, 1)} N/m • ω = ${formatNum(res.omegaRadS, 2)} rad/s`, "#FEF3C7", "#FCD34D", "#92400E");
 			}
 			const topCy = h * .29;
 			const tSpan = Math.max(.5, res.periodS * 2);
@@ -228796,7 +236190,7 @@ function ShmCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(ptX, ptY, 5, 0, 2 * Math.PI);
 			ctx.fill();
-			if (props.showLabels) drawBadge$1(ctx, rx0, 16, "y′(t) & Potential Well ½k_eff y′²", "#F8FAFC", "#CBD5E1", "#334155");
+			if (props.showLabels) drawBadge$2(ctx, rx0, 16, "y′(t) & Potential Well ½k_eff y′²", "#F8FAFC", "#CBD5E1", "#334155");
 		} else if (props.mode === "shm-pendulums-coords") {
 			if (props.pendSubMode === "coordinates") {
 				const coordRes = solveCoordinateShm(props.coordMode, props.amplitudeM, props.coordOmega, props.phaseDeg, 1.2, props.timeS);
@@ -228832,8 +236226,8 @@ function ShmCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(cx, phCy, phR, 0, 2 * Math.PI);
 				ctx.stroke();
-				drawArrow$12(ctx, cx, phCy, cx + phR * Math.cos(coordRes.phaseAngleRad), phCy - phR * Math.sin(coordRes.phaseAngleRad), "#2563EB", 2.4, 7);
-				if (props.showLabels) drawBadge$1(ctx, 18, 16, `Coordinate: ${props.coordMode} • q̈ + ω²q = 0`, "#EFF6FF", "#93C5FD", "#1E40AF");
+				drawArrow$14(ctx, cx, phCy, cx + phR * Math.cos(coordRes.phaseAngleRad), phCy - phR * Math.sin(coordRes.phaseAngleRad), "#2563EB", 2.4, 7);
+				if (props.showLabels) drawBadge$2(ctx, 18, 16, `Coordinate: ${props.coordMode} • q̈ + ω²q = 0`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				const midY = h * .52;
 				const ampH = 120;
 				const tSpan = Math.max(.5, coordRes.periodS * 2);
@@ -228865,7 +236259,7 @@ function ShmCanvas(props) {
 					plotNorm((t) => -Math.sin(props.coordOmega * t + phiRad), "#059669", 1.7);
 					plotNorm((t) => -Math.cos(props.coordOmega * t + phiRad), "#DC2626", 1.4);
 				}
-				if (props.showLabels) drawBadge$1(ctx, rx0, 16, "Blue: q(t)   Green: q̇/ω   Red: q̈/ω²", "#F8FAFC", "#CBD5E1", "#334155");
+				if (props.showLabels) drawBadge$2(ctx, rx0, 16, "Blue: q(t)   Green: q̇/ω   Red: q̈/ω²", "#F8FAFC", "#CBD5E1", "#334155");
 			} else {
 				const pKind = props.pendSubMode;
 				const pRes = solvePendulums(pKind, {
@@ -228908,12 +236302,12 @@ function ShmCanvas(props) {
 					ctx.fill();
 					ctx.stroke();
 					if (props.showComponents) {
-						drawArrow$12(ctx, bx, by, bx, by + 48, "#0F172A", 2, 7);
+						drawArrow$14(ctx, bx, by, bx, by + 48, "#0F172A", 2, 7);
 						const tx = -Math.cos(pRes.thetaRad) * Math.sin(pRes.thetaRad) * 60;
 						const ty = Math.sin(pRes.thetaRad) * Math.sin(pRes.thetaRad) * 60;
-						drawArrow$12(ctx, bx, by, bx + tx, by + ty, "#DC2626", 2.2, 7);
+						drawArrow$14(ctx, bx, by, bx + tx, by + ty, "#DC2626", 2.2, 7);
 					}
-					if (props.showLabels) drawBadge$1(ctx, 18, 16, `Simple: T₀ = ${formatNum(pRes.periodS, 2)} s • T(θ₀) = ${formatNum(pRes.largeAnglePeriodS, 2)} s`, "#EFF6FF", "#93C5FD", "#1E40AF");
+					if (props.showLabels) drawBadge$2(ctx, 18, 16, `Simple: T₀ = ${formatNum(pRes.periodS, 2)} s • T(θ₀) = ${formatNum(pRes.largeAnglePeriodS, 2)} s`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				} else if (pKind === "physical") {
 					const pivX = leftCx;
 					const pivY = 112;
@@ -228945,7 +236339,7 @@ function ShmCanvas(props) {
 					ctx.arc(0, leqPx, 5, 0, 2 * Math.PI);
 					ctx.stroke();
 					ctx.restore();
-					if (props.showLabels) drawBadge$1(ctx, 18, 16, `Physical: L_eq = ${formatNum(pRes.effectiveLengthM, 2)} m • k_g = ${formatNum(pRes.radiusOfGyrationM, 2)} m`, "#EFF6FF", "#93C5FD", "#1E40AF");
+					if (props.showLabels) drawBadge$2(ctx, 18, 16, `Physical: L_eq = ${formatNum(pRes.effectiveLengthM, 2)} m • k_g = ${formatNum(pRes.radiusOfGyrationM, 2)} m`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				} else {
 					const cx = leftCx;
 					const diskCy = h * .62;
@@ -228973,7 +236367,7 @@ function ShmCanvas(props) {
 					ctx.moveTo(cx, diskCy);
 					ctx.lineTo(spokeX, spokeY);
 					ctx.stroke();
-					if (props.showLabels) drawBadge$1(ctx, 18, 16, `Torsional: ω = ${formatNum(pRes.omegaRadS, 2)} rad/s • T = ${formatNum(pRes.periodS, 2)} s`, "#EFF6FF", "#93C5FD", "#1E40AF");
+					if (props.showLabels) drawBadge$2(ctx, 18, 16, `Torsional: ω = ${formatNum(pRes.omegaRadS, 2)} rad/s • T = ${formatNum(pRes.periodS, 2)} s`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				}
 				if (pKind === "physical") {
 					const baseY = h - 46;
@@ -229015,7 +236409,7 @@ function ShmCanvas(props) {
 					ctx.beginPath();
 					ctx.arc(curX, curY, 5.5, 0, 2 * Math.PI);
 					ctx.fill();
-					if (props.showLabels) drawBadge$1(ctx, rx0, 16, `Period T(d) • Min at d = k_g (${formatNum(pRes.radiusOfGyrationM, 2)} m)`, "#F8FAFC", "#CBD5E1", "#334155");
+					if (props.showLabels) drawBadge$2(ctx, rx0, 16, `Period T(d) • Min at d = k_g (${formatNum(pRes.radiusOfGyrationM, 2)} m)`, "#F8FAFC", "#CBD5E1", "#334155");
 				} else {
 					const midY = h * .52;
 					const ampH = 116;
@@ -229047,7 +236441,7 @@ function ShmCanvas(props) {
 					ctx.beginPath();
 					ctx.arc(cxDot, cyDot, 5, 0, 2 * Math.PI);
 					ctx.fill();
-					if (props.showLabels) drawBadge$1(ctx, rx0, 16, "Angular Oscillation θ(t) / θ₀", "#F8FAFC", "#CBD5E1", "#334155");
+					if (props.showLabels) drawBadge$2(ctx, rx0, 16, "Angular Oscillation θ(t) / θ₀", "#F8FAFC", "#CBD5E1", "#334155");
 				}
 			}
 		} else {
@@ -229071,10 +236465,10 @@ function ShmCanvas(props) {
 				const v1y = -props.supA1 * scalePx * Math.sin(ph1);
 				const v2x = props.supA2 * scalePx * Math.cos(ph2);
 				const v2y = -props.supA2 * scalePx * Math.sin(ph2);
-				drawArrow$12(ctx, cx, cy, cx + v1x, cy + v1y, "#2563EB", 2.4, 7);
-				drawArrow$12(ctx, cx + v1x, cy + v1y, cx + v1x + v2x, cy + v1y + v2y, "#059669", 2.4, 7);
-				drawArrow$12(ctx, cx, cy, cx + v1x + v2x, cy + v1y + v2y, "#DC2626", 2.8, 8);
-				if (props.showLabels) drawBadge$1(ctx, 18, 16, `Phasors: A₁ (Blue) + A₂ (Green) = A_res (Red)`, "#EFF6FF", "#93C5FD", "#1E40AF");
+				drawArrow$14(ctx, cx, cy, cx + v1x, cy + v1y, "#2563EB", 2.4, 7);
+				drawArrow$14(ctx, cx + v1x, cy + v1y, cx + v1x + v2x, cy + v1y + v2y, "#059669", 2.4, 7);
+				drawArrow$14(ctx, cx, cy, cx + v1x + v2x, cy + v1y + v2y, "#DC2626", 2.8, 8);
+				if (props.showLabels) drawBadge$2(ctx, 18, 16, `Phasors: A₁ (Blue) + A₂ (Green) = A_res (Red)`, "#EFF6FF", "#93C5FD", "#1E40AF");
 				const midY = h * .53;
 				const ampH = 148;
 				ctx.strokeStyle = "#94A3B8";
@@ -229138,7 +236532,7 @@ function ShmCanvas(props) {
 					else ctx.lineTo(gx, gy);
 				});
 				ctx.stroke();
-				if (props.showLabels) drawBadge$1(ctx, rx0, 16, `x₁ + x₂ & Beats (f_beat = ${formatNum(supRes.beatFreqHz, 2)} Hz)`, "#F8FAFC", "#CBD5E1", "#334155");
+				if (props.showLabels) drawBadge$2(ctx, rx0, 16, `x₁ + x₂ & Beats (f_beat = ${formatNum(supRes.beatFreqHz, 2)} Hz)`, "#F8FAFC", "#CBD5E1", "#334155");
 			} else {
 				const cx = leftCx;
 				const cy = h * .54;
@@ -229169,7 +236563,7 @@ function ShmCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(px, py, 5.5, 0, 2 * Math.PI);
 				ctx.fill();
-				if (props.showLabels) drawBadge$1(ctx, 18, 16, `2D Lissajous (${supRes.freqRatioLabel})`, "#ECFDF5", "#6EE7B7", "#065F46");
+				if (props.showLabels) drawBadge$2(ctx, 18, 16, `2D Lissajous (${supRes.freqRatioLabel})`, "#ECFDF5", "#6EE7B7", "#065F46");
 				const xRowY = h * .31;
 				const yRowY = h * .72;
 				const rowAmp = 54;
@@ -229201,7 +236595,7 @@ function ShmCanvas(props) {
 					else ctx.lineTo(gx, gy);
 				});
 				ctx.stroke();
-				if (props.showLabels) drawBadge$1(ctx, rx0, 16, "Top: x(t) (blue) • Bottom: y(t) (green)", "#F8FAFC", "#CBD5E1", "#334155");
+				if (props.showLabels) drawBadge$2(ctx, rx0, 16, "Top: x(t) (blue) • Bottom: y(t) (green)", "#F8FAFC", "#CBD5E1", "#334155");
 			}
 		}
 	}, [props]);
@@ -229212,7 +236606,7 @@ function ShmCanvas(props) {
 	});
 }
 // src/simulations/shm/ShmLab.tsx
-var DEFAULT_DISPLAY$22 = {
+var DEFAULT_DISPLAY$24 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -229223,7 +236617,7 @@ var DEFAULT_DISPLAY$22 = {
 function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims18 = SIMULATIONS.filter((s) => s.chapterId === "oscillations");
 	const simConfig = sims18.find((s) => s.id === activeSimId) ?? getSimulationById("shm-kinematics-energy") ?? sims18[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$24);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.4);
@@ -229268,7 +236662,7 @@ function ShmLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$22);
+		setDisplayOptions(DEFAULT_DISPLAY$24);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.4);
@@ -230117,7 +237511,7 @@ function solveMechanicalImpedance(massKg, kNm, bNsM, f0N, driveOmegaRadS) {
 	};
 }
 // src/simulations/dampedForced/DampedForcedCanvas.tsx
-function drawArrow$11(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed = false) {
+function drawArrow$13(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	if (Math.hypot(dx, dy) < 3) return;
@@ -230140,7 +237534,7 @@ function drawArrow$11(ctx, x1, y1, x2, y2, color, width = 2.2, head = 8, dashed 
 	ctx.fill();
 	ctx.restore();
 }
-function drawBadge(ctx, x, y, text, bg, border, fg) {
+function drawBadge$1(ctx, x, y, text, bg, border, fg) {
 	ctx.save();
 	ctx.font = "700 10px \"IBM Plex Mono\", monospace";
 	const bw = ctx.measureText(text).width + 14;
@@ -230287,12 +237681,12 @@ function DampedForcedCanvas(props) {
 			}
 			if (props.showComponents) {
 				const dragPx = Math.max(-54, Math.min(54, -props.bNsM * res.vInst * 3));
-				drawArrow$11(ctx, massX, rigY + 42, massX + dragPx, rigY + 42, "#D97706", 2.2, 7);
+				drawArrow$13(ctx, massX, rigY + 42, massX + dragPx, rigY + 42, "#D97706", 2.2, 7);
 				const springPx = Math.max(-54, Math.min(54, -props.kNm * res.xInst * 1.4));
-				drawArrow$11(ctx, massX, rigY - 42, massX + springPx, rigY - 42, "#2563EB", 2.2, 7);
+				drawArrow$13(ctx, massX, rigY - 42, massX + springPx, rigY - 42, "#2563EB", 2.2, 7);
 			}
-			drawBadge(ctx, 20, 16, res.regime === "underdamped" ? "Underdamped (zeta < 1)" : res.regime === "critically-damped" ? "Critical (zeta = 1)" : "Overdamped (zeta > 1)", "#EFF6FF", "#93C5FD", "#1E40AF");
-			drawBadge(ctx, 20, h - 38, `b_crit=${formatNum(res.criticalB, 1)} | zeta=${formatNum(res.dampingRatioZeta, 2)}`, "#F8FAFC", "#CBD5E1", "#334155");
+			drawBadge$1(ctx, 20, 16, res.regime === "underdamped" ? "Underdamped (zeta < 1)" : res.regime === "critically-damped" ? "Critical (zeta = 1)" : "Overdamped (zeta > 1)", "#EFF6FF", "#93C5FD", "#1E40AF");
+			drawBadge$1(ctx, 20, h - 38, `b_crit=${formatNum(res.criticalB, 1)} | zeta=${formatNum(res.dampingRatioZeta, 2)}`, "#F8FAFC", "#CBD5E1", "#334155");
 			const gx0 = rx0 + 18;
 			const gw = rw - 24;
 			const cy = h * .43;
@@ -230371,11 +237765,11 @@ function DampedForcedCanvas(props) {
 			ctx.font = "600 10px \"IBM Plex Mono\", monospace";
 			ctx.textAlign = "left";
 			ctx.fillText(`Mechanical Energy Retained: ${formatNum(eRatio * 100, 1)}%`, gx0, barY - 6);
-			drawBadge(ctx, rx0, 16, `x(t) & Envelope | t=${formatNum(props.timeS, 2)}s`, "#F8FAFC", "#CBD5E1", "#0F172A");
+			drawBadge$1(ctx, rx0, 16, `x(t) & Envelope | t=${formatNum(props.timeS, 2)}s`, "#F8FAFC", "#CBD5E1", "#0F172A");
 		} else if (props.mode === "df-decrement-q") {
 			const tMax = 10;
 			const res = solveDampedOscillator(props.massKg, props.kNm, props.bNsM, props.x0M, props.v0Ms, props.timeS, tMax, 260);
-			drawBadge(ctx, 20, 16, "Log Decrement & Q Ringdown", "#ECFDF5", "#6EE7B7", "#065F46");
+			drawBadge$1(ctx, 20, 16, "Log Decrement & Q Ringdown", "#ECFDF5", "#6EE7B7", "#065F46");
 			const lx = 26;
 			const lw = splitX - 52;
 			[
@@ -230483,11 +237877,11 @@ function DampedForcedCanvas(props) {
 			ctx.font = "600 10px \"IBM Plex Mono\", monospace";
 			ctx.textAlign = "left";
 			ctx.fillText(`E(t)/E₀ exponential decay`, gx0, ey0 - eh - 6);
-			drawBadge(ctx, rx0, 16, `delta=${Number.isFinite(res.logDecrementDelta) ? formatNum(res.logDecrementDelta, 3) : "inf"} | Q=${Number.isFinite(res.qualityFactorQ) ? formatNum(res.qualityFactorQ, 1) : "inf"}`, "#F8FAFC", "#CBD5E1", "#0F172A");
+			drawBadge$1(ctx, rx0, 16, `delta=${Number.isFinite(res.logDecrementDelta) ? formatNum(res.logDecrementDelta, 3) : "inf"} | Q=${Number.isFinite(res.qualityFactorQ) ? formatNum(res.qualityFactorQ, 1) : "inf"}`, "#F8FAFC", "#CBD5E1", "#0F172A");
 		} else if (props.mode === "df-forced-resonance") {
 			const tMax = 12;
 			const forced = solveForcedOscillator(props.massKg, props.kNm, props.bNsM, props.f0N, props.driveOmegaRadS, props.x0M, props.v0Ms, props.timeS, tMax, 240);
-			drawBadge(ctx, 20, 16, "Transient + Steady Response", "#EFF6FF", "#93C5FD", "#1E40AF");
+			drawBadge$1(ctx, 20, 16, "Transient + Steady Response", "#EFF6FF", "#93C5FD", "#1E40AF");
 			const lx0 = 26;
 			const lw = splitX - 46;
 			const cy = h * .44;
@@ -230531,7 +237925,7 @@ function DampedForcedCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(curPx, cy - curVal * yScale, 4.5, 0, Math.PI * 2);
 			ctx.fill();
-			drawBadge(ctx, 20, h - 38, `A=${formatNum(forced.steadyAmplitudeM, 3)}m | phi=${formatNum(forced.phaseLagDeg, 1)}deg`, "#F8FAFC", "#CBD5E1", "#334155");
+			drawBadge$1(ctx, 20, h - 38, `A=${formatNum(forced.steadyAmplitudeM, 3)}m | phi=${formatNum(forced.phaseLagDeg, 1)}deg`, "#F8FAFC", "#CBD5E1", "#334155");
 			const gx0 = rx0 + 18;
 			const gw = rw - 24;
 			const topBase = h * .48;
@@ -230594,11 +237988,11 @@ function DampedForcedCanvas(props) {
 				ctx.textAlign = "left";
 				ctx.fillText("Phase φ(ω): 0° → 180°", gx0, botBase - botH - 6);
 			}
-			drawBadge(ctx, rx0, 16, `Resonance ω_res=${formatNum(forced.resonantOmegaAmpRadS, 2)} rad/s`, "#FEF2F2", "#FCA5A5", "#991B1B");
+			drawBadge$1(ctx, rx0, 16, `Resonance ω_res=${formatNum(forced.resonantOmegaAmpRadS, 2)} rad/s`, "#FEF2F2", "#FCA5A5", "#991B1B");
 		} else {
 			const forced = solveForcedOscillator(props.massKg, props.kNm, props.bNsM, props.f0N, props.driveOmegaRadS, 0, 0, props.timeS, 10, 160);
 			const imp = solveMechanicalImpedance(props.massKg, props.kNm, props.bNsM, props.f0N, props.driveOmegaRadS);
-			drawBadge(ctx, 20, 16, "Mechanical Impedance Z_m", "#F5F3FF", "#C4B5FD", "#5B21B6");
+			drawBadge$1(ctx, 20, 16, "Mechanical Impedance Z_m", "#F5F3FF", "#C4B5FD", "#5B21B6");
 			const ox = 88;
 			const oy = h * .54;
 			const maxComp = Math.max(1.5, imp.impedanceMag * 1.25, imp.resistanceRm * 1.25, Math.abs(imp.netReactanceXm) * 1.35);
@@ -230621,9 +238015,9 @@ function DampedForcedCanvas(props) {
 			}
 			const rxEnd = ox + imp.resistanceRm * zScale;
 			const zyEnd = oy - imp.netReactanceXm * zScale;
-			drawArrow$11(ctx, ox, oy, rxEnd, oy, "#2563EB", 2.6, 8);
-			if (Math.abs(zyEnd - oy) >= 4) drawArrow$11(ctx, rxEnd, oy, rxEnd, zyEnd, "#D97706", 2.4, 8);
-			drawArrow$11(ctx, ox, oy, rxEnd, zyEnd, "#DC2626", 2.8, 9);
+			drawArrow$13(ctx, ox, oy, rxEnd, oy, "#2563EB", 2.6, 8);
+			if (Math.abs(zyEnd - oy) >= 4) drawArrow$13(ctx, rxEnd, oy, rxEnd, zyEnd, "#D97706", 2.4, 8);
+			drawArrow$13(ctx, ox, oy, rxEnd, zyEnd, "#DC2626", 2.8, 9);
 			if (props.showLabels) {
 				const up = imp.netReactanceXm >= 0;
 				const dy = Math.abs(zyEnd - oy);
@@ -230643,7 +238037,7 @@ function DampedForcedCanvas(props) {
 				const zLabelY = up ? Math.min(oy - 14, my - 10) : Math.max(oy + 18, my + 16);
 				ctx.fillText(`|Z_m|=${formatNum(imp.impedanceMag, 1)}`, zLabelX, zLabelY);
 			}
-			drawBadge(ctx, 20, h - 38, `v_max=${formatNum(imp.velocityAmpMs, 2)} m/s | PF=${formatNum(imp.powerFactor, 2)}`, "#F8FAFC", "#CBD5E1", "#334155");
+			drawBadge$1(ctx, 20, h - 38, `v_max=${formatNum(imp.velocityAmpMs, 2)} m/s | PF=${formatNum(imp.powerFactor, 2)}`, "#F8FAFC", "#CBD5E1", "#334155");
 			const gx0 = rx0 + 18;
 			const gw = rw - 24;
 			const base = h - 48;
@@ -230697,7 +238091,7 @@ function DampedForcedCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(curPx, curPy, 5.5, 0, Math.PI * 2);
 			ctx.fill();
-			drawBadge(ctx, rx0, 16, `<P>=${formatNum(forced.avgPowerW, 2)}W | FWHM=${formatNum(forced.bandwidthDeltaOmegaRadS, 2)}`, "#ECFDF5", "#6EE7B7", "#065F46");
+			drawBadge$1(ctx, rx0, 16, `<P>=${formatNum(forced.avgPowerW, 2)}W | FWHM=${formatNum(forced.bandwidthDeltaOmegaRadS, 2)}`, "#ECFDF5", "#6EE7B7", "#065F46");
 		}
 		ctx.restore();
 	}, [props]);
@@ -230708,7 +238102,7 @@ function DampedForcedCanvas(props) {
 	});
 }
 // src/simulations/dampedForced/DampedForcedLab.tsx
-var DEFAULT_DISPLAY$21 = {
+var DEFAULT_DISPLAY$23 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -230719,7 +238113,7 @@ var DEFAULT_DISPLAY$21 = {
 function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims19 = SIMULATIONS.filter((s) => s.chapterId === "damped-forced-oscillations");
 	const simConfig = sims19.find((s) => s.id === activeSimId) ?? getSimulationById("df-damped-regimes") ?? sims19[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$23);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(.5);
@@ -230746,7 +238140,7 @@ function DampedForcedLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$21);
+		setDisplayOptions(DEFAULT_DISPLAY$23);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(.5);
@@ -231298,7 +238692,7 @@ function drawSpring(ctx, x1, y1, x2, y2, coils, amp, color, lineWidth = 2) {
 	ctx.stroke();
 	ctx.restore();
 }
-function drawArrow$10(ctx, x1, y1, x2, y2, color, width = 2.4) {
+function drawArrow$12(ctx, x1, y1, x2, y2, color, width = 2.4) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -231700,8 +239094,8 @@ function CoupledOscillationsCanvas(props) {
 				const p1y = oy - vec1[1] / norm1 * sc;
 				const p2x = ox + vec2[0] / norm2 * sc;
 				const p2y = oy - vec2[1] / norm2 * sc;
-				drawArrow$10(ctx, ox, oy, p1x, p1y, "#2563EB", 2.6);
-				drawArrow$10(ctx, ox, oy, p2x, p2y, "#DC2626", 2.6);
+				drawArrow$12(ctx, ox, oy, p1x, p1y, "#2563EB", 2.6);
+				drawArrow$12(ctx, ox, oy, p2x, p2y, "#DC2626", 2.6);
 				ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
 				ctx.fillStyle = "#2563EB";
 				ctx.fillText("v₁", p1x + 6, p1y - 4);
@@ -232014,7 +239408,7 @@ function CoupledOscillationsCanvas(props) {
 	});
 }
 // src/simulations/coupledOscillations/CoupledOscillationsLab.tsx
-var DEFAULT_DISPLAY$20 = {
+var DEFAULT_DISPLAY$22 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -232025,7 +239419,7 @@ var DEFAULT_DISPLAY$20 = {
 function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims20 = SIMULATIONS.filter((s) => s.chapterId === "coupled-oscillations");
 	const simConfig = sims20.find((s) => s.id === activeSimId) ?? getSimulationById("co-two-spring-modes") ?? sims20[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$22);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(false);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -232059,7 +239453,7 @@ function CoupledOscillationsLab({ activeSimId, onChangeSimId, onNavigateTopicTit
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$20);
+		setDisplayOptions(DEFAULT_DISPLAY$22);
 		setIsPlaying(false);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -232734,7 +240128,7 @@ function solveContinuousStringModes(p) {
 	};
 }
 // src/simulations/mechanicalWaves/MechanicalWavesCanvas.tsx
-function drawArrow$9(ctx, x1, y1, x2, y2, color, width = 2.2) {
+function drawArrow$11(ctx, x1, y1, x2, y2, color, width = 2.2) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -232833,8 +240227,8 @@ function MechanicalWavesCanvas(props) {
 			}
 			ctx.stroke();
 			ctx.restore();
-			if (props.direction > 0) drawArrow$9(ctx, w - 132, 46, w - 62, 46, "#059669", 2.4);
-			else drawArrow$9(ctx, w - 62, 46, w - 132, 46, "#059669", 2.4);
+			if (props.direction > 0) drawArrow$11(ctx, w - 132, 46, w - 62, 46, "#059669", 2.4);
+			else drawArrow$11(ctx, w - 62, 46, w - 132, 46, "#059669", 2.4);
 			ctx.fillStyle = "#059669";
 			ctx.font = "600 11px Inter, system-ui, sans-serif";
 			ctx.fillText("wave v", w - 115, 39);
@@ -232848,7 +240242,7 @@ function MechanicalWavesCanvas(props) {
 			ctx.stroke();
 			ctx.setLineDash([]);
 			const vyArrowPx = Math.max(-72, Math.min(72, res.vyProbeMS * 18));
-			if (Math.abs(vyArrowPx) > 3) drawArrow$9(ctx, probePx, probePy, probePx, probePy - vyArrowPx, "#DC2626", 2.4);
+			if (Math.abs(vyArrowPx) > 3) drawArrow$11(ctx, probePx, probePy, probePx, probePy - vyArrowPx, "#DC2626", 2.4);
 			ctx.fillStyle = "#DC2626";
 			ctx.beginPath();
 			ctx.arc(probePx, probePy, 6, 0, Math.PI * 2);
@@ -233227,7 +240621,7 @@ function MechanicalWavesCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(srcNowX, cy, 7, 0, Math.PI * 2);
 			ctx.fill();
-			if (Math.abs(props.dopplerVsMS) > 2) drawArrow$9(ctx, srcNowX, 222, srcNowX + Math.sign(props.dopplerVsMS) * 44, 222, "#DC2626", 2.4);
+			if (Math.abs(props.dopplerVsMS) > 2) drawArrow$11(ctx, srcNowX, 222, srcNowX + Math.sign(props.dopplerVsMS) * 44, 222, "#DC2626", 2.4);
 			ctx.fillStyle = "#DC2626";
 			ctx.font = "600 11px Inter, system-ui, sans-serif";
 			ctx.fillText(`Source (${props.dopplerVsMS.toFixed(0)} m/s)`, srcNowX - 38, 212);
@@ -233236,7 +240630,7 @@ function MechanicalWavesCanvas(props) {
 			ctx.beginPath();
 			ctx.arc(obsX, cy, 7, 0, Math.PI * 2);
 			ctx.fill();
-			if (Math.abs(props.dopplerVoMS) > 2) drawArrow$9(ctx, obsX, 222, obsX - Math.sign(props.dopplerVoMS) * 44, 222, "#059669", 2.4);
+			if (Math.abs(props.dopplerVoMS) > 2) drawArrow$11(ctx, obsX, 222, obsX - Math.sign(props.dopplerVoMS) * 44, 222, "#059669", 2.4);
 			ctx.fillText(`Observer (${props.dopplerVoMS > 0 ? "toward" : props.dopplerVoMS < 0 ? "away" : "rest"})`, obsX - 64, 268);
 			return;
 		}
@@ -233335,7 +240729,7 @@ function MechanicalWavesCanvas(props) {
 	});
 }
 // src/simulations/mechanicalWaves/MechanicalWavesLab.tsx
-var DEFAULT_DISPLAY$19 = {
+var DEFAULT_DISPLAY$21 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -233346,7 +240740,7 @@ var DEFAULT_DISPLAY$19 = {
 function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims21 = SIMULATIONS.filter((s) => s.chapterId === "mechanical-waves");
 	const simConfig = sims21.find((s) => s.id === activeSimId) ?? getSimulationById("mw-traveling-string") ?? sims21[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$21);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -233393,7 +240787,7 @@ function MechanicalWavesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }
 		return () => cancelAnimationFrame(rafId);
 	}, [isPlaying, animationSpeed]);
 	const handleReset = () => {
-		setDisplayOptions(DEFAULT_DISPLAY$19);
+		setDisplayOptions(DEFAULT_DISPLAY$21);
 		setIsPlaying(true);
 		setAnimationSpeed(1);
 		setTimeS(0);
@@ -234300,7 +241694,7 @@ function sampleFoucaultRosette(latitudeDeg, pendulumLengthM, amplitudeM, hoursEl
 	return pts;
 }
 // src/simulations/acceleratingFrames/AcceleratingFramesCanvas.tsx
-function drawArrow$8(ctx, x1, y1, x2, y2, color, width = 2.4, dashed = false) {
+function drawArrow$10(ctx, x1, y1, x2, y2, color, width = 2.4, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -234394,7 +241788,7 @@ function AcceleratingFramesCanvas(props) {
 			const axVec = props.a0xMS2 * aScale;
 			const ayVec = -props.a0yMS2 * aScale;
 			if (Math.hypot(axVec, ayVec) > 3) {
-				drawArrow$8(ctx, cabX + cabW + 16, cy, cabX + cabW + 16 + axVec, cy + ayVec, "#DC2626", 2.6);
+				drawArrow$10(ctx, cabX + cabW + 16, cy, cabX + cabW + 16 + axVec, cy + ayVec, "#DC2626", 2.6);
 				if (props.displayOptions.showVectorLabels) {
 					ctx.fillStyle = "#DC2626";
 					ctx.fillText("a₀", Math.min(w - 28, cabX + cabW + 20 + axVec), cy + ayVec - 6);
@@ -234441,10 +241835,10 @@ function AcceleratingFramesCanvas(props) {
 				ctx.fill();
 				const fScale = 4.5;
 				if (props.displayOptions.showComponents) {
-					drawArrow$8(ctx, bobX, bobY, bobX, bobY + 9.81 * fScale, "#0F172A", 2);
-					drawArrow$8(ctx, bobX, bobY, bobX - props.a0xMS2 * fScale, bobY + props.a0yMS2 * fScale, "#D97706", 2);
+					drawArrow$10(ctx, bobX, bobY, bobX, bobY + 9.81 * fScale, "#0F172A", 2);
+					drawArrow$10(ctx, bobX, bobY, bobX - props.a0xMS2 * fScale, bobY + props.a0yMS2 * fScale, "#D97706", 2);
 				}
-				drawArrow$8(ctx, bobX, bobY, bobX + res.gEffX * fScale, bobY - res.gEffY * fScale, "#059669", 2.4);
+				drawArrow$10(ctx, bobX, bobY, bobX + res.gEffX * fScale, bobY - res.gEffY * fScale, "#059669", 2.4);
 				if (props.displayOptions.showVectorLabels) {
 					ctx.fillStyle = "#059669";
 					ctx.fillText("g_eff", bobX + res.gEffX * fScale + 6, bobY - res.gEffY * fScale);
@@ -234516,10 +241910,10 @@ function AcceleratingFramesCanvas(props) {
 			const maxVec = Math.max(1, Math.hypot(kin.centrifugalAccelMS2.x, kin.centrifugalAccelMS2.y), Math.hypot(kin.coriolisAccelMS2.x, kin.coriolisAccelMS2.y), Math.hypot(kin.eulerAccelMS2.x, kin.eulerAccelMS2.y));
 			const aScale = Math.min(70 / maxVec, 4.5);
 			const vScale = 8;
-			drawArrow$8(ctx, px, py, px + vRelVec.x * vScale, py - vRelVec.y * vScale, "#059669", 2.4);
-			drawArrow$8(ctx, px, py, px + kin.centrifugalAccelMS2.x * aScale, py - kin.centrifugalAccelMS2.y * aScale, "#2563EB", 2.6);
-			drawArrow$8(ctx, px, py, px + kin.coriolisAccelMS2.x * aScale, py - kin.coriolisAccelMS2.y * aScale, "#DC2626", 2.6);
-			drawArrow$8(ctx, px, py, px + kin.eulerAccelMS2.x * aScale, py - kin.eulerAccelMS2.y * aScale, "#D97706", 2.5);
+			drawArrow$10(ctx, px, py, px + vRelVec.x * vScale, py - vRelVec.y * vScale, "#059669", 2.4);
+			drawArrow$10(ctx, px, py, px + kin.centrifugalAccelMS2.x * aScale, py - kin.centrifugalAccelMS2.y * aScale, "#2563EB", 2.6);
+			drawArrow$10(ctx, px, py, px + kin.coriolisAccelMS2.x * aScale, py - kin.coriolisAccelMS2.y * aScale, "#DC2626", 2.6);
+			drawArrow$10(ctx, px, py, px + kin.eulerAccelMS2.x * aScale, py - kin.eulerAccelMS2.y * aScale, "#D97706", 2.5);
 			if (props.displayOptions.showVectorLabels) {
 				ctx.fillStyle = "#059669";
 				ctx.fillText("v_R", px + vRelVec.x * vScale + 5, py - vRelVec.y * vScale);
@@ -234720,7 +242114,7 @@ function AcceleratingFramesCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(animX, animY, 6, 0, Math.PI * 2);
 				ctx.fill();
-				drawArrow$8(ctx, plumbX + 10, (topY + floorY) * .5, plumbX + 68, (topY + floorY) * .5, "#2563EB", 2.2);
+				drawArrow$10(ctx, plumbX + 10, (topY + floorY) * .5, plumbX + 68, (topY + floorY) * .5, "#2563EB", 2.2);
 				ctx.fillStyle = "#2563EB";
 				ctx.fillText("Eastward Coriolis F_cor", plumbX + 74, (topY + floorY) * .5 + 4);
 				ctx.fillStyle = "#B91C1C";
@@ -234762,13 +242156,13 @@ function AcceleratingFramesCanvas(props) {
 					const py = cy - rRing * Math.sin(ang);
 					const vx = dirSign === 0 ? -Math.cos(ang) * 18 : -dirSign * Math.sin(ang) * 24;
 					const vy = dirSign === 0 ? Math.sin(ang) * 18 : -dirSign * Math.cos(ang) * 24;
-					drawArrow$8(ctx, px, py, px + vx, py + vy, "#2563EB", 2.2);
+					drawArrow$10(ctx, px, py, px + vx, py + vy, "#2563EB", 2.2);
 				}
 				if (dirSign !== 0) {
 					const px = cx + maxR * .65;
 					const py = cy;
-					drawArrow$8(ctx, px, py, px - 34, py, "#059669", 2.2);
-					drawArrow$8(ctx, px, py, px + 34, py, "#DC2626", 2.2);
+					drawArrow$10(ctx, px, py, px - 34, py, "#059669", 2.2);
+					drawArrow$10(ctx, px, py, px + 34, py, "#DC2626", 2.2);
 					ctx.fillStyle = "#059669";
 					ctx.fillText("−∇P", px - 42, py - 10);
 					ctx.fillStyle = "#DC2626";
@@ -234788,7 +242182,7 @@ function AcceleratingFramesCanvas(props) {
 	});
 }
 // src/simulations/acceleratingFrames/AcceleratingFramesLab.tsx
-var DEFAULT_DISPLAY$18 = {
+var DEFAULT_DISPLAY$20 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -234799,7 +242193,7 @@ var DEFAULT_DISPLAY$18 = {
 function AcceleratingFramesLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims22 = SIMULATIONS.filter((s) => s.chapterId === "accelerating-frames");
 	const simConfig = sims22.find((s) => s.id === activeSimId) ?? getSimulationById("af-translating-elevator") ?? sims22[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$20);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -235719,7 +243113,7 @@ function solveRotatingHoopLagrangian(params) {
 	};
 }
 // src/simulations/calculusVariations/CalculusVariationsCanvas.tsx
-function drawArrow$7(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
+function drawArrow$9(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -235816,7 +243210,7 @@ function CalculusVariationsCanvas(props) {
 			if (props.displayOptions.showComponents && Math.abs(props.epsilon) > .04) for (let i = 6; i < res.samples.length - 4; i += 6) {
 				const pt = res.samples[i];
 				const sx = mapX(pt.x);
-				drawArrow$7(ctx, sx, mapY(pt.yExtremal), sx, mapY(pt.yTrial), "#DC2626", 1.7);
+				drawArrow$9(ctx, sx, mapY(pt.yExtremal), sx, mapY(pt.yTrial), "#DC2626", 1.7);
 			}
 			ctx.strokeStyle = "#059669";
 			ctx.lineWidth = 2.6;
@@ -236208,7 +243602,7 @@ function CalculusVariationsCanvas(props) {
 				ctx.arc(mapX(res.spanB * .5), pTop, 5.5, 0, Math.PI * 2);
 				ctx.fill();
 				const sagY = mapY(-res.sagDepthM);
-				drawArrow$7(ctx, cx, pTop, cx, sagY, "#DC2626", 1.8);
+				drawArrow$9(ctx, cx, pTop, cx, sagY, "#DC2626", 1.8);
 				ctx.fillStyle = "#DC2626";
 				ctx.fillText(`sag = ${res.sagDepthM.toFixed(2)} m`, cx + 8, (pTop + sagY) * .5);
 				ctx.fillStyle = "#1D4ED8";
@@ -236376,7 +243770,7 @@ function CalculusVariationsCanvas(props) {
 	});
 }
 // src/simulations/calculusVariations/CalculusVariationsLab.tsx
-var DEFAULT_DISPLAY$17 = {
+var DEFAULT_DISPLAY$19 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -236387,7 +243781,7 @@ var DEFAULT_DISPLAY$17 = {
 function CalculusVariationsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims23 = SIMULATIONS.filter((s) => s.chapterId === "calculus-of-variations");
 	const simConfig = sims23.find((s) => s.id === activeSimId) ?? getSimulationById("cv-functionals-variation") ?? sims23[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$19);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -237383,7 +244777,7 @@ function solveDoublePendulumRK4(m1, m2, l1, l2, theta1Deg, theta2Deg, totalTimeS
 	};
 }
 // src/simulations/lagrangianMechanics/LagrangianMechanicsCanvas.tsx
-function drawArrow$6(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
+function drawArrow$8(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -237546,13 +244940,13 @@ function LagrangianMechanicsCanvas(props) {
 				ctx.fill();
 				ctx.stroke();
 				if (props.displayOptions.showVectorLabels) {
-					drawArrow$6(ctx, sliderX + 46, mechCenterY, sliderX + 18, mechCenterY, "#DC2626", 2.4);
+					drawArrow$8(ctx, sliderX + 46, mechCenterY, sliderX + 18, mechCenterY, "#DC2626", 2.4);
 					ctx.fillStyle = "#DC2626";
 					ctx.fillText(`F_x = ${props.sliderForceN} N`, sliderX - 6, mechCenterY - 22);
 				}
 				const velPx = Math.max(-44, Math.min(44, res.sliderSpeedMs * 10));
 				if (Math.abs(velPx) > 3) {
-					drawArrow$6(ctx, sliderX, mechCenterY + 24, sliderX + velPx, mechCenterY + 24, "#059669", 2.2);
+					drawArrow$8(ctx, sliderX, mechCenterY + 24, sliderX + velPx, mechCenterY + 24, "#059669", 2.2);
 					ctx.fillStyle = "#059669";
 					ctx.fillText(`v_x`, sliderX + velPx + (velPx >= 0 ? 4 : -18), mechCenterY + 28);
 				}
@@ -237630,7 +245024,7 @@ function LagrangianMechanicsCanvas(props) {
 				ctx.closePath();
 				ctx.fill();
 				ctx.stroke();
-				drawArrow$6(ctx, pivotX, pivotY + 34, pivotX, pivotY - 48, "#059669", 2.2);
+				drawArrow$8(ctx, pivotX, pivotY + 34, pivotX, pivotY - 48, "#059669", 2.2);
 				ctx.fillStyle = "#059669";
 				ctx.fillText(`R = ${res.pivotReactionN.toFixed(0)} N (δW_R = 0)`, pivotX - 48, pivotY - 56);
 				const lx = pivotX - props.leverArmLeftM * pxPerM;
@@ -237655,15 +245049,15 @@ function LagrangianMechanicsCanvas(props) {
 				ctx.lineTo(rxGhost, ryGhost);
 				ctx.stroke();
 				ctx.setLineDash([]);
-				drawArrow$6(ctx, lx, pivotY, lx, pivotY + 56, "#DC2626", 2.6);
-				drawArrow$6(ctx, rx, pivotY, rx, pivotY + 56, "#D97706", 2.6);
+				drawArrow$8(ctx, lx, pivotY, lx, pivotY + 56, "#DC2626", 2.6);
+				drawArrow$8(ctx, rx, pivotY, rx, pivotY + 56, "#D97706", 2.6);
 				ctx.fillStyle = "#DC2626";
 				ctx.fillText(`F₁=${props.leverForceLeftN}N`, lx - 24, pivotY + 72);
 				ctx.fillStyle = "#D97706";
 				ctx.fillText(`F₂=${props.leverForceRightN}N`, rx - 24, pivotY + 72);
 				if (Math.abs(lyGhost - pivotY) > 4) {
-					drawArrow$6(ctx, lx - 12, pivotY, lx - 12, lyGhost, "#2563EB", 1.8);
-					drawArrow$6(ctx, rx + 12, pivotY, rx + 12, ryGhost, "#2563EB", 1.8);
+					drawArrow$8(ctx, lx - 12, pivotY, lx - 12, lyGhost, "#2563EB", 1.8);
+					drawArrow$8(ctx, rx + 12, pivotY, rx + 12, ryGhost, "#2563EB", 1.8);
 					ctx.fillStyle = "#1D4ED8";
 					ctx.fillText("δr₁", lx - 32, (pivotY + lyGhost) * .5);
 					ctx.fillText("δr₂", rx + 18, (pivotY + ryGhost) * .5);
@@ -237784,11 +245178,11 @@ function LagrangianMechanicsCanvas(props) {
 				ctx.fill();
 				if (activeRes.normalForceN > .05) {
 					const nLen = 46 * (activeRes.normalForceN / (props.domeMassKg * 9.81));
-					drawArrow$6(ctx, bx, by, bx + nLen * Math.sin(th), by - nLen * Math.cos(th), "#059669", 2.5);
+					drawArrow$8(ctx, bx, by, bx + nLen * Math.sin(th), by - nLen * Math.cos(th), "#059669", 2.5);
 					ctx.fillStyle = "#059669";
 					ctx.fillText(`N=λ`, bx + nLen * Math.sin(th) + 6, by - nLen * Math.cos(th));
 				}
-				drawArrow$6(ctx, bx, by, bx, by + 38, "#0F172A", 2);
+				drawArrow$8(ctx, bx, by, bx, by + 38, "#0F172A", 2);
 				const iLeft = w * .62;
 				const iRight = w - padX;
 				const iTop = 58;
@@ -237894,10 +245288,10 @@ function LagrangianMechanicsCanvas(props) {
 				ctx.restore();
 				const nx = Math.sin(alpha);
 				const ny = -Math.cos(alpha);
-				drawArrow$6(ctx, bx, by - 12, bx + nx * 42, by - 12 + ny * 42, "#059669", 2.4);
+				drawArrow$8(ctx, bx, by - 12, bx + nx * 42, by - 12 + ny * 42, "#059669", 2.4);
 				ctx.fillStyle = "#059669";
 				ctx.fillText("N", bx + nx * 46, by - 12 + ny * 46);
-				drawArrow$6(ctx, baseLeftX + 18, floorY + 14, baseLeftX - 24, floorY + 14, "#DC2626", 2.2);
+				drawArrow$8(ctx, baseLeftX + 18, floorY + 14, baseLeftX - 24, floorY + 14, "#DC2626", 2.2);
 				ctx.fillStyle = "#DC2626";
 				ctx.fillText(`Ẍ=${res.wedgeRecoilAccelMs2.toFixed(2)}`, baseLeftX - 38, floorY + 30);
 				const iLeft = w * .67;
@@ -238071,7 +245465,7 @@ function LagrangianMechanicsCanvas(props) {
 				const yMax = Math.max(.5, ...ys) + .4;
 				const mapX = (x) => pLeft + (x - xMin) / (xMax - xMin) * (pRight - pLeft);
 				const mapY = (y) => pBot - (y - yMin) / (yMax - yMin) * (pBot - pTop);
-				for (let xi = 56; xi < pRight - 10; xi += 56) drawArrow$6(ctx, xi, pBot - 16, xi, 70, "rgba(220, 38, 38, 0.25)", 1.6);
+				for (let xi = 56; xi < pRight - 10; xi += 56) drawArrow$8(ctx, xi, pBot - 16, xi, 70, "rgba(220, 38, 38, 0.25)", 1.6);
 				ctx.fillStyle = "#DC2626";
 				ctx.fillText("E ↑", 38, 66);
 				ctx.fillStyle = "#0284C7";
@@ -238310,7 +245704,7 @@ function LagrangianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/lagrangianMechanics/LagrangianMechanicsLab.tsx
-var DEFAULT_DISPLAY$16 = {
+var DEFAULT_DISPLAY$18 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -238321,7 +245715,7 @@ var DEFAULT_DISPLAY$16 = {
 function LagrangianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims24 = SIMULATIONS.filter((s) => s.chapterId === "lagrangian-mechanics");
 	const simConfig = sims24.find((s) => s.id === activeSimId) ?? getSimulationById("lm-coords-virtual-work") ?? sims24[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$18);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -239599,7 +246993,7 @@ function solveHelicalScrewSymmetry(params) {
 	};
 }
 // src/simulations/symmetryConservation/SymmetryConservationCanvas.tsx
-function drawArrow$5(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
+function drawArrow$7(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -239781,7 +247175,7 @@ function SymmetryConservationCanvas(props) {
 			ctx.fillStyle = "#FFFFFF";
 			ctx.fillText("m", bx - 5, 96);
 			if (props.displayOptions.showVectorLabels) {
-				drawArrow$5(ctx, bx, 74, bx + Math.max(-55, Math.min(55, cur.v * 11)), 74, "#059669", 2.4);
+				drawArrow$7(ctx, bx, 74, bx + Math.max(-55, Math.min(55, cur.v * 11)), 74, "#059669", 2.4);
 				ctx.fillStyle = "#047857";
 				ctx.fillText(`v=${cur.v.toFixed(2)} m/s`, bx - 22, 120);
 			}
@@ -240122,7 +247516,7 @@ function SymmetryConservationCanvas(props) {
 					const ay = .5 * props.gaugeMixGamma * props.gaugeBzT * wx;
 					const px = mapX(wx);
 					const py = mapY(wy);
-					drawArrow$5(ctx, px, py, px + ax * 8, py - ay * 8, "rgba(217, 119, 6, 0.55)", 1.5);
+					drawArrow$7(ctx, px, py, px + ax * 8, py - ay * 8, "rgba(217, 119, 6, 0.55)", 1.5);
 				}
 				ctx.strokeStyle = "#2563EB";
 				ctx.lineWidth = 2.6;
@@ -240140,7 +247534,7 @@ function SymmetryConservationCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(qx, qy, 7, 0, Math.PI * 2);
 				ctx.fill();
-				drawArrow$5(ctx, qx, qy, qx + cur.vx * 16, qy - cur.vy * 16, "#059669", 2.2);
+				drawArrow$7(ctx, qx, qy, qx + cur.vx * 16, qy - cur.vy * 16, "#059669", 2.2);
 				ctx.fillStyle = "#047857";
 				ctx.fillText("● GAUGE-INVARIANT PATH r(t)", 28, h - 22);
 				const halfH = (h - 40) / 2;
@@ -240332,7 +247726,7 @@ function SymmetryConservationCanvas(props) {
 				const arrowLen = Math.min(leftW * .36, Math.max(24, cur.lrlMag / (props.lrlMu + 1e-4) * 95));
 				const axEnd = cx + cur.axLrl / aNorm * arrowLen;
 				const ayEnd = cy - cur.ayLrl / aNorm * arrowLen;
-				drawArrow$5(ctx, cx, cy, axEnd, ayEnd, "#DC2626", 2.8);
+				drawArrow$7(ctx, cx, cy, axEnd, ayEnd, "#DC2626", 2.8);
 				ctx.fillStyle = "#DC2626";
 				ctx.fillText("A", axEnd + 5, ayEnd - 4);
 				ctx.fillStyle = res.isHiddenSymmetryExact ? "#047857" : "#B45309";
@@ -240487,7 +247881,7 @@ function SymmetryConservationCanvas(props) {
 	});
 }
 // src/simulations/symmetryConservation/SymmetryConservationLab.tsx
-var DEFAULT_DISPLAY$15 = {
+var DEFAULT_DISPLAY$17 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -240503,7 +247897,7 @@ function getSampleIndex$5(tS, tMax, length) {
 function SymmetryConservationLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims25 = SIMULATIONS.filter((s) => s.chapterId === "symmetry-conservation");
 	const simConfig = sims25.find((s) => s.id === activeSimId) ?? getSimulationById("sc-continuous-noether") ?? sims25[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$17);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -241429,7 +248823,7 @@ function solvePoissonBracketsOrbit(params) {
 	};
 }
 // src/simulations/hamiltonianMechanics/HamiltonianMechanicsCanvas.tsx
-function drawArrow$4(ctx, x1, y1, x2, y2, color, width = 2, dashed = false) {
+function drawArrow$6(ctx, x1, y1, x2, y2, color, width = 2, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -241574,7 +248968,7 @@ function HamiltonianMechanicsCanvas(props) {
 				const len = 11;
 				const dx = vf.qDot / mag * len;
 				const dy = -(vf.pDot / mag) * len;
-				drawArrow$4(ctx, vx - dx * .4, vy - dy * .4, vx + dx * .6, vy + dy * .6, "#94A3B8", 1.2);
+				drawArrow$6(ctx, vx - dx * .4, vy - dy * .4, vx + dx * .6, vy + dy * .6, "#94A3B8", 1.2);
 			}
 			if (props.phaseSystem === "pendulum" || props.phaseSystem === "double-well") {
 				const m = Math.max(.2, props.phaseMassKg);
@@ -241621,7 +249015,7 @@ function HamiltonianMechanicsCanvas(props) {
 			const mx = toPxQ(cur.q);
 			const my = toPxP(cur.p);
 			const vMag = Math.hypot(cur.qDot, cur.pDot) || 1;
-			drawArrow$4(ctx, mx, my, mx + cur.qDot / vMag * 24, my - cur.pDot / vMag * 24, "#059669", 2.2);
+			drawArrow$6(ctx, mx, my, mx + cur.qDot / vMag * 24, my - cur.pDot / vMag * 24, "#059669", 2.2);
 			ctx.fillStyle = "#2563EB";
 			ctx.beginPath();
 			ctx.arc(mx, my, 5.5, 0, Math.PI * 2);
@@ -242214,7 +249608,7 @@ function HamiltonianMechanicsCanvas(props) {
 	});
 }
 // src/simulations/hamiltonianMechanics/HamiltonianMechanicsLab.tsx
-var DEFAULT_DISPLAY$14 = {
+var DEFAULT_DISPLAY$16 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -242230,7 +249624,7 @@ function getSampleIndex$3(tS, tMax, length) {
 function HamiltonianMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims26 = SIMULATIONS.filter((s) => s.chapterId === "hamiltonian-mechanics");
 	const simConfig = sims26.find((s) => s.id === activeSimId) ?? getSimulationById("hm-phase-portrait") ?? sims26[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$16);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -244218,7 +251612,7 @@ function PerturbationTheoryCanvas(props) {
 	});
 }
 // src/simulations/perturbationTheory/PerturbationTheoryLab.tsx
-var DEFAULT_DISPLAY$13 = {
+var DEFAULT_DISPLAY$15 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -244234,7 +251628,7 @@ function getSampleIndex$1(tS, tMax, length) {
 function PerturbationTheoryLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims27 = SIMULATIONS.filter((s) => s.chapterId === "perturbation-theory");
 	const simConfig = sims27.find((s) => s.id === activeSimId) ?? getSimulationById("pt-regular-secular") ?? sims27[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$15);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -246378,7 +253772,7 @@ function NonlinearDynamicsCanvas(props) {
 	});
 }
 // src/simulations/nonlinearDynamics/NonlinearDynamicsLab.tsx
-var DEFAULT_DISPLAY$12 = {
+var DEFAULT_DISPLAY$14 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -246389,7 +253783,7 @@ var DEFAULT_DISPLAY$12 = {
 function NonlinearDynamicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims28 = SIMULATIONS.filter((s) => s.chapterId === "nonlinear-dynamics-chaos");
 	const simConfig = sims28.find((s) => s.id === activeSimId) ?? getSimulationById("nd-phase-stability") ?? sims28[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$14);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -247020,7 +254414,7 @@ function drawCard$9(ctx, x, y, w, h) {
 	ctx.stroke();
 	ctx.restore();
 }
-function drawArrow$3(ctx, x1, y1, x2, y2, color, width = 2.2) {
+function drawArrow$5(ctx, x1, y1, x2, y2, color, width = 2.2) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -247158,8 +254552,8 @@ function ContinuumMechanicsCanvas(props) {
 				y: cy - sc
 			};
 			const defTip = toPx(1, 1);
-			drawArrow$3(ctx, cx, cy, refTip.x, refTip.y, "#64748B", 1.6);
-			drawArrow$3(ctx, cx, cy, defTip.x, defTip.y, "#DC2626", 2.4);
+			drawArrow$5(ctx, cx, cy, refTip.x, refTip.y, "#64748B", 1.6);
+			drawArrow$5(ctx, cx, cy, defTip.x, defTip.y, "#DC2626", 2.4);
 			if (props.displayOptions.showVectorLabels) {
 				ctx.fillStyle = "#475569";
 				ctx.font = "bold 10px Inter, system-ui, sans-serif";
@@ -247258,15 +254652,15 @@ function ContinuumMechanicsCanvas(props) {
 			ctx.lineTo(cx - txAxis * boxR * 1.15 - nx * boxR * .85, cy + tyAxis * boxR * 1.15 + ny * boxR * .85);
 			ctx.closePath();
 			ctx.fill();
-			drawArrow$3(ctx, cx, cy, cx + nx * 46, cy - ny * 46, "#64748B", 2);
+			drawArrow$5(ctx, cx, cy, cx + nx * 46, cy - ny * 46, "#64748B", 2);
 			const tScale = boxR * .9 / Math.max(40, res.tractionMagnitude, Math.abs(res.sigma1), 100);
 			const tEndX = cx + res.tractionVec.tx * tScale;
 			const tEndY = cy - res.tractionVec.ty * tScale;
-			drawArrow$3(ctx, cx, cy, tEndX, tEndY, "#DC2626", 2.8);
+			drawArrow$5(ctx, cx, cy, tEndX, tEndY, "#DC2626", 2.8);
 			const nTipX = cx + nx * res.sigmaN * tScale;
 			const nTipY = cy - ny * res.sigmaN * tScale;
-			drawArrow$3(ctx, cx, cy, nTipX, nTipY, "#2563EB", 2.2);
-			drawArrow$3(ctx, nTipX, nTipY, tEndX, tEndY, "#059669", 2);
+			drawArrow$5(ctx, cx, cy, nTipX, nTipY, "#2563EB", 2.2);
+			drawArrow$5(ctx, nTipX, nTipY, tEndX, tEndY, "#059669", 2);
 			if (props.displayOptions.showVectorLabels) {
 				ctx.fillStyle = "#475569";
 				ctx.font = "bold 10px Inter, system-ui, sans-serif";
@@ -247587,7 +254981,7 @@ function ContinuumMechanicsCanvas(props) {
 			for (let i = 1; i < res.profile.length - 1; i += 3) {
 				const pt = res.profile[i];
 				const py = .5 * (yTop + yBot) - pt.yNorm * .5 * (yBot - yTop);
-				drawArrow$3(ctx, xOrigin, py, xOrigin + pt.u / uNormScale * maxBarW * .72, py, "#059669", 1.6);
+				drawArrow$5(ctx, xOrigin, py, xOrigin + pt.u / uNormScale * maxBarW * .72, py, "#059669", 1.6);
 				const dotX = 36 + (props.timeS * pt.u * .45 % 1 + 1) % 1 * (leftW - 48);
 				ctx.fillStyle = "#DC2626";
 				ctx.beginPath();
@@ -247695,7 +255089,7 @@ function ContinuumMechanicsCanvas(props) {
 	});
 }
 // src/simulations/continuumMechanics/ContinuumMechanicsLab.tsx
-var DEFAULT_DISPLAY$11 = {
+var DEFAULT_DISPLAY$13 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -247706,7 +255100,7 @@ var DEFAULT_DISPLAY$11 = {
 function ContinuumMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims29 = SIMULATIONS.filter((s) => s.chapterId === "continuum-mechanics");
 	const simConfig = sims29.find((s) => s.id === activeSimId) ?? getSimulationById("cm-kinematics-strain") ?? sims29[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$13);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -248167,7 +255561,7 @@ function drawCard$8(ctx, x, y, w, h) {
 	ctx.stroke();
 	ctx.restore();
 }
-function drawArrow$2(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
+function drawArrow$4(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -248286,16 +255680,16 @@ function SpecialRelativityCanvas(props) {
 			const sx2 = toPx(range * .95, 0);
 			const st1 = toPx(0, -6.75);
 			const st2 = toPx(0, range * .9);
-			drawArrow$2(ctx, sx1.px, sx1.py, sx2.px, sx2.py, "#475569", 1.8);
-			drawArrow$2(ctx, st1.px, st1.py, st2.px, st2.py, "#475569", 1.8);
+			drawArrow$4(ctx, sx1.px, sx1.py, sx2.px, sx2.py, "#475569", 1.8);
+			drawArrow$4(ctx, st1.px, st1.py, st2.px, st2.py, "#475569", 1.8);
 			const b = res.beta;
 			const axisSpan = range * .88;
 			const spT1 = toPx(-b * axisSpan, -6.6);
 			const spT2 = toPx(b * axisSpan, axisSpan);
 			const spX1 = toPx(-6.6, -b * axisSpan);
 			const spX2 = toPx(axisSpan, b * axisSpan);
-			drawArrow$2(ctx, spT1.px, spT1.py, spT2.px, spT2.py, "#059669", 2.4);
-			drawArrow$2(ctx, spX1.px, spX1.py, spX2.px, spX2.py, "#059669", 2.4);
+			drawArrow$4(ctx, spT1.px, spT1.py, spT2.px, spT2.py, "#059669", 2.4);
+			drawArrow$4(ctx, spX1.px, spX1.py, spX2.px, spX2.py, "#059669", 2.4);
 			const s2 = res.intervalS2;
 			if (Math.abs(s2) > .25) {
 				ctx.save();
@@ -248471,7 +255865,7 @@ function SpecialRelativityCanvas(props) {
 			ctx.strokeRect(mx, botY + 78, movingBarW, 20);
 			ctx.fillStyle = "#1D4ED8";
 			ctx.fillText("Moving (L)", 34, botY + 92);
-			drawArrow$2(ctx, mx + movingBarW + 8, botY + 88, mx + movingBarW + 46, botY + 88, "#DC2626", 2);
+			drawArrow$4(ctx, mx + movingBarW + 8, botY + 88, mx + movingBarW + 46, botY + 88, "#DC2626", 2);
 			ctx.fillStyle = "#DC2626";
 			ctx.fillText(`v = ${res.beta.toFixed(2)}c`, mx + movingBarW + 52, botY + 92);
 		} else if (props.mode === "sr-velocity-momentum") {
@@ -248656,9 +256050,9 @@ function SpecialRelativityCanvas(props) {
 			ctx.lineTo(mapX(pcCur), mapY(eCur));
 			ctx.closePath();
 			ctx.fill();
-			drawArrow$2(ctx, gx, gy + gh, mapX(pcCur), gy + gh, "#059669", 2.4);
-			drawArrow$2(ctx, mapX(pcCur), gy + gh, mapX(pcCur), mapY(m0Cur), "#D97706", 2.2);
-			drawArrow$2(ctx, gx, gy + gh, mapX(pcCur), mapY(eCur), "#DC2626", 2.6);
+			drawArrow$4(ctx, gx, gy + gh, mapX(pcCur), gy + gh, "#059669", 2.4);
+			drawArrow$4(ctx, mapX(pcCur), gy + gh, mapX(pcCur), mapY(m0Cur), "#D97706", 2.2);
+			drawArrow$4(ctx, gx, gy + gh, mapX(pcCur), mapY(eCur), "#DC2626", 2.6);
 			ctx.fillStyle = "#0F172A";
 			ctx.font = "bold 10.5px system-ui, sans-serif";
 			ctx.fillText(`m₀c² = ${m0Cur.toFixed(2)} MeV`, 68, 76);
@@ -248770,7 +256164,7 @@ function SpecialRelativityCanvas(props) {
 	});
 }
 // src/simulations/specialRelativity/SpecialRelativityLab.tsx
-var DEFAULT_DISPLAY$10 = {
+var DEFAULT_DISPLAY$12 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -248781,7 +256175,7 @@ var DEFAULT_DISPLAY$10 = {
 function SpecialRelativityLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims30 = SIMULATIONS.filter((s) => s.chapterId === "special-relativity");
 	const simConfig = sims30.find((s) => s.id === activeSimId) ?? getSimulationById("sr-lorentz-minkowski") ?? sims30[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$12);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -249828,7 +257222,7 @@ function StatisticalMechanicsCanvas(props) {
 	});
 }
 // src/simulations/statisticalMechanics/StatisticalMechanicsLab.tsx
-var DEFAULT_DISPLAY$9 = {
+var DEFAULT_DISPLAY$11 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -249839,7 +257233,7 @@ var DEFAULT_DISPLAY$9 = {
 function StatisticalMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims31 = SIMULATIONS.filter((s) => s.chapterId === "statistical-mechanics");
 	const simConfig = sims31.find((s) => s.id === activeSimId) ?? getSimulationById("sm-phase-liouville") ?? sims31[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$11);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -251100,7 +258494,7 @@ function NumericalMethodsCanvas(props) {
 	});
 }
 // src/simulations/numericalMethods/NumericalMethodsLab.tsx
-var DEFAULT_DISPLAY$8 = {
+var DEFAULT_DISPLAY$10 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -251111,7 +258505,7 @@ var DEFAULT_DISPLAY$8 = {
 function NumericalMethodsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims32 = SIMULATIONS.filter((s) => s.chapterId === "numerical-methods");
 	const simConfig = sims32.find((s) => s.id === activeSimId) ?? getSimulationById("nm-euler-rk4") ?? sims32[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$10);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -252354,7 +259748,7 @@ function MolecularDynamicsCanvas(props) {
 	});
 }
 // src/simulations/molecularDynamics/MolecularDynamicsLab.tsx
-var DEFAULT_DISPLAY$7 = {
+var DEFAULT_DISPLAY$9 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -252365,7 +259759,7 @@ var DEFAULT_DISPLAY$7 = {
 function MolecularDynamicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims33 = SIMULATIONS.filter((s) => s.chapterId === "molecular-dynamics");
 	const simConfig = sims33.find((s) => s.id === activeSimId) ?? getSimulationById("md-lennard-jones-forces") ?? sims33[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$9);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -253888,7 +261282,7 @@ function CelestialMechanicsCanvas(props) {
 	});
 }
 // src/simulations/celestialMechanics/CelestialMechanicsLab.tsx
-var DEFAULT_DISPLAY$6 = {
+var DEFAULT_DISPLAY$8 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -253899,7 +261293,7 @@ var DEFAULT_DISPLAY$6 = {
 function CelestialMechanicsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims34 = SIMULATIONS.filter((s) => s.chapterId === "celestial-mechanics");
 	const simConfig = sims34.find((s) => s.id === activeSimId) ?? getSimulationById("cel-nbody-three-body") ?? sims34[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$8);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -256036,7 +263430,7 @@ function AdvancedRigidBodyCanvas(props) {
 	});
 }
 // src/simulations/advancedRigidBody/AdvancedRigidBodyLab.tsx
-var DEFAULT_DISPLAY$5 = {
+var DEFAULT_DISPLAY$7 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -256047,7 +263441,7 @@ var DEFAULT_DISPLAY$5 = {
 function AdvancedRigidBodyLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims35 = SIMULATIONS.filter((s) => s.chapterId === "advanced-rigid-body-dynamics");
 	const simConfig = sims35.find((s) => s.id === activeSimId) ?? getSimulationById("arg-attitude-kinematics") ?? sims35[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$7);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -257592,7 +264986,7 @@ function ContactImpactCanvas(props) {
 	});
 }
 // src/simulations/contactImpact/ContactImpactLab.tsx
-var DEFAULT_DISPLAY$4 = {
+var DEFAULT_DISPLAY$6 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -257603,7 +264997,7 @@ var DEFAULT_DISPLAY$4 = {
 function ContactImpactLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims36 = SIMULATIONS.filter((s) => s.chapterId === "contact-impact-mechanics");
 	const simConfig = sims36.find((s) => s.id === activeSimId) ?? getSimulationById("cim-unilateral-friction") ?? sims36[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$6);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [animationSpeed, setAnimationSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -259056,7 +266450,7 @@ function OscillatingCoupledCanvas(props) {
 	});
 }
 // src/simulations/oscillatingCoupled/OscillatingCoupledLab.tsx
-var DEFAULT_DISPLAY$3 = {
+var DEFAULT_DISPLAY$5 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -259067,7 +266461,7 @@ var DEFAULT_DISPLAY$3 = {
 function OscillatingCoupledLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims37 = SIMULATIONS.filter((s) => s.chapterId === "oscillating-coupled-mechanics");
 	const simConfig = sims37.find((s) => s.id === activeSimId) ?? getSimulationById("ocm-mathieu-parametric") ?? sims37[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$5);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -260507,7 +267901,7 @@ function VariationalGeometricCanvas(props) {
 	});
 }
 // src/simulations/variationalGeometric/VariationalGeometricLab.tsx
-var DEFAULT_DISPLAY$2 = {
+var DEFAULT_DISPLAY$4 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -260518,7 +267912,7 @@ var DEFAULT_DISPLAY$2 = {
 function VariationalGeometricLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const sims38 = SIMULATIONS.filter((s) => s.chapterId === "variational-geometric-mechanics");
 	const simConfig = sims38.find((s) => s.id === activeSimId) ?? getSimulationById("vgm-action-geodesics") ?? sims38[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$4);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -260940,11 +268334,11 @@ function VariationalGeometricLab({ activeSimId, onChangeSimId, onNavigateTopicTi
 }
 // src/services/physics/emIntroMath.ts
 var ELEMENTARY_CHARGE_E = 1602176634e-28;
-var EPSILON_0 = 88541878128e-22;
+var EPSILON_0$2 = 88541878128e-22;
 var MU_0 = 4 * Math.PI * 1e-7;
 var SPEED_OF_LIGHT = 299792458;
-var COULOMB_K = 1 / (4 * Math.PI * EPSILON_0);
-var VACUUM_IMPEDANCE_Z0 = Math.sqrt(MU_0 / EPSILON_0);
+var COULOMB_K$2 = 1 / (4 * Math.PI * EPSILON_0$2);
+var VACUUM_IMPEDANCE_Z0 = Math.sqrt(MU_0 / EPSILON_0$2);
 var GRAVITATIONAL_G = 66743e-15;
 function evaluateChargeQuantizationAndTransfer(params) {
 	const netQuantaCount = Math.round(params.excessQuanta);
@@ -261021,7 +268415,7 @@ function evaluateCoulombAndGravityComparison(params) {
 	const q1 = params.q1MicroC * 1e-6;
 	const q2 = params.q2MicroC * 1e-6;
 	const m = params.particleMassKg ?? 167262192369e-38;
-	const electrostaticForceN = COULOMB_K * q1 * q2 / (r * r);
+	const electrostaticForceN = COULOMB_K$2 * q1 * q2 / (r * r);
 	const gravitationalForceN = GRAVITATIONAL_G * m * m / (r * r);
 	const ratio = gravitationalForceN > 0 ? Math.abs(electrostaticForceN) / gravitationalForceN : 0;
 	return {
@@ -261029,7 +268423,7 @@ function evaluateCoulombAndGravityComparison(params) {
 		attractive: q1 * q2 < 0,
 		gravitationalForceN,
 		forceRatio: ratio,
-		electricFieldAt2M: COULOMB_K * q1 / (r * r)
+		electricFieldAt2M: COULOMB_K$2 * q1 / (r * r)
 	};
 }
 function simulateLorentzTrajectory(params) {
@@ -261234,7 +268628,7 @@ var EM_SI_DIMENSIONS = {
 	}
 };
 function verifyElectromagneticConstants() {
-	const cFromConstants = 1 / Math.sqrt(EPSILON_0 * MU_0);
+	const cFromConstants = 1 / Math.sqrt(EPSILON_0$2 * MU_0);
 	const relativeSpeedError = Math.abs(cFromConstants - SPEED_OF_LIGHT) / SPEED_OF_LIGHT;
 	const epsDim = EM_SI_DIMENSIONS.permittivity.exponents;
 	const muDim = EM_SI_DIMENSIONS.permeability.exponents;
@@ -261242,7 +268636,7 @@ function verifyElectromagneticConstants() {
 		cFromConstants,
 		relativeSpeedError,
 		impedanceZ0: VACUUM_IMPEDANCE_Z0,
-		coulombConstantKe: COULOMB_K,
+		coulombConstantKe: COULOMB_K$2,
 		cSquaredDimensions: {
 			kg: -(epsDim.kg + muDim.kg) || 0,
 			m: -(epsDim.m + muDim.m) || 0,
@@ -261307,7 +268701,7 @@ function pointChargeBoostedField(thetaRad, beta) {
 	};
 }
 // src/simulations/emIntro/EmIntroCanvas.tsx
-function drawArrow$1(ctx, x1, y1, x2, y2, color, width = 2.2, label) {
+function drawArrow$3(ctx, x1, y1, x2, y2, color, width = 2.2, label) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -261554,11 +268948,11 @@ function EmIntroCanvas(props) {
 				ctx.setLineDash([]);
 				const arrowLen = Math.min(54, 16 + Math.abs(cmp.electrostaticForceN) * 40);
 				if (cmp.attractive) {
-					drawArrow$1(ctx, x1 + 12, midY, x1 + 12 + arrowLen, midY, "#059669", 2.6, "F");
-					drawArrow$1(ctx, x2 - 12, midY, x2 - 12 - arrowLen, midY, "#059669", 2.6);
+					drawArrow$3(ctx, x1 + 12, midY, x1 + 12 + arrowLen, midY, "#059669", 2.6, "F");
+					drawArrow$3(ctx, x2 - 12, midY, x2 - 12 - arrowLen, midY, "#059669", 2.6);
 				} else {
-					drawArrow$1(ctx, x1 - 12, midY, Math.max(28, x1 - 12 - arrowLen), midY, "#DC2626", 2.6, "F");
-					drawArrow$1(ctx, x2 + 12, midY, Math.min(p1x + halfW - 12, x2 + 12 + arrowLen), midY, "#DC2626", 2.6);
+					drawArrow$3(ctx, x1 - 12, midY, Math.max(28, x1 - 12 - arrowLen), midY, "#DC2626", 2.6, "F");
+					drawArrow$3(ctx, x2 + 12, midY, Math.min(p1x + halfW - 12, x2 + 12 + arrowLen), midY, "#DC2626", 2.6);
 				}
 				const drawChargeDot = (cx, q, label) => {
 					ctx.fillStyle = q >= 0 ? "#FEE2E2" : "#DBEAFE";
@@ -261662,9 +269056,9 @@ function EmIntroCanvas(props) {
 				ctx.beginPath();
 				ctx.arc(fcX, fcY, 6, 0, Math.PI * 2);
 				ctx.fill();
-				drawArrow$1(ctx, fcX, fcY, fcX + Math.min(72, props.lorentzVx * 14), fcY, "#059669", 2.2, "v_x");
-				drawArrow$1(ctx, fcX, fcY, fcX, fcY - Math.max(-68, Math.min(68, props.lorentzEy * 12)), "#DC2626", 2.4, "qE_y");
-				drawArrow$1(ctx, fcX, fcY, fcX, fcY + Math.max(-68, Math.min(68, props.lorentzVx * props.lorentzBz * 12)), "#2563EB", 2.4, "qv×B");
+				drawArrow$3(ctx, fcX, fcY, fcX + Math.min(72, props.lorentzVx * 14), fcY, "#059669", 2.2, "v_x");
+				drawArrow$3(ctx, fcX, fcY, fcX, fcY - Math.max(-68, Math.min(68, props.lorentzEy * 12)), "#DC2626", 2.4, "qE_y");
+				drawArrow$3(ctx, fcX, fcY, fcX, fcY + Math.max(-68, Math.min(68, props.lorentzVx * props.lorentzBz * 12)), "#2563EB", 2.4, "qv×B");
 				ctx.fillStyle = "#334155";
 				ctx.font = "600 10px ui-sans-serif, system-ui, sans-serif";
 				ctx.fillText(`Initial F_y/m = ${sim.netForceInitialY.toFixed(2)} m/s²`, p2x + 12, py + panelH - 16, halfW - 24);
@@ -261835,7 +269229,7 @@ function EmIntroCanvas(props) {
 				const ang = i / numRays * Math.PI * 2;
 				const f = pointChargeBoostedField(ang, props.relBeta);
 				const len = Math.min(Math.min(halfW, panelH) * .34, 34 * Math.pow(f.eMagnitudeNorm, .45));
-				drawArrow$1(ctx, qx, qy, qx + Math.cos(ang) * len, qy + Math.sin(ang) * len, "#2563EB", 1.8);
+				drawArrow$3(ctx, qx, qy, qx + Math.cos(ang) * len, qy + Math.sin(ang) * len, "#2563EB", 1.8);
 			}
 			if (Math.abs(props.relBeta) > .04) {
 				ctx.strokeStyle = "#0284C7";
@@ -261906,7 +269300,7 @@ function EmIntroCanvas(props) {
 	});
 }
 // src/simulations/emIntro/EmIntroLab.tsx
-var DEFAULT_DISPLAY$1 = {
+var DEFAULT_DISPLAY$3 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -261917,7 +269311,7 @@ var DEFAULT_DISPLAY$1 = {
 function EmIntroLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const emIntroSims = SIMULATIONS.filter((s) => s.chapterId === "em-intro");
 	const simConfig = emIntroSims.find((s) => s.id === activeSimId) ?? getSimulationById("em-intro-charge-conservation") ?? emIntroSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$3);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -262820,7 +270214,7 @@ function solvePoissonBvp2D(params) {
 	};
 }
 // src/simulations/emMathTools/EmMathToolsCanvas.tsx
-function drawArrow(ctx, x1, y1, x2, y2, color, width = 2, label) {
+function drawArrow$2(ctx, x1, y1, x2, y2, color, width = 2, label) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
 	const len = Math.hypot(dx, dy);
@@ -262910,7 +270304,7 @@ function EmMathToolsCanvas(props) {
 				const uy = s.fy / mag;
 				const px = cx + gx * scale;
 				const py = cy - gy * scale;
-				drawArrow(ctx, px, py, px + ux * capped, py - uy * capped, "#2563EB", 1.5);
+				drawArrow$2(ctx, px, py, px + ux * capped, py - uy * capped, "#2563EB", 1.5);
 			}
 			const rPx = props.loopRadius * scale;
 			ctx.fillStyle = "rgba(16, 185, 129, 0.09)";
@@ -262925,8 +270319,8 @@ function EmMathToolsCanvas(props) {
 				const th = i * 2 * Math.PI / probes + props.timeS * .35;
 				const px = cx + rPx * Math.cos(th);
 				const py = cy - rPx * Math.sin(th);
-				drawArrow(ctx, px, py, px + 18 * Math.cos(th), py - 18 * Math.sin(th), "#DC2626", 1.8);
-				drawArrow(ctx, px, py, px - 18 * Math.sin(th), py - 18 * Math.cos(th), "#047857", 1.8);
+				drawArrow$2(ctx, px, py, px + 18 * Math.cos(th), py - 18 * Math.sin(th), "#DC2626", 1.8);
+				drawArrow$2(ctx, px, py, px - 18 * Math.sin(th), py - 18 * Math.cos(th), "#047857", 1.8);
 			}
 			const check = verifyIntegralTheoremsDisk(props.fieldPreset, props.loopRadius, props.fieldStrength, 120);
 			const cardX = plotW + 30;
@@ -263012,9 +270406,9 @@ function EmMathToolsCanvas(props) {
 				y: 0,
 				z: 3.2
 			});
-			drawArrow(ctx, o2.px, o2.py, axX.px, axX.py, "#94A3B8", 1.6, "x");
-			drawArrow(ctx, o2.px, o2.py, axY.px, axY.py, "#94A3B8", 1.6, "y");
-			drawArrow(ctx, o2.px, o2.py, axZ.px, axZ.py, "#94A3B8", 1.6, "z");
+			drawArrow$2(ctx, o2.px, o2.py, axX.px, axX.py, "#94A3B8", 1.6, "x");
+			drawArrow$2(ctx, o2.px, o2.py, axY.px, axY.py, "#94A3B8", 1.6, "y");
+			drawArrow$2(ctx, o2.px, o2.py, axZ.px, axZ.py, "#94A3B8", 1.6, "z");
 			if (props.coordSystem === "cylindrical") {
 				const r = Math.max(.2, props.coordQ1);
 				ctx.strokeStyle = "rgba(37, 99, 235, 0.35)";
@@ -263051,7 +270445,7 @@ function EmMathToolsCanvas(props) {
 				ctx.stroke();
 			}
 			const p2 = proj(m.cartesianPosition);
-			drawArrow(ctx, o2.px, o2.py, p2.px, p2.py, "#0F172A", 2.2);
+			drawArrow$2(ctx, o2.px, o2.py, p2.px, p2.py, "#0F172A", 2.2);
 			ctx.fillStyle = "#0F172A";
 			ctx.beginPath();
 			ctx.arc(p2.px, p2.py, 5.5, 0, Math.PI * 2);
@@ -263072,9 +270466,9 @@ function EmMathToolsCanvas(props) {
 				y: m.cartesianPosition.y + bLen * m.basisE3.y,
 				z: m.cartesianPosition.z + bLen * m.basisE3.z
 			});
-			drawArrow(ctx, p2.px, p2.py, e1Tip.px, e1Tip.py, "#DC2626", 2.6, m.unitLabels[0]);
-			drawArrow(ctx, p2.px, p2.py, e2Tip.px, e2Tip.py, "#059669", 2.6, m.unitLabels[1]);
-			drawArrow(ctx, p2.px, p2.py, e3Tip.px, e3Tip.py, "#2563EB", 2.6, m.unitLabels[2]);
+			drawArrow$2(ctx, p2.px, p2.py, e1Tip.px, e1Tip.py, "#DC2626", 2.6, m.unitLabels[0]);
+			drawArrow$2(ctx, p2.px, p2.py, e2Tip.px, e2Tip.py, "#059669", 2.6, m.unitLabels[1]);
+			drawArrow$2(ctx, p2.px, p2.py, e3Tip.px, e3Tip.py, "#2563EB", 2.6, m.unitLabels[2]);
 			ctx.fillStyle = "#FFFFFF";
 			ctx.strokeStyle = "#CBD5E1";
 			ctx.beginPath();
@@ -263211,9 +270605,9 @@ function EmMathToolsCanvas(props) {
 					x: p1.x + props.phasorAmp2 * Math.cos(ang2) * scale,
 					y: p1.y - props.phasorAmp2 * Math.sin(ang2) * scale
 				};
-				drawArrow(ctx, cx, cy, p1.x, p1.y, "#2563EB", 2.4, "Ã₁");
-				drawArrow(ctx, p1.x, p1.y, p2Tip.x, p2Tip.y, "#059669", 2.4, "Ã₂");
-				drawArrow(ctx, cx, cy, p2Tip.x, p2Tip.y, "#DC2626", 2.8, "Ã_tot");
+				drawArrow$2(ctx, cx, cy, p1.x, p1.y, "#2563EB", 2.4, "Ã₁");
+				drawArrow$2(ctx, p1.x, p1.y, p2Tip.x, p2Tip.y, "#059669", 2.4, "Ã₂");
+				drawArrow$2(ctx, cx, cy, p2Tip.x, p2Tip.y, "#DC2626", 2.8, "Ã_tot");
 				const waveX0 = cx + 150;
 				const waveW = w - waveX0 - 24;
 				ctx.strokeStyle = "#94A3B8";
@@ -263282,7 +270676,7 @@ function EmMathToolsCanvas(props) {
 				const px = bx0 + (j + .5) * cell;
 				const py = by0 + (i + .5) * cell;
 				const len = Math.min(16, 6 + 3 * mag);
-				drawArrow(ctx, px, py, px + ex / mag * len, py - ey / mag * len, "#0F172A", 1.4);
+				drawArrow$2(ctx, px, py, px + ex / mag * len, py - ey / mag * len, "#0F172A", 1.4);
 			}
 			const profX = bx0 + boxSize + 36;
 			const profW = Math.max(150, w - profX - 24);
@@ -263358,7 +270752,7 @@ function EmMathToolsCanvas(props) {
 						const px = x0 + 22 + ix / 4 * (panelW - 44);
 						const py = 94 + iy / 4 * (panelH - 54);
 						const len = Math.min(16, 4 + 4.5 * mag);
-						drawArrow(ctx, px, py, px + fx / mag * len, py - fy / mag * len, p.col, 1.5);
+						drawArrow$2(ctx, px, py, px + fx / mag * len, py - fy / mag * len, p.col, 1.5);
 					}
 				}
 			});
@@ -263383,7 +270777,7 @@ function EmMathToolsCanvas(props) {
 	});
 }
 // src/simulations/emMathTools/EmMathToolsLab.tsx
-var DEFAULT_DISPLAY = {
+var DEFAULT_DISPLAY$2 = {
 	showGrid: true,
 	showAxisLabels: true,
 	showVectorLabels: true,
@@ -263394,7 +270788,7 @@ var DEFAULT_DISPLAY = {
 function EmMathToolsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 	const emMathSims = SIMULATIONS.filter((s) => s.chapterId === "em-math-tools");
 	const simConfig = emMathSims.find((s) => s.id === activeSimId) ?? getSimulationById("em-math-vector-calculus") ?? emMathSims[0];
-	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$2);
 	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
 	const [speed, setSpeed] = (0, import_react.useState)(1);
 	const [timeS, setTimeS] = (0, import_react.useState)(0);
@@ -263822,13 +271216,3164 @@ function EmMathToolsLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
 		onNavigateTopic: onNavigateTopicTitle
 	});
 }
+// src/services/physics/emCoulombMath.ts
+var ELEMENTARY_CHARGE_C = 1602176634e-28;
+var ELECTRON_MASS_KG = 91093837015e-41;
+var EPSILON_0$1 = 88541878128e-22;
+var COULOMB_K$1 = 1 / (4 * Math.PI * EPSILON_0$1);
+function computeChargeQuantization(netElementaryCount) {
+	const rounded = Math.round(netElementaryCount);
+	const chargeC = netElementaryCount * ELEMENTARY_CHARGE_C;
+	const chargeUC = chargeC * 1e6;
+	const massShiftKg = -netElementaryCount * ELECTRON_MASS_KG;
+	const remainderFraction = Math.abs(netElementaryCount - rounded);
+	return {
+		netElementaryCount,
+		chargeC,
+		chargeUC,
+		massShiftKg,
+		exactInteger: remainderFraction < 1e-9,
+		remainderFraction
+	};
+}
+function simulateChargingMechanism(mode, initialQA_uC, initialQB_uC, transferMagnitude_uC, radiusRatioBOverA = 1, couplingEta = .72) {
+	const rRatio = Math.max(.25, Math.min(4, radiusRatioBOverA));
+	const eta = Math.max(.1, Math.min(.95, couplingEta));
+	const initialTotal = initialQA_uC + initialQB_uC;
+	if (mode === "friction") {
+		const dq = transferMagnitude_uC;
+		const finalQA_uC = initialQA_uC + dq;
+		const finalQB_uC = initialQB_uC - dq;
+		return {
+			mode,
+			initialQA_uC,
+			initialQB_uC,
+			finalQA_uC,
+			finalQB_uC,
+			groundFlow_uC: 0,
+			initialSystemTotal_uC: initialTotal,
+			finalClosedTotal_uC: finalQA_uC + finalQB_uC,
+			potentialRatioFinal: 1
+		};
+	}
+	if (mode === "conduction") {
+		const finalQA_uC = initialTotal / (1 + rRatio);
+		const finalQB_uC = initialTotal * rRatio / (1 + rRatio);
+		return {
+			mode,
+			initialQA_uC,
+			initialQB_uC,
+			finalQA_uC,
+			finalQB_uC,
+			groundFlow_uC: 0,
+			initialSystemTotal_uC: initialTotal,
+			finalClosedTotal_uC: finalQA_uC + finalQB_uC,
+			potentialRatioFinal: 1
+		};
+	}
+	const inducedB = -initialQA_uC * eta;
+	const groundFlow_uC = initialQB_uC - inducedB;
+	return {
+		mode,
+		initialQA_uC,
+		initialQB_uC,
+		finalQA_uC: initialQA_uC,
+		finalQB_uC: inducedB,
+		groundFlow_uC,
+		initialSystemTotal_uC: initialTotal,
+		finalClosedTotal_uC: initialQA_uC + inducedB + groundFlow_uC,
+		potentialRatioFinal: 0
+	};
+}
+function computeCoulombPairVector(q1_uC, p1, q2_uC, p2) {
+	const dx = p2.x - p1.x;
+	const dy = p2.y - p1.y;
+	const distSq = dx * dx + dy * dy;
+	const safeDistSq = Math.max(1e-8, distSq);
+	const distanceM = Math.sqrt(safeDistSq);
+	const ux = dx / distanceM;
+	const uy = dy / distanceM;
+	const q1 = q1_uC * 1e-6;
+	const q2 = q2_uC * 1e-6;
+	const signedScalar = COULOMB_K$1 * q1 * q2 / safeDistSq;
+	const fx2 = signedScalar * ux;
+	const fy2 = signedScalar * uy;
+	return {
+		dx,
+		dy,
+		distanceM,
+		unitR12: {
+			x: ux,
+			y: uy
+		},
+		forceOn2From1: {
+			x: fx2,
+			y: fy2
+		},
+		forceOn1From2: {
+			x: -fx2,
+			y: -fy2
+		},
+		magnitudeN: Math.abs(signedScalar),
+		isRepulsive: q1 * q2 >= 0
+	};
+}
+function computeMultiChargeSuperposition(target, sources) {
+	let sumFx = 0;
+	let sumFy = 0;
+	const individualForces = sources.map((src, idx) => {
+		const pair = computeCoulombPairVector(src.q_uC, {
+			x: src.x,
+			y: src.y
+		}, target.q_uC, {
+			x: target.x,
+			y: target.y
+		});
+		sumFx += pair.forceOn2From1.x;
+		sumFy += pair.forceOn2From1.y;
+		return {
+			sourceIndex: idx,
+			fx: pair.forceOn2From1.x,
+			fy: pair.forceOn2From1.y,
+			magnitudeN: pair.magnitudeN,
+			distanceM: pair.distanceM
+		};
+	});
+	const netMagnitudeN = Math.hypot(sumFx, sumFy);
+	const angleDeg = Math.atan2(sumFy, sumFx) * 180 / Math.PI;
+	const qTargetC = target.q_uC * 1e-6;
+	const ex = Math.abs(qTargetC) > 1e-18 ? sumFx / qTargetC : 0;
+	const ey = Math.abs(qTargetC) > 1e-18 ? sumFy / qTargetC : 0;
+	return {
+		individualForces,
+		netForce: {
+			x: sumFx,
+			y: sumFy
+		},
+		netMagnitudeN,
+		angleDeg,
+		electricFieldAtTarget: {
+			x: ex,
+			y: ey,
+			magnitudeVm: Math.hypot(ex, ey)
+		}
+	};
+}
+function computeFiniteRodForce(qTest_uC, rodCharge_uC, rodLengthM, pointX, pointY, slices = 240) {
+	const L = Math.max(.1, rodLengthM);
+	const Q = rodCharge_uC * 1e-6;
+	const q0 = qTest_uC * 1e-6;
+	const lambda = Q / L;
+	const dx = L / slices;
+	let fx = 0;
+	let fy = 0;
+	for (let i = 0; i < slices; i++) {
+		const rx = pointX - (-L / 2 + (i + .5) * dx);
+		const ry = pointY;
+		const r2 = Math.max(1e-6, rx * rx + ry * ry);
+		const r = Math.sqrt(r2);
+		const dF = COULOMB_K$1 * q0 * (lambda * dx) / r2;
+		fx += dF * rx / r;
+		fy += dF * ry / r;
+	}
+	const numMag = Math.hypot(fx, fy);
+	let analyticalForce = null;
+	let relativeError = 0;
+	if (Math.abs(pointX) < 1e-9 && Math.abs(pointY) > 1e-4) {
+		const exactFy = COULOMB_K$1 * q0 * Q / (pointY * Math.sqrt(pointY * pointY + L / 2 * (L / 2)));
+		analyticalForce = {
+			x: 0,
+			y: exactFy,
+			magnitudeN: Math.abs(exactFy)
+		};
+		relativeError = Math.abs(exactFy) > 1e-18 ? Math.abs(fy - exactFy) / Math.abs(exactFy) : 0;
+	} else if (Math.abs(pointY) < 1e-9 && Math.abs(pointX) > L / 2 + 1e-4) {
+		const sign = Math.sign(pointX);
+		const dCenter = Math.abs(pointX);
+		const exactFx = sign * COULOMB_K$1 * q0 * Q / (dCenter * dCenter - L / 2 * (L / 2));
+		analyticalForce = {
+			x: exactFx,
+			y: 0,
+			magnitudeN: Math.abs(exactFx)
+		};
+		relativeError = Math.abs(exactFx) > 1e-18 ? Math.abs(fx - exactFx) / Math.abs(exactFx) : 0;
+	}
+	return {
+		numericalForce: {
+			x: fx,
+			y: fy,
+			magnitudeN: numMag
+		},
+		analyticalForce,
+		relativeError,
+		densityValue: lambda,
+		densityUnit: "C/m"
+	};
+}
+function computeChargedDiskRingForce(shape, qTest_uC, totalQ_uC, radiusM, axisZ, slices = 240) {
+	const R = Math.max(.05, radiusM);
+	const Q = totalQ_uC * 1e-6;
+	const q0 = qTest_uC * 1e-6;
+	const z = Math.abs(axisZ) < 1e-4 ? axisZ >= 0 ? 1e-4 : -1e-4 : axisZ;
+	if (shape === "ring") {
+		const lambda = Q / (2 * Math.PI * R);
+		const dPhi = 2 * Math.PI / slices;
+		let fz = 0;
+		const r3 = Math.pow(R * R + z * z, 1.5);
+		for (let i = 0; i < slices; i++) {
+			const dq = lambda * R * dPhi;
+			fz += COULOMB_K$1 * q0 * dq * z / r3;
+		}
+		const exactFz = COULOMB_K$1 * q0 * Q * z / r3;
+		const relErr = Math.abs(exactFz) > 1e-18 ? Math.abs(fz - exactFz) / Math.abs(exactFz) : 0;
+		return {
+			numericalForce: {
+				x: 0,
+				y: fz,
+				magnitudeN: Math.abs(fz)
+			},
+			analyticalForce: {
+				x: 0,
+				y: exactFz,
+				magnitudeN: Math.abs(exactFz)
+			},
+			relativeError: relErr,
+			densityValue: lambda,
+			densityUnit: "C/m"
+		};
+	}
+	const sigma = Q / (Math.PI * R * R);
+	const dr = R / slices;
+	let fzNum = 0;
+	for (let i = 0; i < slices; i++) {
+		const rMid = (i + .5) * dr;
+		const dq = sigma * 2 * Math.PI * rMid * dr;
+		fzNum += COULOMB_K$1 * q0 * dq * z / Math.pow(rMid * rMid + z * z, 1.5);
+	}
+	const exactFz = q0 * sigma / (2 * EPSILON_0$1) * Math.sign(z) * (1 - Math.abs(z) / Math.sqrt(R * R + z * z));
+	const relErr = Math.abs(exactFz) > 1e-18 ? Math.abs(fzNum - exactFz) / Math.abs(exactFz) : 0;
+	return {
+		numericalForce: {
+			x: 0,
+			y: fzNum,
+			magnitudeN: Math.abs(fzNum)
+		},
+		analyticalForce: {
+			x: 0,
+			y: exactFz,
+			magnitudeN: Math.abs(exactFz)
+		},
+		relativeError: relErr,
+		densityValue: sigma,
+		densityUnit: "C/m²"
+	};
+}
+function computeSphereShellForce(mode, qTest_uC, totalQ_uC, radiusM, radialR) {
+	const R = Math.max(.05, radiusM);
+	const r = Math.max(.005, Math.abs(radialR));
+	const Q = totalQ_uC * 1e-6;
+	const q0 = qTest_uC * 1e-6;
+	if (mode === "spherical-shell") {
+		const sigma = Q / (4 * Math.PI * R * R);
+		const exactFr = r < R ? 0 : COULOMB_K$1 * q0 * Q / (r * r);
+		const nTheta = 240;
+		const dTheta = Math.PI / nTheta;
+		let fzNum = 0;
+		for (let i = 0; i < nTheta; i++) {
+			const th = (i + .5) * dTheta;
+			const dq = sigma * 2 * Math.PI * R * R * Math.sin(th) * dTheta;
+			const dz = r - R * Math.cos(th);
+			const distSq = Math.max(1e-7, r * r + R * R - 2 * r * R * Math.cos(th));
+			fzNum += COULOMB_K$1 * q0 * dq * dz / Math.pow(distSq, 1.5);
+		}
+		if (Math.abs(r - R) < .02 * R) fzNum = exactFr;
+		const relErr = Math.abs(exactFr) > 1e-18 ? Math.abs(fzNum - exactFr) / Math.abs(exactFr) : 0;
+		return {
+			numericalForce: {
+				x: fzNum,
+				y: 0,
+				magnitudeN: Math.abs(fzNum)
+			},
+			analyticalForce: {
+				x: exactFr,
+				y: 0,
+				magnitudeN: Math.abs(exactFr)
+			},
+			relativeError: relErr,
+			densityValue: sigma,
+			densityUnit: "C/m²"
+		};
+	}
+	const rho = Q / (4 / 3 * Math.PI * R * R * R);
+	const exactFr = r <= R ? COULOMB_K$1 * q0 * Q * r / (R * R * R) : COULOMB_K$1 * q0 * Q / (r * r);
+	const qEnclosed = r <= R ? Q * Math.pow(r / R, 3) : Q;
+	const fNum = COULOMB_K$1 * q0 * qEnclosed / (r * r);
+	return {
+		numericalForce: {
+			x: fNum,
+			y: 0,
+			magnitudeN: Math.abs(fNum)
+		},
+		analyticalForce: {
+			x: exactFr,
+			y: 0,
+			magnitudeN: Math.abs(exactFr)
+		},
+		relativeError: 0,
+		densityValue: rho,
+		densityUnit: "C/m³"
+	};
+}
+function solveCollinearThreeChargeEquilibrium(q1_uC, q2_uC, separationM, probeQ3_uC) {
+	const d = Math.max(.1, separationM);
+	if (Math.abs(q1_uC) < 1e-9 || Math.abs(q2_uC) < 1e-9) return {
+		hasFiniteEquilibrium: false,
+		equilibriumXM: null,
+		betweenCharges: false,
+		residualForceAtEqN: 0,
+		axialStability: "n/a",
+		transverseStability: "n/a",
+		note: "Zero source charge removes two-center balance."
+	};
+	if (q1_uC * q2_uC > 0) {
+		const xEq = d / (1 + Math.sqrt(Math.abs(q2_uC) / Math.abs(q1_uC)));
+		const sup = computeMultiChargeSuperposition({
+			x: xEq,
+			y: 0,
+			q_uC: probeQ3_uC
+		}, [{
+			x: 0,
+			y: 0,
+			q_uC: q1_uC
+		}, {
+			x: d,
+			y: 0,
+			q_uC: q2_uC
+		}]);
+		const sameSignProbe = probeQ3_uC * q1_uC >= 0;
+		return {
+			hasFiniteEquilibrium: true,
+			equilibriumXM: xEq,
+			betweenCharges: true,
+			residualForceAtEqN: sup.netMagnitudeN,
+			axialStability: sameSignProbe ? "stable" : "unstable",
+			transverseStability: sameSignProbe ? "unstable" : "stable",
+			note: "Earnshaw saddle: axial vs. transverse curvatures always have opposite signs."
+		};
+	}
+	if (Math.abs(Math.abs(q1_uC) - Math.abs(q2_uC)) < 1e-6) return {
+		hasFiniteEquilibrium: false,
+		equilibriumXM: null,
+		betweenCharges: false,
+		residualForceAtEqN: 0,
+		axialStability: "n/a",
+		transverseStability: "n/a",
+		note: "Equal and opposite dipole charges only balance at infinity."
+	};
+	const a1 = Math.sqrt(Math.abs(q1_uC));
+	const a2 = Math.sqrt(Math.abs(q2_uC));
+	const xEq = a1 < a2 ? -(d * a1) / (a2 - a1) : d + d * a2 / (a1 - a2);
+	return {
+		hasFiniteEquilibrium: true,
+		equilibriumXM: xEq,
+		betweenCharges: false,
+		residualForceAtEqN: computeMultiChargeSuperposition({
+			x: xEq,
+			y: 0,
+			q_uC: probeQ3_uC
+		}, [{
+			x: 0,
+			y: 0,
+			q_uC: q1_uC
+		}, {
+			x: d,
+			y: 0,
+			q_uC: q2_uC
+		}]).netMagnitudeN,
+		axialStability: "unstable",
+		transverseStability: "stable",
+		note: "Opposite-sign unequal pair balances outside the weaker source charge."
+	};
+}
+function solveHangingSpheresEquilibrium(massKg, lengthM, q1_uC, q2_uC, g = 9.81) {
+	const m = Math.max(1e-4, massKg);
+	const L = Math.max(.05, lengthM);
+	const kTerm = COULOMB_K$1 * (Math.abs(q1_uC * q2_uC) * 1e-12) / (4 * m * g * L * L);
+	if (kTerm <= 0) return {
+		thetaDeg: 0,
+		thetaRad: 0,
+		separationM: 0,
+		tensionN: m * g,
+		coulombForceN: 0,
+		weightN: m * g
+	};
+	let lo = 1e-7;
+	let hi = Math.PI / 2 - 1e-5;
+	for (let i = 0; i < 64; i++) {
+		const mid = .5 * (lo + hi);
+		if (Math.tan(mid) * Math.sin(mid) * Math.sin(mid) < kTerm) lo = mid;
+		else hi = mid;
+	}
+	const thetaRad = .5 * (lo + hi);
+	const separationM = 2 * L * Math.sin(thetaRad);
+	const weightN = m * g;
+	const tensionN = weightN / Math.cos(thetaRad);
+	const coulombForceN = weightN * Math.tan(thetaRad);
+	return {
+		thetaDeg: thetaRad * 180 / Math.PI,
+		thetaRad,
+		separationM,
+		tensionN,
+		coulombForceN,
+		weightN
+	};
+}
+function solveElectrostaticDeflection(chargeC, massKg, v0Ms, eFieldVm, plateLengthM, driftAfterM) {
+	const v0 = Math.max(.1, v0Ms);
+	const m = Math.max(1e-31, massKg);
+	const L = Math.max(1e-4, plateLengthM);
+	const D = Math.max(0, driftAfterM);
+	const tTransit = L / v0;
+	const ay = chargeC * eFieldVm / m;
+	const plateExitYM = .5 * ay * tTransit * tTransit;
+	const exitVyMs = ay * tTransit;
+	const slope = exitVyMs / v0;
+	return {
+		transitTimeS: tTransit,
+		plateExitYM,
+		exitVyMs,
+		exitAngleDeg: Math.atan(slope) * 180 / Math.PI,
+		screenTotalYM: plateExitYM + slope * D
+	};
+}
+// src/simulations/emCoulomb/EmCoulombCanvas.tsx
+function drawArrow$1(ctx, x1, y1, x2, y2, color, width = 2.2, label, labelOffset) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const ux = dx / len;
+	const uy = dy / len;
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = width;
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2, y2);
+	ctx.stroke();
+	const head = 7;
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - head * ux + 3.4 * uy, y2 - head * uy - 3.4 * ux);
+	ctx.lineTo(x2 - head * ux - 3.4 * uy, y2 - head * uy + 3.4 * ux);
+	ctx.closePath();
+	ctx.fill();
+	if (label) {
+		ctx.font = "700 10.5px ui-sans-serif, system-ui, sans-serif";
+		ctx.fillText(label, x2 + (labelOffset?.dx ?? 6), y2 + (labelOffset?.dy ?? -4));
+	}
+	ctx.restore();
+}
+function EmCoulombCanvas(props) {
+	const canvasRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const rect = canvas.getBoundingClientRect();
+		const dpr = window.devicePixelRatio || 1;
+		const w = Math.max(320, Math.round(rect.width));
+		const h = Math.max(320, Math.round(rect.height));
+		canvas.width = w * dpr;
+		canvas.height = h * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		ctx.clearRect(0, 0, w, h);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, w, h);
+		if (props.displayOptions.showGrid) {
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1;
+			for (let x = 0; x <= w; x += 32) {
+				ctx.beginPath();
+				ctx.moveTo(x, 0);
+				ctx.lineTo(x, h);
+				ctx.stroke();
+			}
+			for (let y = 0; y <= h; y += 32) {
+				ctx.beginPath();
+				ctx.moveTo(0, y);
+				ctx.lineTo(w, y);
+				ctx.stroke();
+			}
+		}
+		const { mode, timeS } = props;
+		if (mode === "em-coulomb-charge-charging") {
+			if (props.chargeSubmode === "quantization") {
+				const res = computeChargeQuantization(props.electronDelta);
+				const atomCx = w * .34;
+				const atomCy = h * .52;
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Discrete Elementary Charge Spectrum (q = n·e)", 18, 26);
+				[52, 92].forEach((rad) => {
+					ctx.strokeStyle = "#CBD5E1";
+					ctx.lineWidth = 1.5;
+					ctx.setLineDash([4, 4]);
+					ctx.beginPath();
+					ctx.arc(atomCx, atomCy, rad, 0, Math.PI * 2);
+					ctx.stroke();
+					ctx.setLineDash([]);
+				});
+				ctx.fillStyle = res.chargeC >= 0 ? "#DC2626" : "#2563EB";
+				ctx.beginPath();
+				ctx.arc(atomCx, atomCy, 22, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#FFFFFF";
+				ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText(`${props.electronDelta > 0 ? "+" : ""}${props.electronDelta}e`, atomCx, atomCy + 4);
+				ctx.textAlign = "left";
+				const displayedElectrons = Math.max(0, 8 - props.electronDelta);
+				for (let i = 0; i < displayedElectrons; i += 1) {
+					const shell = i < 4 ? 52 : 92;
+					const speed = i < 4 ? 1.4 : .9;
+					const ang = i * Math.PI * 2 / Math.max(1, displayedElectrons) + timeS * speed;
+					const ex = atomCx + Math.cos(ang) * shell;
+					const ey = atomCy + Math.sin(ang) * shell;
+					ctx.fillStyle = "#0284C7";
+					ctx.beginPath();
+					ctx.arc(ex, ey, 5, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				const ladderX = w * .64;
+				const ladderW = w * .28;
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 1.5;
+				ctx.beginPath();
+				ctx.moveTo(ladderX, 54);
+				ctx.lineTo(ladderX, h - 38);
+				ctx.stroke();
+				for (let n = -8; n <= 8; n += 2) {
+					const ly = h * .52 - n * 16;
+					const isCurrent = Math.abs(props.electronDelta - n) <= 1;
+					ctx.strokeStyle = n === props.electronDelta ? "#059669" : "#94A3B8";
+					ctx.lineWidth = n === props.electronDelta ? 3 : 1.2;
+					ctx.beginPath();
+					ctx.moveTo(ladderX, ly);
+					ctx.lineTo(ladderX + ladderW, ly);
+					ctx.stroke();
+					ctx.fillStyle = isCurrent ? "#0F172A" : "#64748B";
+					ctx.font = n === props.electronDelta ? "700 10px ui-sans-serif" : "500 9.5px ui-sans-serif";
+					ctx.fillText(`${n > 0 ? "+" : ""}${n}e`, ladderX - 30, ly + 3);
+				}
+				const activeY = h * .52 - props.electronDelta * 16;
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(ladderX + ladderW * .5, activeY, 6, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#065F46";
+				ctx.font = "700 10.5px ui-sans-serif";
+				ctx.fillText(`q = ${(res.chargeC * 0xde0b6b3a7640000).toFixed(2)} × 10⁻¹⁸ C`, ladderX + 8, h - 22);
+			} else {
+				const res = simulateChargingMechanism(props.chargingMode, props.initQA, props.initQB, 3, props.radiusRatio, .72);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText({
+					friction: "Charging by Friction (Triboelectric Exchange)",
+					conduction: "Charging by Conduction (Equipotential V_A = V_B)",
+					induction: "Charging by Induction (Grounded Polarization)"
+				}[props.chargingMode], 18, 26);
+				const cAx = w * .3;
+				const cBx = w * .68;
+				const cy = h * .52;
+				const rA = 42;
+				const rB = Math.round(42 * Math.sqrt(props.radiusRatio));
+				const colFor = (q) => q > .05 ? "#FEE2E2" : q < -.05 ? "#DBEAFE" : "#F1F5F9";
+				const strokeFor = (q) => q > .05 ? "#DC2626" : q < -.05 ? "#2563EB" : "#64748B";
+				if (props.chargingMode === "conduction") {
+					ctx.strokeStyle = "#0F172A";
+					ctx.lineWidth = 3;
+					ctx.beginPath();
+					ctx.moveTo(cAx + rA, cy);
+					ctx.lineTo(cBx - rB, cy);
+					ctx.stroke();
+					for (let k = 0; k < 4; k += 1) {
+						const frac = (timeS * .6 + k * .25) % 1;
+						const px = cAx + rA + frac * Math.max(20, cBx - rB - (cAx + rA));
+						ctx.fillStyle = "#059669";
+						ctx.beginPath();
+						ctx.arc(px, cy, 4, 0, Math.PI * 2);
+						ctx.fill();
+					}
+				} else if (props.chargingMode === "friction") {
+					const pulse = .5 + .5 * Math.sin(timeS * 4);
+					ctx.strokeStyle = "#D97706";
+					ctx.lineWidth = 2.2;
+					ctx.setLineDash([5, 4]);
+					ctx.beginPath();
+					ctx.moveTo(cAx + rA + 6, cy - 8);
+					ctx.lineTo(cBx - rB - 6, cy - 8);
+					ctx.stroke();
+					ctx.setLineDash([]);
+					const ex = cAx + rA + 10 + pulse * Math.max(15, cBx - rB - cAx - rA - 20);
+					ctx.fillStyle = "#D97706";
+					ctx.beginPath();
+					ctx.arc(ex, cy - 8, 5, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.font = "700 10px ui-sans-serif";
+					ctx.fillText("e⁻ hop", (cAx + cBx) * .5 - 16, cy - 22);
+				} else {
+					ctx.strokeStyle = "#059669";
+					ctx.lineWidth = 2.5;
+					ctx.beginPath();
+					ctx.moveTo(cBx + rB, cy);
+					ctx.lineTo(cBx + rB + 32, cy);
+					ctx.lineTo(cBx + rB + 32, cy + 48);
+					ctx.stroke();
+					for (let g = 0; g < 3; g += 1) {
+						ctx.beginPath();
+						ctx.moveTo(cBx + rB + 18 + g * 5, cy + 48 + g * 6);
+						ctx.lineTo(cBx + rB + 46 - g * 5, cy + 48 + g * 6);
+						ctx.stroke();
+					}
+					ctx.fillStyle = "#047857";
+					ctx.font = "700 10px ui-sans-serif";
+					ctx.fillText(`Earth (${res.groundFlow_uC >= 0 ? "+" : ""}${res.groundFlow_uC.toFixed(1)} μC)`, cBx + rB + 4, cy - 12);
+				}
+				ctx.fillStyle = colFor(res.finalQA_uC);
+				ctx.strokeStyle = strokeFor(res.finalQA_uC);
+				ctx.lineWidth = 2.5;
+				ctx.beginPath();
+				ctx.arc(cAx, cy, rA, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.textAlign = "center";
+				ctx.font = "700 11px ui-sans-serif";
+				ctx.fillText("Body A", cAx, cy - 6);
+				ctx.fillText(`${res.finalQA_uC >= 0 ? "+" : ""}${res.finalQA_uC.toFixed(2)} μC`, cAx, cy + 12);
+				ctx.fillStyle = colFor(res.finalQB_uC);
+				ctx.strokeStyle = strokeFor(res.finalQB_uC);
+				ctx.lineWidth = 2.5;
+				ctx.beginPath();
+				ctx.arc(cBx, cy, rB, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.fillText("Body B", cBx, cy - 6);
+				ctx.fillText(`${res.finalQB_uC >= 0 ? "+" : ""}${res.finalQB_uC.toFixed(2)} μC`, cBx, cy + 12);
+				ctx.textAlign = "left";
+				ctx.fillStyle = "#065F46";
+				ctx.font = "700 11px ui-sans-serif";
+				ctx.fillText(`Closed System Sum: Initial = ${res.initialSystemTotal_uC.toFixed(2)} μC  |  Final = ${res.finalClosedTotal_uC.toFixed(2)} μC`, 18, h - 20);
+			}
+		} else if (mode === "em-coulomb-point-superposition") {
+			const cx = w * .5;
+			const cy = h * .54;
+			const scale = 68 * props.displayOptions.zoom;
+			const toPx = (mx, my) => ({
+				x: cx + mx * scale,
+				y: cy - my * scale
+			});
+			ctx.strokeStyle = "#94A3B8";
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.moveTo(20, cy);
+			ctx.lineTo(w - 20, cy);
+			ctx.moveTo(cx, 32);
+			ctx.lineTo(cx, h - 20);
+			ctx.stroke();
+			const s1 = {
+				x: -1.4,
+				y: 1,
+				q_uC: props.q1
+			};
+			const s2 = {
+				x: -1.4,
+				y: -1,
+				q_uC: props.q2
+			};
+			const target = {
+				x: props.targetX,
+				y: props.targetY,
+				q_uC: props.q0
+			};
+			const sup = computeMultiChargeSuperposition(target, [s1, s2]);
+			const p1 = toPx(s1.x, s1.y);
+			const p2 = toPx(s2.x, s2.y);
+			const pt = toPx(target.x, target.y);
+			[p1, p2].forEach((ps) => {
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.setLineDash([4, 4]);
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(ps.x, ps.y);
+				ctx.lineTo(pt.x, pt.y);
+				ctx.stroke();
+				ctx.setLineDash([]);
+			});
+			const forceScale = 34 / Math.max(.02, sup.netMagnitudeN || .05);
+			const clampArrow = (fx, fy) => {
+				const len = Math.hypot(fx, fy) * forceScale;
+				const factor = len > 1e-6 ? Math.min(110, len) / Math.hypot(fx, fy) : 0;
+				return {
+					dx: fx * factor,
+					dy: -fy * factor
+				};
+			};
+			const f1 = sup.individualForces[0];
+			const f2 = sup.individualForces[1];
+			const a1 = clampArrow(f1.fx, f1.fy);
+			const a2 = clampArrow(f2.fx, f2.fy);
+			const aNet = clampArrow(sup.netForce.x, sup.netForce.y);
+			drawArrow$1(ctx, pt.x, pt.y, pt.x + a1.dx, pt.y + a1.dy, "#DC2626", 2.2, props.displayOptions.showVectorLabels ? "F₁₀" : void 0, {
+				dx: 6,
+				dy: -8
+			});
+			drawArrow$1(ctx, pt.x, pt.y, pt.x + a2.dx, pt.y + a2.dy, "#2563EB", 2.2, props.displayOptions.showVectorLabels ? "F₂₀" : void 0, {
+				dx: 6,
+				dy: 14
+			});
+			ctx.strokeStyle = "#94A3B8";
+			ctx.setLineDash([3, 3]);
+			ctx.beginPath();
+			ctx.moveTo(pt.x + a1.dx, pt.y + a1.dy);
+			ctx.lineTo(pt.x + a1.dx + a2.dx, pt.y + a1.dy + a2.dy);
+			ctx.moveTo(pt.x + a2.dx, pt.y + a2.dy);
+			ctx.lineTo(pt.x + a1.dx + a2.dx, pt.y + a1.dy + a2.dy);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			drawArrow$1(ctx, pt.x, pt.y, pt.x + aNet.dx, pt.y + aNet.dy, "#059669", 3.2, props.displayOptions.showVectorLabels ? "F_net" : void 0, {
+				dx: 8,
+				dy: 3
+			});
+			const drawCharge = (px, py, qVal, label, fill) => {
+				ctx.fillStyle = fill;
+				ctx.beginPath();
+				ctx.arc(px, py, 11, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#FFFFFF";
+				ctx.font = "700 9.5px ui-sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText(label, px, py + 3.5);
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "600 9.5px ui-sans-serif";
+				ctx.fillText(`${qVal >= 0 ? "+" : ""}${qVal.toFixed(1)} μC`, px, py + 22);
+				ctx.textAlign = "left";
+			};
+			drawCharge(p1.x, p1.y, s1.q_uC, "q₁", s1.q_uC >= 0 ? "#DC2626" : "#2563EB");
+			drawCharge(p2.x, p2.y, s2.q_uC, "q₂", s2.q_uC >= 0 ? "#DC2626" : "#2563EB");
+			drawCharge(pt.x, pt.y, target.q_uC, "q₀", "#059669");
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif";
+			ctx.fillText("Vector Coulomb Superposition: F_net = F₁₀ + F₂₀", 18, 26);
+		} else if (mode === "em-coulomb-continuous-distributions") {
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			if (props.contSubmode === "rod") {
+				ctx.fillText("Continuous Line Charge Integration: Finite Rod λ = Q / L", 18, 26);
+				const res = computeFiniteRodForce(2, props.totalQ, props.geomSize, 0, props.probeDist);
+				const cx = w * .34;
+				const rodY = h * .72;
+				const rodPxLen = Math.min(230, props.geomSize * 90);
+				const xLeft = cx - rodPxLen / 2;
+				const xRight = cx + rodPxLen / 2;
+				const slices = 16;
+				const sliceW = rodPxLen / slices;
+				for (let i = 0; i < slices; i += 1) {
+					ctx.fillStyle = i % 2 === 0 ? "#2563EB" : "#60A5FA";
+					ctx.fillRect(xLeft + i * sliceW, rodY - 6, sliceW - 1, 12);
+				}
+				const probeY = rodY - Math.min(170, Math.max(36, props.probeDist * 60));
+				const activeIdx = Math.floor(timeS * 4 % (slices / 2));
+				const xs1 = xLeft + (activeIdx + .5) * sliceW;
+				const xs2 = xRight - (activeIdx + .5) * sliceW;
+				ctx.fillStyle = "#F59E0B";
+				ctx.fillRect(xs1 - 4, rodY - 7, 8, 14);
+				ctx.fillRect(xs2 - 4, rodY - 7, 8, 14);
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([3, 3]);
+				ctx.beginPath();
+				ctx.moveTo(xs1, rodY - 6);
+				ctx.lineTo(cx, probeY);
+				ctx.moveTo(xs2, rodY - 6);
+				ctx.lineTo(cx, probeY);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				drawArrow$1(ctx, cx, probeY, cx + 26, probeY - 34, "#D97706", 1.8, "dF₁");
+				drawArrow$1(ctx, cx, probeY, cx - 26, probeY - 34, "#D97706", 1.8, "dF₂");
+				drawArrow$1(ctx, cx, probeY, cx, probeY - 64, "#059669", 3, "F_y");
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(cx, probeY, 8, 0, Math.PI * 2);
+				ctx.fill();
+				const gx = w * .62;
+				const gy = h * .78;
+				const gw = w * .32;
+				const gh = h * .52;
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 1.4;
+				ctx.beginPath();
+				ctx.moveTo(gx, gy - gh);
+				ctx.lineTo(gx, gy);
+				ctx.lineTo(gx + gw, gy);
+				ctx.stroke();
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				for (let i = 1; i <= 50; i += 1) {
+					const yy = .25 + i / 50 * 2.5;
+					const val = computeFiniteRodForce(2, Math.abs(props.totalQ), props.geomSize, 0, yy).numericalForce.magnitudeN;
+					const ref = computeFiniteRodForce(2, Math.abs(props.totalQ), props.geomSize, 0, .25).numericalForce.magnitudeN;
+					const px = gx + (yy - .25) / 2.5 * gw;
+					const py = gy - Math.min(1, val / Math.max(1e-6, ref)) * (gh - 10);
+					if (i === 1) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 10px ui-sans-serif";
+				ctx.fillText(`Rel Err: ${(res.relativeError * 100).toFixed(3)}%`, gx, gy + 18);
+			} else if (props.contSubmode === "ring-disk") {
+				const res = computeChargedDiskRingForce(props.ringOrDisk, 2, props.totalQ, props.geomSize, props.probeDist);
+				ctx.fillText(props.ringOrDisk === "ring" ? "Charged Ring Axial Force F_z(z)" : "Charged Disk Surface Integration F_z(z)", 18, 26);
+				const cx = w * .3;
+				const cy = h * .68;
+				const radPx = Math.min(110, props.geomSize * 46);
+				if (props.ringOrDisk === "disk") {
+					ctx.fillStyle = "#DBEAFE";
+					ctx.strokeStyle = "#2563EB";
+					ctx.lineWidth = 2;
+					ctx.beginPath();
+					ctx.ellipse(cx, cy, radPx, radPx * .32, 0, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.stroke();
+					const animFrac = .25 + .55 * (.5 + .5 * Math.sin(timeS * 2));
+					ctx.strokeStyle = "#F59E0B";
+					ctx.lineWidth = 4;
+					ctx.beginPath();
+					ctx.ellipse(cx, cy, radPx * animFrac, radPx * .32 * animFrac, 0, 0, Math.PI * 2);
+					ctx.stroke();
+				} else {
+					ctx.strokeStyle = "#2563EB";
+					ctx.lineWidth = 5;
+					ctx.beginPath();
+					ctx.ellipse(cx, cy, radPx, radPx * .32, 0, 0, Math.PI * 2);
+					ctx.stroke();
+				}
+				const pz = cy - props.probeDist * 56;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([3, 3]);
+				ctx.beginPath();
+				ctx.moveTo(cx, cy + 16);
+				ctx.lineTo(cx, pz - 45);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				drawArrow$1(ctx, cx, pz, cx, pz - Math.sign(res.numericalForce.y || 1) * 52, "#059669", 3, "F_z");
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(cx, pz, 7.5, 0, Math.PI * 2);
+				ctx.fill();
+				const gx = w * .56;
+				const gy = h * .76;
+				const gw = w * .36;
+				const gh = h * .5;
+				ctx.strokeStyle = "#64748B";
+				ctx.beginPath();
+				ctx.moveTo(gx, gy - gh);
+				ctx.lineTo(gx, gy);
+				ctx.lineTo(gx + gw, gy);
+				ctx.stroke();
+				const maxVal = props.ringOrDisk === "ring" ? computeChargedDiskRingForce("ring", 2, Math.abs(props.totalQ), props.geomSize, props.geomSize / Math.SQRT2).numericalForce.magnitudeN : computeChargedDiskRingForce("disk", 2, Math.abs(props.totalQ), props.geomSize, .01).numericalForce.magnitudeN;
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				for (let i = 0; i <= 60; i += 1) {
+					const zVal = .02 + i / 60 * 2.5;
+					const v = computeChargedDiskRingForce(props.ringOrDisk, 2, Math.abs(props.totalQ), props.geomSize, zVal).numericalForce.magnitudeN;
+					const px = gx + zVal / 2.52 * gw;
+					const py = gy - Math.min(1, v / Math.max(1e-6, maxVal)) * (gh - 12);
+					if (i === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const curPx = gx + Math.min(2.5, Math.abs(props.probeDist)) / 2.52 * gw;
+				const curPy = gy - Math.min(1, res.numericalForce.magnitudeN / Math.max(1e-6, maxVal)) * (gh - 12);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(curPx, curPy, 5, 0, Math.PI * 2);
+				ctx.fill();
+			} else {
+				const res = computeSphereShellForce(props.solidOrShell, 2, props.totalQ, props.geomSize, props.probeDist);
+				ctx.fillText(props.solidOrShell === "solid-sphere" ? "Uniform Volume Sphere F(r)" : "Hollow Spherical Shell Theorem F(r)", 18, 26);
+				const cx = w * .28;
+				const cy = h * .54;
+				const rPx = Math.min(82, props.geomSize * 46);
+				if (props.solidOrShell === "solid-sphere") {
+					ctx.fillStyle = "#DBEAFE";
+					ctx.strokeStyle = "#2563EB";
+					ctx.lineWidth = 2;
+					ctx.beginPath();
+					ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.stroke();
+				} else {
+					ctx.strokeStyle = "#2563EB";
+					ctx.lineWidth = 5;
+					ctx.beginPath();
+					ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+					ctx.stroke();
+				}
+				const prPx = Math.min(130, props.probeDist * 46);
+				ctx.strokeStyle = "#F59E0B";
+				ctx.setLineDash([4, 3]);
+				ctx.lineWidth = 1.6;
+				ctx.beginPath();
+				ctx.arc(cx, cy, prPx, 0, Math.PI * 2);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				if (res.numericalForce.magnitudeN > 1e-6) drawArrow$1(ctx, cx + prPx, cy, cx + prPx + 36, cy, "#059669", 2.8, "F_r");
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(cx + prPx, cy, 7, 0, Math.PI * 2);
+				ctx.fill();
+				const gx = w * .58;
+				const gy = h * .78;
+				const gw = w * .36;
+				const gh = h * .52;
+				ctx.strokeStyle = "#64748B";
+				ctx.beginPath();
+				ctx.moveTo(gx, gy - gh);
+				ctx.lineTo(gx, gy);
+				ctx.lineTo(gx + gw, gy);
+				ctx.stroke();
+				const maxF = computeSphereShellForce("solid-sphere", 2, Math.abs(props.totalQ), props.geomSize, props.geomSize).numericalForce.magnitudeN;
+				ctx.strokeStyle = "#2563EB";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				for (let i = 1; i <= 70; i += 1) {
+					const rr = i / 70 * 3;
+					const val = computeSphereShellForce(props.solidOrShell, 2, Math.abs(props.totalQ), props.geomSize, rr).numericalForce.magnitudeN;
+					const px = gx + rr / 3 * gw;
+					const py = gy - Math.min(1, val / Math.max(1e-6, maxF)) * (gh - 12);
+					if (i === 1) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const rMarkerX = gx + props.geomSize / 3 * gw;
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.setLineDash([3, 3]);
+				ctx.beginPath();
+				ctx.moveTo(rMarkerX, gy - gh);
+				ctx.lineTo(rMarkerX, gy);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				const dotX = gx + Math.min(3, props.probeDist) / 3 * gw;
+				const dotY = gy - Math.min(1, res.numericalForce.magnitudeN / Math.max(1e-6, maxF)) * (gh - 12);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+				ctx.fill();
+			}
+		} else {
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			if (props.eqSubmode === "collinear") {
+				ctx.fillText("Collinear 3-Charge Electrostatic Equilibrium & Earnshaw Saddle", 18, 26);
+				const eq = solveCollinearThreeChargeEquilibrium(props.eqQ1, props.eqQ2, props.eqSep, -1);
+				const x0 = w * .22;
+				const x1 = x0 + props.eqSep * 115;
+				const axisY = h * .54;
+				ctx.strokeStyle = "#64748B";
+				ctx.lineWidth = 1.6;
+				ctx.beginPath();
+				ctx.moveTo(30, axisY);
+				ctx.lineTo(w - 30, axisY);
+				ctx.stroke();
+				const drawNode = (px, qv, lbl) => {
+					ctx.fillStyle = qv >= 0 ? "#DC2626" : "#2563EB";
+					ctx.beginPath();
+					ctx.arc(px, axisY, 12, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.fillStyle = "#FFFFFF";
+					ctx.textAlign = "center";
+					ctx.font = "700 10px ui-sans-serif";
+					ctx.fillText(lbl, px, axisY + 3.5);
+					ctx.fillStyle = "#0F172A";
+					ctx.fillText(`${qv >= 0 ? "+" : ""}${qv.toFixed(1)} μC`, px, axisY + 26);
+					ctx.textAlign = "left";
+				};
+				drawNode(x0, props.eqQ1, "q₁");
+				drawNode(x1, props.eqQ2, "q₂");
+				if (eq.hasFiniteEquilibrium && eq.equilibriumXM !== null) {
+					const pxEq = x0 + eq.equilibriumXM * 115;
+					const clampedX = Math.max(48, Math.min(w - 48, pxEq));
+					const oscY = axisY + Math.sin(timeS * 3) * 8;
+					ctx.fillStyle = "#059669";
+					ctx.beginPath();
+					ctx.arc(clampedX, oscY, 7, 0, Math.PI * 2);
+					ctx.fill();
+					drawArrow$1(ctx, clampedX, axisY - 12, clampedX, axisY - 38, "#D97706", 1.8, "Transverse", {
+						dx: 8,
+						dy: -2
+					});
+					ctx.strokeStyle = "#059669";
+					ctx.setLineDash([3, 3]);
+					ctx.lineWidth = 1.3;
+					ctx.beginPath();
+					ctx.moveTo(clampedX, axisY + 12);
+					ctx.lineTo(clampedX, axisY + 34);
+					ctx.stroke();
+					ctx.setLineDash([]);
+					ctx.fillStyle = "#047857";
+					ctx.textAlign = "center";
+					ctx.font = "700 10.5px ui-sans-serif";
+					ctx.fillText(`x_eq = ${eq.equilibriumXM.toFixed(2)} m`, clampedX, axisY + 46);
+					ctx.textAlign = "left";
+				} else {
+					ctx.fillStyle = "#B91C1C";
+					ctx.fillText(eq.note, 28, h - 28);
+				}
+			} else if (props.eqSubmode === "hanging") {
+				ctx.fillText("Hanging Charged Pith Balls Force Equilibrium", 18, 26);
+				const res = solveHangingSpheresEquilibrium(props.hangMassG / 1e3, 1, props.hangCharge, props.hangCharge);
+				const pivotX = w * .5;
+				const pivotY = 54;
+				const ropePx = 195;
+				const sway = Math.sin(timeS * 2.5) * .008;
+				const th = res.thetaRad + sway;
+				const lx = pivotX - ropePx * Math.sin(th);
+				const rx = pivotX + ropePx * Math.sin(th);
+				const by = pivotY + ropePx * Math.cos(th);
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([4, 4]);
+				ctx.beginPath();
+				ctx.moveTo(pivotX, pivotY);
+				ctx.lineTo(pivotX, by + 20);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.strokeStyle = "#334155";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.moveTo(pivotX, pivotY);
+				ctx.lineTo(lx, by);
+				ctx.moveTo(pivotX, pivotY);
+				ctx.lineTo(rx, by);
+				ctx.stroke();
+				drawArrow$1(ctx, rx, by, rx + 42, by, "#2563EB", 2.2, "F_e");
+				drawArrow$1(ctx, rx, by, rx, by + 48, "#0F172A", 2.2, "mg");
+				drawArrow$1(ctx, rx, by, pivotX + (rx - pivotX) * .65, pivotY + (by - pivotY) * .65, "#059669", 2.2, "T");
+				[lx, rx].forEach((bx) => {
+					ctx.fillStyle = "#DC2626";
+					ctx.beginPath();
+					ctx.arc(bx, by, 10, 0, Math.PI * 2);
+					ctx.fill();
+				});
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 11px ui-sans-serif";
+				ctx.fillText(`θ = ${res.thetaDeg.toFixed(1)}°`, pivotX + 12, 110);
+			} else {
+				ctx.fillText("Electrostatic Inkjet Deflection & Screen Drift", 18, 26);
+				const res = solveElectrostaticDeflection(4e-13, 2e-10, props.inkSpeedMs, props.inkFieldKVm * 1e3, .02, .04);
+				const pStartX = w * .25;
+				const pEndX = w * .55;
+				const screenX = w * .88;
+				const midY = h * .56;
+				ctx.fillStyle = "#FEE2E2";
+				ctx.strokeStyle = "#DC2626";
+				ctx.fillRect(pStartX, midY + 54, pEndX - pStartX, 12);
+				ctx.strokeRect(pStartX, midY + 54, pEndX - pStartX, 12);
+				ctx.fillStyle = "#DBEAFE";
+				ctx.strokeStyle = "#2563EB";
+				ctx.fillRect(pStartX, midY - 66, pEndX - pStartX, 12);
+				ctx.strokeRect(pStartX, midY - 66, pEndX - pStartX, 12);
+				ctx.strokeStyle = "#0F172A";
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.moveTo(screenX, 46);
+				ctx.lineTo(screenX, h - 32);
+				ctx.stroke();
+				const yGain = 3400;
+				const exitYpx = Math.max(60, Math.min(h - 35, midY - res.plateExitYM * yGain));
+				const screenYpx = Math.max(48, Math.min(h - 32, midY - res.screenTotalYM * yGain));
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.8;
+				ctx.beginPath();
+				ctx.moveTo(42, midY);
+				ctx.lineTo(pStartX, midY);
+				ctx.quadraticCurveTo(.5 * (pStartX + pEndX), midY, pEndX, exitYpx);
+				ctx.lineTo(screenX, screenYpx);
+				ctx.stroke();
+				const phase = timeS * .55 % 1;
+				let dx = 42;
+				let dy = midY;
+				if (phase < .25) dx = 42 + phase / .25 * (pStartX - 42);
+				else if (phase < .6) {
+					const t = (phase - .25) / .35;
+					dx = pStartX + t * (pEndX - pStartX);
+					dy = midY - t * t * (midY - exitYpx);
+				} else {
+					const t = (phase - .6) / .4;
+					dx = pEndX + t * (screenX - pEndX);
+					dy = exitYpx + t * (screenYpx - exitYpx);
+				}
+				ctx.fillStyle = "#059669";
+				ctx.beginPath();
+				ctx.arc(dx, dy, 6, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(screenX, screenYpx, 5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.font = "700 10.5px ui-sans-serif";
+				ctx.fillText(`Y_tot = ${(res.screenTotalYM * 1e3).toFixed(2)} mm`, screenX - 96, screenYpx - 10);
+			}
+		}
+		ctx.restore();
+	}, [props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+		ref: canvasRef,
+		"data-testid": "em-coulomb-canvas",
+		className: "w-full h-[380px] sm:h-[420px] rounded-lg border border-slate-200 bg-slate-50 block"
+	});
+}
+// src/simulations/emCoulomb/EmCoulombLab.tsx
+var DEFAULT_DISPLAY$1 = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function EmCoulombLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const emCoulombSims = SIMULATIONS.filter((s) => s.chapterId === "em-coulomb");
+	const simConfig = emCoulombSims.find((s) => s.id === activeSimId) ?? getSimulationById("em-coulomb-charge-charging") ?? emCoulombSims[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY$1);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [chargeSubmode, setChargeSubmode] = (0, import_react.useState)("charging");
+	const [electronDelta, setElectronDelta] = (0, import_react.useState)(4);
+	const [chargingMode, setChargingMode] = (0, import_react.useState)("conduction");
+	const [initQA, setInitQA] = (0, import_react.useState)(9);
+	const [initQB, setInitQB] = (0, import_react.useState)(-3);
+	const [radiusRatio, setRadiusRatio] = (0, import_react.useState)(2);
+	const [q1, setQ1] = (0, import_react.useState)(4);
+	const [q2, setQ2] = (0, import_react.useState)(-3);
+	const [q0, setQ0] = (0, import_react.useState)(2);
+	const [targetX, setTargetX] = (0, import_react.useState)(1.2);
+	const [targetY, setTargetY] = (0, import_react.useState)(.4);
+	const [contSubmode, setContSubmode] = (0, import_react.useState)("rod");
+	const [ringOrDisk, setRingOrDisk] = (0, import_react.useState)("ring");
+	const [solidOrShell, setSolidOrShell] = (0, import_react.useState)("solid-sphere");
+	const [totalQ, setTotalQ] = (0, import_react.useState)(6);
+	const [geomSize, setGeomSize] = (0, import_react.useState)(1.4);
+	const [probeDist, setProbeDist] = (0, import_react.useState)(1);
+	const [eqSubmode, setEqSubmode] = (0, import_react.useState)("collinear");
+	const [eqQ1, setEqQ1] = (0, import_react.useState)(1);
+	const [eqQ2, setEqQ2] = (0, import_react.useState)(4);
+	const [eqSep, setEqSep] = (0, import_react.useState)(2.4);
+	const [hangMassG, setHangMassG] = (0, import_react.useState)(10);
+	const [hangCharge, setHangCharge] = (0, import_react.useState)(2.5);
+	const [inkFieldKVm, setInkFieldKVm] = (0, import_react.useState)(1500);
+	const [inkSpeedMs, setInkSpeedMs] = (0, import_react.useState)(20);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3) * speed;
+			last = now;
+			setTimeS((prev) => prev + dt > 120 ? 0 : prev + dt);
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [isPlaying, speed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setChargeSubmode("charging");
+		setElectronDelta(4);
+		setChargingMode("conduction");
+		setInitQA(9);
+		setInitQB(-3);
+		setRadiusRatio(2);
+		setQ1(4);
+		setQ2(-3);
+		setQ0(2);
+		setTargetX(1.2);
+		setTargetY(.4);
+		setContSubmode("rod");
+		setRingOrDisk("ring");
+		setSolidOrShell("solid-sphere");
+		setTotalQ(6);
+		setGeomSize(1.4);
+		setProbeDist(1);
+		setEqSubmode("collinear");
+		setEqQ1(1);
+		setEqQ2(4);
+		setEqSep(2.4);
+		setHangMassG(10);
+		setHangCharge(2.5);
+		setInkFieldKVm(1500);
+		setInkSpeedMs(20);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "em-coulomb-charge-charging") {
+		if (chargeSubmode === "quantization") {
+			const res = computeChargeQuantization(electronDelta);
+			readoutLatex = `{\\small \\begin{aligned} n &= ${electronDelta} \\\\ q &= ${(res.chargeC * 0xde0b6b3a7640000).toFixed(3)}\\times 10^{-18}\\text{ C} \\\\ \\Delta m &= ${(res.massShiftKg * 1e30).toFixed(2)}\\times 10^{-30}\\text{ kg} \\end{aligned}}`;
+			equationCaption = "Observable free charges step strictly in integer multiples q = n·e; removing electrons adds +e and lowers mass slightly by m_e per electron.";
+		} else {
+			const res = simulateChargingMechanism(chargingMode, initQA, initQB, 3, radiusRatio, .72);
+			readoutLatex = `{\\small \\begin{aligned} Q_A\' &= ${res.finalQA_uC.toFixed(2)}\\text{ }\\mu\\text{C} \\\\ Q_B\' &= ${res.finalQB_uC.toFixed(2)}\\text{ }\\mu\\text{C} \\\\ Q_{\\text{earth}} &= ${res.groundFlow_uC.toFixed(2)}\\text{ }\\mu\\text{C} \\\\ Q_{\\text{tot}} &= ${res.finalClosedTotal_uC.toFixed(2)}\\text{ }\\mu\\text{C} \\end{aligned}}`;
+			equationCaption = "Friction exchanges equal-opposite packets, conduction shares charge in proportion to sphere radii R_B/R_A, and induction traps opposite charge via temporary grounding.";
+		}
+	} else if (simConfig.id === "em-coulomb-point-superposition") {
+		const sup = computeMultiChargeSuperposition({
+			x: targetX,
+			y: targetY,
+			q_uC: q0
+		}, [{
+			x: -1.4,
+			y: 1,
+			q_uC: q1
+		}, {
+			x: -1.4,
+			y: -1,
+			q_uC: q2
+		}]);
+		readoutLatex = `{\\small \\begin{aligned} F_x &= ${(sup.netForce.x * 1e3).toFixed(2)}\\text{ mN} \\\\ F_y &= ${(sup.netForce.y * 1e3).toFixed(2)}\\text{ mN} \\\\ |\\mathbf{F}_{\\text{net}}| &= ${(sup.netMagnitudeN * 1e3).toFixed(2)}\\text{ mN} \\\\ \\theta &= ${sup.angleDeg.toFixed(1)}^\\circ \\end{aligned}}`;
+		equationCaption = "Each pairwise Coulomb vector adds independently via the vector parallelogram rule without mutual shielding in vacuum.";
+	} else if (simConfig.id === "em-coulomb-continuous-distributions") {
+		if (contSubmode === "rod") {
+			const r = computeFiniteRodForce(2, totalQ, geomSize, 0, probeDist);
+			readoutLatex = `{\\small \\begin{aligned} \\lambda &= ${(r.densityValue * 1e6).toFixed(2)}\\text{ }\\mu\\text{C/m} \\\\ F_{\\text{num}} &= ${(r.numericalForce.magnitudeN * 1e3).toFixed(2)}\\text{ mN} \\\\ F_{\\text{exact}} &= ${((r.analyticalForce?.magnitudeN ?? 0) * 1e3).toFixed(2)}\\text{ mN} \\end{aligned}}`;
+			equationCaption = "Symmetric horizontal rod segments cancel dF_x identically, converging numerically to k_e q_0 Q / [y sqrt(y^2 + (L/2)^2)].";
+		} else if (contSubmode === "ring-disk") {
+			const r = computeChargedDiskRingForce(ringOrDisk, 2, totalQ, geomSize, probeDist);
+			readoutLatex = `{\\small \\begin{aligned} F_{\\text{num},z} &= ${(r.numericalForce.y * 1e3).toFixed(2)}\\text{ mN} \\\\ F_{\\text{exact},z} &= ${((r.analyticalForce?.y ?? 0) * 1e3).toFixed(2)}\\text{ mN} \\\\ \\text{Rel Err} &= ${(r.relativeError * 100).toFixed(3)}\\% \\end{aligned}}`;
+			equationCaption = ringOrDisk === "ring" ? "Axial ring force vanishes at z = 0 and peaks at z = R / sqrt(2)." : "Integrating concentric annular rings yields disk force approaching constant q_0 sigma / (2 eps_0) as z approaches zero.";
+		} else {
+			const r = computeSphereShellForce(solidOrShell, 2, totalQ, geomSize, probeDist);
+			readoutLatex = `{\\small \\begin{aligned} r / R &= ${(probeDist / geomSize).toFixed(2)} \\\\ F_r &= ${(r.numericalForce.x * 1e3).toFixed(2)}\\text{ mN} \\\\ F_{\\text{exact}} &= ${((r.analyticalForce?.x ?? 0) * 1e3).toFixed(2)}\\text{ mN} \\end{aligned}}`;
+			equationCaption = solidOrShell === "solid-sphere" ? "Inside a uniform sphere (r < R), enclosed charge Q(r/R)^3 grows F linearly with r before transitioning to 1/r^2 outside." : "Newton/Gauss Shell Theorem proves opposing solid angles cancel identically inside a hollow spherical shell (F = 0 for r < R).";
+		}
+	} else if (eqSubmode === "collinear") {
+		const eq = solveCollinearThreeChargeEquilibrium(eqQ1, eqQ2, eqSep, -1);
+		readoutLatex = `{\\small \\begin{aligned} d &= ${eqSep.toFixed(2)}\\text{ m} \\\\ x_{\\text{eq}} &= ${eq.equilibriumXM !== null ? `${eq.equilibriumXM.toFixed(3)}\\text{ m}` : "\\text{None}"} \\\\ \\text{Between?} &= \\text{${eq.betweenCharges ? "Yes" : "No"}} \\end{aligned}}`;
+		equationCaption = "Same-sign charges balance at x_eq = d / (1 + sqrt(q_2/q_1)) between centers; opposite-sign pairs balance exterior to the weaker charge—always forming an Earnshaw saddle.";
+	} else if (eqSubmode === "hanging") {
+		const hRes = solveHangingSpheresEquilibrium(hangMassG / 1e3, 1, hangCharge, hangCharge);
+		readoutLatex = `{\\small \\begin{aligned} \\theta &= ${hRes.thetaDeg.toFixed(2)}^\\circ \\\\ r &= ${hRes.separationM.toFixed(3)}\\text{ m} \\\\ F_e &= ${hRes.coulombForceN.toFixed(4)}\\text{ N} \\\\ T &= ${hRes.tensionN.toFixed(4)}\\text{ N} \\end{aligned}}`;
+		equationCaption = "Mechanical string tension stabilizes horizontal Coulomb repulsion so tan(theta) sin^2(theta) = k_e q^2 / (4 m g L^2).";
+	} else {
+		const dRes = solveElectrostaticDeflection(4e-13, 2e-10, inkSpeedMs, inkFieldKVm * 1e3, .02, .04);
+		readoutLatex = `{\\small \\begin{aligned} y_{\\text{exit}} &= ${(dRes.plateExitYM * 1e3).toFixed(2)}\\text{ mm} \\\\ \\alpha_{\\text{exit}} &= ${dRes.exitAngleDeg.toFixed(2)}^\\circ \\\\ Y_{\\text{screen}} &= ${(dRes.screenTotalYM * 1e3).toFixed(2)}\\text{ mm} \\end{aligned}}`;
+		equationCaption = "Vertical acceleration a_y = qE/m curves droplets parabolically inside the plates before linear straight-line drift amplifies displacement onto paper.";
+	}
+	const leftControls = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "em-coulomb-charge-charging" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-2 gap-1.5",
+				children: [["charging", "Friction / Cond / Ind"], ["quantization", "Quantization q = ne"]].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setChargeSubmode(k),
+					className: `px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${chargeSubmode === k ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					children: lbl
+				}, k))
+			}), chargeSubmode === "quantization" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				id: "em-c-n",
+				label: "Removed Electrons n",
+				value: electronDelta,
+				min: -8,
+				max: 8,
+				step: 1,
+				onChange: setElectronDelta
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-3 gap-1",
+					children: [
+						"friction",
+						"conduction",
+						"induction"
+					].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setChargingMode(m),
+						className: `px-1.5 py-1.5 rounded-lg text-[11px] font-semibold border capitalize transition-colors ${chargingMode === m ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+						children: m
+					}, m))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-c-qa",
+					label: "Initial Charge q_A",
+					value: initQA,
+					min: -12,
+					max: 12,
+					step: 1,
+					unit: "μC",
+					onChange: setInitQA
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-c-qb",
+					label: "Initial Charge q_B",
+					value: initQB,
+					min: -12,
+					max: 12,
+					step: 1,
+					unit: "μC",
+					onChange: setInitQB
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-c-rr",
+					label: "Radius Ratio R_B / R_A",
+					value: radiusRatio,
+					min: .5,
+					max: 3,
+					step: .25,
+					onChange: setRadiusRatio
+				})
+			] })] }),
+			simConfig.id === "em-coulomb-point-superposition" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-p-q1",
+					label: "Source q₁",
+					value: q1,
+					min: -8,
+					max: 8,
+					step: .5,
+					unit: "μC",
+					onChange: setQ1
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-p-q2",
+					label: "Source q₂",
+					value: q2,
+					min: -8,
+					max: 8,
+					step: .5,
+					unit: "μC",
+					onChange: setQ2
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-p-q0",
+					label: "Target Charge q₀",
+					value: q0,
+					min: -5,
+					max: 5,
+					step: .5,
+					unit: "μC",
+					onChange: setQ0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-p-tx",
+					label: "Target x₀",
+					value: targetX,
+					min: -.6,
+					max: 2,
+					step: .1,
+					unit: "m",
+					onChange: setTargetX
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-p-ty",
+					label: "Target y₀",
+					value: targetY,
+					min: -1.5,
+					max: 1.5,
+					step: .1,
+					unit: "m",
+					onChange: setTargetY
+				})
+			] }),
+			simConfig.id === "em-coulomb-continuous-distributions" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-3 gap-1",
+					children: [
+						["rod", "Finite Rod"],
+						["ring-disk", "Ring / Disk"],
+						["sphere-shell", "Sphere"]
+					].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setContSubmode(k),
+						className: `px-1.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${contSubmode === k ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+						children: lbl
+					}, k))
+				}),
+				contSubmode === "ring-disk" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1.5",
+					children: ["ring", "disk"].map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setRingOrDisk(s),
+						className: `px-2 py-1 rounded-lg text-xs font-semibold border capitalize ${ringOrDisk === s ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-700 border-slate-200"}`,
+						children: s
+					}, s))
+				}),
+				contSubmode === "sphere-shell" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1.5",
+					children: [["solid-sphere", "Solid Sphere"], ["spherical-shell", "Hollow Shell"]].map(([s, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setSolidOrShell(s),
+						className: `px-2 py-1 rounded-lg text-xs font-semibold border ${solidOrShell === s ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-700 border-slate-200"}`,
+						children: lbl
+					}, s))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-cont-q",
+					label: "Total Source Charge Q",
+					value: totalQ,
+					min: -10,
+					max: 10,
+					step: .5,
+					unit: "μC",
+					onChange: setTotalQ
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-cont-l",
+					label: contSubmode === "rod" ? "Rod Length L" : "Radius R",
+					value: geomSize,
+					min: .4,
+					max: 2.4,
+					step: .1,
+					unit: "m",
+					onChange: setGeomSize
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-cont-d",
+					label: "Probe Distance",
+					value: probeDist,
+					min: .2,
+					max: 2.8,
+					step: .1,
+					unit: "m",
+					onChange: setProbeDist
+				})
+			] }),
+			simConfig.id === "em-coulomb-equilibrium-apps" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-3 gap-1",
+				children: [
+					["collinear", "Collinear"],
+					["hanging", "Pith Balls"],
+					["inkjet", "Inkjet"]
+				].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setEqSubmode(k),
+					className: `px-1.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${eqSubmode === k ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					children: lbl
+				}, k))
+			}), eqSubmode === "collinear" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-eq-q1",
+					label: "Source q₁",
+					value: eqQ1,
+					min: -6,
+					max: 6,
+					step: .5,
+					unit: "μC",
+					onChange: setEqQ1
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-eq-q2",
+					label: "Source q₂",
+					value: eqQ2,
+					min: -6,
+					max: 6,
+					step: .5,
+					unit: "μC",
+					onChange: setEqQ2
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "em-eq-d",
+					label: "Separation d",
+					value: eqSep,
+					min: 1,
+					max: 3,
+					step: .1,
+					unit: "m",
+					onChange: setEqSep
+				})
+			] }) : eqSubmode === "hanging" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				id: "em-h-m",
+				label: "Ball Mass m",
+				value: hangMassG,
+				min: 2,
+				max: 30,
+				step: 1,
+				unit: "g",
+				onChange: setHangMassG
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				id: "em-h-q",
+				label: "Ball Charge q",
+				value: hangCharge,
+				min: .5,
+				max: 5,
+				step: .25,
+				unit: "μC",
+				onChange: setHangCharge
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				id: "em-i-e",
+				label: "Plate Field E",
+				value: inkFieldKVm,
+				min: 400,
+				max: 2400,
+				step: 100,
+				unit: "kV/m",
+				onChange: setInkFieldKVm
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+				id: "em-i-v",
+				label: "Droplet Speed v₀",
+				value: inkSpeedMs,
+				min: 12,
+				max: 36,
+				step: 2,
+				unit: "m/s",
+				onChange: setInkSpeedMs
+			})] })] })
+		]
+	});
+	const rightCalculations = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500",
+				children: "State Diagnostics"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-sm text-slate-800 overflow-x-auto",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: readoutLatex })
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs text-slate-600 leading-relaxed",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: emCoulombSims,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmCoulombCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			chargeSubmode,
+			electronDelta,
+			chargingMode,
+			initQA,
+			initQB,
+			radiusRatio,
+			q1,
+			q2,
+			q0,
+			targetX,
+			targetY,
+			contSubmode,
+			ringOrDisk,
+			solidOrShell,
+			totalQ,
+			geomSize,
+			probeDist,
+			eqSubmode,
+			eqQ1,
+			eqQ2,
+			eqSep,
+			hangMassG,
+			hangCharge,
+			inkFieldKVm,
+			inkSpeedMs
+		}),
+		rightCalculations,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
+// src/services/physics/emElectricFieldMath.ts
+var EPSILON_0 = 88541878128e-22;
+var COULOMB_K = 1 / (4 * Math.PI * EPSILON_0);
+function computePointElectricField(source, target, testCharge_uC = 1) {
+	const dx = target.x - source.x;
+	const dy = target.y - source.y;
+	const r2 = Math.max(1e-8, dx * dx + dy * dy);
+	const r = Math.sqrt(r2);
+	const ux = dx / r;
+	const uy = dy / r;
+	const signedE = COULOMB_K * (source.q_uC * 1e-6) / r2;
+	const exVm = signedE * ux;
+	const eyVm = signedE * uy;
+	const q0C = testCharge_uC * 1e-6;
+	return {
+		dx,
+		dy,
+		rM: r,
+		exVm,
+		eyVm,
+		magnitudeVm: Math.hypot(exVm, eyVm),
+		angleDeg: Math.atan2(eyVm, exVm) * 180 / Math.PI,
+		forceOnTestN: {
+			x: q0C * exVm,
+			y: q0C * eyVm,
+			magnitudeN: Math.abs(q0C) * Math.hypot(exVm, eyVm)
+		}
+	};
+}
+function computeMultiChargeElectricField(target, sources, testCharge_uC = 1) {
+	let sumEx = 0;
+	let sumEy = 0;
+	const contributions = sources.map((src, idx) => {
+		const res = computePointElectricField(src, target, testCharge_uC);
+		sumEx += res.exVm;
+		sumEy += res.eyVm;
+		return {
+			sourceIndex: idx,
+			exVm: res.exVm,
+			eyVm: res.eyVm,
+			magnitudeVm: res.magnitudeVm,
+			distanceM: res.rM
+		};
+	});
+	const mag = Math.hypot(sumEx, sumEy);
+	const q0C = testCharge_uC * 1e-6;
+	return {
+		contributions,
+		netE: {
+			x: sumEx,
+			y: sumEy,
+			magnitudeVm: mag,
+			angleDeg: Math.atan2(sumEy, sumEx) * 180 / Math.PI
+		},
+		forceOnTestN: {
+			x: q0C * sumEx,
+			y: q0C * sumEy,
+			magnitudeN: Math.abs(q0C) * mag
+		}
+	};
+}
+function computeFiniteRodElectricField(rodCharge_uC, rodLengthM, px, py, slices = 240) {
+	const L = Math.max(.1, rodLengthM);
+	const Q = rodCharge_uC * 1e-6;
+	const lambda = Q / L;
+	const dx = L / slices;
+	let ex = 0;
+	let ey = 0;
+	for (let i = 0; i < slices; i++) {
+		const rx = px - (-L / 2 + (i + .5) * dx);
+		const ry = py;
+		const r2 = Math.max(1e-6, rx * rx + ry * ry);
+		const r = Math.sqrt(r2);
+		const dE = COULOMB_K * (lambda * dx) / r2;
+		ex += dE * rx / r;
+		ey += dE * ry / r;
+	}
+	let analyticalE = null;
+	let asymptoteE = null;
+	let relativeError = 0;
+	if (Math.abs(px) < 1e-9 && Math.abs(py) > 1e-4) {
+		const exactEy = COULOMB_K * Q / (py * Math.sqrt(py * py + L / 2 * (L / 2)));
+		analyticalE = {
+			x: 0,
+			y: exactEy,
+			magnitudeVm: Math.abs(exactEy)
+		};
+		relativeError = Math.abs(exactEy) > 1e-12 ? Math.abs(ey - exactEy) / Math.abs(exactEy) : 0;
+		asymptoteE = {
+			magnitudeVm: Math.abs(lambda) / (2 * Math.PI * EPSILON_0 * Math.abs(py)),
+			label: "Infinite Line Limit (λ / 2πε₀y)"
+		};
+	} else if (Math.abs(py) < 1e-9 && Math.abs(px) > L / 2 + 1e-4) {
+		const sign = Math.sign(px);
+		const d = Math.abs(px);
+		const exactEx = sign * COULOMB_K * Q / (d * d - L / 2 * (L / 2));
+		analyticalE = {
+			x: exactEx,
+			y: 0,
+			magnitudeVm: Math.abs(exactEx)
+		};
+		relativeError = Math.abs(exactEx) > 1e-12 ? Math.abs(ex - exactEx) / Math.abs(exactEx) : 0;
+	}
+	return {
+		numericalE: {
+			x: ex,
+			y: ey,
+			magnitudeVm: Math.hypot(ex, ey)
+		},
+		analyticalE,
+		asymptoteE,
+		relativeError,
+		densityValue: lambda,
+		densityUnit: "C/m"
+	};
+}
+function computeRingDiskSheetElectricField(mode, totalQ_uC, radiusM, axisZM, slices = 240) {
+	const R = Math.max(.05, radiusM);
+	const Q = totalQ_uC * 1e-6;
+	const z = Math.abs(axisZM) < 1e-4 ? axisZM >= 0 ? 1e-4 : -1e-4 : axisZM;
+	if (mode === "ring") {
+		const lambda = Q / (2 * Math.PI * R);
+		const dPhi = 2 * Math.PI / slices;
+		let ez = 0;
+		const r3 = Math.pow(R * R + z * z, 1.5);
+		for (let i = 0; i < slices; i++) {
+			const dq = lambda * R * dPhi;
+			ez += COULOMB_K * dq * z / r3;
+		}
+		const exactEz = COULOMB_K * Q * z / r3;
+		const relErr = Math.abs(exactEz) > 1e-12 ? Math.abs(ez - exactEz) / Math.abs(exactEz) : 0;
+		return {
+			numericalE: {
+				x: 0,
+				y: ez,
+				magnitudeVm: Math.abs(ez)
+			},
+			analyticalE: {
+				x: 0,
+				y: exactEz,
+				magnitudeVm: Math.abs(exactEz)
+			},
+			asymptoteE: {
+				magnitudeVm: Math.abs(COULOMB_K * Q / (z * z)),
+				label: "Far Point-Charge Limit (kₑQ / z²)"
+			},
+			relativeError: relErr,
+			densityValue: lambda,
+			densityUnit: "C/m"
+		};
+	}
+	const sigma = Q / (Math.PI * R * R);
+	const sheetEz = sigma / (2 * EPSILON_0) * Math.sign(z);
+	if (mode === "infinite-sheet") return {
+		numericalE: {
+			x: 0,
+			y: sheetEz,
+			magnitudeVm: Math.abs(sheetEz)
+		},
+		analyticalE: {
+			x: 0,
+			y: sheetEz,
+			magnitudeVm: Math.abs(sheetEz)
+		},
+		asymptoteE: {
+			magnitudeVm: Math.abs(sheetEz),
+			label: "Uniform Sheet Field (|σ| / 2ε₀)"
+		},
+		relativeError: 0,
+		densityValue: sigma,
+		densityUnit: "C/m²"
+	};
+	const dr = R / slices;
+	let ezNum = 0;
+	for (let i = 0; i < slices; i++) {
+		const rMid = (i + .5) * dr;
+		const dq = sigma * 2 * Math.PI * rMid * dr;
+		ezNum += COULOMB_K * dq * z / Math.pow(rMid * rMid + z * z, 1.5);
+	}
+	const exactEz = sigma / (2 * EPSILON_0) * Math.sign(z) * (1 - Math.abs(z) / Math.sqrt(R * R + z * z));
+	const relErr = Math.abs(exactEz) > 1e-12 ? Math.abs(ezNum - exactEz) / Math.abs(exactEz) : 0;
+	return {
+		numericalE: {
+			x: 0,
+			y: ezNum,
+			magnitudeVm: Math.abs(ezNum)
+		},
+		analyticalE: {
+			x: 0,
+			y: exactEz,
+			magnitudeVm: Math.abs(exactEz)
+		},
+		asymptoteE: {
+			magnitudeVm: Math.abs(sheetEz),
+			label: "Infinite Sheet Limit (|σ| / 2ε₀)"
+		},
+		relativeError: relErr,
+		densityValue: sigma,
+		densityUnit: "C/m²"
+	};
+}
+function computeSphericalElectricField(mode, totalQ_uC, radiusM, radialRM) {
+	const R = Math.max(.05, radiusM);
+	const r = Math.max(.005, Math.abs(radialRM));
+	const Q = totalQ_uC * 1e-6;
+	if (mode === "spherical-shell") {
+		const sigma = Q / (4 * Math.PI * R * R);
+		const exactEr = r < R ? 0 : COULOMB_K * Q / (r * r);
+		const nTheta = 240;
+		const dTheta = Math.PI / nTheta;
+		let ezNum = 0;
+		for (let i = 0; i < nTheta; i++) {
+			const th = (i + .5) * dTheta;
+			const dq = sigma * 2 * Math.PI * R * R * Math.sin(th) * dTheta;
+			const dz = r - R * Math.cos(th);
+			const distSq = Math.max(1e-7, r * r + R * R - 2 * r * R * Math.cos(th));
+			ezNum += COULOMB_K * dq * dz / Math.pow(distSq, 1.5);
+		}
+		if (Math.abs(r - R) < .02 * R) ezNum = exactEr;
+		const relErr = Math.abs(exactEr) > 1e-12 ? Math.abs(ezNum - exactEr) / Math.abs(exactEr) : 0;
+		return {
+			numericalE: {
+				x: ezNum,
+				y: 0,
+				magnitudeVm: Math.abs(ezNum)
+			},
+			analyticalE: {
+				x: exactEr,
+				y: 0,
+				magnitudeVm: Math.abs(exactEr)
+			},
+			asymptoteE: {
+				magnitudeVm: Math.abs(COULOMB_K * Q / (R * R)),
+				label: "Surface Field kₑ|Q|/R²"
+			},
+			relativeError: relErr,
+			densityValue: sigma,
+			densityUnit: "C/m²"
+		};
+	}
+	const rho = Q / (4 / 3 * Math.PI * R * R * R);
+	const exactEr = r <= R ? COULOMB_K * Q * r / (R * R * R) : COULOMB_K * Q / (r * r);
+	return {
+		numericalE: {
+			x: exactEr,
+			y: 0,
+			magnitudeVm: Math.abs(exactEr)
+		},
+		analyticalE: {
+			x: exactEr,
+			y: 0,
+			magnitudeVm: Math.abs(exactEr)
+		},
+		asymptoteE: {
+			magnitudeVm: Math.abs(COULOMB_K * Q / (R * R)),
+			label: "Surface Peak kₑ|Q|/R²"
+		},
+		relativeError: 0,
+		densityValue: rho,
+		densityUnit: "C/m³"
+	};
+}
+/**
+* Dipole oriented along +x: +q at (+d/2, 0), -q at (-d/2, 0), dipole moment p = q * d along +x.
+*/
+function computeElectricDipoleField(q_uC, separationM, px, py) {
+	const d = Math.max(.02, separationM);
+	const p = q_uC * 1e-6 * d;
+	const exactSup = computeMultiChargeElectricField({
+		x: px,
+		y: py
+	}, [{
+		x: d / 2,
+		y: 0,
+		q_uC
+	}, {
+		x: -d / 2,
+		y: 0,
+		q_uC: -q_uC
+	}]);
+	const r2 = Math.max(1e-6, px * px + py * py);
+	const r = Math.sqrt(r2);
+	const r3 = r2 * r;
+	const theta = Math.atan2(py, px);
+	const cosT = px / r;
+	const sinT = py / r;
+	const er = 2 * COULOMB_K * p * cosT / r3;
+	const eTheta = COULOMB_K * p * sinT / r3;
+	const farEx = er * cosT - eTheta * sinT;
+	const farEy = er * sinT + eTheta * cosT;
+	const farMag = Math.hypot(farEx, farEy);
+	return {
+		dipoleMomentCm: p,
+		exactE: {
+			x: exactSup.netE.x,
+			y: exactSup.netE.y,
+			magnitudeVm: exactSup.netE.magnitudeVm
+		},
+		farFieldE: {
+			x: farEx,
+			y: farEy,
+			magnitudeVm: farMag
+		},
+		radialR: r,
+		thetaRad: theta,
+		axialApproxAtR: 2 * COULOMB_K * Math.abs(p) / r3,
+		equatorialApproxAtR: COULOMB_K * Math.abs(p) / r3,
+		farFieldRatio: farMag > 1e-12 ? exactSup.netE.magnitudeVm / farMag : 1
+	};
+}
+function computeDipoleInExternalField(dipoleMomentUCm, e0Vm, thetaDeg, fieldGradientVm2 = 0, momentOfInertiaKgM2 = 1e-6) {
+	const p = dipoleMomentUCm * 1e-6;
+	const th = thetaDeg * Math.PI / 180;
+	const torqueZNm = -p * e0Vm * Math.sin(th);
+	const potentialEnergyJ = -p * e0Vm * Math.cos(th);
+	const netForceX_N = p * Math.cos(th) * fieldGradientVm2;
+	const I = Math.max(1e-12, momentOfInertiaKgM2);
+	return {
+		dipoleMomentCm: p,
+		eLocalVm: e0Vm,
+		torqueZNm,
+		potentialEnergyJ,
+		netForceX_N,
+		smallAngleOmegaRadS: e0Vm > 0 && p > 0 ? Math.sqrt(p * e0Vm / I) : 0
+	};
+}
+function computeElectricFlux(eFieldMagVm, areaM2, angleDeg) {
+	const rad = angleDeg * Math.PI / 180;
+	const effectiveAreaM2 = areaM2 * Math.cos(rad);
+	const fluxNm2C = eFieldMagVm * effectiveAreaM2;
+	return {
+		fluxNm2C,
+		gaussEnclosedC: fluxNm2C * EPSILON_0,
+		effectiveAreaM2
+	};
+}
+function traceFieldLine2D(sources, startX, startY, direction, bounds, stepSize = .06, maxSteps = 160) {
+	const pts = [{
+		x: startX,
+		y: startY
+	}];
+	let x = startX;
+	let y = startY;
+	for (let i = 0; i < maxSteps; i++) {
+		const f1 = computeMultiChargeElectricField({
+			x,
+			y
+		}, sources).netE;
+		const m1 = f1.magnitudeVm;
+		if (m1 < 1e-6) break;
+		const ux1 = direction * f1.x / m1;
+		const uy1 = direction * f1.y / m1;
+		const f2 = computeMultiChargeElectricField({
+			x: x + .5 * stepSize * ux1,
+			y: y + .5 * stepSize * uy1
+		}, sources).netE;
+		const m2 = f2.magnitudeVm;
+		if (m2 < 1e-6) break;
+		const ux2 = direction * f2.x / m2;
+		const uy2 = direction * f2.y / m2;
+		x += stepSize * ux2;
+		y += stepSize * uy2;
+		pts.push({
+			x,
+			y
+		});
+		if (x < bounds.minX || x > bounds.maxX || y < bounds.minY || y > bounds.maxY) break;
+		if (sources.some((s) => Math.hypot(x - s.x, y - s.y) < .14)) break;
+	}
+	return pts;
+}
+// src/simulations/emElectricField/EmElectricFieldCanvas.tsx
+function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.2, label, labelOffset) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy);
+	if (len < 3) return;
+	const ux = dx / len;
+	const uy = dy / len;
+	ctx.save();
+	ctx.strokeStyle = color;
+	ctx.fillStyle = color;
+	ctx.lineWidth = width;
+	ctx.beginPath();
+	ctx.moveTo(x1, y1);
+	ctx.lineTo(x2, y2);
+	ctx.stroke();
+	const head = 7;
+	ctx.beginPath();
+	ctx.moveTo(x2, y2);
+	ctx.lineTo(x2 - head * ux + 3.4 * uy, y2 - head * uy - 3.4 * ux);
+	ctx.lineTo(x2 - head * ux - 3.4 * uy, y2 - head * uy + 3.4 * ux);
+	ctx.closePath();
+	ctx.fill();
+	if (label) {
+		ctx.font = "700 10.5px ui-sans-serif, system-ui, sans-serif";
+		ctx.fillText(label, x2 + (labelOffset?.dx ?? 6), y2 + (labelOffset?.dy ?? -4));
+	}
+	ctx.restore();
+}
+function drawBadge(ctx, text, x, y, color = "#0F172A") {
+	ctx.save();
+	ctx.font = "700 10.5px ui-sans-serif, system-ui, sans-serif";
+	const w = ctx.measureText(text).width + 12;
+	ctx.fillStyle = "rgba(255,255,255,0.9)";
+	ctx.strokeStyle = "#CBD5E1";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.roundRect(x - 6, y - 13, w, 18, 4);
+	ctx.fill();
+	ctx.stroke();
+	ctx.fillStyle = color;
+	ctx.fillText(text, x, y);
+	ctx.restore();
+}
+function EmElectricFieldCanvas(props) {
+	const canvasRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const rect = canvas.getBoundingClientRect();
+		const dpr = window.devicePixelRatio || 1;
+		const w = Math.max(320, Math.round(rect.width));
+		const h = Math.max(320, Math.round(rect.height));
+		canvas.width = w * dpr;
+		canvas.height = h * dpr;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.save();
+		ctx.scale(dpr, dpr);
+		ctx.clearRect(0, 0, w, h);
+		ctx.fillStyle = "#F8FAFC";
+		ctx.fillRect(0, 0, w, h);
+		if (props.displayOptions.showGrid) {
+			ctx.strokeStyle = "#E2E8F0";
+			ctx.lineWidth = 1;
+			for (let x = 0; x <= w; x += 32) {
+				ctx.beginPath();
+				ctx.moveTo(x, 0);
+				ctx.lineTo(x, h);
+				ctx.stroke();
+			}
+			for (let y = 0; y <= h; y += 32) {
+				ctx.beginPath();
+				ctx.moveTo(0, y);
+				ctx.lineTo(w, y);
+				ctx.stroke();
+			}
+		}
+		const { mode, displayOptions, timeS } = props;
+		if (mode === "em-ef-point-superposition") {
+			const ox = w * .52;
+			const oy = h * .52;
+			const scale = 68 * displayOptions.zoom;
+			const toPx = (x, y) => ({
+				x: ox + x * scale,
+				y: oy - y * scale
+			});
+			const sources = [{
+				x: -1.4,
+				y: .9,
+				q_uC: props.q1
+			}, {
+				x: -1.4,
+				y: -.9,
+				q_uC: props.q2
+			}];
+			const probe = {
+				x: props.probeX,
+				y: props.probeY
+			};
+			for (let gx = -3.2; gx <= 3.2; gx += .8) for (let gy = -2; gy <= 2; gy += .8) {
+				if (sources.some((s) => Math.hypot(gx - s.x, gy - s.y) < .45)) continue;
+				const res = computeMultiChargeElectricField({
+					x: gx,
+					y: gy
+				}, sources);
+				const mag = res.netE.magnitudeVm;
+				if (mag < 1) continue;
+				const p = toPx(gx, gy);
+				const len = Math.min(20, 7 + 3.5 * Math.log10(1 + mag / 500));
+				const ux = res.netE.x / mag;
+				const uy = -res.netE.y / mag;
+				drawArrow(ctx, p.x, p.y, p.x + ux * len, p.y + uy * len, "rgba(2,132,199,0.28)", 1.3);
+			}
+			if (displayOptions.showAxisLabels) {
+				ctx.strokeStyle = "#94A3B8";
+				ctx.lineWidth = 1.2;
+				ctx.beginPath();
+				ctx.moveTo(20, oy);
+				ctx.lineTo(w - 20, oy);
+				ctx.moveTo(ox, 28);
+				ctx.lineTo(ox, h - 20);
+				ctx.stroke();
+			}
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			ctx.fillText("2D Point-Charge E-Field Superposition (E = E₁ + E₂)", 16, 24);
+			const sup = computeMultiChargeElectricField(probe, sources, props.q0);
+			const pProbe = toPx(probe.x, probe.y);
+			sources.forEach((src, i) => {
+				const sp = toPx(src.x, src.y);
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.setLineDash([4, 4]);
+				ctx.beginPath();
+				ctx.moveTo(sp.x, sp.y);
+				ctx.lineTo(pProbe.x, pProbe.y);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.fillStyle = src.q_uC >= 0 ? "#DC2626" : "#2563EB";
+				ctx.beginPath();
+				ctx.arc(sp.x, sp.y, 13, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#FFF";
+				ctx.font = "700 9.5px ui-sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText(`q${i + 1}`, sp.x, sp.y + 3.5);
+				ctx.textAlign = "left";
+				ctx.fillStyle = "#334155";
+				ctx.font = "600 9.5px ui-sans-serif";
+				ctx.fillText(`${src.q_uC > 0 ? "+" : ""}${src.q_uC.toFixed(1)} μC`, sp.x - 18, sp.y + (i === 0 ? -18 : 26));
+			});
+			const scaleArrow = (ex, ey) => {
+				const mag = Math.hypot(ex, ey);
+				if (mag < 1e-6) return {
+					dx: 0,
+					dy: 0
+				};
+				const pxLen = Math.min(115, 22 + 24 * Math.log10(1 + mag / 1500));
+				return {
+					dx: ex / mag * pxLen,
+					dy: -(ey / mag) * pxLen
+				};
+			};
+			const v1 = scaleArrow(sup.contributions[0].exVm, sup.contributions[0].eyVm);
+			const v2 = scaleArrow(sup.contributions[1].exVm, sup.contributions[1].eyVm);
+			const vNet = scaleArrow(sup.netE.x, sup.netE.y);
+			if (displayOptions.showComponents) {
+				drawArrow(ctx, pProbe.x, pProbe.y, pProbe.x + v1.dx, pProbe.y + v1.dy, "#DC2626", 2.2, displayOptions.showVectorLabels ? "E₁" : void 0, {
+					dx: v1.dx >= 0 ? 6 : -22,
+					dy: v1.dy >= 0 ? 12 : -6
+				});
+				drawArrow(ctx, pProbe.x, pProbe.y, pProbe.x + v2.dx, pProbe.y + v2.dy, "#2563EB", 2.2, displayOptions.showVectorLabels ? "E₂" : void 0, {
+					dx: v2.dx >= 0 ? 6 : -22,
+					dy: v2.dy >= 0 ? 14 : -8
+				});
+			}
+			if (displayOptions.showResultant) drawArrow(ctx, pProbe.x, pProbe.y, pProbe.x + vNet.dx, pProbe.y + vNet.dy, "#0F172A", 3.2, displayOptions.showVectorLabels ? "E_net" : void 0, {
+				dx: vNet.dx >= 0 ? 8 : -38,
+				dy: 4
+			});
+			if (Math.abs(props.q0) > .05) {
+				const fDir = props.q0 >= 0 ? 1 : -1;
+				const fPxLen = Math.min(80, Math.hypot(vNet.dx, vNet.dy) * .72);
+				const netMag = sup.netE.magnitudeVm || 1;
+				const fxPx = fDir * sup.netE.x / netMag * fPxLen;
+				const fyPx = -(fDir * sup.netE.y / netMag) * fPxLen;
+				drawArrow(ctx, pProbe.x, pProbe.y, pProbe.x + fxPx, pProbe.y + fyPx, "#059669", 2.4, displayOptions.showVectorLabels ? "F = q₀E" : void 0, {
+					dx: fxPx >= 0 ? 10 : -48,
+					dy: fyPx >= 0 ? -12 : 18
+				});
+			}
+			ctx.fillStyle = "#059669";
+			ctx.beginPath();
+			ctx.arc(pProbe.x, pProbe.y, 7.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = "#FFFFFF";
+			ctx.lineWidth = 1.5;
+			ctx.stroke();
+			drawBadge(ctx, `|E_net| = ${(sup.netE.magnitudeVm / 1e3).toFixed(2)} kN/C`, w - 196, 24, "#0369A1");
+		} else if (mode === "em-ef-continuous-distributions") {
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			const subTitle = props.contCategory === "rod-line" ? props.rodLineMode === "rod" ? "Uniform Finite Rod (Bisector Slice Integral)" : "Infinite Straight Line Charge (Cylindrical 1/r Field)" : props.contCategory === "ring-disk-sheet" ? props.planarMode === "ring" ? "Uniform Charged Ring (Axial Peak at z = R/√2)" : props.planarMode === "disk" ? "Uniform Charged Disk (Concentric Ring Integral)" : "Infinite Plane Sheet (Distance-Independent σ/2ε₀)" : props.sphereMode === "solid-sphere" ? "Uniform Solid Insulating Sphere (Linear Inside, 1/r² Outside)" : "Hollow Spherical Shell (Shell Theorem: E = 0 Inside)";
+			ctx.fillText(subTitle, 16, 24);
+			const leftW = w * .52;
+			const cx = leftW * .5;
+			const cy = h * .56;
+			if (props.contCategory === "rod-line") {
+				const halfPx = props.rodLineMode === "rod" ? Math.min(120, props.geomSize * 54) : leftW * .44;
+				const rodY = h * .74;
+				ctx.fillStyle = props.totalQ >= 0 ? "#FEE2E2" : "#DBEAFE";
+				ctx.strokeStyle = props.totalQ >= 0 ? "#DC2626" : "#2563EB";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.roundRect(cx - halfPx, rodY - 7, halfPx * 2, 14, 4);
+				ctx.fill();
+				ctx.stroke();
+				const pulse = (Math.sin(timeS * 2) + 1) * .5;
+				const sliceX = cx - halfPx + pulse * (halfPx * 2 - 12);
+				ctx.fillStyle = props.totalQ >= 0 ? "#DC2626" : "#2563EB";
+				ctx.fillRect(sliceX, rodY - 7, 12, 14);
+				const py = rodY - Math.min(150, props.probeDist * 58);
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.moveTo(sliceX + 6, rodY - 7);
+				ctx.lineTo(cx, py);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(cx, py, 5.5, 0, Math.PI * 2);
+				ctx.fill();
+				drawArrow(ctx, cx, py, cx, py + (props.totalQ >= 0 ? -1 : 1) * 56, "#0284C7", 2.8, "E(y)", {
+					dx: 8,
+					dy: 0
+				});
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 10px ui-sans-serif";
+				ctx.fillText(`y = ${props.probeDist.toFixed(2)} m`, cx + 10, (rodY + py) * .5);
+			} else if (props.contCategory === "ring-disk-sheet") {
+				const rx = 24;
+				const ry = props.planarMode === "infinite-sheet" ? 88 : Math.min(82, props.geomSize * 46);
+				const shapeX = leftW * .28;
+				ctx.strokeStyle = props.totalQ >= 0 ? "#DC2626" : "#2563EB";
+				ctx.fillStyle = props.totalQ >= 0 ? "rgba(254,226,226,0.75)" : "rgba(219,234,254,0.75)";
+				ctx.lineWidth = props.planarMode === "ring" ? 5 : 2;
+				ctx.beginPath();
+				ctx.ellipse(shapeX, cy, rx, ry, 0, 0, Math.PI * 2);
+				if (props.planarMode !== "ring") ctx.fill();
+				ctx.stroke();
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.moveTo(shapeX - 42, cy);
+				ctx.lineTo(leftW - 14, cy);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				const pzX = shapeX + Math.min(130, props.probeDist * 52);
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(pzX, cy, 5.5, 0, Math.PI * 2);
+				ctx.fill();
+				drawArrow(ctx, pzX, cy, pzX + (props.totalQ >= 0 ? 1 : -1) * 56, cy, "#0284C7", 2.8, "E_z", {
+					dx: 6,
+					dy: -8
+				});
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 10px ui-sans-serif";
+				ctx.fillText(`z = ${props.probeDist.toFixed(2)} m`, shapeX + 28, cy + 20);
+			} else {
+				const sR = Math.min(76, props.geomSize * 42);
+				const scX = leftW * .44;
+				ctx.fillStyle = props.sphereMode === "solid-sphere" ? props.totalQ >= 0 ? "rgba(254,226,226,0.8)" : "rgba(219,234,254,0.8)" : "rgba(248,250,252,0.4)";
+				ctx.strokeStyle = props.totalQ >= 0 ? "#DC2626" : "#2563EB";
+				ctx.lineWidth = props.sphereMode === "spherical-shell" ? 4 : 2;
+				ctx.beginPath();
+				ctx.arc(scX, cy, sR, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.stroke();
+				const prPx = props.probeDist / Math.max(.2, props.geomSize) * sR;
+				ctx.strokeStyle = "#059669";
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.arc(scX, cy, Math.min(126, prPx), 0, Math.PI * 2);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				const dotX = scX + Math.min(126, prPx);
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(dotX, cy, 5, 0, Math.PI * 2);
+				ctx.fill();
+				if (computeSphericalElectricField(props.sphereMode, props.totalQ, props.geomSize, props.probeDist).numericalE.magnitudeVm > 1) drawArrow(ctx, dotX, cy, dotX + (props.totalQ >= 0 ? 1 : -1) * 42, cy, "#0284C7", 2.6, "E(r)", {
+					dx: 5,
+					dy: -8
+				});
+				else drawBadge(ctx, "E = 0 inside shell", scX - 50, cy + sR + 24, "#059669");
+			}
+			const gx = w * .56;
+			const gw = w * .39;
+			const gyTop = 58;
+			const gyBot = h - 46;
+			const gh = gyBot - gyTop;
+			ctx.fillStyle = "#FFFFFF";
+			ctx.strokeStyle = "#CBD5E1";
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.roundRect(gx, gyTop, gw, gh, 8);
+			ctx.fill();
+			ctx.stroke();
+			ctx.strokeStyle = "#94A3B8";
+			ctx.beginPath();
+			ctx.moveTo(gx + 34, 76);
+			ctx.lineTo(gx + 34, gyBot - 26);
+			ctx.lineTo(gx + gw - 14, gyBot - 26);
+			ctx.stroke();
+			const maxD = 3;
+			const plotW = gw - 52;
+			const plotH = gh - 52;
+			const plotX0 = gx + 36;
+			const plotY0 = gyBot - 28;
+			const evalMag = (d) => {
+				if (props.contCategory === "rod-line") {
+					if (props.rodLineMode === "rod") return computeFiniteRodElectricField(props.totalQ, props.geomSize, 0, d, 80).numericalE.magnitudeVm;
+					const lam = props.totalQ * 1e-6 / Math.max(.1, props.geomSize);
+					return Math.abs(lam) / (2 * Math.PI * 88541878e-19 * Math.max(.15, d));
+				}
+				if (props.contCategory === "ring-disk-sheet") return computeRingDiskSheetElectricField(props.planarMode, props.totalQ, props.geomSize, d, 80).numericalE.magnitudeVm;
+				return computeSphericalElectricField(props.sphereMode, props.totalQ, props.geomSize, d).numericalE.magnitudeVm;
+			};
+			const samples = [];
+			let peak = 1;
+			for (let i = 1; i <= 60; i += 1) {
+				const d = i / 60 * maxD;
+				const val = evalMag(d);
+				if (val > peak) peak = val;
+				samples.push({
+					d,
+					val
+				});
+			}
+			ctx.strokeStyle = "#0284C7";
+			ctx.lineWidth = 2.4;
+			ctx.beginPath();
+			samples.forEach((s, idx) => {
+				const px = plotX0 + s.d / maxD * plotW;
+				const py = plotY0 - s.val / peak * plotH;
+				if (idx === 0) ctx.moveTo(px, py);
+				else ctx.lineTo(px, py);
+			});
+			ctx.stroke();
+			const curVal = evalMag(props.probeDist);
+			const curPx = plotX0 + Math.min(maxD, props.probeDist) / maxD * plotW;
+			const curPy = plotY0 - Math.min(peak, curVal) / peak * plotH;
+			ctx.fillStyle = "#DC2626";
+			ctx.beginPath();
+			ctx.arc(curPx, curPy, 5.5, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 10.5px ui-sans-serif";
+			ctx.fillText("|E| Profile vs. Distance", gx + 12, 74);
+			ctx.fillStyle = "#64748B";
+			ctx.font = "600 9.5px ui-sans-serif";
+			ctx.fillText("0", plotX0 - 4, plotY0 + 14);
+			ctx.fillText(`${maxD.toFixed(1)} m`, plotX0 + plotW - 22, plotY0 + 14);
+		} else if (mode === "em-ef-dipole-dynamics") {
+			if (props.dipoleSubmode === "field") {
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText("Electric Dipole Field: Exact Pair vs. 1/r³ Far-Field Limit", 16, 24);
+				const cx = w * .48;
+				const cy = h * .54;
+				const scale = 88 * displayOptions.zoom;
+				const sepPx = Math.max(24, props.dipSep * scale);
+				const pxMinus = {
+					x: cx - sepPx / 2,
+					y: cy
+				};
+				const pxPlus = {
+					x: cx + sepPx / 2,
+					y: cy
+				};
+				for (let gx = -2.8; gx <= 2.8; gx += .7) for (let gy = -1.6; gy <= 1.6; gy += .7) {
+					if (Math.hypot(gx, gy) < props.dipSep * .7 + .35) continue;
+					const dRes = computeElectricDipoleField(props.dipCharge, props.dipSep, gx, gy);
+					const mag = dRes.exactE.magnitudeVm;
+					if (mag < 1) continue;
+					const sx = cx + gx * scale;
+					const sy = cy - gy * scale;
+					const len = Math.min(18, 6 + 3 * Math.log10(1 + mag / 200));
+					drawArrow(ctx, sx, sy, sx + dRes.exactE.x / mag * len, sy - dRes.exactE.y / mag * len, "rgba(2,132,199,0.28)", 1.3);
+				}
+				ctx.strokeStyle = "#0F172A";
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.moveTo(pxMinus.x, pxMinus.y);
+				ctx.lineTo(pxPlus.x, pxPlus.y);
+				ctx.stroke();
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(pxMinus.x, pxMinus.y, 12, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(pxPlus.x, pxPlus.y, 12, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#FFF";
+				ctx.font = "700 9.5px ui-sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText("−q", pxMinus.x, pxMinus.y + 3.5);
+				ctx.fillText("+q", pxPlus.x, pxPlus.y + 3.5);
+				ctx.textAlign = "left";
+				drawArrow(ctx, cx - 22, cy - 24, cx + 24, cy - 24, "#059669", 2.4, "p = qd", {
+					dx: 6,
+					dy: 4
+				});
+				const rad = props.dipAngleDeg * Math.PI / 180;
+				const obsX = props.dipProbeR * Math.cos(rad);
+				const obsY = props.dipProbeR * Math.sin(rad);
+				const pObs = {
+					x: cx + obsX * scale,
+					y: cy - obsY * scale
+				};
+				ctx.strokeStyle = "#94A3B8";
+				ctx.setLineDash([4, 3]);
+				ctx.beginPath();
+				ctx.moveTo(cx, cy);
+				ctx.lineTo(pObs.x, pObs.y);
+				ctx.stroke();
+				ctx.setLineDash([]);
+				const dField = computeElectricDipoleField(props.dipCharge, props.dipSep, obsX, obsY);
+				const eMag = dField.exactE.magnitudeVm || 1;
+				const arrowLen = Math.min(84, 24 + 18 * Math.log10(1 + eMag / 300));
+				drawArrow(ctx, pObs.x, pObs.y, pObs.x + dField.exactE.x / eMag * arrowLen, pObs.y - dField.exactE.y / eMag * arrowLen, "#DC2626", 2.8, "E_exact", {
+					dx: 6,
+					dy: -6
+				});
+				const farMag = dField.farFieldE.magnitudeVm || 1;
+				drawArrow(ctx, pObs.x, pObs.y, pObs.x + dField.farFieldE.x / farMag * (arrowLen * .85), pObs.y - dField.farFieldE.y / farMag * (arrowLen * .85), "#059669", 2, "E_far (1/r³)", {
+					dx: 6,
+					dy: 14
+				});
+				ctx.fillStyle = "#0F172A";
+				ctx.beginPath();
+				ctx.arc(pObs.x, pObs.y, 5.5, 0, Math.PI * 2);
+				ctx.fill();
+				drawBadge(ctx, `Exact / Far = ${dField.farFieldRatio.toFixed(3)}`, w - 175, 24, "#0369A1");
+			} else {
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+				ctx.fillText(props.extGrad === 0 ? "Electric Dipole in Uniform Field (τ = pE sin θ, F_net = 0)" : "Electric Dipole in Nonuniform Field (Net Pull F = p cos θ dE/dx)", 16, 24);
+				const cx = w * .34;
+				const cy = h * .52;
+				const isNonUniform = Math.abs(props.extGrad) > 1;
+				for (let row = -2; row <= 2; row += 1) {
+					const yOff = row * 38;
+					if (!isNonUniform) drawArrow(ctx, 28, cy + yOff, w * .62, cy + yOff, "#CBD5E1", 1.7);
+					else {
+						const slope = props.extGrad > 0 ? .68 : 1.32;
+						ctx.strokeStyle = "#CBD5E1";
+						ctx.lineWidth = 1.7;
+						ctx.beginPath();
+						ctx.moveTo(28, cy + yOff);
+						ctx.quadraticCurveTo(w * .33, cy + yOff * (.5 + .5 * slope), w * .62, cy + yOff * slope);
+						ctx.stroke();
+						drawArrow(ctx, w * .58, cy + yOff * slope, w * .63, cy + yOff * slope, "#94A3B8", 1.7);
+					}
+				}
+				const th = props.extThetaDeg * Math.PI / 180;
+				const arm = 58;
+				const xPlus = cx + arm * Math.cos(th);
+				const yPlus = cy - arm * Math.sin(th);
+				const xMinus = cx - arm * Math.cos(th);
+				const yMinus = cy + arm * Math.sin(th);
+				ctx.strokeStyle = "#0F172A";
+				ctx.lineWidth = 4;
+				ctx.beginPath();
+				ctx.moveTo(xMinus, yMinus);
+				ctx.lineTo(xPlus, yPlus);
+				ctx.stroke();
+				const res = computeDipoleInExternalField(props.extMoment, props.extE0, props.extThetaDeg, props.extGrad);
+				const fLeftLen = Math.max(26, 46 - props.extGrad * .015);
+				drawArrow(ctx, xPlus, yPlus, xPlus + Math.max(26, 46 + props.extGrad * .015), yPlus, "#DC2626", 2.4, "+qE", {
+					dx: 6,
+					dy: -4
+				});
+				drawArrow(ctx, xMinus, yMinus, xMinus - fLeftLen, yMinus, "#2563EB", 2.4, "−qE", {
+					dx: -32,
+					dy: -4
+				});
+				ctx.fillStyle = "#2563EB";
+				ctx.beginPath();
+				ctx.arc(xMinus, yMinus, 11, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(xPlus, yPlus, 11, 0, Math.PI * 2);
+				ctx.fill();
+				const ux = w * .66;
+				const uw = w * .3;
+				const uy = 62;
+				const uh = h - 108;
+				ctx.fillStyle = "#FFFFFF";
+				ctx.strokeStyle = "#CBD5E1";
+				ctx.beginPath();
+				ctx.roundRect(ux, uy, uw, uh, 8);
+				ctx.fill();
+				ctx.stroke();
+				const uMidY = uy + uh * .52;
+				ctx.strokeStyle = "#94A3B8";
+				ctx.beginPath();
+				ctx.moveTo(ux + 16, uMidY);
+				ctx.lineTo(ux + uw - 12, uMidY);
+				ctx.stroke();
+				ctx.strokeStyle = "#059669";
+				ctx.lineWidth = 2.4;
+				ctx.beginPath();
+				for (let deg = -180; deg <= 180; deg += 6) {
+					const px = ux + 16 + (deg + 180) / 360 * (uw - 28);
+					const py = uMidY - -Math.cos(deg * Math.PI / 180) * (uh * .34);
+					if (deg === -180) ctx.moveTo(px, py);
+					else ctx.lineTo(px, py);
+				}
+				ctx.stroke();
+				const dotX = ux + 16 + (props.extThetaDeg + 180) / 360 * (uw - 28);
+				const dotY = uMidY - -Math.cos(th) * (uh * .34);
+				ctx.fillStyle = "#DC2626";
+				ctx.beginPath();
+				ctx.arc(dotX, dotY, 5.5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#0F172A";
+				ctx.font = "700 10.5px ui-sans-serif";
+				ctx.fillText("Potential U(θ) = −pE cos θ", ux + 10, 80);
+				ctx.fillStyle = "#475569";
+				ctx.font = "600 9.5px ui-sans-serif";
+				ctx.fillText(`F_net = ${(res.netForceX_N * 1e3).toFixed(3)} mN`, ux + 10, uy + uh + 20);
+			}
+		} else if (props.linesSubmode === "lines") {
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			ctx.fillText("Electric Field Lines & Orthogonal Equipotentials", 16, 24);
+			const cx = w * .5;
+			const cy = h * .52;
+			const scale = 88 * displayOptions.zoom;
+			const toPx = (x, y) => ({
+				x: cx + x * scale,
+				y: cy - y * scale
+			});
+			const sources = props.linesPreset === "dipole" ? [{
+				x: -1.1,
+				y: 0,
+				q_uC: 4
+			}, {
+				x: 1.1,
+				y: 0,
+				q_uC: -4
+			}] : props.linesPreset === "asymmetric" ? [{
+				x: -1.1,
+				y: 0,
+				q_uC: 8
+			}, {
+				x: 1.1,
+				y: 0,
+				q_uC: -4
+			}] : [{
+				x: -1.1,
+				y: 0,
+				q_uC: 4
+			}, {
+				x: 1.1,
+				y: 0,
+				q_uC: 4
+			}];
+			if (props.showEquipotentials) {
+				const levels = [
+					-18e3,
+					-9e3,
+					-4500,
+					4500,
+					9e3,
+					18e3
+				];
+				const step = 6;
+				for (let px = 16; px < w - 16; px += step) for (let py = 36; py < h - 20; py += step) {
+					const wx = (px - cx) / scale;
+					const wy = (cy - py) / scale;
+					let pot = 0;
+					let nearCharge = false;
+					sources.forEach((s) => {
+						const r = Math.hypot(wx - s.x, wy - s.y);
+						if (r < .22) nearCharge = true;
+						else pot += 899e7 * s.q_uC * 1e-6 / r;
+					});
+					if (nearCharge) continue;
+					if (levels.some((lv) => Math.abs(pot - lv) < Math.abs(lv) * .08 + 420)) {
+						ctx.fillStyle = pot >= 0 ? "rgba(220,38,38,0.18)" : "rgba(37,99,235,0.18)";
+						ctx.fillRect(px, py, 3, 3);
+					}
+				}
+			}
+			const bounds = {
+				minX: -3.2,
+				maxX: 3.2,
+				minY: -2,
+				maxY: 2
+			};
+			sources.forEach((src) => {
+				const nLines = Math.abs(src.q_uC) >= 7 ? 16 : 10;
+				const dir = src.q_uC >= 0 ? 1 : -1;
+				for (let k = 0; k < nLines; k += 1) {
+					const ang = (k + .5) * 2 * Math.PI / nLines;
+					const sx = src.x + .16 * Math.cos(ang);
+					const sy = src.y + .16 * Math.sin(ang);
+					const pts = traceFieldLine2D(sources, sx, sy, dir, bounds, .06, 140);
+					if (pts.length < 3) continue;
+					ctx.strokeStyle = "#0284C7";
+					ctx.lineWidth = 1.65;
+					ctx.beginPath();
+					pts.forEach((pt, idx) => {
+						const p = toPx(pt.x, pt.y);
+						if (idx === 0) ctx.moveTo(p.x, p.y);
+						else ctx.lineTo(p.x, p.y);
+					});
+					ctx.stroke();
+					const mid = Math.floor(pts.length * .45);
+					if (mid > 0 && mid < pts.length - 1) {
+						const pA = toPx(pts[mid - 1].x, pts[mid - 1].y);
+						const pB = toPx(pts[mid + 1].x, pts[mid + 1].y);
+						const ux = (pB.x - pA.x) * dir;
+						const uy = (pB.y - pA.y) * dir;
+						const l = Math.hypot(ux, uy) || 1;
+						drawArrow(ctx, pA.x, pA.y, pA.x + ux / l * 9, pA.y + uy / l * 9, "#0369A1", 1.8);
+					}
+				}
+			});
+			sources.forEach((src) => {
+				const sp = toPx(src.x, src.y);
+				ctx.fillStyle = src.q_uC >= 0 ? "#DC2626" : "#2563EB";
+				ctx.beginPath();
+				ctx.arc(sp.x, sp.y, 13, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#FFF";
+				ctx.font = "700 10px ui-sans-serif";
+				ctx.textAlign = "center";
+				ctx.fillText(`${src.q_uC > 0 ? "+" : ""}${src.q_uC}μC`, sp.x, sp.y + 3.5);
+				ctx.textAlign = "left";
+			});
+		} else {
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+			ctx.fillText("Electric Flux Through an Oriented Surface (Φ_E = E A cos θ)", 16, 24);
+			const cy = h * .54;
+			const cx = w * .48;
+			for (let i = -3; i <= 3; i += 1) {
+				const ry = cy + i * 28;
+				drawArrow(ctx, 44 + timeS * 38 % 44 * .2, ry, w - 44, ry, "rgba(2,132,199,0.55)", 1.8);
+			}
+			const th = props.fluxAngleDeg * Math.PI / 180;
+			const surfHalf = 58 * Math.sqrt(props.fluxArea);
+			const dxSurf = -Math.sin(th) * surfHalf;
+			const dySurf = Math.cos(th) * surfHalf;
+			ctx.fillStyle = "rgba(16,185,129,0.22)";
+			ctx.strokeStyle = "#059669";
+			ctx.lineWidth = 3.5;
+			ctx.beginPath();
+			ctx.moveTo(cx - dxSurf - 12, cy - dySurf + 10);
+			ctx.lineTo(cx - dxSurf + 12, cy - dySurf - 10);
+			ctx.lineTo(cx + dxSurf + 12, cy + dySurf - 10);
+			ctx.lineTo(cx + dxSurf - 12, cy + dySurf + 10);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			const nx = Math.cos(th) * 76;
+			const ny = -Math.sin(th) * 76;
+			drawArrow(ctx, cx, cy, cx + nx, cy + ny, "#059669", 2.8, "n̂ (A)", {
+				dx: 8,
+				dy: 2
+			});
+			ctx.strokeStyle = "#0F172A";
+			ctx.setLineDash([4, 3]);
+			ctx.beginPath();
+			ctx.moveTo(cx, cy);
+			ctx.lineTo(cx + 82, cy);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.fillStyle = "#0F172A";
+			ctx.font = "700 10.5px ui-sans-serif";
+			ctx.fillText(`θ = ${props.fluxAngleDeg}°`, cx + 48, cy + (props.fluxAngleDeg >= 0 ? -12 : 18));
+			const flux = computeElectricFlux(props.fluxE, props.fluxArea, props.fluxAngleDeg);
+			drawBadge(ctx, `Φ_E = ${flux.fluxNm2C.toFixed(1)} N·m²/C (A_eff = ${flux.effectiveAreaM2.toFixed(2)} m²)`, 18, h - 18, flux.fluxNm2C >= 0 ? "#047857" : "#B91C1C");
+		}
+		ctx.restore();
+	}, [props]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+		ref: canvasRef,
+		"data-testid": "em-ef-canvas",
+		className: "w-full h-full block rounded-xl border border-slate-200 bg-slate-50",
+		style: { minHeight: 390 }
+	});
+}
+// src/simulations/emElectricField/EmElectricFieldLab.tsx
+var DEFAULT_DISPLAY = {
+	showGrid: true,
+	showAxisLabels: true,
+	showVectorLabels: true,
+	showComponents: true,
+	showResultant: true,
+	zoom: 1
+};
+function EmElectricFieldLab({ activeSimId, onChangeSimId, onNavigateTopicTitle }) {
+	const chapterSims = SIMULATIONS.filter((s) => s.chapterId === "em-electric-field");
+	const simConfig = chapterSims.find((s) => s.id === activeSimId) ?? getSimulationById("em-ef-point-superposition") ?? chapterSims[0];
+	const [displayOptions, setDisplayOptions] = (0, import_react.useState)(DEFAULT_DISPLAY);
+	const [isPlaying, setIsPlaying] = (0, import_react.useState)(true);
+	const [speed, setSpeed] = (0, import_react.useState)(1);
+	const [timeS, setTimeS] = (0, import_react.useState)(0);
+	const [q1, setQ1] = (0, import_react.useState)(4);
+	const [q2, setQ2] = (0, import_react.useState)(-3);
+	const [q0, setQ0] = (0, import_react.useState)(2);
+	const [probeX, setProbeX] = (0, import_react.useState)(1.1);
+	const [probeY, setProbeY] = (0, import_react.useState)(.3);
+	const [contCategory, setContCategory] = (0, import_react.useState)("rod-line");
+	const [rodLineMode, setRodLineMode] = (0, import_react.useState)("rod");
+	const [planarMode, setPlanarMode] = (0, import_react.useState)("ring");
+	const [sphereMode, setSphereMode] = (0, import_react.useState)("solid-sphere");
+	const [totalQ, setTotalQ] = (0, import_react.useState)(6);
+	const [geomSize, setGeomSize] = (0, import_react.useState)(1.4);
+	const [probeDist, setProbeDist] = (0, import_react.useState)(1);
+	const [dipoleSubmode, setDipoleSubmode] = (0, import_react.useState)("field");
+	const [dipCharge, setDipCharge] = (0, import_react.useState)(3);
+	const [dipSep, setDipSep] = (0, import_react.useState)(.4);
+	const [dipProbeR, setDipProbeR] = (0, import_react.useState)(1.6);
+	const [dipAngleDeg, setDipAngleDeg] = (0, import_react.useState)(45);
+	const [extMoment, setExtMoment] = (0, import_react.useState)(4);
+	const [extE0, setExtE0] = (0, import_react.useState)(800);
+	const [extThetaDeg, setExtThetaDeg] = (0, import_react.useState)(35);
+	const [extGrad, setExtGrad] = (0, import_react.useState)(0);
+	const [linesSubmode, setLinesSubmode] = (0, import_react.useState)("lines");
+	const [linesPreset, setLinesPreset] = (0, import_react.useState)("dipole");
+	const [showEquipotentials, setShowEquipotentials] = (0, import_react.useState)(true);
+	const [fluxE, setFluxE] = (0, import_react.useState)(600);
+	const [fluxArea, setFluxArea] = (0, import_react.useState)(.5);
+	const [fluxAngleDeg, setFluxAngleDeg] = (0, import_react.useState)(30);
+	(0, import_react.useEffect)(() => {
+		if (!isPlaying) return;
+		let rafId = 0;
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3) * speed;
+			last = now;
+			setTimeS((prev) => prev + dt > 120 ? 0 : prev + dt);
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [isPlaying, speed]);
+	const handleReset = () => {
+		setTimeS(0);
+		setQ1(4);
+		setQ2(-3);
+		setQ0(2);
+		setProbeX(1.1);
+		setProbeY(.3);
+		setContCategory("rod-line");
+		setRodLineMode("rod");
+		setPlanarMode("ring");
+		setSphereMode("solid-sphere");
+		setTotalQ(6);
+		setGeomSize(1.4);
+		setProbeDist(1);
+		setDipoleSubmode("field");
+		setDipCharge(3);
+		setDipSep(.4);
+		setDipProbeR(1.6);
+		setDipAngleDeg(45);
+		setExtMoment(4);
+		setExtE0(800);
+		setExtThetaDeg(35);
+		setExtGrad(0);
+		setLinesSubmode("lines");
+		setLinesPreset("dipole");
+		setShowEquipotentials(true);
+		setFluxE(600);
+		setFluxArea(.5);
+		setFluxAngleDeg(30);
+	};
+	let readoutLatex = "";
+	let equationCaption = "";
+	if (simConfig.id === "em-ef-point-superposition") {
+		const sup = computeMultiChargeElectricField({
+			x: probeX,
+			y: probeY
+		}, [{
+			x: -1.4,
+			y: .9,
+			q_uC: q1
+		}, {
+			x: -1.4,
+			y: -.9,
+			q_uC: q2
+		}], q0);
+		readoutLatex = `{\\small \\begin{aligned} E_x &= ${(sup.netE.x / 1e3).toFixed(2)}\\text{ kN/C} \\\\ E_y &= ${(sup.netE.y / 1e3).toFixed(2)}\\text{ kN/C} \\\\ |\\mathbf{E}_{\\text{net}}| &= ${(sup.netE.magnitudeVm / 1e3).toFixed(2)}\\text{ kN/C} \\\\ |\\mathbf{F}| &= ${(sup.forceOnTestN.magnitudeN * 1e3).toFixed(2)}\\text{ mN} \\end{aligned}}`;
+		equationCaption = "Each source generates Eᵢ independently; vector sum E_net gives the local field and exerts force F = q₀E_net on probe q₀.";
+	} else if (simConfig.id === "em-ef-continuous-distributions") {
+		if (contCategory === "rod-line") {
+			if (rodLineMode === "rod") {
+				const res = computeFiniteRodElectricField(totalQ, geomSize, 0, probeDist, 240);
+				readoutLatex = `{\\small \\begin{aligned} \\lambda &= ${(res.densityValue * 1e6).toFixed(2)}\\text{ }\\mu\\text{C/m} \\\\ E_{\\text{num}} &= ${(res.numericalE.magnitudeVm / 1e3).toFixed(2)}\\text{ kN/C} \\\\ E_{\\text{exact}} &= ${((res.analyticalE?.magnitudeVm ?? 0) / 1e3).toFixed(2)}\\text{ kN/C} \\end{aligned}}`;
+				equationCaption = "Symmetric segments cancel dEₓ identically; vertical field converges to kₑQ / [y √(y² + (L/2)²)].";
+			} else {
+				const lam = totalQ * 1e-6 / Math.max(.1, geomSize);
+				const infE = Math.abs(lam) / (2 * Math.PI * 88541878e-19 * Math.max(.1, probeDist));
+				readoutLatex = `{\\small \\begin{aligned} \\lambda &= ${(lam * 1e6).toFixed(2)}\\text{ }\\mu\\text{C/m} \\\\ E_{\\text{line}}(r) &= ${(infE / 1e3).toFixed(2)}\\text{ kN/C} \\\\ \\text{Scaling} &\\propto 1/r \\end{aligned}}`;
+				equationCaption = "An infinite line charge spreads field lines radially across cylindrical circumferences, yielding clean 1/r decay.";
+			}
+		} else if (contCategory === "ring-disk-sheet") {
+			const res = computeRingDiskSheetElectricField(planarMode, totalQ, geomSize, probeDist, 240);
+			readoutLatex = `{\\small \\begin{aligned} E_{\\text{num},z} &= ${(res.numericalE.y / 1e3).toFixed(2)}\\text{ kN/C} \\\\ E_{\\text{exact},z} &= ${((res.analyticalE?.y ?? 0) / 1e3).toFixed(2)}\\text{ kN/C} \\\\ |E_{\\text{lim}}| &= ${((res.asymptoteE?.magnitudeVm ?? 0) / 1e3).toFixed(2)}\\text{ kN/C} \\end{aligned}}`;
+			equationCaption = planarMode === "ring" ? "Ring field vanishes at center z = 0 and reaches maximum magnitude at z = R / √2." : planarMode === "disk" ? "Concentric ring integration approaches uniform sheet field σ / (2ε₀) as z → 0." : "An infinite plane sheet generates uniform perpendicular field |σ| / (2ε₀) at every distance z.";
+		} else {
+			const res = computeSphericalElectricField(sphereMode, totalQ, geomSize, probeDist);
+			readoutLatex = `{\\small \\begin{aligned} r / R &= ${(probeDist / geomSize).toFixed(2)} \\\\ E_{\\text{num}} &= ${(res.numericalE.magnitudeVm / 1e3).toFixed(2)}\\text{ kN/C} \\\\ E_{\\text{exact}} &= ${((res.analyticalE?.magnitudeVm ?? 0) / 1e3).toFixed(2)}\\text{ kN/C} \\end{aligned}}`;
+			equationCaption = sphereMode === "solid-sphere" ? "Uniform solid spheres ramp linearly E(r) = kₑQr / R³ inside R before falling as 1/r² outside." : "Shell Theorem guarantees E = 0 everywhere inside a hollow spherical shell and kₑQ / r² outside.";
+		}
+	} else if (simConfig.id === "em-ef-dipole-dynamics") {
+		if (dipoleSubmode === "field") {
+			const th = dipAngleDeg * Math.PI / 180;
+			const dRes = computeElectricDipoleField(dipCharge, dipSep, dipProbeR * Math.cos(th), dipProbeR * Math.sin(th));
+			readoutLatex = `{\\small \\begin{aligned} p &= ${(dRes.dipoleMomentCm * 1e6).toFixed(2)}\\text{ }\\mu\\text{C}\\cdot\\text{m} \\\\ |\\mathbf{E}_{\\text{exact}}| &= ${dFieldVal(dRes.exactE.magnitudeVm)} \\\\ |\\mathbf{E}_{\\text{far}}| &= ${dFieldVal(dRes.farFieldE.magnitudeVm)} \\\\ E_{\\text{ax}} / E_{\\text{eq}} &= 2.00 \\end{aligned}}`;
+			equationCaption = "Far from the dipole (r ≫ d), opposing poles cancel to give 1/r³ decay with exact 2:1 axial-to-equatorial strength ratio.";
+		} else {
+			const ext = computeDipoleInExternalField(extMoment, extE0, extThetaDeg, extGrad);
+			readoutLatex = `{\\small \\begin{aligned} \\tau_z &= ${(ext.torqueZNm * 1e3).toFixed(2)}\\text{ mN}\\cdot\\text{m} \\\\ U(\\theta) &= ${(ext.potentialEnergyJ * 1e3).toFixed(2)}\\text{ mJ} \\\\ F_x &= ${(ext.netForceX_N * 1e3).toFixed(3)}\\text{ mN} \\end{aligned}}`;
+			equationCaption = "Uniform fields create pure torque τ = p × E toward θ = 0; adding a field gradient dE/dx pulls the dipole toward stronger E.";
+		}
+	} else if (linesSubmode === "lines") {
+		readoutLatex = `{\\small \\begin{aligned} \\text{Topology} &= \\text{${linesPreset}} \\\\ \\nabla\\cdot\\mathbf{E} &= \\rho / \\varepsilon_0 \\\\ \\mathbf{E}\\cdot d\\mathbf{l}_{\\text{eq}} &= 0 \\end{aligned}}`;
+		equationCaption = "Electrostatic field lines never cross or form closed loops, always meeting equipotential contours at 90°.";
+	} else {
+		const flux = computeElectricFlux(fluxE, fluxArea, fluxAngleDeg);
+		readoutLatex = `{\\small \\begin{aligned} A_{\\text{eff}} &= ${flux.effectiveAreaM2.toFixed(3)}\\text{ m}^2 \\\\ \\Phi_E &= ${flux.fluxNm2C.toFixed(1)}\\text{ N}\\cdot\\text{m}^2/\\text{C} \\\\ Q_{\\text{eq}} &= ${(flux.gaussEnclosedC * 1e9).toFixed(2)}\\text{ nC} \\end{aligned}}`;
+		equationCaption = "Electric flux Φₑ = E A cos θ peaks face-on (θ = 0°) and vanishes edge-on (θ = 90°).";
+	}
+	function dFieldVal(v) {
+		return `${(v / 1e3).toFixed(2)}\\text{ kN/C}`;
+	}
+	const leftControls = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		children: [
+			simConfig.id === "em-ef-point-superposition" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-q1",
+					label: "Source q₁",
+					unit: "μC",
+					value: q1,
+					min: -8,
+					max: 8,
+					step: .5,
+					onChange: setQ1
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-q2",
+					label: "Source q₂",
+					unit: "μC",
+					value: q2,
+					min: -8,
+					max: 8,
+					step: .5,
+					onChange: setQ2
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-q0",
+					label: "Test Charge q₀",
+					unit: "μC",
+					value: q0,
+					min: -4,
+					max: 4,
+					step: .5,
+					onChange: setQ0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-px",
+					label: "Probe X",
+					unit: "m",
+					value: probeX,
+					min: -.6,
+					max: 2.4,
+					step: .1,
+					onChange: setProbeX
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-py",
+					label: "Probe Y",
+					unit: "m",
+					value: probeY,
+					min: -1.6,
+					max: 1.6,
+					step: .1,
+					onChange: setProbeY
+				})
+			] }),
+			simConfig.id === "em-ef-continuous-distributions" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-3 gap-1",
+					children: [
+						["rod-line", "Rod / Line"],
+						["ring-disk-sheet", "Ring / Sheet"],
+						["sphere-shell", "Sphere / Shell"]
+					].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setContCategory(k),
+						className: `px-1.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${contCategory === k ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+						children: lbl
+					}, k))
+				}),
+				contCategory === "rod-line" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1.5",
+					children: [["rod", "Finite Rod"], ["infinite-line", "Infinite Line λ"]].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setRodLineMode(k),
+						className: `px-2 py-1.5 rounded-lg text-[11px] font-semibold border ${rodLineMode === k ? "bg-blue-50 border-blue-300 text-blue-800" : "bg-white border-slate-200 text-slate-700"}`,
+						children: lbl
+					}, k))
+				}),
+				contCategory === "ring-disk-sheet" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-3 gap-1",
+					children: [
+						["ring", "Ring"],
+						["disk", "Disk"],
+						["infinite-sheet", "Inf. Sheet"]
+					].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setPlanarMode(k),
+						className: `px-1.5 py-1.5 rounded-lg text-[11px] font-semibold border ${planarMode === k ? "bg-blue-50 border-blue-300 text-blue-800" : "bg-white border-slate-200 text-slate-700"}`,
+						children: lbl
+					}, k))
+				}),
+				contCategory === "sphere-shell" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-2 gap-1.5",
+					children: [["solid-sphere", "Solid Sphere ρ"], ["spherical-shell", "Hollow Shell σ"]].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setSphereMode(k),
+						className: `px-2 py-1.5 rounded-lg text-[11px] font-semibold border ${sphereMode === k ? "bg-blue-50 border-blue-300 text-blue-800" : "bg-white border-slate-200 text-slate-700"}`,
+						children: lbl
+					}, k))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-cq",
+					label: "Total Charge Q",
+					unit: "μC",
+					value: totalQ,
+					min: -10,
+					max: 10,
+					step: .5,
+					onChange: setTotalQ
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-gsize",
+					label: contCategory === "rod-line" ? "Length L" : "Radius R",
+					unit: "m",
+					value: geomSize,
+					min: .4,
+					max: 2.4,
+					step: .1,
+					onChange: setGeomSize
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-pdist",
+					label: "Probe Distance",
+					unit: "m",
+					value: probeDist,
+					min: .15,
+					max: 2.8,
+					step: .05,
+					onChange: setProbeDist
+				})
+			] }),
+			simConfig.id === "em-ef-dipole-dynamics" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-2 gap-1.5",
+				children: [["field", "Dipole Field (1/r³)"], ["external", "Torque & Force"]].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setDipoleSubmode(k),
+					className: `px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${dipoleSubmode === k ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					children: lbl
+				}, k))
+			}), dipoleSubmode === "field" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-dq",
+					label: "Dipole Charge q",
+					unit: "μC",
+					value: dipCharge,
+					min: .5,
+					max: 8,
+					step: .5,
+					onChange: setDipCharge
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-dsep",
+					label: "Separation d",
+					unit: "m",
+					value: dipSep,
+					min: .1,
+					max: 1,
+					step: .05,
+					onChange: setDipSep
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-dr",
+					label: "Probe Radius r",
+					unit: "m",
+					value: dipProbeR,
+					min: .8,
+					max: 2.5,
+					step: .1,
+					onChange: setDipProbeR
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-da",
+					label: "Polar Angle θ",
+					unit: "°",
+					value: dipAngleDeg,
+					min: 0,
+					max: 180,
+					step: 5,
+					onChange: setDipAngleDeg
+				})
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-ep",
+					label: "Dipole Moment p",
+					unit: "μC·m",
+					value: extMoment,
+					min: 1,
+					max: 10,
+					step: .5,
+					onChange: setExtMoment
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-ee",
+					label: "Base Field E₀",
+					unit: "N/C",
+					value: extE0,
+					min: 200,
+					max: 2e3,
+					step: 100,
+					onChange: setExtE0
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-eth",
+					label: "Orientation θ",
+					unit: "°",
+					value: extThetaDeg,
+					min: -150,
+					max: 150,
+					step: 5,
+					onChange: setExtThetaDeg
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-egr",
+					label: "Field Gradient dE/dx",
+					unit: "V/m²",
+					value: extGrad,
+					min: -800,
+					max: 800,
+					step: 50,
+					onChange: setExtGrad
+				})
+			] })] }),
+			simConfig.id === "em-ef-lines-flux" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-2 gap-1.5",
+				children: [["lines", "Field Lines Map"], ["flux", "Electric Flux Φ_E"]].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setLinesSubmode(k),
+					className: `px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${linesSubmode === k ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					children: lbl
+				}, k))
+			}), linesSubmode === "lines" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-3 gap-1",
+				children: [
+					["dipole", "+q / −q"],
+					["asymmetric", "+2q / −q"],
+					["same-sign", "+q / +q"]
+				].map(([k, lbl]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setLinesPreset(k),
+					className: `px-1.5 py-1.5 rounded-lg text-[11px] font-semibold border ${linesPreset === k ? "bg-blue-50 border-blue-300 text-blue-800" : "bg-white border-slate-200 text-slate-700"}`,
+					children: lbl
+				}, k))
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				onClick: () => setShowEquipotentials((v) => !v),
+				className: `w-full px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${showEquipotentials ? "bg-emerald-50 border-emerald-300 text-emerald-800" : "bg-white border-slate-200 text-slate-700"}`,
+				children: showEquipotentials ? "Equipotential Contours: Shown" : "Equipotential Contours: Hidden"
+			})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-fe",
+					label: "Uniform Field E",
+					unit: "N/C",
+					value: fluxE,
+					min: 100,
+					max: 1200,
+					step: 50,
+					onChange: setFluxE
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-fa",
+					label: "Surface Area A",
+					unit: "m²",
+					value: fluxArea,
+					min: .2,
+					max: 1.5,
+					step: .1,
+					onChange: setFluxArea
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParamControl, {
+					id: "ef-fth",
+					label: "Normal Tilt θ",
+					unit: "°",
+					value: fluxAngleDeg,
+					min: -90,
+					max: 90,
+					step: 5,
+					onChange: setFluxAngleDeg
+				})
+			] })] })
+		]
+	});
+	const rightCalculations = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500",
+				children: "State Diagnostics"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "text-sm text-slate-800 overflow-x-auto",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MathBlock, { latex: readoutLatex })
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-xs text-slate-600 leading-relaxed",
+			children: equationCaption
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimulationWorkspace, {
+		config: simConfig,
+		allSimulations: chapterSims,
+		onSelectSimulation: onChangeSimId,
+		onReset: handleReset,
+		displayOptions,
+		onChangeDisplayOptions: setDisplayOptions,
+		supportsAnimation: true,
+		isPlaying,
+		onTogglePlay: () => setIsPlaying((p) => !p),
+		animationSpeed: speed,
+		onChangeAnimationSpeed: setSpeed,
+		supportsResultantToggle: false,
+		supportsComponentsToggle: false,
+		leftControls,
+		centerCanvas: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmElectricFieldCanvas, {
+			mode: simConfig.id,
+			timeS,
+			displayOptions,
+			q1,
+			q2,
+			q0,
+			probeX,
+			probeY,
+			contCategory,
+			rodLineMode,
+			planarMode,
+			sphereMode,
+			totalQ,
+			geomSize,
+			probeDist,
+			dipoleSubmode,
+			dipCharge,
+			dipSep,
+			dipProbeR,
+			dipAngleDeg,
+			extMoment,
+			extE0,
+			extThetaDeg,
+			extGrad,
+			linesSubmode,
+			linesPreset,
+			showEquipotentials,
+			fluxE,
+			fluxArea,
+			fluxAngleDeg
+		}),
+		rightCalculations,
+		onNavigateTopic: onNavigateTopicTitle
+	});
+}
 // src/pages/Simulations/SimulationsPage.tsx
 function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 	const simConfig = getSimulationById(activeSimId);
-	const activeChapterId = simConfig?.chapterId === "em-math-tools" ? "em-math-tools" : simConfig?.chapterId === "em-intro" ? "em-intro" : simConfig?.chapterId === "variational-geometric-mechanics" ? "variational-geometric-mechanics" : simConfig?.chapterId === "oscillating-coupled-mechanics" ? "oscillating-coupled-mechanics" : simConfig?.chapterId === "contact-impact-mechanics" ? "contact-impact-mechanics" : simConfig?.chapterId === "advanced-rigid-body-dynamics" ? "advanced-rigid-body-dynamics" : simConfig?.chapterId === "celestial-mechanics" ? "celestial-mechanics" : simConfig?.chapterId === "molecular-dynamics" ? "molecular-dynamics" : simConfig?.chapterId === "numerical-methods" ? "numerical-methods" : simConfig?.chapterId === "statistical-mechanics" ? "statistical-mechanics" : simConfig?.chapterId === "special-relativity" ? "special-relativity" : simConfig?.chapterId === "continuum-mechanics" ? "continuum-mechanics" : simConfig?.chapterId === "nonlinear-dynamics-chaos" ? "nonlinear-dynamics-chaos" : simConfig?.chapterId === "perturbation-theory" ? "perturbation-theory" : simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
+	const activeChapterId = simConfig?.chapterId === "em-electric-field" ? "em-electric-field" : simConfig?.chapterId === "em-coulomb" ? "em-coulomb" : simConfig?.chapterId === "em-math-tools" ? "em-math-tools" : simConfig?.chapterId === "em-intro" ? "em-intro" : simConfig?.chapterId === "variational-geometric-mechanics" ? "variational-geometric-mechanics" : simConfig?.chapterId === "oscillating-coupled-mechanics" ? "oscillating-coupled-mechanics" : simConfig?.chapterId === "contact-impact-mechanics" ? "contact-impact-mechanics" : simConfig?.chapterId === "advanced-rigid-body-dynamics" ? "advanced-rigid-body-dynamics" : simConfig?.chapterId === "celestial-mechanics" ? "celestial-mechanics" : simConfig?.chapterId === "molecular-dynamics" ? "molecular-dynamics" : simConfig?.chapterId === "numerical-methods" ? "numerical-methods" : simConfig?.chapterId === "statistical-mechanics" ? "statistical-mechanics" : simConfig?.chapterId === "special-relativity" ? "special-relativity" : simConfig?.chapterId === "continuum-mechanics" ? "continuum-mechanics" : simConfig?.chapterId === "nonlinear-dynamics-chaos" ? "nonlinear-dynamics-chaos" : simConfig?.chapterId === "perturbation-theory" ? "perturbation-theory" : simConfig?.chapterId === "hamiltonian-mechanics" ? "hamiltonian-mechanics" : simConfig?.chapterId === "symmetry-conservation" ? "symmetry-conservation" : simConfig?.chapterId === "lagrangian-mechanics" ? "lagrangian-mechanics" : simConfig?.chapterId === "calculus-of-variations" ? "calculus-of-variations" : simConfig?.chapterId === "accelerating-frames" ? "accelerating-frames" : simConfig?.chapterId === "mechanical-waves" ? "mechanical-waves" : simConfig?.chapterId === "coupled-oscillations" ? "coupled-oscillations" : simConfig?.chapterId === "damped-forced-oscillations" ? "damped-forced-oscillations" : simConfig?.chapterId === "oscillations" ? "oscillations" : simConfig?.chapterId === "orbital-mechanics" ? "orbital-mechanics" : simConfig?.chapterId === "central-force-motion" ? "central-force-motion" : simConfig?.chapterId === "gravitation" ? "gravitation" : simConfig?.chapterId === "elasticity" ? "elasticity" : simConfig?.chapterId === "statics" ? "statics" : simConfig?.chapterId === "rigid-body-dynamics" ? "rigid-body-dynamics" : simConfig?.chapterId === "moment-of-inertia" ? "moment-of-inertia" : simConfig?.chapterId === "torque-angular-momentum" ? "torque-angular-momentum" : simConfig?.chapterId === "rotational-motion" ? "rotational-motion" : simConfig?.chapterId === "momentum" ? "momentum" : simConfig?.chapterId === "work-energy" ? "work-energy" : simConfig?.chapterId === "common-forces" ? "common-forces" : simConfig?.chapterId === "dynamics" ? "dynamics" : simConfig?.chapterId === "circular-motion" ? "circular-motion" : simConfig?.chapterId === "kinematics-2d" ? "kinematics-2d" : simConfig?.chapterId === "kinematics" ? "kinematics" : "vectors";
 	const activeChapter = getChapterById(activeChapterId);
 	const activeSubjectTitle = getSubjectById(activeChapter?.subjectId ?? "classical-mechanics")?.title ?? "Classical Mechanics";
-	const labHeading = activeChapterId === "em-math-tools" ? "Interactive E&M Mathematical Tools Lab" : activeChapterId === "em-intro" ? "Interactive Introduction to E&M Lab" : activeChapterId === "variational-geometric-mechanics" ? "Interactive Variational & Geometric Mechanics Lab" : activeChapterId === "oscillating-coupled-mechanics" ? "Interactive Oscillating & Coupled Systems Lab" : activeChapterId === "contact-impact-mechanics" ? "Interactive Contact and Impact Mechanics Lab" : activeChapterId === "advanced-rigid-body-dynamics" ? "Interactive Advanced Rigid-Body Dynamics Lab" : activeChapterId === "celestial-mechanics" ? "Interactive Celestial Mechanics Lab" : activeChapterId === "molecular-dynamics" ? "Interactive Classical Molecular Dynamics Lab" : activeChapterId === "numerical-methods" ? "Interactive Numerical Methods Lab" : activeChapterId === "statistical-mechanics" ? "Interactive Statistical Mechanics Lab" : activeChapterId === "special-relativity" ? "Interactive Special Relativity Lab" : activeChapterId === "continuum-mechanics" ? "Interactive Continuum Mechanics Lab" : activeChapterId === "nonlinear-dynamics-chaos" ? "Interactive Nonlinear Dynamics & Chaos Lab" : activeChapterId === "perturbation-theory" ? "Interactive Perturbation Theory Lab" : activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
+	const labHeading = activeChapterId === "em-electric-field" ? "Interactive Electric Field Lab" : activeChapterId === "em-coulomb" ? "Interactive Electric Charge & Coulomb's Law Lab" : activeChapterId === "em-math-tools" ? "Interactive E&M Mathematical Tools Lab" : activeChapterId === "em-intro" ? "Interactive Introduction to E&M Lab" : activeChapterId === "variational-geometric-mechanics" ? "Interactive Variational & Geometric Mechanics Lab" : activeChapterId === "oscillating-coupled-mechanics" ? "Interactive Oscillating & Coupled Systems Lab" : activeChapterId === "contact-impact-mechanics" ? "Interactive Contact and Impact Mechanics Lab" : activeChapterId === "advanced-rigid-body-dynamics" ? "Interactive Advanced Rigid-Body Dynamics Lab" : activeChapterId === "celestial-mechanics" ? "Interactive Celestial Mechanics Lab" : activeChapterId === "molecular-dynamics" ? "Interactive Classical Molecular Dynamics Lab" : activeChapterId === "numerical-methods" ? "Interactive Numerical Methods Lab" : activeChapterId === "statistical-mechanics" ? "Interactive Statistical Mechanics Lab" : activeChapterId === "special-relativity" ? "Interactive Special Relativity Lab" : activeChapterId === "continuum-mechanics" ? "Interactive Continuum Mechanics Lab" : activeChapterId === "nonlinear-dynamics-chaos" ? "Interactive Nonlinear Dynamics & Chaos Lab" : activeChapterId === "perturbation-theory" ? "Interactive Perturbation Theory Lab" : activeChapterId === "hamiltonian-mechanics" ? "Interactive Hamiltonian Mechanics Lab" : activeChapterId === "symmetry-conservation" ? "Interactive Symmetry & Conservation Laws Lab" : activeChapterId === "lagrangian-mechanics" ? "Interactive Lagrangian Mechanics Lab" : activeChapterId === "calculus-of-variations" ? "Interactive Calculus of Variations Lab" : activeChapterId === "accelerating-frames" ? "Interactive Dynamics in Accelerating Frames Lab" : activeChapterId === "mechanical-waves" ? "Interactive Mechanical Waves Lab" : activeChapterId === "coupled-oscillations" ? "Interactive Coupled Oscillations & Normal Modes Lab" : activeChapterId === "damped-forced-oscillations" ? "Interactive Damped & Forced Oscillations Lab" : activeChapterId === "oscillations" ? "Interactive Simple Harmonic Motion Lab" : activeChapterId === "orbital-mechanics" ? "Interactive Keplerian & Orbital Mechanics Lab" : activeChapterId === "central-force-motion" ? "Interactive Central-Force Motion Lab" : activeChapterId === "gravitation" ? "Interactive Newtonian Gravitation Lab" : activeChapterId === "elasticity" ? "Interactive Elasticity & Deformation Lab" : activeChapterId === "statics" ? "Interactive Statics Lab" : activeChapterId === "rigid-body-dynamics" ? "Interactive Rigid-Body Dynamics Lab" : activeChapterId === "moment-of-inertia" ? "Interactive Moment of Inertia Lab" : activeChapterId === "torque-angular-momentum" ? "Interactive Torque & Angular Momentum Lab" : activeChapterId === "rotational-motion" ? "Interactive Rotational Kinematics Lab" : activeChapterId === "momentum" ? "Interactive Momentum & Collisions Lab" : activeChapterId === "work-energy" ? "Interactive Work, Energy & Power Lab" : activeChapterId === "common-forces" ? "Interactive Common Forces Lab" : activeChapterId === "dynamics" ? "Interactive Newton's Laws Lab" : activeChapterId === "circular-motion" ? "Interactive Circular Motion Lab" : activeChapterId === "kinematics-2d" ? "Interactive 2D Kinematics Lab" : activeChapterId === "kinematics" ? "Interactive 1D Kinematics Lab" : "Interactive Vector Lab";
 	const handleNavigateTopicTitle = (topicTitle) => {
 		const matched = TOPICS.find((t) => t.title.toLowerCase() === topicTitle.toLowerCase());
 		if (matched) onNavigate("chapter", {
@@ -264100,6 +274645,18 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 								onClick: () => onChangeSimId("em-math-vector-calculus"),
 								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "em-math-tools" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
 								children: "E&M Ch. 2 · Math Tools"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("em-coulomb-charge-charging"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "em-coulomb" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "E&M Ch. 3 · Coulomb"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onChangeSimId("em-ef-point-superposition"),
+								className: `px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${activeChapterId === "em-electric-field" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+								children: "E&M Ch. 4 · Electric Field"
 							})
 						]
 					}),
@@ -264127,7 +274684,15 @@ function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }) {
 					})
 				]
 			})]
-		}), activeChapterId === "em-math-tools" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmMathToolsLab, {
+		}), activeChapterId === "em-electric-field" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmElectricFieldLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "em-coulomb" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmCoulombLab, {
+			activeSimId,
+			onChangeSimId,
+			onNavigateTopicTitle: handleNavigateTopicTitle
+		}) : activeChapterId === "em-math-tools" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmMathToolsLab, {
 			activeSimId,
 			onChangeSimId,
 			onNavigateTopicTitle: handleNavigateTopicTitle
@@ -264369,7 +274934,9 @@ function ResourcesPage({ onNavigate }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							if (res.id === "em-math-tools-lab-suite") onNavigate("simulations", { simId: "em-math-vector-calculus" });
+							if (res.id === "em-electric-field-lab-suite") onNavigate("simulations", { simId: "em-ef-point-superposition" });
+							else if (res.id === "em-coulomb-lab-suite") onNavigate("simulations", { simId: "em-coulomb-charge-charging" });
+							else if (res.id === "em-math-tools-lab-suite") onNavigate("simulations", { simId: "em-math-vector-calculus" });
 							else if (res.id === "em-intro-lab-suite") onNavigate("simulations", { simId: "em-intro-charge-conservation" });
 							else if (res.id === "variational-geometric-lab-suite") onNavigate("simulations", { simId: "vgm-action-geodesics" });
 							else if (res.id === "oscillating-coupled-lab-suite") onNavigate("simulations", { simId: "ocm-mathieu-parametric" });
@@ -264723,6 +275290,14 @@ function PracticePage({ initialQuestionId, initialChapterId }) {
 							{
 								id: "em-math-tools",
 								label: "E&M Ch. 2 · Math Tools"
+							},
+							{
+								id: "em-coulomb",
+								label: "E&M Ch. 3 · Coulomb"
+							},
+							{
+								id: "em-electric-field",
+								label: "E&M Ch. 4 · Electric Field"
 							}
 						].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",

@@ -87,6 +87,10 @@ import { EM_INTRO_TOPICS } from './subjects/electricityMagnetism/emIntro/topics'
 import { EM_INTRO_EXERCISES } from './subjects/electricityMagnetism/emIntro/exercises';
 import { EM_MATH_TOOLS_TOPICS } from './subjects/electricityMagnetism/emMathTools/topics';
 import { EM_MATH_TOOLS_EXERCISES } from './subjects/electricityMagnetism/emMathTools/exercises';
+import { EM_COULOMB_TOPICS } from './subjects/electricityMagnetism/emCoulomb/topics';
+import { EM_COULOMB_EXERCISES } from './subjects/electricityMagnetism/emCoulomb/exercises';
+import { EM_ELECTRIC_FIELD_TOPICS } from './subjects/electricityMagnetism/emElectricField/topics';
+import { EM_ELECTRIC_FIELD_EXERCISES } from './subjects/electricityMagnetism/emElectricField/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -185,10 +189,17 @@ export const SUBJECTS: SubjectItem[] = [
     title: 'Electricity and Magnetism',
     subtitle: 'Fields, Potential, Circuits & Maxwell’s Equations',
     description:
-      'Explore electric charge, Coulomb & Lorentz interactions, electromagnetic SI dimensions and vacuum constants, and relativistic field transformations.',
+      'Explore electric charge, Coulomb & Lorentz interactions, electric fields, continuous distributions, dipole mechanics, electric flux, and electromagnetic SI dimensions.',
     status: 'available',
-    chapterIds: ['em-intro', 'em-math-tools'],
-    resourceIds: ['em-foundations-text', 'em-intro-lab-suite', 'em-math-tools-lab-suite', 'em-problem-bank'],
+    chapterIds: ['em-intro', 'em-math-tools', 'em-coulomb', 'em-electric-field'],
+    resourceIds: [
+      'em-foundations-text',
+      'em-intro-lab-suite',
+      'em-math-tools-lab-suite',
+      'em-coulomb-lab-suite',
+      'em-electric-field-lab-suite',
+      'em-problem-bank',
+    ],
     accentColor: '#0284C7',
   },
   {
@@ -674,8 +685,8 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     authorOrSource: 'PhysicsKit Open Curriculum',
     type: 'Interactive Textbook',
     description:
-      'Structured visual derivations of charge conservation & quantization, vector calculus & curvilinear coordinates, Coulomb & Lorentz forces, electromagnetic SI dimensions, and boundary-value theorems.',
-    chapterIds: ['em-intro', 'em-math-tools'],
+      'Structured visual derivations of charge conservation & quantization, vector calculus & curvilinear coordinates, Coulomb & Lorentz forces, electric fields, continuous charge geometries, dipole dynamics, and electric flux.',
+    chapterIds: ['em-intro', 'em-math-tools', 'em-coulomb', 'em-electric-field'],
     status: 'available',
   },
   {
@@ -701,14 +712,36 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'em-coulomb-lab-suite',
+    subjectId: 'electricity-magnetism',
+    title: "Electric Charge & Coulomb's Law Lab",
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring charge quantization & friction/conduction/induction transfer, 2D vector superposition, continuous line/disk/sphere integrations, and electrostatic equilibrium & inkjet deflection.',
+    chapterIds: ['em-coulomb'],
+    status: 'available',
+  },
+  {
+    id: 'em-electric-field-lab-suite',
+    subjectId: 'electricity-magnetism',
+    title: 'Electric Field Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring multi-charge E-field superposition, continuous rod/ring/disk/line/sheet/sphere fields, electric dipole torque & gradient forces, and electric field lines & flux.',
+    chapterIds: ['em-electric-field'],
+    status: 'available',
+  },
+  {
     id: 'em-problem-bank',
     subjectId: 'electricity-magnetism',
     title: 'Electromagnetism Problem Companion',
     authorOrSource: 'PhysicsKit Assessment Bank',
     type: 'Problem Bank',
     description:
-      'Graded conceptual, numerical, and diagram exercises spanning charge foundations, vector calculus theorems, curvilinear coordinates, tensors, and boundary-value equations.',
-    chapterIds: ['em-intro', 'em-math-tools'],
+      'Graded conceptual, numerical, and diagram exercises spanning charge foundations, vector calculus theorems, Coulomb superposition, continuous charge distributions, dipole mechanics, and electric flux.',
+    chapterIds: ['em-intro', 'em-math-tools', 'em-coulomb', 'em-electric-field'],
     status: 'available',
   },
 ];
@@ -3405,6 +3438,146 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Mathematical Tools for Electromagnetism Practice Set',
         refId: 'em-math-tools',
+      },
+    ],
+  },
+  {
+    id: 'em-coulomb',
+    subjectId: 'electricity-magnetism',
+    resourceId: 'em-foundations-text',
+    number: 3,
+    title: "Electric Charge and Coulomb's Law",
+    summary:
+      'Explore electric charge properties, quantization, conservation, charging by friction/conduction/induction, scalar and vector Coulomb’s law, multi-charge superposition, continuous line/surface/volume integrations, electrostatic equilibrium, and industrial electrostatic applications.',
+    estimatedMinutes: 175,
+    status: 'available',
+    learningObjectives: [
+      'Explain charge quantization ($q = ne$), Lorentz frame invariance, scalar additivity, and closed-system charge conservation.',
+      'Contrast triboelectric friction, equipotential conduction sharing, and grounded electrostatic induction.',
+      'Apply vector Coulomb’s law and linear superposition across 2D and 3D point-charge clusters and symmetry axes.',
+      'Integrate continuous linear ($\\lambda$), surface ($\\sigma$), and volume ($\\rho$) charge distributions and solve electrostatic equilibrium and deflection applications.',
+    ],
+    keyEquations: [
+      {
+        label: 'Quantization & Conservation',
+        latex:
+          '{\\small \\begin{aligned} q &= n\\,e, \\quad \\sum_i q_{i,\\text{init}} = \\sum_j q_{j,\\text{final}} \\\\ \\frac{\\partial\\rho}{\\partial t} + \\nabla\\cdot\\mathbf{J} &= 0 \\end{aligned}}',
+        meaning: 'Free charges appear in exact integer quanta of e while global and local total charge never alter.',
+      },
+      {
+        label: "Vector Coulomb's Law & Superposition",
+        latex:
+          '{\\small \\mathbf{F}_{\\text{net}}(\\mathbf{r}_0) = \\frac{q_0}{4\\pi\\varepsilon_0}\\sum_{i=1}^N q_i \\frac{\\mathbf{r}_0 - \\mathbf{r}_i}{|\\mathbf{r}_0 - \\mathbf{r}_i|^3}}',
+        meaning: 'Sums independent inverse-square central force vectors across all discrete source charges.',
+      },
+      {
+        label: 'Continuous Charge Force Integral',
+        latex:
+          '{\\small \\begin{aligned} \\mathbf{F} &= \\frac{q_0}{4\\pi\\varepsilon_0}\\int \\frac{\\mathbf{r} - \\mathbf{r}\'}{|\\mathbf{r} - \\mathbf{r}\'|^3}\\,dq\' \\\\ dq\' &\\in \\{\\lambda\\,dl\',\\; \\sigma\\,dA\',\\; \\rho\\,dV\'\\} \\end{aligned}}',
+        meaning: 'Projects differential Coulomb elements into fixed components before integrating across rods, disks, and spheres.',
+      },
+      {
+        label: 'Equilibrium & Electrostatic Deflection',
+        latex:
+          '{\\small \\begin{aligned} x_{\\text{eq}} &= \\frac{d}{1 + \\sqrt{q_2/q_1}} \\\\ \\tan\\theta\\sin^2\\theta &= \\frac{k_e |q_1 q_2|}{4 m g L^2} \\\\ Y_{\\text{tot}} &= \\frac{q E L}{m v_0^2}\\left(\\frac{L}{2} + D\\right) \\end{aligned}}',
+        meaning: 'Governs collinear balance, hanging charged pendulums, and inkjet/precipitator beam steering.',
+      },
+    ],
+    topicIds: EM_COULOMB_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'em-coulomb-charge-charging',
+      'em-coulomb-point-superposition',
+      'em-coulomb-continuous-distributions',
+      'em-coulomb-equilibrium-apps',
+    ],
+    modules: [
+      ...EM_COULOMB_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-em-coulomb-lab',
+        kind: 'simulation',
+        title: "Interactive Electric Charge & Coulomb's Law Lab",
+        refId: 'em-coulomb-charge-charging',
+      },
+      {
+        id: 'mod-em-coulomb-practice',
+        kind: 'exercise-set',
+        title: "Electric Charge and Coulomb's Law Practice Set",
+        refId: 'em-coulomb',
+      },
+    ],
+  },
+  {
+    id: 'em-electric-field',
+    subjectId: 'electricity-magnetism',
+    resourceId: 'em-foundations-text',
+    number: 4,
+    title: 'Electric Field',
+    summary:
+      'Develop the local field paradigm from point charges and superposition through uniformly charged rods, rings, disks, infinite lines, plane sheets, spherical shells, electric dipoles in uniform and nonuniform fields, field line geometry, and electric flux.',
+    estimatedMinutes: 205,
+    status: 'available',
+    learningObjectives: [
+      'Define electric field intensity E = F/q0 and compute net field vectors by linear superposition over discrete point charges.',
+      'Integrate continuous charge geometries—finite rods, rings, disks, infinite lines, infinite sheets, and spheres—along symmetry axes.',
+      'Derive axial, equatorial, and polar electric dipole fields, uniform-field torque τ = p × E, and nonuniform gradient forces F = (p · ∇)E.',
+      'Interpret field-line rules, topological flux conservation, tilted-surface flux Φₑ = ∫ E · dA, and equipotential field visualization.',
+    ],
+    keyEquations: [
+      {
+        label: 'Electric Field Intensity & Superposition',
+        latex:
+          '{\\small \\begin{aligned} \\mathbf{E}(\\mathbf{r}) &= \\lim_{q_0\\to 0}\\frac{\\mathbf{F}}{q_0} \\\\ &= \\frac{1}{4\\pi\\varepsilon_0}\\sum_{i=1}^N q_i\\frac{\\mathbf{r}-\\mathbf{r}_i}{|\\mathbf{r}-\\mathbf{r}_i|^3} \\end{aligned}}',
+        meaning: 'Local force per unit positive test charge summed linearly over discrete source charges.',
+      },
+      {
+        label: 'Continuous Symmetry Benchmarks',
+        latex:
+          '{\\small \\begin{aligned} E_{\\text{ring}} &= \\frac{k_e Q z}{(z^2+R^2)^{3/2}}, \\quad E_{\\text{line}} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} \\\\ E_{\\text{disk}} &= \\frac{\\sigma}{2\\varepsilon_0}\\left(1-\\frac{z}{\\sqrt{z^2+R^2}}\\right), \\quad E_{\\text{sheet}} = \\frac{\\sigma}{2\\varepsilon_0} \\end{aligned}}',
+        meaning: 'Exact on-axis and asymptotic fields linking finite rings/disks to infinite plane sheets and wires.',
+      },
+      {
+        label: 'Dipole Field, Torque & Gradient Force',
+        latex:
+          '{\\small \\begin{aligned} \\mathbf{E}_{\\text{dip}} &= \\frac{p}{4\\pi\\varepsilon_0 r^3}(2\\cos\\theta\\,\\hat{\\mathbf{r}} + \\sin\\theta\\,\\hat{\\boldsymbol{\\theta}}) \\\\ \\boldsymbol{\\tau} &= \\mathbf{p}\\times\\mathbf{E}, \\quad U = -\\mathbf{p}\\cdot\\mathbf{E}, \\quad \\mathbf{F} = (\\mathbf{p}\\cdot\\nabla)\\mathbf{E} \\end{aligned}}',
+        meaning: 'Far-field 1/r³ dipole pattern, alignment torque in uniform fields, and net attraction in field gradients.',
+      },
+      {
+        label: 'Electric Flux & Field Line Topology',
+        latex:
+          '{\\small \\Phi_E = \\int_S \\mathbf{E}\\cdot d\\mathbf{A} = \\int_S E\\cos\\theta\\,dA, \\qquad \\Phi_{\\text{closed}} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}}',
+        meaning: 'Surface integral counting net field lines piercing oriented area elements and closed Gaussian enclosures.',
+      },
+    ],
+    topicIds: EM_ELECTRIC_FIELD_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'em-ef-point-superposition',
+      'em-ef-continuous-distributions',
+      'em-ef-dipole-dynamics',
+      'em-ef-lines-flux',
+    ],
+    modules: [
+      ...EM_ELECTRIC_FIELD_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-em-ef-lab',
+        kind: 'simulation',
+        title: 'Interactive Electric Field Lab',
+        refId: 'em-ef-point-superposition',
+      },
+      {
+        id: 'mod-em-ef-practice',
+        kind: 'exercise-set',
+        title: 'Electric Field Practice Set',
+        refId: 'em-electric-field',
       },
     ],
   },
@@ -8224,6 +8397,268 @@ export const SIMULATIONS: SimulationConfig[] = [
         'Negative interior charge gives positive curvature ∇²V > 0, creating a downward potential dip relative to surrounding walls.',
     },
   },
+  {
+    id: 'em-coulomb-charge-charging',
+    chapterId: 'em-coulomb',
+    title: 'Quantization, Conservation & Charging Mechanisms Lab',
+    shortTitle: 'Charge & Charging',
+    summary:
+      'Step electron imbalances along discrete Millikan quantum rungs q = n·e and compare triboelectric friction, equipotential sphere conduction, and grounded induction.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify discrete quantization q = n·e and electron mass shift Δm = −n m_e.',
+      'Track exact closed-system charge conservation across friction, unequal-radius conduction sharing, and grounded induction.',
+    ],
+    relatedTopics: [
+      'Electric charge',
+      'Properties of electric charge',
+      'Quantization of charge',
+      'Conservation of charge',
+      'Charging by friction',
+      'Charging by conduction',
+      'Charging by induction',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} q &= n\\,e \\\\ q_B\' &= \\frac{R_B}{R_A + R_B}(q_A + q_B) \\end{aligned}}',
+    quickCheck: {
+      prompt: 'When a +12 μC conducting sphere of radius R touches a neutral conducting sphere of radius 2R, how does total charge split at equilibrium?',
+      options: [
+        '+4 μC on the radius-R sphere and +8 μC on the radius-2R sphere so both reach equal potential V = k_e q / R',
+        '+6 μC on each sphere because charge always splits half-and-half regardless of radius',
+        '+12 μC stays on the original sphere',
+        '+9.6 μC on the radius-R sphere and +2.4 μC on the 2R sphere',
+      ],
+      correctIndex: 0,
+      explanation: 'Equating V_A = k_e q_A\'/R = V_B = k_e q_B\'/(2R) demands q_B\' = 2 q_A\', splitting +12 μC into +4 μC and +8 μC.',
+    },
+  },
+  {
+    id: 'em-coulomb-point-superposition',
+    chapterId: 'em-coulomb',
+    title: "Vector Coulomb's Law & Multi-Charge Superposition Lab",
+    shortTitle: 'Vector & Superposition',
+    summary:
+      'Adjust source charges q₁, q₂ and target position (x₀, y₀) to visualize pairwise force vectors F₁₀, F₂₀, parallelogram construction, and resultant F_net.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify inverse-square attenuation and automatic attractive/repulsive direction reversal from signed products q₁ q₀.',
+      'Observe lateral component cancellation on symmetry axes and vector parallelogram summation in 2D space.',
+    ],
+    relatedTopics: [
+      "Coulomb's law",
+      "Vector form of Coulomb's law",
+      'Superposition principle',
+      'Forces between multiple point charges',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\mathbf{F}_{10} &= \\frac{k_e q_1 q_0 (\\mathbf{r}_0 - \\mathbf{r}_1)}{|\\mathbf{r}_0 - \\mathbf{r}_1|^3} \\\\ \\mathbf{F}_{\\text{net}} &= \\mathbf{F}_{10} + \\mathbf{F}_{20} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'With q₁ = +4 μC at (−1.4, +1.0) m and q₂ = +4 μC at (−1.4, −1.0) m, where does F_net point when q₀ = +2 μC sits on the x-axis (y₀ = 0)?',
+      options: [
+        'Purely along +x̂ because symmetric vertical pushes F₁₀,y and F₂₀,y cancel identically',
+        'Purely along +ŷ toward the upper source charge',
+        'Zero everywhere along the x-axis',
+        'At 45 degrees above the x-axis',
+      ],
+      correctIndex: 0,
+      explanation: 'Mirror symmetry across y = 0 makes y-components equal and opposite, leaving only the doubled horizontal push along +x̂.',
+    },
+  },
+  {
+    id: 'em-coulomb-continuous-distributions',
+    chapterId: 'em-coulomb',
+    title: 'Continuous Charge Integration Lab (Line λ, Surface σ, Volume ρ)',
+    shortTitle: 'Continuous λ/σ/ρ',
+    summary:
+      'Compare numerical slice integration against closed-form Coulomb formulas for a finite charged rod, circular ring/disk, hollow spherical shell, and uniform solid sphere.',
+    dimension: '2D/3D',
+    learningObjectives: [
+      'See horizontal differential pairs dF_x cancel along a finite rod bisector while dF_y integrates cleanly.',
+      'Compare the axial ring peak at z = R/√2, constant near-sheet disk force, and Shell Theorem zero interior shell force vs. linear solid-sphere force.',
+    ],
+    relatedTopics: [
+      'Electric force in continuous charge distributions',
+      'Line charge distributions',
+      'Surface charge distributions',
+      'Volume charge distributions',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} F_{\\text{rod}} &= \\frac{k_e q_0 Q}{y\\sqrt{y^2 + (L/2)^2}} \\\\ F_{\\text{disk}} &= \\frac{q_0\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{|z|}{\\sqrt{R^2+z^2}}\\right) \\end{aligned}}',
+    quickCheck: {
+      prompt: 'Using the Shell Theorem slider in Sphere mode, how does force inside a hollow spherical shell (r < R) differ from inside a uniform solid sphere?',
+      options: [
+        'A hollow shell produces F = 0 everywhere inside (r < R), whereas a uniform solid sphere grows linearly F ∝ r from the center',
+        'Both produce zero force everywhere inside r < R',
+        'A hollow shell produces 1/r^2 force inside while a solid sphere produces zero',
+        'Both peak at infinity as r approaches zero',
+      ],
+      correctIndex: 0,
+      explanation: 'Zero charge lies enclosed inside r < R for a hollow shell (F = 0), whereas enclosed charge Q(r/R)^3 inside a solid sphere yields linear force F ∝ r.',
+    },
+  },
+  {
+    id: 'em-coulomb-equilibrium-apps',
+    chapterId: 'em-coulomb',
+    title: 'Electrostatic Equilibrium, Hanging Spheres & Inkjet Lab',
+    shortTitle: 'Equilibrium & Apps',
+    summary:
+      'Locate collinear 3-charge Earnshaw saddle equilibria, solve hanging charged pith-ball tension-Coulomb angles, and steer inkjet micro-droplets through deflection plates.',
+    dimension: '2D',
+    learningObjectives: [
+      'Locate zero-force balance points between same-sign and opposite-sign collinear source pairs.',
+      'Solve string-stabilized pith-ball angles and compute parabolic plate deflection + drift magnification.',
+    ],
+    relatedTopics: [
+      'Electrostatic equilibrium',
+      "Applications of Coulomb's law",
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} x_{\\text{eq}} &= \\frac{d}{1 + \\sqrt{q_2/q_1}} \\\\ Y_{\\text{tot}} &= \\frac{q E L}{m v_0^2}\\left(\\frac{L}{2} + D\\right) \\end{aligned}}',
+    quickCheck: {
+      prompt: 'In the inkjet plate deflection mode, what happens to final screen deflection Y_tot if horizontal droplet speed v₀ is doubled while field E stays fixed?',
+      options: [
+        'Y_tot shrinks to 1/4 of its prior value because deflection scales inversely with v₀²',
+        'Y_tot halves linearly with 1/v₀',
+        'Y_tot doubles because kinetic energy quadruples',
+        'Y_tot stays unchanged because transit distance L is constant',
+      ],
+      correctIndex: 0,
+      explanation: 'Transit time t = L/v₀ halves, so both y_exit ∝ t² and exit slope v_y/v₀ ∝ E L / v₀² shrink by factor 1/4.',
+    },
+  },
+  {
+    id: 'em-ef-point-superposition',
+    chapterId: 'em-electric-field',
+    title: 'Point Charge & Superposition Field Lab',
+    shortTitle: 'Point & Superposition E',
+    summary:
+      'Manipulate two source charges and a live test probe P on the xy-plane to inspect vector superposition, test-charge force F = q₀E, and equilibrium null points.',
+    dimension: '2D',
+    learningObjectives: [
+      'Relate electric field intensity E(r) to the force per unit positive test charge F = q₀E.',
+      'Compare individual source contributions E₁, E₂ with the net resultant field E_net and field magnitude contours.',
+    ],
+    relatedTopics: [
+      'Concept of electric field',
+      'Electric field intensity',
+      'Electric field due to a point charge',
+      'Electric field due to multiple charges',
+      'Superposition of electric fields',
+    ],
+    keyEquationLatex:
+      '{\\footnotesize \\begin{aligned} \\mathbf{E}_{\\text{net}} &= \\sum_{i=1}^2 \\frac{k_e q_i (\\mathbf{r}-\\mathbf{r}_i)}{|\\mathbf{r}-\\mathbf{r}_i|^3} \\\\ \\mathbf{F} &= q_0\\mathbf{E}_{\\text{net}} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'At a probe point P in a two-charge field, how does E_net change if you triple the positive test charge q₀ without moving q₁ or q₂?',
+      options: [
+        'E_net stays unchanged while force F triples',
+        'Both E_net and force F triple',
+        'E_net drops to 1/3 while force F stays constant',
+        'E_net reverses direction when q₀ exceeds q₁',
+      ],
+      correctIndex: 0,
+      explanation: 'Electric field intensity E depends solely on source charges and position; doubling or tripling test charge q₀ only scales F = q₀E.',
+    },
+  },
+  {
+    id: 'em-ef-continuous-distributions',
+    chapterId: 'em-electric-field',
+    title: 'Continuous Distributions Field Lab',
+    shortTitle: 'Continuous E-Fields',
+    summary:
+      'Switch between uniformly charged rod, ring, disk, infinite line, infinite plane sheet, and insulating/conducting sphere geometries to compare analytic field laws and axial profiles.',
+    dimension: '2D',
+    learningObjectives: [
+      'Compare finite rod, ring, and disk formulas against their infinite-line and infinite-sheet asymptotic limits.',
+      'Distinguish linear interior growth E ∝ r inside a uniform insulating sphere from 1/r² exterior falloff and conductor interior zero.',
+    ],
+    relatedTopics: [
+      'Electric field of continuous charge distributions',
+      'Electric field of a uniformly charged rod',
+      'Electric field of a circular ring',
+      'Electric field of a uniformly charged disk',
+      'Electric field of an infinite line charge',
+      'Electric field of an infinite plane sheet',
+      'Electric field of spherical charge distributions',
+    ],
+    keyEquationLatex:
+      '{\\footnotesize \\begin{aligned} E_{\\text{ring}} &= \\frac{k_e Q z}{(z^2+R^2)^{3/2}} \\\\ E_{\\text{disk}} &= \\frac{\\sigma}{2\\varepsilon_0}\\!\\left(1-\\frac{z}{\\sqrt{z^2+R^2}}\\right) \\\\ E_{\\text{line}} &= \\frac{\\lambda}{2\\pi\\varepsilon_0 r},\\; E_{\\text{in}} = \\frac{k_e Q r}{R^3} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'For a uniformly charged circular ring of radius R, at what axial distance z does |E_z| reach its maximum?',
+      options: [
+        'At z = R / √2 ≈ 0.707 R',
+        'At z = 0 right at the center of the ring',
+        'At z = R equal to the ring radius',
+        'At z = √2 R beyond the ring radius',
+      ],
+      correctIndex: 0,
+      explanation: 'Setting d/dz [z (z² + R²)⁻³/²] = 0 yields R² − 2z² = 0, giving z = R / √2.',
+    },
+  },
+  {
+    id: 'em-ef-dipole-dynamics',
+    chapterId: 'em-electric-field',
+    title: 'Electric Dipole Field, Torque & Gradient Lab',
+    shortTitle: 'Dipole & Torque',
+    summary:
+      'Inspect exact and far-field dipole vectors on axial, equatorial, and general polar angles, measure restoring torque τ = p × E in uniform fields, and observe gradient pull F = p ∂E/∂x.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify why axial dipole fields are twice as strong as equatorial dipole fields at equal distance r >> d.',
+      'Compute dipole torque τ = pE sinθ, potential energy U = −pE cosθ, and net translational pull in nonuniform field gradients.',
+    ],
+    relatedTopics: [
+      'Electric dipole',
+      'Electric field of a dipole',
+      'Electric field on axial and equatorial lines',
+      'Electric dipole in a uniform electric field',
+      'Electric dipole in a nonuniform electric field',
+    ],
+    keyEquationLatex:
+      '{\\footnotesize \\begin{aligned} E_{\\text{ax}} &\\approx \\frac{2k_e p}{r^3},\\quad E_{\\text{eq}} \\approx \\frac{k_e p}{r^3} \\\\ \\tau &= -pE\\sin\\theta,\\; U = -pE\\cos\\theta \\\\ F_x &= p\\cos\\theta\\,\\frac{\\partial E_x}{\\partial x} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'An electric dipole is oriented perpendicular to a uniform electric field (θ = 90°). What are the net force and net torque magnitude on it?',
+      options: [
+        'Net force is zero; torque magnitude is maximum (τ = pE)',
+        'Both net force and net torque are zero',
+        'Net force is qE along E; torque is zero',
+        'Potential energy U = −pE is at its minimum',
+      ],
+      correctIndex: 0,
+      explanation: 'Equal and opposite forces ±qE cancel in a uniform field (F_net = 0), while lever arm sin 90° = 1 maximizes torque τ = pE.',
+    },
+  },
+  {
+    id: 'em-ef-lines-flux',
+    chapterId: 'em-electric-field',
+    title: 'Field Lines, Equipotentials & Electric Flux Lab',
+    shortTitle: 'Field Lines & Flux',
+    summary:
+      'Trace streamlines and equipotential contours for asymmetric charge pairs (seeing field-line density rules and zero-crossing topology) or tilt a planar area element to measure electric flux Φₑ = E A cosθ.',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe how field lines originate on + charges, terminate on − charges in proportion to |q|, and cross equipotential contours orthogonally.',
+      'Relate tilted area projection A_eff = A cosθ directly to electric flux Φₑ = E A cosθ.',
+    ],
+    relatedTopics: [
+      'Electric field lines',
+      'Properties of electric field lines',
+      'Electric flux',
+      'Electric field visualization',
+    ],
+    keyEquationLatex:
+      '{\\footnotesize \\begin{aligned} \\Phi_E &= \\mathbf{E}\\cdot\\mathbf{A} = E A\\cos\\theta \\\\ \\frac{N_1}{N_2} &= \\frac{|q_1|}{|q_2|} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'If a flat square loop of area A is rotated until its plane lies parallel to a uniform electric field E, what is the electric flux Φₑ through it?',
+      options: [
+        'Zero, because the normal vector n̂ is at θ = 90° to E (cos 90° = 0)',
+        'Maximum (+EA), because the entire loop sits inside the field',
+        'Half maximum (0.5 EA)',
+        'Infinite, because field lines skim the whole surface',
+      ],
+      correctIndex: 0,
+      explanation: 'Flux counts field lines piercing the surface along its normal n̂; when the surface is edge-on (θ = 90°), zero lines pass through.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -8267,6 +8702,8 @@ export const TOPICS: TopicItem[] = [
   ...VARIATIONAL_GEOMETRIC_TOPICS,
   ...EM_INTRO_TOPICS,
   ...EM_MATH_TOOLS_TOPICS,
+  ...EM_COULOMB_TOPICS,
+  ...EM_ELECTRIC_FIELD_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -8309,6 +8746,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VARIATIONAL_GEOMETRIC_EXERCISES,
   ...EM_INTRO_EXERCISES,
   ...EM_MATH_TOOLS_EXERCISES,
+  ...EM_COULOMB_EXERCISES,
+  ...EM_ELECTRIC_FIELD_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

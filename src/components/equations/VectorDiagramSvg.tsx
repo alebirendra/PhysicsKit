@@ -174,6 +174,16 @@ import {
   EmMathToolsPracticeSvgContent,
   EmMathToolsTopicSvgContent,
 } from './EmMathToolsDiagrams';
+import {
+  EM_COULOMB_DIAGRAM_KINDS,
+  EmCoulombPracticeSvgContent,
+  EmCoulombTopicSvgContent,
+} from './EmCoulombDiagrams';
+import {
+  EM_ELECTRIC_FIELD_DIAGRAM_KINDS,
+  EmElectricFieldPracticeSvgContent,
+  EmElectricFieldTopicSvgContent,
+} from './EmElectricFieldDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1369,6 +1379,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isVariationalGeometric = VARIATIONAL_GEOMETRIC_DIAGRAM_KINDS.has(spec.kind);
   const isEmIntro = EM_INTRO_DIAGRAM_KINDS.has(spec.kind);
   const isEmMathTools = EM_MATH_TOOLS_DIAGRAM_KINDS.has(spec.kind);
+  const isEmCoulomb = EM_COULOMB_DIAGRAM_KINDS.has(spec.kind);
+  const isEmElectricField = EM_ELECTRIC_FIELD_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1463,6 +1475,10 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <EmIntroTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isEmMathTools ? (
           <EmMathToolsTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isEmCoulomb ? (
+          <EmCoulombTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isEmElectricField ? (
+          <EmElectricFieldTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1982,6 +1998,16 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'em-math-spherical-jacobian-q' ||
             diagram.kind === 'em-math-laplace-bvp-q') && (
             <EmMathToolsPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'em-coulomb-charging-spheres-q' ||
+            diagram.kind === 'em-coulomb-triangle-superposition-q' ||
+            diagram.kind === 'em-coulomb-hanging-equilibrium-q') && (
+            <EmCoulombPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'em-ef-superposition-triangle-q' ||
+            diagram.kind === 'em-ef-dipole-torque-q' ||
+            diagram.kind === 'em-ef-tilted-flux-q') && (
+            <EmElectricFieldPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

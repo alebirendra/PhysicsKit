@@ -41,6 +41,8 @@ import { OscillatingCoupledLab } from '../../simulations/oscillatingCoupled/Osci
 import { VariationalGeometricLab } from '../../simulations/variationalGeometric/VariationalGeometricLab';
 import { EmIntroLab } from '../../simulations/emIntro/EmIntroLab';
 import { EmMathToolsLab } from '../../simulations/emMathTools/EmMathToolsLab';
+import { EmCoulombLab } from '../../simulations/emCoulomb/EmCoulombLab';
+import { EmElectricFieldLab } from '../../simulations/emElectricField/EmElectricFieldLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -54,7 +56,11 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'em-math-tools'
+    simConfig?.chapterId === 'em-electric-field'
+      ? 'em-electric-field'
+      : simConfig?.chapterId === 'em-coulomb'
+      ? 'em-coulomb'
+      : simConfig?.chapterId === 'em-math-tools'
       ? 'em-math-tools'
       : simConfig?.chapterId === 'em-intro'
       ? 'em-intro'
@@ -137,7 +143,11 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
   const activeSubjectTitle =
     getSubjectById(activeChapter?.subjectId ?? 'classical-mechanics')?.title ?? 'Classical Mechanics';
   const labHeading =
-    activeChapterId === 'em-math-tools'
+    activeChapterId === 'em-electric-field'
+      ? 'Interactive Electric Field Lab'
+      : activeChapterId === 'em-coulomb'
+      ? "Interactive Electric Charge & Coulomb's Law Lab"
+      : activeChapterId === 'em-math-tools'
       ? 'Interactive E&M Mathematical Tools Lab'
       : activeChapterId === 'em-intro'
       ? 'Interactive Introduction to E&M Lab'
@@ -598,6 +608,24 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               E&amp;M Ch. 2 · Math Tools
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('em-coulomb-charge-charging')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'em-coulomb' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              E&amp;M Ch. 3 · Coulomb
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('em-ef-point-superposition')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'em-electric-field' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              E&amp;M Ch. 4 · Electric Field
+            </button>
           </div>
 
           <button
@@ -625,7 +653,19 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'em-math-tools' ? (
+      {activeChapterId === 'em-electric-field' ? (
+        <EmElectricFieldLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'em-coulomb' ? (
+        <EmCoulombLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'em-math-tools' ? (
         <EmMathToolsLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

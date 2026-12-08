@@ -1625,6 +1625,115 @@ test('searching "mathematical tools for electromagnetism", "divergence theorem",
   );
 });
 
+test('searching "coulomb", "charging by induction", "superposition principle", "line charge distributions", and "3.17" finds E&M Chapter 3 topics and simulations', () => {
+  const ch3Results = searchPhysicsContent("coulomb's law");
+  assert.ok(
+    ch3Results.some((r) => r.category === 'Chapter' && r.params?.chapterId === 'em-coulomb'),
+    'should find E&M Chapter 3 Electric Charge and Coulomb Law',
+  );
+
+  const indResults = searchPhysicsContent('charging by induction');
+  assert.ok(
+    indResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-coulomb-charging-induction'),
+    'should find Section 3.7 Charging by induction topic',
+  );
+  assert.ok(
+    indResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-coulomb-charge-charging'),
+    'should find em-coulomb-charge-charging simulation',
+  );
+
+  const supResults = searchPhysicsContent('superposition principle');
+  assert.ok(
+    supResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-coulomb-superposition'),
+    'should find Section 3.10 Superposition principle topic',
+  );
+  assert.ok(
+    supResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-coulomb-point-superposition'),
+    'should find em-coulomb-point-superposition simulation',
+  );
+
+  const lineResults = searchPhysicsContent('line charge distributions');
+  assert.ok(
+    lineResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-coulomb-line-charge'),
+    'should find Section 3.13 Line charge distributions topic',
+  );
+  assert.ok(
+    lineResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-coulomb-continuous-distributions'),
+    'should find em-coulomb-continuous-distributions simulation',
+  );
+
+  const eqResults = searchPhysicsContent('electrostatic equilibrium');
+  assert.ok(
+    eqResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-coulomb-electrostatic-equilibrium'),
+    'should find Section 3.16 Electrostatic equilibrium topic',
+  );
+  assert.ok(
+    eqResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-coulomb-equilibrium-apps'),
+    'should find em-coulomb-equilibrium-apps simulation',
+  );
+
+  const sec17Results = searchPhysicsContent('3.17');
+  assert.ok(
+    sec17Results.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-coulomb-applications'),
+    'should match Section 3.17 Applications of Coulomb law topic',
+  );
+});
+
+test('searching "electric field", "uniformly charged disk", "electric dipole", "electric flux", and "4.21" finds E&M Chapter 4 topics and simulations', () => {
+  const ch4Results = searchPhysicsContent('electric field');
+  assert.ok(
+    ch4Results.some((r) => r.category === 'Chapter' && r.params?.chapterId === 'em-electric-field'),
+    'should find E&M Chapter 4 Electric Field',
+  );
+
+  const supResults = searchPhysicsContent('superposition of electric fields');
+  assert.ok(
+    supResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-ef-superposition'),
+    'should find Section 4.5 Superposition of electric fields topic',
+  );
+  assert.ok(
+    supResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-ef-point-superposition'),
+    'should find em-ef-point-superposition simulation',
+  );
+
+  const diskResults = searchPhysicsContent('uniformly charged disk');
+  assert.ok(
+    diskResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-ef-charged-disk'),
+    'should find Section 4.9 Electric field of a uniformly charged disk topic',
+  );
+  assert.ok(
+    diskResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-ef-continuous-distributions'),
+    'should find em-ef-continuous-distributions simulation',
+  );
+
+  const dipoleResults = searchPhysicsContent('electric dipole in a uniform electric field');
+  assert.ok(
+    dipoleResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-ef-dipole-uniform'),
+    'should find Section 4.16 Electric dipole in a uniform electric field topic',
+  );
+  assert.ok(
+    dipoleResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-ef-dipole-dynamics'),
+    'should find em-ef-dipole-dynamics simulation',
+  );
+
+  const fluxResults = searchPhysicsContent('electric flux');
+  assert.ok(
+    fluxResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-ef-flux'),
+    'should find Section 4.20 Electric flux topic',
+  );
+  assert.ok(
+    fluxResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-ef-lines-flux'),
+    'should find em-ef-lines-flux simulation',
+  );
+
+  const sec21Results = searchPhysicsContent('4.21');
+  assert.ok(
+    sec21Results.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-ef-visualization'),
+    'should match Section 4.21 Electric field visualization topic',
+  );
+});
+
+
 
 
 

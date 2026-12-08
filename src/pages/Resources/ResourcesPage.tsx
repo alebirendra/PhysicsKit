@@ -64,7 +64,11 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'em-math-tools-lab-suite') {
+                  if (res.id === 'em-electric-field-lab-suite') {
+                    onNavigate('simulations', { simId: 'em-ef-point-superposition' });
+                  } else if (res.id === 'em-coulomb-lab-suite') {
+                    onNavigate('simulations', { simId: 'em-coulomb-charge-charging' });
+                  } else if (res.id === 'em-math-tools-lab-suite') {
                     onNavigate('simulations', { simId: 'em-math-vector-calculus' });
                   } else if (res.id === 'em-intro-lab-suite') {
                     onNavigate('simulations', { simId: 'em-intro-charge-conservation' });

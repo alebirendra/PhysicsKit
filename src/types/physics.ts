@@ -174,7 +174,15 @@ export type SimulationId =
   | 'em-math-vector-calculus'
   | 'em-math-coordinates'
   | 'em-math-delta-fourier-phasor'
-  | 'em-math-helmholtz-bvp';
+  | 'em-math-helmholtz-bvp'
+  | 'em-coulomb-charge-charging'
+  | 'em-coulomb-point-superposition'
+  | 'em-coulomb-continuous-distributions'
+  | 'em-coulomb-equilibrium-apps'
+  | 'em-ef-point-superposition'
+  | 'em-ef-continuous-distributions'
+  | 'em-ef-dipole-dynamics'
+  | 'em-ef-lines-flux';
 
 export interface Vector2D {
   x: number;
@@ -835,7 +843,45 @@ export interface TopicDiagramSpec {
     | 'em-math-tensors'
     | 'em-math-helmholtz'
     | 'em-math-bvp'
-    | 'em-math-laplace-poisson';
+    | 'em-math-laplace-poisson'
+    | 'em-coulomb-electric-charge'
+    | 'em-coulomb-charge-properties'
+    | 'em-coulomb-quantization'
+    | 'em-coulomb-conservation'
+    | 'em-coulomb-charging-friction'
+    | 'em-coulomb-charging-conduction'
+    | 'em-coulomb-charging-induction'
+    | 'em-coulomb-law-scalar'
+    | 'em-coulomb-law-vector'
+    | 'em-coulomb-superposition'
+    | 'em-coulomb-multiple-charges'
+    | 'em-coulomb-continuous-force'
+    | 'em-coulomb-line-charge'
+    | 'em-coulomb-surface-charge'
+    | 'em-coulomb-volume-charge'
+    | 'em-coulomb-electrostatic-equilibrium'
+    | 'em-coulomb-applications'
+    | 'em-ef-concept'
+    | 'em-ef-intensity'
+    | 'em-ef-point-charge'
+    | 'em-ef-multiple-charges'
+    | 'em-ef-superposition'
+    | 'em-ef-continuous-dist'
+    | 'em-ef-charged-rod'
+    | 'em-ef-circular-ring'
+    | 'em-ef-charged-disk'
+    | 'em-ef-infinite-line'
+    | 'em-ef-infinite-sheet'
+    | 'em-ef-spherical-dist'
+    | 'em-ef-dipole'
+    | 'em-ef-dipole-field'
+    | 'em-ef-dipole-axial-equatorial'
+    | 'em-ef-dipole-uniform'
+    | 'em-ef-dipole-nonuniform'
+    | 'em-ef-field-lines'
+    | 'em-ef-field-line-properties'
+    | 'em-ef-flux'
+    | 'em-ef-visualization';
   caption: string;
 }
 
@@ -1027,7 +1073,13 @@ export interface PracticeQuestion {
           | 'em-intro-relativistic-boost-q'
           | 'em-math-flux-gauss-q'
           | 'em-math-spherical-jacobian-q'
-          | 'em-math-laplace-bvp-q';
+          | 'em-math-laplace-bvp-q'
+          | 'em-coulomb-charging-spheres-q'
+          | 'em-coulomb-triangle-superposition-q'
+          | 'em-coulomb-hanging-equilibrium-q'
+          | 'em-ef-superposition-triangle-q'
+          | 'em-ef-dipole-torque-q'
+          | 'em-ef-tilted-flux-q';
         title: string;
       };
   options?: string[];

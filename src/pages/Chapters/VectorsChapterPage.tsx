@@ -47,7 +47,11 @@ export function VectorsChapterPage({
   const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
   const subjectTitle = getSubjectById(chapter.subjectId)?.title ?? 'Classical Mechanics';
   const labName =
-    chapter.id === 'em-math-tools'
+    chapter.id === 'em-electric-field'
+      ? 'Electric Field Lab'
+      : chapter.id === 'em-coulomb'
+      ? "Electric Charge & Coulomb's Law Lab"
+      : chapter.id === 'em-math-tools'
       ? 'E&M Math Tools Lab'
       : chapter.id === 'em-intro'
       ? 'Intro to E&M Lab'

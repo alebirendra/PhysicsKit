@@ -66,8 +66,10 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const variationalGeometricChapter = CHAPTERS.find((c) => c.id === 'variational-geometric-mechanics');
   const emIntroChapter = CHAPTERS.find((c) => c.id === 'em-intro');
   const emMathToolsChapter = CHAPTERS.find((c) => c.id === 'em-math-tools');
+  const emCoulombChapter = CHAPTERS.find((c) => c.id === 'em-coulomb');
+  const emElectricFieldChapter = CHAPTERS.find((c) => c.id === 'em-electric-field');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['em-intro-coulomb-lorentz', 'em-math-vector-calculus', 'em-math-coordinates', 'em-math-helmholtz-bvp'].includes(s.id),
+    ['em-ef-point-superposition', 'em-ef-continuous-distributions', 'em-ef-dipole-dynamics', 'em-ef-lines-flux'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -313,6 +315,18 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const emMathToolsProgressPct = emMathToolsChapter
     ? Math.round((emMathToolsDone / Math.max(1, emMathToolsChapter.topicIds.length)) * 100)
     : 0;
+  const emCoulombDone = emCoulombChapter
+    ? emCoulombChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const emCoulombProgressPct = emCoulombChapter
+    ? Math.round((emCoulombDone / Math.max(1, emCoulombChapter.topicIds.length)) * 100)
+    : 0;
+  const emElectricFieldDone = emElectricFieldChapter
+    ? emElectricFieldChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const emElectricFieldProgressPct = emElectricFieldChapter
+    ? Math.round((emElectricFieldDone / Math.max(1, emElectricFieldChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -331,7 +345,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Classical Mechanics (Vectors through Further Variational &amp; Geometric Mechanics) and Electricity and Magnetism (Chapters 1–2: Introduction &amp; Mathematical Tools for Electromagnetism).
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Classical Mechanics (Vectors through Further Variational &amp; Geometric Mechanics) and Electricity and Magnetism (Chapters 1–4: Intro, Mathematical Tools, Coulomb&apos;s Law, &amp; Electric Field).
           </p>
 
           {/* Hero Search Bar */}
@@ -411,6 +425,22 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <span>E&amp;M Ch. 2: Mathematical Tools</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-coulomb' })}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-sky-200 bg-sky-50/70 hover:bg-sky-50 text-sky-900 text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>E&amp;M Ch. 3: Charge &amp; Coulomb&apos;s Law</span>
+              <ArrowRight className="w-4 h-4 text-sky-600" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-electric-field' })}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-950 text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>E&amp;M Ch. 4: Electric Field</span>
+              <ArrowRight className="w-4 h-4 text-sky-700" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
@@ -456,7 +486,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: oscillatingCoupledChapter, pct: ocmProgressPct, unit: 'sections', featured: false },
             { ch: variationalGeometricChapter, pct: vgmProgressPct, unit: 'sections', featured: false },
             { ch: emIntroChapter, pct: emIntroProgressPct, unit: 'sections', featured: false },
-            { ch: emMathToolsChapter, pct: emMathToolsProgressPct, unit: 'sections', featured: true },
+            { ch: emMathToolsChapter, pct: emMathToolsProgressPct, unit: 'sections', featured: false },
+            { ch: emCoulombChapter, pct: emCoulombProgressPct, unit: 'sections', featured: false },
+            { ch: emElectricFieldChapter, pct: emElectricFieldProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -525,7 +557,11 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'em-math-tools'
+                    {sim.chapterId === 'em-electric-field'
+                      ? 'E&M Electric Field Lab'
+                      : sim.chapterId === 'em-coulomb'
+                      ? 'E&M Coulomb Lab'
+                      : sim.chapterId === 'em-math-tools'
                       ? 'E&M Math Tools Lab'
                       : sim.chapterId === 'em-intro'
                       ? 'Intro to E&M Lab'
