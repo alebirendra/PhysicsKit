@@ -189,6 +189,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'oscillating-coupled-mechanics', label: 'Ch. 37 · Osc. & Coupled' },
               { id: 'variational-geometric-mechanics', label: 'Ch. 38 · Variational & Geom.' },
               { id: 'em-intro', label: 'E&M Ch. 1 · Intro' },
+              { id: 'em-math-tools', label: 'E&M Ch. 2 · Math Tools' },
             ].map((ch) => (
               <button
                 key={ch.id}

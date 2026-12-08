@@ -64,7 +64,9 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
               <button
                 type="button"
                 onClick={() => {
-                  if (res.id === 'em-intro-lab-suite') {
+                  if (res.id === 'em-math-tools-lab-suite') {
+                    onNavigate('simulations', { simId: 'em-math-vector-calculus' });
+                  } else if (res.id === 'em-intro-lab-suite') {
                     onNavigate('simulations', { simId: 'em-intro-charge-conservation' });
                   } else if (res.id === 'variational-geometric-lab-suite') {
                     onNavigate('simulations', { simId: 'vgm-action-geodesics' });

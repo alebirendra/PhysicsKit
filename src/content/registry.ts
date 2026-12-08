@@ -85,6 +85,8 @@ import { VARIATIONAL_GEOMETRIC_TOPICS } from './subjects/classicalMechanics/vari
 import { VARIATIONAL_GEOMETRIC_EXERCISES } from './subjects/classicalMechanics/variationalGeometric/exercises';
 import { EM_INTRO_TOPICS } from './subjects/electricityMagnetism/emIntro/topics';
 import { EM_INTRO_EXERCISES } from './subjects/electricityMagnetism/emIntro/exercises';
+import { EM_MATH_TOOLS_TOPICS } from './subjects/electricityMagnetism/emMathTools/topics';
+import { EM_MATH_TOOLS_EXERCISES } from './subjects/electricityMagnetism/emMathTools/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -185,8 +187,8 @@ export const SUBJECTS: SubjectItem[] = [
     description:
       'Explore electric charge, Coulomb & Lorentz interactions, electromagnetic SI dimensions and vacuum constants, and relativistic field transformations.',
     status: 'available',
-    chapterIds: ['em-intro'],
-    resourceIds: ['em-foundations-text', 'em-intro-lab-suite', 'em-problem-bank'],
+    chapterIds: ['em-intro', 'em-math-tools'],
+    resourceIds: ['em-foundations-text', 'em-intro-lab-suite', 'em-math-tools-lab-suite', 'em-problem-bank'],
     accentColor: '#0284C7',
   },
   {
@@ -672,8 +674,8 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     authorOrSource: 'PhysicsKit Open Curriculum',
     type: 'Interactive Textbook',
     description:
-      'Structured visual derivations of charge conservation & quantization, Coulomb & Lorentz forces, electromagnetic SI dimensions, vacuum constants, and Lorentz field unification.',
-    chapterIds: ['em-intro'],
+      'Structured visual derivations of charge conservation & quantization, vector calculus & curvilinear coordinates, Coulomb & Lorentz forces, electromagnetic SI dimensions, and boundary-value theorems.',
+    chapterIds: ['em-intro', 'em-math-tools'],
     status: 'available',
   },
   {
@@ -688,14 +690,25 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'em-math-tools-lab-suite',
+    subjectId: 'electricity-magnetism',
+    title: 'Mathematical Tools for Electromagnetism Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories exploring Gauss/Stokes disk integral parity, orthogonal Cartesian/cylindrical/spherical metrics, Dirac delta/Fourier/phasor synthesis, and 2D Poisson/Laplace & Helmholtz decompositions.',
+    chapterIds: ['em-math-tools'],
+    status: 'available',
+  },
+  {
     id: 'em-problem-bank',
     subjectId: 'electricity-magnetism',
     title: 'Electromagnetism Problem Companion',
     authorOrSource: 'PhysicsKit Assessment Bank',
     type: 'Problem Bank',
     description:
-      'Graded conceptual, numerical, and diagram exercises spanning charge quantization, SI dimensions, vacuum impedance, and frame-dependent E–B fields.',
-    chapterIds: ['em-intro'],
+      'Graded conceptual, numerical, and diagram exercises spanning charge foundations, vector calculus theorems, curvilinear coordinates, tensors, and boundary-value equations.',
+    chapterIds: ['em-intro', 'em-math-tools'],
     status: 'available',
   },
 ];
@@ -3326,6 +3339,72 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Introduction to Electricity and Magnetism Practice Set',
         refId: 'em-intro',
+      },
+    ],
+  },
+  {
+    id: 'em-math-tools',
+    subjectId: 'electricity-magnetism',
+    resourceId: 'em-foundations-text',
+    number: 2,
+    title: 'Mathematical Tools for Electromagnetism',
+    summary:
+      'Master vector algebra and differentiation; gradient, divergence, curl, and Laplacian operators; line, surface, and volume integrals; Gauss, Stokes, and Green theorems; orthogonal cylindrical and spherical metrics; Dirac delta functions, Fourier harmonics, complex phasors, Levi-Civita tensors, Helmholtz decomposition, and Laplace/Poisson boundary-value problems.',
+    estimatedMinutes: 210,
+    status: 'available',
+    learningObjectives: [
+      'Apply dot, cross, and BAC–CAB triple vector identities along with gradient, divergence, curl, and Laplacian operators across electromagnetic fields.',
+      'Convert seamlessly between integral flux/circulation laws and local differential operators via Gauss’s Divergence Theorem, Stokes’ Theorem, and Green’s identities.',
+      'Construct orthogonal curvilinear scale factors (h₁, h₂, h₃) and differential operators in Cartesian, cylindrical (ρ, φ, z), and spherical (r, θ, φ) coordinates.',
+      'Use Dirac delta distributions, Fourier series/transforms, complex phasors, Levi-Civita tensors, Helmholtz decomposition, and uniqueness theorems to solve Laplace and Poisson BVPs.',
+    ],
+    keyEquations: [
+      {
+        label: 'Integral Theorems (Gauss & Stokes)',
+        latex: '\\iiint_{\\mathcal{V}} (\\nabla\\cdot\\mathbf{F})\\,d\\tau = \\oiint_{\\partial\\mathcal{V}} \\mathbf{F}\\cdot d\\mathbf{a}, \\qquad \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{a} = \\oint_{\\partial S} \\mathbf{F}\\cdot d\\mathbf{l}',
+        meaning: 'Bridges local source/vortex densities to closed-surface flux and loop circulation.',
+      },
+      {
+        label: 'Curvilinear Gradient & Volume Metric',
+        latex: '\\nabla V = \\sum_{i=1}^3 \\frac{1}{h_i}\\frac{\\partial V}{\\partial q_i}\\hat{e}_i, \\qquad d\\tau = h_1 h_2 h_3\\,dq_1\\,dq_2\\,dq_3',
+        meaning: 'Unifies Cartesian (1,1,1), cylindrical (1,ρ,1), and spherical (1,r,r sin θ) vector calculus.',
+      },
+      {
+        label: 'Dirac Delta & Poisson Kernel',
+        latex: '\\nabla^2\\!\\left(\\frac{1}{|\\mathbf{r}-\\mathbf{r}\'|}\\right) = -4\\pi\\delta^3(\\mathbf{r}-\\mathbf{r}\'), \\qquad \\delta(g(x)) = \\sum_k \\frac{\\delta(x-x_k)}{|g\'(x_k)|}',
+        meaning: 'Captures point-charge singularities rigorosly inside Poisson’s differential equation.',
+      },
+      {
+        label: 'Helmholtz & Laplace/Poisson PDEs',
+        latex: '\\mathbf{F} = -\\nabla U + \\nabla\\times\\mathbf{W}, \\qquad \\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}',
+        meaning: 'Guarantees unique field reconstruction from divergence, curl, and boundary conditions.',
+      },
+    ],
+    topicIds: EM_MATH_TOOLS_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'em-math-vector-calculus',
+      'em-math-coordinates',
+      'em-math-delta-fourier-phasor',
+      'em-math-helmholtz-bvp',
+    ],
+    modules: [
+      ...EM_MATH_TOOLS_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-em-math-tools-lab',
+        kind: 'simulation',
+        title: 'Interactive E&M Mathematical Tools Lab',
+        refId: 'em-math-vector-calculus',
+      },
+      {
+        id: 'mod-em-math-tools-practice',
+        kind: 'exercise-set',
+        title: 'Mathematical Tools for Electromagnetism Practice Set',
+        refId: 'em-math-tools',
       },
     ],
   },
@@ -8010,6 +8089,141 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Lorentz transformation mixes space and time components of F^{μν}, generating B′_⊥ = −(γ/c²)(v × E) whenever v is perpendicular to E.',
     },
   },
+  {
+    id: 'em-math-vector-calculus',
+    chapterId: 'em-math-tools',
+    title: 'Vector Calculus & Integral Theorems Lab',
+    shortTitle: 'Vector Calculus & Theorems',
+    summary:
+      'Explore equipotential contours, gradients, divergence, and curl across 2D vector fields while checking Gauss’s Divergence Theorem and Stokes’/Green’s Theorem directly over variable circular loops.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast irrotational source fields (∇·F > 0, ∇×F = 0) against divergence-free vortex fields (∇·F = 0, ∇×F ≠ 0).',
+      'Verify numerically that closed-loop normal flux matches integrated area divergence and tangential circulation matches integrated curl.',
+    ],
+    relatedTopics: [
+      'Gradient of scalar fields',
+      'Divergence of vector fields',
+      'Curl of vector fields',
+      "Divergence theorem (Gauss's theorem)",
+      "Stokes' theorem",
+      "Green's theorem",
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\oint_{\\partial D} \\mathbf{F}\\cdot\\hat{n}\\,ds &= \\iint_D (\\nabla\\cdot\\mathbf{F})\\,dA \\\\ \\oint_{\\partial D} \\mathbf{F}\\cdot d\\mathbf{l} &= \\iint_D (\\nabla\\times\\mathbf{F})_z\\,dA \\end{aligned}}',
+    quickCheck: {
+      prompt: 'For a pure vortex field F = k(−y x̂ + x ŷ) around a circular disk of radius R = 2 m, which integral theorem gives a nonzero value?',
+      options: [
+        'Stokes’/Green’s circulation integral ∮ F · dl = ∬ (∇ × F)_z dA = 8πk',
+        'Gauss’s flux integral ∮ F · n̂ ds = ∬ (∇ · F) dA',
+        'Both flux and circulation vanish identically',
+        'Neither theorem applies to closed disks',
+      ],
+      correctIndex: 0,
+      explanation:
+        'A swirling vortex has zero divergence (zero net outward flux) but constant curl (∇×F)_z = 2k, yielding circulation 2k(πR²) = 8πk.',
+    },
+  },
+  {
+    id: 'em-math-coordinates',
+    chapterId: 'em-math-tools',
+    title: 'Orthogonal Curvilinear Coordinates & Metrics Lab',
+    shortTitle: 'Curvilinear Coordinates',
+    summary:
+      'Rotate through Cartesian (x, y, z), cylindrical (ρ, φ, z), and spherical (r, θ, φ) coordinates to track local orthonormal triads, metric scale factors (h₁, h₂, h₃), and Jacobian volume factors.',
+    dimension: '3D',
+    learningObjectives: [
+      'Visualize how cylindrical (ρ̂, φ̂) and spherical (r̂, θ̂, φ̂) unit vectors rotate smoothly with position.',
+      'Calculate scale factors h₁, h₂, h₃ and volume Jacobians dτ = h₁h₂h₃ dq₁dq₂dq₃ at arbitrary angles.',
+    ],
+    relatedTopics: [
+      'Volume integrals',
+      'Orthogonal curvilinear coordinates',
+      'Cartesian coordinates',
+      'Cylindrical coordinates',
+      'Spherical coordinates',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} h_i &= \\left|\\frac{\\partial\\mathbf{r}}{\\partial q_i}\\right| \\\\ d\\tau &= h_1 h_2 h_3\\,dq_1\\,dq_2\\,dq_3 \\end{aligned}}',
+    quickCheck: {
+      prompt: 'As polar colatitude θ approaches 0° (the north +z pole) at fixed spherical radius r = 3 m, what happens to azimuthal scale factor h_φ = r sin θ?',
+      options: [
+        'h_φ shrinks to 0 because circles of constant latitude collapse onto the z-axis',
+        'h_φ grows to infinity',
+        'h_φ remains fixed at 3 m',
+        'h_r drops to zero while h_φ stays constant',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Azimuthal circles around the z-axis have radius ρ = r sin θ, which vanishes cleanly at the poles θ = 0 and θ = π.',
+    },
+  },
+  {
+    id: 'em-math-delta-fourier-phasor',
+    chapterId: 'em-math-tools',
+    title: 'Dirac Delta, Fourier Harmonics & Complex Phasors Lab',
+    shortTitle: 'Delta, Fourier & Phasors',
+    summary:
+      'Narrow a nascent Gaussian delta function δε(x − x₀) to verify unit area and sifting, synthesize square/sawtooth/triangle waveforms via orthogonal Fourier harmonics, and sum rotating complex phasors.',
+    dimension: '2D',
+    learningObjectives: [
+      'Confirm that shrinking ε concentrates δε(x − x₀) onto f(x₀) while δ(a(x − x₀)) divides the integral by |a|.',
+      'Inspect Gibbs overshoots and Parseval power convergence across harmonic order N, alongside Argand phasor addition.',
+    ],
+    relatedTopics: [
+      'Delta function and its properties',
+      'Fourier series and Fourier transforms',
+      'Complex numbers and phasors',
+    ],
+    keyEquationLatex:
+      '{\\footnotesize \\begin{aligned} \\int f(x)\\delta(x-x_0)\\,dx &= f(x_0) \\\\ E(t) &= \\operatorname{Re}[\\tilde{E}\\,e^{j\\omega t}] \\end{aligned}}',
+    quickCheck: {
+      prompt: 'When summing a truncated Fourier sine series for a discontinuous square wave, what happens near the jump as harmonics N increase?',
+      options: [
+        'Mean-square error and Parseval power converge smoothly, while an ~9% Gibbs overshoot spike narrows toward the jump',
+        'The overshoot grows linearly to infinity with N',
+        'Even harmonics dominate over odd harmonics',
+        'Total energy drops to zero as N grows',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Discontinuous jumps always exhibit the ~9% Gibbs overshoot peak right beside the discontinuity, even as integrated L² error shrinks to zero.',
+    },
+  },
+  {
+    id: 'em-math-helmholtz-bvp',
+    chapterId: 'em-math-tools',
+    title: 'Helmholtz Decomposition & Laplace/Poisson BVP Lab',
+    shortTitle: 'Helmholtz & BVP',
+    summary:
+      'Solve 2D Laplace (∇²V = 0) and Poisson (∇²V = −ρ/ε₀) boundary-value grids via iterative relaxation and decompose mixed vector fields into L²-orthogonal irrotational and solenoidal sectors.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify Laplace’s mean-value property inside a grounded cavity and see how interior charge ρ raises an electrostatic potential dome.',
+      'Adjust irrotational (−∇U) and solenoidal (∇×W) weights to verify exact orthogonality in Helmholtz decomposition.',
+    ],
+    relatedTopics: [
+      'Laplacian operator',
+      'Tensor notation',
+      'Helmholtz theorem',
+      'Boundary-value problems',
+      'Laplace and Poisson differential equations',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\mathbf{F} &= -\\nabla U + \\nabla\\times\\mathbf{W} \\\\ \\nabla^2 V &= -\\frac{\\rho}{\\varepsilon_0} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'When solving Laplace’s equation (ρ = 0) inside a square box with top plate at V_top = 16 V and three walls grounded at 0 V, what happens to center potential V_center if we also turn on negative interior charge ρ < 0?',
+      options: [
+        'V_center drops below the charge-free Laplace value of 4.0 V because ∇²V = −ρ/ε₀ > 0 pulls potential downward',
+        'V_center jumps above 16 V',
+        'V_center stays fixed at 4.0 V regardless of ρ',
+        'All four walls flip to 16 V',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Negative interior charge gives positive curvature ∇²V > 0, creating a downward potential dip relative to surrounding walls.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -8052,6 +8266,7 @@ export const TOPICS: TopicItem[] = [
   ...OSCILLATING_COUPLED_TOPICS,
   ...VARIATIONAL_GEOMETRIC_TOPICS,
   ...EM_INTRO_TOPICS,
+  ...EM_MATH_TOOLS_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -8093,6 +8308,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...OSCILLATING_COUPLED_EXERCISES,
   ...VARIATIONAL_GEOMETRIC_EXERCISES,
   ...EM_INTRO_EXERCISES,
+  ...EM_MATH_TOOLS_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

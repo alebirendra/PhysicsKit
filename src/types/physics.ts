@@ -170,7 +170,11 @@ export type SimulationId =
   | 'em-intro-charge-conservation'
   | 'em-intro-coulomb-lorentz'
   | 'em-intro-units-constants'
-  | 'em-intro-relativistic-fields';
+  | 'em-intro-relativistic-fields'
+  | 'em-math-vector-calculus'
+  | 'em-math-coordinates'
+  | 'em-math-delta-fourier-phasor'
+  | 'em-math-helmholtz-bvp';
 
 export interface Vector2D {
   x: number;
@@ -805,7 +809,33 @@ export interface TopicDiagramSpec {
     | 'em-intro-si-units'
     | 'em-intro-constants'
     | 'em-intro-micro-macro'
-    | 'em-intro-relativistic';
+    | 'em-intro-relativistic'
+    | 'em-math-scalars-vectors'
+    | 'em-math-vector-algebra'
+    | 'em-math-vector-diff'
+    | 'em-math-vector-int'
+    | 'em-math-gradient'
+    | 'em-math-divergence'
+    | 'em-math-curl'
+    | 'em-math-laplacian'
+    | 'em-math-line-integral'
+    | 'em-math-surface-integral'
+    | 'em-math-volume-integral'
+    | 'em-math-flux-circulation'
+    | 'em-math-divergence-theorem'
+    | 'em-math-stokes-theorem'
+    | 'em-math-greens-theorem'
+    | 'em-math-curvilinear'
+    | 'em-math-cartesian'
+    | 'em-math-cylindrical'
+    | 'em-math-spherical'
+    | 'em-math-delta-function'
+    | 'em-math-fourier'
+    | 'em-math-phasors'
+    | 'em-math-tensors'
+    | 'em-math-helmholtz'
+    | 'em-math-bvp'
+    | 'em-math-laplace-poisson';
   caption: string;
 }
 
@@ -994,7 +1024,10 @@ export interface PracticeQuestion {
           | 'vgm-hannay-holonomy-q'
           | 'em-intro-charge-transfer-q'
           | 'em-intro-coulomb-lorentz-q'
-          | 'em-intro-relativistic-boost-q';
+          | 'em-intro-relativistic-boost-q'
+          | 'em-math-flux-gauss-q'
+          | 'em-math-spherical-jacobian-q'
+          | 'em-math-laplace-bvp-q';
         title: string;
       };
   options?: string[];

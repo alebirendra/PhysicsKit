@@ -65,8 +65,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const oscillatingCoupledChapter = CHAPTERS.find((c) => c.id === 'oscillating-coupled-mechanics');
   const variationalGeometricChapter = CHAPTERS.find((c) => c.id === 'variational-geometric-mechanics');
   const emIntroChapter = CHAPTERS.find((c) => c.id === 'em-intro');
+  const emMathToolsChapter = CHAPTERS.find((c) => c.id === 'em-math-tools');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['arg-heavy-top-nutation', 'vgm-action-geodesics', 'em-intro-coulomb-lorentz', 'em-intro-relativistic-fields'].includes(s.id),
+    ['em-intro-coulomb-lorentz', 'em-math-vector-calculus', 'em-math-coordinates', 'em-math-helmholtz-bvp'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -306,6 +307,12 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const emIntroProgressPct = emIntroChapter
     ? Math.round((emIntroDone / Math.max(1, emIntroChapter.topicIds.length)) * 100)
     : 0;
+  const emMathToolsDone = emMathToolsChapter
+    ? emMathToolsChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const emMathToolsProgressPct = emMathToolsChapter
+    ? Math.round((emMathToolsDone / Math.max(1, emMathToolsChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -324,7 +331,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Classical Mechanics (Vectors through Further Variational &amp; Geometric Mechanics) and Electricity and Magnetism (starting with Chapter 1: Introduction to Electricity and Magnetism).
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Classical Mechanics (Vectors through Further Variational &amp; Geometric Mechanics) and Electricity and Magnetism (Chapters 1–2: Introduction &amp; Mathematical Tools for Electromagnetism).
           </p>
 
           {/* Hero Search Bar */}
@@ -396,6 +403,14 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <span>E&amp;M Ch. 1: Intro to Electricity &amp; Magnetism</span>
               <ArrowRight className="w-4 h-4 text-sky-600" aria-hidden="true" />
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-math-tools' })}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-50 text-blue-900 text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>E&amp;M Ch. 2: Mathematical Tools</span>
+              <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
@@ -440,7 +455,8 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: contactImpactChapter, pct: cimProgressPct, unit: 'sections', featured: false },
             { ch: oscillatingCoupledChapter, pct: ocmProgressPct, unit: 'sections', featured: false },
             { ch: variationalGeometricChapter, pct: vgmProgressPct, unit: 'sections', featured: false },
-            { ch: emIntroChapter, pct: emIntroProgressPct, unit: 'sections', featured: true },
+            { ch: emIntroChapter, pct: emIntroProgressPct, unit: 'sections', featured: false },
+            { ch: emMathToolsChapter, pct: emMathToolsProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -509,7 +525,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'em-intro'
+                    {sim.chapterId === 'em-math-tools'
+                      ? 'E&M Math Tools Lab'
+                      : sim.chapterId === 'em-intro'
                       ? 'Intro to E&M Lab'
                       : sim.chapterId === 'variational-geometric-mechanics'
                       ? 'Variational & Geometric Lab'

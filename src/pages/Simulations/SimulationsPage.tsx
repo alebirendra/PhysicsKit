@@ -40,6 +40,7 @@ import { ContactImpactLab } from '../../simulations/contactImpact/ContactImpactL
 import { OscillatingCoupledLab } from '../../simulations/oscillatingCoupled/OscillatingCoupledLab';
 import { VariationalGeometricLab } from '../../simulations/variationalGeometric/VariationalGeometricLab';
 import { EmIntroLab } from '../../simulations/emIntro/EmIntroLab';
+import { EmMathToolsLab } from '../../simulations/emMathTools/EmMathToolsLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -53,7 +54,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'em-intro'
+    simConfig?.chapterId === 'em-math-tools'
+      ? 'em-math-tools'
+      : simConfig?.chapterId === 'em-intro'
       ? 'em-intro'
       : simConfig?.chapterId === 'variational-geometric-mechanics'
       ? 'variational-geometric-mechanics'
@@ -134,7 +137,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
   const activeSubjectTitle =
     getSubjectById(activeChapter?.subjectId ?? 'classical-mechanics')?.title ?? 'Classical Mechanics';
   const labHeading =
-    activeChapterId === 'em-intro'
+    activeChapterId === 'em-math-tools'
+      ? 'Interactive E&M Mathematical Tools Lab'
+      : activeChapterId === 'em-intro'
       ? 'Interactive Introduction to E&M Lab'
       : activeChapterId === 'variational-geometric-mechanics'
       ? 'Interactive Variational & Geometric Mechanics Lab'
@@ -584,6 +589,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               E&amp;M Ch. 1 · Intro
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('em-math-vector-calculus')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'em-math-tools' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              E&amp;M Ch. 2 · Math Tools
+            </button>
           </div>
 
           <button
@@ -611,7 +625,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'em-intro' ? (
+      {activeChapterId === 'em-math-tools' ? (
+        <EmMathToolsLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'em-intro' ? (
         <EmIntroLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

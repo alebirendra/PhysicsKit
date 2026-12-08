@@ -1571,6 +1571,61 @@ test('searching "electricity and magnetism", "quantization", "lorentz", "constan
   );
 });
 
+test('searching "mathematical tools for electromagnetism", "divergence theorem", "spherical coordinates", "dirac delta", and "2.26" finds E&M Chapter 2 topics and simulations', () => {
+  const chapterResults = searchPhysicsContent('mathematical tools for electromagnetism');
+  assert.ok(
+    chapterResults.some((r) => r.category === 'Chapter' && r.params?.chapterId === 'em-math-tools'),
+    'should find E&M Chapter 2 Mathematical Tools for Electromagnetism',
+  );
+
+  const gaussResults = searchPhysicsContent('divergence theorem');
+  assert.ok(
+    gaussResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-math-divergence-theorem'),
+    'should find Section 2.13 Divergence theorem topic',
+  );
+  assert.ok(
+    gaussResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-math-vector-calculus'),
+    'should find em-math-vector-calculus simulation',
+  );
+
+  const sphericalResults = searchPhysicsContent('spherical coordinates');
+  assert.ok(
+    sphericalResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-math-spherical'),
+    'should find Section 2.19 Spherical coordinates topic',
+  );
+  assert.ok(
+    sphericalResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-math-coordinates'),
+    'should find em-math-coordinates simulation',
+  );
+
+  const deltaResults = searchPhysicsContent('dirac delta');
+  assert.ok(
+    deltaResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-math-delta-function'),
+    'should find Section 2.20 Delta function topic',
+  );
+  assert.ok(
+    deltaResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-math-delta-fourier-phasor'),
+    'should find em-math-delta-fourier-phasor simulation',
+  );
+
+  const poissonResults = searchPhysicsContent('laplace poisson');
+  assert.ok(
+    poissonResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-math-laplace-poisson'),
+    'should match Section 2.26 Laplace and Poisson differential equations topic via laplace poisson',
+  );
+  assert.ok(
+    poissonResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-math-helmholtz-bvp'),
+    'should find em-math-helmholtz-bvp simulation',
+  );
+
+  const sec26Results = searchPhysicsContent('2.26');
+  assert.ok(
+    sec26Results.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-math-laplace-poisson'),
+    'should match Section 2.26 Laplace and Poisson differential equations topic',
+  );
+});
+
+
 
 
 
