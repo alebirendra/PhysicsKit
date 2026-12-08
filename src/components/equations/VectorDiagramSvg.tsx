@@ -159,6 +159,11 @@ import {
   OscillatingCoupledPracticeSvgContent,
   OscillatingCoupledTopicSvgContent,
 } from './OscillatingCoupledDiagrams';
+import {
+  VARIATIONAL_GEOMETRIC_DIAGRAM_KINDS,
+  VariationalGeometricPracticeSvgContent,
+  VariationalGeometricTopicSvgContent,
+} from './VariationalGeometricDiagrams';
 
 interface TopicDiagramSvgProps {
   spec: TopicDiagramSpec;
@@ -1351,6 +1356,7 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
   const isAdvancedRigidBody = ADVANCED_RIGID_BODY_DIAGRAM_KINDS.has(spec.kind);
   const isContactImpact = CONTACT_IMPACT_DIAGRAM_KINDS.has(spec.kind);
   const isOscillatingCoupled = OSCILLATING_COUPLED_DIAGRAM_KINDS.has(spec.kind);
+  const isVariationalGeometric = VARIATIONAL_GEOMETRIC_DIAGRAM_KINDS.has(spec.kind);
 
   return (
     <figure className="rounded-lg border border-slate-200 bg-white p-3">
@@ -1439,6 +1445,8 @@ export function TopicDiagramSvg({ spec }: TopicDiagramSvgProps) {
           <ContactImpactTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : isOscillatingCoupled ? (
           <OscillatingCoupledTopicSvgContent kind={spec.kind} w={w} h={h} />
+        ) : isVariationalGeometric ? (
+          <VariationalGeometricTopicSvgContent kind={spec.kind} w={w} h={h} />
         ) : spec.kind === 'scalar-vs-vector' ? (
           <>
             <text x="24" y="34" fontSize="11" fontWeight="600" fill="#475569">
@@ -1943,6 +1951,11 @@ export function PracticeDiagramSvg({ diagram }: { diagram: NonNullable<PracticeQ
             diagram.kind === 'ocm-duffing-vdp-q' ||
             diagram.kind === 'ocm-floquet-unit-circle-q') && (
             <OscillatingCoupledPracticeSvgContent diagram={diagram} />
+          )}
+          {(diagram.kind === 'vgm-jacobi-metric-q' ||
+            diagram.kind === 'vgm-routhian-effective-q' ||
+            diagram.kind === 'vgm-hannay-holonomy-q') && (
+            <VariationalGeometricPracticeSvgContent diagram={diagram} />
           )}
         </svg>
       </div>

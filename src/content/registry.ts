@@ -81,6 +81,8 @@ import { CONTACT_IMPACT_TOPICS } from './subjects/classicalMechanics/contactImpa
 import { CONTACT_IMPACT_EXERCISES } from './subjects/classicalMechanics/contactImpact/exercises';
 import { OSCILLATING_COUPLED_TOPICS } from './subjects/classicalMechanics/oscillatingCoupled/topics';
 import { OSCILLATING_COUPLED_EXERCISES } from './subjects/classicalMechanics/oscillatingCoupled/exercises';
+import { VARIATIONAL_GEOMETRIC_TOPICS } from './subjects/classicalMechanics/variationalGeometric/topics';
+import { VARIATIONAL_GEOMETRIC_EXERCISES } from './subjects/classicalMechanics/variationalGeometric/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -128,6 +130,7 @@ export const SUBJECTS: SubjectItem[] = [
       'advanced-rigid-body-dynamics',
       'contact-impact-mechanics',
       'oscillating-coupled-mechanics',
+      'variational-geometric-mechanics',
     ],
     resourceIds: [
       'cm-foundations-text',
@@ -168,6 +171,7 @@ export const SUBJECTS: SubjectItem[] = [
       'advanced-rigid-body-lab-suite',
       'contact-impact-lab-suite',
       'oscillating-coupled-lab-suite',
+      'variational-geometric-lab-suite',
       'cm-problem-bank',
     ],
     accentColor: '#2563EB',
@@ -227,7 +231,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Interactive Textbook',
     description:
       'A structured, intuition-first interactive textbook pairing geometric diagrams with live parameter labs and worked derivations.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics', 'oscillating-coupled-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics', 'oscillating-coupled-mechanics', 'variational-geometric-mechanics'],
     status: 'available',
   },
   {
@@ -638,6 +642,17 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     status: 'available',
   },
   {
+    id: 'variational-geometric-lab-suite',
+    subjectId: 'classical-mechanics',
+    title: 'Variational & Geometric Mechanics Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive geometric mechanics laboratories exploring Hamilton fixed-endpoint stationary action and Jacobi–Maupertuis conformal geodesics, Routhian cyclic reduction and quotient shape wells, symplectic 2-form area preservation vs. Lie–Poisson Casimir rigid-body flow, and Liouville–Arnold invariant tori with Hannay/Foucault geometric phases.',
+    chapterIds: ['variational-geometric-mechanics'],
+    status: 'available',
+  },
+  {
     id: 'cm-problem-bank',
     subjectId: 'classical-mechanics',
     title: 'Applied Mechanics Problem Companion',
@@ -645,7 +660,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     type: 'Problem Bank',
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
-    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics', 'oscillating-coupled-mechanics'],
+    chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics', 'oscillating-coupled-mechanics', 'variational-geometric-mechanics'],
     status: 'available',
   },
 ];
@@ -3144,6 +3159,72 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Oscillating and Coupled Systems Practice Set',
         refId: 'oscillating-coupled-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'variational-geometric-mechanics',
+    subjectId: 'classical-mechanics',
+    resourceId: 'cm-foundations-text',
+    number: 38,
+    title: 'Further Variational and Geometric Mechanics',
+    summary:
+      'Unify Hamilton, Maupertuis, and Jacobi variational principles with Routhian reduction on quotient configuration spaces, symplectic 2-form geometry, degenerate Lie–Poisson manifolds, Liouville–Arnold integrability in action-angle tori, Hannay geometric holonomy, and rigid-body Montgomery phases.',
+    estimatedMinutes: 145,
+    status: 'available',
+    learningObjectives: [
+      'Contrast Hamilton’s isochronous fixed-endpoint action δS = 0 with Maupertuis’ isoenergetic abbreviated action ΔW = 0 and Jacobi’s Riemannian geodesic metric.',
+      'Reduce symmetric Lagrangians via the partial Routhian transform onto quotient shape spaces Q/G with effective potentials and mechanical connection curvature.',
+      'Formulate Hamiltonian evolution via closed nondegenerate symplectic 2-forms ω = dq ∧ dp and degenerate Lie–Poisson brackets foliated by Casimir invariants.',
+      'Solve completely integrable systems in action-angle tori (I, θ) and compute adiabatic Hannay–Foucault and rigid-body Montgomery geometric phases.',
+    ],
+    keyEquations: [
+      {
+        label: "Jacobi–Maupertuis Geodesic Metric",
+        latex: 'ds_{\\text{J}}^2 = 2\\bigl(E - V(\\mathbf{q})\\bigr)\\,a_{ij}(\\mathbf{q})\\,dq^i dq^j, \\quad \\delta\\int ds_{\\text{J}} = 0',
+        meaning: 'Geometrizes conservative dynamics into curvature geodesics on the Hill region {q : V(q) < E}.',
+      },
+      {
+        label: 'Routhian Partial Legendre Transform',
+        latex: 'R(q, \\dot{q}; \\mu) = L - \\mu_a \\dot{\\psi}^a, \\quad \\frac{d}{dt}\\frac{\\partial R}{\\partial \\dot{q}} - \\frac{\\partial R}{\\partial q} = 0',
+        meaning: 'Eliminates cyclic velocities in favor of conserved Noether momenta μ_a.',
+      },
+      {
+        label: 'Symplectic Form & Lie–Poisson Bracket',
+        latex: '\\iota_{X_H}\\omega = dH \\;(\\omega = dq \\wedge dp), \\quad \\dot{\\mathbf{\\Pi}} = \\mathbf{\\Pi} \\times \\mathbf{I}^{-1}\\mathbf{\\Pi}',
+        meaning: 'Preserves oriented phase-space area (det F = 1) and Casimir spheres ||Π||² = C.',
+      },
+      {
+        label: 'Action-Angle Tori & Hannay Holonomy',
+        latex: 'I_k = \\frac{1}{2\\pi}\\oint p\\,dq, \\quad \\Delta\\Phi_{\\text{geom}} = -\\Omega_{\\text{solid}} = -2\\pi(1 - \\cos\\theta_0)',
+        meaning: 'Integrable motion winds linearly on invariant tori while closed loops shift angle by a purely geometric solid angle.',
+      },
+    ],
+    topicIds: VARIATIONAL_GEOMETRIC_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'vgm-action-geodesics',
+      'vgm-routhian-reduction',
+      'vgm-symplectic-poisson',
+      'vgm-action-angle-phases',
+    ],
+    modules: [
+      ...VARIATIONAL_GEOMETRIC_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-vgm-lab',
+        kind: 'simulation',
+        title: 'Interactive Variational & Geometric Mechanics Lab',
+        refId: 'vgm-action-geodesics',
+      },
+      {
+        id: 'mod-vgm-practice',
+        kind: 'exercise-set',
+        title: 'Variational and Geometric Mechanics Practice Set',
+        refId: 'variational-geometric-mechanics',
       },
     ],
   },
@@ -7581,6 +7662,128 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Because |μ| = 0.82 < 1, deviations shrink by 18% per drive period while rotating in angle on the Poincaré section.',
     },
   },
+  {
+    id: 'vgm-action-geodesics',
+    chapterId: 'variational-geometric-mechanics',
+    title: "Hamilton Action & Jacobi–Maupertuis Geodesics Lab",
+    shortTitle: 'Action & Geodesics',
+    summary:
+      'Compare Hamilton’s fixed-endpoint stationary action S(ε) across trial paths against Jacobi–Maupertuis Riemannian geodesics curving through potential wells.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify directly that any nonzero fixed-endpoint perturbation ε ≠ 0 raises Hamilton’s action S(ε) above the exact trajectory extremum.',
+      'Observe how increasing (E − V(q)) acts as a mechanical refractive index n(q) = √(2m(E − V)), deflecting Jacobi geodesics toward potential minima.',
+    ],
+    relatedTopics: [
+      "Hamilton's principle",
+      "Maupertuis' principle",
+      "Jacobi's principle",
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\delta \\int L\\,dt &= 0 \\\\ ds_{\\text{J}}^2 &= 2(E - V)\\,a_{ij}dq^i dq^j \\end{aligned}}',
+    quickCheck: {
+      prompt: 'How do Jacobi’s principle and Maupertuis’ principle eliminate explicit time t from the variational determination of an orbit’s shape?',
+      options: [
+        'They hold total energy E fixed along competing curves so ds_J = √(2m(E − V)) ds defines a purely spatial geodesic metric',
+        'They require endpoint travel time t₂ − t₁ to remain fixed while varying energy E',
+        'They replace kinetic energy T with zero throughout phase space',
+        'They assume potential energy V(q) depends explicitly on velocity q̇',
+      ],
+      correctIndex: 0,
+      explanation: 'Fixing energy E reduces spatial trajectories to unparameterized Riemannian geodesics minimizing Jacobi arc length ∫ ds_J.',
+    },
+  },
+  {
+    id: 'vgm-routhian-reduction',
+    chapterId: 'variational-geometric-mechanics',
+    title: 'Routhian Cyclic Reduction & Quotient Shape Space Lab',
+    shortTitle: 'Routhian Reduction',
+    summary:
+      'Freeze cyclic angular momentum p_ψ = μ via a partial Legendre transform to collapse 2-DOF orbital and spherical-pendulum motion onto 1D shape wells V_eff(q; μ).',
+    dimension: '2D',
+    learningObjectives: [
+      'Observe how larger conserved cyclic momentum p_ψ deepens or lifts the centrifugal barrier μ²/(2mq²) and shifts the equilibrium radius q_min.',
+      'Track full cyclic coordinate reconstruction ψ(t) = ∫ −(∂R/∂μ) dt driven directly by reduced 1D radial oscillations.',
+    ],
+    relatedTopics: [
+      'Routhian reduction',
+      'Reduced configuration spaces',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} R(q, \\dot{q}; \\mu) &= L - \\mu\\dot{\\psi} \\\\ V_{\\text{eff}}(q) &= V(q) + \\frac{\\mu^2}{2 m(q)} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'After forming the Routhian R(r, ṙ; μ) = ½ m ṙ² − V_eff(r; μ) for central-force motion, how many second-order differential equations remain to solve for radial motion?',
+      options: [
+        'Just one reduced Euler–Lagrange equation in shape coordinate r(t), followed by simple time quadrature for cyclic angle θ(t)',
+        'Four coupled nonlinear phase-space equations',
+        'Two independent equations with time-varying angular momentum μ(t)',
+        'Zero differential equations since r(t) must remain constant for all energies E',
+      ],
+      correctIndex: 0,
+      explanation: 'Routhian reduction decouples cyclic symmetry angle θ into an explicit integral θ̇ = μ/(mr²) once 1D shape motion r(t) is solved.',
+    },
+  },
+  {
+    id: 'vgm-symplectic-poisson',
+    chapterId: 'variational-geometric-mechanics',
+    title: 'Symplectic 2-Form & Lie–Poisson Rigid-Body Lab',
+    shortTitle: 'Symplectic & Poisson',
+    summary:
+      'Test symplectic phase-space area conservation ω = dq ∧ dp (Verlet vs. explicit Euler) alongside 3D Lie–Poisson rigid-body orbits on Casimir angular-momentum spheres.',
+    dimension: '2D',
+    learningObjectives: [
+      'Contrast exact symplectic determinant preservation (Ω(t)/Ω₀ = 1.000) against artificial phase-area inflation under explicit Euler.',
+      'Verify Casimir invariant conservation ||Π||² = const on the Lie–Poisson sphere and see intermediate-axis saddle instability.',
+    ],
+    relatedTopics: [
+      'Symplectic geometry',
+      'Poisson manifolds',
+      'Applications to rigid-body dynamics',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\iota_{X_H}\\omega &= dH, \\;\\det\\mathbf{F}=1 \\\\ \\dot{\\mathbf{\\Pi}} &= \\mathbf{\\Pi} \\times \\mathbf{I}^{-1}\\mathbf{\\Pi} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'Why do Lie–Poisson trajectories of a torque-free rigid body stay strictly confined to spheres ||Π||² = const in ℝ³?',
+      options: [
+        'C(Π) = ||Π||² is a Casimir invariant of the so(3)* bracket ({C, f} = 0 for all f), foliating ℝ³ into 2D symplectic leaves',
+        'External aerodynamic drag damps the magnitude of angular momentum onto a single sphere',
+        'Symplectic geometry prohibits any 3D motion from preserving kinetic energy H',
+        'Principal moments of inertia I₁, I₂, I₃ are forced equal inside Poisson manifolds',
+      ],
+      correctIndex: 0,
+      explanation: 'Because C = ||Π||² lies in the null space of the Lie–Poisson tensor, dC/dt = {C, H} = 0 identically for every Hamiltonian H(Π).',
+    },
+  },
+  {
+    id: 'vgm-action-angle-phases',
+    chapterId: 'variational-geometric-mechanics',
+    title: 'Action-Angle Tori & Hannay Geometric Phases Lab',
+    shortTitle: 'Action-Angle & Phases',
+    summary:
+      'Explore rational vs. quasi-periodic winding on Liouville–Arnold invariant tori (I, θ) alongside Foucault–Hannay spherical parallel-transport holonomy.',
+    dimension: '2D',
+    learningObjectives: [
+      'Distinguish periodic torus orbits (rational ω₁/ω₂) from ergodic quasi-periodic orbits that densely fill T² when ω₁/ω₂ is irrational.',
+      'Measure spherical holonomy ΔΦ = −2π(1 − cos θ₀) around closed latitude cones and confirm independence from loop traversal rate.',
+    ],
+    relatedTopics: [
+      'Integrability and action-angle coordinates',
+      'Geometric phases',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} I_k &= \\frac{1}{2\\pi}\\oint p\\,dq \\\\ \\Delta\\Phi &= -2\\pi(1 - \\cos\\theta_0) \\end{aligned}}',
+    quickCheck: {
+      prompt: 'When an integrable system’s parameters complete a slow closed loop returning to their initial state, what determines the geometric Hannay angle Δθ_H?',
+      options: [
+        'The enclosed parameter-space flux (or spherical solid angle Ω) independent of how slowly the loop is traversed',
+        'The total elapsed clock time T multiplied by the instantaneous oscillation frequency ω₀',
+        'Non-conservative viscous damping accumulated over the cycle',
+        'Only the initial angle θ(0) at the start of the experiment',
+      ],
+      correctIndex: 0,
+      explanation: 'Hannay angles equal line integrals ∮ A_H·dR = ∬ dA_H, making them strictly geometric and reparameterization-invariant.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -7621,6 +7824,7 @@ export const TOPICS: TopicItem[] = [
   ...ADVANCED_RIGID_BODY_TOPICS,
   ...CONTACT_IMPACT_TOPICS,
   ...OSCILLATING_COUPLED_TOPICS,
+  ...VARIATIONAL_GEOMETRIC_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -7660,6 +7864,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...ADVANCED_RIGID_BODY_EXERCISES,
   ...CONTACT_IMPACT_EXERCISES,
   ...OSCILLATING_COUPLED_EXERCISES,
+  ...VARIATIONAL_GEOMETRIC_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

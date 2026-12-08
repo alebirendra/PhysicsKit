@@ -187,6 +187,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'advanced-rigid-body-dynamics', label: 'Ch. 35 · Adv. Rigid-Body' },
               { id: 'contact-impact-mechanics', label: 'Ch. 36 · Contact & Impact' },
               { id: 'oscillating-coupled-mechanics', label: 'Ch. 37 · Osc. & Coupled' },
+              { id: 'variational-geometric-mechanics', label: 'Ch. 38 · Variational & Geom.' },
             ].map((ch) => (
               <button
                 key={ch.id}

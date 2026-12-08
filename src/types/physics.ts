@@ -162,7 +162,11 @@ export type SimulationId =
   | 'ocm-mathieu-parametric'
   | 'ocm-duffing-vdp'
   | 'ocm-coupled-sync'
-  | 'ocm-floquet-stability';
+  | 'ocm-floquet-stability'
+  | 'vgm-action-geodesics'
+  | 'vgm-routhian-reduction'
+  | 'vgm-symplectic-poisson'
+  | 'vgm-action-angle-phases';
 
 export interface Vector2D {
   x: number;
@@ -772,7 +776,17 @@ export interface TopicDiagramSpec {
     | 'ocm-van-der-pol'
     | 'ocm-coupled-nonlinear'
     | 'ocm-energy-synchronization'
-    | 'ocm-periodic-stability';
+    | 'ocm-periodic-stability'
+    | 'vgm-hamiltons-principle'
+    | 'vgm-maupertuis-principle'
+    | 'vgm-jacobis-principle'
+    | 'vgm-routhian-reduction'
+    | 'vgm-reduced-config-spaces'
+    | 'vgm-symplectic-geometry'
+    | 'vgm-poisson-manifolds'
+    | 'vgm-integrability-action-angle'
+    | 'vgm-geometric-phases'
+    | 'vgm-rigid-body-apps';
   caption: string;
 }
 
@@ -955,7 +969,10 @@ export interface PracticeQuestion {
           | 'cim-rolling-transition-q'
           | 'ocm-ince-strutt-q'
           | 'ocm-duffing-vdp-q'
-          | 'ocm-floquet-unit-circle-q';
+          | 'ocm-floquet-unit-circle-q'
+          | 'vgm-jacobi-metric-q'
+          | 'vgm-routhian-effective-q'
+          | 'vgm-hannay-holonomy-q';
         title: string;
       };
   options?: string[];

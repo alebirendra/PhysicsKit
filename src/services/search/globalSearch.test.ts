@@ -1475,5 +1475,53 @@ test('searching "mathieu", "duffing", "van der pol", "synchronization", and "37.
   );
 });
 
+test('searching "maupertuis", "routhian", "symplectic", "geometric phase", and "38.10" finds Chapter 38 topics and simulations', () => {
+  const maupResults = searchPhysicsContent('maupertuis');
+  assert.ok(
+    maupResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'vgm-maupertuis-principle'),
+    'should find Section 38.2 Maupertuis principle topic',
+  );
+  assert.ok(
+    maupResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'vgm-action-geodesics'),
+    'should find vgm-action-geodesics simulation',
+  );
+
+  const routhResults = searchPhysicsContent('routhian');
+  assert.ok(
+    routhResults.some((r) => r.params?.topicId === 'vgm-routhian-reduction'),
+    'should find Section 38.4 Routhian reduction topic',
+  );
+  assert.ok(
+    routhResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'vgm-routhian-reduction'),
+    'should find vgm-routhian-reduction simulation',
+  );
+
+  const casimirResults = searchPhysicsContent('casimir');
+  assert.ok(
+    casimirResults.some((r) => r.params?.topicId === 'vgm-poisson-manifolds'),
+    'should find Section 38.7 Poisson manifolds topic via casimir',
+  );
+  assert.ok(
+    casimirResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'vgm-symplectic-poisson'),
+    'should find vgm-symplectic-poisson simulation',
+  );
+
+  const hannayResults = searchPhysicsContent('geometric phase');
+  assert.ok(
+    hannayResults.some((r) => r.params?.topicId === 'vgm-geometric-phases'),
+    'should find Section 38.9 Geometric phases topic',
+  );
+  assert.ok(
+    hannayResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'vgm-action-angle-phases'),
+    'should find vgm-action-angle-phases simulation',
+  );
+
+  const sec38Results = searchPhysicsContent('38.10');
+  assert.ok(
+    sec38Results.some((r) => r.params?.topicId === 'vgm-rigid-body-apps'),
+    'should match Section 38.10 Applications to rigid-body dynamics topic',
+  );
+});
+
 
 

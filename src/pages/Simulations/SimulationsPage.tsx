@@ -38,6 +38,7 @@ import { CelestialMechanicsLab } from '../../simulations/celestialMechanics/Cele
 import { AdvancedRigidBodyLab } from '../../simulations/advancedRigidBody/AdvancedRigidBodyLab';
 import { ContactImpactLab } from '../../simulations/contactImpact/ContactImpactLab';
 import { OscillatingCoupledLab } from '../../simulations/oscillatingCoupled/OscillatingCoupledLab';
+import { VariationalGeometricLab } from '../../simulations/variationalGeometric/VariationalGeometricLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -51,7 +52,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'oscillating-coupled-mechanics'
+    simConfig?.chapterId === 'variational-geometric-mechanics'
+      ? 'variational-geometric-mechanics'
+      : simConfig?.chapterId === 'oscillating-coupled-mechanics'
       ? 'oscillating-coupled-mechanics'
       : simConfig?.chapterId === 'contact-impact-mechanics'
       ? 'contact-impact-mechanics'
@@ -126,7 +129,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
   const labHeading =
-    activeChapterId === 'oscillating-coupled-mechanics'
+    activeChapterId === 'variational-geometric-mechanics'
+      ? 'Interactive Variational & Geometric Mechanics Lab'
+      : activeChapterId === 'oscillating-coupled-mechanics'
       ? 'Interactive Oscillating & Coupled Systems Lab'
       : activeChapterId === 'contact-impact-mechanics'
       ? 'Interactive Contact and Impact Mechanics Lab'
@@ -554,6 +559,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 37 · Osc. &amp; Coupled
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('vgm-action-geodesics')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'variational-geometric-mechanics' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Ch. 38 · Variational &amp; Geom.
+            </button>
           </div>
 
           <button
@@ -581,7 +595,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'oscillating-coupled-mechanics' ? (
+      {activeChapterId === 'variational-geometric-mechanics' ? (
+        <VariationalGeometricLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'oscillating-coupled-mechanics' ? (
         <OscillatingCoupledLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}
