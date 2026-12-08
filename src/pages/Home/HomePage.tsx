@@ -64,8 +64,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const contactImpactChapter = CHAPTERS.find((c) => c.id === 'contact-impact-mechanics');
   const oscillatingCoupledChapter = CHAPTERS.find((c) => c.id === 'oscillating-coupled-mechanics');
   const variationalGeometricChapter = CHAPTERS.find((c) => c.id === 'variational-geometric-mechanics');
+  const emIntroChapter = CHAPTERS.find((c) => c.id === 'em-intro');
   const featuredSims = SIMULATIONS.filter((s) =>
-    ['arg-heavy-top-nutation', 'cim-impulse-restitution', 'ocm-mathieu-parametric', 'vgm-action-geodesics'].includes(s.id),
+    ['arg-heavy-top-nutation', 'vgm-action-geodesics', 'em-intro-coulomb-lorentz', 'em-intro-relativistic-fields'].includes(s.id),
   );
   const recentSims = recentSimIds
     .map((id) => SIMULATIONS.find((s) => s.id === id))
@@ -299,6 +300,12 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
   const vgmProgressPct = variationalGeometricChapter
     ? Math.round((variationalGeometricDone / Math.max(1, variationalGeometricChapter.topicIds.length)) * 100)
     : 0;
+  const emIntroDone = emIntroChapter
+    ? emIntroChapter.topicIds.filter((id) => completedTopicIds.includes(id)).length
+    : 0;
+  const emIntroProgressPct = emIntroChapter
+    ? Math.round((emIntroDone / Math.max(1, emIntroChapter.topicIds.length)) * 100)
+    : 0;
 
   const handleSelectSearch = (item: SearchResultItem) => {
     setHeroQuery('');
@@ -317,7 +324,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             Learn physics by manipulating live geometry and equations.
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Vectors, 1D &amp; 2D Kinematics, Circular Motion, Newton&apos;s Laws, Common Forces, Work &amp; Energy, Linear Momentum, Rotational Kinematics, Torque &amp; Angular Momentum, Moment of Inertia, Rigid-Body Dynamics, Statics, Elasticity, Newtonian Gravitation, Central-Force Motion, Keplerian &amp; Orbital Mechanics, Simple Harmonic Motion, Damped &amp; Forced Oscillations, Coupled Oscillations &amp; Normal Modes, Mechanical Waves, Dynamics in Accelerating Frames, Calculus of Variations, Lagrangian Mechanics, Symmetry &amp; Conservation Laws, Hamiltonian Mechanics, Perturbation Theory, Nonlinear Dynamics &amp; Chaos, Continuum Mechanics, Special Relativity, Statistical Mechanics, Numerical Methods, Classical Molecular Dynamics, Celestial Mechanics, Advanced Rigid-Body &amp; Gyroscopic Dynamics, Contact &amp; Impact Mechanics, Mechanics of Oscillating &amp; Coupled Systems, and Further Variational &amp; Geometric Mechanics.
+            PhysicsKit pairs clear conceptual lessons with real-time 1D, 2D, and 3D simulations, step-by-step derivations, interactive quizzes, and an AI physics tutor across Classical Mechanics (Vectors through Further Variational &amp; Geometric Mechanics) and Electricity and Magnetism (starting with Chapter 1: Introduction to Electricity and Magnetism).
           </p>
 
           {/* Hero Search Bar */}
@@ -381,6 +388,14 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <span>Ch. 38: Variational &amp; Geometric Mechanics</span>
               <ArrowRight className="w-4 h-4 text-blue-600" aria-hidden="true" />
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('chapter', { chapterId: 'em-intro' })}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-sky-200 bg-sky-50/70 hover:bg-sky-50 text-sky-900 text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>E&amp;M Ch. 1: Intro to Electricity &amp; Magnetism</span>
+              <ArrowRight className="w-4 h-4 text-sky-600" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
@@ -424,7 +439,8 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
             { ch: advancedRigidBodyChapter, pct: argProgressPct, unit: 'sections', featured: false },
             { ch: contactImpactChapter, pct: cimProgressPct, unit: 'sections', featured: false },
             { ch: oscillatingCoupledChapter, pct: ocmProgressPct, unit: 'sections', featured: false },
-            { ch: variationalGeometricChapter, pct: vgmProgressPct, unit: 'sections', featured: true },
+            { ch: variationalGeometricChapter, pct: vgmProgressPct, unit: 'sections', featured: false },
+            { ch: emIntroChapter, pct: emIntroProgressPct, unit: 'sections', featured: true },
           ].map(
             ({ ch, pct, unit, featured }) =>
               ch && (
@@ -436,7 +452,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
                 >
                   <div className="flex items-center justify-between text-[11px] text-slate-500">
                     <span className={featured ? 'text-blue-700 font-semibold' : ''}>
-                      Classical Mechanics · Chapter {ch.number}
+                      {SUBJECTS.find((s) => s.id === ch.subjectId)?.title ?? 'Physics'} · Chapter {ch.number}
                     </span>
                     <span className="font-mono tabular-nums">{pct}% complete</span>
                   </div>
@@ -454,7 +470,7 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
                         featured ? 'bg-blue-600 hover:bg-blue-700' : 'bg-slate-900 hover:bg-slate-800'
                       }`}
                     >
-                      <span>{ch.number === 1 ? 'Explore Chapter' : `Explore Ch. ${ch.number}`}</span>
+                      <span>{ch.number === 1 && ch.subjectId === 'classical-mechanics' ? 'Explore Chapter' : `Explore Ch. ${ch.number}`}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
@@ -493,7 +509,9 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>
-                    {sim.chapterId === 'variational-geometric-mechanics'
+                    {sim.chapterId === 'em-intro'
+                      ? 'Intro to E&M Lab'
+                      : sim.chapterId === 'variational-geometric-mechanics'
                       ? 'Variational & Geometric Lab'
                       : sim.chapterId === 'oscillating-coupled-mechanics'
                       ? 'Oscillating & Coupled Lab'
@@ -632,7 +650,11 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
                     <div className="flex items-center gap-2 text-xs text-slate-500">
                       <span>{available ? 'Available Now' : 'Coming Soon'}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{available ? `${sub.chapterIds.length} planned chapters` : 'Planned module'}</span>
+                      <span>
+                        {available
+                          ? `${sub.chapterIds.length} active ${sub.chapterIds.length === 1 ? 'chapter' : 'chapters'}`
+                          : 'Planned module'}
+                      </span>
                     </div>
                     <h3 className="text-base font-bold text-slate-900 mt-1">{sub.title}</h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">{sub.description}</p>
@@ -659,11 +681,11 @@ export function HomePage({ recentSimIds, completedTopicIds, onNavigate }: HomePa
         <div className="lg:col-span-5 space-y-4">
           <h2 className="text-xl font-bold text-slate-900">Popular Chapters</h2>
           <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
-            {CHAPTERS.slice(0, 35).map((ch) => (
+            {CHAPTERS.map((ch) => (
               <div key={ch.id} className="p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs text-slate-500">
-                    Classical Mechanics · Chapter {ch.number}
+                    {SUBJECTS.find((s) => s.id === ch.subjectId)?.title ?? 'Physics'} · Chapter {ch.number}
                   </div>
                   <div className="text-sm font-bold text-slate-900 mt-0.5">{ch.title}</div>
                   <div className="text-xs text-slate-600 mt-0.5 line-clamp-1">{ch.summary}</div>

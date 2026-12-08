@@ -37,7 +37,8 @@ export function ExplorePage({ onNavigate }: ExplorePageProps) {
                   <div className="flex items-center justify-between text-xs text-slate-500">
                     <span>{isAvailable ? 'Active Subject' : 'Upcoming Subject'}</span>
                     <span>
-                      {subjectChapters.length} chapters · {subjectResources.length} resources
+                      {subjectChapters.length} {subjectChapters.length === 1 ? 'chapter' : 'chapters'} ·{' '}
+                      {subjectResources.length} {subjectResources.length === 1 ? 'resource' : 'resources'}
                     </span>
                   </div>
                   <h3 className="text-xl font-bold text-slate-900">{subject.title}</h3>

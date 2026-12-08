@@ -1,5 +1,5 @@
 import { BookOpen, MessageSquare } from 'lucide-react';
-import { TOPICS, getChapterById, getSimulationById } from '../../content/registry';
+import { TOPICS, getChapterById, getSimulationById, getSubjectById } from '../../content/registry';
 import type { AppRoute, SimulationId } from '../../types/physics';
 import { VectorLab } from '../../simulations/vector/VectorLab';
 import { KinematicsLab } from '../../simulations/kinematics/KinematicsLab';
@@ -39,6 +39,7 @@ import { AdvancedRigidBodyLab } from '../../simulations/advancedRigidBody/Advanc
 import { ContactImpactLab } from '../../simulations/contactImpact/ContactImpactLab';
 import { OscillatingCoupledLab } from '../../simulations/oscillatingCoupled/OscillatingCoupledLab';
 import { VariationalGeometricLab } from '../../simulations/variationalGeometric/VariationalGeometricLab';
+import { EmIntroLab } from '../../simulations/emIntro/EmIntroLab';
 
 interface SimulationsPageProps {
   activeSimId: SimulationId;
@@ -52,7 +53,9 @@ interface SimulationsPageProps {
 export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: SimulationsPageProps) {
   const simConfig = getSimulationById(activeSimId);
   const activeChapterId =
-    simConfig?.chapterId === 'variational-geometric-mechanics'
+    simConfig?.chapterId === 'em-intro'
+      ? 'em-intro'
+      : simConfig?.chapterId === 'variational-geometric-mechanics'
       ? 'variational-geometric-mechanics'
       : simConfig?.chapterId === 'oscillating-coupled-mechanics'
       ? 'oscillating-coupled-mechanics'
@@ -128,8 +131,12 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
                           ? 'kinematics'
                           : 'vectors';
   const activeChapter = getChapterById(activeChapterId);
+  const activeSubjectTitle =
+    getSubjectById(activeChapter?.subjectId ?? 'classical-mechanics')?.title ?? 'Classical Mechanics';
   const labHeading =
-    activeChapterId === 'variational-geometric-mechanics'
+    activeChapterId === 'em-intro'
+      ? 'Interactive Introduction to E&M Lab'
+      : activeChapterId === 'variational-geometric-mechanics'
       ? 'Interactive Variational & Geometric Mechanics Lab'
       : activeChapterId === 'oscillating-coupled-mechanics'
       ? 'Interactive Oscillating & Coupled Systems Lab'
@@ -219,7 +226,7 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="text-xs font-semibold text-blue-600">
-            Classical Mechanics · Chapter {activeChapter?.number ?? 1}: {activeChapter?.title ?? 'Vectors'}
+            {activeSubjectTitle} · Chapter {activeChapter?.number ?? 1}: {activeChapter?.title ?? 'Vectors'}
           </div>
           <h1 className="text-2xl font-bold text-slate-900">{labHeading}</h1>
         </div>
@@ -568,6 +575,15 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             >
               Ch. 38 · Variational &amp; Geom.
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeSimId('em-intro-charge-conservation')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                activeChapterId === 'em-intro' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              E&amp;M Ch. 1 · Intro
+            </button>
           </div>
 
           <button
@@ -582,9 +598,9 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
             type="button"
             onClick={() =>
               onNavigate('tutor', {
-                subjectId: 'classical-mechanics',
+                subjectId: activeChapter?.subjectId ?? 'classical-mechanics',
                 chapterId: activeChapterId,
-                tutorTopic: simConfig?.title ?? activeChapter?.title ?? 'Classical Mechanics',
+                tutorTopic: simConfig?.title ?? activeChapter?.title ?? activeSubjectTitle,
               })
             }
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700"
@@ -595,7 +611,13 @@ export function SimulationsPage({ activeSimId, onChangeSimId, onNavigate }: Simu
         </div>
       </div>
 
-      {activeChapterId === 'variational-geometric-mechanics' ? (
+      {activeChapterId === 'em-intro' ? (
+        <EmIntroLab
+          activeSimId={activeSimId}
+          onChangeSimId={onChangeSimId}
+          onNavigateTopicTitle={handleNavigateTopicTitle}
+        />
+      ) : activeChapterId === 'variational-geometric-mechanics' ? (
         <VariationalGeometricLab
           activeSimId={activeSimId}
           onChangeSimId={onChangeSimId}

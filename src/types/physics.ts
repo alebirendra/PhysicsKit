@@ -166,7 +166,11 @@ export type SimulationId =
   | 'vgm-action-geodesics'
   | 'vgm-routhian-reduction'
   | 'vgm-symplectic-poisson'
-  | 'vgm-action-angle-phases';
+  | 'vgm-action-angle-phases'
+  | 'em-intro-charge-conservation'
+  | 'em-intro-coulomb-lorentz'
+  | 'em-intro-units-constants'
+  | 'em-intro-relativistic-fields';
 
 export interface Vector2D {
   x: number;
@@ -786,7 +790,22 @@ export interface TopicDiagramSpec {
     | 'vgm-poisson-manifolds'
     | 'vgm-integrability-action-angle'
     | 'vgm-geometric-phases'
-    | 'vgm-rigid-body-apps';
+    | 'vgm-rigid-body-apps'
+    | 'em-intro-historical'
+    | 'em-intro-scope'
+    | 'em-intro-phenomena'
+    | 'em-intro-charge-properties'
+    | 'em-intro-positive-negative'
+    | 'em-intro-conductors-insulators'
+    | 'em-intro-quantization'
+    | 'em-intro-conservation'
+    | 'em-intro-coulomb'
+    | 'em-intro-em-interactions'
+    | 'em-intro-quantities'
+    | 'em-intro-si-units'
+    | 'em-intro-constants'
+    | 'em-intro-micro-macro'
+    | 'em-intro-relativistic';
   caption: string;
 }
 
@@ -972,7 +991,10 @@ export interface PracticeQuestion {
           | 'ocm-floquet-unit-circle-q'
           | 'vgm-jacobi-metric-q'
           | 'vgm-routhian-effective-q'
-          | 'vgm-hannay-holonomy-q';
+          | 'vgm-hannay-holonomy-q'
+          | 'em-intro-charge-transfer-q'
+          | 'em-intro-coulomb-lorentz-q'
+          | 'em-intro-relativistic-boost-q';
         title: string;
       };
   options?: string[];

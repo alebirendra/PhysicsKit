@@ -11,6 +11,7 @@ import {
 import {
   SIMULATIONS,
   getChapterById,
+  getSubjectById,
   getTopicsForChapter,
 } from '../../content/registry';
 import type { AppRoute, SimulationId } from '../../types/physics';
@@ -44,8 +45,11 @@ export function VectorsChapterPage({
   const chapter = getChapterById(chapterId) ?? getChapterById('vectors')!;
   const topics = getTopicsForChapter(chapter.id);
   const chapterSims = SIMULATIONS.filter((s) => chapter.simulationIds.includes(s.id));
+  const subjectTitle = getSubjectById(chapter.subjectId)?.title ?? 'Classical Mechanics';
   const labName =
-    chapter.id === 'variational-geometric-mechanics'
+    chapter.id === 'em-intro'
+      ? 'Intro to E&M Lab'
+      : chapter.id === 'variational-geometric-mechanics'
       ? 'Variational & Geometric Lab'
       : chapter.id === 'oscillating-coupled-mechanics'
       ? 'Oscillating & Coupled Lab'
@@ -235,7 +239,7 @@ export function VectorsChapterPage({
           <article className="lg:col-span-9 space-y-6">
             <header className="bg-white border border-slate-200 rounded-xl p-6 space-y-2">
               <div className="text-xs font-semibold text-blue-600">
-                Classical Mechanics · Chapter {chapter.number}: {chapter.title} ·{' '}
+                {subjectTitle} · Chapter {chapter.number}: {chapter.title} ·{' '}
                 {activeTopic.sectionNumber ? `Section ${activeTopic.sectionNumber} (${activeTopic.order}/${topics.length})` : `Topic ${activeTopic.order} of ${topics.length}`}
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
@@ -452,7 +456,7 @@ export function VectorsChapterPage({
             className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Classical Mechanics</span>
+            <span>{subjectTitle}</span>
           </button>
 
           <div className="text-xs font-mono tabular-nums text-slate-600">

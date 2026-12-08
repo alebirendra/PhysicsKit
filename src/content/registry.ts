@@ -83,6 +83,8 @@ import { OSCILLATING_COUPLED_TOPICS } from './subjects/classicalMechanics/oscill
 import { OSCILLATING_COUPLED_EXERCISES } from './subjects/classicalMechanics/oscillatingCoupled/exercises';
 import { VARIATIONAL_GEOMETRIC_TOPICS } from './subjects/classicalMechanics/variationalGeometric/topics';
 import { VARIATIONAL_GEOMETRIC_EXERCISES } from './subjects/classicalMechanics/variationalGeometric/exercises';
+import { EM_INTRO_TOPICS } from './subjects/electricityMagnetism/emIntro/topics';
+import { EM_INTRO_EXERCISES } from './subjects/electricityMagnetism/emIntro/exercises';
 
 export const SUBJECTS: SubjectItem[] = [
   {
@@ -181,10 +183,10 @@ export const SUBJECTS: SubjectItem[] = [
     title: 'Electricity and Magnetism',
     subtitle: 'Fields, Potential, Circuits & Maxwell’s Equations',
     description:
-      'Visualize electric field lines, Gauss’s law surfaces, circuit dynamics, and electromagnetic induction.',
-    status: 'coming-soon',
-    chapterIds: [],
-    resourceIds: [],
+      'Explore electric charge, Coulomb & Lorentz interactions, electromagnetic SI dimensions and vacuum constants, and relativistic field transformations.',
+    status: 'available',
+    chapterIds: ['em-intro'],
+    resourceIds: ['em-foundations-text', 'em-intro-lab-suite', 'em-problem-bank'],
     accentColor: '#0284C7',
   },
   {
@@ -661,6 +663,39 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     description:
       'Graded conceptual, numerical, and diagram exercises calibrated across Easy, Medium, and Hard difficulty tiers.',
     chapterIds: ['vectors', 'kinematics', 'kinematics-2d', 'circular-motion', 'dynamics', 'common-forces', 'work-energy', 'momentum', 'rotational-motion', 'torque-angular-momentum', 'moment-of-inertia', 'rigid-body-dynamics', 'statics', 'elasticity', 'gravitation', 'central-force-motion', 'orbital-mechanics', 'oscillations', 'damped-forced-oscillations', 'coupled-oscillations', 'mechanical-waves', 'accelerating-frames', 'calculus-of-variations', 'lagrangian-mechanics', 'symmetry-conservation', 'hamiltonian-mechanics', 'perturbation-theory', 'nonlinear-dynamics-chaos', 'continuum-mechanics', 'special-relativity', 'statistical-mechanics', 'numerical-methods', 'molecular-dynamics', 'celestial-mechanics', 'advanced-rigid-body-dynamics', 'contact-impact-mechanics', 'oscillating-coupled-mechanics', 'variational-geometric-mechanics'],
+    status: 'available',
+  },
+  {
+    id: 'em-foundations-text',
+    subjectId: 'electricity-magnetism',
+    title: 'Foundations of Classical Electromagnetism',
+    authorOrSource: 'PhysicsKit Open Curriculum',
+    type: 'Interactive Textbook',
+    description:
+      'Structured visual derivations of charge conservation & quantization, Coulomb & Lorentz forces, electromagnetic SI dimensions, vacuum constants, and Lorentz field unification.',
+    chapterIds: ['em-intro'],
+    status: 'available',
+  },
+  {
+    id: 'em-intro-lab-suite',
+    subjectId: 'electricity-magnetism',
+    title: 'Introduction to Electricity & Magnetism Lab',
+    authorOrSource: 'PhysicsKit Simulation Engine',
+    type: 'Simulation Suite',
+    description:
+      'Four interactive laboratories covering charge quantization & sphere redistribution, Coulomb vs. gravity and Lorentz trajectories, SI dimensional synthesis (ε₀, μ₀, c, Z₀), and relativistic E–B Lorentz boosts.',
+    chapterIds: ['em-intro'],
+    status: 'available',
+  },
+  {
+    id: 'em-problem-bank',
+    subjectId: 'electricity-magnetism',
+    title: 'Electromagnetism Problem Companion',
+    authorOrSource: 'PhysicsKit Assessment Bank',
+    type: 'Problem Bank',
+    description:
+      'Graded conceptual, numerical, and diagram exercises spanning charge quantization, SI dimensions, vacuum impedance, and frame-dependent E–B fields.',
+    chapterIds: ['em-intro'],
     status: 'available',
   },
 ];
@@ -3225,6 +3260,72 @@ export const CHAPTERS: ChapterItem[] = [
         kind: 'exercise-set',
         title: 'Variational and Geometric Mechanics Practice Set',
         refId: 'variational-geometric-mechanics',
+      },
+    ],
+  },
+  {
+    id: 'em-intro',
+    subjectId: 'electricity-magnetism',
+    resourceId: 'em-foundations-text',
+    number: 1,
+    title: 'Introduction to Electricity and Magnetism',
+    summary:
+      'Trace the historical unification of electricity, magnetism, and light; examine electric charge quantization, conservation, and material conduction; compare Coulomb and Lorentz forces; master SI electromagnetic units and constants (ε₀, μ₀, c, Z₀); and connect microscopic atomic carriers to macroscopic and relativistic electromagnetism.',
+    estimatedMinutes: 150,
+    status: 'available',
+    learningObjectives: [
+      'Explain how Oersted, Faraday, Maxwell, and Hertz unified electricity, magnetism, and optics into classical electrodynamics.',
+      'Apply charge quantization q = ne, net-charge conservation, and material conduction models across conductors, insulators, and semiconductors.',
+      'Compare electrostatic Coulomb interactions against gravity and compute electromagnetic trajectories under the Lorentz force F = q(E + v × B).',
+      'Verify electromagnetic SI base dimensions ([M, L, T, I]), fundamental constants ε₀μ₀ = 1/c² and Z₀ = √(μ₀/ε₀), macroscopic averaging, and Lorentz boosts of E and B.',
+    ],
+    keyEquations: [
+      {
+        label: 'Quantization & Conservation',
+        latex: 'q = n\\,e\\quad (n\\in\\mathbb{Z}), \\qquad \\sum Q_{\\text{initial}} = \\sum Q_{\\text{final}}',
+        meaning: 'Free macroscopic charge comes in integer multiples of e and never changes in total inside an isolated system.',
+      },
+      {
+        label: 'Coulomb & Lorentz Force Laws',
+        latex: '\\mathbf{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}\\hat{\\mathbf{r}}, \\qquad \\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B})',
+        meaning: 'Governs static inverse-square interactions and full relativistic electromagnetic dynamics on moving charges.',
+      },
+      {
+        label: 'Vacuum Constants & Impedance',
+        latex: 'c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} \\approx 2.998\\times 10^8\\,\\text{m/s}, \\qquad Z_0 = \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}} \\approx 376.73\\,\\Omega',
+        meaning: 'Binds electrostatic and magnetostatic constants directly to the speed of light and free-space wave impedance.',
+      },
+      {
+        label: 'Relativistic Field Transformation',
+        latex: "\\mathbf{E}'_\\perp = \\gamma(\\mathbf{E}_\\perp + \\mathbf{v}\\times\\mathbf{B}), \\qquad \\mathbf{B}'_\\perp = \\gamma\\!\\left(\\mathbf{B}_\\perp - \\frac{\\mathbf{v}\\times\\mathbf{E}}{c^2}\\right)",
+        meaning: 'Demonstrates that electric and magnetic fields are observer-dependent projections of a single electromagnetic field tensor.',
+      },
+    ],
+    topicIds: EM_INTRO_TOPICS.map((t) => t.id),
+    simulationIds: [
+      'em-intro-charge-conservation',
+      'em-intro-coulomb-lorentz',
+      'em-intro-units-constants',
+      'em-intro-relativistic-fields',
+    ],
+    modules: [
+      ...EM_INTRO_TOPICS.map((t) => ({
+        id: `mod-${t.id}`,
+        kind: 'lesson' as const,
+        title: `${t.sectionNumber ?? `${t.order}.`} ${t.title}`,
+        refId: t.id,
+      })),
+      {
+        id: 'mod-em-intro-lab',
+        kind: 'simulation',
+        title: 'Interactive Introduction to E&M Lab',
+        refId: 'em-intro-charge-conservation',
+      },
+      {
+        id: 'mod-em-intro-practice',
+        kind: 'exercise-set',
+        title: 'Introduction to Electricity and Magnetism Practice Set',
+        refId: 'em-intro',
       },
     ],
   },
@@ -7784,6 +7885,131 @@ export const SIMULATIONS: SimulationConfig[] = [
       explanation: 'Hannay angles equal line integrals ∮ A_H·dR = ∬ dA_H, making them strictly geometric and reparameterization-invariant.',
     },
   },
+  {
+    id: 'em-intro-charge-conservation',
+    chapterId: 'em-intro',
+    title: 'Charge Quantization, Transfer & Conduction Lab',
+    shortTitle: 'Charge & Conduction',
+    summary:
+      'Snap free charge to elementary units ±e, balance two-sphere contact charge conservation, and inspect mobile electron density n_e across insulators, silicon semiconductors, and metals.',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify q = ne quantization and exact total charge conservation Q_tot = Q_A + Q_B during contact equalization.',
+      'Compare how carrier density n_e and mobility determine conductivity across copper, silicon, and glass.',
+    ],
+    relatedTopics: [
+      'Electric charge and its properties',
+      'Conductors, insulators, and semiconductors',
+      'Quantization of electric charge',
+      'Conservation of electric charge',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} q &= n\\,e, \\quad Q_{\\text{eq}} = \\frac{Q_A + Q_B}{2} \\\\ \\sigma &= n_e e \\mu_e + n_h e \\mu_h \\end{aligned}}',
+    quickCheck: {
+      prompt: 'Two identical conducting spheres carrying +12e and −4e are briefly touched and separated. What charge remains on each sphere?',
+      options: [
+        '+4e on each sphere (conserving total net charge +8e)',
+        '+8e on each sphere',
+        '+16e on one sphere and −8e on the other',
+        '0e on both spheres because opposite charges annihilate',
+      ],
+      correctIndex: 0,
+      explanation: 'Total charge Q_tot = +12e − 4e = +8e is conserved and splits equally between identical conducting spheres.',
+    },
+  },
+  {
+    id: 'em-intro-coulomb-lorentz',
+    chapterId: 'em-intro',
+    title: 'Coulomb Interaction & Lorentz Dynamics Lab',
+    shortTitle: 'Coulomb & Lorentz',
+    summary:
+      'Integrate live particle trajectories in crossed E_y and B_z fields alongside exact inverse-square Coulomb-vs.-gravity force magnitude comparisons.',
+    dimension: '2D',
+    learningObjectives: [
+      'Predict E × B drift cycloids, Larmor cyclotron circles, and straight-line velocity selection at v_x = E_y / B_z.',
+      'Quantify why electrostatic repulsion overwhelms Newtonian gravity at atomic and subatomic scales.',
+    ],
+    relatedTopics: [
+      'Electric and magnetic phenomena',
+      'Coulomb interaction',
+      'Electromagnetic interactions',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\mathbf{F} &= q(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}) \\\\ \\frac{F_E}{F_G} &= \\frac{k_e q_1 q_2}{G m_1 m_2} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'A charge q enters crossed uniform fields E = E_y ĵ and B = B_z k̂ with velocity v = (E_y/B_z) î. What path does it follow?',
+      options: [
+        'A straight horizontal line because electric force qE_y cancels magnetic force −qv_x B_z',
+        'A tight closed circle of radius mv/(qB_z)',
+        'Parabolic upward acceleration independent of B_z',
+        'Immediate deceleration to rest',
+      ],
+      correctIndex: 0,
+      explanation: 'Since v × B = (v_x î) × (B_z k̂) = −v_x B_z ĵ, choosing v_x = E_y/B_z makes F_y = q(E_y − v_x B_z) = 0.',
+    },
+  },
+  {
+    id: 'em-intro-units-constants',
+    chapterId: 'em-intro',
+    title: 'SI Dimensions & Electromagnetic Constants Lab',
+    shortTitle: 'SI Units & Constants',
+    summary:
+      'Audit SI base-exponent decompositions [M, L, T, I] across q, E, B, Φ_B, and R, and synthesize vacuum speed c = 1/√(μ₀ε₀) and free-space impedance Z₀ = √(μ₀/ε₀).',
+    dimension: '2D',
+    learningObjectives: [
+      'Verify dimensional identities such as [V]/[A] = [Ω] and [L/R] = [s] using the four electromagnetic base units kg, m, s, A.',
+      'Observe how shifting relative permittivity ε_r and permeability μ_r alters medium wave speed v = c/√(ε_r μ_r) and impedance Z = Z₀√(μ_r/ε_r).',
+    ],
+    relatedTopics: [
+      'Fundamental electromagnetic quantities',
+      'SI units and dimensions',
+      'Electromagnetic constants',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} c &= \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}, \\quad Z_0 = \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}} \\\\ [\\Omega] &= \\text{kg}\\cdot\\text{m}^2\\cdot\\text{s}^{-3}\\cdot\\text{A}^{-2} \\end{aligned}}',
+    quickCheck: {
+      prompt: 'Which combination of vacuum permeability μ₀ and vacuum permittivity ε₀ has SI dimensions of electrical resistance (Ω)?',
+      options: [
+        '√(μ₀/ε₀) = Z₀ ≈ 376.73 Ω',
+        '1 / √(μ₀ε₀)',
+        'μ₀ ε₀',
+        '√(ε₀/μ₀)',
+      ],
+      correctIndex: 0,
+      explanation: 'Since [E] = V/m and [H] = A/m, their ratio E/H = √(μ₀/ε₀) carries units of V/A = Ω.',
+    },
+  },
+  {
+    id: 'em-intro-relativistic-fields',
+    chapterId: 'em-intro',
+    title: 'Micro–Macro Averaging & Relativistic Fields Lab',
+    shortTitle: 'Micro–Macro & Relativity',
+    summary:
+      'Contrast smooth macroscopic fields against atomic lattice fluctuations, then boost frame speed β = v/c to watch static E fields mix into moving-frame magnetic fields B′ and invariant |E|² − c²|B|² stay locked.',
+    dimension: '2D',
+    learningObjectives: [
+      'Transform perpendicular E and B components under Lorentz boosts and confirm invariance of |E|² − c²|B|² and E·B.',
+      'Observe relativistic pancake compression of a fast-moving point charge’s electric field lines.',
+    ],
+    relatedTopics: [
+      'Scope of classical electromagnetism',
+      'Microscopic and macroscopic descriptions',
+      'Classical and relativistic electromagnetism',
+    ],
+    keyEquationLatex:
+      '{\\small \\begin{aligned} \\mathbf{E}\'_\\perp &= \\gamma(\\mathbf{E}_\\perp + \\mathbf{v}\\times\\mathbf{B}) \\\\ |\\mathbf{E}\'|^2 - c^2|\\mathbf{B}\'|^2 &= |\\mathbf{E}|^2 - c^2|\\mathbf{B}|^2 \\end{aligned}}',
+    quickCheck: {
+      prompt: 'In frame S, a region has a purely electric field E = E_y ĵ and zero magnetic field (B = 0). What does an observer moving along +x at speed v measure?',
+      options: [
+        'Both a boosted electric field E′_y = γE_y and a nonzero magnetic field B′_z = −γ(v/c²)E_y',
+        'Still zero magnetic field because B = 0 is Lorentz-invariant',
+        'Zero electric field at any speed v > 0',
+        'A purely longitudinal magnetic field B′_x along the boost axis',
+      ],
+      correctIndex: 0,
+      explanation: 'Lorentz transformation mixes space and time components of F^{μν}, generating B′_⊥ = −(γ/c²)(v × E) whenever v is perpendicular to E.',
+    },
+  },
 ];
 
 export const TOPICS: TopicItem[] = [
@@ -7825,6 +8051,7 @@ export const TOPICS: TopicItem[] = [
   ...CONTACT_IMPACT_TOPICS,
   ...OSCILLATING_COUPLED_TOPICS,
   ...VARIATIONAL_GEOMETRIC_TOPICS,
+  ...EM_INTRO_TOPICS,
 ];
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...VECTORS_EXERCISES,
@@ -7865,6 +8092,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...CONTACT_IMPACT_EXERCISES,
   ...OSCILLATING_COUPLED_EXERCISES,
   ...VARIATIONAL_GEOMETRIC_EXERCISES,
+  ...EM_INTRO_EXERCISES,
 ];
 
 export function getSubjectById(id: string): SubjectItem | undefined {

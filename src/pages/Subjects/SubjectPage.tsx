@@ -70,7 +70,7 @@ export function SubjectPage({ subjectId, onNavigate }: SubjectPageProps) {
                   </button>
                 ) : (
                   <div className="text-xs font-medium text-slate-400">
-                    Chapter slot registered in Classical Mechanics
+                    Chapter slot registered in {subject.title}
                   </div>
                 )}
               </div>

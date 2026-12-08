@@ -1523,5 +1523,54 @@ test('searching "maupertuis", "routhian", "symplectic", "geometric phase", and "
   );
 });
 
+test('searching "electricity and magnetism", "quantization", "lorentz", "constants", and "1.15" finds E&M Chapter 1 subject, topics, and simulations', () => {
+  const subjectResults = searchPhysicsContent('electricity and magnetism');
+  assert.ok(
+    subjectResults.some((r) => r.category === 'Subject' && r.params?.subjectId === 'electricity-magnetism'),
+    'should find Electricity and Magnetism subject',
+  );
+  assert.ok(
+    subjectResults.some((r) => r.category === 'Chapter' && r.params?.chapterId === 'em-intro'),
+    'should find E&M Chapter 1 Introduction to Electricity and Magnetism',
+  );
+
+  const quantResults = searchPhysicsContent('quantization');
+  assert.ok(
+    quantResults.some((r) => r.category === 'Topic' && r.params?.topicId === 'em-quantization-charge'),
+    'should find Section 1.7 Quantization of electric charge topic',
+  );
+  assert.ok(
+    quantResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-intro-charge-conservation'),
+    'should find em-intro-charge-conservation simulation',
+  );
+
+  const lorentzResults = searchPhysicsContent('lorentz');
+  assert.ok(
+    lorentzResults.some((r) => r.params?.topicId === 'em-electromagnetic-interactions'),
+    'should find Section 1.10 Electromagnetic interactions topic via Lorentz',
+  );
+  assert.ok(
+    lorentzResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-intro-coulomb-lorentz'),
+    'should find em-intro-coulomb-lorentz simulation',
+  );
+
+  const constResults = searchPhysicsContent('impedance');
+  assert.ok(
+    constResults.some((r) => r.params?.topicId === 'em-constants'),
+    'should find Section 1.13 Electromagnetic constants topic',
+  );
+  assert.ok(
+    constResults.some((r) => r.category === 'Simulation' && r.params?.simId === 'em-intro-units-constants'),
+    'should find em-intro-units-constants simulation',
+  );
+
+  const sec15Results = searchPhysicsContent('1.15');
+  assert.ok(
+    sec15Results.some((r) => r.params?.topicId === 'em-classical-relativistic'),
+    'should match Section 1.15 Classical and relativistic electromagnetism topic',
+  );
+});
+
+
 
 

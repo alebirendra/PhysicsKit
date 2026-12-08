@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
-import { PRACTICE_QUESTIONS, getChapterById, getQuestionsForChapter } from '../../content/registry';
+import { PRACTICE_QUESTIONS, getChapterById, getQuestionsForChapter, getSubjectById } from '../../content/registry';
 import type { QuestionDifficulty } from '../../types/physics';
 import { MathText } from '../../components/equations/MathText';
 import { PracticeDiagramSvg } from '../../components/equations/VectorDiagramSvg';
@@ -110,8 +110,8 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
         <div className="space-y-1">
           <div className="text-xs font-semibold text-blue-600">
             {activeChapter
-              ? `Classical Mechanics · Chapter ${activeChapter.number}`
-              : 'Classical Mechanics · All Available Chapters'}
+              ? `${getSubjectById(activeChapter.subjectId)?.title ?? 'Physics'} · Chapter ${activeChapter.number}`
+              : 'All Available Subjects & Chapters'}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
             {activeChapter ? `${activeChapter.title} Practice & Quizzes` : 'Physics Practice & Quizzes'}
@@ -188,6 +188,7 @@ export function PracticePage({ initialQuestionId, initialChapterId }: PracticePa
               { id: 'contact-impact-mechanics', label: 'Ch. 36 · Contact & Impact' },
               { id: 'oscillating-coupled-mechanics', label: 'Ch. 37 · Osc. & Coupled' },
               { id: 'variational-geometric-mechanics', label: 'Ch. 38 · Variational & Geom.' },
+              { id: 'em-intro', label: 'E&M Ch. 1 · Intro' },
             ].map((ch) => (
               <button
                 key={ch.id}
